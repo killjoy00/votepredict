@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "2027-preseason-policy-review-manifest-v1",
+  "session": "2027-2028",
+  "batch": "2026-11-28-pilot-2-exact-policy-validation-a",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "sourceRunId": "46153502912:1",
+  "reviewedOn": "2026-11-28",
+  "reviewNotes": "Manual semantic review of candidate-attributed visible text from exact retained HTML; excludes navigation, testimonials, endorsements, incidental contacts, decorative headings and unrelated material. No inferred vote, bill, earlier publication or independent corroboration. Olson Medicaid remains headline only; Theis anti-abortion policy unspecified. No new observations.",
+  "records": [
+    {
+      "lrlId": "15685",
+      "seat": "house:57B",
+      "memberName": "Brian Cohn",
+      "sourceUrl": "https://briancohn4mn.com/priorities/",
+      "observedAt": "2026-11-28T14:15:31.594Z",
+      "sourceBodyBytes": 104097,
+      "sourceReceiptSha256": "979f58e786a44fb34d344b0ec31dd4b38269e94a545d5fa2873fb3a1fa91e781",
+      "sourceBodySha256": "29c998013ce96af810712fa5c9d207f92d481b43d375a6d4e4e53c1f624e16b3",
+      "priorReviewSha256": "fbfe5244c3e7f595610c0b5b2798ae8a840a2c0557ac2f42d2f2d9dec0248e67",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "mail_and_early_voting",
+          "sourceLocator": "Safety",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "paid_family_medical_leave",
+          "sourceLocator": "Prosperity",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "union_jobs_living_wages",
+          "sourceLocator": "Prosperity",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "reproductive_rights",
+          "sourceLocator": "Prosperity",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 4,
+          "topic": "public_school_funding",
+          "sourceLocator": "Opportunity",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 5,
+          "topic": "clean_energy_investment",
+          "sourceLocator": "Opportunity",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15689",
+      "seat": "senate:21",
+      "memberName": "Christopher R. Knoll",
+      "sourceUrl": "https://knollformnsenate.com/issues",
+      "observedAt": "2026-11-28T14:15:32.664Z",
+      "sourceBodyBytes": 82348,
+      "sourceReceiptSha256": "59beda12c835c918bfcdaed0dc03fa96367d2eecda8a01aacf232119147e6794",
+      "sourceBodySha256": "a52ed288671e1e132e39a0eefabd26bc1fc1b45275df37c40326b9551f77f606",
+      "priorReviewSha256": "9fe2af8743673e40f00d3e26992d7a4630bc6995f83da3ebca74e43cd5533144",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "school_choice",
+          "sourceLocator": "Education Reform",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "state_spending",
+          "sourceLocator": "Fiscal Responsibility",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "small_business_agricultural_regulation",
+          "sourceLocator": "Support Small Business & Agriculture",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "program_outcome_evaluation",
+          "sourceLocator": "Government Transparency",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15693",
+      "seat": "senate:37",
+      "memberName": "Kristy A. Janigo",
+      "sourceUrl": "https://kristyjanigoformn.com/priorities/",
+      "observedAt": "2026-11-28T14:15:34.631Z",
+      "sourceBodyBytes": 228270,
+      "sourceReceiptSha256": "531698ba8668ca03d9601c179bdde7ef7c05bc29508e2284e442d96001e03ba7",
+      "sourceBodySha256": "e6c7b80ffb4a69f9a9749793ec6a4dbc5c94d4ad1c1789fbef86203e46da1bfb",
+      "priorReviewSha256": "855b4a807193ae3018e9c0f5727023cf134e3063212ab83ee1840deda607b651",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "independent_inspector_general",
+          "sourceLocator": "Fighting Fraud / Kristy's Plan",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "fraud_penalties_whistleblower_protection",
+          "sourceLocator": "Fighting Fraud / Kristy's Plan",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "fraud_conviction_candidate_eligibility",
+          "sourceLocator": "Fighting Fraud / Kristy's Plan",
+          "status": "supported_with_clarification",
+          "clarification": "Proposes banning politicians convicted of fraud in Minnesota from running for office again; retain the jurisdictional qualification."
+        },
+        {
+          "statementIndex": 3,
+          "topic": "first_responder_compensation_benefits",
+          "sourceLocator": "Promoting Public Safety",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 4,
+          "topic": "naloxone_availability",
+          "sourceLocator": "Promoting Public Safety",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "memberName": "Richard Olson",
+      "sourceUrl": "https://rickformn.com/issues/",
+      "observedAt": "2026-11-28T14:15:37.083Z",
+      "sourceBodyBytes": 89417,
+      "sourceReceiptSha256": "63f76dc0e6bf7eb804734e47adbb108141ae98146dc72747f112fb5759c8deb9",
+      "sourceBodySha256": "d7ef96641e9d33a5fc511aa188410887fb6ab20e88e680b4b8c775e214f8a5ab",
+      "priorReviewSha256": "d86791780c78c57a028ee9dca768baa5a959b53557f17f80fc3acdcaf7650c0f",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "apprenticeship_programs",
+          "sourceLocator": "MN Apprenticeship Programs Help Lead to a Living Wage — index excerpt",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "medicaid",
+          "sourceLocator": "Protect Medicaid Without Raising Taxes or Cutting Care — index headline",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15657",
+      "seat": "house:4A",
+      "memberName": "Erika Yoney",
+      "sourceUrl": "https://www.yoney4mnhouse.com/",
+      "observedAt": "2026-11-28T14:15:38.204Z",
+      "sourceBodyBytes": 1210567,
+      "sourceReceiptSha256": "d9b126c7eb3d88b7b4ec99b420c35187cf9068871f030d3408d104d20e86b959",
+      "sourceBodySha256": "fdacdb7219a0465b66651d72fcb7719c82031f09faa5611399eaa3dccd7c38b2",
+      "priorReviewSha256": "668ed64ffa28c6332a4918ba44275343e6ab30f78d60c3b09cd237849c5bf7be",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "public_school_funding",
+          "sourceLocator": "Our Priorities / Education",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "healthcare_access",
+          "sourceLocator": "Our Priorities / Healthcare",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15665",
+      "seat": "house:15B",
+      "memberName": "Geri Theis",
+      "sourceUrl": "https://theisforhouse.com/",
+      "observedAt": "2026-11-28T14:15:43.365Z",
+      "sourceBodyBytes": 155349,
+      "sourceReceiptSha256": "08943dd114d0395f48d237a2676cf7414db41e3e0d6e157ed95b790b6a242432",
+      "sourceBodySha256": "179341f2b97a436721f5d63a9a04907dc3446f9b09b10b04be2cd7f5d4a91377",
+      "priorReviewSha256": "b152ce953d6e25d7f06535f0fd433f1d451bba1adc58d75e89eccaccacde3024",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "small_business_regulation",
+          "sourceLocator": "Her Platform / Small Business & Local Economy",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "school_local_control",
+          "sourceLocator": "Her Platform / Education & Parental Rights",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "firearm_restrictions",
+          "sourceLocator": "Her Platform / Second Amendment Rights",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "abortion_restrictions",
+          "sourceLocator": "Her Platform / Pro-Life Values",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15668",
+      "seat": "house:21A",
+      "memberName": "Krist Wollum",
+      "sourceUrl": "https://wollum4house.com/",
+      "observedAt": "2026-11-28T14:15:44.936Z",
+      "sourceBodyBytes": 73107,
+      "sourceReceiptSha256": "7fa81aaefb1e4ec415686bed2fc26d955db3d4be4393f3b7cedff0f106810fb8",
+      "sourceBodySha256": "d633cb968f884635b501fa2ebf32cb5ecdca80b2267b131e4419da90efa83ebc",
+      "priorReviewSha256": "7b584d4de1497d55208173530b8a63fea7e465c05340c7641a780a519ceb7dd3",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "government_program_oversight",
+          "sourceLocator": "Putting District 21A First / Accountability for Tax Dollars",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "agricultural_small_business_regulation",
+          "sourceLocator": "Putting District 21A First / Support for Agriculture & Rural Communities",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "law_enforcement_resources",
+          "sourceLocator": "A Clear Focus for District 21A / Law Enforcement",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15688",
+      "seat": "senate:15",
+      "memberName": "Braxton Seifert",
+      "sourceUrl": "https://www.seifertforsenate.com/issues",
+      "observedAt": "2026-11-28T14:15:32.474Z",
+      "sourceBodyBytes": 18414,
+      "sourceReceiptSha256": "648f07ce62a8e436be9ce8f51429fb9307f21e316b60515e1478da6a4a47330d",
+      "sourceBodySha256": "ffa38ebc942abdffe95644f5ea41f2ce70373f8c9379a2dac650483135a8d254",
+      "priorReviewSha256": "08d33297687fcb9be673fccf2db9ed37493bdc59bc27cef4e05db200edfea5d5",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "inspector_general_powers",
+          "sourceLocator": "Fraud and Welfare Reform",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "welfare_work_requirements_time_limits",
+          "sourceLocator": "Fraud and Welfare Reform",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "state_energy_mandates",
+          "sourceLocator": "Cost of Living",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "nuclear_hydro_natural_gas_energy",
+          "sourceLocator": "Cost of Living",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 4,
+          "topic": "vehicle_registration_fee_increase",
+          "sourceLocator": "Cost of Living",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 5,
+          "topic": "school_unfunded_mandates",
+          "sourceLocator": "Education",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 6,
+          "topic": "state_zero_based_budgeting",
+          "sourceLocator": "Budget",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15691",
+      "seat": "senate:32",
+      "memberName": "Chris Ford",
+      "sourceUrl": "https://www.chrisfordformn.com/priorities",
+      "observedAt": "2026-11-28T14:15:34.045Z",
+      "sourceBodyBytes": 496221,
+      "sourceReceiptSha256": "de9e8a6f092a6a4cdf0828b5708a1d4ccb5eb9b6f36b35ad1a480b3f74c704aa",
+      "sourceBodySha256": "c455ffbb44865d8d7db429eb661bc495486027bef203d0c2f19e08c1048244c3",
+      "priorReviewSha256": "a4f5df618590ff6a594bd87aa624d66ff6a727fe30d096163af5cdd2d899eaac",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "whistleblower_protections",
+          "sourceLocator": "Combating Fraud",
+          "status": "supported_with_clarification",
+          "clarification": "Advocates protections for whistleblowers and tougher fraud penalties; the text does not specify a change to an existing whistleblower protection."
+        },
+        {
+          "statementIndex": 1,
+          "topic": "fraud_conviction_candidate_eligibility",
+          "sourceLocator": "Combating Fraud",
+          "status": "supported_with_clarification",
+          "clarification": "Proposes banning politicians convicted of fraud in Minnesota from running for elected office; retain the jurisdictional qualification."
+        },
+        {
+          "statementIndex": 2,
+          "topic": "utility_late_fees",
+          "sourceLocator": "Make Life More Affordable",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "manufactured_home_bill_of_rights",
+          "sourceLocator": "Make Life More Affordable",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 4,
+          "topic": "starter_home_zoning_reform",
+          "sourceLocator": "Make Life More Affordable",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 5,
+          "topic": "private_equity_starter_home_purchases",
+          "sourceLocator": "Make Life More Affordable",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 6,
+          "topic": "prescription_prior_authorization",
+          "sourceLocator": "Lower Healthcare Costs",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 7,
+          "topic": "local_government_aid",
+          "sourceLocator": "Economic Development",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    }
+  ]
+}
