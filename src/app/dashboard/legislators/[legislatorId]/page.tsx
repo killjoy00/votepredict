@@ -127,6 +127,15 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
         </article>
       </section>
 
+      <section className={styles.recordEntry} aria-label="Detailed voting record">
+        <div>
+          <span className={styles.kicker}>Full voting record</span>
+          <h2>See how {profile.name} has voted</h2>
+          <p>Explore term-by-term voting patterns, recorded party-majority departures, matched chamber comparisons, and the source behind each roll call.</p>
+        </div>
+        <Link href={`/dashboard/legislators/${legislatorId}/votes`} className={styles.recordEntryLink}>Explore voting history →</Link>
+      </section>
+
       {gambling ? (
         <Link href={`/dashboard/legislators/${legislatorId}/gambling`} className={gamblingStyles.card}>
           <div className={gamblingStyles.heading}>
