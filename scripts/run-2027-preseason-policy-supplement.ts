@@ -1,0 +1,51 @@
+import {readFileSync} from 'node:fs';
+import {Pool} from 'pg';
+import {supplementManifest,bindSupplement,PRIOR_TYPES,SUPPLEMENT_TYPE,SUPPLEMENT_MARKER} from '../src/operations/2027-preseason-policy-supplement.js';
+import {PRESEASON_RECEIPT_TYPE,PRESEASON_EVENT_TYPE} from '../src/operations/2027-preseason-evidence-archive.js';
+import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
+import {ARCHIVE_PROJECT,ARCHIVE_OWNER,ARCHIVE_ROLE,assertArchiveConnection,withRestrictedArchiveTransaction} from '../src/operations/2027-preseason-existing-neon-archive.js';
+import {storeBlob} from '../src/operations/2027-daily-collection.js';
+const read=(n:string)=>readFileSync('docs/evaluation/source-proof/'+n,'utf8');
+const {m,observations}=supplementManifest(read('2027-pilot-2-new-policy-supplement-a-20261128.json'),read('2027-preseason-roster-20261126.json'),JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json')));
+let stage='approval';
+async function main(){
+ if(process.argv.length!==3)throw Error('supplement_mode');
+ if(process.argv[2]==='--plan'){console.log(JSON.stringify({records:m.records.length,observations,newSourceDownloads:0}));return;}
+ if(process.argv[2]!=='--archive')throw Error('supplement_mode');
+ const e=process.env,event=JSON.parse(readFileSync(e.GITHUB_EVENT_PATH!,'utf8'));
+ if(e.VERCEL||e.GITHUB_REPOSITORY!=='killjoy00/votepredict'||event.repository?.full_name!==e.GITHUB_REPOSITORY||event.repository?.default_branch!=='main'||
+ e.GITHUB_REF!=='refs/heads/main'||e.GITHUB_EVENT_NAME!=='push'||e.GITHUB_RUN_ATTEMPT!=='1'||!(/^\d{1,20}$/.test(e.GITHUB_RUN_ID??''))||
+ e.GITHUB_WORKFLOW_REF!=='killjoy00/votepredict/.github/workflows/2027-preseason-policy-supplement.yml@refs/heads/main'||
+ e.POLICY_SUPPLEMENT_CI_VERIFIED!=='true'||e.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT||event.after!==e.GITHUB_SHA||event.head_commit?.id!==e.GITHUB_SHA||
+ event.forced===true||event.deleted===true||event.head_commit?.message?.split(/\r?\n/).filter((s:string)=>s===SUPPLEMENT_MARKER).length!==1)throw Error('supplement_approval');
+ stage='exact_main';
+ const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+e.GITHUB_TOKEN,Accept:'application/vnd.github+json'},redirect:'error',signal:AbortSignal.timeout(15000)});
+ if(!current.ok||(await current.json()).object?.sha!==e.GITHUB_SHA)throw Error('supplement_main');
+ stage='connection';
+ const target=await discoverExistingVotePredictNeonConnection({apiKey:e.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});assertArchiveConnection(target);
+ const db=new Pool({host:target.host,port:target.port,database:target.database,user:target.role,password:target.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
+ try{
+  const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
+   stage='ledger';
+   const events=(await client.query<{valid:boolean;summary:any}>("SELECT encode(sha256(body),'hex')=sha256 AS valid,convert_from(body,'UTF8')::jsonb->'summary' AS summary FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 AND convert_from(body,'UTF8')::jsonb->>'state'='completed' LIMIT 2",[PRESEASON_EVENT_TYPE,m.sourceRunId])).rows;
+   if(events.length!==1||!events[0].valid||events[0].summary?.rawBodiesRetained<m.records.length||events[0].summary?.servingEvidenceCreated!==0)throw Error('supplement_ledger');
+   const load=async(sha:string,type:string)=>{
+    const a=(await client.query<{body:Buffer}>('SELECT body FROM evidence_content_blobs WHERE sha256=$1 AND media_type=$2',[sha,type])).rows;
+    if(a.length!==1)throw Error('supplement_missing');
+    return a[0].body;
+   };
+   let written=0,added=0;
+   for(const r of m.records){
+    stage='prior_inventory_and_source_binding';
+    const prior=(await client.query<{sha256:string;body:Buffer;media_type:string}>("SELECT sha256,body,media_type FROM evidence_content_blobs WHERE media_type=ANY($1::text[]) AND convert_from(body,'UTF8')::jsonb->>'lrlId'=$2 ORDER BY sha256 LIMIT 41",[PRIOR_TYPES,r.lrlId])).rows;
+    const record=bindSupplement(m,r,await load(r.sourceReceiptSha256,PRESEASON_RECEIPT_TYPE),await load(r.sourceBodySha256,'application/octet-stream'),prior);
+    stage='append';await storeBlob(client,Buffer.from(JSON.stringify(record)),SUPPLEMENT_TYPE,true);
+    written++;added+=record.statements.length;
+   }
+   if(written!==m.records.length||added!==observations)throw Error('supplement_count');
+   stage='commit';return {written,newExactObservations:added,newSourceDownloads:0,canonicalWrites:0,modelChanges:0};
+  });
+  console.log('POLICY_SUPPLEMENT_SUMMARY '+JSON.stringify(result));
+ }finally{await db.end();}
+}
+main().catch(()=>{console.error('POLICY_SUPPLEMENT_FAILED '+JSON.stringify({stage}));process.exitCode=1;});
