@@ -161,7 +161,7 @@
       "sourceUrl": "https://www.leahhansonforhouse.com/",
       "observedAt": "2026-11-28T14:15:43.756Z",
       "sourceBodyBytes": 405865,
-      "sourceReceiptSha256": "4fe0ccf47f75acab9b634639b0938fb0e63b2f687b7a3f8346b08d865838b1",
+      "sourceReceiptSha256": "4fe0ccf47f75acab9b634639b0938fb0e63b2f687b7b7a3f8346b08d865838b1",
       "sourceBodySha256": "b4b5b0c8a8f7c4058cdfd89298fb81fb0e17f926b6430847d30dd83a1a647e81",
       "priorReviewSha256s": [
         "8a2af41998249dea7a0d31698a0080d5ef5510cc1dea665c5b725744c10e1699",
@@ -186,7 +186,7 @@
       "sourceReceiptSha256": "1c172cbefd685c514eacb6f77c6c4be60afb9c0ac62fec720eb09f36f0abd9a3",
       "sourceBodySha256": "9854e03bbf487ab42104b9b77d7951327a964ea34a454bae3b49e4e25570ef4f",
       "priorReviewSha256s": [
-        "7fc90b81d37154ff1e1eb318ba72f8fb9cc5fcd8fcc399031005e16b56ca5c"
+        "7fc90b81d37154ff1e1eb318ba72f8bbfb9cc5fcd8fcc399031005e16b56ca5c"
       ],
       "reviewOutcome": "no_substantive_policy_text",
       "reason": "Visible homepage identifies candidacy, district and campaign updates link; no substantive policy proposal.",
