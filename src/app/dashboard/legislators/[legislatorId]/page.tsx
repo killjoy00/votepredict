@@ -127,6 +127,15 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
         </article>
       </section>
 
+      <section className={styles.recordEntry} aria-label="Detailed voting record">
+        <div>
+          <span className={styles.kicker}>Full voting record</span>
+          <h2>See how {profile.name} has voted</h2>
+          <p>Explore term-by-term voting patterns, recorded party-majority departures, matched chamber comparisons, and the source behind each roll call.</p>
+        </div>
+        <Link href={`/dashboard/legislators/${legislatorId}/votes`} className={styles.recordEntryLink}>Explore voting history →</Link>
+      </section>
+
       {gambling ? (
         <Link href={`/dashboard/legislators/${legislatorId}/gambling`} className={gamblingStyles.card}>
           <div className={gamblingStyles.heading}>
@@ -304,7 +313,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                 <span className={styles.kicker}>Member-primary evidence</span>
                 <h2>Statements & legislative updates</h2>
               </div>
-              <span>Official House and caucus-hosted member publications</span>
+              <Link href={`/dashboard/legislators/${legislatorId}/evidence?family=member_primary_article`} className={styles.sourceLink}>Browse member publications →</Link>
             </header>
             {profile.memberPrimaryEvidence.length > 0 ? (
               <div className={styles.evidenceList}>
@@ -333,7 +342,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                 <span className={styles.kicker}>Source-backed intelligence</span>
                 <h2>Stored evidence</h2>
               </div>
-              <span>Campaign, news and curated sources outside the member-primary stream</span>
+              <Link href={`/dashboard/legislators/${legislatorId}/evidence`} className={styles.sourceLink}>Browse all stored evidence →</Link>
             </header>
             {profile.evidence.length > 0 ? (
               <div className={styles.evidenceList}>
