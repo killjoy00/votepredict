@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "2027-preseason-policy-review-manifest-v1",
+  "session": "2027-2028",
+  "batch": "2026-11-28-pilot-2-exact-policy-validation-b",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "sourceRunId": "46153502912:1",
+  "reviewedOn": "2026-11-28",
+  "reviewNotes": "Manual semantic review of exact retained candidate-attributed campaign HTML; no inferred votes, bill IDs, historical publication dates or independent corroboration. Ten prior observations, nine supported, one clarified. No new observations.",
+  "records": [
+    {
+      "lrlId": "15683",
+      "seat": "house:52A",
+      "memberName": "Christos Jensen",
+      "sourceUrl": "https://votechristos.com/priorities",
+      "observedAt": "2026-11-28T14:15:29.322Z",
+      "sourceBodyBytes": 1585366,
+      "sourceReceiptSha256": "eb2a96ebf0ebc510a4e55e6d27323e6f236547a0946acc44eecfab0b51a24e05",
+      "sourceBodySha256": "55e91902bfd0b874e4e493dc0546aea18c6a1f8157d4f5f3160c6c9578dff6de",
+      "priorReviewSha256": "ae68d1b869d0601be83e93e7b846bc817cc28826291dc7d5bdc8bc2dca6c986e",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "law_enforcement_visible_identification",
+          "sourceLocator": "Ensure Safety in Our Community / numbered reform 1",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "judicial_warrant_private_spaces",
+          "sourceLocator": "Ensure Safety in Our Community / numbered reform 2",
+          "status": "supported_with_clarification",
+          "clarification": "The published wording specifies judicially signed warrants or homeowner permission for private spaces, including homes and businesses."
+        },
+        {
+          "statementIndex": 2,
+          "topic": "civil_liability_federal_officers",
+          "sourceLocator": "Ensure Safety in Our Community / numbered reform 3",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "emergency_medical_access_enforcement",
+          "sourceLocator": "Ensure Safety in Our Community / numbered reform 4",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15692",
+      "seat": "senate:35",
+      "memberName": "Angela Nelson",
+      "sourceUrl": "https://www.nelsonformn.com/priorities",
+      "observedAt": "2026-11-28T14:15:34.205Z",
+      "sourceBodyBytes": 722421,
+      "sourceReceiptSha256": "18fc4a00c8adef15f759d466f70cb75cffdf06d54d43c5433b8770204be15c60",
+      "sourceBodySha256": "1869ac9f4a3180624855314d0d7249f5f31d1a5b6f9a66e94dad65b2f9edd14b",
+      "priorReviewSha256": "9627806f1685cbb38cbbe4efd1d480f376a6ba01f9c63b86a5568047d245c9f2",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "universal_public_preschool_age_four",
+          "sourceLocator": "Lower Costs for Families",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "tax_relief_caregivers_working_families",
+          "sourceLocator": "Lower Costs for Families",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "minnesotacare_expansion",
+          "sourceLocator": "Affordable, Accessible Healthcare",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "school_board_campaign_finance_rules",
+          "sourceLocator": "Strong Public Schools",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 4,
+          "topic": "universal_firearm_background_checks",
+          "sourceLocator": "Safe & Fair Communities",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 5,
+          "topic": "assault_style_weapon_restrictions",
+          "sourceLocator": "Safe & Fair Communities",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    }
+  ]
+}

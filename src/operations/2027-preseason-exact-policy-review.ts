@@ -53,3 +53,15 @@ export function bindPolicyReview(m:any,r:any,receiptBody:Buffer,priorBody:Buffer
   identityAndAttribution:'candidate_campaign_and_projected_seat_binding_verified',exactRawBodyMatchingReviewProved:true,rawBodyRetained:true,
   independentEvidenceProved:false,availableBeforeObservationProved:false,newPolicyObservationCount:0,reviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
 }
+
+export const POLICY_MARKER_B='VOTEPREDICT_2027_PRESEASON_EXACT_POLICY_REVIEW_B_20261128';
+const REVIEW_FILES={
+ [POLICY_MARKER]:'2027-pilot-2-exact-policy-review-a-20261128.json',
+ [POLICY_MARKER_B]:'2027-pilot-2-exact-policy-review-b-20261128.json'
+} as const;
+export function selectedPolicyReviewFile(message:string){
+ const markers=message.split(/\r?\n/).filter(x=>x.includes('VOTEPREDICT_2027_PRESEASON_EXACT_POLICY_REVIEW'));
+ if(markers.length!==1||!Object.hasOwn(REVIEW_FILES,markers[0]))throw Error('policy_review_marker');
+ return REVIEW_FILES[markers[0] as keyof typeof REVIEW_FILES];
+}
+export function policyReviewFiles(){return Object.values(REVIEW_FILES);}

@@ -1,23 +1,23 @@
 import {readFileSync} from 'node:fs';
 import {Pool} from 'pg';
-import {policyReviewManifest,bindPolicyReview,POLICY_MARKER,POLICY_PRIOR_TYPE,POLICY_VALIDATION_TYPE} from '../src/operations/2027-preseason-exact-policy-review.js';
+import {policyReviewManifest,bindPolicyReview,selectedPolicyReviewFile,policyReviewFiles,POLICY_PRIOR_TYPE,POLICY_VALIDATION_TYPE} from '../src/operations/2027-preseason-exact-policy-review.js';
 import {PRESEASON_RECEIPT_TYPE,PRESEASON_EVENT_TYPE} from '../src/operations/2027-preseason-evidence-archive.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {ARCHIVE_PROJECT,ARCHIVE_OWNER,ARCHIVE_ROLE,assertArchiveConnection,withRestrictedArchiveTransaction} from '../src/operations/2027-preseason-existing-neon-archive.js';
 import {storeBlob} from '../src/operations/2027-daily-collection.js';
 const read=(n:string)=>readFileSync('docs/evaluation/source-proof/'+n,'utf8');
-const filename='2027-pilot-2-exact-policy-review-a-20261128.json';
-const {m,observations}=policyReviewManifest(read(filename),read('2027-preseason-roster-20261126.json'),JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json')));
+const plan=(filename:string)=>policyReviewManifest(read(filename),read('2027-preseason-roster-20261126.json'),JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json')));
 let stage='approval';
 async function main(){
- if(process.argv[2]==='--plan'&&process.argv.length===3){console.log(JSON.stringify({records:m.records.length,observations,newSourceDownloads:0,newObservations:0}));return;}
+ if(process.argv[2]==='--plan'&&process.argv.length===3){for(const filename of policyReviewFiles()){const {m,observations}=plan(filename);console.log(JSON.stringify({filename,records:m.records.length,observations,newSourceDownloads:0,newObservations:0}));}return;}
  if(process.argv[2]!=='--archive'||process.argv.length!==3)throw Error('policy_mode');
  const e=process.env,event=JSON.parse(readFileSync(e.GITHUB_EVENT_PATH!,'utf8'));
  if(e.VERCEL||e.GITHUB_REPOSITORY!=='killjoy00/votepredict'||event.repository?.full_name!==e.GITHUB_REPOSITORY||event.repository?.default_branch!=='main'||
  e.GITHUB_REF!=='refs/heads/main'||e.GITHUB_EVENT_NAME!=='push'||e.GITHUB_RUN_ATTEMPT!=='1'||!(/^\d{1,20}$/.test(e.GITHUB_RUN_ID??''))||
  e.GITHUB_WORKFLOW_REF!=='killjoy00/votepredict/.github/workflows/2027-preseason-exact-policy-review.yml@refs/heads/main'||
  e.POLICY_REVIEW_CI_VERIFIED!=='true'||e.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT||event.after!==e.GITHUB_SHA||event.head_commit?.id!==e.GITHUB_SHA||
- event.forced===true||event.deleted===true||event.head_commit?.message?.split(/\r?\n/).filter((s:string)=>s===POLICY_MARKER).length!==1)throw Error('policy_approval');
+ event.forced===true||event.deleted===true)throw Error('policy_approval');
+ const {m,observations}=plan(selectedPolicyReviewFile(event.head_commit?.message??''));
  stage='exact_main';
  const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+e.GITHUB_TOKEN,Accept:'application/vnd.github+json'},redirect:'error',signal:AbortSignal.timeout(15000)});
  if(!current.ok||(await current.json()).object?.sha!==e.GITHUB_SHA)throw Error('policy_main');
