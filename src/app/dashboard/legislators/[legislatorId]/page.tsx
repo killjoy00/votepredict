@@ -87,7 +87,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
           <p className={styles.heroMeta}>
             {member
               ? `${member.title} · ${member.chamberName} · District ${member.district}`
-              : 'Historical Minnesota legislator'}
+              : 'Minnesota legislator · non-current stored membership'}
           </p>
           <div className={styles.heroBadges}>
             {member ? <span className={styles.badge}>{member.party}</span> : null}
