@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "2027-preseason-policy-source-dispositions-v1",
+  "session": "2027-2028",
+  "sourceRunId": "46153502912:1",
+  "reviewedOn": "2026-11-28",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "records": [
+    {
+      "lrlId": "15393",
+      "seat": "house:14B",
+      "memberName": "Zachary Dorholt",
+      "sourceUrl": "https://www.zacharydorholt.com/",
+      "observedAt": "2026-11-28T14:15:37.438Z",
+      "sourceBodyBytes": 368227,
+      "sourceReceiptSha256": "641f6ae1affdcdb0981896f09b6d288c064b2c0e3caae3055378fa56097aea35",
+      "sourceBodySha256": "0c9e34b26ff6efbc5064d47a6281dcadc2aaf8a62848aa59b0807b00bd6b8c78",
+      "priorReviewSha256s": [
+        "62aa59c622838333aa5bc4a85d955da49d30dedc3034bd8860cfde392c2ff867",
+        "2e3ed2ba87f23c51c6e755161ec738276f7ce6eb0fa73020e2801240fc0d2a98"
+      ],
+      "reviewOutcome": "general_or_overlapping_priorities",
+      "reason": "Priorities section lists broad affordability, healthcare, school, environmental and public-safety goals; no new specific policy mechanism extracted; more detailed issue and science reviews already exist.",
+      "rawBodyRetained": true,
+      "newPolicyObservationCount": 0,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "repositoryCheckpointOnly": true
+    },
+    {
+      "lrlId": "15659",
+      "seat": "house:10A",
+      "memberName": "Mark Striemer",
+      "sourceUrl": "https://www.striemerforhouse.com/",
+      "observedAt": "2026-11-28T14:15:38.589Z",
+      "sourceBodyBytes": 21057,
+      "sourceReceiptSha256": "c75200aff84ed20a9aa07627ae8fbf1dd6a1fc2112c979623fe9d11ca24ab85b",
+      "sourceBodySha256": "d4bb7ca29f232ee009f4eed8efa1cddae1e3228791bb54926b0dfa675a09892a",
+      "priorReviewSha256s": [
+        "ce9fb92df238b4a991ae1b9cce805f33639ccb9330b55055a3e0c35ce8cfc4f3"
+      ],
+      "reviewOutcome": "general_or_overlapping_priorities",
+      "reason": "Three Pillars section contains broad fraud, accountability and constitutional-rights goals, including removal of officials described as violating their oath, without a defined legislative process or concrete mechanism; do not infer a particular removal law.",
+      "rawBodyRetained": true,
+      "newPolicyObservationCount": 0,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "repositoryCheckpointOnly": true
+    },
+    {
+      "lrlId": "15667",
+      "seat": "house:20B",
+      "memberName": "Sara Bertschinger",
+      "sourceUrl": "https://bertschingerforhouse.com/",
+      "observedAt": "2026-11-28T14:15:44.673Z",
+      "sourceBodyBytes": 71405,
+      "sourceReceiptSha256": "2e313ac8a951ff3c90f8ae3a815c7dfd580fab65622f800121a70d4e0ef9ab86",
+      "sourceBodySha256": "dc16ad7ebe19bf54d6562fefe19667674b56131cd4a1e00da98294544049f156",
+      "priorReviewSha256s": [
+        "65eb824c4aed11f4f52af7da2ba5b33c0e6ceaf7d8931517710c5c0e420a526f"
+      ],
+      "reviewOutcome": "general_or_overlapping_priorities",
+      "reason": "Meet section lists farms, businesses, education and accountability as broad priorities; no new specific mechanism. Separate missing Ballotpedia original remains a hold, not resolved by this homepage.",
+      "rawBodyRetained": true,
+      "newPolicyObservationCount": 0,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "repositoryCheckpointOnly": true
+    },
+    {
+      "lrlId": "15673",
+      "seat": "house:34A",
+      "memberName": "Jason Heaser",
+      "sourceUrl": "https://www.heaserforhouse.com/",
+      "observedAt": "2026-11-28T14:15:46.065Z",
+      "sourceBodyBytes": 1065635,
+      "sourceReceiptSha256": "7fcb722affcfec42ee784c776c1cbe52c19197f13b0deb360989093084fcc624",
+      "sourceBodySha256": "dc0e02dbc2b54a8e3c3225949badbfc78f4515c31eb228ca92fb615717475eeb",
+      "priorReviewSha256s": [
+        "52a00b6a0a83c4954341535ec2dae050911ed306dbf10967217662c515c1f576",
+        "b6f9bf3f639bef1f7b17f76b79568dcd7f55f3b422d62371f1349cb3876a1839"
+      ],
+      "reviewOutcome": "general_or_overlapping_priorities",
+      "reason": "Meet section reiterates general public safety, education funding and income protection, without a distinct new mechanism beyond existing platform observations.",
+      "rawBodyRetained": true,
+      "newPolicyObservationCount": 0,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "repositoryCheckpointOnly": true
+    },
+    {
+      "lrlId": "15524",
+      "seat": "house:55B",
+      "memberName": "Hunter Cantrell",
+      "sourceUrl": "https://www.huntercantrell.com/",
+      "observedAt": "2026-11-28T14:15:37.783Z",
+      "sourceBodyBytes": 1015273,
+      "sourceReceiptSha256": "f62c0860be25eb163e6c318c65acee542ddf481dcf0a74edb0fa655f7d1aea7e",
+      "sourceBodySha256": "58c8527863e88a4186d62126ff7e9fd5b121e5fe8af246d6fee704bb45774d25",
+      "priorReviewSha256s": [
+        "c5e67a43563ef90cccba8585c0f7792e41a75188250b6f410514d2d95f1e79d2"
+      ],
+      "reviewOutcome": "no_substantive_policy_text",
+      "reason": "Extracted visible homepage text consists of navigation and campaign signup; no policy statement attributed. No inference from links or images.",
+      "rawBodyRetained": true,
+      "newPolicyObservationCount": 0,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "repositoryCheckpointOnly": true
+    },
+    {
+      "lrlId": "15661",
+      "seat": "house:13A",
+      "memberName": "Tanja Goering",
+      "sourceUrl": "https://tanjagoeringformn.com/",
+      "observedAt": "2026-11-28T14:15:40.747Z",
+      "sourceBodyBytes": 130199,
+      "sourceReceiptSha256": "a7e9585ca1cb6f40d9f12a1e9b81e5a510897974cd319b26341c4cd72004a15b",
+      "sourceBodySha256": "734ac74e6174459173bf5b5a974457b7d5088f88cc1a9e709336825e0b41f2b2",
+      "priorReviewSha256s": [
+        "67a330eefe8409220c50bd61f62ed3bda45363a8f1026aaee386a9327b3fc874"
+      ],
+      "reviewOutcome": "no_substantive_policy_text",
+      "reason": "Generic campaign slogan, broad family/business priorities, fundraising and contact form; no distinct policy mechanism.",
+      "rawBodyRetained": true,
+      "newPolicyObservationCount": 0,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "repositoryCheckpointOnly": true
+    },
+    {
+      "lrlId": "15663",
+      "seat": "house:14A",
+      "memberName": "Abdi Daisane",
+      "sourceUrl": "https://www.daisaneformn.com/",
+      "observedAt": "2026-11-28T14:15:41.097Z",
+      "sourceBodyBytes": 1473589,
+      "sourceReceiptSha256": "1864986ee376cf83e6764ccade8065f4d420fbea3209c08f71a07a9518c9c5a9",
+      "sourceBodySha256": "09b3b86fdfb873e3300f389a610e7cfd1c559bea76731ac4c1273339fbbdf3e9",
+      "priorReviewSha256s": [
+        "558b412eb230828da53ce55acc0b0d53565eb3ba2d60670217885c9475c8a55c"
+      ],
+      "reviewOutcome": "no_substantive_policy_text",
+      "reason": "Visible content concerns candidacy, endorsements and broad representation; no specific policy proposal. Endorsement is not a policy position.",
+      "rawBodyRetained": true,
+      "newPolicyObservationCount": 0,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "repositoryCheckpointOnly": true
+    },
+    {
+      "lrlId": "15666",
+      "seat": "house:18A",
+      "memberName": "Leah Hanson",
+      "sourceUrl": "https://www.leahhansonforhouse.com/",
+      "observedAt": "2026-11-28T14:15:43.756Z",
+      "sourceBodyBytes": 405865,
+      "sourceReceiptSha256": "4fe0ccf47f75acab9b634639b0938fb0e63b2f687b7b7a3f8346b08d865838b1",
+      "sourceBodySha256": "b4b5b0c8a8f7c4058cdfd89298fb81fb0e17f926b6430847d30dd83a1a647e81",
+      "priorReviewSha256s": [
+        "8a2af41998249dea7a0d31698a0080d5ef5510cc1dea665c5b725744c10e1699",
+        "b95165360077037a31dc32569231fee2591cd95b8f4ceca0a223af30d5b8dd55"
+      ],
+      "reviewOutcome": "no_substantive_policy_text",
+      "reason": "Biography, general community-centered message and links to separate issues page; no new concrete policy proposal.",
+      "rawBodyRetained": true,
+      "newPolicyObservationCount": 0,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "repositoryCheckpointOnly": true
+    },
+    {
+      "lrlId": "15671",
+      "seat": "house:30B",
+      "memberName": "Chad Westberg",
+      "sourceUrl": "https://www.chadwestbergformn.com/",
+      "observedAt": "2026-11-28T14:15:45.663Z",
+      "sourceBodyBytes": 371256,
+      "sourceReceiptSha256": "1c172cbefd685c514eacb6f77c6c4be60afb9c0ac62fec720eb09f36f0abd9a3",
+      "sourceBodySha256": "9854e03bbf487ab42104b9b77d7951327a964ea34a454bae3b49e4e25570ef4f",
+      "priorReviewSha256s": [
+        "7fc90b81d37154ff1e1eb318ba72f8bbfb9cc5fcd8fcc399031005e16b56ca5c"
+      ],
+      "reviewOutcome": "no_substantive_policy_text",
+      "reason": "Visible homepage identifies candidacy, district and campaign updates link; no substantive policy proposal.",
+      "rawBodyRetained": true,
+      "newPolicyObservationCount": 0,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "repositoryCheckpointOnly": true
+    }
+  ],
+  "summary": {
+    "reviewedSources": 9,
+    "newObservations": 0,
+    "generalOrOverlapping": 4,
+    "noSubstantivePolicyText": 5
+  }
+}

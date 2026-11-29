@@ -10,7 +10,7 @@ const flags=(j:any)=>j.session==='2027-2028'&&j.rosterSha256===FINANCE_ROSTER_SH
 export function supplementManifest(raw:string,rosterRaw:string,pilot:Parameters<typeof financeRoster>[1]){
  const m=JSON.parse(raw),roster=financeRoster(rosterRaw,pilot);
  if(m.schemaVersion!=='2027-preseason-policy-supplement-manifest-v1'||m.session!=='2027-2028'||m.rosterSha256!==FINANCE_ROSTER_SHA||
-   m.batch!=='2026-11-28-pilot-2-new-policy-supplement-a'||m.sourceRunId!=='46153502912:1'||m.reviewedOn!=='2026-11-28'||
+   !['2026-11-28-pilot-2-new-policy-supplement-a','2026-11-28-pilot-2-new-policy-supplement-b'].includes(m.batch)||m.sourceRunId!=='46153502912:1'||m.reviewedOn!=='2026-11-28'||
    !Array.isArray(m.records)||m.records.length<1||m.records.length>29)throw Error('supplement_scope');
  const members=new Set(),receipts=new Set();let observations=0,bytes=0;
  for(const r of m.records){
@@ -56,4 +56,36 @@ export function bindSupplement(m:any,r:any,receiptBody:Buffer,originalBody:Buffe
   sourceReceiptSha256:r.sourceReceiptSha256,sourceBodySha256:r.sourceBodySha256,sourceBodyBytes:r.sourceBodyBytes,sourceClaimedDate:null,priorObservationReviewSha256s:r.priorReviewSha256s,
   statements,reviewNotes:r.reviewNotes,reviewOutcome:'candidate_attributed_positions_reviewed',observedThrough:'manual_semantic_review_of_exact_hash_verified_stored_html',
   exactRawBodyMatchingReviewProved:true,rawBodyRetained:true,availableBeforeObservationProved:false,reviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
+}
+
+export const SUPPLEMENT_MARKER_B='VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT_B_20261128';
+const SUPPLEMENT_FILES={
+ [SUPPLEMENT_MARKER]:{filename:'2027-pilot-2-new-policy-supplement-a-20261128.json',batch:'2026-11-28-pilot-2-new-policy-supplement-a'},
+ [SUPPLEMENT_MARKER_B]:{filename:'2027-pilot-2-new-policy-supplement-b-20261128.json',batch:'2026-11-28-pilot-2-new-policy-supplement-b'}
+} as const;
+export function selectedSupplementFile(message:string){
+ const markers=message.split(/\r?\n/).filter(x=>x.includes('VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT'));
+ if(markers.length!==1||!Object.hasOwn(SUPPLEMENT_FILES,markers[0]))throw Error('supplement_marker');
+ return SUPPLEMENT_FILES[markers[0] as keyof typeof SUPPLEMENT_FILES];
+}
+export function supplementFiles(){return Object.values(SUPPLEMENT_FILES);}
+export function validateHomepageDispositions(raw:string,rosterRaw:string,pilot:Parameters<typeof financeRoster>[1]){
+ const m=JSON.parse(raw),roster=financeRoster(rosterRaw,pilot);
+ if(m.schemaVersion!=='2027-preseason-policy-source-dispositions-v1'||m.session!=='2027-2028'||m.rosterSha256!==FINANCE_ROSTER_SHA||
+   m.sourceRunId!=='46153502912:1'||m.reviewedOn!=='2026-11-28'||!Array.isArray(m.records)||m.records.length!==9)throw Error('disposition_manifest');
+ const seen=new Set();let general=0,sparse=0;
+ for(const r of m.records){
+  const p=roster.find(x=>x.lrlId===r.lrlId&&x.seat===r.seat&&x.name===r.memberName&&x.cohort==='incoming'),u=new URL(r.sourceUrl);
+  if(!p||seen.has(r.sourceReceiptSha256)||u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.port||
+    !isSha(r.sourceReceiptSha256)||!isSha(r.sourceBodySha256)||!Number.isSafeInteger(r.sourceBodyBytes)||r.sourceBodyBytes<1||r.sourceBodyBytes>2*1024*1024||
+    !Number.isFinite(Date.parse(r.observedAt))||r.observedAt.slice(0,10)>m.reviewedOn||!text(r.reason,1200)||
+    !Array.isArray(r.priorReviewSha256s)||r.priorReviewSha256s.length<1||r.priorReviewSha256s.some((s:unknown)=>!isSha(s))||
+    r.rawBodyRetained!==true||r.newPolicyObservationCount!==0||r.canonicalWriteAllowed!==false||r.servingEligible!==false||r.modelWeight!==0||r.repositoryCheckpointOnly!==true)throw Error('disposition_record');
+  seen.add(r.sourceReceiptSha256);
+  if(r.reviewOutcome==='general_or_overlapping_priorities')general++;
+  else if(r.reviewOutcome==='no_substantive_policy_text')sparse++;
+  else throw Error('disposition_outcome');
+ }
+ if(general!==4||sparse!==5||m.summary?.reviewedSources!==9||m.summary?.newObservations!==0||m.summary?.generalOrOverlapping!==general||m.summary?.noSubstantivePolicyText!==sparse)throw Error('disposition_count');
+ return m;
 }
