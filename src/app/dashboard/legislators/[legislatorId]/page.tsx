@@ -136,6 +136,15 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
         <Link href={`/dashboard/legislators/${legislatorId}/votes`} className={styles.recordEntryLink}>Explore voting history →</Link>
       </section>
 
+      <section className={styles.recordEntry} aria-label="Legislative activity dossier">
+        <div>
+          <span className={styles.kicker}>Legislative activity</span>
+          <h2>Authorship, sponsorship &amp; committee records</h2>
+          <p>Explore linked bills, recorded source-chamber passage, author changes, and source observations of Senate committee and leadership roles.</p>
+        </div>
+        <Link href={`/dashboard/legislators/${legislatorId}/activity`} className={styles.recordEntryLink}>Explore legislative activity →</Link>
+      </section>
+
       {gambling ? (
         <Link href={`/dashboard/legislators/${legislatorId}/gambling`} className={gamblingStyles.card}>
           <div className={gamblingStyles.heading}>
