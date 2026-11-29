@@ -6,6 +6,7 @@ on:
       - 'src/evidence/2027-current-cfb-finance.ts'
       - 'scripts/run-2027-current-cfb-finance.ts'
       - 'tests/2027-current-cfb-finance.test.ts'
+      - 'docs/evaluation/2027-current-cfb-finance.md'
   push:
     branches: [main]
     paths:
@@ -13,6 +14,7 @@ on:
       - 'src/evidence/2027-current-cfb-finance.ts'
       - 'scripts/run-2027-current-cfb-finance.ts'
       - 'tests/2027-current-cfb-finance.test.ts'
+      - 'docs/evaluation/2027-current-cfb-finance.md'
 permissions:
   contents: read
   actions: read
