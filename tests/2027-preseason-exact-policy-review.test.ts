@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {policyReviewManifest,bindPolicyReview,digest} from '../src/operations/2027-preseason-exact-policy-review.js';
+import {policyReviewManifest,bindPolicyReview,digest,selectedPolicyReviewFile,POLICY_MARKER,POLICY_MARKER_B} from '../src/operations/2027-preseason-exact-policy-review.js';
 const root='docs/evaluation/source-proof/';
 const roster=readFileSync(root+'2027-preseason-roster-20261126.json','utf8'),pilot=JSON.parse(readFileSync(root+'2027-incoming-evidence-pilot-20261126-part1.json','utf8'));
 const raw=readFileSync(root+'2027-pilot-2-exact-policy-review-a-20261128.json','utf8');
@@ -24,4 +24,15 @@ test('exact source hashes, statement order and non-serving flags enforced',()=>{
  assert.throws(()=>bindPolicyReview(m,r,receipt,prior,Buffer.from('different')));
  const bad=Buffer.from(JSON.stringify({...s,servingEligible:true}));assert.throws(()=>bindPolicyReview(m,{...r,sourceReceiptSha256:digest(bad)},bad,prior,source));
  const badPrior=Buffer.from(JSON.stringify({...p,statements:[{...p.statements[0],topic:'wrong'},...p.statements.slice(1)]}));assert.throws(()=>bindPolicyReview(m,{...r,priorReviewSha256:digest(badPrior)},receipt,badPrior,source));
+});
+
+test('second reviewed batch has two records, ten observations, and explicitly selected marker',()=>{
+ const {m,observations}=policyReviewManifest(readFileSync(root+selectedPolicyReviewFile(POLICY_MARKER_B),'utf8'),roster,pilot);
+ assert.equal(m.records.length,2);assert.equal(observations,10);
+ assert.equal(m.records.flatMap((r:any)=>r.validations).filter((v:any)=>v.status==='supported_with_clarification').length,1);
+ assert.equal(selectedPolicyReviewFile(POLICY_MARKER),'2027-pilot-2-exact-policy-review-a-20261128.json');
+ assert.throws(()=>selectedPolicyReviewFile('ordinary commit'));
+ assert.throws(()=>selectedPolicyReviewFile(POLICY_MARKER+'\n'+POLICY_MARKER_B));
+ assert.throws(()=>selectedPolicyReviewFile(POLICY_MARKER_B+'\n'+POLICY_MARKER_B));
+ assert.throws(()=>selectedPolicyReviewFile(POLICY_MARKER_B+' extra'));
 });

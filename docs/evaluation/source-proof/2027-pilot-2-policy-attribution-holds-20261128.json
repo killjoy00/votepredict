@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "2027-preseason-policy-attribution-holds-v1",
+  "session": "2027-2028",
+  "sourceRunId": "46153502912:1",
+  "reviewedOn": "2026-11-28",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "records": [
+    {
+      "lrlId": "15681",
+      "seat": "house:43A",
+      "memberName": "Kyrstin Schuette",
+      "sourceUrl": "https://kyrstinforminnesota.com/priorities",
+      "sourceReceiptSha256": "32e14a68f912986542d215a9a5826d3a5783de16fb87bebe588fe9955a53783e",
+      "sourceBodySha256": "d9a23e34267b5fae9d9556de6702a6cad54f7c72aa05b1dda6becabab0669908",
+      "priorReviewSha256": "ab058dbfe10011279b6e2a7f2e0be4c22f3fcfe2e44c34f87124ffed8aa2f451",
+      "topics": [
+        "housing_supply_renter_protections",
+        "minnesotacare_expansion",
+        "prescription_drug_prices",
+        "affordable_childcare"
+      ],
+      "sourceLocator": "Making Life More Affordable / My commitments",
+      "reason": "Kyrstin campaign brand and district 43A visible; full-name receipt check false. Retain exact candidate-owned identity proof from the home page before admission.",
+      "reviewOutcome": "content_supports_prior_statements_identity_binding_pending",
+      "identityNameMentioned": false,
+      "rawBodyRetained": true,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "productionValidated": false
+    },
+    {
+      "lrlId": "15684",
+      "seat": "house:54B",
+      "memberName": "Natalie Barnes",
+      "sourceUrl": "https://nursenatalieformn.com/election-issues",
+      "sourceReceiptSha256": "d1fa24ba454ccdd280f0dede3757590d4774f79fa47378e80f19a873739f8a92",
+      "sourceBodySha256": "312847136593d03293ac08db33a7b10a71b37691acbfdf361266e3626710c376",
+      "priorReviewSha256": "c99ba30305d63942d4ff471986eb4e80363d71a8c0e83430aff0f2ad2db8837e",
+      "topics": [
+        "voter_identification",
+        "election_rolls_audits"
+      ],
+      "sourceLocator": "Election Issues / Safeguard Every Election and Restore Public Trust",
+      "reason": "First-name campaign brand and sponsor disclaimer visible; full-name receipt check false. Require exact retained campaign home-page or official committee identity binding.",
+      "reviewOutcome": "content_supports_prior_statements_identity_binding_pending",
+      "identityNameMentioned": false,
+      "rawBodyRetained": true,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "productionValidated": false
+    },
+    {
+      "lrlId": "15686",
+      "seat": "house:65B",
+      "memberName": "Sebastian Ellefson",
+      "sourceUrl": "https://www.teamellefson.com/issues",
+      "sourceReceiptSha256": "7324b3e6da759dedb5dfd4b654d88b906ae974a3f42bd8f222cde3150ccc5319",
+      "sourceBodySha256": "d8c35f908205d004b50ca791d6bffd5a66b9edcc904395307602080d783501db",
+      "priorReviewSha256": "315a85a398fc0c63b896e6cd11e3c1c74c12fbe480ece98c17d9750e2280d001",
+      "topics": [
+        "renter_right_to_repair",
+        "minimum_wage",
+        "paid_family_medical_leave",
+        "assault_weapons_high_capacity_magazines_ban",
+        "universal_firearm_background_checks",
+        "renewable_energy_2040",
+        "data_center_construction"
+      ],
+      "sourceLocator": "Provide Safe and Stable Housing; Strengthen Workers' Rights; Reduce Gun Violence; Protect Our Environment",
+      "reason": "First name used in body; Team Ellefson for 65B sponsor disclaimer. Full-name receipt check false. Do not convert separated name tokens into verified full-name match; require separate retained candidate identity binding.",
+      "reviewOutcome": "content_supports_prior_statements_identity_binding_pending",
+      "identityNameMentioned": false,
+      "rawBodyRetained": true,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "productionValidated": false
+    },
+    {
+      "lrlId": "15695",
+      "seat": "senate:49",
+      "memberName": "Krishnan Subrahmanian",
+      "sourceUrl": "https://www.krishforsenate.com/priorities",
+      "sourceReceiptSha256": "18237680b8347385b11a00c36d34048858500e114f6c54273706cf5fdae7973c",
+      "sourceBodySha256": "dbbec003321246dd94506af7b142e89de27751bff4b905f92d8a3ae0b03f38c9",
+      "priorReviewSha256": "29cc75c42cbebe7dd8bb4c74b5665707e5ccaa5d81c3272f67200e08baaf0445",
+      "topics": [
+        "equal_rights_amendment",
+        "immigration_enforcement_sensitive_locations",
+        "public_school_special_education_funding",
+        "ai_guardrails_schools_healthcare",
+        "extreme_risk_protection_orders",
+        "medicaid",
+        "clean_energy_transition"
+      ],
+      "sourceLocator": "Health, safety & democracy; Education & our kids' future; The care economy & working families; Environment & infrastructure",
+      "reason": "SD49 and Krish branding visible. Full-name receipt check false. Require exact retained campaign home-page or official identity/source-origin binding.",
+      "reviewOutcome": "content_supports_prior_statements_identity_binding_pending",
+      "identityNameMentioned": false,
+      "rawBodyRetained": true,
+      "canonicalWriteAllowed": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "productionValidated": false
+    }
+  ],
+  "reviewedStatements": 20,
+  "productionValidatedStatements": 0
+}
