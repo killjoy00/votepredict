@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "2027-preseason-policy-review-manifest-v1",
+  "session": "2027-2028",
+  "batch": "2026-11-29-pilot-3-exact-policy-review-c",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "sourceRunId": "46266927525:1",
+  "reviewedOn": "2026-11-29",
+  "reviewNotes": "Three direct original-homepage reviews and four paired-source attribution reviews. Separately retained, candidate-named homepages with frozen district labels and same-origin links to exact earlier issue pages bind their attribution. Original issue-page name checks remain false. Use the frozen election name for Senate 49. No new observations, votes, independent corroboration or retrospective publication date claim.",
+  "records": [
+    {
+      "lrlId": "15676",
+      "seat": "house:39A",
+      "memberName": "Aaron Klemz",
+      "sourceUrl": "https://www.aaronklemz.com/",
+      "observedAt": "2026-11-29T13:23:35.783Z",
+      "sourceBodyBytes": 30457,
+      "sourceReceiptSha256": "ab866e29e135050099aced6170e8c80ca887571935a59d46b176685badcfbc72",
+      "sourceBodySha256": "2884a4f58206bf26a25500b123a4b2f6c8236126fefd677bb58085af984be1e5",
+      "priorReviewSha256": "f2d20c961b32792926228bd8d1059df44d276346162337f9f5711fb6cef20ee9",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "public_school_funding",
+          "sourceLocator": "The Platform / Thriving Public Schools",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15680",
+      "seat": "house:41B",
+      "memberName": "Jen Fox",
+      "sourceUrl": "https://www.jenfoxforhouse.com/",
+      "observedAt": "2026-11-29T13:23:37.006Z",
+      "sourceBodyBytes": 898696,
+      "sourceReceiptSha256": "2d3b9cbe756fb79b08ad13cb2c5da63384dc48f80ff0f0b14445c323bac1cb93",
+      "sourceBodySha256": "e8ec9ea92210a0cd07b8f0567827c309722cba5b33c528f82e6f2e8f3b464a22",
+      "priorReviewSha256": "4df975ea9d03da14c1ec17ec886b156a4677c313bb430c96d5655db1125c62bc",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "affordable_homeownership",
+          "sourceLocator": "Where Jen Stands / Lowering Costs",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "pfas_nitrate_water_contamination",
+          "sourceLocator": "Where Jen Stands / Clean Water",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "government_fraud_controls",
+          "sourceLocator": "Where Jen Stands / Fighting Fraud",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15681",
+      "seat": "house:43A",
+      "memberName": "Kyrstin Schuette",
+      "sourceUrl": "https://kyrstinforminnesota.com/priorities",
+      "observedAt": "2026-11-28T14:15:28.715Z",
+      "sourceBodyBytes": 192862,
+      "sourceReceiptSha256": "32e14a68f912986542d215a9a5826d3a5783de16fb87bebe588fe9955a53783e",
+      "sourceBodySha256": "d9a23e34267b5fae9d9556de6702a6cad54f7c72aa05b1dda6becabab0669908",
+      "priorReviewSha256": "ab058dbfe10011279b6e2a7f2e0be4c22f3fcfe2e44c34f87124ffed8aa2f451",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "housing_supply_renter_protections",
+          "sourceLocator": "Making Life More Affordable / commitments, housing",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "minnesotacare_expansion",
+          "sourceLocator": "Making Life More Affordable / commitments, healthcare",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "prescription_drug_prices",
+          "sourceLocator": "Making Life More Affordable / commitments, healthcare",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "affordable_childcare",
+          "sourceLocator": "Making Life More Affordable / commitments, childcare",
+          "status": "supported",
+          "clarification": null
+        }
+      ],
+      "homepageAttribution": {
+        "sourceRunId": "46266927525:1",
+        "sourceUrl": "https://kyrstinforminnesota.com/",
+        "observedAt": "2026-11-29T13:23:37.388Z",
+        "sourceReceiptSha256": "dd74a0e8c26312763d541df67a6b180b1ac92d4ea77858a8d9e06ec7372c0ac9",
+        "sourceBodySha256": "bff50d57ce3cfd5ae0f0f4280f82866825a3f314d71b41a960d8e3e8af13bd46",
+        "sourceBodyBytes": 276957,
+        "identityName": "Kyrstin Schuette",
+        "seatLabel": "House District 43A"
+      }
+    },
+    {
+      "lrlId": "15682",
+      "seat": "house:43B",
+      "memberName": "Jess Lewis",
+      "sourceUrl": "https://www.votejesslewis.com/",
+      "observedAt": "2026-11-29T13:23:37.688Z",
+      "sourceBodyBytes": 374334,
+      "sourceReceiptSha256": "516644941cef757e25d4fbdd5791f8b44dc00dc111a53735ae382f73ba98406a",
+      "sourceBodySha256": "2a567b5b6f8158e7bae431c6b4abefcd312b8174b2e7339fb512b81b894c824c",
+      "priorReviewSha256": "e48bed9e4d3aaf48345526116dec02dc1479e9719933a5b1843281cc1ff480fe",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "organized_labor",
+          "sourceLocator": "Hi Neighbor, I'm Jess! / proud union member paragraph",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "climate_action_science_based_policy",
+          "sourceLocator": "Hi Neighbor, I'm Jess! / I am running for State House because our district deserves a representative who will",
+          "status": "supported",
+          "clarification": null
+        }
+      ]
+    },
+    {
+      "lrlId": "15684",
+      "seat": "house:54B",
+      "memberName": "Natalie Barnes",
+      "sourceUrl": "https://nursenatalieformn.com/election-issues",
+      "observedAt": "2026-11-28T14:15:29.525Z",
+      "sourceBodyBytes": 130000,
+      "sourceReceiptSha256": "d1fa24ba454ccdd280f0dede3757590d4774f79fa47378e80f19a873739f8a92",
+      "sourceBodySha256": "312847136593d03293ac08db33a7b10a71b37691acbfdf361266e3626710c376",
+      "priorReviewSha256": "c99ba30305d63942d4ff471986eb4e80363d71a8c0e83430aff0f2ad2db8837e",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "voter_identification",
+          "sourceLocator": "Election Issues / Restore Public Trust",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "election_rolls_audits",
+          "sourceLocator": "Election Issues / Safeguard Every Election",
+          "status": "supported",
+          "clarification": null
+        }
+      ],
+      "homepageAttribution": {
+        "sourceRunId": "46266927525:1",
+        "sourceUrl": "https://nursenatalieformn.com/",
+        "observedAt": "2026-11-29T13:23:38.195Z",
+        "sourceReceiptSha256": "554323e7c5e1eb56f97a3f3ccae83dd980ce383e2ec4d874e745a8bb6ccc89b2",
+        "sourceBodySha256": "664181bc7ebe8921c4dadf5e7e3f23620c104f9188d95035fc4f601996cc34b3",
+        "sourceBodyBytes": 230707,
+        "identityName": "Natalie Barnes",
+        "seatLabel": "MN House 54B"
+      }
+    },
+    {
+      "lrlId": "15686",
+      "seat": "house:65B",
+      "memberName": "Sebastian Ellefson",
+      "sourceUrl": "https://www.teamellefson.com/issues",
+      "observedAt": "2026-11-28T14:15:32.330Z",
+      "sourceBodyBytes": 19695,
+      "sourceReceiptSha256": "7324b3e6da759dedb5dfd4b654d88b906ae974a3f42bd8f222cde3150ccc5319",
+      "sourceBodySha256": "d8c35f908205d004b50ca791d6bffd5a66b9edcc904395307602080d783501db",
+      "priorReviewSha256": "315a85a398fc0c63b896e6cd11e3c1c74c12fbe480ece98c17d9750e2280d001",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "renter_right_to_repair",
+          "sourceLocator": "Provide Safe and Stable Housing / first commitment",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "minimum_wage",
+          "sourceLocator": "Strengthen Workers' Rights / first commitment",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "paid_family_medical_leave",
+          "sourceLocator": "Strengthen Workers' Rights / second commitment",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "assault_weapons_high_capacity_magazines_ban",
+          "sourceLocator": "Reduce Gun Violence / first commitment",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 4,
+          "topic": "universal_firearm_background_checks",
+          "sourceLocator": "Reduce Gun Violence / second commitment",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 5,
+          "topic": "renewable_energy_2040",
+          "sourceLocator": "Protect Our Environment / first commitment",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 6,
+          "topic": "data_center_construction",
+          "sourceLocator": "Protect Our Environment / fourth commitment",
+          "status": "supported",
+          "clarification": null
+        }
+      ],
+      "homepageAttribution": {
+        "sourceRunId": "46266927525:1",
+        "sourceUrl": "https://www.teamellefson.com/",
+        "observedAt": "2026-11-29T13:23:41.352Z",
+        "sourceReceiptSha256": "42616bd448ac8007b7b916a210ee578e5fda4567985c625d4f602c2ed86916c7",
+        "sourceBodySha256": "5c744724014c1aaabb4d3f8e4222fb25968a8b39ba12470a180d8062f19809f0",
+        "sourceBodyBytes": 14217,
+        "identityName": "Sebastian Ellefson",
+        "seatLabel": "MN House 65B"
+      }
+    },
+    {
+      "lrlId": "15695",
+      "seat": "senate:49",
+      "memberName": "Krishnan Subrahmanian",
+      "sourceUrl": "https://www.krishforsenate.com/priorities",
+      "observedAt": "2026-11-28T14:15:34.933Z",
+      "sourceBodyBytes": 177280,
+      "sourceReceiptSha256": "18237680b8347385b11a00c36d34048858500e114f6c54273706cf5fdae7973c",
+      "sourceBodySha256": "dbbec003321246dd94506af7b142e89de27751bff4b905f92d8a3ae0b03f38c9",
+      "priorReviewSha256": "29cc75c42cbebe7dd8bb4c74b5665707e5ccaa5d81c3272f67200e08baaf0445",
+      "validations": [
+        {
+          "statementIndex": 0,
+          "topic": "equal_rights_amendment",
+          "sourceLocator": "Health, safety & democracy / Defend reproductive freedom & healthcare",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 1,
+          "topic": "immigration_enforcement_sensitive_locations",
+          "sourceLocator": "Health, safety & democracy / Protect Minnesotans from federal overreach",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 2,
+          "topic": "public_school_special_education_funding",
+          "sourceLocator": "Education & our kids' future / Strengthen public education",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 3,
+          "topic": "ai_guardrails_schools_healthcare",
+          "sourceLocator": "Education & our kids' future / Protect kids from technology harms",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 4,
+          "topic": "extreme_risk_protection_orders",
+          "sourceLocator": "Education & our kids' future / Address gun violence as a public health crisis",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 5,
+          "topic": "medicaid",
+          "sourceLocator": "The care economy & working families / Preserve Medicaid",
+          "status": "supported",
+          "clarification": null
+        },
+        {
+          "statementIndex": 6,
+          "topic": "clean_energy_transition",
+          "sourceLocator": "Environment & infrastructure / Protect our environment",
+          "status": "supported",
+          "clarification": null
+        }
+      ],
+      "homepageAttribution": {
+        "sourceRunId": "46266927525:1",
+        "sourceUrl": "https://www.krishforsenate.com/",
+        "observedAt": "2026-11-29T13:23:46.760Z",
+        "sourceReceiptSha256": "30b8379a39b1b6b4c0efd0baa8c3b948f1cee2da43bfbea988dfbaeb0bbdb532",
+        "sourceBodySha256": "01f040345d8b2b247cc6781e614854b0f2bbd36819f5ea1770f13cc58edf6160",
+        "sourceBodyBytes": 1097370,
+        "identityName": "Krish Subrahmanian",
+        "seatLabel": "Senate District 49"
+      }
+    }
+  ]
+}
