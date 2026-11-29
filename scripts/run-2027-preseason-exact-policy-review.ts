@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {Pool} from 'pg';
-import {policyReviewManifest,bindPolicyReview,selectedPolicyReviewFile,policyReviewFiles,POLICY_PRIOR_TYPE,POLICY_VALIDATION_TYPE} from '../src/operations/2027-preseason-exact-policy-review.js';
+import {policyReviewManifest,bindPolicyReview,bindHomepageAttributedPolicyReview,POLICY_BATCH_C,POLICY_PILOT2_RUN,POLICY_PILOT3_RUN,selectedPolicyReviewFile,policyReviewFiles,POLICY_PRIOR_TYPE,POLICY_VALIDATION_TYPE} from '../src/operations/2027-preseason-exact-policy-review.js';
 import {PRESEASON_RECEIPT_TYPE,PRESEASON_EVENT_TYPE} from '../src/operations/2027-preseason-evidence-archive.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {ARCHIVE_PROJECT,ARCHIVE_OWNER,ARCHIVE_ROLE,assertArchiveConnection,withRestrictedArchiveTransaction} from '../src/operations/2027-preseason-existing-neon-archive.js';
@@ -27,8 +27,18 @@ async function main(){
  try{
    const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
      stage='ledger';
-     const events=(await client.query<{valid:boolean;summary:any}>("SELECT encode(sha256(body),'hex')=sha256 AS valid,convert_from(body,'UTF8')::jsonb->'summary' AS summary FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 AND convert_from(body,'UTF8')::jsonb->>'state'='completed' LIMIT 2",[PRESEASON_EVENT_TYPE,m.sourceRunId])).rows;
-     if(events.length!==1||!events[0].valid||events[0].summary?.rawBodiesRetained<m.records.length||events[0].summary?.servingEvidenceCreated!==0)throw Error('policy_ledger');
+     const isC=m.batch===POLICY_BATCH_C;
+     const runs=isC?[POLICY_PILOT2_RUN,POLICY_PILOT3_RUN]:[m.sourceRunId];
+     for(const run of runs){
+       const partial=isC&&run===POLICY_PILOT3_RUN;
+       const events=(await client.query<{valid:boolean;summary:any;batch:string}>("SELECT encode(sha256(body),'hex')=sha256 AS valid,convert_from(body,'UTF8')::jsonb->'summary' AS summary,convert_from(body,'UTF8')::jsonb->>'batch' AS batch FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 AND convert_from(body,'UTF8')::jsonb->>'state'=$3 LIMIT 2",[PRESEASON_EVENT_TYPE,run,partial?'partial_failure':'completed'])).rows;
+       if(events.length!==1||!events[0].valid||events[0].summary?.rawBodiesRetained<m.records.length||events[0].summary?.servingEvidenceCreated!==0)throw Error('policy_ledger');
+       if(isC){
+         const expected=partial?28:29,ev=events[0];
+         const start=(await client.query<{n:number;valid:number}>("SELECT count(*)::int AS n,count(*) FILTER(WHERE encode(sha256(body),'hex')=sha256)::int AS valid FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 AND convert_from(body,'UTF8')::jsonb->>'state'='started'",[PRESEASON_EVENT_TYPE,run])).rows[0];
+         if(start?.n!==1||start?.valid!==1||ev.batch!==(partial?'pilot-3':'pilot-2')||ev.summary?.targets!==29||ev.summary?.attempted!==29||ev.summary?.rawBodiesRetained!==expected||ev.summary?.failed!==(partial?1:0))throw Error('policy_c_ledger');
+       }
+     }
      const ids=m.records.map((r:any)=>r.priorReviewSha256);
      const dup=(await client.query<{n:number}>("SELECT count(*)::int AS n FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'priorReviewSha256'=ANY($2::text[])",[POLICY_VALIDATION_TYPE,ids])).rows[0]?.n;
      if(dup!==0)throw Error('policy_already_reviewed');
@@ -40,7 +50,9 @@ async function main(){
      let written=0,validated=0;
      for(const r of m.records){
        stage='exact_source_binding';
-       const record=bindPolicyReview(m,r,await load(r.sourceReceiptSha256,PRESEASON_RECEIPT_TYPE),await load(r.priorReviewSha256,POLICY_PRIOR_TYPE),await load(r.sourceBodySha256,'application/octet-stream'));
+       const receipt=await load(r.sourceReceiptSha256,PRESEASON_RECEIPT_TYPE),prior=await load(r.priorReviewSha256,POLICY_PRIOR_TYPE),source=await load(r.sourceBodySha256,'application/octet-stream');
+       const h=r.homepageAttribution;
+       const record=h?bindHomepageAttributedPolicyReview(m,r,receipt,prior,source,await load(h.sourceReceiptSha256,PRESEASON_RECEIPT_TYPE),await load(h.sourceBodySha256,'application/octet-stream')):bindPolicyReview(m,r,receipt,prior,source);
        stage='append';
        await storeBlob(client,Buffer.from(JSON.stringify(record)),POLICY_VALIDATION_TYPE,true);
        written++;validated+=record.validations.length;
