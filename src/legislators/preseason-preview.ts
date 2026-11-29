@@ -54,7 +54,7 @@ export type ArchiveRow={sha256:string;media_type:string;value:unknown;original_p
 // bodies stay in the archive. The existing table has a hash/body CHECK and
 // append-only trigger. No query interprets unreviewed website content as policy.
 export const PREVIEW_ARCHIVE_SQL=`
-  WITH matching AS (
+  WITH matching AS MATERIALIZED (
     SELECT sha256, media_type, convert_from(body,'UTF8')::jsonb AS value
       FROM evidence_content_blobs
      WHERE media_type=ANY($2::text[]) AND octet_length(body)<=131072
@@ -65,7 +65,7 @@ export const PREVIEW_ARCHIVE_SQL=`
          COALESCE(original.sha256 IS NOT NULL AND
            octet_length(original.body)::text=COALESCE(s.value->>'sourceBodyBytes',s.value#>>'{sourceReceipt,bodyBytes}')
            AND (CASE WHEN s.media_type=$5 THEN original.media_type='application/pdf'
-                ELSE original.media_type LIKE 'text/html%' END),false) AS original_present,
+                ELSE (original.media_type='application/octet-stream' OR original.media_type LIKE 'text/html%') END),false) AS original_present,
          CASE WHEN receipt.media_type=$3 AND octet_length(receipt.body)<=131072
            THEN convert_from(receipt.body,'UTF8')::jsonb END AS receipt_value,
          CASE WHEN prior.media_type=$4 AND octet_length(prior.body)<=131072
@@ -125,7 +125,7 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
     }
     const receipt=obj(row.receipt_value),source=web(v.sourceUrl),observedAt=date(v.observedAt),reviewedOn=date(v.reviewedOn),bodySha=v.sourceBodySha256;
     if(!isIncoming(member)||v.memberName!==member.name||v.exactRawBodyMatchingReviewProved!==true||!source||!observedAt||!reviewedOn||!sha(bodySha)||
-       !receipt||!bound(receipt,member)||receipt.schemaVersion!=='2027-preseason-source-review-v1'||receipt.rawBodyRetained!==true||
+       !sha(v.sourceReceiptSha256)||!integer(v.sourceBodyBytes)||!receipt||!bound(receipt,member)||receipt.schemaVersion!=='2027-preseason-source-review-v1'||receipt.rawBodyRetained!==true||
        receipt.identityNameMentioned!==true||receipt.sourceKind!=='candidate_campaign_page'||receipt.sourceUrl!==v.sourceUrl||
        receipt.bodySha256!==bodySha||receipt.bodyBytes!==v.sourceBodyBytes||receipt.observedAt!==v.observedAt){held++;continue;}
     const exact=row.media_type===TYPES.validation&&v.schemaVersion==='2027-preseason-exact-policy-validation-v1';

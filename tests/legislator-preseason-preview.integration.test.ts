@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { Pool } from 'pg';
+import { ROSTER_SHA,TYPES,previewRoster,isIncoming,PREVIEW_ARCHIVE_SQL,archiveParams,reviewPreviewArchive,type ArchiveRow } from '../src/legislators/preseason-preview.js';
+
+const url=process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL;
+test('preseason archive SQL reads only pinned member metadata, supports actual octet-stream storage, requires retained original',{skip:!url},async()=>{
+  if(!['localhost','127.0.0.1'].includes(new URL(url!).hostname))throw Error('Requires disposable local PostgreSQL');
+  const pool=new Pool({connectionString:url,max:1});
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    const member=previewRoster().find(isIncoming)!;
+    const other=previewRoster().find(m=>m.lrlId!==member.lrlId)!;
+    const base={session:'2027-2028',rosterSha256:ROSTER_SHA,rosterStatus:'projected_not_activation_verified',lrlId:member.lrlId,seat:member.seat,memberName:member.name,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,reviewRequired:true,rawBodyRetained:true};
+    const digest=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
+    async function store(body:Buffer,media:string){
+      const sha=digest(body);
+      await client.query('INSERT INTO evidence_content_blobs(sha256,body,media_type) VALUES($1,$2,$3)',[sha,body,media]);
+      return sha;
+    }
+    async function json(value:unknown,media:string){return store(Buffer.from(JSON.stringify(value)),media);}
+    const raw=Buffer.from('<html><body>Synthetic test original '+process.pid+' '+Date.now()+'</body></html>');
+    const bodySha=await store(raw,'application/octet-stream');
+    // Binary unrelated rows must not be decoded as review JSON.
+    await store(Buffer.from([255,254,0,128,123,17,48,2]),'application/octet-stream');
+    const source='https://example.org/policy';
+    const observed='2026-11-28T12:00:00Z';
+    const receipt=await json({...base,schemaVersion:'2027-preseason-source-review-v1',sourceKind:'candidate_campaign_page',identityNameMentioned:true,sourceUrl:source,bodySha256:bodySha,bodyBytes:raw.length,observedAt:observed},TYPES.receipt);
+    const supplement={...base,schemaVersion:'2027-preseason-archived-policy-review-v1',sourceUrl:source,sourceReceiptSha256:receipt,sourceBodySha256:bodySha,sourceBodyBytes:raw.length,observedAt:observed,reviewedOn:'2026-11-28',exactRawBodyMatchingReviewProved:true,statements:[{topic:'education',direction:'supports_grants',paraphrase:'Support school grants.',sourceLocator:'Education',billId:null,voteChoice:null,representation:'reviewer_paraphrase_of_candidate_position'}]};
+    const good=await json(supplement,TYPES.supplement);
+    await json({...supplement,lrlId:other.lrlId,seat:other.seat,memberName:other.name},TYPES.supplement);
+    await json({...supplement,sourceBodySha256:'f'.repeat(64)},TYPES.supplement);
+    await json({...supplement,sourceBodyBytes:raw.length+1},TYPES.supplement);
+    const rows=(await client.query<ArchiveRow>(PREVIEW_ARCHIVE_SQL,archiveParams(member.lrlId))).rows;
+    assert.equal(rows.length,3);
+    assert.equal(rows.find(r=>r.sha256===good)?.original_present,true);
+    const result=reviewPreviewArchive(member,rows);
+    assert.equal(result.policies.length,1);
+    assert.equal(result.held,2);
+    assert.equal(result.policies[0].bodySha,bodySha);
+  }finally{
+    await client.query('ROLLBACK');
+    client.release();
+    await pool.end();
+  }
+});
