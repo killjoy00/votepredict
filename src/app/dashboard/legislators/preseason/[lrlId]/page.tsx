@@ -1,0 +1,101 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { requireOwner } from '@/lib/auth/guard';
+import { pool } from '@/lib/db';
+import { archiveParams, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_URL, isIncoming,
+  PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, type ArchiveRow } from '@/legislators/preseason-preview';
+import styles from '../../legislators.module.css';
+import preview from '../preview.module.css';
+
+export const dynamic='force-dynamic';
+const money=(v:number|undefined)=>v===undefined?'Not verified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100);
+const pct=(v:number|null|undefined)=>typeof v==='number'?(v*100).toFixed(1)+'%':'Not available';
+const label=(s:string)=>s.replaceAll('_',' ');
+
+export default async function PreseasonDossier({params}:{params:Promise<{lrlId:string}>}) {
+  await requireOwner();
+  const {lrlId}=await params;
+  const member=previewRoster().find(m=>m.lrlId===lrlId);
+  if(!member)notFound();
+  const district=districtFor(member);
+  const canonical=(await pool.query<{id:string}>(`
+    SELECT l.id FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id
+    WHERE j.slug='us-mn' AND l.external_key=$1
+  `,['lrl:'+member.lrlId])).rows[0];
+  // Archive availability is independent of the pinned roster; fail visibly
+  // without falling back to leads or claiming zero evidence.
+  let archive:ReturnType<typeof reviewPreviewArchive>|undefined;
+  try{
+    const rows=(await pool.query<ArchiveRow>(PREVIEW_ARCHIVE_SQL,archiveParams(member.lrlId))).rows;
+    archive=reviewPreviewArchive(member,rows);
+  }catch{
+    // Do not disclose database credentials or raw query errors in the UI.
+  }
+  return (
+    <main className={styles.shell}>
+      <nav className={preview.nav} aria-label="Workspace navigation">
+        <Link href="/dashboard/legislators/preseason">← 2027 preview</Link>
+        <Link href="/dashboard/legislators">Legislator directory</Link>
+        {canonical?<Link href={'/dashboard/legislators/'+canonical.id}>Existing person profile</Link>:null}
+      </nav>
+      <section className={preview.hero}>
+        <span className={styles.kicker}>Projected 2027 membership · not sworn-in</span>
+        <h1>{member.name}</h1>
+        <p>{member.seat.replace(':',' · District ')} · {member.party} · {isIncoming(member)?'Incoming research cohort':'Continuing research cohort'}</p>
+        <p>Roster observation: {PREVIEW_DATE} · {label(member.basis)} · {label(member.oathDateStatus)}. Not a confirmed active membership.</p>
+        <a href={member.sourceUrl} target="_blank" rel="noreferrer">Open linked Legislative Reference Library identity ↗</a>
+        {canonical?<p><Link href={'/dashboard/legislators/'+canonical.id}>Browse existing legislative history by exact LRL identity →</Link></p>:<p>No canonical person record is currently linked by exact LRL identity. The preview does not create one.</p>}
+      </section>
+      <section className={preview.panel}>
+        <span className={styles.kicker}>Election and district context</span>
+        <h2>2026 reported district results</h2>
+        {district?.status==='reported_tally'?(
+          <div className={preview.metrics}>
+            <div><span>Reported candidate vote share</span><strong>{pct(district.leaderShare)}</strong><small>{district.leaderVotes?.toLocaleString('en-US')} candidate votes</small></div>
+            <div><span>Reported district votes</span><strong>{district.totalVotes?.toLocaleString('en-US')??'—'}</strong><small>{district.namedCandidateCount} named candidates</small></div>
+            <div><span>Named opponent margin</span><strong>{typeof district.namedOpponentMarginPercentagePoints==='number'?district.namedOpponentMarginPercentagePoints.toFixed(1)+' pp':'—'}</strong><small>{district.uncontested?'No named opponent':'Reported snapshot, not certified'}</small></div>
+          </div>
+        ):<p>Reported tally withheld: {district?.reason?label(district.reason):'no matching reviewed record'}. No estimate is substituted.</p>}
+        <p className={preview.note}>Official downloadable district results observed {DISTRICT_OBSERVATION_DATE}; final certified tallies are not established by this checkpoint. Vote share is district election context, not a forecast or policy measure.</p>
+        <a href={DISTRICT_SOURCE_URL} target="_blank" rel="noreferrer">Open official district-results source ↗</a>
+      </section>
+      {!archive?<section className={preview.panel}><h2>Archived research temporarily unavailable</h2><p>The roster and district checkpoint are still available. The archive could not be read or exceeded its display integrity limit. No zero-coverage claim is made.</p></section>:(
+        <>
+          <section className={preview.panel}>
+            <span className={styles.kicker}>Exact-source reviewed · non-serving</span>
+            <h2>Candidate policy observations</h2>
+            <p>Reviewer paraphrases or topic/direction labels from matched retained campaign pages, not actual votes, independently established facts, or admitted model evidence. Only the supported archive record families are shown in this first preview.</p>
+            {!archive.policies.length?<p>No matching exact-reviewed campaign observations are displayable in this preview. Other questionnaires, archive leads or held reviews may exist.</p>:(
+              <div className={preview.records}>{archive.policies.map(item=>(
+                <article key={item.key} className={preview.record}>
+                  <h3>{label(item.topic)}</h3><p><strong>{label(item.direction)}</strong>{item.paraphrase?' · '+item.paraphrase:''}</p>
+                  {item.clarification?<p><strong>Review qualification:</strong> {item.clarification}</p>:null}
+                  <p className={preview.note}>Source locator: {item.locator} · Observed {item.observedAt.slice(0,10)} · Reviewed {item.reviewedOn.slice(0,10)}</p>
+                  <a href={item.source} target="_blank" rel="noreferrer">Open original publisher ↗</a>
+                  <details className={preview.note}><summary>Retained original SHA-256</summary><code>{item.bodySha}</code></details>
+                </article>
+              ))}</div>
+            )}
+          </section>
+          <section className={preview.panel}>
+            <span className={styles.kicker}>Official report inventory · non-serving</span>
+            <h2>Campaign-finance reports</h2>
+            {!archive.finances.length?<p>No matching report receipt is displayable. This is not evidence of no filing or contributions.</p>:(
+              <div className={preview.records}>{archive.finances.map(item=>(
+                <article key={item.key} className={preview.record}>
+                  <h3>Candidate committee {item.registration}</h3>
+                  <div className={preview.metrics}><div><span>Arithmetic-verified reported receipts</span><strong>{money(item.receiptsCents)}</strong><small>Printed report total, not reconciled transactions</small></div></div>
+                  <p>Coverage: {item.periodStart??'Unknown'} to {item.periodEnd??'Unknown'} · Board received {item.received??'Unknown'} · Observed {item.observedAt.slice(0,10)}</p>
+                  <a href={item.reportUrl} target="_blank" rel="noreferrer">Open official filing ↗</a>
+                  <details className={preview.note}><summary>Retained PDF SHA-256</summary><code>{item.bodySha}</code></details>
+                </article>
+              ))}</div>
+            )}
+            <p className={preview.note}>No receipt is interpreted as a policy position. The initial preview shows the original report receipt total only; later exact-summary validations for spending, balances and loans are not yet connected. Filing dates are not proof of historical public availability.</p>
+          </section>
+          {archive.held?<p className={preview.note}>{archive.held} selected metadata record(s) withheld by the preview identity/provenance checks. This is not an archive-wide coverage count.</p>:null}
+        </>
+      )}
+    </main>
+  );
+}

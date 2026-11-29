@@ -20,6 +20,7 @@ export default async function LegislatorsPage() {
         <nav className={styles.topLinks} aria-label="Workspace navigation">
           <Link href="/dashboard" className={styles.backLink}>Forecast desk</Link>
           <Link href="/dashboard/forecasts" className={styles.backLink}>Forecast history</Link>
+          <Link href="/dashboard/legislators/preseason" className={styles.backLink}>2027 preseason preview</Link>
         </nav>
       </header>
 
