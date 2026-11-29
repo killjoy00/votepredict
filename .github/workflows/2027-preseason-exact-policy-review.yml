@@ -8,6 +8,7 @@ on:
       - 'tests/2027-preseason-exact-policy-review.test.ts'
       - 'docs/evaluation/source-proof/2027-pilot-2-exact-policy-review-a-20261128.json'
       - 'docs/evaluation/source-proof/2027-pilot-2-exact-policy-review-b-20261128.json'
+      - 'docs/evaluation/source-proof/2027-pilot-3-exact-policy-review-c-20261129.json'
   push:
     branches: [main]
     paths:
@@ -17,6 +18,7 @@ on:
       - 'tests/2027-preseason-exact-policy-review.test.ts'
       - 'docs/evaluation/source-proof/2027-pilot-2-exact-policy-review-a-20261128.json'
       - 'docs/evaluation/source-proof/2027-pilot-2-exact-policy-review-b-20261128.json'
+      - 'docs/evaluation/source-proof/2027-pilot-3-exact-policy-review-c-20261129.json'
 permissions:
   contents: read
   actions: read
@@ -64,7 +66,8 @@ jobs:
       github.event.after == github.sha && github.event.head_commit.id == github.sha &&
       github.event.forced != true && github.event.deleted != true &&
       (contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_EXACT_POLICY_REVIEW_20261128') ||
-      contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_EXACT_POLICY_REVIEW_B_20261128'))
+      contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_EXACT_POLICY_REVIEW_B_20261128') ||
+      contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_EXACT_POLICY_REVIEW_C_20261129'))
     environment: evidence-readonly-sandbox
     runs-on: ubuntu-latest
     timeout-minutes: 8
