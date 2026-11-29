@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "2027-preseason-policy-supplement-manifest-v1",
+  "session": "2027-2028",
+  "batch": "2026-11-28-pilot-2-new-policy-supplement-b",
+  "sourceRunId": "46153502912:1",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "reviewedOn": "2026-11-28",
+  "records": [
+    {
+      "lrlId": "15660",
+      "seat": "house:11A",
+      "memberName": "Chris Swanson",
+      "sourceUrl": "https://chrisswansonforhouse.com/",
+      "observedAt": "2026-11-28T14:15:40.544Z",
+      "sourceBodyBytes": 140922,
+      "sourceReceiptSha256": "1572651c1039bb698a0405a0449b6d19b5af6c42b361ea705a6cf0b755481dbe",
+      "sourceBodySha256": "661e8d60da2db796e5e5b1b2d90711c7c112f14e83057557fc05f8a098f233fa",
+      "priorReviewSha256s": [
+        "a038e6af694a03fea2fc5f17e0225b1a1de3065f27aab0cb5dbf48d44f03fbd3"
+      ],
+      "reviewNotes": "Specific school, fire/ambulance and mental-health funding commitments distinguished from existing general local-resources statement; no appropriations amount or bill inferred.",
+      "statements": [
+        {
+          "topic": "public_school_funding",
+          "direction": "support_full_funding",
+          "paraphrase": "Supports fully funding schools.",
+          "sourceLocator": "Chris's Plan for Fairness and Community Care"
+        },
+        {
+          "topic": "local_fire_ambulance_funding",
+          "direction": "support_adequate_funding",
+          "paraphrase": "Supports properly funding local fire and ambulance services.",
+          "sourceLocator": "A Moderate Voice for Real Solutions"
+        },
+        {
+          "topic": "mental_health_professional_funding",
+          "direction": "support_adequate_funding",
+          "paraphrase": "Supports properly funding mental health professionals.",
+          "sourceLocator": "Chris's Plan for Fairness and Community Care"
+        }
+      ]
+    },
+    {
+      "lrlId": "15670",
+      "seat": "house:26A",
+      "memberName": "Dan Wilson",
+      "sourceUrl": "https://www.danwilsonforhouse.com/",
+      "observedAt": "2026-11-28T14:15:45.348Z",
+      "sourceBodyBytes": 1684102,
+      "sourceReceiptSha256": "3864b93f3cad96968bbfe43b6589632028ee818ed71818c9b76b99d2f56fa23d",
+      "sourceBodySha256": "73771b65259729f41449da180c8856ce41b1905ac1ac1e0d198b60ec37b473b2",
+      "priorReviewSha256s": [
+        "e836da4d1da14b3e7a26a790b592bb942737906b7394dd3f5d97d99330dd41e0",
+        "6a58aadc6761fd6cdab9a4ec36ab8b29203b8a7439a0744bbd0e9de86f17bfa4"
+      ],
+      "reviewNotes": "Exclude repeated 100-unit housing commitment and third-party press excerpts; extract only separately stated childcare and insurance proposals.",
+      "statements": [
+        {
+          "topic": "school_district_childcare_center_funding",
+          "direction": "support_full_funding",
+          "paraphrase": "Commits to fully funding a daycare center in the local school district.",
+          "sourceLocator": "Values / Affordable Childcare"
+        },
+        {
+          "topic": "home_based_childcare_expansion",
+          "direction": "support_facilitation",
+          "paraphrase": "Supports making it easier to establish additional in-home daycare facilities.",
+          "sourceLocator": "Values / Affordable Childcare"
+        },
+        {
+          "topic": "insurance_market_concentration",
+          "direction": "support_antimonopoly_policy",
+          "paraphrase": "Supports policies to lower insurance prices by addressing monopolies; no particular statutory mechanism is specified.",
+          "sourceLocator": "Values / Economic Fairness"
+        }
+      ]
+    }
+  ]
+}
