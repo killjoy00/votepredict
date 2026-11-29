@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "2027-preseason-policy-supplement-manifest-v1",
+  "session": "2027-2028",
+  "batch": "2026-11-28-pilot-2-new-policy-supplement-a",
+  "sourceRunId": "46153502912:1",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "reviewedOn": "2026-11-28",
+  "records": [
+    {
+      "lrlId": "15690",
+      "seat": "senate:26",
+      "memberName": "Cherie Johnson",
+      "sourceUrl": "https://cheriejohnsonforsenate.com/issues/",
+      "observedAt": "2026-11-28T14:15:33.565Z",
+      "sourceBodyBytes": 177677,
+      "sourceReceiptSha256": "6845c19854fad554ce12650ee6aa1fed535f4b3236992f7b63cef3cc79e35523",
+      "sourceBodySha256": "06588f216dd507adbe3d9a0f249169f134da3ca704b80bb1c2534294c0ea76ba",
+      "priorReviewSha256s": [
+        "575fe4d3bd7707be027a94b92c5a00f8e49d9ae1fd5908207240db1b18644666"
+      ],
+      "reviewNotes": "Reviewed all existing policy observation records for this member; excluded repeated broad priorities and previously recorded positions. More specific distinct policy mechanisms only where supported by this exact page.",
+      "statements": [
+        {
+          "topic": "voter_identification",
+          "direction": "support_requirement",
+          "paraphrase": "Supports voter identification laws for elections.",
+          "sourceLocator": "Voting"
+        },
+        {
+          "topic": "rural_clinics_hospitals",
+          "direction": "support_retention",
+          "paraphrase": "Supports keeping rural clinics and hospitals open.",
+          "sourceLocator": "Healthcare"
+        }
+      ]
+    },
+    {
+      "lrlId": "15696",
+      "seat": "senate:50",
+      "memberName": "Karla E. Hult",
+      "sourceUrl": "https://www.karlahultforsenate.com/mission-driven-priorities",
+      "observedAt": "2026-11-28T14:15:35.424Z",
+      "sourceBodyBytes": 260761,
+      "sourceReceiptSha256": "af7f271f38e17a00e0e7bbb38529faa08019b3cca1df3abf7989209fb63ca62e",
+      "sourceBodySha256": "9c8b467b0b900325f089d6f4de5876df63b44d5ebddb169ab8d05edaf3ce3ac1",
+      "priorReviewSha256s": [
+        "97bcce89c9842cf55d5bbeb583fccb8a59390def7492a6d9880f6c73521ed3c9"
+      ],
+      "reviewNotes": "Reviewed all existing policy observation records for this member; excluded repeated broad priorities and previously recorded positions. More specific distinct policy mechanisms only where supported by this exact page.",
+      "statements": [
+        {
+          "topic": "public_school_funding",
+          "direction": "support_full_funding",
+          "paraphrase": "Supports fully funding public schools.",
+          "sourceLocator": "A World-Class Public Education System"
+        },
+        {
+          "topic": "class_size_reduction",
+          "direction": "support",
+          "paraphrase": "Supports smaller public-school classes.",
+          "sourceLocator": "A World-Class Public Education System"
+        },
+        {
+          "topic": "school_mental_health_resources",
+          "direction": "support_expansion",
+          "paraphrase": "Supports expanding mental health support within schools.",
+          "sourceLocator": "A World-Class Public Education System"
+        },
+        {
+          "topic": "teacher_pension_reform",
+          "direction": "support",
+          "paraphrase": "Supports repairing teacher pension systems without specifying the formula.",
+          "sourceLocator": "A World-Class Public Education System"
+        },
+        {
+          "topic": "pro_act_retention",
+          "direction": "support_retention",
+          "paraphrase": "Opposes efforts to undermine the 2023 PRO Act.",
+          "sourceLocator": "Protecting Women's and LGBTQ+ Rights and Freedoms"
+        },
+        {
+          "topic": "equal_rights_amendment",
+          "direction": "support",
+          "paraphrase": "Supports passage of an Equal Rights Amendment with protections against discrimination.",
+          "sourceLocator": "Protecting Women's and LGBTQ+ Rights and Freedoms"
+        },
+        {
+          "topic": "firearm_safe_storage",
+          "direction": "support",
+          "paraphrase": "Supports safe storage laws for firearms.",
+          "sourceLocator": "Strong, Common-Sense Gun Laws"
+        },
+        {
+          "topic": "high_capacity_magazine_restrictions",
+          "direction": "support",
+          "paraphrase": "Supports limits on high-capacity magazines.",
+          "sourceLocator": "Strong, Common-Sense Gun Laws"
+        },
+        {
+          "topic": "mass_harm_weapons_ban",
+          "direction": "support_general",
+          "paraphrase": "Supports banning weapons she describes as designed for mass harm, without defining the covered category.",
+          "sourceLocator": "Strong, Common-Sense Gun Laws"
+        },
+        {
+          "topic": "high_impact_ai_regulatory_requirements",
+          "direction": "support",
+          "paraphrase": "Supports requiring transparency, accountability and safety testing for high-impact AI systems.",
+          "sourceLocator": "Intelligently Addressing Artificial Intelligence"
+        },
+        {
+          "topic": "state_clean_energy_incentives",
+          "direction": "support",
+          "paraphrase": "Supports state-funded clean energy incentives.",
+          "sourceLocator": "A Healthy Planet and Clean Energy Future"
+        },
+        {
+          "topic": "corporate_tax_loopholes",
+          "direction": "support_closure",
+          "paraphrase": "Supports closing tax loopholes that advantage large corporations over local small businesses.",
+          "sourceLocator": "Stronger Stewardship of Our Tax Dollars"
+        }
+      ]
+    },
+    {
+      "lrlId": "15699",
+      "seat": "senate:58",
+      "memberName": "Mark O. Legvold",
+      "sourceUrl": "https://www.legvold4mnsenate58.com/policy",
+      "observedAt": "2026-11-28T14:15:35.808Z",
+      "sourceBodyBytes": 684289,
+      "sourceReceiptSha256": "2e1efcbde1a97a873ba1c9e33b45813a06089b17079cf112f4d6e46d7d734c6f",
+      "sourceBodySha256": "4653a92489f8d0da3ee997a09b1aa4966df82f19d60583dbc3397de9228df4bd",
+      "priorReviewSha256s": [
+        "d2e6aeddc8c1e43372063017ad08a495dae4856956b8831fcd12aefdc2ecc6d8"
+      ],
+      "reviewNotes": "Reviewed all existing policy observation records for this member; excluded repeated broad priorities and previously recorded positions. More specific distinct policy mechanisms only where supported by this exact page.",
+      "statements": [
+        {
+          "topic": "millionaire_income_tax_tier",
+          "direction": "support",
+          "paraphrase": "Supports adding a state income tax tier for millionaires.",
+          "sourceLocator": "Build an affordable Minnesota"
+        },
+        {
+          "topic": "school_per_pupil_funding",
+          "direction": "support_increase",
+          "paraphrase": "Supports increasing per-pupil funding without increasing the local tax burden.",
+          "sourceLocator": "Bolster nation-leading schools"
+        },
+        {
+          "topic": "career_technical_education",
+          "direction": "support_expansion",
+          "paraphrase": "Supports expanding career and technical education.",
+          "sourceLocator": "Bolster nation-leading schools"
+        },
+        {
+          "topic": "school_food_program_flexibility",
+          "direction": "support",
+          "paraphrase": "Supports school district flexibility in food programs to reduce waste while assisting vulnerable students.",
+          "sourceLocator": "Bolster nation-leading schools"
+        },
+        {
+          "topic": "cooperative_business_support",
+          "direction": "support",
+          "paraphrase": "Supports grants, low-interest loans, technical assistance and mentorship for cooperative, worker-owned and local businesses.",
+          "sourceLocator": "Support local businesses"
+        },
+        {
+          "topic": "sustainable_aviation_fuel_research",
+          "direction": "support_expansion",
+          "paraphrase": "Supports increasing research and development for large-scale sustainable aviation fuel production and additional domestic crop markets.",
+          "sourceLocator": "Cultivate Minnesota's agricultural sector"
+        },
+        {
+          "topic": "local_government_aid",
+          "direction": "support_improvement",
+          "paraphrase": "Supports improving local government aid and allowing local taxation decisions; no exact funding change specified.",
+          "sourceLocator": "Strengthen our small towns and townships"
+        },
+        {
+          "topic": "rural_broadband",
+          "direction": "support_expansion",
+          "paraphrase": "Supports expanding rural broadband access and affordability.",
+          "sourceLocator": "Modernize infrastructure for a modern economy"
+        },
+        {
+          "topic": "local_public_safety_grants",
+          "direction": "support_increase",
+          "paraphrase": "Supports increasing equipment and training grants for local police, fire, emergency management and EMS.",
+          "sourceLocator": "Keep our communities safe"
+        },
+        {
+          "topic": "rural_ems_reimbursement",
+          "direction": "support_improvement",
+          "paraphrase": "Supports improving rural EMS call reimbursement.",
+          "sourceLocator": "Keep our communities safe"
+        },
+        {
+          "topic": "state_basic_officer_training",
+          "direction": "support",
+          "paraphrase": "Supports standardizing and funding basic law enforcement officer training at the state level.",
+          "sourceLocator": "Keep our communities safe"
+        },
+        {
+          "topic": "data_center_decommissioning_bond",
+          "direction": "support_requirement",
+          "paraphrase": "Supports requiring a bond for removal or repurposing of obsolete data centers so costs do not fall on municipalities or townships.",
+          "sourceLocator": "Regulate Data Center development and AI"
+        }
+      ]
+    }
+  ]
+}
