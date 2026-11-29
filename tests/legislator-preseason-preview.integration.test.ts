@@ -40,6 +40,20 @@ test('preseason archive SQL reads only pinned member metadata, supports actual o
     assert.equal(result.policies.length,1);
     assert.equal(result.held,2);
     assert.equal(result.policies[0].bodySha,bodySha);
+    const pdf=Buffer.from('%PDF-synthetic report fixture '+process.pid+' '+Date.now());
+    const pdfSha=await store(pdf,'application/pdf');
+    const reference={registrationNumber:'12345',filingYear:2026};
+    const finance={...base,schemaVersion:'2027-preseason-finance-report-review-v1',runId:'12345:1',cohort:'incoming',registrationNumber:'12345',reference,sourceReceipt:{bodySha256:pdfSha,bodyBytes:pdf.length,observedAt:observed},summary:{registrationNumber:'12345',reportUrl:'https://example.org/report',aggregateScope:'printed_report_summary_not_transaction_reconciliation',receiptCellsCents:[700,300,1000],totalReceiptsCents:1000}};
+    const reportSha=await json(finance,TYPES.finance);
+    const eventSha=await json({schemaVersion:'2027-preseason-finance-collection-v1',session:'2027-2028',runId:finance.runId,state:'committed',servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,inventory:{rosterSha256:ROSTER_SHA},summary:{mode:'--archive',canonicalWrites:0,modelChanges:0}},TYPES.financeEvent);
+    const detailSha=await json({...base,schemaVersion:'2027-preseason-finance-summary-validation-v2',sourceRunId:finance.runId,cohort:'incoming',registrationNumber:'12345',reference,priorReviewSha256:reportSha,sourceBodySha256:pdfSha,sourceBodyBytes:pdf.length,observedAt:observed,reviewedAt:'2026-11-28T15:00:00Z',previousValidationSha256:null,sourceCollectionEventSha256:eventSha,validationLineage:'direct_from_archived_report_review',detail:{aggregateScope:'printed_report_summary_not_transaction_reconciliation',totalReceiptsCents:1000,cashReceiptsCents:700,inKindReceiptsCents:300,totalDisbursementsCents:600,cashDisbursementsCents:400,unpaidBillsDisbursementsCents:100,inKindDisbursementsCents:100,beginningCashBalanceCents:200,endingCashBalanceCents:500,reportedOutstandingLoanBalanceCents:0,diagnostics:{observedElectronicLayout:true,receiptsAgree:true,spendingArithmeticVerified:true,cashArithmeticVerified:true,loanArithmeticVerified:true}}},TYPES.financeDetail);
+    const expanded=(await client.query<ArchiveRow>(PREVIEW_ARCHIVE_SQL,archiveParams(member.lrlId))).rows;
+    assert.equal(expanded.find(r=>r.sha256===detailSha)?.lineage_type,TYPES.financeEvent);
+    const dossier=reviewPreviewArchive(member,expanded);
+    assert.equal(dossier.finances[0].key,reportSha);
+    assert.equal(dossier.finances[0].detail?.key,detailSha);
+    assert.equal(dossier.finances[0].detail?.endingCashCents,500);
+    assert.equal(dossier.finances[0].detail?.reportedLoansCents,0);
   }finally{
     await client.query('ROLLBACK');
     client.release();

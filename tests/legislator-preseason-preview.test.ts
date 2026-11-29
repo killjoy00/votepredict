@@ -38,3 +38,34 @@ test('finance keeps null unverified amounts distinct from arithmetic-verified ze
   const bad=reviewPreviewArchive(member,[row({...finance,summary:{...finance.summary,receiptCellsCents:[0,0,1]}},{media_type:TYPES.finance})]);
   assert.equal(bad.finances[0].receiptsCents,undefined);
 });
+
+const reportKey='d'.repeat(64);
+const originalFinance={...base,schemaVersion:'2027-preseason-finance-report-review-v1',runId:'46120750016:1',cohort:'incoming',registrationNumber:'12345',reference:{registrationNumber:'12345',filingYear:2026},sourceReceipt:{bodySha256:digest,bodyBytes:1200,observedAt:'2026-11-28T12:00:00Z'},summary:{registrationNumber:'12345',reportUrl:'https://example.org/report',aggregateScope:'printed_report_summary_not_transaction_reconciliation',receiptCellsCents:[700,300,1000],totalReceiptsCents:1000}};
+const details={aggregateScope:'printed_report_summary_not_transaction_reconciliation',totalReceiptsCents:1000,cashReceiptsCents:700,inKindReceiptsCents:300,totalDisbursementsCents:600,cashDisbursementsCents:400,unpaidBillsDisbursementsCents:100,inKindDisbursementsCents:100,beginningCashBalanceCents:200,endingCashBalanceCents:500,reportedOutstandingLoanBalanceCents:0,diagnostics:{observedElectronicLayout:true,receiptsAgree:true,spendingArithmeticVerified:true,cashArithmeticVerified:true,loanArithmeticVerified:true}};
+const v2={...base,schemaVersion:'2027-preseason-finance-summary-validation-v2',sourceRunId:originalFinance.runId,cohort:'incoming',registrationNumber:originalFinance.registrationNumber,reference:originalFinance.reference,priorReviewSha256:reportKey,sourceBodySha256:digest,sourceBodyBytes:1200,observedAt:originalFinance.sourceReceipt.observedAt,reviewedAt:'2026-11-28T15:00:00Z',previousValidationSha256:null,sourceCollectionEventSha256:'e'.repeat(64),validationLineage:'direct_from_archived_report_review',detail:details};
+const event={schemaVersion:'2027-preseason-finance-collection-v1',session:'2027-2028',runId:originalFinance.runId,state:'committed',servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,inventory:{rosterSha256:ROSTER_SHA},summary:{mode:'--archive',canonicalWrites:0,modelChanges:0}};
+const reportRow=row(originalFinance,{media_type:TYPES.finance,sha256:reportKey});
+function detailRow(value:unknown=v2,overrides:Partial<ArchiveRow>={}):ArchiveRow{return row(value,{media_type:TYPES.financeDetail,lineage_value:event,lineage_type:TYPES.financeEvent,...overrides});}
+test('finance detail binds original report, same PDF, committed collection event, reproduces cash and spend arithmetic',()=>{
+  const f=reviewPreviewArchive(member,[detailRow(),reportRow]);
+  assert.equal(f.held,0);
+  assert.equal(f.finances[0].detail?.disbursementsCents,600);
+  assert.equal(f.finances[0].detail?.endingCashCents,500);
+  assert.equal(f.finances[0].detail?.reportedLoansCents,0);
+  const wrong=reviewPreviewArchive(member,[reportRow,detailRow({...v2,detail:{...details,totalDisbursementsCents:601}})]);
+  assert.equal(wrong.finances[0].detail?.disbursementsCents,undefined);
+  assert.equal(wrong.finances[0].detail?.endingCashCents,undefined);
+  assert.equal(wrong.finances[0].detail?.reportedLoansCents,0);
+  for(const bad of [detailRow({...v2,sourceBodyBytes:1201}),detailRow({...v2,priorReviewSha256:'f'.repeat(64)}),detailRow({...v2,detail:{...details,cashReceiptsCents:699}}),detailRow(v2,{lineage_value:{...event,state:'started'}}),detailRow({...v2,servingEligible:true})]){
+    const r=reviewPreviewArchive(member,[reportRow,bad]);assert.equal(r.finances[0].detail,undefined);assert.equal(r.held,1);
+  }
+});
+test('finance detail supports initial V1 lineage and withholds conflicting V2 versions',()=>{
+  const prior={...v2,schemaVersion:'2027-preseason-finance-summary-validation-v1',detail:{totalReceiptsCents:1000}};
+  const initial={...v2,previousValidationSha256:'e'.repeat(64),sourceCollectionEventSha256:undefined,validationLineage:undefined};
+  const first=detailRow(initial,{lineage_type:TYPES.financeDetailV1,lineage_value:prior});
+  assert.equal(reviewPreviewArchive(member,[reportRow,first]).finances[0].detail?.endingCashCents,500);
+  const duplicate=reviewPreviewArchive(member,[reportRow,first,{...first,sha256:'f'.repeat(64)}]);
+  assert.equal(duplicate.finances[0].detail,undefined);
+  assert.equal(duplicate.held,2);
+});

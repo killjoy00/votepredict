@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import roster from '../../docs/evaluation/source-proof/2027-preseason-roster-20261126.json';
 import district from '../../docs/evaluation/source-proof/2027-preseason-district-context-20261127.json';
 import incoming from '../../docs/evaluation/source-proof/2027-incoming-evidence-pilot-20261126-part1.json';
@@ -48,8 +49,11 @@ export const TYPES={
   prior:PREFIX+'browser-policy-review+json',
   receipt:PREFIX+'source-review+json',
   finance:PREFIX+'finance-report-review+json',
+  financeDetail:PREFIX+'finance-summary-validation-v2+json',
+  financeDetailV1:PREFIX+'finance-summary-validation+json',
+  financeEvent:PREFIX+'finance-collection+json',
 } as const;
-export type ArchiveRow={sha256:string;media_type:string;value:unknown;original_present:boolean;receipt_value:unknown;prior_value:unknown};
+export type ArchiveRow={sha256:string;media_type:string;value:unknown;original_present:boolean;receipt_value:unknown;prior_value:unknown;lineage_value?:unknown;lineage_type?:string|null};
 // Only bounded metadata for the selected pinned identity is returned; original
 // bodies stay in the archive. The existing table has a hash/body CHECK and
 // append-only trigger. No query interprets unreviewed website content as policy.
@@ -64,20 +68,24 @@ export const PREVIEW_ARCHIVE_SQL=`
   SELECT s.sha256,s.media_type,s.value,
          COALESCE(original.sha256 IS NOT NULL AND
            octet_length(original.body)::text=COALESCE(s.value->>'sourceBodyBytes',s.value#>>'{sourceReceipt,bodyBytes}')
-           AND (CASE WHEN s.media_type=$5 THEN original.media_type='application/pdf'
+           AND (CASE WHEN s.media_type IN ($5,$6) THEN original.media_type='application/pdf'
                 ELSE (original.media_type='application/octet-stream' OR original.media_type LIKE 'text/html%') END),false) AS original_present,
          CASE WHEN receipt.media_type=$3 AND octet_length(receipt.body)<=131072
            THEN convert_from(receipt.body,'UTF8')::jsonb END AS receipt_value,
          CASE WHEN prior.media_type=$4 AND octet_length(prior.body)<=131072
-           THEN convert_from(prior.body,'UTF8')::jsonb END AS prior_value
+           THEN convert_from(prior.body,'UTF8')::jsonb END AS prior_value,
+         CASE WHEN lineage.media_type IN ($7,$8) AND octet_length(lineage.body)<=262144
+           THEN convert_from(lineage.body,'UTF8')::jsonb END AS lineage_value,
+         lineage.media_type AS lineage_type
     FROM selected s
     LEFT JOIN evidence_content_blobs original ON original.sha256=COALESCE(s.value->>'sourceBodySha256',s.value#>>'{sourceReceipt,bodySha256}')
     LEFT JOIN evidence_content_blobs receipt ON receipt.sha256=s.value->>'sourceReceiptSha256'
     LEFT JOIN evidence_content_blobs prior ON prior.sha256=s.value->>'priorReviewSha256'
+    LEFT JOIN evidence_content_blobs lineage ON lineage.sha256=COALESCE(s.value->>'previousValidationSha256',s.value->>'sourceCollectionEventSha256')
    ORDER BY s.sha256
 `;
 export function archiveParams(id:string) {
-  return [id,[TYPES.validation,TYPES.supplement,TYPES.finance],TYPES.receipt,TYPES.prior,TYPES.finance];
+  return [id,[TYPES.validation,TYPES.supplement,TYPES.finance,TYPES.financeDetail],TYPES.receipt,TYPES.prior,TYPES.finance,TYPES.financeDetail,TYPES.financeDetailV1,TYPES.financeEvent];
 }
 
 type Obj=Record<string,unknown>;
@@ -98,13 +106,65 @@ function projected(v:Obj,m:ProjectedMember) {
   return bound(v,m)&&v.rosterStatus==='projected_not_activation_verified';
 }
 export type PolicyItem={key:string;topic:string;direction:string;paraphrase?:string;locator:string;clarification?:string;source:string;observedAt:string;reviewedOn:string;bodySha:string};
-export type FinanceItem={key:string;registration:string;reportUrl:string;periodStart?:string;periodEnd?:string;received?:string;observedAt:string;receiptsCents?:number;bodySha:string};
+export type FinanceDetail={key:string;reviewedAt:string;disbursementsCents?:number;beginningCashCents?:number;endingCashCents?:number;reportedLoansCents?:number;cashReceiptsCents:number;inKindReceiptsCents:number;cashDisbursementsCents?:number;unpaidBillsCents?:number;inKindDisbursementsCents?:number};
+export type FinanceItem={key:string;registration:string;reportUrl:string;periodStart?:string;periodEnd?:string;received?:string;observedAt:string;receiptsCents?:number;bodySha:string;detail?:FinanceDetail};
+
+function exactFinanceDetail(member:ProjectedMember,row:ArchiveRow,report:ArchiveRow,item:FinanceItem):FinanceDetail|undefined {
+  const v=obj(row.value),r=obj(report.value);
+  if(!v||!r||row.media_type!==TYPES.financeDetail||!row.original_present||!report.original_present||!sha(row.sha256)||
+     !projected(v,member)||v.schemaVersion!=='2027-preseason-finance-summary-validation-v2'||v.rawBodyRetained!==true||
+     v.priorReviewSha256!==report.sha256||v.sourceRunId!==r.runId||v.cohort!==r.cohort||v.registrationNumber!==r.registrationNumber||
+     !isDeepStrictEqual(v.reference,r.reference))return;
+  const source=obj(r.sourceReceipt),summary=obj(r.summary),d=obj(v.detail),diagnostics=obj(d?.diagnostics);
+  const reviewedAt=date(v.reviewedAt);
+  if(!source||!summary||!d||!diagnostics||!reviewedAt||reviewedAt<item.observedAt||
+     v.sourceBodySha256!==item.bodySha||v.sourceBodyBytes!==source.bodyBytes||!integer(v.sourceBodyBytes)||
+     v.observedAt!==source.observedAt||d.aggregateScope!=='printed_report_summary_not_transaction_reconciliation')return;
+  const lineage=obj(row.lineage_value);
+  if(!lineage)return;
+  if(sha(v.previousValidationSha256)){
+    if(row.lineage_type!==TYPES.financeDetailV1||v.sourceCollectionEventSha256!=null||
+       !projected(lineage,member)||lineage.schemaVersion!=='2027-preseason-finance-summary-validation-v1'||
+       lineage.rawBodyRetained!==true||lineage.sourceRunId!==v.sourceRunId||lineage.priorReviewSha256!==report.sha256||
+       lineage.sourceBodySha256!==item.bodySha||lineage.sourceBodyBytes!==v.sourceBodyBytes||lineage.observedAt!==v.observedAt||
+       lineage.cohort!==r.cohort||lineage.registrationNumber!==r.registrationNumber||!isDeepStrictEqual(lineage.reference,r.reference)||
+       obj(lineage.detail)?.totalReceiptsCents!==item.receiptsCents)return;
+  }else{
+    if(v.previousValidationSha256!==null||!sha(v.sourceCollectionEventSha256)||
+       v.validationLineage!=='direct_from_archived_report_review'||row.lineage_type!==TYPES.financeEvent||
+       lineage.schemaVersion!=='2027-preseason-finance-collection-v1'||lineage.session!=='2027-2028'||
+       lineage.runId!==v.sourceRunId||lineage.state!=='committed'||lineage.servingEligible!==false||
+       lineage.canonicalWriteAllowed!==false||lineage.modelWeight!==0||
+       obj(lineage.inventory)?.rosterSha256!==ROSTER_SHA||obj(lineage.summary)?.mode!=='--archive'||
+       obj(lineage.summary)?.canonicalWrites!==0||obj(lineage.summary)?.modelChanges!==0)return;
+  }
+  const cash=integer(d.cashReceiptsCents),kind=integer(d.inKindReceiptsCents),receipts=integer(d.totalReceiptsCents);
+  const add=(values:number[])=>{const n=values.reduce((a,b)=>a+b,0);return Number.isSafeInteger(n)?n:undefined;};
+  if(receipts===undefined||receipts!==item.receiptsCents||cash===undefined||kind===undefined||
+     add([cash,kind])!==receipts||diagnostics.receiptsAgree!==true)return;
+  const result:FinanceDetail={key:row.sha256,reviewedAt,cashReceiptsCents:cash,inKindReceiptsCents:kind};
+  const spent=integer(d.totalDisbursementsCents),spentCash=integer(d.cashDisbursementsCents),unpaid=integer(d.unpaidBillsDisbursementsCents),spentKind=integer(d.inKindDisbursementsCents);
+  if(diagnostics.observedElectronicLayout===true&&diagnostics.spendingArithmeticVerified===true&&spent!==undefined&&spentCash!==undefined&&unpaid!==undefined&&spentKind!==undefined&&add([spentCash,unpaid,spentKind])===spent){
+    result.disbursementsCents=spent;result.cashDisbursementsCents=spentCash;result.unpaidBillsCents=unpaid;result.inKindDisbursementsCents=spentKind;
+    const opening=integer(d.beginningCashBalanceCents),ending=integer(d.endingCashBalanceCents);
+    if(diagnostics.cashArithmeticVerified===true&&opening!==undefined&&ending!==undefined&&add([opening,cash,-spentCash])===ending){
+      result.beginningCashCents=opening;result.endingCashCents=ending;
+    }
+  }
+  // The archived V2 validator checked rows 21A + 21B = 21C. The
+  // individual loan components are not stored in its metadata, so this
+  // field relies on the retained validation's explicit proof flag.
+  const loans=integer(d.reportedOutstandingLoanBalanceCents);
+  if(diagnostics.observedElectronicLayout===true&&diagnostics.loanArithmeticVerified===true&&loans!==undefined)result.reportedLoansCents=loans;
+  return result;
+}
 export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
   if(rows.length>500)throw Error('Preseason archive display limit exceeded');
   const policies:PolicyItem[]=[], finances:FinanceItem[]=[];
   let held=0;
   const seen=new Set<string>();
   for(const row of rows){
+    if(row.media_type===TYPES.financeDetail)continue;
     const v=obj(row.value);
     if(!v||!projected(v,member)||!sha(row.sha256)||seen.has(row.sha256)||!row.original_present||v.rawBodyRetained!==true){held++;continue;}
     seen.add(row.sha256);
@@ -149,6 +209,23 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
     }
     if(accepted.length!==statements.length){held++;continue;}
     policies.push(...accepted);
+  }
+  // Attach V2 detail only to an already accepted report. Never sum report
+  // versions or select the newest conflicting detail by retrieval time.
+  const details=rows.filter(r=>r.media_type===TYPES.financeDetail);
+  const candidates=new Map<string,FinanceDetail[]>();
+  for(const detail of details){
+    const key=obj(detail.value)?.priorReviewSha256;
+    const item=finances.find(f=>f.key===key);
+    const report=rows.find(r=>r.media_type===TYPES.finance&&r.sha256===key);
+    const valid=item&&report?exactFinanceDetail(member,detail,report,item):undefined;
+    if(!valid||!item){held++;continue;}
+    candidates.set(item.key,[...(candidates.get(item.key)??[]),valid]);
+  }
+  for(const item of finances){
+    const accepted=candidates.get(item.key)??[];
+    if(accepted.length===1)item.detail=accepted[0];
+    else if(accepted.length>1)held+=accepted.length;
   }
   return {policies,finances,held};
 }

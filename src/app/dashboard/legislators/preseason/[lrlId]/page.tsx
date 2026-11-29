@@ -84,14 +84,26 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               <div className={preview.records}>{archive.finances.map(item=>(
                 <article key={item.key} className={preview.record}>
                   <h3>Candidate committee {item.registration}</h3>
-                  <div className={preview.metrics}><div><span>Arithmetic-verified reported receipts</span><strong>{money(item.receiptsCents)}</strong><small>Printed report total, not reconciled transactions</small></div></div>
+                  <div className={preview.metrics}>
+                    <div><span>Reported receipts</span><strong>{money(item.receiptsCents)}</strong><small>Arithmetic-verified printed total</small></div>
+                    <div><span>Reported expenditures &amp; disbursements</span><strong>{money(item.detail?.disbursementsCents)}</strong><small>Cash, unpaid bills and in-kind</small></div>
+                    <div><span>Ending cash balance</span><strong>{money(item.detail?.endingCashCents)}</strong><small>Verified cash equation</small></div>
+                    <div><span>Reported outstanding loan balance</span><strong>{money(item.detail?.reportedLoansCents)}</strong><small>Printed aggregate, not audited debt schedule</small></div>
+                  </div>
+                  {item.detail?<details className={preview.note}>
+                    <summary>Verified report components and review lineage</summary>
+                    <p>Cash receipts: {money(item.detail.cashReceiptsCents)} · In-kind receipts: {money(item.detail.inKindReceiptsCents)}</p>
+                    <p>Cash disbursements: {money(item.detail.cashDisbursementsCents)} · Unpaid bills: {money(item.detail.unpaidBillsCents)} · In-kind disbursements: {money(item.detail.inKindDisbursementsCents)}</p>
+                    <p>Beginning cash: {money(item.detail.beginningCashCents)} · Exact-summary review: {item.detail.reviewedAt.slice(0,10)}</p>
+                    <p>Review SHA-256: <code>{item.detail.key}</code></p>
+                  </details>:<p className={preview.note}>No uniquely bound V2 exact-summary validation is displayable for this report. Missing financial fields are not zero.</p>}
                   <p>Coverage: {item.periodStart??'Unknown'} to {item.periodEnd??'Unknown'} · Board received {item.received??'Unknown'} · Observed {item.observedAt.slice(0,10)}</p>
                   <a href={item.reportUrl} target="_blank" rel="noreferrer">Open official filing ↗</a>
                   <details className={preview.note}><summary>Retained PDF SHA-256</summary><code>{item.bodySha}</code></details>
                 </article>
               ))}</div>
             )}
-            <p className={preview.note}>No receipt is interpreted as a policy position. The initial preview shows the original report receipt total only; later exact-summary validations for spending, balances and loans are not yet connected. Filing dates are not proof of historical public availability.</p>
+            <p className={preview.note}>No receipt is interpreted as a policy position. V2 exact-original validations supply additional fields only when report identity, PDF, review lineage and the stored arithmetic checks agree. Totals describe the printed filing, not transactions reconciled independently or a candidate’s policy positions. Filing dates are not proof of historical public availability.</p>
           </section>
           {archive.held?<p className={preview.note}>{archive.held} selected metadata record(s) withheld by the preview identity/provenance checks. This is not an archive-wide coverage count.</p>:null}
         </>
