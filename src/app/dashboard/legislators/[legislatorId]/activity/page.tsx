@@ -57,6 +57,7 @@ export default async function ActivityPage({ params, searchParams }: PageProps) 
       <nav className={styles.nav} aria-label="Workspace navigation">
         <Link href={path}>← Legislator profile</Link>
         <Link href={path + '/votes'}>Voting record</Link>
+        <Link href={path + '/committee-votes'}>Committee voting record</Link>
         <Link href={path + '/evidence'}>Evidence library</Link>
         <Link href="/dashboard/legislators">All legislators</Link>
       </nav>
