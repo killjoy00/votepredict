@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { parseOpeningElectionRows, SOS_2026_DISTRICT_SOURCES, type Chamber } from './2027-election-roster-reconciliation';
 
-export async function fetchOpeningElectionDistrict(chamber: Chamber) {
+export async function fetchOpeningElectionDistrictOriginal(chamber: Chamber) {
   const sourceUrl = SOS_2026_DISTRICT_SOURCES[chamber];
   const response = await fetch(sourceUrl, {
     redirect: 'error', signal: AbortSignal.timeout(25_000),
@@ -28,6 +28,11 @@ export async function fetchOpeningElectionDistrict(chamber: Chamber) {
   let text: string;
   try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
   catch { text = new TextDecoder('windows-1252').decode(bytes); }
-  return { sourceUrl, fetchedAt: new Date().toISOString(), sha256: createHash('sha256').update(bytes).digest('hex'), byteLength: bytes.length, rows: parseOpeningElectionRows(text, chamber) };
+  return { raw: bytes, sourceUrl, fetchedAt: new Date().toISOString(), sha256: createHash('sha256').update(bytes).digest('hex'), byteLength: bytes.length, rows: parseOpeningElectionRows(text, chamber) };
 }
 
+// Preserve the existing probe contract: no raw export bytes in returned metadata.
+export async function fetchOpeningElectionDistrict(chamber: Chamber) {
+  const {raw: _raw, ...metadata}=await fetchOpeningElectionDistrictOriginal(chamber);
+  return metadata;
+}
