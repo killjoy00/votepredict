@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { ROSTER_SHA,TYPES,previewRoster,filterPreview,isIncoming,districtFor,reviewPreviewArchive,type ArchiveRow } from '../src/legislators/preseason-preview.js';
+import { ROSTER_SHA,TYPES,previewRoster,filterPreview,isIncoming,districtFor,reviewPreviewArchive,groupPolicyObservations,type ArchiveRow } from '../src/legislators/preseason-preview.js';
 
 test('pinned preview uses all 201 unique seats and exactly 51 incoming identities, no activation',()=>{
   assert.equal(createHash('sha256').update(readFileSync('docs/evaluation/source-proof/2027-preseason-roster-20261126.json')).digest('hex'),ROSTER_SHA);
@@ -68,4 +68,43 @@ test('finance detail supports initial V1 lineage and withholds conflicting V2 ve
   const duplicate=reviewPreviewArchive(member,[reportRow,first,{...first,sha256:'f'.repeat(64)}]);
   assert.equal(duplicate.finances[0].detail,undefined);
   assert.equal(duplicate.held,2);
+});
+
+const housingReceipt={...receipt,sourceKind:'published_candidate_questionnaire'};
+const housingStatement={...statement,representation:'reviewer_paraphrase_of_candidate_response',questionNumber:4,directionalCandidate:false,direction:'conflicting_context'};
+const housingPrior={...base,schemaVersion:'2027-preseason-housing-questionnaire-review-v1',sourceKind:'published_candidate_questionnaire',sourceUrl:url,statements:[housingStatement]};
+const housingValidation={...base,schemaVersion:'2027-preseason-exact-policy-validation-v1',batch:'2026-11-27-housing-original-validation-v1',identityAndAttribution:'candidate_named_answer_and_district_verified_in_context',sourceUrl:url,sourceReceiptSha256:'c'.repeat(64),sourceBodySha256:digest,sourceBodyBytes:100,priorReviewSha256:'d'.repeat(64),observedAt:receipt.observedAt,reviewedOn:'2026-11-28',exactRawBodyMatchingReviewProved:true,validations:[{statementIndex:0,topic:housingStatement.topic,direction:housingStatement.direction,sourceLocator:'Q4 answer',status:'supported_non_directional_conflict',clarification:'Conflicting language; do not infer a position.'}]};
+const housingRow=row(housingValidation,{media_type:TYPES.validation,receipt_value:housingReceipt,prior_value:housingPrior});
+test('verified housing answers retain the question locator, qualification and non-directional status',()=>{
+  const p=reviewPreviewArchive(member,[housingRow]).policies;
+  assert.equal(p.length,1);
+  assert.equal(p[0].nonDirectional,true);
+  assert.equal(p[0].sourceKind,'published_candidate_questionnaire');
+  assert.equal(p[0].locator,'Q4 answer');
+  assert.equal(groupPolicyObservations(p)[0].count,1);
+  for(const bad of [row({...housingValidation,batch:'other'},{...housingRow,value:{...housingValidation,batch:'other'}}),{...housingRow,prior_value:{...housingPrior,statements:[{...housingStatement,questionNumber:9}]}},{...housingRow,prior_value:{...housingPrior,sourceKind:'candidate_campaign_page'}}]){
+    assert.equal(reviewPreviewArchive(member,[bad]).policies.length,0);
+  }
+});
+test('duplicate exact validations of one prior review do not inflate policy counts',()=>{
+  const result=reviewPreviewArchive(member,[housingRow,{...housingRow,sha256:'f'.repeat(64)}]);
+  assert.equal(result.policies.length,0);assert.equal(result.held,2);
+});
+const issueReceipt={...receipt,runId:'46153502912:1',identityNameMentioned:false};
+const home={sourceRunId:'46266927525:1',sourceUrl:'https://example.org/',sourceReceiptSha256:'e'.repeat(64),sourceBodySha256:'f'.repeat(64),sourceBodyBytes:200,observedAt:'2026-11-29T12:00:00Z',identityName:member.name,seatLabel:member.seat,verifiedSameOriginPolicyLink:true,verifiedNamedHomepageAndDistrict:true,identityNameFromFrozenRoster:true};
+const homeReceipt={...receipt,runId:home.sourceRunId,sourceUrl:home.sourceUrl,bodySha256:home.sourceBodySha256,bodyBytes:home.sourceBodyBytes,observedAt:home.observedAt};
+const campaignPrior={...base,schemaVersion:'2027-preseason-browser-policy-review-v1',sourceKind:'candidate_campaign_page',sourceUrl:url,statements:[statement]};
+const paired={...housingValidation,batch:'2026-11-29-pilot-3-exact-policy-review-c',identityAndAttribution:'candidate_campaign_and_projected_seat_binding_verified_with_separate_exact_homepage',originalIdentityNameMentioned:false,homepageAttribution:home,reviewedOn:'2026-11-29',validations:[{statementIndex:0,topic:statement.topic,direction:statement.direction,sourceLocator:'Issue paragraph',status:'supported',clarification:null}]};
+const pairedRow=row(paired,{media_type:TYPES.validation,receipt_value:issueReceipt,prior_value:campaignPrior,homepage_receipt:homeReceipt,homepage_original_present:true});
+test('paired homepage attribution must retain both receipts, exact same-origin link and named seat proof',()=>{
+  assert.equal(reviewPreviewArchive(member,[pairedRow]).policies[0].homepageSource,home.sourceUrl);
+  for(const bad of [{...pairedRow,homepage_original_present:false},{...pairedRow,homepage_receipt:{...homeReceipt,lrlId:'wrong'}},{...pairedRow,value:{...paired,homepageAttribution:{...home,verifiedSameOriginPolicyLink:false}}},{...pairedRow,value:{...paired,homepageAttribution:{...home,sourceUrl:'https://other.example/'}}}]){
+    assert.equal(reviewPreviewArchive(member,[bad]).policies.length,0);
+  }
+});
+test('only the named early contextual attribution batches can accept a failed literal-name heuristic without a homepage',()=>{
+  const early={...paired,homepageAttribution:undefined,originalIdentityNameMentioned:undefined,batch:'2026-11-26-archived-policy-validation-v1',identityAndAttribution:'candidate_response_or_campaign_position_verified_in_context'};
+  const earlyRow={...pairedRow,value:early};
+  assert.equal(reviewPreviewArchive(member,[earlyRow]).policies.length,1);
+  assert.equal(reviewPreviewArchive(member,[{...earlyRow,value:{...early,batch:'unreviewed-future-batch'}}]).policies.length,0);
 });

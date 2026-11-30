@@ -54,6 +54,15 @@ test('preseason archive SQL reads only pinned member metadata, supports actual o
     assert.equal(dossier.finances[0].detail?.key,detailSha);
     assert.equal(dossier.finances[0].detail?.endingCashCents,500);
     assert.equal(dossier.finances[0].detail?.reportedLoansCents,0);
+    // Separate exact housing review schema and the prior questionnaire metadata
+    // are present in the actual archive; verify the SQL can join that family.
+    const questionReceipt=await json({...base,schemaVersion:'2027-preseason-source-review-v1',sourceKind:'published_candidate_questionnaire',identityNameMentioned:true,sourceUrl:'https://example.org/questionnaire',bodySha256:bodySha,bodyBytes:raw.length,observedAt:observed},TYPES.receipt);
+    const priorQuestion=await json({...base,schemaVersion:'2027-preseason-housing-questionnaire-review-v1',sourceKind:'published_candidate_questionnaire',sourceUrl:'https://example.org/questionnaire',statements:[{topic:'housing',direction:'no_specific_proposal',paraphrase:'No specific proposal.',questionNumber:5,directionalCandidate:false,billId:null,voteChoice:null,representation:'reviewer_paraphrase_of_candidate_response'}]},TYPES.housingPrior);
+    const questionReview=await json({...base,schemaVersion:'2027-preseason-exact-policy-validation-v1',batch:'2026-11-27-housing-original-validation-v1',identityAndAttribution:'candidate_named_answer_and_district_verified_in_context',sourceUrl:'https://example.org/questionnaire',sourceReceiptSha256:questionReceipt,sourceBodySha256:bodySha,sourceBodyBytes:raw.length,priorReviewSha256:priorQuestion,observedAt:observed,reviewedOn:'2026-11-28',exactRawBodyMatchingReviewProved:true,validations:[{statementIndex:0,topic:'housing',direction:'no_specific_proposal',sourceLocator:'Q5 answer',status:'supported_non_directional_no_proposal',clarification:'No specific proposal.'}]},TYPES.validation);
+    const policyRows=(await client.query<ArchiveRow>(PREVIEW_ARCHIVE_SQL,archiveParams(member.lrlId))).rows;
+    const policyResult=reviewPreviewArchive(member,policyRows);
+    assert.equal(policyResult.policies.find(p=>p.reviewSha===questionReview)?.nonDirectional,true);
+    assert.equal(policyResult.policies.find(p=>p.reviewSha===questionReview)?.sourceKind,'published_candidate_questionnaire');
   }finally{
     await client.query('ROLLBACK');
     client.release();

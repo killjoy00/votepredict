@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import { pool } from '@/lib/db';
 import { archiveParams, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_URL, isIncoming,
-  PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, type ArchiveRow } from '@/legislators/preseason-preview';
+  PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, groupPolicyObservations, type ArchiveRow } from '@/legislators/preseason-preview';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
 
@@ -64,17 +64,35 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
           <section className={preview.panel}>
             <span className={styles.kicker}>Exact-source reviewed · non-serving</span>
             <h2>Candidate policy observations</h2>
-            <p>Reviewer paraphrases or topic/direction labels from matched retained campaign pages, not actual votes, independently established facts, or admitted model evidence. Only the supported archive record families are shown in this first preview.</p>
-            {!archive.policies.length?<p>No matching exact-reviewed campaign observations are displayable in this preview. Other questionnaires, archive leads or held reviews may exist.</p>:(
-              <div className={preview.records}>{archive.policies.map(item=>(
-                <article key={item.key} className={preview.record}>
-                  <h3>{label(item.topic)}</h3><p><strong>{label(item.direction)}</strong>{item.paraphrase?' · '+item.paraphrase:''}</p>
-                  {item.clarification?<p><strong>Review qualification:</strong> {item.clarification}</p>:null}
-                  <p className={preview.note}>Source locator: {item.locator} · Observed {item.observedAt.slice(0,10)} · Reviewed {item.reviewedOn.slice(0,10)}</p>
-                  <a href={item.source} target="_blank" rel="noreferrer">Open original publisher ↗</a>
-                  <details className={preview.note}><summary>Retained original SHA-256</summary><code>{item.bodySha}</code></details>
-                </article>
-              ))}</div>
+            <p>Exact-source reviewed candidate statements and questionnaire responses. These are attributed policy observations, not legislative votes, independent corroboration, or admitted model evidence. Repeated topics are separate source observations, not votes or independent positions.</p>
+            {!archive.policies.length?<p>No matching exact-reviewed observations are displayable in this preview. Other archive leads or held reviews may exist; absence is not a candidate position.</p>:(
+              <>
+                <div className={preview.metrics}>
+                  <div><span>Reviewed observations</span><strong>{archive.policies.length}</strong><small>Separate source statements</small></div>
+                  <div><span>Distinct reviewed topics</span><strong>{new Set(archive.policies.map(p=>p.topic)).size}</strong><small>Exact stored topic labels</small></div>
+                  <div><span>Non-directional observations</span><strong>{archive.policies.filter(p=>p.nonDirectional).length}</strong><small>Conflict, general context or no proposal</small></div>
+                </div>
+                {groupPolicyObservations(archive.policies).map(group=>(
+                  <section key={group.kind} className={preview.records}>
+                    <h3>{group.label} ({group.count})</h3>
+                    {group.topics.map(topic=>(
+                      <details key={topic.topic} className={preview.record} open>
+                        <summary><strong>{label(topic.topic)}</strong> · {topic.observations.length} source observation(s)</summary>
+                        {topic.observations.map(item=>(
+                          <article key={item.key}>
+                            <p><strong>{item.nonDirectional?'Non-directional — no position inferred':label(item.direction)}</strong>{item.paraphrase?' · '+item.paraphrase:''}</p>
+                            {item.clarification?<p><strong>Review qualification:</strong> {item.clarification}</p>:null}
+                            <p className={preview.note}>Source locator: {item.locator} · Observed {item.observedAt.slice(0,10)} · Reviewed {item.reviewedOn.slice(0,10)}</p>
+                            <a href={item.source} target="_blank" rel="noreferrer">Open original publisher ↗</a>
+                            {item.homepageSource?<p className={preview.note}>Attribution verified via <a href={item.homepageSource} target="_blank" rel="noreferrer">separate named campaign homepage</a>.</p>:null}
+                            <details className={preview.note}><summary>Source and review provenance</summary><p>Original SHA-256: <code>{item.bodySha}</code></p><p>Review SHA-256: <code>{item.reviewSha}</code></p><p>Review status: {label(item.reviewStatus)}</p></details>
+                          </article>
+                        ))}
+                      </details>
+                    ))}
+                  </section>
+                ))}
+              </>
             )}
           </section>
           <section className={preview.panel}>

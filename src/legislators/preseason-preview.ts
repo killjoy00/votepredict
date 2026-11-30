@@ -47,13 +47,14 @@ export const TYPES={
   validation:PREFIX+'exact-policy-validation+json',
   supplement:PREFIX+'archived-policy-review+json',
   prior:PREFIX+'browser-policy-review+json',
+  housingPrior:PREFIX+'housing-questionnaire-review+json',
   receipt:PREFIX+'source-review+json',
   finance:PREFIX+'finance-report-review+json',
   financeDetail:PREFIX+'finance-summary-validation-v2+json',
   financeDetailV1:PREFIX+'finance-summary-validation+json',
   financeEvent:PREFIX+'finance-collection+json',
 } as const;
-export type ArchiveRow={sha256:string;media_type:string;value:unknown;original_present:boolean;receipt_value:unknown;prior_value:unknown;lineage_value?:unknown;lineage_type?:string|null};
+export type ArchiveRow={sha256:string;media_type:string;value:unknown;original_present:boolean;receipt_value:unknown;prior_value:unknown;lineage_value?:unknown;lineage_type?:string|null;homepage_receipt?:unknown;homepage_original_present?:boolean};
 // Only bounded metadata for the selected pinned identity is returned; original
 // bodies stay in the archive. The existing table has a hash/body CHECK and
 // append-only trigger. No query interprets unreviewed website content as policy.
@@ -72,20 +73,27 @@ export const PREVIEW_ARCHIVE_SQL=`
                 ELSE (original.media_type='application/octet-stream' OR original.media_type LIKE 'text/html%') END),false) AS original_present,
          CASE WHEN receipt.media_type=$3 AND octet_length(receipt.body)<=131072
            THEN convert_from(receipt.body,'UTF8')::jsonb END AS receipt_value,
-         CASE WHEN prior.media_type=$4 AND octet_length(prior.body)<=131072
+         CASE WHEN prior.media_type IN ($4,$9) AND octet_length(prior.body)<=131072
            THEN convert_from(prior.body,'UTF8')::jsonb END AS prior_value,
          CASE WHEN lineage.media_type IN ($7,$8) AND octet_length(lineage.body)<=262144
            THEN convert_from(lineage.body,'UTF8')::jsonb END AS lineage_value,
-         lineage.media_type AS lineage_type
+         lineage.media_type AS lineage_type,
+         CASE WHEN home_receipt.media_type=$3 AND octet_length(home_receipt.body)<=131072
+           THEN convert_from(home_receipt.body,'UTF8')::jsonb END AS homepage_receipt,
+         COALESCE(home_original.sha256 IS NOT NULL AND
+           octet_length(home_original.body)::text=s.value#>>'{homepageAttribution,sourceBodyBytes}' AND
+           (home_original.media_type='application/octet-stream' OR home_original.media_type LIKE 'text/html%'),false) AS homepage_original_present
     FROM selected s
     LEFT JOIN evidence_content_blobs original ON original.sha256=COALESCE(s.value->>'sourceBodySha256',s.value#>>'{sourceReceipt,bodySha256}')
     LEFT JOIN evidence_content_blobs receipt ON receipt.sha256=s.value->>'sourceReceiptSha256'
     LEFT JOIN evidence_content_blobs prior ON prior.sha256=s.value->>'priorReviewSha256'
     LEFT JOIN evidence_content_blobs lineage ON lineage.sha256=COALESCE(s.value->>'previousValidationSha256',s.value->>'sourceCollectionEventSha256')
+    LEFT JOIN evidence_content_blobs home_receipt ON home_receipt.sha256=s.value#>>'{homepageAttribution,sourceReceiptSha256}'
+    LEFT JOIN evidence_content_blobs home_original ON home_original.sha256=s.value#>>'{homepageAttribution,sourceBodySha256}'
    ORDER BY s.sha256
 `;
 export function archiveParams(id:string) {
-  return [id,[TYPES.validation,TYPES.supplement,TYPES.finance,TYPES.financeDetail],TYPES.receipt,TYPES.prior,TYPES.finance,TYPES.financeDetail,TYPES.financeDetailV1,TYPES.financeEvent];
+  return [id,[TYPES.validation,TYPES.supplement,TYPES.finance,TYPES.financeDetail],TYPES.receipt,TYPES.prior,TYPES.finance,TYPES.financeDetail,TYPES.financeDetailV1,TYPES.financeEvent,TYPES.housingPrior];
 }
 
 type Obj=Record<string,unknown>;
@@ -105,7 +113,60 @@ function bound(v:Obj,m:ProjectedMember) {
 function projected(v:Obj,m:ProjectedMember) {
   return bound(v,m)&&v.rosterStatus==='projected_not_activation_verified';
 }
-export type PolicyItem={key:string;topic:string;direction:string;paraphrase?:string;locator:string;clarification?:string;source:string;observedAt:string;reviewedOn:string;bodySha:string};
+export type PolicySourceKind='candidate_campaign_page'|'published_candidate_questionnaire'|'candidate_interview';
+export type PolicyItem={key:string;topic:string;direction:string;paraphrase?:string;locator:string;clarification?:string;source:string;observedAt:string;reviewedOn:string;bodySha:string;reviewSha:string;sourceKind:PolicySourceKind;nonDirectional:boolean;reviewStatus:string;homepageSource?:string};
+export const POLICY_SOURCE_LABELS:Record<PolicySourceKind,string>={
+  candidate_campaign_page:'Campaign platforms',
+  published_candidate_questionnaire:'Candidate questionnaires',
+  candidate_interview:'Candidate interviews',
+};
+const NON_DIRECTIONAL_STATUSES=new Set(['supported_non_directional_conflict','supported_non_directional_no_proposal','supported_non_directional_general_context']);
+function sourceKind(v:unknown):PolicySourceKind|undefined{
+  return v==='candidate_campaign_page'||v==='published_candidate_questionnaire'||v==='candidate_interview'?v:undefined;
+}
+function samePolicyUrl(a:unknown,b:string){return typeof a==='string'&&a.replace(/\/+$/,'')===b.replace(/\/+$/,'');}
+function homepageProof(member:ProjectedMember,row:ArchiveRow,v:Obj,receipt:Obj):string|undefined{
+  const h=obj(v.homepageAttribution),r=obj(row.homepage_receipt),u=web(v.sourceUrl),home=web(h?.sourceUrl);
+  if(v.batch!=='2026-11-29-pilot-3-exact-policy-review-c'||v.originalIdentityNameMentioned!==false||
+     v.identityAndAttribution!=='candidate_campaign_and_projected_seat_binding_verified_with_separate_exact_homepage'||
+     receipt.identityNameMentioned!==false||receipt.runId!=='46153502912:1'||!h||!r||!u||!home||!row.homepage_original_present||
+     h.sourceRunId!=='46266927525:1'||h.verifiedSameOriginPolicyLink!==true||h.verifiedNamedHomepageAndDistrict!==true||
+     h.identityNameFromFrozenRoster!==true||![member.name,member.electionName].includes(String(h.identityName))||
+     !str(h.seatLabel,80)?.endsWith(member.seat.split(':')[1])||
+     !sha(h.sourceReceiptSha256)||!sha(h.sourceBodySha256)||h.sourceBodySha256===v.sourceBodySha256||
+     h.sourceReceiptSha256===v.sourceReceiptSha256||!integer(h.sourceBodyBytes)||
+     !date(h.observedAt)||Date.parse(String(h.observedAt))<Date.parse(String(v.observedAt))||
+     !bound(r,member)||r.schemaVersion!=='2027-preseason-source-review-v1'||r.runId!==h.sourceRunId||
+     r.sourceKind!=='candidate_campaign_page'||r.rawBodyRetained!==true||r.identityNameMentioned!==true||
+     r.sourceUrl!==h.sourceUrl||r.bodySha256!==h.sourceBodySha256||r.bodyBytes!==h.sourceBodyBytes||r.observedAt!==h.observedAt)return;
+  const site=new URL(u),homepage=new URL(home);
+  if(site.origin!==homepage.origin||site.pathname==='/'||homepage.pathname!=='/'||homepage.search||homepage.hash)return;
+  return home;
+}
+function archivedAttribution(member:ProjectedMember,row:ArchiveRow,v:Obj,receipt:Obj,kind:PolicySourceKind,exact:boolean){
+  if(v.homepageAttribution!==undefined){
+    const home=exact&&kind==='candidate_campaign_page'?homepageProof(member,row,v,receipt):undefined;
+    return {ok:!!home,home};
+  }
+  if(receipt.identityNameMentioned===true)return {ok:true,home:undefined};
+  if(!exact||receipt.identityNameMentioned!==false)return {ok:false,home:undefined};
+  // The initial manually reconciled batches explicitly verified attribution
+  // in context even when the literal-name heuristic was false. Only these
+  // known, immutable reviewed batch contracts qualify; no general bypass.
+  const contextual=v.batch==='2026-11-26-archived-policy-validation-v1'&&
+    v.identityAndAttribution==='candidate_response_or_campaign_position_verified_in_context';
+  const platform=v.batch==='2026-11-27-platform-original-validation-v1'&&kind==='candidate_campaign_page'&&
+    v.identityAndAttribution==='candidate_campaign_and_projected_seat_binding_verified';
+  return {ok:contextual||platform,home:undefined};
+}
+export function groupPolicyObservations(items:readonly PolicyItem[]){
+  return (Object.keys(POLICY_SOURCE_LABELS) as PolicySourceKind[]).map(kind=>{
+    const rows=items.filter(x=>x.sourceKind===kind).sort((a,b)=>a.topic.localeCompare(b.topic)||a.source.localeCompare(b.source)||a.key.localeCompare(b.key));
+    const byTopic=new Map<string,PolicyItem[]>();
+    for(const item of rows)byTopic.set(item.topic,[...(byTopic.get(item.topic)??[]),item]);
+    return {kind,label:POLICY_SOURCE_LABELS[kind],count:rows.length,topics:[...byTopic].map(([topic,observations])=>({topic,observations}))};
+  }).filter(g=>g.count>0);
+}
 export type FinanceDetail={key:string;reviewedAt:string;disbursementsCents?:number;beginningCashCents?:number;endingCashCents?:number;reportedLoansCents?:number;cashReceiptsCents:number;inKindReceiptsCents:number;cashDisbursementsCents?:number;unpaidBillsCents?:number;inKindDisbursementsCents?:number};
 export type FinanceItem={key:string;registration:string;reportUrl:string;periodStart?:string;periodEnd?:string;received?:string;observedAt:string;receiptsCents?:number;bodySha:string;detail?:FinanceDetail};
 
@@ -184,31 +245,53 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
       continue;
     }
     const receipt=obj(row.receipt_value),source=web(v.sourceUrl),observedAt=date(v.observedAt),reviewedOn=date(v.reviewedOn),bodySha=v.sourceBodySha256;
-    if(!isIncoming(member)||v.memberName!==member.name||v.exactRawBodyMatchingReviewProved!==true||!source||!observedAt||!reviewedOn||!sha(bodySha)||
-       !sha(v.sourceReceiptSha256)||!integer(v.sourceBodyBytes)||!receipt||!bound(receipt,member)||receipt.schemaVersion!=='2027-preseason-source-review-v1'||receipt.rawBodyRetained!==true||
-       receipt.identityNameMentioned!==true||receipt.sourceKind!=='candidate_campaign_page'||receipt.sourceUrl!==v.sourceUrl||
-       receipt.bodySha256!==bodySha||receipt.bodyBytes!==v.sourceBodyBytes||receipt.observedAt!==v.observedAt){held++;continue;}
+    const kind=sourceKind(receipt?.sourceKind);
     const exact=row.media_type===TYPES.validation&&v.schemaVersion==='2027-preseason-exact-policy-validation-v1';
     const supplement=row.media_type===TYPES.supplement&&v.schemaVersion==='2027-preseason-archived-policy-review-v1';
+    if(!isIncoming(member)||v.memberName!==member.name||v.exactRawBodyMatchingReviewProved!==true||!source||!observedAt||!reviewedOn||reviewedOn.slice(0,10)<observedAt.slice(0,10)||!sha(bodySha)||
+       (!exact&&!supplement)||!kind||!sha(v.sourceReceiptSha256)||!integer(v.sourceBodyBytes)||!receipt||!bound(receipt,member)||receipt.schemaVersion!=='2027-preseason-source-review-v1'||receipt.rawBodyRetained!==true||
+       receipt.sourceUrl!==v.sourceUrl||receipt.bodySha256!==bodySha||receipt.bodyBytes!==v.sourceBodyBytes||receipt.observedAt!==v.observedAt||
+       (v.sourceKind!==undefined&&v.sourceKind!==kind)){held++;continue;}
+    const attribution=archivedAttribution(member,row,v,receipt,kind,exact);
+    if(!attribution.ok){held++;continue;}
     const prior=obj(row.prior_value);
-    if(exact&&(!prior||!projected(prior,member)||prior.schemaVersion!=='2027-preseason-browser-policy-review-v1'||prior.memberName!==member.name||
-        !str(prior.sourceUrl,2000)||String(prior.sourceUrl).replace(/\/+$/,'')!==source.replace(/\/+$/,'')||!Array.isArray(prior.statements))){held++;continue;}
-    const statements=exact?v.validations:supplement?v.statements:undefined;
-    if(!Array.isArray(statements)||statements.length<1||statements.length>30){held++;continue;}
+    const housing=prior?.schemaVersion==='2027-preseason-housing-questionnaire-review-v1';
+    if(exact&&(!sha(v.priorReviewSha256)||!prior||!projected(prior,member)||
+        (!housing&&prior.schemaVersion!=='2027-preseason-browser-policy-review-v1')||
+        (housing&&(kind!=='published_candidate_questionnaire'||v.batch!=='2026-11-27-housing-original-validation-v1'))||
+        prior.memberName!==member.name||prior.sourceKind!==kind||!samePolicyUrl(prior.sourceUrl,source)||!Array.isArray(prior.statements))){held++;continue;}
+    const statements=exact?v.validations:v.statements;
+    if(!Array.isArray(statements)||statements.length<1||statements.length>30||(exact&&(prior!.statements as unknown[]).length!==statements.length)){held++;continue;}
     const accepted:PolicyItem[]=[];
     for(let i=0;i<statements.length;i++){
       const item=obj(statements[i]);
       if(!item)break;
       const original=exact?obj((prior!.statements as unknown[])[i]):item;
       const topic=str(item.topic,150),direction=str(item.direction,150),locator=str(item.sourceLocator,350);
+      const status=exact?String(item.status):'exact_source_reviewed';
+      const nonDirectional=NON_DIRECTIONAL_STATUSES.has(status)||original?.directionalCandidate===false;
+      const representation=housing?'reviewer_paraphrase_of_candidate_response':'reviewer_paraphrase_of_candidate_position';
       if(!original||!topic||!direction||!locator||original.topic!==topic||original.direction!==direction||
-         original.billId!==null||original.voteChoice!==null||original.representation!=='reviewer_paraphrase_of_candidate_position'||
-         (exact&&(item.statementIndex!==i||!['supported','supported_with_clarification'].includes(String(item.status))||
-           (item.status==='supported_with_clarification'&&!str(item.clarification,500)))))break;
-      accepted.push({key:row.sha256+':'+i,topic,direction,paraphrase:str(original.paraphrase,600),locator,clarification:str(item.clarification,500),source,observedAt,reviewedOn,bodySha});
+         original.billId!==null||original.voteChoice!==null||original.representation!==representation||
+         (housing&&(!Number.isInteger(original.questionNumber)||Number(original.questionNumber)<1||Number(original.questionNumber)>6))||
+         (exact&&(item.statementIndex!==i||!['supported','supported_with_clarification'].includes(status)&&!NON_DIRECTIONAL_STATUSES.has(status)||
+           (status==='supported_with_clarification'&&!str(item.clarification,500)))))break;
+      accepted.push({key:row.sha256+':'+i,topic,direction,paraphrase:str(original.paraphrase,600),locator,clarification:str(item.clarification,500),source,observedAt,reviewedOn,bodySha,reviewSha:row.sha256,sourceKind:kind,nonDirectional,reviewStatus:status,homepageSource:attribution.home});
     }
     if(accepted.length!==statements.length){held++;continue;}
     policies.push(...accepted);
+  }
+  // An exact prior review can have only one accepted validation. Do not
+  // count duplicate validation records as separate policy observations.
+  const validatedPrior=new Map<string,string[]>();
+  for(const row of rows.filter(r=>r.media_type===TYPES.validation)){
+    const prior=obj(row.value)?.priorReviewSha256;
+    if(sha(prior)&&policies.some(p=>p.reviewSha===row.sha256))validatedPrior.set(prior,[...(validatedPrior.get(prior)??[]),row.sha256]);
+  }
+  const duplicateReviews=new Set([...validatedPrior.values()].filter(v=>v.length>1).flat());
+  if(duplicateReviews.size){
+    held+=duplicateReviews.size;
+    for(let i=policies.length-1;i>=0;i--)if(duplicateReviews.has(policies[i].reviewSha))policies.splice(i,1);
   }
   // Attach V2 detail only to an already accepted report. Never sum report
   // versions or select the newest conflicting detail by retrieval time.
