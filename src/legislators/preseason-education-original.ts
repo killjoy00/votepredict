@@ -86,12 +86,12 @@ export async function readEducationOriginal(pool:Pick<Pool,'connect'>,id:string)
     await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');begun=true;
     await client.query("SET LOCAL statement_timeout='5s'");
     const receipts=(await client.query<BlobRow>(
-      "SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND octet_length(body)<=$2 AND convert_from(body,'UTF8')::jsonb->>'lrlId'=$3 AND convert_from(body,'UTF8')::jsonb->>'sourceKind'=$4 ORDER BY sha256 LIMIT 2",
+      "WITH metadata AS MATERIALIZED (SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND octet_length(body)<=$2) SELECT sha256,media_type,body FROM metadata WHERE convert_from(body,'UTF8')::jsonb->>'lrlId'=$3 AND convert_from(body,'UTF8')::jsonb->>'sourceKind'=$4 ORDER BY sha256 LIMIT 2",
       [RECEIPT,MAX_METADATA,id,KIND])).rows;
     const receipt=educationReceipt(target,receipts);
     if(!receipt)return;
     const events=(await client.query<BlobRow>(
-      "SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND octet_length(body)<=$2 AND convert_from(body,'UTF8')::jsonb->>'runId'=$3 ORDER BY sha256 LIMIT 3",
+      "WITH metadata AS MATERIALIZED (SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND octet_length(body)<=$2) SELECT sha256,media_type,body FROM metadata WHERE convert_from(body,'UTF8')::jsonb->>'runId'=$3 ORDER BY sha256 LIMIT 3",
       [EVENT,MAX_METADATA,receipt.runId])).rows;
     if(!educationLedger(target,receipt,events))return;
     const originals=(await client.query<BlobRow>(

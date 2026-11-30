@@ -1,0 +1,5 @@
+# Owner password recovery
+
+The existing owner identity stays unchanged. The sign-in page links to an owner-only recovery request form; the provider sends its standard single-use, expiring reset link to the stored owner email. The destination is the exact production Vercel origin. Reset tokens and passwords are validated by Neon Auth, never stored or logged by the application. The request response does not disclose whether an address is the owner. The new password is entered only in the app. Enable provider session revocation on password reset and ensure the exact production origin is trusted before release. The shared provider email service must be confirmed with an actual owner-requested delivery. No database migrations, owner role changes or credential replacement.
+
+Release acceptance: exact-head and main CI, trusted redirect origin, email service configuration, existing protected deployment gate, health binding, unauthenticated routes and actual email delivery/reset by the owner. Never fabricate a reset token, disable auth protection, or log provider responses containing secrets.
