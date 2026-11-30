@@ -29,9 +29,17 @@ test('committee ledger binds exact member, chamber, session and source and keeps
       await client.query("INSERT INTO member_votes(vote_event_id,membership_id,source_member_name,normalized_member_name,choice) VALUES($1,$2,$3,$3,$4)",[eventId,membership,name,choice]);
     }
     const raw=await source('senate_committee_minutes_html','raw',{rawPrepassageVotes:{sourceType:'mn_senate_committee_minutes_html',sessionSlug:'one',sourceDate:'2025-03-04',hearing:{committeeName:'Education'},records:[{ordinal:1,venue:'committee',billIdentifier:'SF 23',voteKind:'amendment',method:'roll_call',yeaCount:4,nayCount:2,namesMatchTally:false,motionText:'Question',memberVotes:[{name:'Subject',choice:'yea'},{name:'Subject alias',choice:'nay'}]},{ordinal:2,venue:'floor',method:'roll_call',memberVotes:[{name:'Subject',choice:'yea'}]}]}});
+    // The current raw view joins on exact printed_name as well as ordinal.
+    // First demonstrate that a stale crosswalk cannot manufacture a conflict.
     for(const [ordinal,index,member] of [[1,0,m],[1,1,m],[2,0,m]]){
       await client.query("INSERT INTO senate_raw_vote_member_mentions(source_document_id,record_ordinal,name_ordinal,role,printed_name,membership_id,match_method) VALUES($1,$2,$3,'voter','Subject',$4,'exact')",[raw,ordinal,index,member]);
     }
+    const stale=(await client.query<CommitteeRecord>(RAW_COMMITTEE_SQL,[l])).rows;
+    assert.equal(stale.length,1);
+    assert.equal(stale[0].choice,'yea');
+    // Correct the synthetic alias crosswalk, then confirm the conflicting
+    // explicitly linked source choices are withheld instead of guessed.
+    await client.query("UPDATE senate_raw_vote_member_mentions SET printed_name='Subject alias' WHERE source_document_id=$1 AND record_ordinal=1 AND name_ordinal=1 AND role='voter'",[raw]);
     const rows=(await client.query<CommitteeRecord>(ACCEPTED_COMMITTEE_SQL,[l])).rows;
     assert.equal(rows.length,1);assert.equal(rows[0].record_key,e);assert.equal(rows[0].committee,'Education');assert.equal(rows[0].choice,'yea');
     const observations=(await client.query<CommitteeRecord>(RAW_COMMITTEE_SQL,[l])).rows;
