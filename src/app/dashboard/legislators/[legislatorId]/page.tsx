@@ -136,6 +136,10 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
         <Link href={`/dashboard/legislators/${legislatorId}/votes`} className={styles.recordEntryLink}>Explore voting history →</Link>
       </section>
 
+      <section className={styles.recordEntry} aria-label="Prospective forecast accuracy">
+        <div><span className={styles.kicker}>Prospective forecasting</span><h2>Individual forecast accuracy</h2><p>Inspect your saved pre-vote predictions against official matched outcomes; separate Quick and Deep and explicit scoring denominators.</p></div>
+        <Link href={`/dashboard/legislators/${legislatorId}/forecast-accuracy`} className={styles.recordEntryLink}>Explore forecast accuracy →</Link>
+      </section>
       <section className={styles.recordEntry} aria-label="Legislator comparison">
         <div><span className={styles.kicker}>Matched voting comparison</span><h2>Compare with another legislator</h2><p>Compare choices only on shared, exact recorded roll calls, with explicit denominators and source links.</p></div>
         <Link href={`/dashboard/legislators/compare?left=${legislatorId}`} className={styles.recordEntryLink}>Compare legislators →</Link>
