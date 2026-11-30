@@ -54,7 +54,13 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <a href={member.sourceUrl} target="_blank" rel="noreferrer">Open linked Legislative Reference Library identity ↗</a>
         {canonical?<p><Link href={'/dashboard/legislators/'+canonical.id}>Browse existing legislative history by exact LRL identity →</Link></p>:<p>No canonical person record is currently linked by exact LRL identity. The preview does not create one.</p>}
       </section>
-      <section className={preview.panel}>
+      <nav className={preview.overview} aria-label="Dossier sections">
+        <a href="#district"><span>Election context</span><strong>{district?.status==='reported_tally'?pct(district.leaderShare):'Unavailable'}</strong><small>Reported vote share →</small></a>
+        <a href="#policy"><span>Policy observations</span><strong>{archive?archive.policies.length:'Unavailable'}</strong><small>Reviewed source statements →</small></a>
+        <a href={archive?"#finance":"#policy"}><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Displayable official filings →</small></a>
+        <a href="#prior-votes"><span>Historical receipts</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled prior votes →</small></a>
+      </nav>
+      <section id="district" className={preview.panel}>
         <span className={styles.kicker}>Election and district context</span>
         <h2>2026 reported district results</h2>
         {district?.status==='reported_tally'?(
@@ -67,39 +73,9 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <p className={preview.note}>Official downloadable district results observed {DISTRICT_OBSERVATION_DATE}; final certified tallies are not established by this checkpoint. Vote share is district election context, not a forecast or policy measure.</p>
         <a href={DISTRICT_SOURCE_URL} target="_blank" rel="noreferrer">Open official district-results source ↗</a>
       </section>
-          <section className={preview.panel}>
-            <span className={styles.kicker}>Older House roll-call receipts · review only</span>
-            <h2>Prior legislative voting records</h2>
-            {!history?<p>Older historical receipts are temporarily unavailable.</p>:!history.votes.length?<p>No eligible historical pilot receipts are displayable for this person. This does not imply no earlier service or votes.</p>:(
-              <>
-                <div className={preview.metrics}>
-                  <div><span>Archived named-vote receipts</span><strong>{history.votes.length}</strong><small>Sampled prior sessions only</small></div>
-                  <div><span>Recorded Yes / No</span><strong>{history.votes.filter(v=>v.choice==='yea').length} / {history.votes.filter(v=>v.choice==='nay').length}</strong><small>Not a voting rate or a forecast</small></div>
-                </div>
-                {Array.from(new Set(history.votes.map(v=>v.priorSession))).map(session=>(
-                  <details className={preview.record} key={session}>
-                    <summary><strong>House {session}</strong> · {history.votes.filter(v=>v.priorSession===session).length} named records</summary>
-                    <div className={preview.records}>{history.votes.filter(v=>v.priorSession===session).map(v=>(
-                      <article key={v.key} className={preview.record}>
-                        <h3>{v.billIdentifier} · {v.choice==='yea'?'Yes':'No'}</h3>
-                        <p>{v.motionText}</p><p className={preview.note}>{v.occurredOn} · Prior district {v.priorDistrict} · Printed name {v.sourceName} · {label(v.voteKind)} · Journal page {v.journalPage} · Printed tally {v.yeaCount} Yes / {v.nayCount} No</p>
-                        <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Open official historical roll call ↗</a> · <a href={v.identityUrl} target="_blank" rel="noreferrer">LRL prior-service identity ↗</a></p>
-                        <details className={preview.note}><summary>Historical receipt provenance</summary>
-                          <p>Original response digest (body not retained): <code>{v.bodySha}</code></p><p>Observed {v.observedAt}</p>
-                          <p>Document receipt SHA-256: <code>{v.documentSha}</code></p><p>Named review SHA-256: <code>{v.reviewSha}</code></p><p>Pilot manifest SHA-256: <code>{v.manifestSha}</code></p>
-                        </details>
-                      </article>
-                    ))}</div>
-                  </details>
-                ))}
-              </>
-            )}
-            {history?.held?<p className={preview.note}>{history.held} historical receipt(s) withheld by provenance or duplicate checks.</p>:null}
-            <p className={preview.note}>These are review-only records from a bounded historical collection pilot. Original response bodies were not retained, so these are not exact-original validations. Do not combine them with canonical voting-history totals, infer missing votes, link them to 2027 bills, or treat the sample as complete coverage or model evidence.</p>
-          </section>
-      {!archive?<section className={preview.panel}><h2>Archived research temporarily unavailable</h2><p>The roster and district checkpoint are still available. The archive could not be read or exceeded its display integrity limit. No zero-coverage claim is made.</p></section>:(
+      {!archive?<section id="policy" className={preview.panel}><h2>Archived research temporarily unavailable</h2><p>The roster and district checkpoint are still available. The archive could not be read or exceeded its display integrity limit. No zero-coverage claim is made.</p></section>:(
         <>
-          <section className={preview.panel}>
+          <section id="policy" className={preview.panel}>
             <span className={styles.kicker}>Exact-source reviewed · non-serving</span>
             <h2>Candidate policy observations</h2>
             <p>Exact-source reviewed candidate statements and questionnaire responses. These are attributed policy observations, not legislative votes, independent corroboration, or admitted model evidence. Repeated topics are separate source observations, not votes or independent positions.</p>
@@ -113,8 +89,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                 {groupPolicyObservations(archive.policies).map(group=>(
                   <section key={group.kind} className={preview.records}>
                     <h3>{group.label} ({group.count})</h3>
-                    {group.topics.map(topic=>(
-                      <details key={topic.topic} className={preview.record} open>
+                    {group.topics.map((topic,index)=>(
+                      <details key={topic.topic} className={preview.record} open={index===0}>
                         <summary><strong>{label(topic.topic)}</strong> · {topic.observations.length} source observation(s)</summary>
                         {topic.observations.map(item=>(
                           <article key={item.key}>
@@ -133,7 +109,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               </>
             )}
           </section>
-          <section className={preview.panel}>
+          <section id="finance" className={preview.panel}>
             <span className={styles.kicker}>Official report inventory · non-serving</span>
             <h2>Campaign-finance reports</h2>
             {!archive.finances.length?<p>No matching report receipt is displayable. This is not evidence of no filing or contributions.</p>:(
@@ -164,6 +140,36 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
           {archive.held?<p className={preview.note}>{archive.held} selected metadata record(s) withheld by the preview identity/provenance checks. This is not an archive-wide coverage count.</p>:null}
         </>
       )}
+          <section id="prior-votes" className={preview.panel}>
+            <span className={styles.kicker}>Older House roll-call receipts · review only</span>
+            <h2>Prior legislative voting records</h2>
+            {!history?<p>Older historical receipts are temporarily unavailable.</p>:!history.votes.length?<p>No eligible historical pilot receipts are displayable for this person. This does not imply no earlier service or votes.</p>:(
+              <>
+                <div className={preview.metrics}>
+                  <div><span>Archived named-vote receipts</span><strong>{history.votes.length}</strong><small>Sampled prior sessions only</small></div>
+                  <div><span>Recorded Yes / No</span><strong>{history.votes.filter(v=>v.choice==='yea').length} / {history.votes.filter(v=>v.choice==='nay').length}</strong><small>Not a voting rate or a forecast</small></div>
+                </div>
+                {Array.from(new Set(history.votes.map(v=>v.priorSession))).map(session=>(
+                  <details className={preview.record} key={session}>
+                    <summary><strong>House {session}</strong> · {history.votes.filter(v=>v.priorSession===session).length} named records</summary>
+                    <div className={preview.records}>{history.votes.filter(v=>v.priorSession===session).map(v=>(
+                      <article key={v.key} className={preview.record}>
+                        <h3>{v.billIdentifier} · {v.choice==='yea'?'Yes':'No'}</h3>
+                        <p>{v.motionText}</p><p className={preview.note}>{v.occurredOn} · Prior district {v.priorDistrict} · Printed name {v.sourceName} · {label(v.voteKind)} · Journal page {v.journalPage} · Printed tally {v.yeaCount} Yes / {v.nayCount} No</p>
+                        <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Open official historical roll call ↗</a> · <a href={v.identityUrl} target="_blank" rel="noreferrer">LRL prior-service identity ↗</a></p>
+                        <details className={preview.note}><summary>Historical receipt provenance</summary>
+                          <p>Original response digest (body not retained): <code>{v.bodySha}</code></p><p>Observed {v.observedAt}</p>
+                          <p>Document receipt SHA-256: <code>{v.documentSha}</code></p><p>Named review SHA-256: <code>{v.reviewSha}</code></p><p>Pilot manifest SHA-256: <code>{v.manifestSha}</code></p>
+                        </details>
+                      </article>
+                    ))}</div>
+                  </details>
+                ))}
+              </>
+            )}
+            {history?.held?<p className={preview.note}>{history.held} historical receipt(s) withheld by provenance or duplicate checks.</p>:null}
+            <p className={preview.note}>These are review-only records from a bounded historical collection pilot. Original response bodies were not retained, so these are not exact-original validations. Do not combine them with canonical voting-history totals, infer missing votes, link them to 2027 bills, or treat the sample as complete coverage or model evidence.</p>
+          </section>
     </main>
   );
 }
