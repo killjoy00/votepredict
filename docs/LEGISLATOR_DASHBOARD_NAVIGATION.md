@@ -1,0 +1,3 @@
+# Legislator dashboard navigation
+
+Presentation-only refinement: one compact responsive research workspace replaces five full-width feature callouts and exposes the evidence library at the same level. Profile jump links lead directly to issues, stored evidence, historical campaign finance and service history. Directory links prominently distinguish projected 2027 dossiers from canonical membership and matched vote comparisons. Existing underlying summaries, sources and specialist panels remain unchanged. No new database access, collection, forecast/model change or deployment. Responsive CSS and a route-link unit test; visual rendering and accessibility checks in the deployed app remain unverified.

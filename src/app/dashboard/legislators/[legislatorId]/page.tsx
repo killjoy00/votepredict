@@ -4,6 +4,7 @@ import { requireOwner } from '@/lib/auth/guard';
 import { loadLegislatorGamblingSummary } from '@/gambling/intelligence';
 import { loadLegislatorIssueSummaries } from '@/legislators/issue-summary';
 import { loadLegislatorProfile } from '@/legislators/profile';
+import { legislatorProfileLinks } from '@/legislators/profile-navigation';
 import { officialFilingDisplayTitle, officialFilingStatusLabel, officialFilingReviewLabel, officialFilingEstimatedAvailabilityLabel } from '@/evidence/cfb-historical-official-filings';
 import gamblingStyles from './gambling-summary.module.css';
 import issueStyles from './issue-summary.module.css';
@@ -127,34 +128,24 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
         </article>
       </section>
 
-      <section className={styles.recordEntry} aria-label="Detailed voting record">
-        <div>
-          <span className={styles.kicker}>Full voting record</span>
-          <h2>See how {profile.name} has voted</h2>
-          <p>Explore term-by-term voting patterns, recorded party-majority departures, matched chamber comparisons, and the source behind each roll call.</p>
+      <section className={styles.exploreSection} aria-labelledby="profile-explore-heading">
+        <div className={styles.exploreHeading}>
+          <div><span className={styles.kicker}>Explore this legislator</span><h2 id="profile-explore-heading">Research workspace</h2></div>
+          <nav className={styles.profileJump} aria-label="Jump to profile details">
+            <a href="#issue-intelligence">Issues</a>
+            <a href="#source-evidence">Evidence</a>
+            <a href="#campaign-finance">Finance</a>
+            <a href="#service-history">Service history</a>
+          </nav>
         </div>
-        <Link href={`/dashboard/legislators/${legislatorId}/votes`} className={styles.recordEntryLink}>Explore voting history →</Link>
-      </section>
-
-      <section className={styles.recordEntry} aria-label="Prospective forecast accuracy">
-        <div><span className={styles.kicker}>Prospective forecasting</span><h2>Individual forecast accuracy</h2><p>Inspect your saved pre-vote predictions against official matched outcomes; separate Quick and Deep and explicit scoring denominators.</p></div>
-        <Link href={`/dashboard/legislators/${legislatorId}/forecast-accuracy`} className={styles.recordEntryLink}>Explore forecast accuracy →</Link>
-      </section>
-      <section className={styles.recordEntry} aria-label="Legislator comparison">
-        <div><span className={styles.kicker}>Matched voting comparison</span><h2>Compare with another legislator</h2><p>Compare choices only on shared, exact recorded roll calls, with explicit denominators and source links.</p></div>
-        <Link href={`/dashboard/legislators/compare?left=${legislatorId}`} className={styles.recordEntryLink}>Compare legislators →</Link>
-      </section>
-      <section className={styles.recordEntry} aria-label="Committee vote ledger">
-        <div><span className={styles.kicker}>Committee voting</span><h2>Historical committee roll calls</h2><p>Inspect accepted named Senate committee votes and separate raw source observations by membership, motion and committee.</p></div>
-        <Link href={`/dashboard/legislators/${legislatorId}/committee-votes`} className={styles.recordEntryLink}>Explore committee votes →</Link>
-      </section>
-      <section className={styles.recordEntry} aria-label="Legislative activity dossier">
-        <div>
-          <span className={styles.kicker}>Legislative activity</span>
-          <h2>Authorship, sponsorship &amp; committee records</h2>
-          <p>Explore linked bills, recorded source-chamber passage, author changes, and source observations of Senate committee and leadership roles.</p>
+        <div className={styles.exploreGrid}>
+          {legislatorProfileLinks(legislatorId).map(item=>(
+            <Link className={styles.exploreCard} key={item.key} href={item.href}>
+              <div><strong>{item.title}</strong><p>{item.description}</p></div>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ))}
         </div>
-        <Link href={`/dashboard/legislators/${legislatorId}/activity`} className={styles.recordEntryLink}>Explore legislative activity →</Link>
       </section>
 
       {gambling ? (
@@ -191,7 +182,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Issue intelligence</span>
-                <h2>How this legislator behaves by issue</h2>
+                <h2 id="issue-intelligence">How this legislator behaves by issue</h2>
               </div>
               <span>Voting patterns, party breaks, cross-party overlap and sourced evidence · tap for full dossier</span>
             </header>
@@ -361,7 +352,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Source-backed intelligence</span>
-                <h2>Stored evidence</h2>
+                <h2 id="source-evidence">Stored evidence</h2>
               </div>
               <Link href={`/dashboard/legislators/${legislatorId}/evidence`} className={styles.sourceLink}>Browse all stored evidence →</Link>
             </header>
@@ -417,7 +408,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Official campaign finance records</span>
-                <h3>Historical CFB filings (2021–25)</h3>
+                <h3 id="campaign-finance">Historical CFB filings (2021–25)</h3>
               </div>
             </header>
             {historicalFilings ? (
@@ -581,7 +572,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Service history</span>
-                <h3>Memberships in the corpus</h3>
+                <h3 id="service-history">Memberships in the corpus</h3>
               </div>
             </header>
             <div className={styles.membershipList}>

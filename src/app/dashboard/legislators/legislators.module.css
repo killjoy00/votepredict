@@ -548,3 +548,21 @@
 .recordEntry p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; max-width: 690px; }
 .recordEntryLink { flex-shrink: 0; padding: 10px 14px; border-radius: 9px; color: white; background: var(--accent); font-size: 13px; text-decoration: none; font-weight: 750; }
 @media (max-width: 620px) { .recordEntry { flex-direction: column; align-items: flex-start; gap: 12px; } }
+
+/* Compact research navigation: avoid six full-width repeated callouts. */
+.exploreSection { border: 1px solid var(--line); border-radius: 16px; background: var(--panel-strong); padding: clamp(15px, 2.5vw, 22px); margin: 12px 0; min-width: 0; }
+.exploreHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.exploreHeading h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: -.025em; }
+.profileJump { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; }
+.profileJump a { color: var(--accent); font-size: 13px; font-weight: 650; text-underline-offset: 3px; }
+.exploreGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.directoryWorkspaces { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 16px 0; }
+.exploreCard { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; color: inherit; background: var(--panel-strong); text-decoration: none; overflow-wrap: anywhere; }
+.exploreCard strong { display: block; font-size: 15px; line-height: 1.3; margin: 2px 0 4px; }
+.exploreCard p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.exploreCard > span:last-child { font-size: 19px; color: var(--accent); flex-shrink: 0; }
+.exploreCard:hover { border-color: var(--accent); background: var(--accent-soft); }
+.exploreCard:focus-visible, .profileJump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.panel h2[id], .panel h3[id] { scroll-margin-top: 20px; }
+@media (max-width: 880px) { .exploreGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 520px) { .exploreGrid, .directoryWorkspaces { grid-template-columns: 1fr; } .exploreCard { padding: 13px; } }

@@ -29,6 +29,14 @@ export default async function LegislatorsPage({searchParams}:{searchParams:Promi
         <h1>Know the chamber.</h1>
         <p>Browse current and historical Minnesota legislative memberships, then open each person’s source-backed profile. Future-dated membership records, when present, are shown separately from the current roster.</p>
       </section>
+      <section className={styles.directoryWorkspaces} aria-label="Research workspaces">
+        <Link href="/dashboard/legislators/preseason" className={styles.exploreCard}>
+          <div><span className={styles.kicker}>2027–28 · projected roster</span><strong>Preseason dossiers</strong><p>District context, reviewed candidate positions and verified finance reports. Separate from the sworn-in roster.</p></div><span aria-hidden="true">→</span>
+        </Link>
+        <Link href="/dashboard/legislators/compare" className={styles.exploreCard}>
+          <div><span className={styles.kicker}>Matched voting history</span><strong>Compare two legislators</strong><p>See agreement and differences on the same recorded events, with the underlying sources.</p></div><span aria-hidden="true">→</span>
+        </Link>
+      </section>
       <LegislatorDirectory members={members} input={await searchParams} />
     </main>
   );
