@@ -1,0 +1,2208 @@
+{
+  "schemaVersion": "2027-preseason-education-review-preflight-v1",
+  "session": "2027-2028",
+  "observedAt": "2026-11-30 04:09:51.561677+00",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "sourceInventoryPath": "docs/evaluation/source-proof/2027-education-questionnaire-leads-20261127.json",
+  "sourceInventoryGitBlob": "39dbe2d58ee460020642d91dbb4b7cdf86ea6d74",
+  "reviewOnly": true,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "notes": [
+    "Snapshot of prior source records, not a frozen import manifest; refresh prior inventory against current production immediately before reviewing any retained PDF.",
+    "Topic-key screening is only a review aid, not semantic deduplication or evidence of support, opposition or absence of a position.",
+    "All questionnaire observations remain pending. Require exact retained PDF, receipt, header identity, rendered page and unambiguous question/answer locator before recording any finding."
+  ],
+  "summary": {
+    "questionnaireLeads": 32,
+    "batches": {
+      "education-1": 16,
+      "education-2": 16
+    },
+    "priorReviewRecords": 101,
+    "priorStatementSourceRecords": 54,
+    "priorStatements": 281,
+    "withEducationLikeTopics": 17,
+    "withoutEducationLikeTopics": 15,
+    "previousBrowserTextMisses": 4,
+    "productionEducationReceiptsAtSnapshot": 0,
+    "newObservations": 0
+  },
+  "sources": [
+    {
+      "lrlId": "15393",
+      "seat": "house:14B",
+      "memberName": "Zachary Dorholt",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/14B-Zachary-Dorholt.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "2e3ed2ba87f23c51c6e755161ec738276f7ce6eb0fa73020e2801240fc0d2a98",
+          "mediaType": "application/vnd.votepredict.2027-preseason-archived-policy-review+json",
+          "sourceUrl": "https://www.zacharydorholt.com/issues",
+          "statements": [
+            {
+              "topic": "universal_health_coverage",
+              "direction": "support_general"
+            },
+            {
+              "topic": "healthcare_provider_reimbursement",
+              "direction": "support_adequate_reimbursement"
+            },
+            {
+              "topic": "fraud_conviction_program_exclusion",
+              "direction": "support"
+            },
+            {
+              "topic": "program_fraud_front_end_screening",
+              "direction": "support_strengthening"
+            },
+            {
+              "topic": "inspector_general_criminal_enforcement",
+              "direction": "support_strengthening"
+            },
+            {
+              "topic": "agency_whistleblower_protection",
+              "direction": "support"
+            },
+            {
+              "topic": "state_agency_audits",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "childcare_universal_affordability",
+              "direction": "support_general"
+            },
+            {
+              "topic": "agricultural_mandate_funding",
+              "direction": "support_funding"
+            },
+            {
+              "topic": "passenger_rail_investment",
+              "direction": "support"
+            },
+            {
+              "topic": "senior_property_tax_burden",
+              "direction": "support_restraint"
+            },
+            {
+              "topic": "campaign_finance_dark_money",
+              "direction": "support_restrictions"
+            }
+          ],
+          "exactValidationDigests": []
+        },
+        {
+          "sha256": "62aa59c622838333aa5bc4a85d955da49d30dedc3034bd8860cfde392c2ff867",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://snapcoalition.org/initiatives/stance-on-science/candidates/mn/zachary-dorholt",
+          "statements": [
+            {
+              "topic": "boundary_waters_mining",
+              "direction": "oppose_unless_proven_safe"
+            },
+            {
+              "topic": "pfas_product_ban",
+              "direction": "support"
+            },
+            {
+              "topic": "data_center_energy",
+              "direction": "support_strict_requirements"
+            },
+            {
+              "topic": "science_research_funding",
+              "direction": "support"
+            },
+            {
+              "topic": "addiction_recovery_services",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "e7bec34b7222e43afda4f1a8ddd3172deb08b13e8b858fe3fb8366680bc90cab"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "childcare_universal_affordability"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15524",
+      "seat": "house:55B",
+      "memberName": "Hunter Cantrell",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/55B-Hunter-Cantrell.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": false,
+      "priorPolicySources": [
+        {
+          "sha256": "c5e67a43563ef90cccba8585c0f7792e41a75188250b6f410514d2d95f1e79d2",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.huntercantrell.com/a-healthy-minnesota",
+          "statements": [
+            {
+              "topic": "universal_healthcare",
+              "direction": "support"
+            },
+            {
+              "topic": "minnesotacare_buy_in",
+              "direction": "support"
+            },
+            {
+              "topic": "public_program_pbm",
+              "direction": "oppose"
+            },
+            {
+              "topic": "prior_authorization_reform",
+              "direction": "support"
+            },
+            {
+              "topic": "home_community_services",
+              "direction": "support_funding"
+            }
+          ],
+          "exactValidationDigests": [
+            "b6267ed528f16bfddb6de51facdaae627db4ca41d8ae3dc651fa1bf32897aea0"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15656",
+      "seat": "house:3B",
+      "memberName": "Aaron Schweiger",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/03B-Aaron-Schweiger.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "9b8b5a4d13b6a724a8b7f1947c9092d9eb4bb0b5b3cb3f014a40c9b18e767627",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.pbs.org/video/meet-the-candidates-2026-minnesotas-house-district-3b-natalie-zeleznikar-and-aaron-schweiger-0ckcud/",
+          "statements": [
+            {
+              "topic": "data_center_development",
+              "direction": "oppose_unregulated"
+            },
+            {
+              "topic": "childcare_funding",
+              "direction": "support"
+            },
+            {
+              "topic": "rural_hospitals",
+              "direction": "support"
+            },
+            {
+              "topic": "affordable_housing",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "615e1bdfd74cbfdae2127a80e1d8841bc6acd650fc61d094fc85913fc006f3e5"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "childcare_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15657",
+      "seat": "house:4A",
+      "memberName": "Erika Yoney",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/04A-Erika-Yoney.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "668ed64ffa28c6332a4918ba44275343e6ab30f78d60c3b09cd237849c5bf7be",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.yoney4mnhouse.com/",
+          "statements": [
+            {
+              "topic": "public_school_funding",
+              "direction": "support_full_funding"
+            },
+            {
+              "topic": "healthcare_access",
+              "direction": "support_expansion"
+            }
+          ],
+          "exactValidationDigests": [
+            "7067a5444033b5dd7578ba7c902d1d436c89388e9c1a90f9203fa21e26041d31"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "public_school_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15660",
+      "seat": "house:11A",
+      "memberName": "Chris Swanson",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/11A-House-Chris-Swanson.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "3a7e9e722148a3c72c4fe13f5d1dd07219f6755e13c0b9126a71d52aa783b2d9",
+          "mediaType": "application/vnd.votepredict.2027-preseason-archived-policy-review+json",
+          "sourceUrl": "https://chrisswansonforhouse.com/",
+          "statements": [
+            {
+              "topic": "public_school_funding",
+              "direction": "support_full_funding"
+            },
+            {
+              "topic": "local_fire_ambulance_funding",
+              "direction": "support_adequate_funding"
+            },
+            {
+              "topic": "mental_health_professional_funding",
+              "direction": "support_adequate_funding"
+            }
+          ],
+          "exactValidationDigests": []
+        },
+        {
+          "sha256": "a038e6af694a03fea2fc5f17e0225b1a1de3065f27aab0cb5dbf48d44f03fbd3",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://chrisswansonforhouse.com/issues/",
+          "statements": [
+            {
+              "topic": "local_public_services_resources",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "cc330d63e4fd1938c39a7d042a561176a6f982cf48f43b5f93e0fdefc1012969"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "public_school_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15663",
+      "seat": "house:14A",
+      "memberName": "Abdi Daisane",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/14A-Abdi-Daisane.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "558b412eb230828da53ce55acc0b0d53565eb3ba2d60670217885c9475c8a55c",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.daisaneformn.com/issues",
+          "statements": [
+            {
+              "topic": "childcare_assistance_eligibility",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "public_school_funding",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "single_payer_healthcare",
+              "direction": "support"
+            },
+            {
+              "topic": "prescription_drug_prices",
+              "direction": "support_caps"
+            }
+          ],
+          "exactValidationDigests": [
+            "0d821f8c96a58bfab07b96b0e4b158d456b390abf67b424fa9ad871f209def6e"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "childcare_assistance_eligibility",
+        "public_school_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15666",
+      "seat": "house:18A",
+      "memberName": "Leah Hanson",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/18A-Leah-Hanson.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "8a2af41998249dea7a0d31698a0080d5ef5510cc1dea665c5b725744c10e1699",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.leahhansonforhouse.com/issues",
+          "statements": [
+            {
+              "topic": "affordable_housing_construction",
+              "direction": "support_funding"
+            },
+            {
+              "topic": "corporate_housing_practices",
+              "direction": "support_safeguards"
+            },
+            {
+              "topic": "public_health_insurance_option",
+              "direction": "support"
+            },
+            {
+              "topic": "rural_hospital_reimbursement",
+              "direction": "support_increase"
+            }
+          ],
+          "exactValidationDigests": [
+            "a51db38770a62d6d971b168bc805753482beec86ed2859a894331331f47f9abb"
+          ]
+        },
+        {
+          "sha256": "b95165360077037a31dc32569231fee2591cd95b8f4ceca0a223af30d5b8dd55",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/leah-hanson/",
+          "statements": [
+            {
+              "topic": "housing_discrimination_economic_status",
+              "direction": "support"
+            },
+            {
+              "topic": "private_equity_home_acquisitions",
+              "direction": "support_restrictions"
+            },
+            {
+              "topic": "homelessness_prevention_programs",
+              "direction": "support_funding"
+            },
+            {
+              "topic": "cooperative_housing_land_trusts",
+              "direction": "support"
+            },
+            {
+              "topic": "tenant_purchase_opportunity",
+              "direction": "open_to_exploring"
+            },
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_constitutional_amendment",
+              "direction": "support_champion"
+            }
+          ],
+          "exactValidationDigests": [
+            "64f17ee162ea45e505015f2fcae368b6e28f33aace7b900f6262f202d12f3d79"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15670",
+      "seat": "house:26A",
+      "memberName": "Dan Wilson",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/26A-Dan-Wilson.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "6a58aadc6761fd6cdab9a4ec36ab8b29203b8a7439a0744bbd0e9de86f17bfa4",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/dan-wilson/",
+          "statements": [
+            {
+              "topic": "targeted_affordable_housing_funding",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "housing_construction_regulatory_burdens",
+              "direction": "support_reduction"
+            },
+            {
+              "topic": "supportive_housing_funding",
+              "direction": "support_maintain_or_increase"
+            },
+            {
+              "topic": "year_round_emergency_shelter_funding",
+              "direction": "support_full_funding"
+            },
+            {
+              "topic": "condo_cooperative_construction",
+              "direction": "support_prioritization"
+            }
+          ],
+          "exactValidationDigests": [
+            "41787bc0835f75e86f6943d0c6c270592e353d2ea1385b2d14e48660498fdf52"
+          ]
+        },
+        {
+          "sha256": "b71ca8d0c7f9ef0e4e300632ed5bef495e03e9d600ddbc08a8c60ea46a241840",
+          "mediaType": "application/vnd.votepredict.2027-preseason-archived-policy-review+json",
+          "sourceUrl": "https://www.danwilsonforhouse.com/",
+          "statements": [
+            {
+              "topic": "school_district_childcare_center_funding",
+              "direction": "support_full_funding"
+            },
+            {
+              "topic": "home_based_childcare_expansion",
+              "direction": "support_facilitation"
+            },
+            {
+              "topic": "insurance_market_concentration",
+              "direction": "support_antimonopoly_policy"
+            }
+          ],
+          "exactValidationDigests": []
+        },
+        {
+          "sha256": "e836da4d1da14b3e7a26a790b592bb942737906b7394dd3f5d97d99330dd41e0",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/dan-wilson/",
+          "statements": [
+            {
+              "topic": "manufactured_home_bill_of_rights",
+              "direction": "support"
+            },
+            {
+              "topic": "starter_home_zoning_reform",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_constitutional_amendment",
+              "direction": "support_ballot_referral"
+            },
+            {
+              "topic": "rural_housing_revolving_loan_fund",
+              "direction": "support"
+            },
+            {
+              "topic": "affordable_senior_housing_bonding",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "a715c043b3e7051ae4f0cb29db30cb9fb64d8dbb248ffc2db461e720cdff32aa"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "home_based_childcare_expansion",
+        "school_district_childcare_center_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15673",
+      "seat": "house:34A",
+      "memberName": "Jason Heaser",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/34A-Jason-Heaser.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "52a00b6a0a83c4954341535ec2dae050911ed306dbf10967217662c515c1f576",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.heaserforhouse.com/platform",
+          "statements": [
+            {
+              "topic": "mental_health_crisis_response",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "repeat_violent_offender_penalties",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "education_funding_public_schools",
+              "direction": "support_public_school_only"
+            },
+            {
+              "topic": "educator_group_insurance_program",
+              "direction": "support"
+            },
+            {
+              "topic": "paid_family_medical_leave",
+              "direction": "support_retention"
+            },
+            {
+              "topic": "worker_collective_bargaining",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "6960f10658e7c64903e9e35f9300d05dba5494ea07a69d89527f0907dc5cea10"
+          ]
+        },
+        {
+          "sha256": "b6f9bf3f639bef1f7b17f76b79568dcd7f55f3b422d62371f1349cb3876a1839",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/jason-heaser/",
+          "statements": [
+            {
+              "topic": "supportive_housing_funding",
+              "direction": "support_continuation"
+            },
+            {
+              "topic": "first_time_homebuyer_assistance",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "housing_development_infrastructure",
+              "direction": "support_funding"
+            },
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "support_with_local_flexibility"
+            },
+            {
+              "topic": "housing_constitutional_amendment",
+              "direction": "support_with_tax_reservation"
+            }
+          ],
+          "exactValidationDigests": [
+            "6d8a06c4f1523e248c36e106fe983a37a7887f64104b548a65b659ec28fe7341"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "education_funding_public_schools",
+        "educator_group_insurance_program"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15674",
+      "seat": "house:36A",
+      "memberName": "Jim DeMay",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/36A-Jim-DeMay.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "4d4b815cfabc734bfdef4a82438d24f2fdf3b26903e305c171d46eb9245d92f8",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.demayforhouse.com/priorities",
+          "statements": [
+            {
+              "topic": "universal_childcare_early_learning",
+              "direction": "support"
+            },
+            {
+              "topic": "property_tax_relief",
+              "direction": "support"
+            },
+            {
+              "topic": "affordable_single_family_housing",
+              "direction": "support_construction"
+            },
+            {
+              "topic": "inspector_general_funding",
+              "direction": "support_full_funding"
+            },
+            {
+              "topic": "local_police_fire_funding",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "assault_weapons_ban",
+              "direction": "support"
+            },
+            {
+              "topic": "public_school_funding",
+              "direction": "support_full_funding"
+            }
+          ],
+          "exactValidationDigests": [
+            "26d2315091dc96ccfb0b03ed3682a50830675b292418b0afcead3b73fe9d168b"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "public_school_funding",
+        "universal_childcare_early_learning"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15676",
+      "seat": "house:39A",
+      "memberName": "Aaron Klemz",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/39A-Aaron-Klemz.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "5ff2659d6506927a5891ca1e29e85fc6e7a235f6691ea9672bab05f19bccb242",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/aaron-klemz/",
+          "statements": [
+            {
+              "topic": "supportive_housing_funding",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "first_time_homebuyer_assistance",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "cooperative_housing_act",
+              "direction": "support_buyer_protection_and_financing"
+            },
+            {
+              "topic": "starter_home_zoning_reform",
+              "direction": "support_with_local_flexibility"
+            },
+            {
+              "topic": "housing_sales_tax",
+              "direction": "undecided"
+            },
+            {
+              "topic": "real_estate_transaction_fees_housing",
+              "direction": "open_to_exploring"
+            },
+            {
+              "topic": "manufactured_home_bill_of_rights",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "b659bc261a7cfb948cd1a9f796031d6fe7ce427fd1c8749af7d0700cd1aaa637"
+          ]
+        },
+        {
+          "sha256": "f2d20c961b32792926228bd8d1059df44d276346162337f9f5711fb6cef20ee9",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.aaronklemz.com/",
+          "statements": [
+            {
+              "topic": "public_school_funding",
+              "direction": "support_full_equitable_funding"
+            }
+          ],
+          "exactValidationDigests": [
+            "e079ec9aefc58504159d925a62472b11efb5ed575a4357f181fb4ac0d3d448ca"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "public_school_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15677",
+      "seat": "house:39B",
+      "memberName": "Amáda Márquez Simula",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/39B-Amada-Marquez-Simula.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": false,
+      "priorPolicySources": [
+        {
+          "sha256": "f44d16b325b81fef93ca5ad5fccce04e7863016f89a8ed23def23976791f880f",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.voteamada.com/issues/",
+          "statements": [
+            {
+              "topic": "immigration_enforcement_sensitive_locations",
+              "direction": "support_restrictions"
+            },
+            {
+              "topic": "federal_agent_civil_rights_accountability",
+              "direction": "support"
+            },
+            {
+              "topic": "operation_metro_surge_business_recovery",
+              "direction": "support_state_funding"
+            }
+          ],
+          "exactValidationDigests": [
+            "52fa8ec06b2f3996afdaa373b11aabce94feefa23cfa60d7f2170bd878dd17bd"
+          ]
+        },
+        {
+          "sha256": "f880e66e45f91d10c0b916dcaf68d6a2dd735bd02922eb3c82fe05046b711816",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/amada-marquez-simula/",
+          "statements": [
+            {
+              "topic": "eviction_prevention_and_protections",
+              "direction": "support_strengthening"
+            },
+            {
+              "topic": "first_generation_down_payment_assistance",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "tenant_purchase_opportunity",
+              "direction": "support_first_refusal"
+            },
+            {
+              "topic": "property_tax_relief",
+              "direction": "support_targeted"
+            },
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "support"
+            },
+            {
+              "topic": "permanently_affordable_housing_density_bonus",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_constitutional_amendment",
+              "direction": "support_ballot_referral"
+            },
+            {
+              "topic": "progressive_revenue_housing",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_infrastructure_bonding",
+              "direction": "support_expansion"
+            }
+          ],
+          "exactValidationDigests": [
+            "4fcc3f092e2a78b1121a788a5adb1116f31c500bdb5fec5a039338581cfd216b"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15678",
+      "seat": "house:40A",
+      "memberName": "Aisha Elmquist",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/40A-Aisha-Elmquist.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "db645f26698cff922af7ffb59d41dbe7621af3ddfe233493a1a1be0fff252e5f",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.voteelmquist.com/priorities",
+          "statements": [
+            {
+              "topic": "consumer_price_gouging_protections",
+              "direction": "support"
+            },
+            {
+              "topic": "paid_family_medical_leave",
+              "direction": "support_retention"
+            },
+            {
+              "topic": "collective_bargaining_worker_protection",
+              "direction": "support"
+            },
+            {
+              "topic": "affordable_housing_supply",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "reproductive_rights",
+              "direction": "support_protection"
+            }
+          ],
+          "exactValidationDigests": [
+            "d2548f9754ab7201c5a340b58e250ca8a0665b9a769d2d2a55be1a996471f4d4"
+          ]
+        },
+        {
+          "sha256": "f984917d35092a679cc313123facc14b8664b11b1865d69f238282445341f005",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/aisha-elmquist/",
+          "statements": [
+            {
+              "topic": "rental_assistance_legal_aid",
+              "direction": "support"
+            },
+            {
+              "topic": "supportive_housing_services",
+              "direction": "support"
+            },
+            {
+              "topic": "first_generation_down_payment_assistance",
+              "direction": "support"
+            },
+            {
+              "topic": "manufactured_home_resident_protections",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_zoning_statewide_baseline",
+              "direction": "support_with_local_flexibility"
+            },
+            {
+              "topic": "housing_infrastructure_bonding",
+              "direction": "support_continuation"
+            },
+            {
+              "topic": "progressive_revenue_housing",
+              "direction": "support_exploration"
+            }
+          ],
+          "exactValidationDigests": [
+            "e459b2ad3ff4b167fd097b4eea96c0d697acdb01bf8169a58ae5abb7a361b6b4"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15679",
+      "seat": "house:41A",
+      "memberName": "Cole Birkeland",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/41A-Cole-Birkeland.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "07582766acd70f15d413d8a992d69a8218441b30757d88932718eb18e49e665e",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.colebirkeland.com/priorities",
+          "statements": [
+            {
+              "topic": "healthcare_price_transparency",
+              "direction": "support"
+            },
+            {
+              "topic": "property_tax_burden",
+              "direction": "support_reduction"
+            },
+            {
+              "topic": "private_equity_housing",
+              "direction": "support_addressing"
+            },
+            {
+              "topic": "government_program_oversight",
+              "direction": "support"
+            },
+            {
+              "topic": "school_funding",
+              "direction": "support_adequate_funding"
+            }
+          ],
+          "exactValidationDigests": []
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "school_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15680",
+      "seat": "house:41B",
+      "memberName": "Jen Fox",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/41B-Jen-Fox.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "4df975ea9d03da14c1ec17ec886b156a4677c313bb430c96d5655db1125c62bc",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.jenfoxforhouse.com/",
+          "statements": [
+            {
+              "topic": "affordable_homeownership",
+              "direction": "support"
+            },
+            {
+              "topic": "pfas_nitrate_water_contamination",
+              "direction": "support_remediation"
+            },
+            {
+              "topic": "government_fraud_controls",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "e9f7cc5939311c3a485bdca53549372f05076ef52f3e82a702875074dee43654"
+          ]
+        },
+        {
+          "sha256": "4f324f69ec191c9b7216743ec144fbf32b473eb756d40a68b000a887c6409ef5",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/jen-fox/",
+          "statements": [
+            {
+              "topic": "housing_support_local_partnerships",
+              "direction": "support"
+            },
+            {
+              "topic": "local_zoning_code_audits",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_funding",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "housing_sales_tax",
+              "direction": "undecided"
+            }
+          ],
+          "exactValidationDigests": [
+            "c9862f5a8e973e34ef1b1444118bc6264965509e5ebbdb4559c3fd132e553116"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15681",
+      "seat": "house:43A",
+      "memberName": "Kyrstin Schuette",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/09/43A-Kyrstin-Schuette.pdf",
+      "batch": "education-1",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "ab058dbfe10011279b6e2a7f2e0be4c22f3fcfe2e44c34f87124ffed8aa2f451",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://kyrstinforminnesota.com/priorities",
+          "statements": [
+            {
+              "topic": "housing_supply_renter_protections",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "minnesotacare_expansion",
+              "direction": "support"
+            },
+            {
+              "topic": "prescription_drug_prices",
+              "direction": "support_reduction"
+            },
+            {
+              "topic": "affordable_childcare",
+              "direction": "support_expansion"
+            }
+          ],
+          "exactValidationDigests": [
+            "a0584c94bb062e6044e40a0dbde637b699d7d90368df9689e5f39e2620694f47"
+          ]
+        },
+        {
+          "sha256": "c86ec16bd991495c9893170a5b0f796ebca1eb857d0874c0ca74573ad4ae4b1a",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/kyrstin-schuette/",
+          "statements": [
+            {
+              "topic": "housing_first",
+              "direction": "support"
+            },
+            {
+              "topic": "eviction_prevention_rental_assistance",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_provider_oversight",
+              "direction": "support_strengthening"
+            },
+            {
+              "topic": "first_generation_down_payment_assistance",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "property_tax_relief_home_repair",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "support_with_local_flexibility"
+            },
+            {
+              "topic": "housing_infrastructure_bonding",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_constitutional_amendment",
+              "direction": "open_with_tax_reservation"
+            }
+          ],
+          "exactValidationDigests": [
+            "58a34653655514db69a2475a2f56927e35e7f5d2ecbd39b4720c62f8d0c72d4d"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "affordable_childcare"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15682",
+      "seat": "house:43B",
+      "memberName": "Jess Lewis",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/09/43B-Jess-Lewis.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "7139c914cd4bf5458882cafd163d76c72313b76539b8392347dbe107b82c558c",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/jess-lewis/",
+          "statements": [
+            {
+              "topic": "supportive_housing_funding",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "eviction_prevention_rental_assistance",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "cooperative_housing_land_trusts",
+              "direction": "support_investment"
+            },
+            {
+              "topic": "first_generation_down_payment_assistance",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_constitutional_amendment",
+              "direction": "support"
+            },
+            {
+              "topic": "progressive_revenue_housing",
+              "direction": "support"
+            },
+            {
+              "topic": "residential_weatherization_healthy_homes",
+              "direction": "support_grants_and_loans"
+            }
+          ],
+          "exactValidationDigests": [
+            "8524a6a25f3ed78137a448abc53c816386c83607d26cb804591633a337aefbcd"
+          ]
+        },
+        {
+          "sha256": "e48bed9e4d3aaf48345526116dec02dc1479e9719933a5b1843281cc1ff480fe",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.votejesslewis.com/",
+          "statements": [
+            {
+              "topic": "organized_labor",
+              "direction": "support"
+            },
+            {
+              "topic": "climate_action_science_based_policy",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "7b80461d85c54b5861dab6293a60db56aad575578b0bf5eb876c8d5c7709c4c7"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15683",
+      "seat": "house:52A",
+      "memberName": "Christos Jensen",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/52A-Christos-Jensen.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "046a785e3e814c6a6e8badefec917cf2e6a0682f4ec0107c515734c9c5afb919",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/christos-jensen/",
+          "statements": [
+            {
+              "topic": "affordable_housing_aid_home_rehabilitation",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "support_with_local_flexibility"
+            },
+            {
+              "topic": "housing_permit_streamlining",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_sales_tax",
+              "direction": "open_conditionally"
+            },
+            {
+              "topic": "transit_corridor_housing_redevelopment",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "3c0c44e7ea89216a93c55c560d5aeb099131dc1d06b3e38250408182326c68b7"
+          ]
+        },
+        {
+          "sha256": "ae68d1b869d0601be83e93e7b846bc817cc28826291dc7d5bdc8bc2dca6c986e",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://votechristos.com/priorities",
+          "statements": [
+            {
+              "topic": "law_enforcement_visible_identification",
+              "direction": "support_requirement"
+            },
+            {
+              "topic": "judicial_warrant_private_spaces",
+              "direction": "support_requirement"
+            },
+            {
+              "topic": "civil_liability_federal_officers",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "emergency_medical_access_enforcement",
+              "direction": "support_requirement"
+            }
+          ],
+          "exactValidationDigests": [
+            "e7e9a9ee02bdacee85bc09fee1f31451708950048eb487e61a68cfc260214cc1"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15685",
+      "seat": "house:57B",
+      "memberName": "Brian Cohn",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/57B-Brian-Cohn.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "e3845367a6e901ccc2542686097106188757d135a4ae0e1fb6d3ebb8482fec8a",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/brian-cohn/",
+          "statements": [
+            {
+              "topic": "first_generation_down_payment_assistance",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "property_tax_homestead_credit",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "municipal_hoa_mandates",
+              "direction": "oppose"
+            },
+            {
+              "topic": "housing_permit_timelines",
+              "direction": "support_state_limits"
+            },
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "support_with_local_flexibility"
+            },
+            {
+              "topic": "housing_base_appropriations",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "housing_infrastructure_bonding",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "local_affordable_housing_aid",
+              "direction": "support_expansion_and_flexibility"
+            }
+          ],
+          "exactValidationDigests": [
+            "35cd48f50940a8adfb7ad335b7f37b0fc51e575958360443f1f1e77aeb4d911b"
+          ]
+        },
+        {
+          "sha256": "fbfe5244c3e7f595610c0b5b2798ae8a840a2c0557ac2f42d2f2d9dec0248e67",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://briancohn4mn.com/priorities/",
+          "statements": [
+            {
+              "topic": "mail_and_early_voting",
+              "direction": "support_access"
+            },
+            {
+              "topic": "paid_family_medical_leave",
+              "direction": "support_retention"
+            },
+            {
+              "topic": "union_jobs_living_wages",
+              "direction": "support"
+            },
+            {
+              "topic": "reproductive_rights",
+              "direction": "support_protection"
+            },
+            {
+              "topic": "public_school_funding",
+              "direction": "support_full_funding"
+            },
+            {
+              "topic": "clean_energy_investment",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "cc23db98f3c38a967f6d1bc3b8a1eb152d4847a13cbe6e8da223a72562e2df2f"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "public_school_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15686",
+      "seat": "house:65B",
+      "memberName": "Sebastian Ellefson",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/65B-Sebastian-Ellefson.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": false,
+      "priorPolicySources": [
+        {
+          "sha256": "315a85a398fc0c63b896e6cd11e3c1c74c12fbe480ece98c17d9750e2280d001",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.teamellefson.com/issues",
+          "statements": [
+            {
+              "topic": "renter_right_to_repair",
+              "direction": "support"
+            },
+            {
+              "topic": "minimum_wage",
+              "direction": "support_living_wage"
+            },
+            {
+              "topic": "paid_family_medical_leave",
+              "direction": "support_strengthening"
+            },
+            {
+              "topic": "assault_weapons_high_capacity_magazines_ban",
+              "direction": "support"
+            },
+            {
+              "topic": "universal_firearm_background_checks",
+              "direction": "support"
+            },
+            {
+              "topic": "renewable_energy_2040",
+              "direction": "support_100_percent"
+            },
+            {
+              "topic": "data_center_construction",
+              "direction": "support_moratorium"
+            }
+          ],
+          "exactValidationDigests": [
+            "088a0a6aef43b7e76ba7f28a930802b8c2b945032f6bb24ed12a3bbdd57d3e9d"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15691",
+      "seat": "senate:32",
+      "memberName": "Chris Ford",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/32-Chris-Ford-2.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "07a4d4a71de74e754aed8094b3608133ceeadaaede6bb68d88ba220aad4bc5a9",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/chris-ford/",
+          "statements": [
+            {
+              "topic": "housing_dedicated_revenue",
+              "direction": "support_alternative_mechanisms"
+            },
+            {
+              "topic": "housing_constitutional_amendment",
+              "direction": "open_conditionally"
+            },
+            {
+              "topic": "housing_development_infrastructure",
+              "direction": "support_state_funding"
+            },
+            {
+              "topic": "manufactured_home_resident_protections",
+              "direction": "support_lot_rent_and_closure_protections"
+            },
+            {
+              "topic": "housing_zoning_by_right",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "31f93a54ab21f6e33a24d80f9a9b69da64efc865ec71f0802323373d28d4278d"
+          ]
+        },
+        {
+          "sha256": "a4f5df618590ff6a594bd87aa624d66ff6a727fe30d096163af5cdd2d899eaac",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.chrisfordformn.com/priorities",
+          "statements": [
+            {
+              "topic": "whistleblower_protections",
+              "direction": "support"
+            },
+            {
+              "topic": "fraud_conviction_candidate_eligibility",
+              "direction": "support_restriction"
+            },
+            {
+              "topic": "utility_late_fees",
+              "direction": "support_caps"
+            },
+            {
+              "topic": "manufactured_home_bill_of_rights",
+              "direction": "support"
+            },
+            {
+              "topic": "starter_home_zoning_reform",
+              "direction": "support"
+            },
+            {
+              "topic": "private_equity_starter_home_purchases",
+              "direction": "support_restrictions"
+            },
+            {
+              "topic": "prescription_prior_authorization",
+              "direction": "support_reform"
+            },
+            {
+              "topic": "local_government_aid",
+              "direction": "support_increase"
+            }
+          ],
+          "exactValidationDigests": [
+            "57d09a1c8a0aac35133337f5d0fdf67d6ad44d5017776fac9a54097c3194ff8b"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15692",
+      "seat": "senate:35",
+      "memberName": "Angela Nelson",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/35-Angela-Nelson.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "04b213eeb5dc9ac8695fe9199de136e9dfa4672097d57db6c972228788e56ca2",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/angela-nelson/",
+          "statements": [
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_constitutional_amendment",
+              "direction": "support"
+            },
+            {
+              "topic": "corporate_private_equity_housing_oversight",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "c48903699d9a71c46896b7c0f91d5a80acdb4560ce6fad582ac8409033b03e51"
+          ]
+        },
+        {
+          "sha256": "9627806f1685cbb38cbbe4efd1d480f376a6ba01f9c63b86a5568047d245c9f2",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.nelsonformn.com/priorities",
+          "statements": [
+            {
+              "topic": "universal_public_preschool_age_four",
+              "direction": "support"
+            },
+            {
+              "topic": "tax_relief_caregivers_working_families",
+              "direction": "support"
+            },
+            {
+              "topic": "minnesotacare_expansion",
+              "direction": "support"
+            },
+            {
+              "topic": "school_board_campaign_finance_rules",
+              "direction": "support_alignment"
+            },
+            {
+              "topic": "universal_firearm_background_checks",
+              "direction": "support"
+            },
+            {
+              "topic": "assault_style_weapon_restrictions",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "47fee05917b11b444f9f5e01351ba76bd639c75cd822d94dc7eb7d5ca8a85080"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "school_board_campaign_finance_rules",
+        "universal_public_preschool_age_four"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15693",
+      "seat": "senate:37",
+      "memberName": "Kristy A. Janigo",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/37-Kristy-Janigo.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "28efb8c3a67b8401242ea5dd5e37074354da674e11a23dad650f462a466c5037",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/kristy-janigo/",
+          "statements": [
+            {
+              "topic": "first_time_homebuyer_assistance",
+              "direction": "support"
+            },
+            {
+              "topic": "home_rehabilitation_repair",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_zoning_local_flexibility",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_general_fund_and_bonding",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_sales_tax",
+              "direction": "undecided"
+            },
+            {
+              "topic": "housing_development_infrastructure",
+              "direction": "support_state_funding"
+            }
+          ],
+          "exactValidationDigests": [
+            "751993f287b984fefc6f328d33240f8186723c0d1ab1a07634499ddb2d255b21"
+          ]
+        },
+        {
+          "sha256": "855b4a807193ae3018e9c0f5727023cf134e3063212ab83ee1840deda607b651",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://kristyjanigoformn.com/priorities/",
+          "statements": [
+            {
+              "topic": "independent_inspector_general",
+              "direction": "support"
+            },
+            {
+              "topic": "fraud_penalties_whistleblower_protection",
+              "direction": "support_strengthening"
+            },
+            {
+              "topic": "fraud_conviction_candidate_eligibility",
+              "direction": "support_restriction"
+            },
+            {
+              "topic": "first_responder_compensation_benefits",
+              "direction": "support"
+            },
+            {
+              "topic": "naloxone_availability",
+              "direction": "support_expansion"
+            }
+          ],
+          "exactValidationDigests": [
+            "5df076a83db33b62df789e3c74bd46676570b8ecec889fa08f231f507527d33b"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15694",
+      "seat": "senate:44",
+      "memberName": "Samuel J. Rosemark",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/44-Sam-Rosemark.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "995023cbde8c5226c526eb0f402fe207c19cf831a7f93691696ccf4498f42547",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://samrosemark.com/priorities/",
+          "statements": [
+            {
+              "topic": "public_school_funding",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "affordable_healthcare",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "pfas_remediation",
+              "direction": "support"
+            },
+            {
+              "topic": "boundary_waters_protection",
+              "direction": "support"
+            },
+            {
+              "topic": "assault_weapons_ban",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "7853dae26ed56a28d48b81731737e6fabdd55c65b21b1a1ca511cd617c32503d"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "public_school_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15695",
+      "seat": "senate:49",
+      "memberName": "Krishnan Subrahmanian",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/49-Krish-Subrahmanian.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "29cc75c42cbebe7dd8bb4c74b5665707e5ccaa5d81c3272f67200e08baaf0445",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.krishforsenate.com/priorities",
+          "statements": [
+            {
+              "topic": "equal_rights_amendment",
+              "direction": "support"
+            },
+            {
+              "topic": "immigration_enforcement_sensitive_locations",
+              "direction": "support_warrant_requirement"
+            },
+            {
+              "topic": "public_school_special_education_funding",
+              "direction": "support_full_funding"
+            },
+            {
+              "topic": "ai_guardrails_schools_healthcare",
+              "direction": "support"
+            },
+            {
+              "topic": "extreme_risk_protection_orders",
+              "direction": "support"
+            },
+            {
+              "topic": "medicaid",
+              "direction": "support_strengthening"
+            },
+            {
+              "topic": "clean_energy_transition",
+              "direction": "support_acceleration"
+            }
+          ],
+          "exactValidationDigests": [
+            "a35b89a8d680f1bbcc50c7385c83976f7016d88aeadbc8fc1695727ae94f18bb"
+          ]
+        },
+        {
+          "sha256": "b71d41b2a7387c14b8b91d90ec173c7c10ca297210029926d96308f57459b642",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/krish-subrahmanian/",
+          "statements": [
+            {
+              "topic": "first_generation_down_payment_assistance",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "support_with_local_flexibility"
+            },
+            {
+              "topic": "housing_infrastructure_bonding",
+              "direction": "support"
+            },
+            {
+              "topic": "bring_it_home_minnesota_rental_assistance",
+              "direction": "support"
+            },
+            {
+              "topic": "housing_constitutional_amendment",
+              "direction": "open_with_tax_reservation"
+            },
+            {
+              "topic": "transit_corridor_housing_redevelopment",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "27d7566ccd1eb3d02fd45e52a3ed0b2b0327c4bed7c12385bf6c71205b783e97"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "ai_guardrails_schools_healthcare",
+        "public_school_special_education_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15696",
+      "seat": "senate:50",
+      "memberName": "Karla E. Hult",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/50-Karla-Hult.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "97bcce89c9842cf55d5bbeb583fccb8a59390def7492a6d9880f6c73521ed3c9",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://snapcoalition.org/initiatives/stance-on-science/candidates/mn/karla-hult",
+          "statements": [
+            {
+              "topic": "boundary_waters_mining_ban",
+              "direction": "support"
+            },
+            {
+              "topic": "pfas_product_phaseout",
+              "direction": "support"
+            },
+            {
+              "topic": "pfas_water_standards",
+              "direction": "support_maintaining"
+            },
+            {
+              "topic": "data_center_requirements",
+              "direction": "support_strict_requirements"
+            },
+            {
+              "topic": "science_research_funding",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "d7147e28d175a89dec39a9847f48f35401444c9d6c6753185fd7ee6064962278"
+          ]
+        },
+        {
+          "sha256": "a642096a9f44d6f6dde5d4b1ec1765819e17901bcbf6e29188223fd7682f45ab",
+          "mediaType": "application/vnd.votepredict.2027-preseason-archived-policy-review+json",
+          "sourceUrl": "https://www.karlahultforsenate.com/mission-driven-priorities",
+          "statements": [
+            {
+              "topic": "public_school_funding",
+              "direction": "support_full_funding"
+            },
+            {
+              "topic": "class_size_reduction",
+              "direction": "support"
+            },
+            {
+              "topic": "school_mental_health_resources",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "teacher_pension_reform",
+              "direction": "support"
+            },
+            {
+              "topic": "pro_act_retention",
+              "direction": "support_retention"
+            },
+            {
+              "topic": "equal_rights_amendment",
+              "direction": "support"
+            },
+            {
+              "topic": "firearm_safe_storage",
+              "direction": "support"
+            },
+            {
+              "topic": "high_capacity_magazine_restrictions",
+              "direction": "support"
+            },
+            {
+              "topic": "mass_harm_weapons_ban",
+              "direction": "support_general"
+            },
+            {
+              "topic": "high_impact_ai_regulatory_requirements",
+              "direction": "support"
+            },
+            {
+              "topic": "state_clean_energy_incentives",
+              "direction": "support"
+            },
+            {
+              "topic": "corporate_tax_loopholes",
+              "direction": "support_closure"
+            }
+          ],
+          "exactValidationDigests": []
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "public_school_funding",
+        "school_mental_health_resources",
+        "teacher_pension_reform"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15697",
+      "seat": "senate:51",
+      "memberName": "Simon Trautmann Cordova",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/51-Simon-Trautmann-Cordova.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "c7f93ecfdc875b59320c9011c21b2d9377315ca1f8de97a7f70ce96a7e2b57cc",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://ballotpedia.org/Simon_Trautmann_Cordova",
+          "statements": [
+            {
+              "topic": "wage_theft_enforcement",
+              "direction": "support"
+            },
+            {
+              "topic": "minnesota_health_plan",
+              "direction": "support"
+            },
+            {
+              "topic": "universal_primary_care",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": []
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15698",
+      "seat": "senate:53",
+      "memberName": "Paul Cumings",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/53-Paul-Cumings.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "79ec03ca00db1078130a6287856501b089cf6c00b89fa7129b9aa3a4da085dbe",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-senate-district-53/",
+          "statements": [
+            {
+              "topic": "government_fraud_controls",
+              "direction": "support"
+            },
+            {
+              "topic": "whistleblower_protection",
+              "direction": "support"
+            },
+            {
+              "topic": "fraud_conviction_candidate_eligibility",
+              "direction": "support_restriction"
+            }
+          ],
+          "exactValidationDigests": [
+            "65347f5d291606a31cb57485c4720d906f682a2124b129ab51f8245b203265a7"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15699",
+      "seat": "senate:58",
+      "memberName": "Mark O. Legvold",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/58-Mark-Legvold.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "af678fb36fca8f78c9f36af693740d11295425118608b60f98e75c3f282a3c82",
+          "mediaType": "application/vnd.votepredict.2027-preseason-archived-policy-review+json",
+          "sourceUrl": "https://www.legvold4mnsenate58.com/policy",
+          "statements": [
+            {
+              "topic": "millionaire_income_tax_tier",
+              "direction": "support"
+            },
+            {
+              "topic": "school_per_pupil_funding",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "career_technical_education",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "school_food_program_flexibility",
+              "direction": "support"
+            },
+            {
+              "topic": "cooperative_business_support",
+              "direction": "support"
+            },
+            {
+              "topic": "sustainable_aviation_fuel_research",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "local_government_aid",
+              "direction": "support_improvement"
+            },
+            {
+              "topic": "rural_broadband",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "local_public_safety_grants",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "rural_ems_reimbursement",
+              "direction": "support_improvement"
+            },
+            {
+              "topic": "state_basic_officer_training",
+              "direction": "support"
+            },
+            {
+              "topic": "data_center_decommissioning_bond",
+              "direction": "support_requirement"
+            }
+          ],
+          "exactValidationDigests": []
+        },
+        {
+          "sha256": "d2e6aeddc8c1e43372063017ad08a495dae4856956b8831fcd12aefdc2ecc6d8",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://snapcoalition.org/initiatives/stance-on-science/candidates/mn/mark-legvold",
+          "statements": [
+            {
+              "topic": "boundary_waters_mining",
+              "direction": "support_only_if_proven_safe"
+            },
+            {
+              "topic": "pfas_water_testing",
+              "direction": "support_funding"
+            },
+            {
+              "topic": "data_center_siting_and_utilities",
+              "direction": "support_restrictions"
+            },
+            {
+              "topic": "science_research_funding",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "5eb1388d9a2f40474adb688fe13f06ce5a834b41dfe16ab816bffc129c13b7dd"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [
+        "career_technical_education",
+        "school_food_program_flexibility",
+        "school_per_pupil_funding"
+      ],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15700",
+      "seat": "senate:65",
+      "memberName": "Robyn Gulley",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/65-Robyn-Gulley.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": false,
+      "priorPolicySources": [
+        {
+          "sha256": "343bba12c74cb4b1397715c040bcfc3fc40399005bdbd5c973b7e237c5c895eb",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/robyn-gulley/",
+          "statements": [
+            {
+              "topic": "state_preemption_local_prevailing_wage",
+              "direction": "oppose"
+            },
+            {
+              "topic": "housing_zoning_statewide_reform",
+              "direction": "ambiguous_do_not_directionally_code"
+            }
+          ],
+          "exactValidationDigests": [
+            "544bff43a783a9fcd949c199136d83a536fb546e0968f7370534a63b9326f790"
+          ]
+        },
+        {
+          "sha256": "58da0f76af22b6ac231a1f173bbb90d6af2535ec71e9e69975a984c86416de9b",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/robyn-gulley/",
+          "statements": [
+            {
+              "topic": "affordable_housing_cash_reserves",
+              "direction": "support"
+            },
+            {
+              "topic": "wealthy_corporate_taxes_housing",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "state_minimum_wage",
+              "direction": "support_16_dollars"
+            },
+            {
+              "topic": "local_government_aid",
+              "direction": "support_increase"
+            },
+            {
+              "topic": "housing_sales_tax",
+              "direction": "oppose"
+            }
+          ],
+          "exactValidationDigests": [
+            "d5ca6a4691329d777497208a84b9b408f9179ba27f6d0e9409649c719c06e8d2"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "memberName": "Richard Olson",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/54-Rick-Olson.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "cd95517662481d7daa101b92a0a3bcd72d6bde204a9140cd7d4d80aa051f9cf4",
+          "mediaType": "application/vnd.votepredict.2027-preseason-housing-questionnaire-review+json",
+          "sourceUrl": "https://mhponline.org/2026_questionnaire/rick-olson/",
+          "statements": [
+            {
+              "topic": "local_housing_zoning_flexibility",
+              "direction": "support_with_infrastructure_constraints"
+            },
+            {
+              "topic": "local_housing_needs_plans",
+              "direction": "open_to_exploring"
+            },
+            {
+              "topic": "senior_housing_incentives",
+              "direction": "open_to_exploring"
+            },
+            {
+              "topic": "housing_dedicated_revenue",
+              "direction": "no_position"
+            },
+            {
+              "topic": "housing_and_disability_services_integration",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "3ec53038f8d1b0442eba10a89c86ca55b31de8bd622afbc3f01e83d170cdcff4"
+          ]
+        },
+        {
+          "sha256": "d86791780c78c57a028ee9dca768baa5a959b53557f17f80fc3acdcaf7650c0f",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://rickformn.com/issues/",
+          "statements": [
+            {
+              "topic": "apprenticeship_programs",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "medicaid",
+              "direction": "support_protection_without_tax_increase_or_care_cuts"
+            }
+          ],
+          "exactValidationDigests": [
+            "3036bd24b3eb5d049617bbb2a17c11a6207dbfe3be9a2244fca04ac4756251d4"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15702",
+      "seat": "senate:24",
+      "memberName": "Simon Glaser",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/24-Simon-Glaser.pdf",
+      "batch": "education-2",
+      "priorBrowserTextAccessible": true,
+      "priorPolicySources": [
+        {
+          "sha256": "ad12cb201f2714a0d765d35ba5553f4ad9572145dd0ac5190a7e216882da7828",
+          "mediaType": "application/vnd.votepredict.2027-preseason-browser-policy-review+json",
+          "sourceUrl": "https://www.simonglaser.com/issues",
+          "statements": [
+            {
+              "topic": "hyperscale_data_center_construction",
+              "direction": "support_moratorium"
+            },
+            {
+              "topic": "healthcare_access",
+              "direction": "support_expansion"
+            },
+            {
+              "topic": "government_oversight",
+              "direction": "support"
+            }
+          ],
+          "exactValidationDigests": [
+            "88d20e8b682e751b6b9583b9a6ceec5aa8d2f3bd5be50cc3099e74036ed446a0"
+          ]
+        }
+      ],
+      "priorEducationLikeTopicKeys": [],
+      "questionnaireOriginalReceipt": null,
+      "questionnaireOriginalSha256": null,
+      "reviewStatus": "awaiting_verified_original",
+      "newObservations": 0
+    }
+  ]
+}
