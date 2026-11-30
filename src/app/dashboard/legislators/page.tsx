@@ -21,6 +21,7 @@ export default async function LegislatorsPage({searchParams}:{searchParams:Promi
           <Link href="/dashboard" className={styles.backLink}>Forecast desk</Link>
           <Link href="/dashboard/forecasts" className={styles.backLink}>Forecast history</Link>
           <Link href="/dashboard/legislators/preseason" className={styles.backLink}>2027 preseason preview</Link>
+          <Link href="/dashboard/legislators/compare" className={styles.backLink}>Compare legislators</Link>
         </nav>
       </header>
       <section className={styles.directoryHeading}>

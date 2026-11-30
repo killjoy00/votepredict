@@ -136,6 +136,10 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
         <Link href={`/dashboard/legislators/${legislatorId}/votes`} className={styles.recordEntryLink}>Explore voting history →</Link>
       </section>
 
+      <section className={styles.recordEntry} aria-label="Legislator comparison">
+        <div><span className={styles.kicker}>Matched voting comparison</span><h2>Compare with another legislator</h2><p>Compare choices only on shared, exact recorded roll calls, with explicit denominators and source links.</p></div>
+        <Link href={`/dashboard/legislators/compare?left=${legislatorId}`} className={styles.recordEntryLink}>Compare legislators →</Link>
+      </section>
       <section className={styles.recordEntry} aria-label="Committee vote ledger">
         <div><span className={styles.kicker}>Committee voting</span><h2>Historical committee roll calls</h2><p>Inspect accepted named Senate committee votes and separate raw source observations by membership, motion and committee.</p></div>
         <Link href={`/dashboard/legislators/${legislatorId}/committee-votes`} className={styles.recordEntryLink}>Explore committee votes →</Link>
