@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState } from 'react';
 import { signInOwner, type SignInState } from './actions';
 
@@ -18,6 +19,7 @@ export function SignInForm() {
         Password
         <input name="password" type="password" autoComplete="current-password" required />
       </label>
+      <Link href="/auth/forgot-password">Forgot password?</Link>
       {state.error ? <p className="form-error">{state.error}</p> : null}
       <button type="submit" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</button>
     </form>
