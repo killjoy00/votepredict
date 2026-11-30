@@ -87,7 +87,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
           <p className={styles.heroMeta}>
             {member
               ? `${member.title} · ${member.chamberName} · District ${member.district}`
-              : 'Historical Minnesota legislator'}
+              : 'Minnesota legislator · non-current stored membership'}
           </p>
           <div className={styles.heroBadges}>
             {member ? <span className={styles.badge}>{member.party}</span> : null}
@@ -134,6 +134,15 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
           <p>Explore term-by-term voting patterns, recorded party-majority departures, matched chamber comparisons, and the source behind each roll call.</p>
         </div>
         <Link href={`/dashboard/legislators/${legislatorId}/votes`} className={styles.recordEntryLink}>Explore voting history →</Link>
+      </section>
+
+      <section className={styles.recordEntry} aria-label="Legislative activity dossier">
+        <div>
+          <span className={styles.kicker}>Legislative activity</span>
+          <h2>Authorship, sponsorship &amp; committee records</h2>
+          <p>Explore linked bills, recorded source-chamber passage, author changes, and source observations of Senate committee and leadership roles.</p>
+        </div>
+        <Link href={`/dashboard/legislators/${legislatorId}/activity`} className={styles.recordEntryLink}>Explore legislative activity →</Link>
       </section>
 
       {gambling ? (

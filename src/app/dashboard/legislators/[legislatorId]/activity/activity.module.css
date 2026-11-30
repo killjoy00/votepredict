@@ -1,0 +1,7 @@
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; font-size: 13px; }
+.table th, .table td { padding: 12px 10px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.table thead th { font-weight: 650; color: var(--muted); }
+.details { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+.details summary { cursor: pointer; font-weight: 650; font-size: 13px; }
+.receipt { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
