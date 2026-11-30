@@ -189,3 +189,18 @@
     gap: 3px;
   }
 }
+
+.summaryCard { min-width: 0; padding: 16px; gap: 12px; }
+.summaryCard:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.identity strong { font-size: 16px; overflow-wrap: anywhere; }
+.identity span, .yesRate small { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.yesRate { font-size: 22px; }
+.yesRate small { text-transform: none; }
+.stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.stat { padding: 10px; }
+.stat span { font-size: 12px; text-transform: none; color: var(--muted); white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.stat strong { font-size: 15px; white-space: normal; overflow-wrap: anywhere; }
+.signal,.signalStrong,.signalEvidence { font-size: 11px; min-height: 26px; }
+.crossParty span { font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.crossParty strong,.openCue { font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .summaryCard { transition: none; } .summaryCard:hover { transform: none; } }
