@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {financeRoster,parseFinanceRegistry,matchFinanceRoster,currentFinanceReference,selectCurrentFinanceReference,reviewFinanceSummary,selectFinancePilot,financeCollectionHistory,FINANCE_ROSTER_SHA} from '../src/evidence/2027-current-cfb-finance.js';
+import {financeRoster,parseFinanceRegistry,matchFinanceRoster,financeIdentityGapDiagnostics,currentFinanceReference,selectCurrentFinanceReference,reviewFinanceSummary,selectFinancePilot,financeCollectionHistory,FINANCE_ROSTER_SHA} from '../src/evidence/2027-current-cfb-finance.js';
 const ref={filingYear:2026,reportName:'2026 Pre-General Report',year:'26',type:'pcc',period:'PG',se:'0',registrationNumber:'12345',amendment:0};
 test('registry requires exact projected full/election name, office and seat; ambiguity is held',()=>{
   const cols=['RegisteredEntityID','CandidateFullName','OfficeSoughtFullName','District','RegistrationDate','TerminationDate'];
@@ -62,4 +62,37 @@ test('collection history excludes verified originals and specific reviewed holds
  assert.throws(()=>financeCollectionHistory(members,[report],[event],'2026-11-26'),/finance_history_event/);
  assert.throws(()=>financeCollectionHistory(members,[report],[{...event,value:{...event.value,failures:[{...identity(0),reason:'duplicate'}]}}],'2026-11-28'),/finance_history_duplicate_attempt/);
  assert.throws(()=>financeCollectionHistory(members,[report],[{...event,value:{...event.value,summary:{...event.value.summary,verifiedReports:0}}}],'2026-11-28'),/finance_history_event_counts/);
+});
+
+test('identity gap diagnostics do not resolve a hold or change deterministic finance selection',()=>{
+ const lead={lrlId:'15656',seat:'house:3B',name:'Aaron Schweiger',electionName:'Aaron Schweiger',cohort:'incoming' as const};
+ const other={lrlId:'15687',seat:'senate:13',name:'Jared J. Gapinski',electionName:'Jared J. Gapinski',cohort:'incoming' as const};
+ const noLead={lrlId:'123',seat:'house:4B',name:'Jane Example',electionName:'Jane Example',cohort:'returning' as const};
+ const regs=[
+  {registrationNumber:'19421',seat:'house:3B',nameKey:'aaron j schweiger',registeredOn:'2026-01-01',terminatedOn:null},
+  {registrationNumber:'10001',seat:'house:3A',nameKey:'aaron schweiger',registeredOn:'2026-01-01',terminatedOn:null},
+  {registrationNumber:'19538',seat:'senate:12',nameKey:'unrelated registry name',registeredOn:'2026-01-01',terminatedOn:null},
+  {registrationNumber:'10002',seat:'house:4B',nameKey:'another unrelated name',registeredOn:'2026-01-01',terminatedOn:null},
+ ];
+ const members=[lead,other,noLead],before=JSON.stringify([members,regs]),ordinary=matchFinanceRoster(members,regs);
+ const d=financeIdentityGapDiagnostics(members,regs);
+ assert.equal(d.diagnosticOnly,true);assert.equal(d.holds.length,3);
+ const a=d.holds.find(x=>x.lrlId===lead.lrlId)!;
+ assert.equal(a.exactNameOtherSeatCount,1);assert.equal(a.seatRegistrationCount,1);assert.equal(a.exactNameSeatCount,0);
+ assert.deepEqual(a.registrationLead,{registrationNumber:'19421',status:'different_name_same_seat',registryNameKey:'aaron j schweiger',active:true});
+ const b=d.holds.find(x=>x.lrlId===other.lrlId)!;
+ assert.equal(b.registrationLead?.status,'different_seat');assert.equal(b.registrationLead?.registryNameKey,null);
+ assert.equal(d.holds.find(x=>x.lrlId===noLead.lrlId)?.registrationLead,null);
+ assert.ok(!JSON.stringify(d).includes('unrelated'));
+ assert.equal(JSON.stringify([members,regs]),before);
+ assert.deepEqual(matchFinanceRoster(members,regs),ordinary);
+ assert.deepEqual(selectFinancePilot(ordinary.matches),[]);
+ assert.equal(financeIdentityGapDiagnostics([lead],[]).holds[0].registrationLead?.status,'not_in_parsed_registry');
+ const exact={...regs[0],nameKey:'aaron schweiger'};
+ assert.equal(financeIdentityGapDiagnostics([lead],[exact]).holds.length,0);
+ const ambiguous=[exact,{...exact,registrationNumber:'12345'}];
+ assert.equal(financeIdentityGapDiagnostics([lead],ambiguous).holds[0].registrationLead?.status,'exact_name_same_seat_still_held');
+ assert.equal(matchFinanceRoster([lead],ambiguous).matches.length,0);
+ const malformedDuplicate=[regs[0],{...regs[0],nameKey:'other variant'}];
+ assert.equal(financeIdentityGapDiagnostics([lead],malformedDuplicate).holds[0].registrationLead?.status,'multiple_registry_rows');
 });
