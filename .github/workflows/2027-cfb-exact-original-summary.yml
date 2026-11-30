@@ -6,6 +6,7 @@ on:
       - 'src/evidence/2027-cfb-exact-original-summary.ts'
       - 'scripts/run-2027-cfb-exact-original-summary.ts'
       - 'tests/2027-cfb-exact-original-summary.test.ts'
+      - 'docs/evaluation/2027-cfb-exact-original-recovery-requests.md'
   push:
     branches: [main]
     paths:
@@ -13,6 +14,7 @@ on:
       - 'src/evidence/2027-cfb-exact-original-summary.ts'
       - 'scripts/run-2027-cfb-exact-original-summary.ts'
       - 'tests/2027-cfb-exact-original-summary.test.ts'
+      - 'docs/evaluation/2027-cfb-exact-original-recovery-requests.md'
 permissions:
   contents: read
   actions: read
