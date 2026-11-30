@@ -69,6 +69,38 @@ export function matchFinanceRoster(members:readonly FinanceMember[],registration
   if(new Set(matches.map(m=>m.registration.registrationNumber)).size!==matches.length)throw Error('Registration mapped to multiple people');
   return {matches,gaps};
 }
+/** Reviewed registration-number leads only. Never used as identity matches or acquisition targets. */
+const FINANCE_REGISTRATION_REVIEW_LEADS = Object.freeze([
+  {lrlId:'15656',seat:'house:3B',registrationNumber:'19421'},
+  {lrlId:'15687',seat:'senate:13',registrationNumber:'19538'},
+  {lrlId:'15664',seat:'house:15A',registrationNumber:'19455'},
+  {lrlId:'15688',seat:'senate:15',registrationNumber:'19367'},
+  {lrlId:'15689',seat:'senate:21',registrationNumber:'19370'},
+  {lrlId:'15695',seat:'senate:49',registrationNumber:'19368'},
+] as const);
+
+/** Explain registry gaps using the already fetched, parsed registry only.
+ *  This is review metadata, not an alternate matcher. No additional fetches,
+ *  selection, alias acceptance, or private registry fields. */
+export function financeIdentityGapDiagnostics(members:readonly FinanceMember[],registrations:readonly FinanceRegistration[]){
+  const byMember=new Map(members.map(m=>[m.lrlId,m]));
+  const holds=matchFinanceRoster(members,registrations).gaps.map(g=>{
+    const m=byMember.get(g.lrlId)!;
+    const expectedSeat=rosterSeat(m.seat);
+    const names=new Set([cleanName(m.name),cleanName(m.electionName)]);
+    const inSeat=registrations.filter(r=>r.seat===expectedSeat);
+    const sameName=inSeat.filter(r=>names.has(r.nameKey));
+    const lead=FINANCE_REGISTRATION_REVIEW_LEADS.find(l=>l.lrlId===m.lrlId&&l.seat===expectedSeat&&m.cohort==='incoming');
+    const leadRows=lead?registrations.filter(r=>r.registrationNumber===lead.registrationNumber):[];
+    const row=leadRows.length===1?leadRows[0]:undefined;
+    const sameSeat=row?.seat===expectedSeat;
+    const status=leadRows.length===0?'not_in_parsed_registry':leadRows.length>1?'multiple_registry_rows':!sameSeat?'different_seat':names.has(row!.nameKey)?'exact_name_same_seat_still_held':'different_name_same_seat';
+    return {...g,seatRegistrationCount:inSeat.length,activeSeatRegistrationCount:inSeat.filter(r=>!r.terminatedOn).length,
+      exactNameSeatCount:sameName.length,exactNameOtherSeatCount:registrations.filter(r=>r.seat!==expectedSeat&&names.has(r.nameKey)).length,
+      registrationLead:lead?{registrationNumber:lead.registrationNumber,status,registryNameKey:sameSeat?row!.nameKey:null,active:sameSeat?!row!.terminatedOn:null}:null};
+  }).sort((a,b)=>Number(a.lrlId)-Number(b.lrlId));
+  return {schemaVersion:'2027-preseason-finance-gap-diagnostics-v1',diagnosticOnly:true,holds};
+}
 export function currentFinanceReference(raw:unknown,registration:string){
   return selectCurrentFinanceReference(parseCfbCurrentReportGrid(raw).references,registration);
 }
