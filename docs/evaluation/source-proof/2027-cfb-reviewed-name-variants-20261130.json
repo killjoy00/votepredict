@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "2027-preseason-finance-reviewed-name-variants-v1",
+  "session": "2027-2028",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "reviewedOn": "2026-11-30",
+  "sourceEventSha256": "2f40073931b4ec1f8e92eb6963cf0a010ac7740d8db05ddd084dec2e8830013a",
+  "sourceRunId": "46458817884:1",
+  "registryBodySha256": "e4082df4c181ea9defa735a8082ef8cd1cef6d9a267d4109cb9a8818d16006a5",
+  "officialFilingSourceUrl": "https://candidates.sos.mn.gov/CandidateFilingResults.aspx?executive=True&judicial=True&representative=True&senate=True",
+  "officialAliasIndexUrl": "https://www.lrl.mn.gov/legdb/results?body=house&gender=all&search=session",
+  "corroboratingPublicSubsidyUrl": "https://xml.cfb.state.mn.us/pdf/publications/public_subsidy/2026_post_primary_public_subsidy.pdf",
+  "sourceReviewLimit": "Board and public subsidy PDF table text observed; page images unavailable and these board documents are not retained. Original report must independently confirm name, district and registration before acceptance. No source-body claim for board documents.",
+  "reviewOnly": true,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "records": [
+    {
+      "lrlId": "15656",
+      "seat": "house:3B",
+      "rosterName": "Aaron Schweiger",
+      "electionName": "Aaron Schweiger",
+      "registrationNumber": "19421",
+      "registryNameKey": "aaron e schweiger",
+      "boardName": "Aaron Schweiger",
+      "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_05_11_materials.pdf",
+      "sourceLocator": "Enforcement report item 5: candidate committee name and registration; district from official registry and SOS",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15656"
+    },
+    {
+      "lrlId": "15664",
+      "seat": "house:15A",
+      "rosterName": "Bradley Hennen",
+      "electionName": "Bradley L Hennen",
+      "registrationNumber": "19455",
+      "registryNameKey": "brad hennen",
+      "boardName": "Brad Hennen",
+      "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+      "sourceLocator": "Audit report Attachment A, printed page 6; LRL House index explicitly links Bradley and Brad",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15664"
+    },
+    {
+      "lrlId": "15687",
+      "seat": "senate:13",
+      "rosterName": "Jared J. Gapinski",
+      "electionName": "Jared J. Gapinski",
+      "registrationNumber": "19538",
+      "registryNameKey": "jared gapinski",
+      "boardName": "Jared Gapinski",
+      "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+      "sourceLocator": "Audit report Attachment A, printed page 5",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15687"
+    },
+    {
+      "lrlId": "15688",
+      "seat": "senate:15",
+      "rosterName": "Braxton Seifert",
+      "electionName": "Braxton John Seifert",
+      "registrationNumber": "19367",
+      "registryNameKey": "braxton j seifert",
+      "boardName": "Braxton Seifert",
+      "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+      "sourceLocator": "Audit report Attachment A, printed page 10; SOS full middle name",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15688"
+    },
+    {
+      "lrlId": "15689",
+      "seat": "senate:21",
+      "rosterName": "Christopher R. Knoll",
+      "electionName": "Chris Knoll",
+      "registrationNumber": "19370",
+      "registryNameKey": "christopher robin knoll",
+      "boardName": "Christopher Robin Knoll",
+      "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+      "sourceLocator": "Audit report Attachment A, printed page 7; LRL explicitly links Christopher R. and Chris",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15689"
+    },
+    {
+      "lrlId": "15695",
+      "seat": "senate:49",
+      "rosterName": "Krishnan Subrahmanian",
+      "electionName": "Krish Subrahmanian",
+      "registrationNumber": "19368",
+      "registryNameKey": "dr krishnan subrahmanian",
+      "boardName": "Dr. Krishnan Subrahmanian",
+      "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+      "sourceLocator": "Audit report Attachment A, printed page 10; LRL explicitly links Krishnan and Krish",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695"
+    }
+  ]
+}

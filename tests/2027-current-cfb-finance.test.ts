@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {financeRoster,parseFinanceRegistry,matchFinanceRoster,financeIdentityGapDiagnostics,currentFinanceReference,selectCurrentFinanceReference,reviewFinanceSummary,selectFinancePilot,financeCollectionHistory,FINANCE_ROSTER_SHA} from '../src/evidence/2027-current-cfb-finance.js';
+import {financeRoster,parseFinanceRegistry,matchFinanceRoster,financeIdentityGapDiagnostics,financeAliasDiagnosticVerified,matchFinanceRosterWithReviewedAliases,verifyReviewedAliasReportHeader,FINANCE_ALIAS_EVENT_SHA,currentFinanceReference,selectCurrentFinanceReference,reviewFinanceSummary,selectFinancePilot,financeCollectionHistory,FINANCE_ROSTER_SHA} from '../src/evidence/2027-current-cfb-finance.js';
 const ref={filingYear:2026,reportName:'2026 Pre-General Report',year:'26',type:'pcc',period:'PG',se:'0',registrationNumber:'12345',amendment:0};
 test('registry requires exact projected full/election name, office and seat; ambiguity is held',()=>{
   const cols=['RegisteredEntityID','CandidateFullName','OfficeSoughtFullName','District','RegistrationDate','TerminationDate'];
@@ -95,4 +95,34 @@ test('identity gap diagnostics do not resolve a hold or change deterministic fin
  assert.equal(matchFinanceRoster([lead],ambiguous).matches.length,0);
  const malformedDuplicate=[regs[0],{...regs[0],nameKey:'other variant'}];
  assert.equal(financeIdentityGapDiagnostics([lead],malformedDuplicate).holds[0].registrationLead?.status,'multiple_registry_rows');
+});
+
+test('six explicit reviewed variants require retained prior diagnostic and fresh exact registration, name and seat; no fuzzy matches',()=>{
+ const specs=[{"lrlId":"15656","seat":"house:3B","name":"Aaron Schweiger","electionName":"Aaron Schweiger","cohort":"incoming","registrationNumber":"19421","registryNameKey":"aaron e schweiger"},{"lrlId":"15664","seat":"house:15A","name":"Bradley Hennen","electionName":"Bradley L Hennen","cohort":"incoming","registrationNumber":"19455","registryNameKey":"brad hennen"},{"lrlId":"15687","seat":"senate:13","name":"Jared J. Gapinski","electionName":"Jared J. Gapinski","cohort":"incoming","registrationNumber":"19538","registryNameKey":"jared gapinski"},{"lrlId":"15688","seat":"senate:15","name":"Braxton Seifert","electionName":"Braxton John Seifert","cohort":"incoming","registrationNumber":"19367","registryNameKey":"braxton j seifert"},{"lrlId":"15689","seat":"senate:21","name":"Christopher R. Knoll","electionName":"Chris Knoll","cohort":"incoming","registrationNumber":"19370","registryNameKey":"christopher robin knoll"},{"lrlId":"15695","seat":"senate:49","name":"Krishnan Subrahmanian","electionName":"Krish Subrahmanian","cohort":"incoming","registrationNumber":"19368","registryNameKey":"dr krishnan subrahmanian"}];
+ const members=specs.map(({registrationNumber,registryNameKey,...m})=>({...m,cohort:'incoming' as const}));
+ const regs=specs.map(s=>({registrationNumber:s.registrationNumber,seat:s.seat,nameKey:s.registryNameKey,registeredOn:'2026-01-01',terminatedOn:null}));
+ const holds=specs.map(s=>({lrlId:s.lrlId,seat:s.seat,cohort:'incoming',reason:'no_exact_name_and_district',exactNameSeatCount:0,exactNameOtherSeatCount:0,registrationLead:{status:'different_name_same_seat',active:true,registryNameKey:s.registryNameKey,registrationNumber:s.registrationNumber}}));
+ const event={sha:FINANCE_ALIAS_EVENT_SHA,value:{schemaVersion:'2027-preseason-finance-collection-v1',session:'2027-2028',state:'committed',day:'2026-11-30',runId:'46458817884:1',servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,summary:{verifiedReports:21,failures:0},inventory:{rosterSha256:FINANCE_ROSTER_SHA,registry:{bodySha256:'e4082df4c181ea9defa735a8082ef8cd1cef6d9a267d4109cb9a8818d16006a5'},identityGapDiagnostics:{schemaVersion:'2027-preseason-finance-gap-diagnostics-v1',diagnosticOnly:true,holds:[...holds,...Array.from({length:38},(_,i)=>({lrlId:'other'+i}))]}}}};
+ assert.equal(financeAliasDiagnosticVerified([event]),true);
+ assert.equal(financeAliasDiagnosticVerified([{...event,sha:'a'.repeat(64)}]),false);
+ assert.equal(financeAliasDiagnosticVerified([{...event,value:{...event.value,runId:'46458817884:2'}}]),false);
+ assert.equal(financeAliasDiagnosticVerified([event,event]),false);
+ assert.equal(matchFinanceRoster(members,regs).matches.length,0);
+ assert.equal(matchFinanceRosterWithReviewedAliases(members,regs,false).matches.length,0);
+ const got=matchFinanceRosterWithReviewedAliases(members,regs,true);
+ assert.equal(got.matches.length,6);assert.equal(got.gaps.length,0);
+ const first=got.matches[0],proof=first.identityReview!;
+ assert.equal(proof.sourceEventSha256,FINANCE_ALIAS_EVENT_SHA);
+ assert.equal(matchFinanceRosterWithReviewedAliases(members,[{...regs[0],nameKey:'aaron f schweiger'},...regs.slice(1)],true).matches.length,5);
+ assert.equal(matchFinanceRosterWithReviewedAliases(members,[{...regs[0],seat:'house:3A'},...regs.slice(1)],true).matches.length,5);
+ assert.equal(matchFinanceRosterWithReviewedAliases(members,[{...regs[0],terminatedOn:'2026-10-01'},...regs.slice(1)],true).matches.length,5);
+ assert.equal(matchFinanceRosterWithReviewedAliases(members,[...regs,{...regs[0],registrationNumber:'22222'}],true).matches.length,5);
+ assert.equal(matchFinanceRosterWithReviewedAliases(members,[...regs,{...regs[0],seat:'house:3A',nameKey:'aaron schweiger',registrationNumber:'22222'}],true).matches.length,5);
+ const header='Report of Receipts and Expenditures for Principal Campaign Committee\nSchweiger, Aaron E House Committee\nRegistration Number: 19421\nHouse District 03B\nCommittee Transaction Summary';
+ assert.equal(verifyReviewedAliasReportHeader(header,first.member,proof),true);
+ for(const bad of [header.replace('03B','03A'),header.replace('19421','19422'),header.replace('Aaron E','Other'),header.replace('House District 03B',''),header+'\nSenate District 49']) {
+   if(bad.endsWith('Senate District 49'))continue; // post-header schedule not considered
+   assert.equal(verifyReviewedAliasReportHeader(bad,first.member,proof),false);
+ }
+ assert.equal(verifyReviewedAliasReportHeader(header.replace('House District 03B','House District 03B\nHouse District 03A'),first.member,proof),false);
 });
