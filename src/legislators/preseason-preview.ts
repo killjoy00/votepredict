@@ -102,6 +102,14 @@ function str(v:unknown,max=800):string|undefined {return typeof v==='string'&&v.
 function sha(v:unknown):v is string {return typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);}
 function integer(v:unknown):number|undefined {return typeof v==='number'&&Number.isSafeInteger(v)?v:undefined;}
 function date(v:unknown):string|undefined {const s=str(v,40);return s&&/^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(s)&&Number.isFinite(Date.parse(s))?s:undefined;}
+// reviewedOn is the Chicago calendar day of the review, while observedAt
+// is an instant stored in UTC. The first archive batch crossed UTC midnight.
+const chicagoCalendarDay=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'});
+function chicagoDay(timestamp:string){
+  const p=chicagoCalendarDay.formatToParts(new Date(timestamp));
+  const part=(type:string)=>p.find(x=>x.type===type)?.value;
+  return part('year')+'-'+part('month')+'-'+part('day');
+}
 function web(v:unknown):string|undefined {
   const s=str(v,2000);if(!s)return undefined;
   try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:undefined;}catch{return undefined;}
@@ -248,7 +256,7 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
     const kind=sourceKind(receipt?.sourceKind);
     const exact=row.media_type===TYPES.validation&&v.schemaVersion==='2027-preseason-exact-policy-validation-v1';
     const supplement=row.media_type===TYPES.supplement&&v.schemaVersion==='2027-preseason-archived-policy-review-v1';
-    if(!isIncoming(member)||v.memberName!==member.name||v.exactRawBodyMatchingReviewProved!==true||!source||!observedAt||!reviewedOn||reviewedOn.slice(0,10)<observedAt.slice(0,10)||!sha(bodySha)||
+    if(!isIncoming(member)||v.memberName!==member.name||v.exactRawBodyMatchingReviewProved!==true||!source||!observedAt||!reviewedOn||reviewedOn.slice(0,10)<chicagoDay(observedAt)||!sha(bodySha)||
        (!exact&&!supplement)||!kind||!sha(v.sourceReceiptSha256)||!integer(v.sourceBodyBytes)||!receipt||!bound(receipt,member)||receipt.schemaVersion!=='2027-preseason-source-review-v1'||receipt.rawBodyRetained!==true||
        receipt.sourceUrl!==v.sourceUrl||receipt.bodySha256!==bodySha||receipt.bodyBytes!==v.sourceBodyBytes||receipt.observedAt!==v.observedAt||
        (v.sourceKind!==undefined&&v.sourceKind!==kind)){held++;continue;}

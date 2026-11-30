@@ -108,3 +108,11 @@ test('only the named early contextual attribution batches can accept a failed li
   assert.equal(reviewPreviewArchive(member,[earlyRow]).policies.length,1);
   assert.equal(reviewPreviewArchive(member,[{...earlyRow,value:{...early,batch:'unreviewed-future-batch'}}]).policies.length,0);
 });
+
+test('Chicago review date is not falsely earlier than a same-evening UTC archive timestamp',()=>{
+  const observedAt='2026-11-27T04:44:33.300Z';
+  const corrected={...supplement,observedAt,reviewedOn:'2026-11-26'};
+  const fixture=row(corrected,{receipt_value:{...receipt,observedAt}});
+  assert.equal(reviewPreviewArchive(member,[fixture]).policies.length,1);
+  assert.equal(reviewPreviewArchive(member,[{...fixture,value:{...corrected,reviewedOn:'2026-11-25'}}]).policies.length,0);
+});
