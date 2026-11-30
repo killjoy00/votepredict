@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2027-preseason-policy-supplement-manifest-v1",
+  "session": "2027-2028",
+  "batch": "2026-11-29-pilot-3-new-policy-supplement-c",
+  "sourceRunId": "46266927525:1",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "reviewedOn": "2026-11-29",
+  "records": [
+    {
+      "lrlId": "15677",
+      "seat": "house:39B",
+      "memberName": "Amáda Márquez Simula",
+      "sourceUrl": "https://www.voteamada.com/",
+      "observedAt": "2026-11-29T13:23:36.189Z",
+      "sourceBodyBytes": 170100,
+      "sourceReceiptSha256": "42397f197e3dac4f8ad483205bcb07bdf49a7bb5982f5ef04372ea0706a53a4e",
+      "sourceBodySha256": "bb13536ba76686ea60dca1af470226fea8e4656ae2155827012b02820a3af136",
+      "priorReviewSha256s": [
+        "f44d16b325b81fef93ca5ad5fccce04e7863016f89a8ed23def23976791f880f",
+        "f880e66e45f91d10c0b916dcaf68d6a2dd735bd02922eb3c82fe05046b711816"
+      ],
+      "reviewNotes": "Four distinct candidate-stated commitments compared with the complete prior issue and housing-questionnaire inventory; group education funding and budget stabilization, not an inferred vote or bill. Exclude repetitive housing commitments, endorsements, past municipal activity and general values.",
+      "statements": [
+        {
+          "topic": "single_payer_healthcare",
+          "direction": "support_transition",
+          "paraphrase": "Supports universal healthcare and movement toward a single-payer system.",
+          "sourceLocator": "Healthcare That Works for Everyone"
+        },
+        {
+          "topic": "public_health_funding",
+          "direction": "support_increase",
+          "paraphrase": "Supports stronger public health funding.",
+          "sourceLocator": "Healthcare That Works for Everyone"
+        },
+        {
+          "topic": "public_school_funding",
+          "direction": "support_full_funding",
+          "paraphrase": "Supports full public education funding, school budget stabilization and expanding school mental health resources.",
+          "sourceLocator": "Fully Funded Schools, Fully Supported Students"
+        },
+        {
+          "topic": "equal_rights_amendment",
+          "direction": "support",
+          "paraphrase": "Commits to supporting passage of the Equal Rights Amendment.",
+          "sourceLocator": "Equality Protected in Law"
+        }
+      ]
+    }
+  ]
+}
