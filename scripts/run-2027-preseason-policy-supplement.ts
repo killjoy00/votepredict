@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {Pool} from 'pg';
-import {supplementManifest,bindSupplement,PRIOR_TYPES,SUPPLEMENT_TYPE,selectedSupplementFile,supplementFiles,validateHomepageDispositions} from '../src/operations/2027-preseason-policy-supplement.js';
+import {supplementManifest,bindSupplement,PRIOR_TYPES,SUPPLEMENT_TYPE,SUPPLEMENT_BATCH_C,selectedSupplementFile,supplementFiles,validateHomepageDispositions} from '../src/operations/2027-preseason-policy-supplement.js';
 import {PRESEASON_RECEIPT_TYPE,PRESEASON_EVENT_TYPE} from '../src/operations/2027-preseason-evidence-archive.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {ARCHIVE_PROJECT,ARCHIVE_OWNER,ARCHIVE_ROLE,assertArchiveConnection,withRestrictedArchiveTransaction} from '../src/operations/2027-preseason-existing-neon-archive.js';
@@ -11,7 +11,7 @@ const plan=(file:{filename:string;batch:string})=>{const result=supplementManife
 let stage='approval';
 async function main(){
  if(process.argv.length!==3)throw Error('supplement_mode');
- if(process.argv[2]==='--plan'){for(const file of supplementFiles()){const {m,observations}=plan(file);console.log(JSON.stringify({filename:file.filename,records:m.records.length,observations,newSourceDownloads:0}));}const dispositions=validateHomepageDispositions(read('2027-pilot-2-homepage-dispositions-20261128.json'),rosterRaw,pilot);console.log(JSON.stringify({repositoryOnlyDispositions:dispositions.records.length}));return;}
+ if(process.argv[2]==='--plan'){for(const file of supplementFiles()){const {m,observations}=plan(file);console.log(JSON.stringify({filename:file.filename,records:m.records.length,observations,newSourceDownloads:0}));}for(const filename of ['2027-pilot-2-homepage-dispositions-20261128.json','2027-pilot-3-homepage-dispositions-20261129.json']){const dispositions=validateHomepageDispositions(read(filename),rosterRaw,pilot);console.log(JSON.stringify({filename,repositoryOnlyDispositions:dispositions.records.length}));}return;}
  if(process.argv[2]!=='--archive')throw Error('supplement_mode');
  const e=process.env,event=JSON.parse(readFileSync(e.GITHUB_EVENT_PATH!,'utf8'));
  if(e.VERCEL||e.GITHUB_REPOSITORY!=='killjoy00/votepredict'||event.repository?.full_name!==e.GITHUB_REPOSITORY||event.repository?.default_branch!=='main'||
@@ -29,8 +29,14 @@ async function main(){
  try{
   const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
    stage='ledger';
-   const events=(await client.query<{valid:boolean;summary:any}>("SELECT encode(sha256(body),'hex')=sha256 AS valid,convert_from(body,'UTF8')::jsonb->'summary' AS summary FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 AND convert_from(body,'UTF8')::jsonb->>'state'='completed' LIMIT 2",[PRESEASON_EVENT_TYPE,m.sourceRunId])).rows;
+   const isC=m.batch===SUPPLEMENT_BATCH_C;
+   const events=(await client.query<{valid:boolean;summary:any;batch:string}>("SELECT encode(sha256(body),'hex')=sha256 AS valid,convert_from(body,'UTF8')::jsonb->'summary' AS summary,convert_from(body,'UTF8')::jsonb->>'batch' AS batch FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 AND convert_from(body,'UTF8')::jsonb->>'state'=$3 LIMIT 2",[PRESEASON_EVENT_TYPE,m.sourceRunId,isC?'partial_failure':'completed'])).rows;
    if(events.length!==1||!events[0].valid||events[0].summary?.rawBodiesRetained<m.records.length||events[0].summary?.servingEvidenceCreated!==0)throw Error('supplement_ledger');
+   if(isC){
+    const ev=events[0];
+    const start=(await client.query<{n:number;valid:number}>("SELECT count(*)::int AS n,count(*) FILTER(WHERE encode(sha256(body),'hex')=sha256)::int AS valid FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 AND convert_from(body,'UTF8')::jsonb->>'state'='started'",[PRESEASON_EVENT_TYPE,m.sourceRunId])).rows[0];
+    if(start?.n!==1||start?.valid!==1||ev.batch!=='pilot-3'||ev.summary?.targets!==29||ev.summary?.attempted!==29||ev.summary?.rawBodiesRetained!==28||ev.summary?.failed!==1)throw Error('supplement_c_ledger');
+   }
    const load=async(sha:string,type:string)=>{
     const a=(await client.query<{body:Buffer}>('SELECT body FROM evidence_content_blobs WHERE sha256=$1 AND media_type=$2',[sha,type])).rows;
     if(a.length!==1)throw Error('supplement_missing');
