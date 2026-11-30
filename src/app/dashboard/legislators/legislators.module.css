@@ -566,3 +566,71 @@
 .panel h2[id], .panel h3[id] { scroll-margin-top: 20px; }
 @media (max-width: 880px) { .exploreGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 520px) { .exploreGrid, .directoryWorkspaces { grid-template-columns: 1fr; } .exploreCard { padding: 13px; } }
+
+/* Research workspace polish: readable hierarchy, resilient wrapping and keyboard targets. */
+.shell { width: min(1220px, calc(100% - 40px)); padding: 30px 0 72px; font-size: 15px; line-height: 1.5; }
+.shell :is(a,button,input,select,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.topbar { margin-bottom: 26px; }
+.topLinks { gap: 8px; }
+.backLink { font-size: 13px; min-height: 40px; display: inline-flex; align-items: center; padding: 8px 12px; line-height: 1.3; }
+.backLink:hover { background: var(--accent-soft); color: var(--accent); }
+.hero { border-radius: 16px; padding: clamp(20px, 3.5vw, 32px); border-top: 3px solid var(--accent); box-shadow: none; align-items: start; }
+.hero h1, .directoryHeading h1 { font-size: clamp(32px, 4.5vw, 48px); line-height: 1.09; overflow-wrap: anywhere; }
+.kicker { font-size: 11px; letter-spacing: .075em; line-height: 1.4; }
+.heroMeta, .directoryHeading p, .hero p { font-size: 15px; max-width: 75ch; }
+.heroAside a { font-size: 13px; overflow-wrap: anywhere; }
+.badge { font-size: 12px; }
+.metrics { gap: 12px; margin: 18px 0; }
+.metricCard { min-width: 0; padding: 16px; border-radius: 12px; }
+.metricCard span, .metricCard small { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; line-height: 1.4; }
+.metricCard strong { font-size: clamp(23px, 3vw, 31px); line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.profileGrid { gap: 18px; }
+.mainStack, .sideStack { min-width: 0; gap: 18px; }
+.panel { min-width: 0; padding: clamp(16px, 2.6vw, 24px); border-radius: 14px; }
+.panelHeader { align-items: start; flex-wrap: wrap; margin-bottom: 18px; }
+.panelHeader h2, .panelHeader h3 { font-size: 21px; line-height: 1.25; }
+.panelHeader > span { font-size: 12px; line-height: 1.5; }
+.issueList, .alignmentList, .voteList, .evidenceList, .financeList, .membershipList { gap: 12px; }
+.issueName strong, .alignmentIdentity strong, .voteIdentity strong, .financeItem strong, .evidenceItem strong { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.issueName span, .alignmentIdentity span, .voteIdentity span, .financeItem span, .evidenceMeta, .membershipRow span, .voteTally { font-size: 12px; line-height: 1.45; }
+.issueRate, .alignmentScore { font-size: 14px; }
+.voteChoice { font-size: 12px; }
+.financeSummary { gap: 10px; }
+.financeSummary div { min-width: 0; padding: 12px; }
+.financeSummary span { font-size: 12px; color: var(--muted); }
+.financeSummary strong { font-size: 19px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.evidenceItem p { font-size: 14px; line-height: 1.6; }
+.sourceLink { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.note { font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.directoryHeading { margin: 24px 0 20px; }
+.directoryGrid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.memberCard { min-width: 0; min-height: 154px; padding: 16px; border-radius: 12px; grid-template-rows: auto auto auto 1fr auto; }
+.memberCardTopline { align-items: start; color: var(--muted); font-size: 11px; gap: 6px; flex-wrap: wrap; letter-spacing: .025em; }
+.memberCard > strong { font-size: 17px; margin-top: 13px; line-height: 1.25; overflow-wrap: anywhere; }
+.memberCard p { font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.openProfile { font-size: 13px; margin-top: 12px; line-height: 1.35; }
+.emptyState { font-size: 14px; }
+.emptyState strong { font-size: 16px; }
+.directoryControls label, .resultCount span { font-size: 12px; }
+.directoryControls input, .directoryControls select { min-height: 44px; min-width: 0; }
+.exploreSection { margin: 18px 0; }
+.exploreGrid, .directoryWorkspaces { gap: 12px; }
+.exploreCard { padding: 16px; border-radius: 12px; border-left: 3px solid var(--accent); }
+.exploreCard strong { font-size: 17px; }
+.exploreCard p { font-size: 14px; line-height: 1.5; }
+.profileJump a { display: inline-flex; align-items: center; min-height: 36px; }
+@media (max-width: 1000px) { .directoryGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 680px) {
+ .shell { width: calc(100% - 24px); padding: 16px 0 48px; }
+ .topbar { flex-direction: column; align-items: stretch; gap: 12px; }
+ .topLinks { max-width: none; justify-content: flex-start; }
+ .directoryGrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+ .metrics { gap: 8px; }
+ .metricCard { padding: 12px; }
+ .metricCard strong { font-size: 23px; }
+ .hero { gap: 14px; }
+ .panelHeader h2, .panelHeader h3 { font-size: 19px; }
+ .memberCard { padding: 13px; }
+}
+@media (max-width: 430px) { .directoryGrid { grid-template-columns: 1fr; } .memberCard { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .memberCard { transition: none; } .memberCard:hover { transform: none; } }

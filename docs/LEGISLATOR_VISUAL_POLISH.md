@@ -1,0 +1,5 @@
+# Legislator dashboard visual polish
+
+Presentation-only pass across the directory, profile, issue summaries, evidence, activity, voting, comparison/accuracy views sharing these modules, and preseason research dossiers. Retains VotePredict's existing green/paper design tokens. Increases undersized labels, creates clearer section hierarchy, improves wrapping, focus indicators and mobile navigation, makes form controls easier to use, and keeps wide data tables independently scrollable. Preseason dossiers add source-derived section counts and direct links, prioritize policy and finance before sampled older votes, and initially expand one policy topic per source family. All source/provenance qualifications remain present; unavailable archives are distinct from empty displayable records. No changes to queries, model data, migrations, authentication or collection.
+
+Verification: exact-head CI required. Authenticated desktop/mobile rendering, overflow and runtime read access must be verified before claiming production visual acceptance.

@@ -5,3 +5,15 @@
 .details { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
 .details summary { cursor: pointer; font-weight: 650; font-size: 13px; }
 .receipt { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+
+.tableWrap { max-width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+.table { font-size: 14px; }
+.table thead { background: var(--panel); }
+.table thead th { color: var(--ink-soft); font-size: 13px; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:nth-child(even) { background: var(--panel); }
+.table small { font-size: 12px; }
+.method summary { min-height: 36px; }
+
+.details summary { min-height: 36px; font-size: 14px; }
+.receipt { font-size: 14px; overflow-wrap: anywhere; }
