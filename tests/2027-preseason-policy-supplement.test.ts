@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {supplementManifest,bindSupplement,PRIOR_TYPES,selectedSupplementFile,SUPPLEMENT_MARKER,SUPPLEMENT_MARKER_B,validateHomepageDispositions} from '../src/operations/2027-preseason-policy-supplement.js';
+import {supplementManifest,bindSupplement,PRIOR_TYPES,selectedSupplementFile,SUPPLEMENT_MARKER,SUPPLEMENT_MARKER_B,SUPPLEMENT_MARKER_C,validateHomepageDispositions} from '../src/operations/2027-preseason-policy-supplement.js';
 import {digest} from '../src/operations/2027-preseason-exact-policy-review.js';
 const root='docs/evaluation/source-proof/';
 const roster=readFileSync(root+'2027-preseason-roster-20261126.json','utf8'),pilot=JSON.parse(readFileSync(root+'2027-incoming-evidence-pilot-20261126-part1.json','utf8'));
@@ -40,5 +40,16 @@ test('explicit supplement B selection, six new statements and nine zero-observat
  assert.equal(d.records.length,9);
  const used=new Set(m.records.map((r:any)=>r.sourceReceiptSha256));
  assert.ok(d.records.every((r:any)=>!used.has(r.sourceReceiptSha256)));
+ d.records[0].newPolicyObservationCount=1;assert.throws(()=>validateHomepageDispositions(JSON.stringify(d),roster,pilot));
+});
+
+test('C allows only the reviewed pilot-3 supplement and twenty repository-only dispositions',()=>{
+ const file=selectedSupplementFile(SUPPLEMENT_MARKER_C),raw=readFileSync(root+file.filename,'utf8'),{m,observations}=supplementManifest(raw,roster,pilot);
+ assert.equal(m.records.length,1);assert.equal(observations,4);assert.equal(m.sourceRunId,'46266927525:1');
+ assert.throws(()=>selectedSupplementFile(SUPPLEMENT_MARKER_B+'\n'+SUPPLEMENT_MARKER_C));
+ const bad=JSON.parse(raw);bad.sourceRunId='46153502912:1';assert.throws(()=>supplementManifest(JSON.stringify(bad),roster,pilot));
+ const d=validateHomepageDispositions(readFileSync(root+'2027-pilot-3-homepage-dispositions-20261129.json','utf8'),roster,pilot);
+ assert.equal(d.records.length,20);assert.equal(d.summary.generalOrOverlapping,14);assert.equal(d.summary.noSubstantivePolicyText,6);
+ assert.ok(d.records.every((r:any)=>r.sourceReceiptSha256!==m.records[0].sourceReceiptSha256));
  d.records[0].newPolicyObservationCount=1;assert.throws(()=>validateHomepageDispositions(JSON.stringify(d),roster,pilot));
 });
