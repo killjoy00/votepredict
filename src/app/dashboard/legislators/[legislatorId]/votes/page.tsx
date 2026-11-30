@@ -59,6 +59,7 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
     <main className={styles.shell}>
       <nav className={styles.nav} aria-label="Workspace navigation">
         <Link href={profilePath}>← Legislator profile</Link>
+        <Link href={profilePath + '/committee-votes'}>Committee voting record</Link>
         <Link href="/dashboard/legislators">All legislators</Link>
         <Link href="/dashboard">Forecast desk</Link>
       </nav>
