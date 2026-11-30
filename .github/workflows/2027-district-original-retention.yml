@@ -20,9 +20,6 @@ on:
 permissions:
   contents: read
   actions: read
-concurrency:
-  group: votepredict-2027-preseason-archive
-  cancel-in-progress: false
 jobs:
   verify:
     if: github.repository == 'killjoy00/votepredict'
@@ -48,6 +45,9 @@ jobs:
       github.event.after == github.sha && github.event.head_commit.id == github.sha &&
       github.event.forced != true && github.event.deleted != true &&
       contains(github.event.head_commit.message, 'VOTEPREDICT_2027_DISTRICT_ORIGINAL_RETENTION_20261202')
+    concurrency:
+      group: votepredict-2027-preseason-archive
+      cancel-in-progress: false
     environment: evidence-readonly-sandbox
     runs-on: ubuntu-latest
     timeout-minutes: 8
