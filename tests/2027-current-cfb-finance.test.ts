@@ -120,6 +120,21 @@ test('six explicit reviewed variants require retained prior diagnostic and fresh
  assert.equal(matchFinanceRosterWithReviewedAliases(members,[...regs,{...regs[0],seat:'house:3A',nameKey:'aaron schweiger',registrationNumber:'22222'}],true).matches.length,5);
  const header='Report of Receipts and Expenditures for Principal Campaign Committee\nSchweiger, Aaron E House Committee\nRegistration Number: 19421\nHouse District 03B\nCommittee Transaction Summary';
  assert.equal(verifyReviewedAliasReportHeader(header,first.member,proof),true);
+ // The Board's historical original-report parser and fixtures include the
+ // printed Office and District label "Senator District", not just "Senate".
+ for(const item of got.matches){
+   const identity=item.identityReview!;
+   const [chamber,district]=item.member.seat.split(':');
+   const label=chamber==='house'?'Representative':'Senator';
+   const title=identity.registryNameKey.split(' ');
+   const reversed=[title.at(-1),...title.slice(0,-1)].join(' ');
+   const exact='Report of Receipts and Expenditures for Principal Campaign Committee\n'+reversed+' '+label+' District '+district+' Committee\nRegistration Number: '+identity.registrationNumber+'\nOffice and District: '+label+' District '+district+'\nCommittee Transaction Summary';
+   assert.equal(verifyReviewedAliasReportHeader(exact,item.member,identity),true);
+   assert.equal(verifyReviewedAliasReportHeader(exact.replaceAll(label+' District '+district,'State '+label+' District '+district),item.member,identity),true);
+   assert.equal(verifyReviewedAliasReportHeader(exact.replaceAll(label+' District '+district,label+' District '+(chamber==='house'?'99A':'99')),item.member,identity),false);
+   assert.equal(verifyReviewedAliasReportHeader(exact.replace('Office and District: '+label+' District '+district,'Office and District: '+(chamber==='house'?'Senator District 49':'Representative District 3B')),item.member,identity),false);
+ }
+
  for(const bad of [header.replace('03B','03A'),header.replace('19421','19422'),header.replace('Aaron E','Other'),header.replace('House District 03B',''),header+'\nSenate District 49']) {
    if(bad.endsWith('Senate District 49'))continue; // post-header schedule not considered
    assert.equal(verifyReviewedAliasReportHeader(bad,first.member,proof),false);

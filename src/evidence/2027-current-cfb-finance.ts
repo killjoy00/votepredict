@@ -234,7 +234,7 @@ export function verifyReviewedAliasReportHeader(firstPage:string,member:FinanceM
   const header=firstPage.replace(/\u0000/g,'').split(/Committee\s+Transaction\s+Summary/i)[0].slice(0,12000);
   if(!/Report\s+of\s+Receipts\s+and\s+Expenditures\s+for\s+Principal\s+Campaign\s+Committee/i.test(header))return false;
   const regs=[...header.matchAll(/Registration\s+Number\s*:?\s*(\d{3,8})\b/gi)].map(x=>x[1]);
-  const seats=[...header.matchAll(/\b(House|Senate|State Representative|State Senator)\s+District\s*:?\s*0*([1-9]\d?)([AB]?)\b/gi)]
+  const seats=[...header.matchAll(/\b(?:State\s+)?(House|Senate|Representative|Senator)\s+District\s*:?\s*0*([1-9]\d?)([AB]?)\b/gi)]
     .map(x=>(/house|representative/i.test(x[1])?'house:':'senate:')+Number(x[2])+x[3].toUpperCase());
   if(!regs.length||regs.some(v=>v!==a.registrationNumber)||!seats.length||seats.some(v=>v!==a.seat))return false;
   const normal=(s:string)=>' '+s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.-]/g,'').replace(/[^a-z0-9]+/g,' ').trim()+' ';
