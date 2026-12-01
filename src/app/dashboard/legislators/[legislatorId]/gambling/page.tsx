@@ -91,7 +91,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                       <span>procedural</span>
                       <span>sports betting</span>
                       <span>{date(osbProcedural.occurredOn)}</span>
-                      {osbProcedural.supportsOsb ? <span>OSB support signal</span> : <span>not scored as OSB opposition</span>}
+                      {osbProcedural.supportsOsb ? <span>Voted to advance this proposal</span> : <span>not scored as OSB opposition</span>}
                     </div>
                     <strong>{osbProcedural.identifier} · motion to advance the sports-betting bill</strong>
                     <small>{osbProcedural.motion} · Senate tally {osbProcedural.tally}</small>
@@ -100,7 +100,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                 </article>
               </div>
               <p className={styles.note}>
-                A Yes vote is treated as affirmative evidence of support for advancing online sports betting. A No vote is preserved as a procedural action but is not automatically treated as substantive opposition to OSB.
+                This records a vote to advance SF3414 to another committee, not a vote on final passage. Neither choice establishes support or opposition to sports betting legalization generally.
               </p>
             </section>
           ) : null}
@@ -132,7 +132,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                       <strong>{vote.identifier} · {vote.title}</strong>
                       <small>{vote.chamberName} · {vote.yeaCount}-{vote.nayCount} · {recordKind(vote.voteKind)}</small>
                     </div>
-                    {vote.sourceUrl ? <a href={vote.sourceUrl} target="_blank" rel="noreferrer">Bill ↗</a> : null}
+                    {vote.sourceUrl ? <a href={vote.sourceUrl} target="_blank" rel="noreferrer">Roll-call source ↗</a> : null}
                   </article>
                 ))}
               </div>
@@ -156,7 +156,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
           </section>
 
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Recent coverage</span><h2>Gambling news leads</h2></div><span>Discovery leads only · not model evidence until reviewed</span></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Recent coverage</span><h2>Gambling news leads</h2></div><span>Stored evidence only · live discovery disabled</span></header>
             {profile.recentNews.length > 0 ? (
               <div className={styles.newsList}>
                 {profile.recentNews.map((item) => (
@@ -166,7 +166,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                   </a>
                 ))}
               </div>
-            ) : <p className={styles.note}>{profile.newsStatus === 'unavailable' ? 'Live news search is temporarily unavailable.' : 'No recent gambling-related coverage was found.'}</p>}
+            ) : <p className={styles.note}>{profile.newsStatus === 'stored_only' ? 'Automatic external news searches are disabled. See the sourced public record above for retained evidence.' : profile.newsStatus === 'unavailable' ? 'News coverage is unavailable.' : 'No retained gambling-related coverage is shown.'}</p>}
           </section>
         </div>
 
@@ -204,7 +204,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                   </article>
                 ))}
               </div>
-            ) : <p className={styles.note}>No gaming/tribal/casino keyword match appears among the top items in the bundled 2025–26 CFB snapshot.</p>}
+            ) : <p className={styles.note}>No gaming/tribal/casino keyword match appears among the available stored or bundled top items. This does not establish that no contributions exist.</p>}
             <p className={styles.note}>Finance matches are context only. They do not count toward the tribal alignment score or establish a policy position.</p>
           </section>
         </aside>

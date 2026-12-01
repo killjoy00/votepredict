@@ -46,7 +46,7 @@ export default async function OperationsPage() {
   return (
     <main className="ops-shell">
       <header className="ops-header">
-        <a href="/dashboard">← Forecast desk</a>
+        <a href="/dashboard">← Home</a>
         <div><span className="kicker">Production operations</span><h1>Health + scorecards</h1><p>Freshness, serving integrity, official outcome reconciliation, and forecast performance by stage.</p></div>
         <div className={`health-chip ${health.warnings.length || introductionResult.error ? 'warning' : 'clear'}`}>{health.warnings.length || introductionResult.error ? 'Review warnings' : 'No active warnings'}</div>
       </header>
