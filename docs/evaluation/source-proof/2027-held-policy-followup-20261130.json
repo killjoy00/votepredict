@@ -29,7 +29,7 @@
       ],
       "sourceLocator": "Build an Economy for the American Dream; Educate and Equip the Next Generation",
       "browserReview": "All five prior propositions reconfirmed on the same public URL; browser text only. Previous protected capture exceeded size limit. One ordinary bounded retry without alternate response representation or enlarged limits.",
-      "originalBodyRetained": false
+      "rawBodyRetained": false
     },
     {
       "lrlId": "15697",
@@ -42,7 +42,7 @@
       "priorObservationTopics": [],
       "sourceLocator": "Meet Simon; A Vision and Platform for Thriving Families; linked platform",
       "browserReview": "Candidate-owned homepage explicitly gives full name and Senate District 51 and links the platform. Capture separately to establish source identity.",
-      "originalBodyRetained": false
+      "rawBodyRetained": false
     },
     {
       "lrlId": "15697",
@@ -59,7 +59,7 @@
       ],
       "sourceLocator": "Universal Primary Care; An American Dream We Can Afford and Achieve",
       "browserReview": "All three prior propositions independently corroborated in candidate-owned platform text. Capture exact bytes with linked homepage; do not equate this with original Ballotpedia page validation.",
-      "originalBodyRetained": false
+      "rawBodyRetained": false
     }
   ],
   "otherHolds": [

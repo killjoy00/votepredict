@@ -15,6 +15,11 @@ const m=JSON.parse(read('2027-held-policy-followup-20261130.json'));
 test('exact follow-up plan preserves 148-source denominator, one old URL and two new URLs',()=>{
   const targets=buildHeldPolicyTargets(roster,pilot,base,m);
   assert.equal(targets.length,3);assert.equal(new Set([...base,...targets].map(x=>x.url)).size,150);
+  for(const target of m.targets)assert.equal(target.rawBodyRetained,false);
+  const missingFlag=structuredClone(m);delete missingFlag.targets[0].rawBodyRetained;
+  assert.throws(()=>buildHeldPolicyTargets(roster,pilot,base,missingFlag),/target/);
+  const retainedFlag=structuredClone(m);retainedFlag.targets[0].rawBodyRetained=true;
+  assert.throws(()=>buildHeldPolicyTargets(roster,pilot,base,retainedFlag),/target/);
   const bad=structuredClone(m);bad.targets[0].url+='?small=true';
   assert.throws(()=>buildHeldPolicyTargets(roster,pilot,base,bad),/target/);
   const changed=structuredClone(m);changed.targets[1].lrlId='15667';assert.throws(()=>buildHeldPolicyTargets(roster,pilot,base,changed),/target/);
