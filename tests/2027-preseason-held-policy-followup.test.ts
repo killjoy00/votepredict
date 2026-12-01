@@ -45,4 +45,6 @@ test('alternate platform requires exact original named homepage and real href',(
   assert.equal(heldPolicyHomeLinksPlatform({receipt,raw:Buffer.from('changed')}),false);
   const script=Buffer.from('<script>const x=\'<a href="/platform">x</a>\';</script>');
   assert.equal(heldPolicyHomeLinksPlatform({receipt:{...receipt,bodySha256:hash(script),bodyBytes:script.length},raw:script}),false);
+  const dataLink=Buffer.from('<a data-href="/platform">Unverified</a>');
+  assert.equal(heldPolicyHomeLinksPlatform({receipt:{...receipt,bodySha256:hash(dataLink),bodyBytes:dataLink.length},raw:dataLink}),false);
 });

@@ -64,5 +64,5 @@ export function heldPolicyHomeLinksPlatform(home:{receipt:PreseasonReceipt;raw:B
   if(!home||home.receipt.lrlId!=='15697'||home.receipt.seat!=='senate:51'||home.receipt.sourceUrl!==pinned[1].url||
     home.receipt.identityNameMentioned!==true||hash(home.raw)!==home.receipt.bodySha256||home.raw.length!==home.receipt.bodyBytes)return false;
   const html=home.raw.toString('utf8').replace(/<!--[\s\S]*?-->|<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
-  return /\bhref\s*=\s*["'](?:\/platform|https:\/\/www\.simonfor51\.com\/platform)["']/i.test(html);
+  return /<a\b[^>]*\s+href\s*=\s*(?:"(?:\/platform|https:\/\/www\.simonfor51\.com\/platform)"|'(?:\/platform|https:\/\/www\.simonfor51\.com\/platform)')(?=\s|\/?>)/i.test(html);
 }
