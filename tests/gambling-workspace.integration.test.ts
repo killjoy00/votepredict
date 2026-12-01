@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Pool} from 'pg';
+import {BILL_DETAILS_SQL,STAGES_SQL,ROLLS_SQL,EVIDENCE_SQL,AUTHORS_SQL,VERSIONS_SQL,FORECASTS_SQL,MEMBER_VOTES_SQL,ROLES_SQL,FINANCE_SQL,EXACT_FINANCE_SQL,SHARED_GAMBLING_SQL} from '../src/gambling/workspace.js';
+const url=process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL;
+test('all research SQL runs against migrated disposable PostgreSQL and preserves source and membership identity',{skip:!url},async()=>{
+ if(!['localhost','127.0.0.1'].includes(new URL(url!).hostname))throw Error('Requires disposable local PostgreSQL');
+ const pool=new Pool({connectionString:url,max:1}),c=await pool.connect();
+ try{
+  await c.query('BEGIN');
+  async function id(sql:string,args:unknown[]){return (await c.query<{id:string}>(sql,args)).rows[0].id;}
+  const key='gambling-'+process.pid+'-'+Date.now();
+  const j=await id("INSERT INTO jurisdictions(slug,name,country_code) VALUES($1,'Synthetic','US') RETURNING id",[key]);
+  const s=await id("INSERT INTO legislative_sessions(jurisdiction_id,slug,name) VALUES($1,'test','Synthetic term') RETURNING id",[j]);
+  const s2=await id("INSERT INTO legislative_sessions(jurisdiction_id,slug,name) VALUES($1,'test2','Other term') RETURNING id",[j]);
+  const chamber=await id("INSERT INTO chambers(jurisdiction_id,slug,name,kind) VALUES($1,'house','House','lower') RETURNING id",[j]);
+  async function member(name:string,session=s){
+   const l=await id("INSERT INTO legislators(jurisdiction_id,external_key,name,normalized_name) VALUES($1,$2,$2,$2) RETURNING id",[j,name]);
+   return id("INSERT INTO memberships(session_id,chamber_id,legislator_id,district,party,title) VALUES($1,$2,$3,'1','Test','Member') RETURNING id",[session,chamber,l]);
+  }
+  const a=await member('A'),b=await member('B'),wrong=await member('Wrong',s2);
+  const bill=await id("INSERT INTO bills(session_id,originating_chamber_id,identifier,title) VALUES($1,$2,'HF1','Sports wagering') RETURNING id",[s,chamber]);
+  await c.query("INSERT INTO bill_versions(bill_id,version_key,raw_text,text_url) VALUES($1,'intro','Tribal gaming licenses. Electronic pull-tabs. A tax of 10 percent. Racetrack revenue.','https://example.org/version')",[bill]);
+  const sd=await id("INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,content_sha256) VALUES($1,$2,$3,'synthetic',$4,$5) RETURNING id",[j,s,chamber,'https://example.org/'+key,key]);
+  const vote=await id("INSERT INTO vote_events(session_id,chamber_id,bill_id,source_document_id,external_key,vote_kind,motion_text,occurred_on,yea_count,nay_count) VALUES($1,$2,$3,$4,'one','procedural','Advance the proposal','2025-03-04',4,2) RETURNING id",[s,chamber,bill,sd]);
+  for(const [m,name,choice] of [[a,'A','yea'],[a,'A alias','yea'],[b,'B','yea'],[b,'B alias','nay'],[wrong,'Wrong','nay']]){
+   await c.query("INSERT INTO member_votes(vote_event_id,membership_id,source_member_name,normalized_member_name,choice) VALUES($1,$2,$3,$3,$4)",[vote,m,name,choice]);
+  }
+  const details=(await c.query(BILL_DETAILS_SQL,[[bill]])).rows;
+  assert.equal(details.length,1);assert.equal(details[0].version_count,1);assert.match(details[0].tribal_phrase,/tribal gaming/i);assert.match(details[0].pulltab_phrase,/electronic pull-tabs/i);
+  const versions=(await c.query(VERSIONS_SQL,[[bill]])).rows;
+  assert.equal(versions.length,1);assert.equal(versions[0].has_text,true);assert.match(versions[0].extracts['Tax / rates'],/tax of 10 percent/i);
+  const rolls=(await c.query(ROLLS_SQL,[[bill]])).rows;assert.equal(rolls[0].source_url,'https://example.org/'+key);assert.equal(rolls[0].motion,'Advance the proposal');
+  const counts=(await c.query(MEMBER_VOTES_SQL,[[bill]])).rows;assert.equal(counts.length,2);assert.equal(counts.find(r=>r.membership_id===a).votes,1);assert.equal(counts.find(r=>r.membership_id===a).yeas,1);assert.equal(counts.find(r=>r.membership_id===b).conflicts,1);
+  const shared=(await c.query(SHARED_GAMBLING_SQL,[[bill],a,b])).rows;assert.equal(shared.length,1);assert.equal(shared[0].left_choice,'yea');assert.equal(shared[0].right_choice,null);
+  assert.equal((await c.query(SHARED_GAMBLING_SQL,[[bill],a,wrong])).rows.length,0);
+  const old=await id("INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,source_quality,relevance,freshness,extraction_method) VALUES($1,$2,$3,'related_statement','supports','Old claim','official','high','unknown','synthetic') RETURNING id",[sd,bill,a]);
+  const fresh=await id("INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,source_quality,relevance,freshness,extraction_method) VALUES($1,$2,$3,'related_statement','opposes','New claim','official','high','unknown','synthetic') RETURNING id",[sd,bill,a]);
+  await c.query("INSERT INTO evidence_relationships(from_evidence_id,to_evidence_id,relation_kind) VALUES($1,$2,'supersedes')",[fresh,old]);
+  const evidence=(await c.query(EVIDENCE_SQL,[[bill],[]])).rows;assert.deepEqual(evidence.map(r=>r.id),[fresh]);
+  await c.query(STAGES_SQL,[[bill]]);await c.query(AUTHORS_SQL,[[bill]]);await c.query(ROLES_SQL);
+  await c.query(FINANCE_SQL);await c.query(EXACT_FINANCE_SQL);
+  assert.equal((await c.query(FORECASTS_SQL,[key])).rows.length,0);
+ }finally{try{await c.query('ROLLBACK');}finally{c.release();await pool.end();}}
+});

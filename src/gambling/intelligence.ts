@@ -125,7 +125,7 @@ export interface LegislatorGamblingProfile {
   gamingFinance: GamingFinanceMatch[];
   campaignFinance?: CampaignFinanceMemberContext;
   recentNews: GamblingNewsLead[];
-  newsStatus: 'ok' | 'unavailable';
+  newsStatus: 'ok' | 'unavailable' | 'stored_only';
   topicSummaries: Array<{ topic: GamblingTopic; label: string; summary: string; signals: number }>;
 }
 
@@ -178,8 +178,6 @@ type VoteDbRow = {
   other_count: number;
 };
 
-type GdeltArticle = { url?: unknown; title?: unknown; seendate?: unknown; domain?: unknown };
-type GdeltResponse = { articles?: unknown };
 
 const SEARCH_PATTERNS = [
   '%sports bet%',
@@ -509,7 +507,7 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
            s.slug AS session_slug,
            b.identifier,
            b.title,
-           b.source_url,
+           sd.source_url,
            ve.occurred_on::text,
            c.name AS chamber_name,
            ve.vote_kind,
@@ -520,8 +518,9 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
            ve.other_count
       FROM member_votes mv
       JOIN memberships m ON m.id = mv.membership_id
-      JOIN vote_events ve ON ve.id = mv.vote_event_id
-      JOIN bills b ON b.id = ve.bill_id
+      JOIN vote_events ve ON ve.id = mv.vote_event_id AND ve.session_id = m.session_id AND ve.chamber_id = m.chamber_id
+      JOIN source_documents sd ON sd.id = ve.source_document_id
+      JOIN bills b ON b.id = ve.bill_id AND b.session_id = ve.session_id
       JOIN legislative_sessions s ON s.id = ve.session_id
       JOIN chambers c ON c.id = ve.chamber_id
      WHERE m.legislator_id = $1
@@ -604,78 +603,14 @@ function gamingFinanceMatches(context: CampaignFinanceMemberContext | undefined)
   return matches.sort((left, right) => right.amount - left.amount).slice(0, 12);
 }
 
-function compactTimestamp(date: Date): string {
-  const year = date.getUTCFullYear().toString().padStart(4, '0');
-  const month = (date.getUTCMonth() + 1).toString().padStart(2, '0');
-  const day = date.getUTCDate().toString().padStart(2, '0');
-  const hour = date.getUTCHours().toString().padStart(2, '0');
-  const minute = date.getUTCMinutes().toString().padStart(2, '0');
-  const second = date.getUTCSeconds().toString().padStart(2, '0');
-  return `${year}${month}${day}${hour}${minute}${second}`;
-}
-
-function gdeltSeenDate(value: unknown): string | undefined {
-  if (typeof value !== 'string') return undefined;
-  const digits = value.replace(/[^0-9]/g, '');
-  if (digits.length < 8) return undefined;
-  const year = digits.slice(0, 4);
-  const month = digits.slice(4, 6);
-  const day = digits.slice(6, 8);
-  const hour = digits.slice(8, 10) || '00';
-  const minute = digits.slice(10, 12) || '00';
-  const second = digits.slice(12, 14) || '00';
-  const parsed = new Date(`${year}-${month}-${day}T${hour}:${minute}:${second}Z`);
-  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
-}
-
-async function loadRecentGamblingNews(memberName: string): Promise<{ items: GamblingNewsLead[]; status: 'ok' | 'unavailable' }> {
-  const now = new Date();
-  const start = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
-  const query = `\"${memberName}\" (gambling OR \"sports betting\" OR wagering OR casino OR sweepstakes OR \"prediction market\" OR \"horse racing\") Minnesota`;
-  const params = new URLSearchParams({
-    query,
-    mode: 'artlist',
-    format: 'json',
-    maxrecords: '10',
-    sort: 'datedesc',
-    startdatetime: compactTimestamp(start),
-    enddatetime: compactTimestamp(now),
-  });
-  try {
-    const response = await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?${params.toString()}`, {
-      headers: { 'User-Agent': 'VotePredict/2.0 gambling intelligence' },
-      signal: AbortSignal.timeout(5_000),
-      cache: 'no-store',
-    });
-    if (!response.ok) return { items: [], status: 'unavailable' };
-    const payload = await response.json() as GdeltResponse;
-    const articles = Array.isArray(payload.articles) ? payload.articles as GdeltArticle[] : [];
-    const seen = new Set<string>();
-    const items = articles.flatMap((article): GamblingNewsLead[] => {
-      const url = typeof article.url === 'string' ? article.url : undefined;
-      const title = typeof article.title === 'string' ? article.title : undefined;
-      if (!url || !title || !/^https?:\/\//i.test(url) || seen.has(url)) return [];
-      seen.add(url);
-      let domain = typeof article.domain === 'string' ? article.domain : undefined;
-      if (!domain) {
-        try { domain = new URL(url).hostname.replace(/^www\./, ''); } catch { domain = undefined; }
-      }
-      return [{ title, url, domain, publishedAt: gdeltSeenDate(article.seendate) }];
-    });
-    return { items, status: 'ok' };
-  } catch {
-    return { items: [], status: 'unavailable' };
-  }
-}
-
 function sportsBettingPosition(records: readonly GamblingPublicRecord[]): string {
   const sports = records.filter((record) => record.topic === 'sports_betting');
+  const statement = sports.find((record) => record.kind === 'statement');
   const sponsored = sports.find((record) => record.kind === 'sponsorship');
-  if (sponsored) return 'Public record supports a tribal-led legal sports-betting framework.';
-  const yes = sports.find((record) => record.kind === 'vote' && record.label.startsWith('Voted Yes'));
-  if (yes) return 'Recorded vote supports legal sports betting in the tribal-license framework considered by the Legislature.';
-  const no = sports.find((record) => record.kind === 'vote' && record.label.startsWith('Voted No'));
-  if (no) return 'Recorded vote opposed the 2022 tribal-license sports-betting bill.';
+  const vote = sports.find((record) => record.kind === 'vote');
+  if (statement) return statement.label + ' — statement concerns the documented context.';
+  if (sponsored) return sponsored.label + ' — specific proposal.';
+  if (vote) return vote.label + ' — specific recorded question, not a general legalization stance.';
   return 'No clear sports-betting position in the recorded corpus yet.';
 }
 
@@ -756,7 +691,7 @@ export async function loadLegislatorGamblingProfile(legislatorId: string): Promi
   const campaignFinance = member
     ? await loadCurrentCampaignFinanceContext({ membershipId: member.membership_id, memberName: member.name, chamber: member.chamber_slug })
     : undefined;
-  const [news] = await Promise.all([loadRecentGamblingNews(name)]);
+  // Research acquisition is owned by the separate evidence workflow. No live news on page load.
   const topics = [...new Set(publicRecord.map((record) => record.topic))];
   const topicSummaries = topics.map((topic) => ({
     topic,
@@ -777,8 +712,8 @@ export async function loadLegislatorGamblingProfile(legislatorId: string): Promi
     tribalGamingAlignment,
     gamingFinance: gamingFinanceMatches(campaignFinance),
     campaignFinance,
-    recentNews: news.items,
-    newsStatus: news.status,
+    recentNews: [],
+    newsStatus: 'stored_only',
     topicSummaries,
   };
 }
