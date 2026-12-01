@@ -101,6 +101,148 @@ export function financeIdentityGapDiagnostics(members:readonly FinanceMember[],r
   }).sort((a,b)=>Number(a.lrlId)-Number(b.lrlId));
   return {schemaVersion:'2027-preseason-finance-gap-diagnostics-v1',diagnosticOnly:true,holds};
 }
+
+/** Explicit individually reviewed candidate-name variants; not generic fuzzy
+ *  normalization. The prior protected diagnostic is a required provenance
+ *  binding and fresh exact registry + original PDF header are both required. */
+export const FINANCE_ALIAS_EVENT_SHA='2f40073931b4ec1f8e92eb6963cf0a010ac7740d8db05ddd084dec2e8830013a';
+const FINANCE_ALIAS_REGISTRY_SHA='e4082df4c181ea9defa735a8082ef8cd1cef6d9a267d4109cb9a8818d16006a5';
+export type FinanceAliasProof={kind:'reviewed_exact_registry_alias';sourceEventSha256:string;sourceRunId:string;registryNameKey:string;registrationNumber:string;rosterName:string;electionName:string;boardName:string;sourceLocator:string;boardSourceUrl:string;identitySourceUrl:string;sourceReviewLimit:'browser_text_only_board_original_not_retained'};
+const REVIEWED_FINANCE_ALIASES=Object.freeze([
+  {
+    "lrlId": "15656",
+    "seat": "house:3B",
+    "rosterName": "Aaron Schweiger",
+    "electionName": "Aaron Schweiger",
+    "registrationNumber": "19421",
+    "registryNameKey": "aaron e schweiger",
+    "boardName": "Aaron Schweiger",
+    "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_05_11_materials.pdf",
+    "sourceLocator": "Enforcement report item 5: candidate committee name and registration; district from official registry and SOS",
+    "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15656"
+  },
+  {
+    "lrlId": "15664",
+    "seat": "house:15A",
+    "rosterName": "Bradley Hennen",
+    "electionName": "Bradley L Hennen",
+    "registrationNumber": "19455",
+    "registryNameKey": "brad hennen",
+    "boardName": "Brad Hennen",
+    "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+    "sourceLocator": "Audit report Attachment A, printed page 6; LRL House index explicitly links Bradley and Brad",
+    "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15664"
+  },
+  {
+    "lrlId": "15687",
+    "seat": "senate:13",
+    "rosterName": "Jared J. Gapinski",
+    "electionName": "Jared J. Gapinski",
+    "registrationNumber": "19538",
+    "registryNameKey": "jared gapinski",
+    "boardName": "Jared Gapinski",
+    "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+    "sourceLocator": "Audit report Attachment A, printed page 5",
+    "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15687"
+  },
+  {
+    "lrlId": "15688",
+    "seat": "senate:15",
+    "rosterName": "Braxton Seifert",
+    "electionName": "Braxton John Seifert",
+    "registrationNumber": "19367",
+    "registryNameKey": "braxton j seifert",
+    "boardName": "Braxton Seifert",
+    "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+    "sourceLocator": "Audit report Attachment A, printed page 10; SOS full middle name",
+    "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15688"
+  },
+  {
+    "lrlId": "15689",
+    "seat": "senate:21",
+    "rosterName": "Christopher R. Knoll",
+    "electionName": "Chris Knoll",
+    "registrationNumber": "19370",
+    "registryNameKey": "christopher robin knoll",
+    "boardName": "Christopher Robin Knoll",
+    "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+    "sourceLocator": "Audit report Attachment A, printed page 7; LRL explicitly links Christopher R. and Chris",
+    "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15689"
+  },
+  {
+    "lrlId": "15695",
+    "seat": "senate:49",
+    "rosterName": "Krishnan Subrahmanian",
+    "electionName": "Krish Subrahmanian",
+    "registrationNumber": "19368",
+    "registryNameKey": "dr krishnan subrahmanian",
+    "boardName": "Dr. Krishnan Subrahmanian",
+    "boardSourceUrl": "https://cfbreport.state.mn.us/pdf/bdinfo/agendas/2026_11_04_materials.pdf",
+    "sourceLocator": "Audit report Attachment A, printed page 10; LRL explicitly links Krishnan and Krish",
+    "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695"
+  }
+] as const);
+type AliasRecord=(typeof REVIEWED_FINANCE_ALIASES)[number];
+const aliasRun='46458817884:1';
+export function financeAliasDiagnosticVerified(events:readonly {sha:string;value:unknown}[]):boolean{
+  const rows=events.filter(e=>e.sha===FINANCE_ALIAS_EVENT_SHA);
+  if(rows.length!==1)return false;
+  const v=rows[0].value as any,d=v?.inventory?.identityGapDiagnostics;
+  return v?.schemaVersion==='2027-preseason-finance-collection-v1'&&v?.session==='2027-2028'&&v?.state==='committed'&&v?.day==='2026-11-30'&&v?.runId===aliasRun&&
+    v?.servingEligible===false&&v?.canonicalWriteAllowed===false&&v?.modelWeight===0&&
+    v?.inventory?.rosterSha256===FINANCE_ROSTER_SHA&&v?.inventory?.registry?.bodySha256===FINANCE_ALIAS_REGISTRY_SHA&&
+    v?.summary?.verifiedReports===21&&v?.summary?.failures===0&&
+    d?.schemaVersion==='2027-preseason-finance-gap-diagnostics-v1'&&d?.diagnosticOnly===true&&Array.isArray(d.holds)&&d.holds.length===44&&
+    REVIEWED_FINANCE_ALIASES.every(a=>{
+      const found=d.holds.filter((h:any)=>h?.lrlId===a.lrlId);
+      const h=found[0],r=h?.registrationLead;
+      return found.length===1&&h.seat===a.seat&&h.cohort==='incoming'&&h.reason==='no_exact_name_and_district'&&h.exactNameSeatCount===0&&h.exactNameOtherSeatCount===0&&
+        r?.status==='different_name_same_seat'&&r.active===true&&r.registryNameKey===a.registryNameKey&&r.registrationNumber===a.registrationNumber;
+    });
+}
+export function matchFinanceRosterWithReviewedAliases(members:readonly FinanceMember[],registrations:readonly FinanceRegistration[],priorDiagnosticVerified:boolean){
+  const base=matchFinanceRoster(members,registrations);
+  const matches:Array<{member:FinanceMember;registration:FinanceRegistration;identityReview?:FinanceAliasProof}>=base.matches.map(m=>({...m}));
+  if(!priorDiagnosticVerified)return {matches,gaps:base.gaps};
+  const resolved=new Set<string>();
+  for(const a of REVIEWED_FINANCE_ALIASES){
+    const m=members.find(x=>x.lrlId===a.lrlId&&x.seat===a.seat&&x.name===a.rosterName&&x.electionName===a.electionName&&x.cohort==='incoming');
+    if(!m||!base.gaps.some(g=>g.lrlId===a.lrlId&&g.reason==='no_exact_name_and_district'))continue;
+    const rosterNames=new Set([cleanName(m.name),cleanName(m.electionName)]);
+    // A new exact-name row anywhere, changed alias name/seat/registration,
+    // termination, duplicate registration, or competing alias row holds.
+    if(registrations.some(r=>rosterNames.has(r.nameKey)))continue;
+    const sameAlias=registrations.filter(r=>r.nameKey===a.registryNameKey);
+    const sameReg=registrations.filter(r=>r.registrationNumber===a.registrationNumber);
+    if(sameAlias.length!==1||sameReg.length!==1||sameAlias[0]!==sameReg[0]||sameReg[0].seat!==a.seat||sameReg[0].terminatedOn!==null||
+      matches.some(x=>x.registration.registrationNumber===a.registrationNumber)||
+      members.some(x=>x.lrlId!==a.lrlId&&[cleanName(x.name),cleanName(x.electionName)].includes(a.registryNameKey)))continue;
+    matches.push({member:m,registration:sameReg[0],identityReview:{kind:'reviewed_exact_registry_alias',sourceEventSha256:FINANCE_ALIAS_EVENT_SHA,
+      sourceRunId:aliasRun,registryNameKey:a.registryNameKey,registrationNumber:a.registrationNumber,rosterName:a.rosterName,electionName:a.electionName,
+      boardName:a.boardName,sourceLocator:a.sourceLocator,boardSourceUrl:a.boardSourceUrl,identitySourceUrl:a.identitySourceUrl,sourceReviewLimit:'browser_text_only_board_original_not_retained'}});
+    resolved.add(a.lrlId);
+  }
+  return {matches,gaps:base.gaps.filter(g=>!resolved.has(g.lrlId))};
+}
+/** Only used for the six explicit aliases. First-page header must independently
+ *  agree with the exact printed district, registration, and known name variant.
+ *  No report schedule, incidental contact, or raw header enters the result. */
+export function verifyReviewedAliasReportHeader(firstPage:string,member:FinanceMember,proof:FinanceAliasProof){
+  const a=REVIEWED_FINANCE_ALIASES.find(x=>x.lrlId===member.lrlId&&x.seat===member.seat&&x.rosterName===member.name&&x.electionName===member.electionName&&
+    x.registrationNumber===proof.registrationNumber&&x.registryNameKey===proof.registryNameKey);
+  if(!a||proof.kind!=='reviewed_exact_registry_alias'||proof.sourceEventSha256!==FINANCE_ALIAS_EVENT_SHA||proof.sourceRunId!==aliasRun)return false;
+  const header=firstPage.replace(/\u0000/g,'').split(/Committee\s+Transaction\s+Summary/i)[0].slice(0,12000);
+  if(!/Report\s+of\s+Receipts\s+and\s+Expenditures\s+for\s+Principal\s+Campaign\s+Committee/i.test(header))return false;
+  const regs=[...header.matchAll(/Registration\s+Number\s*:?\s*(\d{3,8})\b/gi)].map(x=>x[1]);
+  const seats=[...header.matchAll(/\b(?:State\s+)?(House|Senate|Representative|Senator)\s+District\s*:?\s*0*([1-9]\d?)([AB]?)\b/gi)]
+    .map(x=>(/house|representative/i.test(x[1])?'house:':'senate:')+Number(x[2])+x[3].toUpperCase());
+  if(!regs.length||regs.some(v=>v!==a.registrationNumber)||!seats.length||seats.some(v=>v!==a.seat))return false;
+  const normal=(s:string)=>' '+s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.-]/g,'').replace(/[^a-z0-9]+/g,' ').trim()+' ';
+  const names=[a.registryNameKey,a.rosterName,a.electionName,a.boardName];
+  const headerKey=normal(header);
+  return names.some(n=>{const parts=normal(n).trim().split(' ');return headerKey.includes(' '+parts.join(' ')+' ')||
+    (parts.length>=2&&headerKey.includes(' '+[parts.at(-1),...parts.slice(0,-1)].join(' ')+' '));});
+}
 export function currentFinanceReference(raw:unknown,registration:string){
   return selectCurrentFinanceReference(parseCfbCurrentReportGrid(raw).references,registration);
 }
@@ -200,5 +342,5 @@ export function financeCollectionHistory(members:readonly FinanceHistoryMember[]
     for(const id of [...selectedIds,...holds])add(id);
   }
   if([...byRun.keys()].some(id=>!runIds.has(id))||new Set(verifiedHashes).size!==verifiedHashes.length)throw Error('finance_history_unbound');
-  return {attempted,archived,days,committedBatches:events.length,fingerprint:createHash('sha256').update(verifiedHashes.sort().join('\n')).digest('hex')};
+  return {attempted,archived,days,committedBatches:events.length,aliasDiagnosticVerified:financeAliasDiagnosticVerified(events),fingerprint:createHash('sha256').update(verifiedHashes.sort().join('\n')).digest('hex')};
 }
