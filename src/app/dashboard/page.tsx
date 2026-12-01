@@ -1,15 +1,16 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { requireOwner } from '@/lib/auth/guard';
 import { listOwnedForecasts } from '@/forecasting/forecast-list';
 import { isIncoming, PREVIEW_DATE, PREVIEW_TARGET, previewRoster } from '@/legislators/preseason-preview';
 import { loadComposition, loadCurrentSession, loadFreshness, loadRecentActivity, readSection } from '@/dashboard/command-center';
-import { chamberComposition, formatRecordDate, SESSION_STATE_LABELS, storedSessionState } from '@/dashboard/command-center-model';
+import { chamberComposition, formatRecordDate, safeSourceHref, SESSION_STATE_LABELS, storedSessionState } from '@/dashboard/command-center-model';
 import { DASHBOARD_ROUTES as routes, billComparisonHref } from '@/dashboard/navigation';
 import styles from './command-center.module.css';
 
 export const dynamic = 'force-dynamic';
 
-function Empty({ children }: { children: React.ReactNode }) {
+function Empty({ children }: { children: ReactNode }) {
   return <p className={styles.empty}>{children}</p>;
 }
 
@@ -68,41 +69,33 @@ export default async function DashboardPage() {
           </> : <Empty>The pinned projection could not be verified or loaded.</Empty>}
         </section>
 
+        <section className={styles.panel} aria-labelledby="gambling-heading">
+          <div className={styles.panelHeading}><div><p className={styles.eyebrow}>Priority policy research</p><h2 id="gambling-heading">Gambling intelligence</h2></div></div>
+          <p className={styles.note}>Explore direct gambling legislation, related provisions, recorded votes, member positions and source-backed tribal gaming alignment. Unknown and incidental signals remain distinct.</p>
+          <Link prefetch={false} href={routes.gambling} className={styles.button}>Open gambling workspace →</Link>
+        </section>
+
+        <section className={styles.panel} aria-labelledby="comparison-heading">
+          <div className={styles.panelHeading}><div><p className={styles.eyebrow}>Legislative text</p><h2 id="comparison-heading">Bill version comparison</h2></div></div>
+          <p className={styles.note}>Find stored bill versions and inspect the wording and source provenance before evaluating legislative changes.</p>
+          <Link prefetch={false} href={routes.billComparison} className={styles.button}>Compare bill versions →</Link>
+        </section>
+
         <section className={styles.panel} aria-labelledby="activity-heading">
           <div className={styles.panelHeading}><div><p className={styles.eyebrow}>Stored legislative records</p><h2 id="activity-heading">Recent legislative activity</h2></div><Link prefetch={false} href={routes.billComparison}>Compare bills →</Link></div>
           <p className={styles.note}>{session ? session.name + ' · Latest recorded events, not a live feed.' : 'A unique current session is required.'}</p>
           {!activity.ok ? <Empty>Activity records could not be loaded.</Empty> : activity.data.length === 0 ? <Empty>No dated legislative activity available for this session.</Empty> :
-            <ul className={styles.recordList}>{activity.data.map(event => (
-              <li key={event.kind + event.id}>
+            <ul className={styles.recordList}>{activity.data.map(event => {
+              const source = safeSourceHref(event.source_url);
+              return <li key={event.kind + event.id}>
                 <div className={styles.rowMeta}><span>{formatRecordDate(event.occurred_on, true)} · {event.kind === 'vote' ? 'Recorded vote' : 'Bill action date'}{event.chamber_name ? ' · ' + event.chamber_name : ''}</span></div>
                 <strong>{event.identifier ? event.identifier + ' · ' : ''}{event.description || 'Description not recorded'}</strong>
-                <div className={styles.rowMeta}>{event.kind === 'vote' && <span>{event.yea ?? '—'} yea · {event.nay ?? '—'} nay{event.passed === null ? ' · Outcome unknown' : event.passed ? ' · Motion passed' : ' · Motion did not pass'}</span>}{event.bill_id && <Link prefetch={false} href={billComparisonHref(event.bill_id)}>Bill versions →</Link>}</div>
-              </li>
-            ))}</ul>}
+                <div className={styles.rowMeta}>{event.kind === 'vote' && <span>{event.yea ?? '—'} yea · {event.nay ?? '—'} nay{event.passed === null ? ' · Outcome unknown' : event.passed ? ' · Recorded as passed' : ' · Recorded as not passed'}</span>}{event.kind === 'bill-action' && event.bill_status && <span>Stored bill status: {event.bill_status}</span>}{event.bill_id && <Link prefetch={false} href={billComparisonHref(event.bill_id)}>Bill versions →</Link>}{source && <a href={source} target="_blank" rel="noreferrer">Source ↗</a>}</div>
+              </li>;
+            })}</ul>}
         </section>
 
-        <div className={styles.stack}>
-          <section className={styles.panel} aria-labelledby="gambling-heading">
-            <div className={styles.panelHeading}><div><p className={styles.eyebrow}>Priority policy research</p><h2 id="gambling-heading">Gambling intelligence</h2></div></div>
-            <p className={styles.note}>Explore direct gambling legislation, related provisions, recorded votes, member positions and source-backed tribal gaming alignment. Unknown and incidental signals remain distinct.</p>
-            <Link prefetch={false} href={routes.gambling} className={styles.button}>Open gambling workspace →</Link>
-          </section>
-          <section className={styles.panel} aria-labelledby="comparison-heading">
-            <div className={styles.panelHeading}><div><p className={styles.eyebrow}>Legislative text</p><h2 id="comparison-heading">Bill version comparison</h2></div></div>
-            <p className={styles.note}>Find stored bill versions and inspect the wording and source provenance before evaluating legislative changes.</p>
-            <Link prefetch={false} href={routes.billComparison} className={styles.button}>Compare bill versions →</Link>
-          </section>
-          <section className={styles.panel} aria-labelledby="readiness-heading">
-            <div className={styles.panelHeading}><div><p className={styles.eyebrow}>Operations</p><h2 id="readiness-heading">Data &amp; readiness</h2></div><Link prefetch={false} href={routes.operations}>Details →</Link></div>
-            {!freshness.ok ? <Empty>Stored freshness records could not be loaded.</Empty> : <dl className={styles.readiness}>
-              <div><dt>Latest session source capture</dt><dd>{formatRecordDate(freshness.data?.latest_source_at)}</dd></div>
-              <div><dt>Last recorded ingestion attempt (all scopes)</dt><dd>{formatRecordDate(freshness.data?.last_ingestion_at)}{freshness.data?.last_ingestion_status ? ' · ' + freshness.data.last_ingestion_status : ''}</dd></div>
-            </dl>}
-            <p className={styles.note}>Forecast automation remains paused by operating policy. Capture dates are not proof of complete or current evidence. See Operations for verified readiness and scorecards.</p>
-          </section>
-        </div>
-
-        <section className={styles.panel + ' ' + styles.full} aria-labelledby="forecasts-heading">
+        <section className={styles.panel} aria-labelledby="forecasts-heading">
           <div className={styles.panelHeading}><div><p className={styles.eyebrow}>Private forecasting</p><h2 id="forecasts-heading">Recent forecasts</h2></div><Link prefetch={false} href={routes.forecasts}>All saved forecasts →</Link></div>
           <div className={styles.actions}><Link prefetch={false} href={routes.newForecast} className={styles.button}>New floor forecast</Link><Link prefetch={false} href={routes.introduction} className={styles.secondaryButton}>Introduction forecast</Link></div>
           {!forecastsResult.ok ? <Empty>Saved forecasts could not be loaded.</Empty> : forecastsResult.data.length === 0 ? <Empty>No saved forecasts yet. Create one from the forecast workspace.</Empty> :
@@ -111,6 +104,15 @@ export default async function DashboardPage() {
               <div><span>Revision / mode</span><strong>{forecast.latestRevisionNumber ? 'r' + forecast.latestRevisionNumber : '—'} · {forecast.latestResearchMode ?? '—'}</strong></div>
               <div><span>Saved floor estimate</span><strong>{forecast.latestPassageProbability === undefined ? '—' : Math.round(forecast.latestPassageProbability * 100) + '%'}</strong></div>
             </Link>)}</div>}
+        </section>
+
+        <section className={styles.panel + ' ' + styles.full} aria-labelledby="readiness-heading">
+          <div className={styles.panelHeading}><div><p className={styles.eyebrow}>Operations</p><h2 id="readiness-heading">Data &amp; readiness</h2></div><Link prefetch={false} href={routes.operations}>Details →</Link></div>
+          {!freshness.ok ? <Empty>Stored freshness records could not be loaded.</Empty> : <dl className={styles.readiness}>
+            <div><dt>Latest session source capture</dt><dd>{formatRecordDate(freshness.data?.latest_source_at)}{freshness.data?.latest_source_at ? ' CT' : ''}</dd></div>
+            <div><dt>Last recorded ingestion attempt (all scopes)</dt><dd>{formatRecordDate(freshness.data?.last_ingestion_at)}{freshness.data?.last_ingestion_at ? ' CT' : ''}{freshness.data?.last_ingestion_status ? ' · ' + freshness.data.last_ingestion_status : ''}</dd></div>
+          </dl>}
+          <p className={styles.note}>Forecast automation is paused by operating policy; runtime scheduling is not verified here. Capture dates are not proof of complete or current evidence. See Operations for verified readiness and scorecards.</p>
         </section>
       </div>
     </main>

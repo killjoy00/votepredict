@@ -55,3 +55,12 @@ export function formatRecordDate(value: string | null | undefined, dateOnly = fa
     timeZone: dateOnly ? 'UTC' : 'America/Chicago',
   }).format(parsed);
 }
+
+/** Stored URLs are display-only; never fetch them when rendering the dashboard. */
+export function safeSourceHref(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    return (url.protocol === 'https:' || url.protocol === 'http:') && !url.username && !url.password ? url.href : undefined;
+  } catch { return undefined; }
+}

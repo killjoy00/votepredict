@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { activeDestination, billComparisonHref, DASHBOARD_ROUTES, PRIMARY_DESTINATIONS } from '../src/dashboard/navigation.js';
-import { chamberComposition, formatRecordDate, storedSessionState, type StoredSession } from '../src/dashboard/command-center-model.js';
+import { chamberComposition, formatRecordDate, safeSourceHref, storedSessionState, type StoredSession } from '../src/dashboard/command-center-model.js';
 
 test('all primary routes and nested research destinations resolve to their parent', () => {
   for (const item of PRIMARY_DESTINATIONS) assert.equal(activeDestination(item.href), item.key);
@@ -39,4 +39,11 @@ test('chamber summaries distinguish absence from unknown party and keep chambers
   assert.deepEqual(senate.parties, []);
   assert.equal(formatRecordDate(null), 'Not recorded');
   assert.equal(formatRecordDate('2026-11-30', true), 'Nov 30, 2026');
+});
+
+test('source links never accept active URL schemes or credentials', () => {
+  assert.equal(safeSourceHref('https://www.revisor.mn.gov/bills/123'), 'https://www.revisor.mn.gov/bills/123');
+  assert.equal(safeSourceHref('javascript:alert(1)'), undefined);
+  assert.equal(safeSourceHref('https://user:password@example.org/'), undefined);
+  assert.equal(safeSourceHref(null), undefined);
 });

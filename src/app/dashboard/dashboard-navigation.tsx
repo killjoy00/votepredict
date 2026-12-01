@@ -7,7 +7,7 @@ import styles from './command-center.module.css';
 
 export function DashboardNavigation() {
   const pathname = usePathname();
-  const active = activeDestination(pathname);
+  const active = activeDestination(pathname ?? '');
   return (
     <header className={styles.appHeader}>
       <a href="#dashboard-content" className={styles.skipLink}>Skip to content</a>

@@ -26,7 +26,6 @@
 .sessionStatus span, .sessionStatus small { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .sessionStatus strong { font-size: 15px; }
 .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.stack { display: grid; gap: 16px; min-width: 0; }
 .panel { background: var(--panel-strong); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-width: 0; }
 .panelHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .panelHeading h2 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
@@ -53,17 +52,18 @@
 .recordList li:last-child { padding-bottom: 0; }
 .recordList strong { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; font-weight: 650; }
 .rowMeta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; justify-content: space-between; font-size: 12px; color: var(--muted); line-height: 1.4; }
-.readiness { margin: 0 0 12px; }
+.readiness { margin: 0 0 12px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 20px; }
 .readiness div { display: grid; gap: 4px; padding: 9px 0; border-top: 1px solid var(--line); }
 .readiness dt { font-size: 12px; color: var(--muted); }
 .readiness dd { margin: 0; font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
 .full { grid-column: 1 / -1; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .forecastList { border-top: 1px solid var(--line); }
-.forecastRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, .28fr) minmax(130px, .28fr); gap: 16px; padding: 13px 4px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.forecastRow { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: 10px; padding: 13px 4px; border-bottom: 1px solid var(--line); text-decoration: none; }
 .forecastRow:last-child { border-bottom: 0; padding-bottom: 0; }
 .forecastRow:hover { background: var(--panel); }
 .forecastRow > div { min-width: 0; display: grid; align-content: start; gap: 4px; }
+.forecastRow > div:first-child { grid-column: 1 / -1; }
 .forecastRow strong { font-size: 14px; overflow-wrap: anywhere; }
 .forecastRow small, .forecastRow span { font-size: 12px; color: var(--muted); }
 @media (max-width: 1080px) {
@@ -84,12 +84,10 @@
   .shell { padding-top: 20px; }
   .heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 16px; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .stack { gap: 12px; }
   .panel { padding: 16px; }
   .panelHeading { flex-wrap: wrap; gap: 7px; }
   .panelHeading h2 { font-size: 19px; }
-  .forecastRow { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-  .forecastRow > div:first-child { grid-column: 1 / -1; }
+  .readiness { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 360px) {
   .chambers { grid-template-columns: minmax(0,1fr); }
