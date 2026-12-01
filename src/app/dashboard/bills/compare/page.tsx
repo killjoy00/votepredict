@@ -21,7 +21,6 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
   const distinctHashes=new Set(available.map(v=>v.text_hash).filter(Boolean));
   const knownDuplicates=available.length-distinctHashes.size-available.filter(v=>!v.text_hash).length;
   return <main className={styles.shell}>
-    <header className={styles.nav}><Link className={styles.brand} href="/dashboard"><span>VP</span> VotePredict</Link><nav aria-label="Workspace navigation"><Link href="/dashboard">Workspace</Link><Link href="/dashboard/gambling">Gambling intelligence</Link><Link href="/dashboard/legislators">Legislators</Link></nav></header>
     <header className={styles.hero}><span className={styles.kicker}>Legislative intelligence / bill research</span><h1>Bill version comparison</h1><p>See exactly what changed between stored legislative texts, with source provenance and aligned sections. This is a textual comparison, not a legal interpretation or a forecast.</p></header>
     <section className={styles.panel} aria-labelledby="find-bill">
       <div className={styles.sectionHeader}><div><span className={styles.kicker}>01 / Discover</span><h2 id="find-bill">Find legislation</h2></div><span>All stored sessions</span></div>
@@ -30,7 +29,7 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
         <label>Legislative session<select name="session" defaultValue={data.session}><option value="">All sessions</option>{data.sessions.map(s=><option key={s.id} value={s.slug}>{s.name} ({s.slug})</option>)}</select></label>
         <button type="submit">Find bills</button>
       </form>
-      {data.q||data.session?<div className={styles.results}><p className={styles.note}>{data.matches.length===40?'First 40 matches; narrow the search for more precise results.':data.matches.length+' matching bills.'}</p>{data.matches.map(b=><Link key={b.id} href={comparisonHref(b.id,undefined,undefined,data.q,data.session)} className={styles.result}><div><strong>{b.identifier}</strong><small>{b.session_slug}</small><span>{b.title}</span></div><span className={styles.pill}>{b.text_count>=2?b.text_count+' stored text records':b.text_count===1?'One text record':'No stored text'}{b.version_count>b.text_count?' · '+(b.version_count-b.text_count)+' missing':''}</span></Link>)}</div>:<p className={styles.note}>Search by bill identifier, title or session. Only existing records are queried.</p>}
+      {data.q||data.session?<div className={styles.results} tabIndex={0} role="region" aria-label="Bill search results"><p className={styles.note}>{data.matches.length===40?'First 40 matches; narrow the search for more precise results.':data.matches.length+' matching bills.'}</p>{data.matches.map(b=><Link prefetch={false} key={b.id} href={comparisonHref(b.id,undefined,undefined,data.q,data.session)} className={styles.result}><div><strong>{b.identifier}</strong><small>{b.session_slug}</small><span>{b.title}</span></div><span className={styles.pill}>{b.text_count>=2?b.text_count+' stored text records':b.text_count===1?'One text record':'No stored text'}{b.version_count>b.text_count?' · '+(b.version_count-b.text_count)+' missing':''}</span></Link>)}</div>:<p className={styles.note}>Search by bill identifier, title or session. Only existing records are queried.</p>}
     </section>
     {data.error?<p className={styles.notice} role="alert">{data.error}</p>:null}
     {bill?<section className={styles.panel} aria-labelledby="select-versions">
@@ -48,7 +47,7 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
       {available.length>=2&&!left&&!right&&!data.error?<p className={styles.note}>Choose two editions explicitly. Stored dates or aliases do not establish an unambiguous default comparison.</p>:null}
     </section>:null}
     {bill&&left&&right&&comparison&&originals?<section className={styles.comparison} aria-label="Version comparison">
-      <div className={styles.panel}><div className={styles.sectionHeader}><div><span className={styles.kicker}>03 / Review changes</span><h2>{direction(left,right)}</h2></div><Link className={styles.secondary} href={comparisonHref(bill.id,right.id,left.id,data.q,data.session)}>⇄ Reverse direction</Link></div>
+      <div className={styles.panel}><div className={styles.sectionHeader}><div><span className={styles.kicker}>03 / Review changes</span><h2>{direction(left,right)}</h2></div><Link prefetch={false} className={styles.secondary} href={comparisonHref(bill.id,right.id,left.id,data.q,data.session)}>⇄ Reverse direction</Link></div>
         <div className={styles.editions}>{[left,right].map((v,i)=><article key={v.id}><span className={styles.kicker}>{i===0?'From / baseline':'To / comparison'}</span><strong>{versionName(v)}</strong><small>{v.published_on??'Publication date unknown'}</small><VersionSource version={v}/></article>)}</div>
         {left.text_hash&&left.text_hash===right.text_hash?<p className={styles.note}>Both records share the same stored text hash. Review the actual textual result below.</p>:null}
       </div>

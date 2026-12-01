@@ -1,9 +1,6 @@
 .shell{width:min(1480px,100%);margin:auto;padding:24px 24px 64px;display:grid;gap:18px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.nav nav,.sourceLinks,.controls,.tabs,.filterCues,.cues{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.nav a,.sourceLinks a{font-size:13px;color:var(--accent);text-decoration:none;font-weight:650}
-.brand{display:flex;gap:10px;align-items:center;color:var(--ink)!important;font-size:16px!important}
-.brand span{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--accent);color:white;font-size:12px}
+.sourceLinks,.controls,.tabs,.filterCues,.cues{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sourceLinks a{font-size:13px;color:var(--accent);text-decoration:none;font-weight:650}
 .hero,.panel{background:var(--panel-strong);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px;min-width:0}
 .hero{background:linear-gradient(130deg,var(--panel),var(--accent-soft));padding:28px}
 .hero h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;margin:7px 0 10px;line-height:1.1}
@@ -18,7 +15,7 @@
 .form button,.secondary,.tabs button{border:1px solid var(--line-strong);border-radius:8px;padding:9px 12px;min-height:38px;background:var(--panel-strong);color:var(--accent);font-weight:650;font-size:13px;text-decoration:none;cursor:pointer}
 .form button,.tabs button[aria-pressed=true],.secondary[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
 .shell button:disabled{opacity:.5;cursor:not-allowed}
-.shell a:focus-visible,.shell button:focus-visible,.shell input:focus-visible,.shell select:focus-visible,.shell summary:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.shell a:focus-visible,.shell button:focus-visible,.shell input:focus-visible,.shell select:focus-visible,.shell summary:focus-visible,.results:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 .results{margin-top:14px;max-height:420px;overflow:auto}
 .result,.versionRow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 2px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .result:hover{background:var(--accent-soft)}

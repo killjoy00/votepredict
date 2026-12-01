@@ -36,3 +36,7 @@ collapses large blocks; mobile uses one-column inline reading.
 No migrations, model updates, forecasts, external AI, acquisition, scheduling
 or modifications of historical classifications. The gambling and command
 center agents can link to the stable route without sharing page ownership.
+
+The integrated dashboard layout owns the single global navigation header.
+Bill discovery and reverse-direction links disable automatic prefetch to avoid
+unrequested server reads; the scrollable result list is keyboard focusable.
