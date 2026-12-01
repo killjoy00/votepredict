@@ -102,6 +102,7 @@ export const SHARED_GAMBLING_SQL=`WITH choices AS (
  FROM choices a JOIN choices z ON z.event_id=a.event_id AND z.membership_id=$3
  JOIN vote_events ve ON ve.id=a.event_id JOIN source_documents sd ON sd.id=ve.source_document_id
  WHERE a.membership_id=$2 ORDER BY ve.occurred_on DESC,ve.id`;
+export const LRL_IDENTITIES_SQL=`SELECT l.external_key,l.id AS legislator_id FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id WHERE j.slug='us-mn' AND l.external_key LIKE 'lrl:%'`;
 export const ROLES_SQL=`SELECT m.id AS membership_id,array_agg(DISTINCT r.committee ORDER BY r.committee) AS committees
  FROM memberships m JOIN senate_role_observations r ON r.membership_id=m.id AND r.session_id=m.session_id
  JOIN senate_role_source_snapshots ss ON ss.id=r.source_snapshot_id AND ss.session_id=m.session_id
@@ -165,6 +166,7 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
   const versions=focus?(await client.query<Version>(VERSIONS_SQL,[[focus.billId]])).rows:[];
   const authors=focus?(await client.query<Author>(AUTHORS_SQL,[[focus.billId]])).rows:[];
   const memberRows=needMembers?(await client.query<DirectoryMembership>(DIRECTORY_SQL)).rows:[];
+  const lrlIdentities=needMembers&&session==='2027-2028-projected'?(await client.query<{external_key:string;legislator_id:string}>(LRL_IDENTITIES_SQL)).rows:[];
   const voteCounts=needMembers?(await client.query<{membership_id:string;votes:number;yeas:number;nays:number;conflicts:number}>(MEMBER_VOTES_SQL,[allIds])).rows:[];
   const roles=needMembers?(await client.query<{membership_id:string;committees:string[]}>(ROLES_SQL)).rows:[];
   const voteBy=new Map(voteCounts.map(r=>[r.membership_id,r]));
@@ -183,6 +185,6 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
   const forecasts=(view==='forecasts'||view==='overview'||view==='sports')?(await client.query<Forecast>(FORECASTS_SQL,[ownerId])).rows.filter(f=>f.bill_id?allIds.includes(f.bill_id):Boolean(classifyGamblingBill(f.label??'')?.scope==='direct')):[];
   const finance=view==='finance'?financeLeads((await client.query<FinanceRow>(FINANCE_SQL)).rows):[];
   const exactFinance=view==='finance'?(await client.query<ExactFinance>(EXACT_FINANCE_SQL)).rows.filter(r=>gamingFinanceLead(r.counterparty)):[];
-  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared};
+  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared,lrlIdentities};
  }finally{try{await client.query('ROLLBACK');}finally{client.release();}}
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {inSection,pageOf,positionLabel,sectionOf,workspaceHref,gamingFinanceLead} from '../src/gambling/workspace-filters.js';
+import {inSection,pageOf,positionLabel,sectionOf,workspaceHref,gamingFinanceLead,projectedHistory} from '../src/gambling/workspace-filters.js';
 test('workspace destinations keep existing topic classification and literal text leads separate',()=>{
  assert.equal(inSection({topic:'sports_betting',tribal_phrase:null},'tribal'),false);
  assert.equal(inSection({topic:'sports_betting',tribal_phrase:'tribal gaming'},'tribal'),true);
@@ -36,4 +36,14 @@ test('gambling workspace requires owner before reads and does not run external a
  assert.doesNotMatch(workspace,/\bfetch\s*\(/);
  assert.doesNotMatch(profile,/\bfetch\s*\(/);
  assert.match(page,/\/dashboard\/bills\/compare\?bill=/);
+});
+
+test('projection uses only exact unique LRL identifiers and excludes projected/future terms',()=>{
+ const base={legislator_id:'a',session_slug:'2025-2026',status:'current',votes:2,yeas:1,nays:1,conflicts:0,records:1,supports:1,opposes:0,committees:['Commerce']};
+ const members=[base,{...base,session_slug:'2027-2028',votes:9},{...base,status:'future',votes:8},{...base,legislator_id:'b',votes:10}];
+ const ids=[{external_key:'lrl:12',legislator_id:'a'}];
+ assert.equal(projectedHistory('12',ids,members).votes,2);
+ assert.equal(projectedHistory('12',ids,members).supports,1);
+ assert.equal(projectedHistory('1',ids,members).legislatorId,undefined);
+ assert.equal(projectedHistory('12',[...ids,{external_key:'lrl:12',legislator_id:'b'}],members).votes,0);
 });
