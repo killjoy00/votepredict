@@ -69,17 +69,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
 
   return (
     <main className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/dashboard" className={styles.brandLink}>
-          <span className={styles.brandMark}>VP</span>
-          <span>VotePredict</span>
-        </Link>
-        <nav className={styles.topLinks} aria-label="Workspace navigation">
-          <Link href="/dashboard/gambling" className={styles.backLink}>Gambling intelligence</Link>
-          <Link href="/dashboard/legislators" className={styles.backLink}>All legislators</Link>
-          <Link href="/dashboard" className={styles.backLink}>Forecast desk</Link>
-        </nav>
-      </header>
+
 
       <section className={styles.hero}>
         <div>

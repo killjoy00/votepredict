@@ -9,7 +9,7 @@ VotePredict V2 is the active product. The rebuild sequence defined in [CHARTER.m
 VotePredict intentionally exposes two different chamber-passage probabilities:
 
 - **Introduction forecast** (`/dashboard/introduction`) — the unconditional probability, assessed at introduction, that a newly introduced bill eventually passes its originating chamber during the biennium. Minnesota 2025-26 currently uses the frozen `intro-title-text-eb-v4` artifact trained only on completed 2021-22 and 2023-24 data.
-- **Current/floor forecast** (`/dashboard` and saved forecast pages) — the selected-chamber passage probability using information available at forecast time, derived from member-level vote probabilities and chamber aggregation/simulation. The serving Quick member model is `member-eb-v1.2-decay180`, with `member-eb-v1.1` retained as the explicit rollback/shadow arm.
+- **Current/floor forecast** (`/dashboard/forecasts/new` and saved forecast pages) — the selected-chamber passage probability using information available at forecast time, derived from member-level vote probabilities and chamber aggregation/simulation. The serving Quick member model is `member-eb-v1.2-decay180`, with `member-eb-v1.1` retained as the explicit rollback/shadow arm.
 
 These targets condition on different information and populations. They must not be treated as interchangeable probabilities.
 
@@ -29,6 +29,7 @@ The repository contains:
 - Quick forecasts using historical/member/analogue support with explicit cannot-predict behavior;
 - a durable public-evidence store for source-backed facts/context such as campaign-finance aggregates, curated member statements, official news, member/committee context, and interest-group positions;
 - targeted Deep research for consequential uncertain members, with source provenance, evidence inclusion/exclusion lineage, contradictions, and before/after probability movement;
+- a private legislative command center at `/dashboard`, with shared navigation and source-backed research entry points;
 - a private mobile-first forecast workspace with saved history, immutable updates, revision diffs, scenarios, subsets, and revocable revision-specific read-only sharing;
 - `/dashboard/operations` for a consolidated Production readiness view plus ingestion/source/Deep health, introduction serving-integrity accountability, official floor-outcome reconciliation, and stage-specific production scorecards;
 - a database-enforced rolling Deep-research usage limit and durable external-usage ledger;

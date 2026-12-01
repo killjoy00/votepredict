@@ -12,7 +12,7 @@ export default async function PreseasonPage({searchParams}:{searchParams:Promise
     <main className={styles.shell}>
       <header className={styles.topbar}>
         <Link href="/dashboard/legislators" className={styles.brandLink}>← Legislator directory</Link>
-        <Link href="/dashboard" className={styles.backLink}>Forecast desk</Link>
+
       </header>
       <section className={preview.hero}>
         <span className={styles.kicker}>2027–28 planning preview · not active roster</span>

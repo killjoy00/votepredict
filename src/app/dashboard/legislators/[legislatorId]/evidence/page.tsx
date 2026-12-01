@@ -52,7 +52,7 @@ export default async function EvidenceLibraryPage({ params, searchParams }: Page
       <nav className={styles.nav} aria-label="Workspace navigation">
         <Link href={profilePath}>← Legislator profile</Link>
         <Link href="/dashboard/legislators">All legislators</Link>
-        <Link href="/dashboard">Forecast desk</Link>
+        
       </nav>
       <header className={styles.hero}>
         <span className={styles.kicker}>Legislator intelligence · evidence library</span>
