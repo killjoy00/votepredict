@@ -1,4 +1,5 @@
 import { pool } from '@/lib/db';
+import type { Pool } from 'pg';
 import { MAX_DOCUMENT_CHARS, compareBillText, type Comparison } from './compare';
 import { one, validId, selectPair, type CompareParams, type VersionMeta } from './compare-selection';
 
@@ -11,11 +12,11 @@ export type WorkspaceData={
   versions:VersionMeta[];left?:VersionMeta;right?:VersionMeta;
   comparison?:Comparison;originals?:{before:string;after:string};error?:string;
 };
-export async function loadComparisonWorkspace(params:CompareParams):Promise<WorkspaceData> {
+export async function loadComparisonWorkspace(params:CompareParams,database:Pick<Pool,'connect'>=pool):Promise<WorkspaceData> {
   const q=one(params.q).slice(0,160),requestedSession=one(params.session).slice(0,100);
   const billId=one(params.bill),from=one(params.from),to=one(params.to);
   const data:WorkspaceData={sessions:[],matches:[],q,session:'',versions:[]};
-  const client=await pool.connect();
+  const client=await database.connect();
   let before:string|undefined,after:string|undefined;
   try {
     await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
@@ -30,6 +31,7 @@ export async function loadComparisonWorkspace(params:CompareParams):Promise<Work
         [data.session,q,'%'+escaped+'%','%'+escaped.replace(/\s/g,'')+'%',q.replace(/\s/g,'')]
       )).rows;
     }
+    if(['bill','from','to'].some(key=>Array.isArray(params[key]))) {data.error='Supply a single bill and one identifier per version.';return data;}
     if(!billId) {
       if(from||to)data.error='Select a bill before choosing its versions.';
       return data;

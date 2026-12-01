@@ -6,7 +6,7 @@ type Edit<T> = { kind: Kind; value: T };
 export type TextRun = { kind: Kind; text: string };
 export type ChangeKind = 'unchanged' | 'modified' | 'removed' | 'added';
 export type Cue = 'Numbers' | 'Money' | 'Percentages' | 'Effective dates' | 'Definitions' | 'Eligibility' | 'Named references';
-type Block = { key: string; label: string; text: string; structural: boolean };
+type Block = { key: string; label: string; text: string; structural: boolean; subdivisions: Map<string,string> };
 export type ComparedBlock = {
   id: string; label: string; kind: ChangeKind; structural: boolean;
   runs: TextRun[]; before: string; after: string; cues: Cue[];
@@ -52,7 +52,7 @@ function blocks(text: string): Block[] {
     const citation = header.match(/^(?:Section|Sec\.)\s+\d+[A-Za-z]?\.\s*(?:new text begin\s*)?\[(\d+[A-Za-z]*\.\d+[A-Za-z]*)\]/i)
       ?? header.match(/^(?:Section|Sec\.)\s+\d+[A-Za-z]?\.\s*Minnesota Statutes(?: \d{4})?(?: Supplement)?(?:,)?\s+section\s+(\d+[A-Za-z]*\.\d+[A-Za-z]*)/i);
     const sub = citation ? header.slice(citation.index! + citation[0].length).match(/^,\s+subdivision\s+(\d+[A-Za-z]?)/i)?.[1] : undefined;
-    result.push({ key: citation ? article + ':statute:' + citation[1].toUpperCase() + ':' + (sub ?? '') : key, label, text: body, structural });
+    result.push({ key: citation ? article + ':statute:' + citation[1].toUpperCase() + ':' + (sub ?? '') : key, label, text: body, structural, subdivisions: subdivisions(pending.join('\n')) });
     pending = [];
   };
   for (const line of normalizeLayout(text).split('\n')) {
@@ -158,6 +158,10 @@ function textRuns(before: string, after: string, budget: {cells:number;coarse:bo
   if (!before) return [{ kind: 'add', text: after }];
   if (!after) return [{ kind: 'remove', text: before }];
   if (before === after) return [{ kind: 'equal', text: before }];
+  if (before.length + after.length > 500_000) {
+    budget.coarse = true;
+    return [{kind:'remove',text:before},{kind:'add',text:after}];
+  }
   const edits = sequence(tokens(before),tokens(after),x=>x,budget);
   const runs: TextRun[] = [];
   let parts: string[] = [], kind: Kind | undefined;
@@ -174,12 +178,12 @@ function textRuns(before: string, after: string, budget: {cells:number;coarse:bo
 
 function subdivisions(text: string) {
   const map = new Map<string,string>();
-  const matches = [...text.matchAll(/\b(?:Subdivision|Subd\.)\s+(\d+[A-Za-z]?)\.(?=\s)/g)];
+  const matches = [...text.matchAll(/^\s*(?:new text begin\s*)?(?:Subdivision|Subd\.)\s+(\d+[A-Za-z]?)\.(?=\s|$)/gm)];
   const duplicates = new Set<string>();
   matches.forEach((m,i)=>{
     const key=m[1].toLowerCase();
     if (map.has(key)) duplicates.add(key);
-    map.set(key,text.slice(m.index!,matches[i+1]?.index ?? text.length));
+    map.set(key,canonicalText(text.slice(m.index!,matches[i+1]?.index ?? text.length)));
   });
   for(const key of duplicates) map.delete(key);
   return map;
@@ -190,7 +194,7 @@ function cuesFor(runs: TextRun[], before: string, after: string): Cue[] {
   if (!changed.trim()) return [];
   const contexts = runs.flatMap((r,i)=>r.kind==='equal'?[]:[(runs[i-1]?.text.slice(-65) ?? '') + r.text + (runs[i+1]?.text.slice(0,65) ?? '')]).join(' ');
   const result: Cue[] = [];
-  if (/\d/.test(changed)) {
+  if (/\d|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)\b|\.{3,}/i.test(changed)) {
     result.push('Numbers');
     if (/\$\s*\d|\b(?:dollars?|fees?|appropriat\w*)\b/i.test(contexts)) result.push('Money');
     if (/\d\s*%|\bpercent(?:age)?\b/i.test(contexts)) result.push('Percentages');
@@ -209,7 +213,7 @@ export function compareBillText(beforeRaw: string, afterRaw: string): Comparison
   const structured = before.some(x=>x.structural) && after.some(x=>x.structural);
   // If only one side has reliable section markers, align the full texts instead
   // of claiming every numbered section was inserted/deleted.
-  const whole = (text:string): Block => ({key:'whole',label:'Document text',text:canonicalText(normalizeLayout(text)),structural:false});
+  const whole = (text:string): Block => ({key:'whole',label:'Document text',text:canonicalText(normalizeLayout(text)),structural:false,subdivisions:new Map()});
   const a = structured ? before : [whole(beforeRaw)], b = structured ? after : [whole(afterRaw)];
   const budget = {cells:MAX_DP_CELLS,coarse:false};
   // A unique literal body is a stronger alignment anchor than a reused section
@@ -220,7 +224,20 @@ export function compareBillText(beforeRaw: string, afterRaw: string): Comparison
     return counts;
   };
   const ac=bodyCounts(a),bc=bodyCounts(b);
-  const anchor=(x:Block)=>ac.get(x.text)===1&&bc.get(x.text)===1?'body:'+x.text:'key:'+x.key;
+  const renumbered=(x:Block)=>x.structural?x.text.replace(/^(?:Section|Sec\.)\s+\d+[A-Za-z]?\./i,'Section #.'):x.text;
+  const counts=(xs:Block[],fn:(x:Block)=>string)=>{
+    const m=new Map<string,number>();for(const x of xs){const k=fn(x);m.set(k,(m.get(k)??0)+1);}return m;
+  };
+  const ar=counts(a,renumbered),br=counts(b,renumbered),ak=counts(a,x=>x.key),bk=counts(b,x=>x.key);
+  const anchors=new Map<Block,string>();
+  for(const [side,rows] of [['a',a],['b',b]] as const)rows.forEach((x,i)=>{
+    const body=renumbered(x);
+    anchors.set(x,ac.get(x.text)===1&&bc.get(x.text)===1?'body:'+x.text
+      :ar.get(body)===1&&br.get(body)===1?'renumbered:'+body
+      :ak.get(x.key)===1&&bk.get(x.key)===1?'key:'+x.key
+      :'unpaired:'+side+':'+i);
+  });
+  const anchor=(x:Block)=>anchors.get(x)!;
   const edits=sequence(a,b,anchor,budget);
   let ai=0,bi=0;
   const result:ComparedBlock[]=[];
@@ -232,7 +249,7 @@ export function compareBillText(beforeRaw: string, afterRaw: string): Comparison
     const local={cells:budget.cells,coarse:false};
     const runs=textRuns(before,after,local);
     budget.cells=local.cells;
-    const leftSubs=subdivisions(before),rightSubs=subdivisions(after);
+    const leftSubs=l?.subdivisions??new Map<string,string>(),rightSubs=r?.subdivisions??new Map<string,string>();
     const subdivisionsModified=[...leftSubs].filter(([k,v])=>rightSubs.has(k)&&rightSubs.get(k)!==v).length;
     result.push({id:'change-'+(result.length+1),label:l&&r&&l.label!==r.label?l.label+' → '+r.label:(r??l)!.label,kind,structural:!!(l?.structural||r?.structural),runs,before,after,cues:cuesFor(runs,before,after),subdivisionsModified,possibleMove:kind==='removed'?bc.has(before):kind==='added'?ac.has(after):false,coarse:local.coarse});
     budget.coarse ||= local.coarse;

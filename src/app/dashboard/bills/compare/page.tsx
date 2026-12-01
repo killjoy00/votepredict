@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { requireOwner } from '@/lib/auth/guard';
 import { loadComparisonWorkspace, type WorkspaceData } from '@/bills/compare-data';
-import { COMPARE_ROUTE, comparisonHref, safeSource, direction, type CompareParams, type VersionMeta } from '@/bills/compare-selection';
+import { COMPARE_ROUTE, comparisonHref, safeSource, direction, withComparisonOwner, type CompareParams, type VersionMeta } from '@/bills/compare-selection';
 import { ComparisonViewer } from './viewer';
 import styles from './compare.module.css';
 
@@ -12,11 +12,10 @@ function VersionSource({version}:{version:VersionMeta}){
   return <span className={styles.sourceLinks}>{text?<a href={text} target="_blank" rel="noreferrer">Stored text source ↗</a>:null}{source&&source!==text?<a href={source} target="_blank" rel="noreferrer">Provenance ↗</a>:null}{!text&&!source?<small>No source URL stored</small>:null}</span>;
 }
 export default async function BillComparisonPage({searchParams}:{searchParams:Promise<CompareParams>}){
-  await requireOwner();
-  const params=await searchParams;
-  let data:WorkspaceData;
-  try{data=await loadComparisonWorkspace(params);}
-  catch{data={sessions:[],matches:[],q:'',session:'',versions:[],error:'Stored bill data could not be loaded. Retry the request; no source acquisition was started.'};}
+  const data=await withComparisonOwner(requireOwner,searchParams,async(params):Promise<WorkspaceData>=>{
+    try{return await loadComparisonWorkspace(params);}
+    catch{return {sessions:[],matches:[],q:'',session:'',versions:[],error:'Stored bill data could not be loaded. Retry the request; no source acquisition was started.'};}
+  });
   const {bill,versions,left,right,comparison,originals}=data;
   const available=versions.filter(v=>v.has_text);
   const distinctHashes=new Set(available.map(v=>v.text_hash).filter(Boolean));

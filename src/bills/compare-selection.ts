@@ -50,3 +50,13 @@ export function direction(left:VersionMeta,right:VersionMeta):string {
     return 'Publication order not established; differences follow your selected direction.';
   return left.published_on<right.published_on?'Earlier → later publication':'Later → earlier publication (reversed)';
 }
+
+/** Ensure access is checked before resolving request parameters or calling a data reader. */
+export async function withComparisonOwner<T>(
+  requireOwner:()=>Promise<unknown>,
+  params:Promise<CompareParams>,
+  read:(params:CompareParams)=>Promise<T>,
+):Promise<T> {
+  await requireOwner();
+  return read(await params);
+}
