@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {inSection,pageOf,positionLabel,sectionOf,workspaceHref,gamingFinanceLead} from '../src/gambling/workspace-filters.js';
+test('workspace destinations keep existing topic classification and literal text leads separate',()=>{
+ assert.equal(inSection({topic:'sports_betting',tribal_phrase:null},'tribal'),false);
+ assert.equal(inSection({topic:'sports_betting',tribal_phrase:'tribal gaming'},'tribal'),true);
+ assert.equal(inSection({topic:'charitable_gambling',pulltab_phrase:null},'pull-tabs'),false);
+ assert.equal(inSection({topic:'charitable_gambling',pulltab_phrase:'electronic pull-tabs'},'pull-tabs'),true);
+ assert.equal(inSection({topic:'sports_betting',racing_phrase:'racetrack'},'racing'),true);
+ assert.equal(inSection({topic:'sports_betting'},'other'),false);
+});
+test('recorded votes alone never become a support or opposition stance',()=>{
+ assert.equal(positionLabel(0,0,0,12),'Insufficient directional evidence');
+ assert.equal(positionLabel(0,0,0,0),'Unknown — no linked record');
+ assert.equal(positionLabel(1,1,2,0),'Mixed recorded directions');
+ assert.equal(positionLabel(1,0,1,0),'Recorded support');
+ assert.equal(positionLabel(0,1,1,0),'Recorded opposition');
+});
+test('filters normalize unsupported destinations, safely encode input, and bound pagination',()=>{
+ assert.equal(sectionOf(['sports','finance']),'overview');
+ assert.equal(sectionOf('sports'),'sports');
+ assert.equal(workspaceHref({view:'sports',session:'all',q:'HF 1&2'}),'/dashboard/gambling?view=sports&q=HF+1%262');
+ assert.deepEqual(pageOf([1,2,3],'100',2),{page:2,pages:2,total:3,rows:[3]});
+ assert.equal(gamingFinanceLead('Canterbury Park'),true);
+ assert.equal(gamingFinanceLead('Not related'),false);
+});
+test('gambling workspace requires owner before reads and does not run external acquisition on page load',()=>{
+ const page=readFileSync('src/app/dashboard/gambling/page.tsx','utf8');
+ const workspace=readFileSync('src/gambling/workspace.ts','utf8');
+ const profile=readFileSync('src/gambling/intelligence.ts','utf8');
+ assert.ok(page.indexOf('const owner=await requireOwner()')<page.indexOf('const data=await loadResearchWorkspace'));
+ assert.match(workspace,/BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY/);
+ assert.match(workspace,/ROLLBACK/);
+ assert.match(workspace,/f\.owner_user_id=\$1/);
+ assert.doesNotMatch(workspace,/\bfetch\s*\(/);
+ assert.doesNotMatch(profile,/\bfetch\s*\(/);
+ assert.match(page,/\/dashboard\/bills\/compare\?bill=/);
+});

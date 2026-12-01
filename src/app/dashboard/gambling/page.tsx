@@ -1,228 +1,160 @@
 import Link from 'next/link';
-import { requireOwner } from '@/lib/auth/guard';
-import { loadGamblingDashboard } from '@/gambling/intelligence';
-import { SF3414_OSB_PROCEDURAL_VOTE } from '@/gambling/osb-procedural';
-import { gamblingTopicLabel } from '@/gambling/policy';
-import styles from './gambling.module.css';
+import type {ReactNode} from 'react';
+import {requireOwner} from '@/lib/auth/guard';
+import {publicSourceUrl} from '@/legislators/voting-record';
+import {previewRoster,isIncoming,PREVIEW_DATE} from '@/legislators/preseason-preview';
+import {gamblingTopicLabel} from '@/gambling/policy';
+import {SF3414_OSB_PROCEDURAL_VOTE} from '@/gambling/osb-procedural';
+import {loadResearchWorkspace,type ResearchBill,type Evidence,type Forecast,type Member,type Roll,type Stage} from '@/gambling/workspace';
+import {SECTIONS,POLICY_SECTIONS,sectionOf,scalar,workspaceHref,inSection,pageOf,positionLabel,type Params,type Section} from '@/gambling/workspace-filters';
+import styles from './workspace.module.css';
 
-export const dynamic = 'force-dynamic';
-
-function date(value: string | undefined): string {
-  if (!value) return '—';
-  const parsed = new Date(`${value.slice(0, 10)}T12:00:00Z`);
-  if (Number.isNaN(parsed.getTime())) return value;
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(parsed);
+export const dynamic='force-dynamic';
+type Data=Awaited<ReturnType<typeof loadResearchWorkspace>>;
+const route='/dashboard/gambling';
+const POLICY_COPY:Partial<Record<Section,{subtitle:string;questions:string[]}>>={
+ sports:{subtitle:'Follow legalization proposals, distinct bill versions, recorded votes and the interests at stake. Proposal-specific support is not a prediction of final passage.',questions:['Who can hold a mobile or retail license?','What roles do tribes and racetracks have?','What tax, revenue and consumer protection provisions are actually in each version?']},
+ tribal:{subtitle:'Explore documented tribal gaming positions, benchmark sources and bills containing explicit tribal-gaming language. No claim of a unified tribal position is made.',questions:['Which organizations made documented statements?','Which text refers to tribal licensing, compacts or exclusivity?','Which proposals and specific provisions did stakeholders support?']},
+ charitable:{subtitle:'Research lawful gambling, charitable fundraising, taxes and authorized uses of proceeds.',questions:['How are lawful gambling receipts taxed?','Which organizations and uses of proceeds are addressed?','What regulator or compliance provisions are specified?']},
+ 'pull-tabs':{subtitle:'Find retained text explicitly referring to electronic pull-tabs. These are search leads, not new policy classifications.',questions:['Does a version expressly address electronic pull-tabs?','What device, tax and regulatory language is retained?','Are changes embedded in a broader bill?']},
+ racing:{subtitle:'Track racing and historical horse racing legislation, plus explicit racetrack references within other proposals.',questions:['Is a racetrack mentioned in licensing or revenue language?','What is the recorded outcome of the bill or motion?','What do source documents actually say about racing participation?']},
+ other:{subtitle:'Research casino gaming, lottery, fantasy sports, sweepstakes, election betting and prediction-market legislation.',questions:['Which activity is the proposal addressing?','What operator, licensing and enforcement provisions are retained?','Is the gambling language substantive or incidental?']},
+};
+function human(value:string){return value.replaceAll('_',' ');}
+function date(value:string|null|undefined){if(!value)return 'Not recorded';const p=new Date(value.slice(0,10)+'T12:00:00Z');return Number.isNaN(p.getTime())?value:new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(p);}
+function money(value:number){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value);}
+function Source({url,label='Source'}:{url?:string|null;label?:string}){const safe=url?publicSourceUrl(url):undefined;return safe?<a href={safe} target="_blank" rel="noreferrer">{label} ↗</a>:<span className={styles.muted}>Source not linked</span>;}
+function Panel({title,note,children}:{title:string;note?:string;children:ReactNode}){return <section className={styles.panel}><header className={styles.panelHead}><h2>{title}</h2>{note?<p>{note}</p>:null}</header><div className={styles.panelBody}>{children}</div></section>;}
+function Empty({children}:{children:ReactNode}){return <p className={styles.empty}>{children}</p>;}
+function Tag({children}:{children:ReactNode}){return <span className={styles.tag}>{children}</span>;}
+function Row({children}:{children:ReactNode}){return <div className={styles.record}>{children}</div>;}
+function Pager({page,pages,total,query}:{page:number;pages:number;total:number;query:Record<string,string|undefined>}){return <nav className={styles.pager} aria-label="Result pages"><span>{total} records · Page {page} of {pages}</span><div>{page>1?<Link href={workspaceHref({...query,page:page-1})}>← Previous</Link>:null}{page<pages?<Link href={workspaceHref({...query,page:page+1})}>Next →</Link>:null}</div></nav>;}
+function BillLink({b,view,session}:{b:ResearchBill;view:Section;session:string}){return <Link prefetch={false} href={workspaceHref({view,session,bill:b.billId})}>{b.identifier} · {b.title}</Link>;}
+function BillTable({data,view,session,query,rawPage,search,scope}:{data:Data;view:Section;session:string;query:Record<string,string|undefined>;rawPage:string;search:string;scope:string}){
+ const rows=data.scope.filter(b=>(scope==='all'||b.scope===scope)&&(!search||[b.title,b.identifier,b.sessionSlug,gamblingTopicLabel(b.topic)].join(' ').toLowerCase().includes(search.toLowerCase())));
+ const p=pageOf(rows,rawPage);
+ return <Panel title="Legislation inventory" note="Classification comes from the existing corpus. Embedded or incidental language is not a legislator position.">
+  {!rows.length?<Empty>No retained bills match these filters. This is a coverage observation, not proof that proposals never existed.</Empty>:<div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>Bill / session</th><th>Recorded scope</th><th>Status / latest action</th><th>Versions / votes</th><th>Sources</th></tr></thead><tbody>{p.rows.map(b=><tr key={b.billId}><td><strong><BillLink b={b} view={view} session={session}/></strong><small>{b.sessionSlug} · {gamblingTopicLabel(b.topic)}</small>{view==='tribal'&&b.tribal_phrase?<small>Text match: “{b.tribal_phrase}”</small>:null}{view==='pull-tabs'&&b.pulltab_phrase?<small>Text match: “{b.pulltab_phrase}”</small>:null}{view==='racing'&&b.racing_phrase?<small>Text match: “{b.racing_phrase}”</small>:null}</td><td><Tag>{b.scope}</Tag></td><td>{b.status?human(b.status):'Not recorded'}<small>{date(b.latest_action_on)}</small></td><td>{b.version_count} versions<small>{b.voteEvents} roll-call events</small></td><td><Source url={b.sourceUrl} label="Official bill"/></td></tr>)}</tbody></table></div>}
+  <Pager {...p} query={query}/>
+ </Panel>;
 }
-
-function confidenceLabel(value: string): string {
-  return value === 'none' ? 'No rating' : `${value} confidence`;
+function BillDetail({data,view,session}:{data:Data;view:Section;session:string}){
+ const b=data.focus;if(!b)return null;
+ const rolls=data.rolls.filter(r=>r.bill_id===b.billId),stages=data.stages.filter(r=>r.bill_id===b.billId);
+ const evidence=data.evidence.filter(e=>e.bill_id===b.billId);
+ return <Panel title={b.identifier+' · '+b.title} note={b.sessionSlug+' · '+b.scope+' · '+(b.status?human(b.status):'Status not recorded')}>
+ <div className={styles.actions}><Source url={b.sourceUrl} label="Official bill"/><Link href={'/dashboard/bills/compare?bill='+encodeURIComponent(b.billId)} prefetch={false}>Compare versions →</Link><Link href={workspaceHref({view,session})}>Close bill details</Link></div>
+ <p className={styles.note}>Introduced {date(b.introduced_on)} · Last recorded action {date(b.latest_action_on)} · {b.version_count} stored versions. A chamber vote is not enactment.</p>
+ <h3>Authorship receipts</h3>{data.authors.length?data.authors.map((a,i)=><Row key={i}><strong>{a.name}</strong><span>{human(a.role)} · <Source url={a.source_url}/></span></Row>):<Empty>No resolved authorship receipt is available.</Empty>}
+ <h3>Stored versions and provision excerpts</h3><p className={styles.note}>Literal text search leads only. A phrase may describe a prohibition, amendment, definition or another provision; it is not a verified legal interpretation. Use the full original and version comparison.</p>
+ {data.versions.length?data.versions.map(v=><details key={v.id} className={styles.detail}><summary>{v.version_key} · {date(v.published_on)} · {v.has_text?'Text retained':'Text unavailable'}</summary><div className={styles.detailBody}><Source url={v.source_url} label="Version source"/>{v.has_text?Object.entries(v.extracts??{}).map(([k,txt])=><div key={k} className={styles.excerpt}><strong>{k}</strong><p>{txt??'No matching text excerpt retained'}</p></div>):null}</div></details>):<Empty>No versions are stored for this bill.</Empty>}
+ <h3>Recorded legislative actions</h3>{stages.length?stages.map(s=><Row key={s.id}><strong>{date(s.occurred_on)} · {human(s.kind)}</strong><span>{s.detail??'No action description retained'} · {s.outcome===null?'Outcome not recorded':s.outcome?'Recorded affirmative outcome':'Recorded negative outcome'}</span><Source url={s.source_url}/></Row>):<Empty>No stage events are retained.</Empty>}
+ <h3>Roll-call questions</h3>{rolls.length?rolls.map(r=><VoteRow key={r.id} r={r}/>):<Empty>No linked roll calls are retained.</Empty>}
+ <h3>Linked public record</h3>{evidence.length?evidence.map(e=><EvidenceRow key={e.id} e={e}/>):<Empty>No bill-linked evidence is retained.</Empty>}
+ </Panel>;
 }
-
-export default async function GamblingDashboardPage() {
-  await requireOwner();
-  const data = await loadGamblingDashboard();
-  const direct = data.bills.filter((bill) => bill.scope === 'direct');
-  const embedded = data.bills.filter((bill) => bill.scope === 'embedded');
-  const mentions = data.bills.filter((bill) => bill.scope === 'mention');
-  const rated = data.members.filter((member) => member.tribalGamingAlignment.score !== undefined);
-  const osbSupportNames = new Set<string>(SF3414_OSB_PROCEDURAL_VOTE.yesNames);
-  const osbSupporters = data.members.filter((member) => osbSupportNames.has(member.name));
-
-  return (
-    <main className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/dashboard" className={styles.brandLink}>
-          <span className={styles.brandMark}>VP</span>
-          <span>VotePredict</span>
-        </Link>
-        <nav className={styles.topLinks} aria-label="Workspace navigation">
-          <Link href="/dashboard/legislators">Legislators</Link>
-          <Link href="/dashboard">Forecast desk</Link>
-        </nav>
-      </header>
-
-      <section className={styles.hero}>
-        <div>
-          <span className={styles.kicker}>Priority vertical</span>
-          <h1>Gaming & gambling intelligence</h1>
-          <p>
-            Every gambling-related bill found in the VotePredict corpus, direct voting records, public-position signals,
-            and an auditable measure of alignment with documented Minnesota tribal gaming positions.
-          </p>
-        </div>
-        <div className={styles.heroNote}>
-          <strong>Tribal gaming alignment is narrow by design.</strong>
-          <span>
-            It measures agreement with specific public gaming positions documented by MIGA and SMSC. It is not a measure
-            of tribal identity, relationships, campaign support, or a legislator&apos;s views on tribal policy generally.
-          </span>
-        </div>
-      </section>
-
-      <section className={styles.metrics} aria-label="Gambling corpus metrics">
-        <article><span>Direct gambling bills</span><strong>{data.directBillCount}</strong><small>Dedicated bill titles</small></article>
-        <article><span>Embedded provisions</span><strong>{data.embeddedBillCount}</strong><small>Substantive gambling text inside broader bills</small></article>
-        <article><span>Incidental mentions</span><strong>{data.mentionBillCount}</strong><small>Visible for research, excluded from scoring</small></article>
-        <article><span>Rated current members</span><strong>{data.ratedMemberCount}</strong><small>At least one documented tribal-gaming signal</small></article>
-      </section>
-
-      <div className={styles.grid}>
-        <div className={styles.mainStack}>
-          <section className={styles.panel}>
-            <header className={styles.panelHeader}>
-              <div><span className={styles.kicker}>Core record</span><h2>Direct gambling legislation</h2></div>
-              <span>{direct.reduce((sum, bill) => sum + bill.voteEvents, 0)} recorded floor vote events</span>
-            </header>
-            <div className={styles.billList}>
-              {direct.map((bill) => (
-                <article className={styles.billRow} key={bill.billId}>
-                  <div className={styles.billIdentity}>
-                    <div className={styles.billTags}>
-                      <span>{bill.sessionSlug}</span>
-                      <span>{gamblingTopicLabel(bill.topic)}</span>
-                      <span>{bill.voteEvents} vote event{bill.voteEvents === 1 ? '' : 's'}</span>
-                    </div>
-                    <strong>{bill.identifier} · {bill.title}</strong>
-                    <small>{bill.firstVote ? `${date(bill.firstVote)}${bill.lastVote !== bill.firstVote ? ` – ${date(bill.lastVote)}` : ''}` : 'No recorded floor vote in corpus'}</small>
-                  </div>
-                  {bill.sourceUrl ? <a href={bill.sourceUrl} target="_blank" rel="noreferrer">Official bill ↗</a> : null}
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className={styles.panel}>
-            <header className={styles.panelHeader}>
-              <div><span className={styles.kicker}>High-value procedural signal</span><h2>2025 Senate OSB advancement vote</h2></div>
-              <span>{SF3414_OSB_PROCEDURAL_VOTE.tally} · motion failed</span>
-            </header>
-            <div className={styles.billRow}>
-              <div className={styles.billIdentity}>
-                <div className={styles.billTags}>
-                  <span>Apr 23, 2025</span>
-                  <span>Senate procedural vote</span>
-                  <span>Yes = OSB support</span>
-                </div>
-                <strong>{SF3414_OSB_PROCEDURAL_VOTE.identifier} · {SF3414_OSB_PROCEDURAL_VOTE.billTitle}</strong>
-                <small>{SF3414_OSB_PROCEDURAL_VOTE.motion}. The motion failed 15–50.</small>
-              </div>
-              <div className={styles.topLinks}>
-                <a href={SF3414_OSB_PROCEDURAL_VOTE.billUrl} target="_blank" rel="noreferrer">Bill ↗</a>
-                <a href={SF3414_OSB_PROCEDURAL_VOTE.journalUrl} target="_blank" rel="noreferrer">Senate journal ↗</a>
-              </div>
-            </div>
-            <div className={styles.memberTable}>
-              <div className={`${styles.memberRow} ${styles.memberHead}`}>
-                <span>Yes voter</span><span>Signal</span><span>Chamber</span><span>District</span>
-              </div>
-              {osbSupporters.map((member) => (
-                <Link href={`/dashboard/legislators/${member.legislatorId}/gambling`} className={styles.memberRow} key={member.legislatorId}>
-                  <span className={styles.memberIdentity}><strong>{member.name}</strong><small>{member.party}</small></span>
-                  <strong className={styles.score}>OSB+</strong>
-                  <span>{member.chamberName}</span>
-                  <span>{member.district}</span>
-                </Link>
-              ))}
-            </div>
-            <p className={styles.note}>
-              VotePredict treats a Yes vote on this motion as affirmative evidence of support for advancing online sports betting. A procedural No is retained in an individual dossier but is not, by itself, treated as proof of substantive opposition to OSB.
-            </p>
-          </section>
-
-          <section className={styles.panel}>
-            <header className={styles.panelHeader}>
-              <div><span className={styles.kicker}>Current Legislature</span><h2>Tribal gaming alignment</h2></div>
-              <span>Score 0–100 · confidence and evidence weight always shown</span>
-            </header>
-            <div className={styles.memberTable}>
-              <div className={`${styles.memberRow} ${styles.memberHead}`}>
-                <span>Legislator</span><span>Score</span><span>Evidence</span><span>Confidence</span>
-              </div>
-              {rated.map((member) => {
-                const alignment = member.tribalGamingAlignment;
-                return (
-                  <Link href={`/dashboard/legislators/${member.legislatorId}/gambling`} className={styles.memberRow} key={member.legislatorId}>
-                    <span className={styles.memberIdentity}><strong>{member.name}</strong><small>{member.party} · {member.chamberName} · {member.district}</small></span>
-                    <strong className={styles.score}>{alignment.score}</strong>
-                    <span>{alignment.signals.length} signal{alignment.signals.length === 1 ? '' : 's'} · {alignment.observedWeight.toFixed(2)} wt</span>
-                    <span>{confidenceLabel(alignment.confidence)}</span>
-                  </Link>
-                );
-              })}
-            </div>
-            <p className={styles.note}>
-              Scores shrink toward 50 when evidence is sparse. A legislator with no documented benchmark signal receives no rating, not a neutral 50.
-            </p>
-          </section>
-
-          {embedded.length > 0 ? (
-            <section className={styles.panel}>
-              <header className={styles.panelHeader}>
-                <div><span className={styles.kicker}>Broader bills</span><h2>Embedded gambling provisions</h2></div>
-                <span>Context only unless the gambling provision itself was isolated in a vote</span>
-              </header>
-              <div className={styles.billList}>
-                {embedded.map((bill) => (
-                  <article className={styles.billRow} key={bill.billId}>
-                    <div className={styles.billIdentity}>
-                      <div className={styles.billTags}><span>{bill.sessionSlug}</span><span>{gamblingTopicLabel(bill.topic)}</span><span>{bill.termHits} matched terms</span></div>
-                      <strong>{bill.identifier} · {bill.title}</strong>
-                      <small>{bill.voteEvents} recorded vote event{bill.voteEvents === 1 ? '' : 's'} · not used as a direct gambling-position signal</small>
-                    </div>
-                    {bill.sourceUrl ? <a href={bill.sourceUrl} target="_blank" rel="noreferrer">Official bill ↗</a> : null}
-                  </article>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {mentions.length > 0 ? (
-            <details className={styles.details}>
-              <summary>Show {mentions.length} bills with incidental gambling mentions</summary>
-              <div className={styles.billList}>
-                {mentions.map((bill) => (
-                  <article className={styles.billRow} key={bill.billId}>
-                    <div className={styles.billIdentity}>
-                      <div className={styles.billTags}><span>{bill.sessionSlug}</span><span>{gamblingTopicLabel(bill.topic)}</span><span>{bill.termHits} matched term{bill.termHits === 1 ? '' : 's'}</span></div>
-                      <strong>{bill.identifier} · {bill.title}</strong>
-                    </div>
-                    {bill.sourceUrl ? <a href={bill.sourceUrl} target="_blank" rel="noreferrer">Official bill ↗</a> : null}
-                  </article>
-                ))}
-              </div>
-            </details>
-          ) : null}
-        </div>
-
-        <aside className={styles.sideStack}>
-          <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Methodology</span><h3>Tribal gaming benchmarks</h3></div></header>
-            <div className={styles.benchmarkList}>
-              {data.benchmarks.map((benchmark) => (
-                <article key={benchmark.benchmarkKey}>
-                  <strong>{benchmark.label}</strong>
-                  <span>{benchmark.sourceOrganization} · weight {benchmark.weight}</span>
-                  <p>{benchmark.explanation}</p>
-                  <a href={benchmark.sourceUrl} target="_blank" rel="noreferrer">Open benchmark source ↗</a>
-                </article>
-              ))}
-            </div>
-            <p className={styles.note}>
-              These sources do not establish a single consensus position for all 11 Minnesota tribal nations. They are the documented gaming-policy positions used by this rating and are shown so the metric can be audited.
-            </p>
-          </section>
-
-          <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Reading the corpus</span><h3>What counts</h3></div></header>
-            <div className={styles.methodList}>
-              <div><strong>Direct</strong><span>The bill title itself is about sports betting, wagering, lottery, racing, sweepstakes, prediction markets, or lawful gambling.</span></div>
-              <div><strong>Embedded</strong><span>A broader bill contains multiple substantive gambling references. It is research context, not automatically a position signal.</span></div>
-              <div><strong>Mention</strong><span>One or two gambling references in a broader bill. Searchable, but excluded from ratings.</span></div>
-              <div><strong>Public view</strong><span>Recorded votes, sponsorships, official statements, and sourced news are kept distinct rather than collapsed into an inferred ideology.</span></div>
-            </div>
-          </section>
-        </aside>
-      </div>
-    </main>
-  );
+function VoteRow({r}:{r:Roll}){return <Row><div className={styles.meta}><Tag>{r.is_passage?'Passage question':human(r.kind)}</Tag><span>{date(r.occurred_on)} · {r.chamber}</span></div><strong>{r.motion}</strong><span>{r.yeas} yes · {r.nays} no · {r.others} other · {r.passed===null?'Outcome not recorded':r.passed?'Question passed':'Question failed'}{r.amendment?' · Amendment '+r.amendment:''}</span><Source url={r.source_url} label="Roll-call source"/></Row>;}
+function EvidenceRow({e}:{e:Evidence}){return <Row><div className={styles.meta}><Tag>{human(e.kind)}</Tag><span>{e.session_slug??'Session not linked'} · {date(e.published_on)}</span></div><strong>{e.name?e.name+' — ':''}{e.claim}</strong>{e.excerpt?<p>{e.excerpt}</p>:null}<span>Stored direction: {e.stance?human(e.stance):'Not recorded'} · Source quality: {human(e.quality)} · Observed {date(e.observed_on)}</span><Source url={e.source_url}/></Row>;}
+function Procedure(){const v=SF3414_OSB_PROCEDURAL_VOTE;return <Panel title="2025 Senate procedural milestone" note="Existing journal-backed record · specific motion, not a final vote"><Row><strong>SF3414 · {date(v.occurredOn)} · {v.tally} · Motion failed</strong><span>{v.motion}</span><div className={styles.actions}><Source url={v.journalUrl} label="Senate journal"/><Source url={v.billUrl} label="Official bill"/></div></Row><p className={styles.note}>Neither a Yes nor a No on this motion is automatically a general stance on sports betting legalization. The list below is a record of choices on the motion.</p><details className={styles.detail}><summary>15 voted Yes · advance this proposal</summary><div className={styles.detailBody}>{v.yesNames.join(' · ')}</div></details><details className={styles.detail}><summary>50 voted No · do not advance this motion</summary><div className={styles.detailBody}>{v.noNames.join(' · ')}</div></details></Panel>;}
+type Event={key:string;on:string;bill:ResearchBill;kind:string;stage?:Stage;roll?:Roll};
+function timeline(data:Data):Event[]{
+ const by=new Map(data.scope.map(b=>[b.billId,b]));
+ const out:Event[]=[];
+ for(const s of data.stages){const bill=by.get(s.bill_id);if(bill)out.push({key:'stage-'+s.id,on:s.occurred_on,bill,kind:'Stage',stage:s});}
+ for(const r of data.rolls){const bill=by.get(r.bill_id);if(bill)out.push({key:'roll-'+r.id,on:r.occurred_on,bill,kind:'Roll call',roll:r});}
+ for(const b of data.scope){if(b.scope!=='mention'&&b.introduced_on&&!out.some(x=>x.bill.billId===b.billId&&x.stage?.kind==='introduced'))out.push({key:'intro-'+b.billId,on:b.introduced_on,bill:b,kind:'Introduction date'});}
+ return out.sort((a,b)=>b.on.localeCompare(a.on)||a.key.localeCompare(b.key));
+}
+function Timeline({data,view,session,query,rawPage,kind,limit}:{data:Data;view:Section;session:string;query:Record<string,string|undefined>;rawPage:string;kind:string;limit?:number}){
+ const events=timeline(data).filter(e=>kind==='all'||e.kind===kind);
+ const p=pageOf(events,limit?'1':rawPage,limit??25);
+ return <Panel title={limit?'Latest retained developments':'Legislative chronology'} note="Chronology uses actual retained event dates, not retrieval dates. Missing events and overlaps between source families are possible.">
+ {!p.rows.length?<Empty>No dated events in this scope.</Empty>:p.rows.map(e=><Row key={e.key}><div className={styles.meta}><Tag>{e.kind}</Tag><span>{date(e.on)} · {e.bill.sessionSlug} · {gamblingTopicLabel(e.bill.topic)}</span></div><strong><BillLink b={e.bill} view={view==='overview'?'timeline':view} session={session}/></strong>{e.roll?<><span>{e.roll.motion} · {e.roll.yeas}–{e.roll.nays} · {e.roll.passed===null?'Outcome unknown':e.roll.passed?'Question passed':'Question failed'}</span><Source url={e.roll.source_url} label="Roll-call source"/></>:e.stage?<><span>{human(e.stage.kind)}{e.stage.detail?' · '+e.stage.detail:''}{e.stage.outcome===null?'':e.stage.outcome?' · Affirmative outcome':' · Negative outcome'}</span><Source url={e.stage.source_url}/></>:<Source url={e.bill.sourceUrl} label="Official bill"/>}</Row>)}
+ {limit?<Link href={workspaceHref({view:'timeline',session})}>Open full legislative history →</Link>:<Pager {...p} query={query}/>}
+ </Panel>;
+}
+function Forecasts({rows,limit}:{rows:Forecast[];limit?:number}){return <Panel title="Saved gambling forecasts" note="Existing owner-scoped records. These are model estimates, not verified facts or newly generated forecasts.">{!rows.length?<Empty>No matching saved forecasts are available.</Empty>:rows.slice(0,limit??rows.length).map(f=><Row key={f.id}><strong><Link href={'/dashboard/forecasts/'+f.id}>{f.label}</Link></strong><span>{human(f.target_kind)} · {human(f.status)} · Updated {date(f.updated_on)}</span><span>{f.probability===null?'No stored floor estimate':Math.round(f.probability*100)+'% stored floor estimate'} · Generated {date(f.generated_on)} · {f.calibration??'Calibration not recorded'}</span></Row>)}<Link href={limit?workspaceHref({view:'forecasts'}):'/dashboard/forecasts'}>{limit?'Open gambling forecasts':'Open complete forecast history'} →</Link></Panel>;}
+function Benchmarks({data}:{data:Data}){return <Panel title="Documented tribal-gaming benchmarks" note="Existing analytical benchmark methodology. Not a claim of universal tribal consensus or a general legalization position.">{data.existing.benchmarks.map(b=><Row key={b.benchmarkKey}><strong>{b.label}</strong><span>{b.sourceOrganization} · existing weight {b.weight}</span><p>{b.explanation}</p><Source url={b.sourceUrl}/></Row>)}</Panel>;}
+function Members({data,params,session,query,rawPage}:{data:Data;params:Params;session:string;query:Record<string,string|undefined>;rawPage:string}){
+ const chamber=scalar(params.chamber)||'all',party=scalar(params.party)||'all',coverage=scalar(params.coverage)||'all',position=scalar(params.position)||'all',votes=scalar(params.votes)||'all',committee=scalar(params.committee)||'all',sort=scalar(params.sort)||'name',status=scalar(params.status)||'all',cohort=scalar(params.cohort)||'all',search=scalar(params.q).toLowerCase(),left=scalar(params.left),right=scalar(params.right);
+ const projection=session==='2027-2028-projected';
+ const roster=previewRoster();
+ const matches=(values:string[])=>!search||values.join(' ').toLowerCase().includes(search);
+ const projected=roster.filter(m=>(chamber==='all'||m.seat.startsWith(chamber+':'))&&(party==='all'||m.party===party)&&(cohort==='all'||isIncoming(m)===(cohort==='incoming'))&&matches([m.name,m.party,m.seat]));
+ const rows=data.members.filter(m=>(session==='all'||m.session_slug===session)&&(chamber==='all'||m.chamber_slug===chamber)&&(party==='all'||m.party===party)&&(status==='all'||m.status===status)&&matches([m.name,m.district,m.party])&&(coverage==='all'||(coverage==='with'?(m.records+m.votes)>0:(m.records+m.votes)===0))&&(votes==='all'||(votes==='recorded'?m.votes>0:votes==='yes'?m.yeas>0:votes==='no'?m.nays>0:m.votes===0))&&(committee==='all'||m.committees.includes(committee))&&(position==='all'||(position==='mixed'?m.supports>0&&m.opposes>0:position==='support'?m.supports>0&&m.opposes===0:position==='oppose'?m.opposes>0&&m.supports===0:position==='insufficient'?m.supports+m.opposes===0&&m.records+m.votes>0:m.records+m.votes===0)))
+ .sort((a,b)=>(sort==='evidence'?b.records-a.records:sort==='votes'?b.votes-a.votes:0)||a.name.localeCompare(b.name)||b.session_slug.localeCompare(a.session_slug));
+ const p=pageOf(rows,rawPage),pp=pageOf(projected,rawPage);
+ const parties=[...new Set((projection?roster:data.members).map(m=>m.party))].sort();
+ const committees=[...new Set(data.members.flatMap(m=>m.committees))].sort();
+ const choices=data.members.filter(m=>session==='all'||m.session_slug===session);
+ const selected=[left,right].flatMap(id=>{const m=choices.find(m=>m.membership_id===id);return m?[m]:[];});
+ const q={...query,chamber,party,coverage,position,votes,committee,sort,status,cohort,left,right};
+ return <>
+ <Panel title="Legislator research directory" note="Recorded memberships and projected 2027 seats remain separate. No stance is inferred from party, finance or a general roll-call choice.">
+ <form className={styles.filters} action={route} method="get"><input type="hidden" name="view" value="members"/><label>Session<select name="session" defaultValue={session}><option value="all">All recorded sessions</option>{data.sessions.map(s=><option key={s}>{s}</option>)}<option value="2027-2028-projected">2027–28 projection</option></select></label><label>Name / district<input name="q" defaultValue={scalar(params.q)} maxLength={120}/></label><label>Chamber<select name="chamber" defaultValue={chamber}><option value="all">Both</option><option value="house">House</option><option value="senate">Senate</option></select></label><label>Party<select name="party" defaultValue={party}><option value="all">All</option>{parties.map(p=><option key={p}>{p}</option>)}</select></label>
+ {projection?<label>Prior roster cohort<select name="cohort" defaultValue={cohort}><option value="all">All</option><option value="incoming">Incoming</option><option value="continuing">Continuing</option></select></label>:<>
+ <label>Membership status<select name="status" defaultValue={status}><option value="all">All recorded</option><option value="current">Current roster</option><option value="historical">Past</option><option value="future">Future-dated</option><option value="non-current">Non-current</option></select></label>
+ <label>Recorded votes<select name="votes" defaultValue={votes}><option value="all">All</option><option value="recorded">Has linked votes</option><option value="yes">Any Yes choice</option><option value="no">Any No choice</option><option value="none">None linked</option></select></label>
+ <label>Statement direction<select name="position" defaultValue={position}><option value="all">All</option><option value="support">Recorded support</option><option value="oppose">Recorded opposition</option><option value="mixed">Mixed directions</option><option value="insufficient">Insufficient</option><option value="unknown">Unknown</option></select></label>
+ <label>Evidence coverage<select name="coverage" defaultValue={coverage}><option value="all">All</option><option value="with">Has linked records</option><option value="without">No linked records</option></select></label>
+ <label>Committee receipt<select name="committee" defaultValue={committee}><option value="all">All</option>{committees.map(c=><option key={c}>{c}</option>)}</select></label>
+ <label>Sort<select name="sort" defaultValue={sort}><option value="name">Name</option><option value="votes">Most linked votes</option><option value="evidence">Most evidence records</option></select></label></>}
+ <button type="submit">Apply filters</button></form>
+ {projection?<><p className={styles.note}>Pinned election/LRL planning projection observed {PREVIEW_DATE}. No certification, oath, or current service is implied. Evidence is not joined by name; open a dossier to inspect retained sources.</p><div className={styles.cards}>{pp.rows.map(m=><Row key={m.lrlId}><strong><Link href={'/dashboard/legislators/preseason/'+m.lrlId}>{m.name}</Link></strong><span>{m.party} · {m.seat} · {isIncoming(m)?'Incoming cohort':'Continuing cohort'}</span><span>Position not assessed in this directory.</span></Row>)}</div><Pager {...pp} query={q}/></>:<><p className={styles.note}>Statement directions refer to the specific retained claims; mixed directions may concern different bills or dates, not necessarily contradictory statements. Yes/No totals are choices on particular questions, not votes for/against gambling generally. Committee receipts are observations, not certified assignments.</p><div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>Legislator / term</th><th>Linked choices</th><th>Stored statement direction</th><th>Coverage</th><th>Committee observations</th></tr></thead><tbody>{p.rows.map(m=><tr key={m.membership_id}><td><strong><Link href={'/dashboard/legislators/'+m.legislator_id+'/gambling'}>{m.name}</Link></strong><small>{m.party} · {m.chamber_name} {m.district} · {m.session_slug}</small><small>{human(m.status)}</small></td><td>{m.votes} choices<small>{m.yeas} Yes · {m.nays} No</small></td><td>{positionLabel(m.supports,m.opposes,m.records,m.votes)}<small>{m.supports} support · {m.opposes} opposition records</small></td><td>{m.records} linked evidence records</td><td>{m.committees.length?m.committees.join('; '):'None linked'}</td></tr>)}</tbody></table></div>{!rows.length?<Empty>No matching recorded memberships.</Empty>:null}<Pager {...p} query={q}/></>}
+ </Panel>
+ {!projection?<Panel title="Compare two recorded memberships" note="Descriptive research only. Totals can reflect different legislative questions. Open the existing full comparison for exact shared roll calls.">
+ <form method="get" action={route} className={styles.filters}><input type="hidden" name="view" value="members"/><input type="hidden" name="session" value={session}/>{[['left','First member',left],['right','Second member',right]].map(([key,label,value])=><label key={key}>{label}<select name={key} defaultValue={value} required><option value="">Select membership</option>{choices.map(m=><option key={m.membership_id} value={m.membership_id}>{m.name} · {m.session_slug} · {m.chamber_name}</option>)}</select></label>)}<button type="submit">Compare</button></form>
+ {selected.length===2&&left!==right?<><div className={styles.compare}>{selected.map(m=><Row key={m.membership_id}><strong><Link href={'/dashboard/legislators/'+m.legislator_id+'/gambling'}>{m.name}</Link></strong><span>{m.session_slug} · {m.chamber_name} · {m.party}</span><span>{m.votes} recorded choices · {m.records} evidence records</span><strong>{positionLabel(m.supports,m.opposes,m.records,m.votes)}</strong>{data.evidence.filter(e=>e.membership_id===m.membership_id).slice(0,5).map(e=><div key={e.id} className={styles.excerpt}><p>{e.claim}</p><Source url={e.source_url}/></div>)}</Row>)}</div>{selected[0].legislator_id!==selected[1].legislator_id?<Link href={'/dashboard/legislators/compare?left='+selected[0].legislator_id+'&right='+selected[1].legislator_id}>Compare shared roll calls in legislator workspace →</Link>:null}</>:left&&right?<Empty>Choose two distinct recorded memberships.</Empty>:null}
+ </Panel>:null}
+ </>;
+}
+function Finance({data,session,search,query,rawPage}:{data:Data;session:string;search:string;query:Record<string,string|undefined>;rawPage:string}){
+ const match=(v:string)=>!search||v.toLowerCase().includes(search.toLowerCase());
+ const exact=data.exactFinance.filter(f=>(session==='all'||f.session_slug===session)&&match(f.name+' '+f.counterparty));
+ const leads=data.finance.filter(f=>(session==='all'||f.session===session)&&match(f.member+' '+f.name+' '+(f.employer??'')));
+ const p=pageOf(exact,rawPage),lp=pageOf(leads,rawPage);
+ return <><Panel title="Exact report-linked contribution observations" note="Existing exact schedule-entry links only. Printed dates, amounts and report versions are shown as retained. Multiple amended report versions can contain the same transaction; do not sum the rows.">
+ {!exact.length?<Empty>No exact report-linked contributions match this search. This is not proof of no gaming contributions.</Empty>:<div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>Contributor (printed)</th><th>Recipient</th><th>Transaction / report year</th><th>Amount</th><th>Original report</th></tr></thead><tbody>{p.rows.map((f,i)=><tr key={f.id+f.report_version_id+i}><td>{f.counterparty}</td><td><Link href={'/dashboard/legislators/'+f.legislator_id+'/gambling'}>{f.name}</Link><small>{f.session_slug}</small></td><td>{date(f.transaction_date)}<small>{f.report_year}</small></td><td>{money(Number(f.amount_cents)/100)}</td><td><Source url={f.source_url} label={'PDF p. '+f.page_number}/></td></tr>)}</tbody></table></div>}<Pager {...p} query={query}/></Panel>
+ <Panel title="Stored finance search leads" note="Keyword matches in stored top-contributor and independent-spending aggregates. Not an identity or affiliation validation; not all transactions are represented, and aggregate dates are not individual contribution dates.">
+ {!leads.length?<Empty>No retained aggregates match this search.</Empty>:<div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>Name / employer</th><th>Member</th><th>Record / cycle</th><th>Amount / count</th><th>Source</th></tr></thead><tbody>{lp.rows.map((f,i)=><tr key={f.membership_id+f.kind+f.name+i}><td>{f.name}{f.employer?<small>{f.employer}</small>:null}</td><td><Link href={'/dashboard/legislators/'+f.legislator_id+'/gambling'}>{f.member}</Link><small>{f.session}</small></td><td>{f.kind}<small>{f.cycle}{f.direction?' · '+f.direction:''}</small></td><td>{money(f.amount)}<small>{f.count} records</small></td><td><Source url={f.source_url} label="CFB source"/></td></tr>)}</tbody></table></div>}<Pager {...lp} query={query}/><p className={styles.note}>A contribution, employer name or independent expenditure does not establish influence, support, opposition or a relationship with any specific gaming organization.</p></Panel></>;
+}
+export default async function GamblingWorkspace({searchParams}:{searchParams:Promise<Params>}){
+ const owner=await requireOwner();const params=await searchParams;
+ const view=sectionOf(params.view),session=scalar(params.session)||'all',selected=scalar(params.bill),search=scalar(params.q),scope=scalar(params.scope)||'all',kind=scalar(params.kind)||'all',rawPage=scalar(params.page);
+ const query={view,session,q:search,scope,kind};
+ const data=await loadResearchWorkspace(owner.id,view,session,selected);
+ const section=SECTIONS.find(([k])=>k===view)?.[1]??'Overview';
+ const policy=POLICY_COPY[view];
+ const scopeIds=new Set(data.scope.filter(b=>b.scope!=='mention').map(b=>b.billId));
+ const relevantEvidence=data.evidence.filter(e=>(session==='all'||e.session_slug===session)&&
+ (e.bill_id?scopeIds.has(e.bill_id):view==='sports'?e.topic==='sports_betting':view==='charitable'?e.topic==='charitable_gambling':view==='racing'?e.topic==='horse_racing':view==='other'?Boolean(e.topic&&['lottery','sweepstakes','prediction_markets','election_betting','casino_gaming','fantasy_sports','other_gambling'].includes(e.topic)):view==='tribal'||view==='pull-tabs'?false:true));
+ const isPolicy=POLICY_SECTIONS.includes(view);
+ const procedure=(view==='sports'||view==='timeline')&&(session==='all'||session==='2025-2026');
+ const sourceDates=data.bills.flatMap(b=>b.source_seen_on?[b.source_seen_on]:[]).sort().reverse();
+ const sportForecasts=data.forecasts.filter(f=>f.bill_id?scopeIds.has(f.bill_id):/sports (bet|wager)/i.test(f.label??''));
+ return <main className={styles.shell}>
+ <header className={styles.topbar}><Link href="/dashboard" className={styles.brand}><span>VP</span> VotePredict</Link><nav aria-label="Workspace navigation"><Link href="/dashboard">Command center</Link><Link href="/dashboard/legislators">Legislators</Link><Link href="/dashboard/forecasts">Forecasts</Link></nav></header>
+ <section className={styles.hero}><span className={styles.kicker}>Minnesota · Private research workspace</span><h1>{view==='overview'?'Gambling intelligence':section}</h1><p>{policy?.subtitle??'Explore stored legislative records, proposal history, member evidence, financial disclosures and saved forecast revisions. No external searches or forecasts run on page load.'}</p></section>
+ <nav className={styles.nav} aria-label="Gambling intelligence sections">{SECTIONS.map(([key,label])=><Link prefetch={false} href={workspaceHref({view:key})} key={key} aria-current={view===key?'page':undefined}>{label}</Link>)}</nav>
+ {view!=='members'&&view!=='sources'&&view!=='forecasts'?<form className={styles.filters} method="get" action={route}><input type="hidden" name="view" value={view}/><label>Legislative session<select name="session" defaultValue={session}><option value="all">All stored sessions</option>{data.sessions.map(s=><option key={s}>{s}</option>)}</select></label>{isPolicy||view==='finance'?<label>Search<input name="q" type="search" defaultValue={search} maxLength={120} placeholder={view==='finance'?'Contributor or legislator':'Bill identifier or title'}/></label>:null}{isPolicy?<label>Bill scope<select name="scope" defaultValue={scope}><option value="all">All retained</option><option value="direct">Direct</option><option value="embedded">Embedded</option><option value="mention">Incidental mention</option></select></label>:null}{view==='timeline'?<label>Event type<select name="kind" defaultValue={kind}><option value="all">All events</option><option value="Stage">Stage events</option><option value="Roll call">Roll calls</option><option value="Introduction date">Introductions</option></select></label>:null}<button type="submit">Apply</button></form>:null}
+ {view==='overview'?<>
+ <div className={styles.metrics}>{[['Direct bills',data.existing.directBillCount],['Embedded provisions',data.existing.embeddedBillCount],['Recorded roll-call events',data.existing.recordedVoteEvents],['Rated current-roster members',data.existing.ratedMemberCount]].map(([label,n])=><article key={label}><span>{label}</span><strong>{n}</strong><small>Stored corpus · all sessions where applicable</small></article>)}</div>
+ <div className={styles.overview}><div className={styles.stack}><Panel title="Policy research" note="Sports betting legalization is the flagship. Each area uses the existing corpus and shows missing coverage."><div className={styles.cards}>{POLICY_SECTIONS.map(k=><Link key={k} className={styles.destination} href={workspaceHref({view:k})}><strong>{SECTIONS.find(([id])=>id===k)?.[1]} →</strong><span>{data.bills.filter(b=>inSection(b,k)&&b.scope!=='mention').length} substantive bill records</span><small>{POLICY_COPY[k]?.questions[0]}</small></Link>)}</div></Panel><Timeline data={data} view={view} session={session} query={query} rawPage={rawPage} kind="all" limit={8}/></div>
+ <div className={styles.stack}><Panel title="Research access"><Link className={styles.destination} href={workspaceHref({view:'members'})}><strong>Legislator directory & comparison →</strong><span>Recorded votes and source coverage</span></Link><Link className={styles.destination} href={workspaceHref({view:'members',session:'2027-2028-projected'})}><strong>2027 projected legislature →</strong><span>Incoming and continuing research cohorts</span></Link><Link className={styles.destination} href={workspaceHref({view:'finance'})}><strong>Campaign finance →</strong><span>Exact report links and stored disclosure leads</span></Link><Link className={styles.destination} href={workspaceHref({view:'sources'})}><strong>Coverage and methodology →</strong><span>Latest stored version creation {date(sourceDates[0])}</span></Link></Panel><Forecasts rows={data.forecasts} limit={5}/></div></div>
+ </>:null}
+ {isPolicy?<div className={styles.stack}>
+ <Panel title="Research questions" note="Questions to inspect in original versions; not claims about the law."><ul className={styles.questions}>{policy?.questions.map(q=><li key={q}>{q}</li>)}</ul></Panel>
+ <BillDetail data={data} view={view} session={session}/>
+ <BillTable data={data} view={view} session={session} query={query} rawPage={rawPage} search={search} scope={scope}/>
+ {procedure?<Procedure/>:null}
+ <Timeline data={data} view={view} session={session} query={query} rawPage={rawPage} kind="all" limit={8}/>
+ <Panel title="Sourced statements and evidence" note="Stored claims and source-quality labels are preserved. The underlying source and exact proposal determine their scope.">{relevantEvidence.length?relevantEvidence.slice(0,25).map(e=><EvidenceRow key={e.id} e={e}/>):<Empty>No directly linked records for this area are retained.</Empty>}{relevantEvidence.length>25?<p className={styles.note}>Showing 25 of {relevantEvidence.length} linked records. Open bill details and member evidence libraries for additional records.</p>:null}<Link href={workspaceHref({view:'members'})}>Explore legislator evidence →</Link></Panel>
+ {view==='sports'?<Forecasts rows={sportForecasts} limit={10}/>:null}{view==='tribal'?<Benchmarks data={data}/>:null}
+ </div>:null}
+ {view==='timeline'?<div className={styles.stack}><BillDetail data={data} view={view} session={session}/>{procedure?<Procedure/>:null}<Timeline data={data} view={view} session={session} query={query} rawPage={rawPage} kind={kind}/></div>:null}
+ {view==='members'?<div className={styles.stack}><Members data={data} params={params} session={session} query={query} rawPage={rawPage}/></div>:null}
+ {view==='finance'?<div className={styles.stack}><Finance data={data} session={session} search={search} query={query} rawPage={rawPage}/></div>:null}
+ {view==='forecasts'?<Forecasts rows={data.forecasts}/>:null}
+ {view==='sources'?<div className={styles.stack}><Panel title="Corpus coverage and limits" note="Counts describe the stored data, not completeness of Minnesota legislative history."><div className={styles.metrics}>{[['Bill records',data.bills.length],['Bills with stored versions',data.bills.filter(b=>b.version_count>0).length],['Incidental mentions',data.existing.mentionBillCount],['Linked evidence records',data.evidence.length]].map(([k,v])=><article key={k}><span>{k}</span><strong>{v}</strong></article>)}</div><p className={styles.note}>Most recent stored bill-version creation date: {date(sourceDates[0])}. This is an ingestion timestamp, not a legislative event or proof of comprehensive coverage. Gaps in committee activity, exact versions, member statements and finance should be sent to the separate evidence agent. No external acquisition runs here.</p><div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>Session</th><th>Direct bills</th><th>Embedded bills</th><th>Stored roll-call events</th></tr></thead><tbody>{data.sessions.map(s=>{const bs=data.bills.filter(b=>b.sessionSlug===s);return <tr key={s}><td>{s}</td><td>{bs.filter(b=>b.scope==='direct').length}</td><td>{bs.filter(b=>b.scope==='embedded').length}</td><td>{bs.reduce((n,b)=>n+b.voteEvents,0)}</td></tr>})}</tbody></table></div></Panel><Benchmarks data={data}/><Panel title="Existing tribal gaming alignment ratings" note="An analytical rating using the existing benchmark method, not a general gambling position or model probability. Sparse signals shrink toward neutral; unrated members are not assigned 50."><div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>Current-roster member</th><th>Alignment</th><th>Weight / confidence</th></tr></thead><tbody>{data.existing.members.filter(m=>m.tribalGamingAlignment.score!==undefined).map(m=><tr key={m.membershipId}><td><Link href={'/dashboard/legislators/'+m.legislatorId+'/gambling'}>{m.name}</Link><small>{m.chamberName} · {m.party}</small></td><td>{m.tribalGamingAlignment.score}</td><td>{m.tribalGamingAlignment.observedWeight.toFixed(2)} · {m.tribalGamingAlignment.confidence}</td></tr>)}</tbody></table></div></Panel></div>:null}
+ </main>;
 }
