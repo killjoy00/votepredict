@@ -132,7 +132,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                       <strong>{vote.identifier} · {vote.title}</strong>
                       <small>{vote.chamberName} · {vote.yeaCount}-{vote.nayCount} · {recordKind(vote.voteKind)}</small>
                     </div>
-                    {vote.sourceUrl ? <a href={vote.sourceUrl} target="_blank" rel="noreferrer">Bill ↗</a> : null}
+                    {vote.sourceUrl ? <a href={vote.sourceUrl} target="_blank" rel="noreferrer">Roll-call source ↗</a> : null}
                   </article>
                 ))}
               </div>

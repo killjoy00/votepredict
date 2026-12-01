@@ -507,7 +507,7 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
            s.slug AS session_slug,
            b.identifier,
            b.title,
-           b.source_url,
+           sd.source_url,
            ve.occurred_on::text,
            c.name AS chamber_name,
            ve.vote_kind,
@@ -518,8 +518,9 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
            ve.other_count
       FROM member_votes mv
       JOIN memberships m ON m.id = mv.membership_id
-      JOIN vote_events ve ON ve.id = mv.vote_event_id
-      JOIN bills b ON b.id = ve.bill_id
+      JOIN vote_events ve ON ve.id = mv.vote_event_id AND ve.session_id = m.session_id AND ve.chamber_id = m.chamber_id
+      JOIN source_documents sd ON sd.id = ve.source_document_id
+      JOIN bills b ON b.id = ve.bill_id AND b.session_id = ve.session_id
       JOIN legislative_sessions s ON s.id = ve.session_id
       JOIN chambers c ON c.id = ve.chamber_id
      WHERE m.legislator_id = $1
@@ -604,12 +605,12 @@ function gamingFinanceMatches(context: CampaignFinanceMemberContext | undefined)
 
 function sportsBettingPosition(records: readonly GamblingPublicRecord[]): string {
   const sports = records.filter((record) => record.topic === 'sports_betting');
+  const statement = sports.find((record) => record.kind === 'statement');
   const sponsored = sports.find((record) => record.kind === 'sponsorship');
-  if (sponsored) return 'Public record supports a tribal-led legal sports-betting framework.';
-  const yes = sports.find((record) => record.kind === 'vote' && record.label.startsWith('Voted Yes'));
-  if (yes) return 'Recorded vote supports legal sports betting in the tribal-license framework considered by the Legislature.';
-  const no = sports.find((record) => record.kind === 'vote' && record.label.startsWith('Voted No'));
-  if (no) return 'Recorded vote opposed the 2022 tribal-license sports-betting bill.';
+  const vote = sports.find((record) => record.kind === 'vote');
+  if (statement) return statement.label + ' — statement concerns the documented context.';
+  if (sponsored) return sponsored.label + ' — specific proposal.';
+  if (vote) return vote.label + ' — specific recorded question, not a general legalization stance.';
   return 'No clear sports-betting position in the recorded corpus yet.';
 }
 
