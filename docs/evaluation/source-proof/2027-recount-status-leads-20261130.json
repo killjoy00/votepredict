@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "2027-preseason-recount-status-leads-v1",
+  "observedOn": "2026-11-30",
+  "session": "2027-2028",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "priorCheckpoint": "docs/evaluation/source-proof/2027-preseason-district-context-20261127.json",
+  "records": [
+    {
+      "seat": "house:32A",
+      "lrlId": "15476",
+      "name": "Nolan West",
+      "certificationStatus": "county_winner_certification_reported_by_sos",
+      "certifiedWinnerOn": "2026-11-24",
+      "certificationSourceUrl": "https://www.sos.mn.gov/about-the-office/news-room/first-results-from-recount-in-congressional-district-1-now-available/",
+      "reportedTallySource": "https://electionresults.sos.mn.gov/Results/Recount/Index?ersElectionId=201&recountId=61&scenario=RecountStatewide",
+      "reportedRecount": {
+        "lastUpdatedLocal": "2026-11-24 12:39",
+        "precinctsRecounted": 15,
+        "totalPrecincts": 15,
+        "leader": 11840,
+        "opponent": 11827,
+        "other": 434
+      },
+      "limitations": "Official SOS announcement confirms winner, not exact final certified integers. Tally page explicitly unofficial; signed county canvass or equivalent official final tally needed."
+    },
+    {
+      "seat": "senate:33",
+      "lrlId": "15382",
+      "name": "Karin Housley",
+      "certificationStatus": "county_winner_certification_reported_by_sos",
+      "certifiedWinnerOn": "2026-11-19",
+      "certificationSourceUrl": "https://www.sos.mn.gov/about-the-office/news-room/state-canvassing-board-certifies-results-of-the-2026-general-election/",
+      "reportedTallySource": "https://electionresults.sos.mn.gov/Results/Recount/Index?ersElectionId=201&recountId=59&scenario=RecountStatewide",
+      "reportedRecount": {
+        "lastUpdatedLocal": "2026-11-18 14:44",
+        "precinctsRecounted": 27,
+        "totalPrecincts": 27,
+        "leader": 23978,
+        "opponent": 23936,
+        "other": 551
+      },
+      "limitations": "Official SOS announcement confirms winner, not exact final certified integers. Tally page explicitly unofficial; signed county canvass or equivalent official final tally needed."
+    },
+    {
+      "seat": "senate:4",
+      "lrlId": "15703",
+      "name": "Austin Peterson",
+      "certificationStatus": "state_recount_adjudication_and_certification_pending",
+      "nextCertificationMeetingChicago": "2026-12-08T14:00:00-06:00",
+      "certificationSourceUrl": "https://www.sos.mn.gov/about-the-office/news-room/first-results-from-recount-in-congressional-district-1-now-available/",
+      "reportedTallySource": "https://electionresults.sos.mn.gov/Results/Recount/Index?ersElectionId=201&recountId=62&scenario=RecountStatewide",
+      "reportedRecount": {
+        "lastUpdatedLocal": "2026-11-25 10:03",
+        "precinctsRecounted": 68,
+        "totalPrecincts": 68,
+        "leader": 18143,
+        "opponent": 18138,
+        "other": 358
+      },
+      "sosAnnouncementMargin": 5,
+      "sosAnnouncementChallengedBallots": 31,
+      "limitations": "Five-vote as-recounted lead is provisional. Do not infer final count from challenge categories or assume the scheduled meeting certifies unchanged results. Recheck official State Canvassing Board adjudication and exact certified tally after December 8."
+    }
+  ],
+  "summary": {
+    "held": 3,
+    "countyWinnerCertificationReported": 2,
+    "stateCertificationPending": 1,
+    "certifiedTalliesVerified": 0,
+    "originalBodiesRetained": 0
+  },
+  "reviewOnly": true,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "limits": [
+    "All three holds remain; no change to projected roster or prior 198 reviewed tallies. Separate reported and certified totals. No live fetch or archive authorization in this PR.",
+    "Anoka/Washington county elections public indexes did not expose signed recount certificates in this pass. Do not relabel as-recounted totals certified. Use reviewed official certificate or final canvass results with original bytes, exact identity and timestamp."
+  ]
+}

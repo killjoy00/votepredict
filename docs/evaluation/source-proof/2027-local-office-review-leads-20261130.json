@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "2027-preseason-local-office-review-leads-v2",
+  "observedOn": "2026-11-30",
+  "session": "2027-2028",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "priorInventory": "docs/evaluation/source-proof/2027-local-office-leads-20261127.json",
+  "priorDepthInventory": "docs/evaluation/source-proof/2027-incoming-evidence-depth-review-20261126.json",
+  "summary": {
+    "priorNamedChoiceLeads": 7,
+    "newNamedChoiceLeads": 2,
+    "distinctNamedChoiceLeads": 9,
+    "productionAdmissions": 0
+  },
+  "newSources": [
+    {
+      "lrlId": "15687",
+      "seat": "senate:13",
+      "name": "Jared J. Gapinski",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15687",
+      "localRoleSource": "https://www.bentoncountymn.gov/386/Jared-Gapinski",
+      "localRole": "Benton County commissioner, District 4",
+      "body": "Benton County Board of Commissioners",
+      "meetingOn": "2026-05-19",
+      "sourceUrl": "https://www.bentoncountymn.gov/AgendaCenter/ViewFile/Minutes/_05192026-1082",
+      "reviewStatus": "publisher_pdf_text_read_page_images_unavailable",
+      "identityBasis": "Exact full name in county roster and attendance in official minutes matches frozen projected roster; LRL URL not accessible in this pass.",
+      "actions": [
+        {
+          "page": 2,
+          "locator": "Low-voltage cabling bid and contract for the new Government Center",
+          "choice": "abstain",
+          "tally": {
+            "aye": 4,
+            "nay": 0,
+            "abstain": 1
+          },
+          "description": "Award the low-bid cabling contract for the new Government Center, $271,069.",
+          "limitations": "Abstention explicitly named; do not infer motivation or opposition."
+        },
+        {
+          "page": 4,
+          "locator": "Sunset Village final plat",
+          "choice": "aye",
+          "tally": {
+            "aye": 4,
+            "nay": 1,
+            "abstain": 0
+          },
+          "description": "Approve final plat combining four existing lots into two for a proposed RV campground.",
+          "limitations": "Named vote on final plat only; separate conditional use permit still required. No general state zoning position inferred."
+        }
+      ],
+      "rawBodyRetained": false,
+      "exactPageVerified": false
+    }
+  ],
+  "rechecks": [
+    {
+      "lrlId": "15675",
+      "sourceUrl": "https://corcoranmn.granicus.com/DocumentViewer.php?file=corcoranmn_8070ebfd62eb22c1d56273b57d793683.pdf&view=1",
+      "meetingOn": "2026-10-08",
+      "pagesVisuallyReviewed": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "reviewStatus": "existing_two_choices_reconfirmed_visually_original_not_retained",
+      "actions": [
+        {
+          "page": 4,
+          "actionId": "Resolution 2026-78",
+          "choice": "abstain",
+          "tally": {
+            "aye": 4,
+            "nay": 0,
+            "abstain": 1
+          }
+        },
+        {
+          "page": 5,
+          "actionId": "Ordinance 2026-563 and Summary Ordinance 2026-564",
+          "choice": "aye",
+          "tally": {
+            "aye": 5,
+            "nay": 0,
+            "abstain": 0
+          }
+        }
+      ],
+      "notes": "Routine fee certification and procedural motions not added; no broader policy interpretation."
+    },
+    {
+      "lrlId": "15703",
+      "sourceUrl": "https://www.hawley.k12.mn.us/uploaded/email_files/1-27-25_Minutes.pdf",
+      "meetingOn": "2025-01-27",
+      "pages": [
+        1,
+        2
+      ],
+      "reviewStatus": "existing_named_choice_text_reconfirmed_images_unavailable"
+    },
+    {
+      "lrlId": "15703",
+      "sourceUrl": "https://www.hawley.k12.mn.us/uploaded/email/10-27-25_Minutes.pdf",
+      "meetingOn": "2025-10-27",
+      "pages": [
+        1,
+        2
+      ],
+      "reviewStatus": "existing_named_choice_text_reconfirmed_images_unavailable"
+    },
+    {
+      "lrlId": "15672",
+      "sourceUrl": "https://meetings.boardbook.org/Documents/DownloadPDF/b8384fcb-20db-4e97-b727-16fe4b35bb64?org=1077",
+      "meetingOn": "2021-01-07",
+      "pages": [
+        2,
+        4
+      ],
+      "sections": [
+        "6.E",
+        "10.B"
+      ],
+      "reviewStatus": "existing_two_named_choices_text_reconfirmed_images_unavailable"
+    }
+  ],
+  "reviewOnly": true,
+  "rawBodyRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "limits": [
+    "No production source retention or vote admission. Preserve official local body, date, named choice, exact action, scope and original page; no aggregation into state legislative votes or policy observations.",
+    "Before capture, freeze exact bounded source URLs, identity and source-specific checks; after December 2 district retention, use an available shared archive day only. No retries of held or oversized sources without separate review.",
+    "Retained exact original and rendered named-choice confirmation required before admission. Do not infer from attendance, motion sponsorship, routine administrative votes or party. Exclude incidental citizen/employee/contact information."
+  ]
+}
