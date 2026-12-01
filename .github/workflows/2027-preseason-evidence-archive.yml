@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'docs/evaluation/source-proof/2027-education-questionnaire-leads-20261127.json'
+      - 'docs/evaluation/source-proof/2027-held-policy-followup-20261130.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -13,6 +14,7 @@ on:
     paths:
       - 'docs/evaluation/2027-preseason-archive-batch-requests.md'
       - 'docs/evaluation/source-proof/2027-education-questionnaire-leads-20261127.json'
+      - 'docs/evaluation/source-proof/2027-held-policy-followup-20261130.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -26,7 +28,7 @@ on:
         type: boolean
         default: false
       archive_batch:
-        description: Select exactly one reviewed 29-source tranche
+        description: Select exactly one existing reviewed archive tranche (followup requires marked main push)
         type: choice
         required: true
         default: initial

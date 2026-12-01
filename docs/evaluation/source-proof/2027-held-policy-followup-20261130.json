@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "2027-preseason-held-policy-followup-v1",
+  "session": "2027-2028",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "observedOn": "2026-11-30",
+  "batch": "policy-holds-1",
+  "earliestChicagoDay": "2026-12-03",
+  "requiredPreviousBatch": "district-context-originals",
+  "baseInventorySize": 148,
+  "newSourceTargets": 2,
+  "retryTargets": 1,
+  "sourceRequests": 3,
+  "newObservations": 0,
+  "targets": [
+    {
+      "lrlId": "15679",
+      "seat": "house:41A",
+      "name": "Cole Birkeland",
+      "electionName": "Cole Birkeland",
+      "url": "https://www.colebirkeland.com/priorities",
+      "classification": "single_reviewed_size_hold_retry",
+      "priorReviewSha256": "07582766acd70f15d413d8a992d69a8218441b30757d88932718eb18e49e665e",
+      "priorObservationTopics": [
+        "healthcare_price_transparency",
+        "property_tax_burden",
+        "private_equity_housing",
+        "government_program_oversight",
+        "school_funding"
+      ],
+      "sourceLocator": "Build an Economy for the American Dream; Educate and Equip the Next Generation",
+      "browserReview": "All five prior propositions reconfirmed on the same public URL; browser text only. Previous protected capture exceeded size limit. One ordinary bounded retry without alternate response representation or enlarged limits.",
+      "originalBodyRetained": false
+    },
+    {
+      "lrlId": "15697",
+      "seat": "senate:51",
+      "name": "Simon Trautmann Cordova",
+      "electionName": "Simon Trautmann Cordova",
+      "url": "https://www.simonfor51.com/",
+      "classification": "new_identity_binding_source",
+      "priorReviewSha256": "c7f93ecfdc875b59320c9011c21b2d9377315ca1f8de97a7f70ce96a7e2b57cc",
+      "priorObservationTopics": [],
+      "sourceLocator": "Meet Simon; A Vision and Platform for Thriving Families; linked platform",
+      "browserReview": "Candidate-owned homepage explicitly gives full name and Senate District 51 and links the platform. Capture separately to establish source identity.",
+      "originalBodyRetained": false
+    },
+    {
+      "lrlId": "15697",
+      "seat": "senate:51",
+      "name": "Simon Trautmann Cordova",
+      "electionName": "Simon Trautmann Cordova",
+      "url": "https://www.simonfor51.com/platform",
+      "classification": "new_alternate_policy_source",
+      "priorReviewSha256": "c7f93ecfdc875b59320c9011c21b2d9377315ca1f8de97a7f70ce96a7e2b57cc",
+      "priorObservationTopics": [
+        "wage_theft_enforcement",
+        "minnesota_health_plan",
+        "universal_primary_care"
+      ],
+      "sourceLocator": "Universal Primary Care; An American Dream We Can Afford and Achieve",
+      "browserReview": "All three prior propositions independently corroborated in candidate-owned platform text. Capture exact bytes with linked homepage; do not equate this with original Ballotpedia page validation.",
+      "originalBodyRetained": false
+    }
+  ],
+  "otherHolds": [
+    {
+      "lrlId": "15667",
+      "priorReviewSha256": "65eb824c4aed11f4f52af7da2ba5b33c0e6ceaf7d8931517710c5c0e420a526f",
+      "sourceUrl": "https://ballotpedia.org/Sara_Bertschinger",
+      "originalHold": "SOURCE_HTTP_202",
+      "review": "Original Ballotpedia survey text accessible via public browser but ordinary archive transport previously 202; no retry or alternate transport. Verified retained values page is navigation-only; retained homepage confirms accountability broadly but not explicit transparency or business tax/regulation reductions. Both prior propositions remain exact-source holds.",
+      "relatedVerifiedOriginals": [
+        {
+          "url": "https://bertschingerforhouse.com/values-and-issues",
+          "receiptSha256": "6fe4087fb1cb556c900b9cfc16533e261d1ed64c885be28151ce241b82435cbb",
+          "bodySha256": "5fa54f1cdd4ab06beba8cdf4310e538b90c4c89f06c0ce6e62ec4b4d3e20f093",
+          "bodyBytes": 40905
+        },
+        {
+          "url": "https://bertschingerforhouse.com/",
+          "receiptSha256": "2e313ac8a951ff3c90f8ae3a815c7dfd580fab65622f800121a70d4e0ef9ab86",
+          "bodySha256": "dc16ad7ebe19bf54d6562fefe19667674b56131cd4a1e00da98294544049f156",
+          "bodyBytes": 71405
+        }
+      ],
+      "unattributedTestimonyLead": {
+        "url": "https://www.house.mn.gov/comm/docs/9aEkIOpYHUq3tBpIVWr_Cg.pdf",
+        "page": 7,
+        "session": "2023-2024",
+        "bill": "HF1269",
+        "status": "same_name_only_unverified_identity_page_image_unavailable",
+        "note": "Not linked to the candidate, not an observation or vote; do not acquire within this batch."
+      }
+    }
+  ],
+  "rawBodyRetained": false,
+  "reviewOnly": true,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

@@ -6,36 +6,59 @@ import {discoverExistingVotePredictNeonConnection} from '../src/operations/senat
 import {storeBlob} from '../src/operations/2027-daily-collection.js';
 import {buildFullPreseasonInventory,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
 import {buildEducationTargets,fetchEducationPdf,EDUCATION_KIND} from '../src/operations/2027-preseason-education-questionnaires.js';
+import {buildHeldPolicyTargets,assertHeldPolicyRun,heldPolicyPreflight,heldPolicyChicagoDay,heldPolicyHomeLinksPlatform,HELD_POLICY_BATCH} from '../src/operations/2027-preseason-held-policy-followup.js';
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
 const roster=read('2027-preseason-roster-20261126.json'),pilot=JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json'));
 const initial=addRonnenbergTarget(buildPreseasonTargets(roster,JSON.parse(read('2027-incoming-evidence-manual-leads-20261126.json')),JSON.parse(read('2027-incoming-evidence-depth-review-20261126.json')),pilot),roster,pilot);
-const inventory={...buildFullPreseasonInventory(roster,initial,pilot,JSON.parse(read('2027-incoming-evidence-pilot-20261126-part2.json'))),...buildEducationTargets(roster,pilot,JSON.parse(read('2027-education-questionnaire-leads-20261127.json')))};
-if(new Set(Object.values(inventory).flat().map(t=>t.url)).size!==148)throw Error('Expanded source inventory mismatch');
+const baseInventory={...buildFullPreseasonInventory(roster,initial,pilot,JSON.parse(read('2027-incoming-evidence-pilot-20261126-part2.json'))),...buildEducationTargets(roster,pilot,JSON.parse(read('2027-education-questionnaire-leads-20261127.json')))};
+const baseTargets=Object.values(baseInventory).flat();
+if(new Set(baseTargets.map(t=>t.url)).size!==148)throw Error('Expanded source inventory mismatch');
+const inventory={...baseInventory,[HELD_POLICY_BATCH]:buildHeldPolicyTargets(roster,pilot,baseTargets,JSON.parse(read('2027-held-policy-followup-20261130.json')))};
+async function openDb(){
+  const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
+  assertArchiveConnection(neon);
+  return new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
+}
 async function main(){
   if(process.argv.length!==3||!['--plan','--archive'].includes(process.argv[2]))throw Error('Invalid archive mode');
-  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),maxBytes:PRESEASON_LIMITS.maxBytes,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
+  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:baseTargets.length,followupTargets:inventory[HELD_POLICY_BATCH].length,uniqueFollowupNewSources:2,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),maxBytes:PRESEASON_LIMITS.maxBytes,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
   const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!,'utf8')) as Record<string,unknown>;
   const {day,runId}=assertExistingArchiveRun(process.env,event,new Date());
   const batch=selectApprovedArchiveBatch(process.env.GITHUB_EVENT_NAME,event),targets=inventory[batch];
+  const followup=batch===HELD_POLICY_BATCH;
+  if(followup)assertHeldPolicyRun(process.env.GITHUB_EVENT_NAME,event,day);
   const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000),redirect:'error'});
   if(!current.ok||(await current.json()).object?.sha!==process.env.GITHUB_SHA)throw Error('Reviewed archive revision is not current main');
   if(process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT)throw Error('Configured VotePredict project mismatch');
-  // Capture untrusted public sources before obtaining owner DB credentials. No
-  // body or response text enters public logs. Three-minute acquisition window
+  let priorFingerprint:string|undefined;
+  if(followup){
+    const preflightDb=await openDb();
+    try{priorFingerprint=await withRestrictedArchiveTransaction(preflightDb,ARCHIVE_OWNER,ARCHIVE_ROLE,client=>heldPolicyPreflight(client,day,targets));}
+    finally{await preflightDb.end();}
+  }
+  // No body or response text enters public logs. Three-minute acquisition window
   // leaves time to commit inside the five-minute receipt acceptance guard.
   const budget={started:Date.now()-(PRESEASON_LIMITS.runMs-180000),bytes:0,requests:0};
   const captured:Array<{target:(typeof targets)[number];data:Awaited<ReturnType<typeof fetchPreseasonTarget>>}>=[];
   const failures:Array<{lrlId:string;seat:string;sourceUrl:string;state:string}>=[];
   for(const target of targets){
-    try{captured.push({target,data:await (target.kind===EDUCATION_KIND?fetchEducationPdf(target,budget,runId):fetchPreseasonTarget(target,budget,runId))});}
+    try{
+      if(followup&&target.url==='https://www.simonfor51.com/platform'&&!heldPolicyHomeLinksPlatform(captured.find(x=>x.target.url==='https://www.simonfor51.com/')?.data))throw Error('SOURCE_PAIRED_HOMEPAGE_HOLD');
+      const data=await (target.kind===EDUCATION_KIND?fetchEducationPdf(target,budget,runId):fetchPreseasonTarget(target,budget,runId));
+      if(followup&&target.url!=='https://www.simonfor51.com/platform'&&!data.receipt.identityNameMentioned)throw Error('SOURCE_IDENTITY_UNVERIFIED');
+      captured.push({target,data});
+    }
     catch(e){const m=e instanceof Error?e.message:'';failures.push({lrlId:target.lrlId,seat:target.seat,sourceUrl:target.url,state:/^SOURCE_[A-Z0-9_]+$/.test(m)?m:/timeout|aborted/i.test(m)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED'});}
   }
-  if(!captured.length)throw Error('No verified source bodies captured');
-  const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
-  assertArchiveConnection(neon);
-  const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
+  if(!captured.length&&!followup)throw Error('No verified source bodies captured');
+  if(followup){
+    const fresh=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000),redirect:'error'});
+    if(!fresh.ok||(await fresh.json()).object?.sha!==process.env.GITHUB_SHA||heldPolicyChicagoDay(new Date())!==day)throw Error('Held policy followup changed main or day');
+  }
+  const db=await openDb();
   try{
     const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
+      if(followup&&(heldPolicyChicagoDay(new Date())!==day||await heldPolicyPreflight(client,day,targets)!==priorFingerprint))throw Error('Held policy followup changed ledger');
       const starts=(await client.query<{count:number}>("SELECT count(*)::int AS count FROM evidence_content_blobs WHERE media_type=$1 AND accepted_at>=($2::date::timestamp AT TIME ZONE 'America/Chicago') AND accepted_at<(($2::date+1)::timestamp AT TIME ZONE 'America/Chicago') AND convert_from(body,'UTF8')::jsonb->>'state'='started'",[PRESEASON_EVENT_TYPE,day])).rows[0]?.count;
       if(starts!==0)throw Error('One preseason archive batch per day');
       const inventory=(await client.query<{url:string}>("SELECT DISTINCT convert_from(body,'UTF8')::jsonb->>'sourceUrl' AS url FROM evidence_content_blobs WHERE media_type=$1 LIMIT 1001",[PRESEASON_RECEIPT_TYPE])).rows;
@@ -51,7 +74,7 @@ async function main(){
       }
       for(const failure of failures)rows.push(prior.has(failure.sourceUrl)?{...failure,state:'previously_archived'}:failure);
       const good=rows.filter(r=>r.state==='archived_review_required'),existing=rows.filter(r=>r.state==='previously_archived');
-      const summary={batch,targets:targets.length,attempted:budget.requests,bytes:budget.bytes,rawBodiesRetained:good.length,membersObserved:new Set(good.map(r=>r.lrlId)).size,previouslyArchived:existing.length,failed:rows.length-good.length-existing.length,servingEvidenceCreated:0};
+      const summary={batch,targets:targets.length,attempted:budget.requests,bytes:budget.bytes,rawBodiesRetained:good.length,membersObserved:new Set(good.map(r=>r.lrlId)).size,previouslyArchived:existing.length,failed:rows.length-good.length-existing.length,servingEvidenceCreated:0,...(followup?{baseInventoryOriginalsAdded:good.filter(r=>r.sourceUrl==='https://www.colebirkeland.com/priorities').length,additionalCorroborationOriginalsAdded:good.filter(r=>r.lrlId==='15697').length,newPolicyObservations:0}: {})};
       await storeBlob(client,Buffer.from(JSON.stringify({schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch,state:summary.failed?'partial_failure':'completed',summary})),PRESEASON_EVENT_TYPE,true);
       return {rows,summary};
     });

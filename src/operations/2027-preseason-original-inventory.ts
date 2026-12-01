@@ -3,7 +3,7 @@ import {canonicalPublicUrl} from '@/evidence/public-http';
 import {PRESEASON_LIMITS,type PreseasonTarget} from './2027-preseason-evidence-archive';
 import {ARCHIVE_MARKER} from './2027-preseason-existing-neon-archive';
 export const BASE_ARCHIVE_BATCHES=['initial','pilot-1','pilot-2','pilot-3'] as const;
-export const ARCHIVE_BATCHES=[...BASE_ARCHIVE_BATCHES,'education-1','education-2'] as const;
+export const ARCHIVE_BATCHES=[...BASE_ARCHIVE_BATCHES,'education-1','education-2','policy-holds-1'] as const;
 export type ArchiveBatch=(typeof ARCHIVE_BATCHES)[number];
 type Person={lrlId:string;seat:string;name:string;electionName:string};
 type Receipt={url:string;kind:string;observedAt:string;bodySha256:string;bytes:number;rawBodyRetained:boolean;servingEligible:boolean;completeAnswers?:number};
