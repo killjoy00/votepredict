@@ -1,0 +1,21 @@
+{
+  "bill": "HF778",
+  "session": "2021-2022",
+  "scope": "Exact stored excerpt from heading of §297J.02 through Subdivision 1, excluding next subdivision; retrieved in read-only transaction on Nov 30, 2026.",
+  "versions": [
+    {
+      "id": "441b1232-d2cd-41aa-8255-f7d32ec339df",
+      "key": "1st Engrossment\n\nPDF",
+      "source": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/versions/1/",
+      "originalHash": "25f604caa30f2006013a5fc8849a0a08812ac6c613fdcf5824f4adf2779a6692",
+      "text": "Sec. 6.\n\nnew text begin\n[297J.02] TAX ON SPORTS BETTING NET REVENUE.\nnew text end\n\nnew text begin\nSubdivision 1.\nnew text end\n\nnew text begin\nTax imposed.\nnew text end\n\nnew text begin\n(a) Except as provided in paragraph (b), a tax is imposed on sports betting net revenue equal to ..... percent on wagers placed online through a website or mobile application, as allowed under section 299L.40.\nnew text end\n\nnew text begin\n(b) Any bets placed on Indian lands are not subject to state taxation.\nnew text end\n"
+    },
+    {
+      "id": "24a168c8-2d1b-4806-9bb4-8c0a2a2186b0",
+      "key": "6th Engrossment\n\nPDF",
+      "source": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/versions/6/",
+      "originalHash": "d5b16f7ab7426a069b7003ace681ef8743f0ec786123058ce651cb7e20a8fd5e",
+      "text": "Sec. 2.\n\nnew text begin\n[297J.02] TAX ON SPORTS BETTING NET REVENUE.\nnew text end\n\nnew text begin\nSubdivision 1.\nnew text end\n\nnew text begin\nTax imposed.\nnew text end\n\nnew text begin\n(a) Except as provided in paragraph (b), a tax is imposed on sports betting net revenue received equal to ten percent on wagers placed online through a website or mobile application, as allowed under section 299L.40.\nnew text end\n\nnew text begin\n(b) Any wager placed on Indian Lands is not subject to state taxation. For purposes of this chapter, a wager is placed at the physical location of the individual placing the wager.\nnew text end\n"
+    }
+  ]
+}
