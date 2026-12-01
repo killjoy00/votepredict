@@ -38,14 +38,10 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
 
   return (
     <main className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/dashboard" className={styles.brandLink}><span className={styles.brandMark}>VP</span><span>VotePredict</span></Link>
-        <nav className={styles.topLinks} aria-label="Workspace navigation">
-          <Link href="/dashboard/gambling">Gambling intelligence</Link>
-          <Link href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
-          <Link href="/dashboard/legislators">All legislators</Link>
-        </nav>
-      </header>
+      <nav className={styles.topLinks} aria-label="Gambling profile navigation">
+        <Link prefetch={false} href="/dashboard/gambling">Gambling intelligence</Link>
+        <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
+      </nav>
 
       <section className={styles.hero}>
         <div>
