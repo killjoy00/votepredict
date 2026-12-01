@@ -47,3 +47,17 @@ test('projection uses only exact unique LRL identifiers and excludes projected/f
  assert.equal(projectedHistory('1',ids,members).legislatorId,undefined);
  assert.equal(projectedHistory('12',[...ids,{external_key:'lrl:12',legislator_id:'b'}],members).votes,0);
 });
+
+test('gambling pages use the shared app header and disable expensive navigation prefetch',()=>{
+ const page=readFileSync('src/app/dashboard/gambling/page.tsx','utf8');
+ const profile=readFileSync('src/app/dashboard/legislators/[legislatorId]/gambling/page.tsx','utf8');
+ const layout=readFileSync('src/app/dashboard/layout.tsx','utf8');
+ assert.match(layout,/<DashboardNavigation\s*\/>/);
+ for(const source of [page,profile]){
+  assert.doesNotMatch(source,/styles\.brand(?:Link|Mark)?\b/);
+  for(const link of source.match(/<Link\b[^>]*>/g)??[])assert.match(link,/prefetch=\{false\}/);
+ }
+ assert.match(page,/tabIndex=\{0\} role="region" aria-label="Scrollable research table"/);
+ assert.match(page,/Inspect version/);
+ assert.match(readFileSync('src/app/dashboard/gambling/workspace.module.css','utf8'),/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+});

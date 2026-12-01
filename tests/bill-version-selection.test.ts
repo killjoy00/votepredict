@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { comparisonHref, selectPair, direction, safeSource, validId, type VersionMeta } from '../src/bills/compare-selection';
 const v=(n:number,day:string|null,hash:string|null='h'+n,has_text=true):VersionMeta=>({id:'00000000-0000-0000-0000-'+String(n).padStart(12,'0'),version_key:'v'+n,published_on:day,text_url:null,source_url:null,text_hash:hash,has_text,chars:100});
 test('explicit pair must belong to the selected bill and contain text',()=>{
@@ -25,4 +26,13 @@ test('stable share link uses stored UUIDs; source links disallow executable mark
   assert.equal(safeSource('javascript:alert(1)'),undefined);
   assert.equal(safeSource('https://www.revisor.mn.gov/bills/'), 'https://www.revisor.mn.gov/bills/');
   assert.equal(validId(a.id),true);
+});
+
+test('bill comparison uses shared dashboard header and avoids eager server data prefetch',()=>{
+  const page=readFileSync('src/app/dashboard/bills/compare/page.tsx','utf8');
+  const layout=readFileSync('src/app/dashboard/layout.tsx','utf8');
+  assert.match(layout,/<DashboardNavigation\s*\/>/);
+  assert.doesNotMatch(page,/styles\.(?:nav|brand)\b/);
+  for(const link of page.match(/<Link\b[^>]*>/g)??[]) assert.match(link,/prefetch=\{false\}/);
+  assert.match(page,/tabIndex=\{0\} role="region" aria-label="Bill search results"/);
 });
