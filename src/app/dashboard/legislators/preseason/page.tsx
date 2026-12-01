@@ -18,6 +18,7 @@ export default async function PreseasonPage({searchParams}:{searchParams:Promise
         <span className={styles.kicker}>2027–28 planning preview · not active roster</span>
         <h1>Meet the projected legislature.</h1>
         <p>All 201 seats in the pinned preseason roster, observed {PREVIEW_DATE} for the {PREVIEW_TARGET} term checkpoint. This is an election/LRL planning projection, not proof of certification, oath or eligibility to serve.</p>
+        <p><Link href="/dashboard/legislators/preseason/education-review">Review exact retained education questionnaires →</Link></p>
         <div className={preview.metrics}>
           <div><span>Projected seats</span><strong>201</strong><small>134 House · 67 Senate</small></div>
           <div><span>Not on prior 2025–26 roster</span><strong>51</strong><small>Incoming research cohort</small></div>
