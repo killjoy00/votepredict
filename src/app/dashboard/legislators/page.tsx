@@ -12,18 +12,7 @@ export default async function LegislatorsPage({searchParams}:{searchParams:Promi
   const {rows:members}=await pool.query<DirectoryMembership>(DIRECTORY_SQL);
   return (
     <main className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/dashboard" className={styles.brandLink}>
-          <span className={styles.brandMark}>VP</span>
-          <span>VotePredict</span>
-        </Link>
-        <nav className={styles.topLinks} aria-label="Workspace navigation">
-          <Link href="/dashboard" className={styles.backLink}>Forecast desk</Link>
-          <Link href="/dashboard/forecasts" className={styles.backLink}>Forecast history</Link>
-          <Link href="/dashboard/legislators/preseason" className={styles.backLink}>2027 preseason preview</Link>
-          <Link href="/dashboard/legislators/compare" className={styles.backLink}>Compare legislators</Link>
-        </nav>
-      </header>
+      
       <section className={styles.directoryHeading}>
         <span className={styles.kicker}>Legislator intelligence</span>
         <h1>Know the chamber.</h1>

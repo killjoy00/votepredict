@@ -28,7 +28,7 @@ export default async function ComparePage({searchParams}:{searchParams:Promise<C
   const terms=comparisonTerms(rows),s=compareSummary(comparableScope(rows,f)),page=comparisonPage(filterSharedVotes(rows,f),f.page);
   const route='/dashboard/legislators/compare';
   return <main className={styles.shell}>
-    <nav className={styles.nav} aria-label="Workspace navigation"><Link href="/dashboard/legislators">← Legislator directory</Link><Link href="/dashboard">Forecast desk</Link></nav>
+    <nav className={styles.nav} aria-label="Workspace navigation"><Link href="/dashboard/legislators">← Legislator directory</Link></nav>
     <header className={styles.hero}><span className={styles.kicker}>Legislator intelligence · comparison</span><h1>Compare legislators</h1>
       <p>Compare two people only where both have a stored choice on the same exact roll-call event. This is a descriptive voting comparison, not an ideological distance or forecasting score.</p>
     </header>

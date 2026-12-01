@@ -397,13 +397,12 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
   return (
     <main className="workspace-shell">
       <header className="workspace-header">
-        <a className="brand" href="/dashboard" aria-label="VotePredict home">
-          <span className="brand-mark" aria-hidden="true">VP</span>
+        <div className="brand">
           <span>
-            <strong>VotePredict</strong>
-            <small>Private forecast desk</small>
+            <strong>Current / floor forecast</strong>
+            <small>Private forecast workspace</small>
           </span>
-        </a>
+        </div>
         <div className="workspace-meta">
           <span className="session-chip">{session?.name ?? 'Minnesota'}</span>
           <span className="owner-chip" title={ownerEmail}>{ownerEmail}</span>

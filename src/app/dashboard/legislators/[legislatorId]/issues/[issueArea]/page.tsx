@@ -57,7 +57,7 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
         <nav className={styles.topLinks} aria-label="Workspace navigation">
           <Link href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
           <Link href="/dashboard/legislators">All legislators</Link>
-          <Link href="/dashboard">Forecast desk</Link>
+          
         </nav>
       </header>
 

@@ -83,7 +83,7 @@ export function IntroductionForecastWorkspace() {
   return (
     <main className="intro-shell">
       <header className="intro-header">
-        <a href="/dashboard">← Forecast desk</a>
+        <a href="/dashboard/forecasts/new">← Current / floor forecast</a>
         <span className="kicker">Validated introduction model · v4</span>
         <h1>Will it pass its originating chamber?</h1>
         <p>Probability measured at introduction, before later legislative activity can leak into the forecast.</p>
