@@ -39,8 +39,8 @@ test('disposable PostgreSQL: cross-session discovery, exact version membership, 
   try{
     await pool.query("INSERT INTO jurisdictions(id,slug,name,country_code) VALUES($1,$2,'Test comparison jurisdiction','US')",[jurisdiction,slug]);
     await pool.query("INSERT INTO legislative_sessions(id,jurisdiction_id,slug,name,starts_on,is_current) VALUES($1,$3,$4,'Older fixture','2021-01-01',false),($2,$3,$5,'Newer fixture','2025-01-01',false)",[session,otherSession,jurisdiction,slug+'-old',slug+'-new']);
-    await pool.query("INSERT INTO bills(id,session_id,identifier,title) VALUES($1,$3,'HF778','Compare '+$5),($2,$4,'HF778','Compare '+$5)",[bill,otherBill,session,otherSession,slug]);
-    await pool.query("INSERT INTO bill_versions(id,bill_id,version_key,published_at,raw_text,text_url) VALUES($1,$5,'intro','2021-01-01',$7,'https://example.org/intro'),($2,$5,'engrossment','2021-02-01',$8,'https://example.org/engrossment'),($3,$5,'missing',NULL,'   ',NULL),($4,$6,'foreign','2025-01-01','Different bill',NULL)",[v1,v2,missing,foreign,bill,otherBill,old,current]);
+    await pool.query("INSERT INTO bills(id,session_id,identifier,title) VALUES($1,$3,'HF778','Compare '||$5),($2,$4,'HF778','Compare '||$5)",[bill,otherBill,session,otherSession,slug]);
+    await pool.query("INSERT INTO bill_versions(id,bill_id,version_key,published_at,raw_text,text_url) VALUES($1,$5,'intro','2021-01-01',$7,'https://example.org/intro'),($2,$5,'engrossment','2021-02-01',$8,'https://example.org/engrossment'),($3,$5,'missing',NULL,E' \n\t ',NULL),($4,$6,'foreign','2025-01-01','Different bill',NULL)",[v1,v2,missing,foreign,bill,otherBill,old,current]);
     const found=await loadComparisonWorkspace({q:slug},pool);
     assert.equal(found.matches.length,2);
     const scoped=await loadComparisonWorkspace({q:'HF 778',session:slug+'-old'},pool);
