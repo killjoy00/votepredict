@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "2027-preseason-education-original-readback-v1",
+  "session": "2027-2028",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "runId": "46446775696:1",
+  "batch": "education-1",
+  "checkedAtChicago": "2026-11-30 09:32:37",
+  "ledgerDigests": [
+    {
+      "state": "started",
+      "sha256": "3a525963de8f81f98ca2f78615924119e4c8a9a1df903fcb431759f29903cd41"
+    },
+    {
+      "state": "completed",
+      "sha256": "feb507c2805c19e272b2b52b3d806c14d44d6ee6913f6f7de99e951393abcd77"
+    }
+  ],
+  "sourceInventoryGitBlob": "39dbe2d58ee460020642d91dbb4b7cdf86ea6d74",
+  "records": [
+    {
+      "lrlId": "15393",
+      "seat": "house:14B",
+      "memberName": "Zachary Dorholt",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/14B-Zachary-Dorholt.pdf",
+      "observedAt": "2026-11-30T15:13:59.370Z",
+      "receiptSha256": "4c5f7e9054fcb55f12dd1b43053f93bf5ef6fdcfb16eff33839d2894f302fea9",
+      "sourceBodySha256": "062a02530238af8ce9ed92f12af98c5d257c3533c51b967f17a94c423e5f6296",
+      "sourceBodyBytes": 99555,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15524",
+      "seat": "house:55B",
+      "memberName": "Hunter Cantrell",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/55B-Hunter-Cantrell.pdf",
+      "observedAt": "2026-11-30T15:13:59.549Z",
+      "receiptSha256": "61383403de207a33812e7325ff451ff7c59bd9ba403e7a510d395d111ff6e47d",
+      "sourceBodySha256": "998a26793747bde5c1cdffb53e449e64de6a95df5ac4bedef31f8c69fb9d42f2",
+      "sourceBodyBytes": 106108,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15656",
+      "seat": "house:3B",
+      "memberName": "Aaron Schweiger",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/03B-Aaron-Schweiger.pdf",
+      "observedAt": "2026-11-30T15:13:59.614Z",
+      "receiptSha256": "075ae637b070011d0185e7cfa7061634d1f90242805aff39953e62d37909274f",
+      "sourceBodySha256": "1ece2a1e4906a7ec1e2e1518e5d078c869ef6707956d381121ea001e9f6c0a89",
+      "sourceBodyBytes": 101187,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15657",
+      "seat": "house:4A",
+      "memberName": "Erika Yoney",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/04A-Erika-Yoney.pdf",
+      "observedAt": "2026-11-30T15:13:59.710Z",
+      "receiptSha256": "62a8198124f6d375d55da76556545c278b1c7b235c88db6ae642f4a9c2fb4857",
+      "sourceBodySha256": "87287def0231e191b93284ede9a1bb1e5e2fe6f31332437cf1da8e9fb3991c35",
+      "sourceBodyBytes": 105477,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15660",
+      "seat": "house:11A",
+      "memberName": "Chris Swanson",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/11A-House-Chris-Swanson.pdf",
+      "observedAt": "2026-11-30T15:13:59.779Z",
+      "receiptSha256": "b7aef236d4e6edaf3e5214dd459b6a539b705129b9ba849f099ae9d3e7b88432",
+      "sourceBodySha256": "cd2b6633ad4aa7fe7d94b6291ae00c13742848a7e50980a9f7c1a9e9c97e07db",
+      "sourceBodyBytes": 101964,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15663",
+      "seat": "house:14A",
+      "memberName": "Abdi Daisane",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/14A-Abdi-Daisane.pdf",
+      "observedAt": "2026-11-30T15:13:59.876Z",
+      "receiptSha256": "a68b1cf63c8cab3b659aed194284d081fc359ab336ab423ba2076078d24401c3",
+      "sourceBodySha256": "9874a0b2f2a5c6cec69559dbbbba6f5fb0c7c2dbc383d339f830084510a758bf",
+      "sourceBodyBytes": 102279,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15666",
+      "seat": "house:18A",
+      "memberName": "Leah Hanson",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/18A-Leah-Hanson.pdf",
+      "observedAt": "2026-11-30T15:14:00.083Z",
+      "receiptSha256": "85261b6339a3bac9ee5475683de8990cca9c117f9ae7ef50df2c74bdc6ac209a",
+      "sourceBodySha256": "322bdaf1791202277012f06ed44c3ef7bc8255c9ba9950401ed8628da2e81ad0",
+      "sourceBodyBytes": 98497,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15670",
+      "seat": "house:26A",
+      "memberName": "Dan Wilson",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/26A-Dan-Wilson.pdf",
+      "observedAt": "2026-11-30T15:14:00.147Z",
+      "receiptSha256": "5356fdf606a8206d20d6a55c5c7b8727722a264f5b0cf9081e77f77424a3a6f9",
+      "sourceBodySha256": "2ed1d9087771fabbdf89ccb6ecd487ddd1f7952a26ce1522e023158c7807633a",
+      "sourceBodyBytes": 99890,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15673",
+      "seat": "house:34A",
+      "memberName": "Jason Heaser",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/34A-Jason-Heaser.pdf",
+      "observedAt": "2026-11-30T15:14:00.249Z",
+      "receiptSha256": "c6371ed792d9c49cf9b6cd919d15f8093d80f1ff5a7d7e4411397b2a858432c5",
+      "sourceBodySha256": "946423f9cc1472be6bdaa231388e7b3d7401cd3b2ad5235f4a3517b17777b702",
+      "sourceBodyBytes": 103154,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15674",
+      "seat": "house:36A",
+      "memberName": "Jim DeMay",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/36A-Jim-DeMay.pdf",
+      "observedAt": "2026-11-30T15:14:00.349Z",
+      "receiptSha256": "0ac0d067433924068827514d5bb66d7bd28c4f90e2627ae40b5ef96bf1abbe42",
+      "sourceBodySha256": "b5aa5f190ef78fa39e257d1e71014cb5f5aaa5dbe08841ae450d3312aea6c113",
+      "sourceBodyBytes": 102857,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15676",
+      "seat": "house:39A",
+      "memberName": "Aaron Klemz",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/39A-Aaron-Klemz.pdf",
+      "observedAt": "2026-11-30T15:14:00.456Z",
+      "receiptSha256": "eb6ac3a048b5918d2f958162fabee59ae0c78cf887ff35b1948d84cadcb429ae",
+      "sourceBodySha256": "bff3b931060c1600b8504def0f1730694b877b56f0659123379addd780ef8958",
+      "sourceBodyBytes": 104328,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15677",
+      "seat": "house:39B",
+      "memberName": "Amáda Márquez Simula",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/39B-Amada-Marquez-Simula.pdf",
+      "observedAt": "2026-11-30T15:14:00.552Z",
+      "receiptSha256": "b32c76b85e4e4ed03ff3c65d258b0f5e6e0c32aca2b7946ecd932ef707f6a157",
+      "sourceBodySha256": "afea301c482b64142b47c1b16e9bb633e7aebdacdebd3387b8aa3867e8b7eee9",
+      "sourceBodyBytes": 104849,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15678",
+      "seat": "house:40A",
+      "memberName": "Aisha Elmquist",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/40A-Aisha-Elmquist.pdf",
+      "observedAt": "2026-11-30T15:14:00.621Z",
+      "receiptSha256": "0c3b663cfc2575a6bd583dec9914a6fc358052cbfce1b7259c8b34e3b04e6e2a",
+      "sourceBodySha256": "e5d9dc45445b1541fd59be272134fc47bacd1ed2c15f707c0fe194cec59e3af8",
+      "sourceBodyBytes": 103346,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15679",
+      "seat": "house:41A",
+      "memberName": "Cole Birkeland",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/41A-Cole-Birkeland.pdf",
+      "observedAt": "2026-11-30T15:14:00.690Z",
+      "receiptSha256": "e22f6a12ee3af4eea42c888a883752774a7263d8e4454dd6496dd955f945aa76",
+      "sourceBodySha256": "97c668170861f397c06c366aec68544b1eebed03d6b24f59b879aefecfa2692d",
+      "sourceBodyBytes": 112122,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15680",
+      "seat": "house:41B",
+      "memberName": "Jen Fox",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/41B-Jen-Fox.pdf",
+      "observedAt": "2026-11-30T15:14:00.890Z",
+      "receiptSha256": "9e4fe1586d0e0d0e9bbd3a041cf4e7db40536d30948aca690ea435621032f7e9",
+      "sourceBodySha256": "905bf94629750906b7953a8974d2186313a5a270579d0098feacec3080400b5b",
+      "sourceBodyBytes": 98022,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    },
+    {
+      "lrlId": "15681",
+      "seat": "house:43A",
+      "memberName": "Kyrstin Schuette",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/09/43A-Kyrstin-Schuette.pdf",
+      "observedAt": "2026-11-30T15:14:00.987Z",
+      "receiptSha256": "77172ef413a7b1a5d8a98310087f84429bd19f8616ad6279278e3a7d2dad9c87",
+      "sourceBodySha256": "371b42cd0598ce1249e6747f46ce7ed5777695c0e6d89929e1e119e1dc8a8858",
+      "sourceBodyBytes": 76785,
+      "originalType": "application/pdf",
+      "originalHashVerified": true,
+      "receiptHashVerified": true,
+      "firstPageIdentityVerifiedByArchive": true,
+      "semanticReviewStatus": "awaiting_rendered_exact_original_review",
+      "newObservations": 0
+    }
+  ],
+  "nextBatch": "education-2",
+  "nextTargets": [
+    {
+      "lrlId": "15682",
+      "seat": "house:43B",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/09/43B-Jess-Lewis.pdf"
+    },
+    {
+      "lrlId": "15683",
+      "seat": "house:52A",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/52A-Christos-Jensen.pdf"
+    },
+    {
+      "lrlId": "15685",
+      "seat": "house:57B",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/57B-Brian-Cohn.pdf"
+    },
+    {
+      "lrlId": "15686",
+      "seat": "house:65B",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/65B-Sebastian-Ellefson.pdf"
+    },
+    {
+      "lrlId": "15691",
+      "seat": "senate:32",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/32-Chris-Ford-2.pdf"
+    },
+    {
+      "lrlId": "15692",
+      "seat": "senate:35",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/35-Angela-Nelson.pdf"
+    },
+    {
+      "lrlId": "15693",
+      "seat": "senate:37",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/37-Kristy-Janigo.pdf"
+    },
+    {
+      "lrlId": "15694",
+      "seat": "senate:44",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/44-Sam-Rosemark.pdf"
+    },
+    {
+      "lrlId": "15695",
+      "seat": "senate:49",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/49-Krish-Subrahmanian.pdf"
+    },
+    {
+      "lrlId": "15696",
+      "seat": "senate:50",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/50-Karla-Hult.pdf"
+    },
+    {
+      "lrlId": "15697",
+      "seat": "senate:51",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/51-Simon-Trautmann-Cordova.pdf"
+    },
+    {
+      "lrlId": "15698",
+      "seat": "senate:53",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/53-Paul-Cumings.pdf"
+    },
+    {
+      "lrlId": "15699",
+      "seat": "senate:58",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/58-Mark-Legvold.pdf"
+    },
+    {
+      "lrlId": "15700",
+      "seat": "senate:65",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/65-Robyn-Gulley.pdf"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/54-Rick-Olson.pdf"
+    },
+    {
+      "lrlId": "15702",
+      "seat": "senate:24",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/24-Simon-Glaser.pdf"
+    }
+  ],
+  "reviewOnly": true,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

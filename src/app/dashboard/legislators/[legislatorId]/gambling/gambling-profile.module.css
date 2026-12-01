@@ -101,3 +101,9 @@
   .voteRow { grid-template-columns: 42px minmax(0, 1fr); }
   .voteRow > a { grid-column: 2; }
 }
+
+/* Shared dashboard layout owns the app header. Keep only local research links. */
+.topLinks { justify-content: flex-start; margin-bottom: 16px; }
+.topLinks a { font-size: 13px; min-height: 36px; display: inline-flex; align-items: center; }
+.topLinks a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media(max-width: 640px) { .topLinks a { min-height: 44px; } }

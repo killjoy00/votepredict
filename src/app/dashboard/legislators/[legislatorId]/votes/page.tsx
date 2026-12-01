@@ -61,7 +61,7 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
         <Link href={profilePath}>← Legislator profile</Link>
         <Link href={profilePath + '/committee-votes'}>Committee voting record</Link>
         <Link href="/dashboard/legislators">All legislators</Link>
-        <Link href="/dashboard">Forecast desk</Link>
+        
       </nav>
       <header className={styles.hero}>
         <span className={styles.kicker}>Legislator intelligence · voting record</span>
