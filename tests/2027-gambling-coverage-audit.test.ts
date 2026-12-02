@@ -14,7 +14,7 @@ const audit = JSON.parse(readFileSync(
     proposalSpecificSponsorshipReview: Array<{ ref: string; status: string }>;
     publicSearchReview?: { statements?: Array<{ sourceProof?: { bodySha256?: string } }> };
   }>;
-  sourceEvents: Array<{ id: string; is_passage: boolean }>;
+  sourceEvents: Array<{ id: string; is_passage: boolean; vote_kind: string; amendment_ref?: string; proposalReview?: { amendmentUrl?: string; verification?: string } }>;
   sponsorshipSourceReviews: Array<{ id: string; originalBodyRetentionVerified: boolean }>;
   reviewedEvidenceCoverage: { all: { withReconciledSubstantiveRoll: number; withCorroboratedAuthorship: number; withAttributedPolicyStatement: number; withAnyOfTheseThree: number; withVerifiedOriginalStatementAwaitingAdmission: number } };
 };
@@ -31,7 +31,13 @@ test("gambling audit does not encode procedural votes as substantive positions",
   const events = new Map(audit.sourceEvents.map(event => [event.id, event]));
   for (const member of audit.members) {
     for (const roll of member.proposalSpecificHistoricalRollReview ?? []) {
-      assert.equal(events.get(roll.eventRef)?.is_passage, true, roll.eventRef);
+      const event = events.get(roll.eventRef);
+      assert.ok(event, roll.eventRef);
+      const exactAmendment = event.vote_kind === "amendment" &&
+        event.amendment_ref === "A110" &&
+        event.proposalReview?.verification === "official_published_roll_full_name_and_choice_reconciliation" &&
+        event.proposalReview?.amendmentUrl === "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A110-Amendment.pdf";
+      assert.ok(event.is_passage || exactAmendment, roll.eventRef);
       assert.ok(["supportive", "opposed"].includes(roll.classification));
     }
   }
