@@ -19,7 +19,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && github.head_ref == 'research/1693-returning-registration-probe' && 'votepredict-1693-returning-keyless-diagnostic' || 'votepredict-2027-current-cfb-finance' }}
+  group: votepredict-2027-current-cfb-finance
   cancel-in-progress: false
 jobs:
   verify:
@@ -68,23 +68,6 @@ jobs:
       - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
       - run: node --import tsx --test tests/2027-current-cfb-finance.test.ts
       - run: node --import tsx scripts/run-2027-current-cfb-finance.ts --probe
-  returning-registration-diagnostic:
-    if: github.repository == 'killjoy00/votepredict' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/1693-returning-registration-probe' && github.run_attempt == 1
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci --no-fund --no-audit
-      - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
-      - run: node --import tsx scripts/probe-1693-returning-registration.mjs
   archive:
     needs: verify
     if: >-
