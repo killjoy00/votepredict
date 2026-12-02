@@ -39,8 +39,8 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
       <form action={COMPARE_ROUTE} method="get" className={styles.form}>
         <input type="hidden" name="bill" value={bill.id}/>
         {data.q?<input type="hidden" name="q" value={data.q}/>:null}{data.session?<input type="hidden" name="session" value={data.session}/>:null}
-        <label>Earlier / from<select name="from" required defaultValue={left?.id??''}><option value="">Select a version</option>{versions.map(v=><option key={v.id} value={v.id} disabled={!v.has_text}>{versionName(v)} · {v.published_on??'Date unknown'}{v.has_text?'':' · Text missing'}</option>)}</select></label>
-        <label>Later / to<select name="to" required defaultValue={right?.id??''}><option value="">Select a different version</option>{versions.map(v=><option key={v.id} value={v.id} disabled={!v.has_text}>{versionName(v)} · {v.published_on??'Date unknown'}{v.has_text?'':' · Text missing'}</option>)}</select></label>
+        <label>From version<select name="from" required defaultValue={left?.id??''}><option value="">Select a version</option>{versions.map(v=><option key={v.id} value={v.id} disabled={!v.has_text}>{versionName(v)} · {v.published_on??'Date unknown'}{v.has_text?'':' · Text missing'}</option>)}</select></label>
+        <label>To version<select name="to" required defaultValue={right?.id??''}><option value="">Select a different version</option>{versions.map(v=><option key={v.id} value={v.id} disabled={!v.has_text}>{versionName(v)} · {v.published_on??'Date unknown'}{v.has_text?'':' · Text missing'}</option>)}</select></label>
         <button type="submit" disabled={available.length<2}>Compare versions</button>
       </form>
       <details className={styles.inventory} open={!comparison}><summary>All stored version records ({versions.length})</summary>{versions.length===0?<p>No versions listed.</p>:versions.map(v=><article key={v.id} className={styles.versionRow}><div><strong>{versionName(v)}</strong><small>{v.published_on??'Date unknown'} · {v.has_text?v.chars.toLocaleString('en-US')+' characters':'Missing text'}{v.text_hash?' · hash '+v.text_hash.slice(0,12):''}</small></div><VersionSource version={v}/></article>)}</details>
@@ -48,7 +48,7 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
     </section>:null}
     {bill&&left&&right&&comparison&&originals?<section className={styles.comparison} aria-label="Version comparison">
       <div className={styles.panel}><div className={styles.sectionHeader}><div><span className={styles.kicker}>3. Review changes</span><h2>{direction(left,right)}</h2></div><Link prefetch={false} className={styles.secondary} href={comparisonHref(bill.id,right.id,left.id,data.q,data.session)}>⇄ Reverse direction</Link></div>
-        <div className={styles.editions}>{[left,right].map((v,i)=><article key={v.id}><span className={styles.kicker}>{i===0?'Earlier / from':'Later / to'}</span><strong>{versionName(v)}</strong><small>{v.published_on??'Publication date unknown'}</small><VersionSource version={v}/></article>)}</div>
+        <div className={styles.editions}>{[left,right].map((v,i)=><article key={v.id}><span className={styles.kicker}>{i===0?'From version':'To version'}</span><strong>{versionName(v)}</strong><small>{v.published_on??'Publication date unknown'}</small><VersionSource version={v}/></article>)}</div>
         {left.text_hash&&left.text_hash===right.text_hash?<p className={styles.note}>Both versions have identical recorded text.</p>:null}
       </div>
       <ComparisonViewer key={left.id+':'+right.id} comparison={comparison} originals={originals} shareHref={comparisonHref(bill.id,left.id,right.id)}/>

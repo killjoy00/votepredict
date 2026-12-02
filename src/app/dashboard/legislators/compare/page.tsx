@@ -29,15 +29,15 @@ export default async function ComparePage({searchParams}:{searchParams:Promise<C
   const route='/dashboard/legislators/compare';
   return <main className={styles.shell}>
     <nav className={styles.nav} aria-label="Workspace navigation"><Link href="/dashboard/legislators">← Legislator directory</Link></nav>
-    <header className={styles.hero}><span className={styles.kicker}>Legislator intelligence · comparison</span><h1>Compare legislators</h1>
-      <p>Compare two people only where both have a stored choice on the same exact roll-call event. This is a descriptive voting comparison, not an ideological distance or forecasting score.</p>
+    <header className={styles.hero}><span className={styles.kicker}>Voting comparison</span><h1>Compare legislators</h1>
+      <p>Compare two legislators on roll calls where both have a recorded vote.</p>
     </header>
     <section className={styles.panel}>
-      <h2>Choose two legislators and a vote scope</h2>
+      <h2>Choose legislators and vote type</h2>
       <form method="get" action={route} className={styles.filters}>
         <label>First legislator<select name="left" defaultValue={left?.id??''} required><option value="">Select a legislator</option>{people.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
         <label>Second legislator<select name="right" defaultValue={right?.id??''} required><option value="">Select a different legislator</option>{people.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
-        <label>Vote scope<select name="scope" defaultValue={f.scope}><option value="noncommittee">Non-committee roll calls</option><option value="passage">Passage events only</option><option value="committee">Accepted committee events only</option><option value="all">All accepted events</option></select></label>
+        <label>Vote scope<select name="scope" defaultValue={f.scope}><option value="noncommittee">Non-committee roll calls</option><option value="passage">Passage events only</option><option value="committee">Verified committee votes only</option><option value="all">All verified roll calls</option></select></label>
         <label>Shared session and chamber<select name="term" defaultValue={f.term}><option value="all">All shared terms</option>{terms.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
         <label>Show choices<select name="result" defaultValue={f.result}><option value="all">All shared records</option><option value="agree">Agreed</option><option value="differ">Differed</option><option value="unknown">Other / conflicting</option></select></label>
         <label>Search bill or motion<input name="q" type="search" defaultValue={f.q} maxLength={160}/></label>
@@ -46,18 +46,18 @@ export default async function ComparePage({searchParams}:{searchParams:Promise<C
       {duplicate?<p>Choose two different legislators.</p>:null}
     </section>
     {left&&right?<><section className={styles.panel}>
-      <span className={styles.kicker}>Matched event comparison</span><h2>{left.name} vs. {right.name}</h2>
+      <span className={styles.kicker}>Voting comparison</span><h2>{left.name} vs. {right.name}</h2>
       <div className={styles.nav}><Link href={'/dashboard/legislators/'+left.id}>Open {left.name}’s profile</Link><Link href={'/dashboard/legislators/'+right.id}>Open {right.name}’s profile</Link></div>
       <div className={styles.metrics}>
-        <div><span>Shared accepted events</span><strong>{s.shared}</strong><small>{s.n} with two unambiguous binary choices</small></div>
-        <div><span>Agreement on matched votes</span><strong>{percent(s.agreement)}</strong><small>{s.agree} of {s.n} comparable</small></div>
-        <div><span>Different binary choices</span><strong>{s.differ}</strong><small>{s.unknown} other or conflicting shared records excluded</small></div>
-        <div><span>Yes choices on the same votes</span><strong>{s.leftYes} / {s.rightYes}</strong><small>{left.name} / {right.name}; same denominator {s.n}</small></div>
+        <div><span>Shared roll calls</span><strong>{s.shared}</strong><small>{s.n} with two unambiguous binary choices</small></div>
+        <div><span>Agreement</span><strong>{percent(s.agreement)}</strong><small>{s.agree} of {s.n} comparable</small></div>
+        <div><span>Different Yes/No votes</span><strong>{s.differ}</strong><small>{s.unknown} other or conflicting shared records excluded</small></div>
+        <div><span>Yes votes</span><strong>{s.leftYes} / {s.rightYes}</strong><small>{left.name} / {right.name}; same denominator {s.n}</small></div>
       </div>
-      <p className={styles.note}>Summary reflects the selected session/chamber and vote scope, before the result and text filters. Shared events do not include missing ballots, unmatched sessions or raw committee observations. Small denominators and procedural motions limit interpretation; same votes do not necessarily establish shared policy positions.</p>
+      <p className={styles.note}>Totals use the selected term and vote type, before search filters. Similar votes, especially procedural votes, do not establish shared policy positions.</p>
     </section>
     <section className={styles.panel}><h2>Shared voting record</h2>
-      <p className={styles.count}>{page.total?'Showing '+(page.offset+1)+'–'+(page.offset+page.rows.length)+' of '+page.total+' shared records':'No shared records match. The people may have served in different chambers or periods, or records may be missing.'}</p>
+      <p className={styles.count}>{page.total?'Showing '+(page.offset+1)+'–'+(page.offset+page.rows.length)+' of '+page.total+' shared records':'No shared votes match. Check whether both served in the same chamber and term.'}</p>
       <div className={styles.records}>{page.rows.map(r=>{
         const source=publicSourceUrl(r.source_url),result=compareResult(r);
         return <article className={styles.record} key={r.event_id}>

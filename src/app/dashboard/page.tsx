@@ -62,7 +62,7 @@ export default async function DashboardPage() {
 
         <section className={styles.panel} aria-labelledby="preseason-heading">
           <div className={styles.panelHeading}><div><p className={styles.eyebrow}>2027–28 planning</p><h2 id="preseason-heading">2027 legislator profiles</h2></div><Link prefetch={false} href={routes.preseason}>View profiles →</Link></div>
-          <p className={styles.note}>Projection as of {formatRecordDate(PREVIEW_DATE, true)} for {formatRecordDate(PREVIEW_TARGET, true)}. Members are not yet seated.</p>
+          <p className={styles.note}>Projection as of {formatRecordDate(PREVIEW_DATE, true)} for {formatRecordDate(PREVIEW_TARGET, true)}. Not an official seating count.</p>
           {projected && projectionComposition ? <>
             <div className={styles.projectedStats}><div><strong>{projected.length}</strong><span>Projected seats</span></div><div><strong>{projected.filter(isIncoming).length}</strong><span>Incoming members</span></div></div>
             <div className={styles.chambers}>{projectionComposition.map(chamber => <article className={styles.chamber} key={chamber.slug}><div className={styles.chamberTitle}><Link prefetch={false} href={routes.preseason + '?chamber=' + chamber.slug}>{chamber.name} projection →</Link><strong>{chamber.total}</strong></div><dl className={styles.parties}>{chamber.parties.map(p => <div key={p.party}><dt>{p.party}</dt><dd>{p.count}</dd></div>)}</dl></article>)}</div>
