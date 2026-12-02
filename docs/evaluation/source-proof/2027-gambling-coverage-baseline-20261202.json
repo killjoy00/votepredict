@@ -1290,6 +1290,24 @@
           "authorDateNote": "Official author-added action date",
           "identity": "Official own-chamber author name matched to historical 2025–2026 membership and exact LRL identity on frozen projected roster; no current-chamber surname inference",
           "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A56",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-13",
+          "authorDateNote": "Official author-added action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A59",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-13",
+          "authorDateNote": "Official author-added action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
         }
       ]
     },
@@ -2568,6 +2586,24 @@
           "authorDateNote": "Initial author list, introduction action date",
           "identity": "Official own-chamber author name matched to historical 2025–2026 membership and exact LRL identity on frozen projected roster; no current-chamber surname inference",
           "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A56",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-10",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A58",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-17",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
         }
       ]
     },
@@ -2786,7 +2822,26 @@
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A56",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-13",
+          "authorDateNote": "Official author-added action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A58",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-17",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15658",
@@ -3009,7 +3064,17 @@
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A56",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-10",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15594",
@@ -3588,6 +3653,24 @@
           "authorAddedOn": "2026-03-09",
           "authorDateNote": "Initial author list, introduction action date",
           "identity": "Official own-chamber author name matched to historical 2025–2026 membership and exact LRL identity on frozen projected roster; no current-chamber surname inference",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A56",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-10",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A59",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-10",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
           "status": "official_author_list_checked_original_retention_pending"
         }
       ]
@@ -7596,7 +7679,35 @@
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A56",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-10",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A57",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-10",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A59",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-10",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15350",
@@ -8360,6 +8471,15 @@
           "authorDateNote": "Initial author list, introduction action date",
           "identity": "Official own-chamber author name matched to historical 2025–2026 membership and exact LRL identity on frozen projected roster; no current-chamber surname inference",
           "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A61",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2026-03-12",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
         }
       ]
     },
@@ -8451,7 +8571,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15483",
@@ -9517,7 +9644,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15496",
@@ -11027,6 +11161,24 @@
           "authorAddedOn": null,
           "authorDateNote": null,
           "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A56",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-10",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A57",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-10",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
           "status": "official_author_list_checked_original_retention_pending"
         }
       ]
@@ -12918,6 +13070,15 @@
           "authorDateNote": "Official author-added action date",
           "identity": "Official own-chamber author name matched to historical 2025–2026 membership and exact LRL identity on frozen projected roster; no current-chamber surname inference",
           "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A56",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-13",
+          "authorDateNote": "Official author-added action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
         }
       ]
     },
@@ -14303,7 +14464,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15381",
@@ -15511,7 +15679,17 @@
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A60",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-03-24",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15693",
@@ -15754,7 +15932,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15510",
@@ -16650,7 +16835,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "10403",
@@ -19221,7 +19413,33 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "historical_testimony_and_interview_leads_not_proposal_specific",
+        "sourceLeads": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/committees/minutes/92003/88668",
+            "date": "2021-01-26",
+            "role": "Prairie Island Indian Community president",
+            "detail": "Official minutes identify her as gaming industry presenter; informational overview, no formal action; minutes do not record her words.",
+            "videoUrl": "https://www.house.mn.gov/hjvid/92/893199",
+            "status": "testimony content not transcribed/reviewed; original retention pending"
+          },
+          {
+            "sourceUrl": "https://tcbmag.com/some-but-not-all-minnesota-tribes-win-big-on-gaming-revenue/",
+            "role": "Prairie Island Indian Community tribal council vice president",
+            "detail": "Publisher interview attributes economic benefits of existing tribal gaming to Buck; no specific expansion, exclusivity or sports-betting policy statement. Date requires exact page verification.",
+            "status": "context only, not directional proposal evidence"
+          },
+          {
+            "sourceUrl": "https://www.buckforhouse.com/about",
+            "detail": "Candidate-owned biography corroborates past office; no directional inference."
+          }
+        ],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15621",
@@ -20070,7 +20288,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15515",
@@ -20381,7 +20606,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15517",
@@ -22814,6 +23046,15 @@
           "authorDateNote": null,
           "identity": "Existing exact member-linked archive lead corroborated by official author list",
           "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A61",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2026-03-12",
+          "authorDateNote": "Initial author list, introduction action date",
+          "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
+          "status": "official_author_list_checked_original_retention_pending"
         }
       ]
     },
@@ -24772,7 +25013,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15529",
@@ -25335,7 +25583,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15559",
@@ -26052,7 +26307,14 @@
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
       "proposalSpecificHistoricalRollReview": [],
-      "proposalSpecificSponsorshipReview": []
+      "proposalSpecificSponsorshipReview": [],
+      "returningIndividualSearchReview": {
+        "date": "2026-12-02",
+        "method": "Exact-name indexed search with Minnesota, gambling and sports betting; additional targeted House sources where relevant. Not an exhaustive primary source search.",
+        "status": "no_new_proposal_specific_attributed_position_found",
+        "sourceLeads": [],
+        "limitation": "No position inferred from search absence, office, affiliation, or unrelated policy."
+      }
     },
     {
       "lrlId": "15444",
@@ -28706,17 +28968,118 @@
       "originalBodyRetentionVerified": false,
       "qualification": "Official own-chamber author list and dated actions establish sponsorship of the named proposal only. Not a final vote, endorsement of each provision, current position, or proof of precise version at author joining date.",
       "officialOwnChamberAuthorCount": 10
+    },
+    {
+      "id": "A56",
+      "session": "2025-2026",
+      "identifier": "HF49",
+      "introducedOn": "2025-02-10",
+      "proposal": "Repeal taxes on all lawful gambling receipts",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/49/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "officialOwnChamberAuthorCount": 12,
+      "qualification": "Named author list and dated introduction/addition actions; historical sponsorship only, not a final vote or endorsement of every provision."
+    },
+    {
+      "id": "A57",
+      "session": "2025-2026",
+      "identifier": "HF172",
+      "introducedOn": "2025-02-10",
+      "proposal": "Reduce charitable gambling combined net receipts tax rates and adjust brackets",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/172/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "officialOwnChamberAuthorCount": 3,
+      "qualification": "Named author list and dated introduction/addition actions; historical sponsorship only, not a final vote or endorsement of every provision."
+    },
+    {
+      "id": "A58",
+      "session": "2025-2026",
+      "identifier": "HF797",
+      "introducedOn": "2025-02-17",
+      "proposal": "Reduce lawful gambling combined net receipts tax rates and expand brackets",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/797/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "officialOwnChamberAuthorCount": 2,
+      "qualification": "Named author list and dated introduction/addition actions; historical sponsorship only, not a final vote or endorsement of every provision."
+    },
+    {
+      "id": "A59",
+      "session": "2025-2026",
+      "identifier": "HF169",
+      "introducedOn": "2025-02-10",
+      "proposal": "Replace combined net receipts tax with flat rate on lawful gambling receipts",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/169/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "officialOwnChamberAuthorCount": 7,
+      "qualification": "Named author list and dated introduction/addition actions; historical sponsorship only, not a final vote or endorsement of every provision."
+    },
+    {
+      "id": "A60",
+      "session": "2025-2026",
+      "identifier": "HF2780",
+      "introducedOn": "2025-03-24",
+      "proposal": "Increase cap on certain lawful charitable gambling expenditures",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2780/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "officialOwnChamberAuthorCount": 1,
+      "qualification": "Named author list and dated introduction/addition actions; historical sponsorship only, not a final vote or endorsement of every provision."
+    },
+    {
+      "id": "A61",
+      "session": "2025-2026",
+      "identifier": "HF4273",
+      "introducedOn": "2026-03-12",
+      "proposal": "Permit lessor employees to participate in pull-tabs off duty",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4273/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "officialOwnChamberAuthorCount": 2,
+      "qualification": "Named author list and dated introduction/addition actions; historical sponsorship only, not a final vote or endorsement of every provision."
     }
   ],
   "sponsorshipReviewSummary": {
-    "billStatusPagesReviewed": 55,
+    "billStatusPagesReviewed": 61,
     "all": {
       "members": 201,
-      "withSponsorship": 68,
-      "memberBillPairs": 137,
+      "withSponsorship": 72,
+      "memberBillPairs": 155,
       "topics": {
-        "charitable": 45,
-        "tax_revenue_regulation": 58,
+        "charitable": 51,
+        "tax_revenue_regulation": 63,
         "sports": 24,
         "racing": 17,
         "online_emerging": 11,
@@ -28744,11 +29107,11 @@
     },
     "returning": {
       "members": 150,
-      "withSponsorship": 68,
-      "memberBillPairs": 137,
+      "withSponsorship": 72,
+      "memberBillPairs": 155,
       "topics": {
-        "charitable": 45,
-        "tax_revenue_regulation": 58,
+        "charitable": 51,
+        "tax_revenue_regulation": 63,
         "sports": 24,
         "racing": 17,
         "online_emerging": 11,
@@ -28760,11 +29123,11 @@
     },
     "house": {
       "members": 134,
-      "withSponsorship": 40,
-      "memberBillPairs": 58,
+      "withSponsorship": 43,
+      "memberBillPairs": 75,
       "topics": {
-        "charitable": 25,
-        "tax_revenue_regulation": 34,
+        "charitable": 30,
+        "tax_revenue_regulation": 38,
         "sports": 13,
         "racing": 12,
         "online_emerging": 6,
@@ -28776,11 +29139,11 @@
     },
     "senate": {
       "members": 67,
-      "withSponsorship": 28,
-      "memberBillPairs": 79,
+      "withSponsorship": 29,
+      "memberBillPairs": 80,
       "topics": {
-        "charitable": 20,
-        "tax_revenue_regulation": 24,
+        "charitable": 21,
+        "tax_revenue_regulation": 25,
         "sports": 11,
         "racing": 5,
         "online_emerging": 5,
@@ -28792,11 +29155,11 @@
     },
     "DFL": {
       "members": 116,
-      "withSponsorship": 29,
-      "memberBillPairs": 56,
+      "withSponsorship": 30,
+      "memberBillPairs": 58,
       "topics": {
-        "charitable": 10,
-        "tax_revenue_regulation": 24,
+        "charitable": 12,
+        "tax_revenue_regulation": 25,
         "sports": 15,
         "racing": 10,
         "online_emerging": 9,
@@ -28808,11 +29171,11 @@
     },
     "R": {
       "members": 85,
-      "withSponsorship": 39,
-      "memberBillPairs": 81,
+      "withSponsorship": 42,
+      "memberBillPairs": 97,
       "topics": {
-        "charitable": 35,
-        "tax_revenue_regulation": 34,
+        "charitable": 39,
+        "tax_revenue_regulation": 38,
         "sports": 9,
         "racing": 7,
         "online_emerging": 2,
@@ -28949,9 +29312,63 @@
         "identifier": "HF753",
         "lrlId": "15624",
         "reason": "Official author identity matched to historical 2025–2026 membership; not in projected 2027 roster"
+      },
+      {
+        "ref": "A56",
+        "identifier": "HF49",
+        "lrlId": "15504",
+        "reason": "Official historical House author not on frozen projected roster"
+      },
+      {
+        "ref": "A56",
+        "identifier": "HF49",
+        "lrlId": "15637",
+        "reason": "Official historical House author not on frozen projected roster"
+      },
+      {
+        "ref": "A56",
+        "identifier": "HF49",
+        "lrlId": "15570",
+        "reason": "Official historical House author not on frozen projected roster"
+      },
+      {
+        "ref": "A56",
+        "identifier": "HF49",
+        "lrlId": "15644",
+        "reason": "Official historical House author not on frozen projected roster"
+      },
+      {
+        "ref": "A57",
+        "identifier": "HF172",
+        "lrlId": "15570",
+        "reason": "Official historical House author not on frozen projected roster"
+      },
+      {
+        "ref": "A59",
+        "identifier": "HF169",
+        "lrlId": "15504",
+        "reason": "Official historical House author not on frozen projected roster"
+      },
+      {
+        "ref": "A59",
+        "identifier": "HF169",
+        "lrlId": "15644",
+        "reason": "Official historical House author not on frozen projected roster"
+      },
+      {
+        "ref": "A59",
+        "identifier": "HF169",
+        "lrlId": "15430",
+        "reason": "Official historical House author not on frozen projected roster"
+      },
+      {
+        "ref": "A59",
+        "identifier": "HF169",
+        "lrlId": "15598",
+        "reason": "Official historical House author not on frozen projected roster"
       }
     ],
-    "qualification": "Original archive retention pending. Initial exact member-linked leads supplemented by independent official author list review of eleven additional bills; own-chamber historical identity linked by LRL ID and author actions. No general policy direction or future vote inferred from sponsorship; companion chamber author lists not double counted."
+    "qualification": "Original retention pending; exact historical own-chamber identity and official bill status author actions. No general policy direction inferred from sponsorship."
   },
   "districtContextSourcePlan": {
     "status": "sources_identified_geographic_join_pending",
@@ -28991,7 +29408,7 @@
     "all": {
       "total": 201,
       "withReconciledSubstantiveRoll": 129,
-      "withCorroboratedAuthorship": 68,
+      "withCorroboratedAuthorship": 72,
       "withAttributedPolicyStatement": 10,
       "withAnyOfTheseThree": 147,
       "withVerifiedOriginalStatementAwaitingAdmission": 3
@@ -29007,7 +29424,7 @@
     "returning": {
       "total": 150,
       "withReconciledSubstantiveRoll": 128,
-      "withCorroboratedAuthorship": 68,
+      "withCorroboratedAuthorship": 72,
       "withAttributedPolicyStatement": 3,
       "withAnyOfTheseThree": 139,
       "withVerifiedOriginalStatementAwaitingAdmission": 0
@@ -29015,7 +29432,7 @@
     "house": {
       "total": 134,
       "withReconciledSubstantiveRoll": 79,
-      "withCorroboratedAuthorship": 40,
+      "withCorroboratedAuthorship": 43,
       "withAttributedPolicyStatement": 5,
       "withAnyOfTheseThree": 93,
       "withVerifiedOriginalStatementAwaitingAdmission": 1
@@ -29023,7 +29440,7 @@
     "senate": {
       "total": 67,
       "withReconciledSubstantiveRoll": 50,
-      "withCorroboratedAuthorship": 28,
+      "withCorroboratedAuthorship": 29,
       "withAttributedPolicyStatement": 5,
       "withAnyOfTheseThree": 54,
       "withVerifiedOriginalStatementAwaitingAdmission": 2
@@ -29031,7 +29448,7 @@
     "DFL": {
       "total": 116,
       "withReconciledSubstantiveRoll": 73,
-      "withCorroboratedAuthorship": 29,
+      "withCorroboratedAuthorship": 30,
       "withAttributedPolicyStatement": 6,
       "withAnyOfTheseThree": 78,
       "withVerifiedOriginalStatementAwaitingAdmission": 2
@@ -29039,10 +29456,16 @@
     "R": {
       "total": 85,
       "withReconciledSubstantiveRoll": 56,
-      "withCorroboratedAuthorship": 39,
+      "withCorroboratedAuthorship": 42,
       "withAttributedPolicyStatement": 4,
       "withAnyOfTheseThree": 69,
       "withVerifiedOriginalStatementAwaitingAdmission": 1
     }
+  },
+  "returningIndividualReview": {
+    "date": "2026-12-02",
+    "screenedThisPass": 11,
+    "scope": "All 11 returning members without prior directional reviewed leads at start of this pass; remaining returning members with bill/roll coverage still require individual public statement review.",
+    "specificCaution": "Unofficial Jan 22 2025 House journal HF28 introduction occurred before quorum ruling; do not count as valid legislative authorship absent later valid reintroduction."
   }
 }
