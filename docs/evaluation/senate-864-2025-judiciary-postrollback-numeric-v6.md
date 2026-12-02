@@ -33,7 +33,7 @@ choice** remained proven by earlier [V4 protected receipt
 
 The new unique first-attempt-main marker is
 `SENATE_864_JUDICIARY_2025_POSTROLLBACK_NUMERIC_ONESHOT_20261012_V6`.
-The [V6 workflow](../../.github/workflows/senate-864-2025-judiciary-postrollback-v6.yml)
+The [V6 workflow](../../research/archived-workflows/senate-864-2025-judiciary-postrollback-v6.yml)
 reuses precisely the same twenty original 2022–25 PDF and OCR metadata
 artifacts plus the separately archived 2025 Judiciary eight-choice SHA proof,
 all **21** independently verified before any key access. The original

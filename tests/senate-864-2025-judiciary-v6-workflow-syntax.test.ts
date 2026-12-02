@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const source=readFileSync(
- '.github/workflows/senate-864-2025-judiciary-postrollback-v6.yml','utf8');
+ 'research/archived-workflows/senate-864-2025-judiciary-postrollback-v6.yml','utf8');
 const marker='SENATE_864_JUDICIARY_2025_POSTROLLBACK_NUMERIC_ONESHOT_20261012_V6';
 function job(begin:string,end:string){
  const a=source.indexOf('  '+begin+':\n');

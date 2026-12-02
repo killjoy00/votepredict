@@ -158,7 +158,7 @@ test('session identity mismatch fails closed before archive SQL and rolls back',
  assert.equal(statements.includes(FIXED_ARCHIVE_V3_SQL),false);
 });
 test('Actions workflow has owner/issue/cmd gate, exact main SHA, keyless PR, strict keyless receipt',()=>{
- const wf=readFileSync('.github/workflows/senate-864-finance-archive-upperbound-v3.yml','utf8');
+ const wf=readFileSync('research/archived-workflows/senate-864-finance-archive-upperbound-v3.yml','utf8');
  assert.match(wf,/environment: evidence-readonly-sandbox/);
  assert.match(wf,/issue_comment:\n    types: \[created\]/);
  assert.match(wf,/github\.event\.issue\.number == 864/);

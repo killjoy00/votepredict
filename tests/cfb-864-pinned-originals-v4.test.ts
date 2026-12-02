@@ -188,7 +188,7 @@ test('fail closed if CDX has unexpected extra fields, malformed origin, or priva
  for(const x of bad)assert.throws(()=>validatePinnedV4Receipt(x));
 });
 test('public one-shot workflow needs full merged SHA checks, no protected credentials',()=>{
- const file='.github/workflows/senate-864-cfb-pinned-originals-v4.yml';
+ const file='research/archived-workflows/senate-864-cfb-pinned-originals-v4.yml';
  const s=readFileSync(file,'utf8');
  assert.match(s,/issue_comment:\n    types: \[created\]/);
  assert.match(s,/SENATE_864_CFB_PINNED_ORIGINALS_V4_20261012/);
