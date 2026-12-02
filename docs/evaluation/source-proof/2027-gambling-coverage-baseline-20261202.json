@@ -11467,7 +11467,18 @@
         "date": "2026-12-02",
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
-        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending.",
+        "governmentVoteExclusion": {
+          "ownerIssue": 1697,
+          "date": "2026-05-19",
+          "jurisdiction": "Benton County",
+          "historicalOffice": "county commissioner",
+          "sourceUrl": "https://www.bentoncountymn.gov/AgendaCenter/ViewFile/Minutes/_05192026-1082",
+          "locator": "p.1 consent agenda item 4",
+          "motion": "Clear Lake Lions off-site lawful gambling resolution",
+          "reason": "Member listed present; unanimous consent bundle has no individually attributable choice. Exclude from directional or named-vote evidence. Other explicit named votes in document concern unrelated procurement and land use.",
+          "status": "cross_agent_publisher_text_review_only_original_retention_pending_no_duplicate_acquisition"
+        }
       },
       "proposalSpecificSponsorshipReview": [],
       "issueEvidenceMatrix": {
@@ -56854,17 +56865,59 @@
         {
           "name": "Canterbury Park",
           "address": "1100 Canterbury Road, Shakopee, MN 55379",
-          "district": null
+          "district": null,
+          "officialPublishedMapPoint": {
+            "latitude": 44.79045,
+            "longitude": -93.48354,
+            "coordinateSystem": "WGS84 latitude/longitude",
+            "sourcePage": "https://mn.gov/mrc/about-us/locations/",
+            "sourceLocator": "Get directions link to on-site Racing Commission office",
+            "linkedUrl": "https://www.openstreetmap.org/directions?to=44.79045,-93.48354",
+            "observedOn": "2026-12-02",
+            "qualification": "Publisher-supplied office destination point, not verified parcel centroid or full facility boundary; no district attribution until geometry checked."
+          }
         },
         {
           "name": "Running Aces",
           "address": "15201 Running Aces Blvd / Zurich St NE, Columbus, MN 55025",
-          "district": null
+          "district": null,
+          "officialPublishedMapPoint": {
+            "latitude": 45.24507,
+            "longitude": -93.0342,
+            "coordinateSystem": "WGS84 latitude/longitude",
+            "sourcePage": "https://mn.gov/mrc/about-us/locations/",
+            "sourceLocator": "Get directions link to on-site Racing Commission office",
+            "linkedUrl": "https://www.openstreetmap.org/directions?to=45.24507,-93.0342",
+            "observedOn": "2026-12-02",
+            "qualification": "Publisher-supplied office destination point, not verified parcel centroid or full facility boundary; no district attribution until geometry checked."
+          }
         }
       ],
       "qualification": "Only site identity and address reviewed; exact original bytes and physical point-in-polygon are not verified."
     },
-    "charitableDataLimitation": "State GCB portal exposes active premises and latest financial data; public tool extraction did not return a bulk site-level dataset. Do not substitute licensed organization mailing addresses for premises."
+    "charitableDataLimitation": "State GCB portal exposes active premises and latest financial data; public tool extraction did not return a bulk site-level dataset. Do not substitute licensed organization mailing addresses for premises.",
+    "spatialJoinAttempt": {
+      "date": "2026-12-02",
+      "officialPrecinctCatalog": "https://www.sos.mn.gov/election-administration-campaigns/data-maps/geojson-files/",
+      "officialPrecinctExtract": "https://www.sos.mn.gov/media/2791/mn-precincts.json",
+      "catalogEdition": "September 2026",
+      "catalogDescription": "Statewide precinct polygons with House/Senate district identifiers; catalog lists 6239 KB",
+      "geometryRetrieval": "Publisher data URL not accessible via web read; bounded local HTTPS fetch failed DNS resolution. No file or original checksum obtained.",
+      "lccPointLookupDocumentation": "https://gis.lcc.mn.gov/api/readme.html",
+      "lccTerms": "https://gis.lcc.mn.gov/api/terms.html",
+      "pointLookupAttempts": [
+        {
+          "url": "https://gis.lcc.mn.gov/api/?lat=44.79045&lng=-93.48354",
+          "result": "Response unavailable via web read; no district assigned."
+        },
+        {
+          "url": "https://gis.lcc.mn.gov/api/?lat=45.24507&lng=-93.0342",
+          "result": "Response unavailable via web read; no district assigned."
+        }
+      ],
+      "status": "publisher_points_verified_geometry_unavailable",
+      "next": "Use single official bulk extract in existing approved acquisition environment once eligible, not repeated failed requests or bulk lookup API. Verify 2022-plan applicable geometry, unique point-in-polygon, boundary clearance and exact roster seat. Retain original bytes in existing archive."
+    }
   },
   "reviewedEvidenceCoverage": {
     "all": {
@@ -59197,5 +59250,22 @@
         }
       }
     }
+  },
+  "integrationCheckpoint": {
+    "date": "2026-12-02",
+    "auditHeadBeforeCheckpoint": "cbb9280d8fdb5f64afea1e9eacf069255244ac5a",
+    "auditCiRun": 46942564949,
+    "auditCiConclusion": "success",
+    "supplementPR": 1706,
+    "supplementHead": "d6a86a320e5eb330d71edb0832b5e5d4fde19723",
+    "supplementChecks": [
+      46946472810,
+      46946472835,
+      46946472768
+    ],
+    "mergeCommit": "b8d96071cebea77a8f9ec5c2dda6c8fb7b05b696",
+    "status": "merged_marked_zero_acquisition_pending_protected_execution_and_independent_readback",
+    "newProductionRecordsAtCheckpoint": 0,
+    "qualification": "No change to reviewed coverage or admission counts yet; keep marked main pinned. Do not replay or claim admission from merge alone."
   }
 }
