@@ -124,7 +124,8 @@ jobs:
           import { join } from 'node:path';
           import { execFileSync } from 'node:child_process';
           import { createHash } from 'node:crypto';
-          import { reviewFinanceSummary, verifyReviewedAliasReportHeader } from './src/evidence/2027-current-cfb-finance.ts';
+          import { reviewFinanceSummary, verifyReviewedAliasReportHeader, financeHeaderRetryOriginal } from './src/evidence/2027-current-cfb-finance.ts';
+          import { recoverFinanceSummaryV2 } from './src/evidence/2027-cfb-exact-original-summary.ts';
           import { cfbReportViewerUrl } from './src/evidence/cfb-current-report-acquisition.ts';
           const manifest=JSON.parse(readFileSync('docs/evaluation/source-proof/2027-cfb-reviewed-name-variants-20261130.json','utf8'));
           const targets=[{lrlId:'15656',reg:'19421',amendment:1},{lrlId:'15664',reg:'19455',amendment:0}];
@@ -159,6 +160,11 @@ jobs:
               const seatMatches=[...header.matchAll(/\b(?:State\s+)?(House|Senate|Representative|Senator)\s+District\s*:?\s*0*([1-9]\d?)([AB]?)\b/gi)].map(x=>x[0]);
               const otherOfficeTokens=[...header.matchAll(/\b(?:State\s+)?(?:House|Senate|Representative|Senator|Rep\.?)\s*(?:of\s+Representatives\s*)?(?:District\s*)?[:,-]?\s*0*\d{1,2}\s*[AB]?\b/gi)].map(x=>x[0]);
               const shape=header.split(/\r?\n/).filter(l=>/\b(?:district|representative|senator|house|senate|registration|committee|candidate|schweiger|hennen)\b/i.test(l)).slice(0,18).map(safeShape);
+              const pass=verifyReviewedAliasReportHeader(layout,member,proof)&&financeHeaderRetryOriginal(t.lrlId,layout,{bodySha256:sha(raw),bodyBytes:raw.length},summary.boardReceivedOn);
+              const paginated=execFileSync('pdftotext',['-f','1','-l','6','-layout',file,'-'],{encoding:'utf8',timeout:12000,maxBuffer:1500000,stdio:['ignore','pipe','ignore']});
+              const v2=recoverFinanceSummaryV2(paginated,summary.totalReceiptsCents);
+              console.log('CFB_REVIEWED_HEADER_RECHECK '+JSON.stringify({lrlId:t.lrlId,pass,receipt:v2.totalReceiptsCents!==null,disbursement:v2.totalDisbursementsCents!==null,cash:v2.endingCashBalanceCents!==null,loan:v2.reportedOutstandingLoanBalanceCents!==null}));
+              if(!pass||v2.totalReceiptsCents===null||v2.totalDisbursementsCents===null||v2.endingCashBalanceCents===null||v2.reportedOutstandingLoanBalanceCents===null)throw Error('reviewed header or V2 check failed');
               console.log('CFB_HELD_HEADER_DIAGNOSTIC '+JSON.stringify({lrlId:t.lrlId,reference,url,sha256:sha(raw),bytes:raw.length,observedAt:new Date().toISOString(),heading,registrations:regs,seatMatches,otherOfficeTokens,nameMatches,headerShape:shape,legacyPass:verifyReviewedAliasReportHeader(layout,member,proof),summaryIdentityVerified:true,coverageEndOn:summary.coverageEndOn,boardReceivedOn:summary.boardReceivedOn,receiptVerified:summary.totalReceiptsCents!==null}));
             } catch {failed++;console.log('CFB_HELD_HEADER_DIAGNOSTIC_HOLD '+JSON.stringify({lrlId:t.lrlId,sourceOrParserHold:true}));}
             finally {if(dir)rmSync(dir,{recursive:true,force:true});}
