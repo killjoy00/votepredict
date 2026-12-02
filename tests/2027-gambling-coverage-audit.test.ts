@@ -49,7 +49,7 @@ test("gambling sponsorship receipt references deduplicate member-bill relationsh
   assert.equal(sources.size, audit.sponsorshipSourceReviews.length);
   assert.equal(sources.size, audit.sponsorshipReviewSummary.billStatusPagesReviewed);
   assert.equal(new Set(audit.sponsorshipSourceReviews.map(s => `${s.session}:${s.identifier}`)).size, sources.size);
-  assert.ok(sources.size >= 55);
+  assert.ok(sources.size >= 61);
   let count = 0;
   for (const member of audit.members) {
     const seen = new Set<string>();
@@ -63,7 +63,7 @@ test("gambling sponsorship receipt references deduplicate member-bill relationsh
     }
   }
   assert.equal(count, audit.sponsorshipReviewSummary.all.memberBillPairs);
-  assert.ok(count >= 137);
+  assert.ok(count >= 155);
   assert.equal(audit.members.filter(m => m.proposalSpecificSponsorshipReview.length > 0).length, audit.sponsorshipReviewSummary.all.withSponsorship);
 });
 
