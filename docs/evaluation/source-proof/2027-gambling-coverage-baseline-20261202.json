@@ -597,7 +597,29 @@
       "amendment_ref": null,
       "leadTopics": [
         "racing"
-      ]
+      ],
+      "proposalReview": {
+        "proposalId": "2024-SF2219-House-HHR-prohibition",
+        "label": "House passage of historical horse racing and other racetrack gambling prohibition",
+        "scope": "specific HHR and racetrack expansion prohibition, not general opposition to horse racing or sports wagering",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2023-24/J0518118.htm",
+        "sourceLocator": "printed pp. 17963–17964",
+        "amendedTextUrl": "https://www.house.mn.gov/cco/journals/2023-24/J0517117.htm",
+        "amendedTextLocator": "Ways and Means report May 17 pp. 16844–16845; delete-everything amendment adopted",
+        "versionUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/",
+        "versionCaveat": "May 18 journal prints stale original commerce description; May 17 journal records adopted full substitute and title, final engrossment posted May 19. Scope is the House-amended HHR proposal, not 2023 omnibus or exact pre-vote publication of 3rd engrossment.",
+        "verification": "official_published_roll_full_name_and_choice_reconciliation",
+        "sourceRoll": {
+          "yea": 71,
+          "nay": 58,
+          "matched": 129,
+          "missing": 0,
+          "extra": 0,
+          "formattingOnly": "Spk. Hortman → Hortman explicitly speaker identified"
+        },
+        "directionRule": "Yea supports passage of HHR/racetrack expansion prohibition; nay opposes passage. No inference about other racing or gambling products.",
+        "archiveStatus": "official journal HTML reviewed; original-body retention pending"
+      }
     },
     {
       "id": "V4",
@@ -627,6 +649,24 @@
         "verifiedOriginalSha256": "77572b5937abc3d37e077192c1baef184ea4c6933b0bb1e5cb4267c2e69c27c8",
         "verifiedOriginalBytes": 1936691,
         "originalBodyFoundInSharedContentBlob": false
+      },
+      "proposalReview": {
+        "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+        "label": "Senate passage of HF3545 breeder fund use",
+        "scope": "specific breeder fund use only",
+        "sourceUrl": "https://www.mnsenate.gov/journals/2021-2022/20220503101.pdf",
+        "sourceLocator": "printed pp. 7843–7844",
+        "versionUrl": "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/versions/0/",
+        "verification": "official_published_roll_full_name_and_choice_reconciliation",
+        "sourceRoll": {
+          "yea": 67,
+          "nay": 0,
+          "matched": 67,
+          "missing": 0,
+          "extra": 0
+        },
+        "directionRule": "Historical affirmative roll call on this narrow proposal; Rule 40 proxy votes are explicitly named in journal, not inferred from unanimity.",
+        "archiveStatus": "official PDF visually checked; prior original hash/size verified; original shared blob missing"
       }
     },
     {
@@ -1036,7 +1076,29 @@
       "leadTopics": [
         "sports",
         "tax_revenue_regulation"
-      ]
+      ],
+      "proposalReview": {
+        "proposalId": "2024-SF1949-A110-tax-base-amendment",
+        "label": "Tax Committee roll on amendment A110 to SF1949",
+        "scope": "specific proposed change to sports-betting net revenue tax-base definition, including promotional credits/free bets, federal excise tax and effective date",
+        "sourceUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf",
+        "sourceLocator": "PDF page 1",
+        "amendmentUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A110-Amendment.pdf",
+        "amendmentLocator": "PDF page 1, SCS1949A110, drafted March 13 2024 4:12 pm",
+        "baseUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/1949/versions/5/",
+        "priorAdoptedAmendmentUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A104-Amendment.pdf",
+        "versionCaveat": "A104 adopted first; both amendments address page 34; exact interaction and assembled text not certified. Classify only explicit support/opposition to A110 as offered, not a quantified net tax effect or final bill.",
+        "verification": "official_published_roll_full_name_and_choice_reconciliation",
+        "sourceRoll": {
+          "yea": 2,
+          "nay": 8,
+          "matched": 10,
+          "missing": 0,
+          "extra": 0
+        },
+        "directionRule": "Yea supports adoption of A110; nay opposes A110. No inference about sports betting legalization, tax rate or A104.",
+        "archiveStatus": "official minutes and amendment PDF images visually verified; shared original retention pending"
+      }
     },
     {
       "id": "V19",
@@ -1189,6 +1251,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -1444,6 +1513,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -1649,6 +1725,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -1924,7 +2007,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -2188,6 +2279,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V18",
+          "proposalId": "2024-SF1949-A110-tax-base-amendment",
+          "classification": "opposed",
+          "scope": "historical named amendment adoption only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -2394,7 +2492,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -2603,7 +2709,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -2818,7 +2932,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -2913,7 +3035,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -3027,6 +3157,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -3263,6 +3400,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -3755,7 +3899,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": [
         {
           "ref": "A02",
@@ -3929,6 +4081,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -4057,6 +4216,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -4153,7 +4319,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -4600,7 +4774,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -4967,6 +5149,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -5132,6 +5321,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -5260,6 +5456,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -5375,6 +5578,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -5528,6 +5738,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -6215,6 +6432,20 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V18",
+          "proposalId": "2024-SF1949-A110-tax-base-amendment",
+          "classification": "opposed",
+          "scope": "historical named amendment adoption only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -6752,6 +6983,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -6950,6 +7188,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -7083,7 +7328,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -7178,7 +7431,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -7567,6 +7828,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -7773,6 +8041,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -8179,6 +8454,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -8294,7 +8576,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -8500,7 +8790,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -8695,7 +8993,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -8905,6 +9211,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -9322,6 +9635,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -9487,6 +9807,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -9615,6 +9942,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -9730,6 +10064,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -9925,7 +10266,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -10020,7 +10369,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -10430,6 +10787,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -10667,6 +11031,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -10763,7 +11134,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -10912,6 +11291,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -11302,6 +11688,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -11464,6 +11857,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -11579,6 +11979,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -12175,7 +12582,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -12289,6 +12704,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -12728,7 +13150,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": [
         {
           "ref": "A02",
@@ -13036,7 +13466,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -13240,6 +13678,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -13679,6 +14124,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -13861,6 +14313,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -14290,7 +14749,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -14678,6 +15145,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -15036,6 +15510,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -15589,6 +16070,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -16033,6 +16521,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -16513,7 +17008,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -16627,6 +17130,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -17098,6 +17608,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -17225,6 +17742,13 @@
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
           "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
@@ -17359,6 +17883,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -17564,7 +18095,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -17678,6 +18217,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -17826,6 +18372,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -17922,7 +18475,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -18036,6 +18597,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -18197,6 +18765,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -18394,7 +18969,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": [
         {
           "ref": "A24",
@@ -18525,6 +19108,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -18643,6 +19233,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -18739,7 +19336,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -18944,6 +19549,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -19204,6 +19816,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -19511,6 +20130,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -19729,6 +20355,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -19825,7 +20458,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -20128,7 +20769,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "publicSearchReview": {
         "date": "2026-12-02",
         "status": "attributed_policy_statement_found",
@@ -20285,6 +20934,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "publicSearchReview": {
@@ -20410,7 +21066,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "publicSearchReview": {
         "date": "2026-12-02",
         "status": "attributed_policy_statement_found",
@@ -20543,6 +21207,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -20792,7 +21463,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": [
         {
           "ref": "A02",
@@ -21202,6 +21881,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -21457,6 +22143,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -21572,6 +22265,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -21708,6 +22408,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -22111,6 +22818,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -22396,6 +23110,13 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -22538,7 +23259,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -22841,6 +23570,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -22956,6 +23692,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -23139,6 +23882,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -23267,6 +24017,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -23382,6 +24139,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -23719,6 +24483,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -23900,6 +24671,20 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V18",
+          "proposalId": "2024-SF1949-A110-tax-base-amendment",
+          "classification": "supportive",
+          "scope": "historical named amendment adoption only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -24043,6 +24828,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -24316,6 +25108,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -24422,7 +25221,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -24547,6 +25354,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -24939,6 +25753,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": []
@@ -25104,6 +25925,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -25210,7 +26038,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -25523,7 +26359,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -25637,6 +26481,13 @@
         {
           "eventRef": "V2",
           "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -25890,7 +26741,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
       "proposalSpecificSponsorshipReview": []
     },
     {
@@ -25993,6 +26852,13 @@
         {
           "eventRef": "V1",
           "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V3",
+          "proposalId": "2024-SF2219-House-HHR-prohibition",
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
@@ -26173,6 +27039,13 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V4",
+          "proposalId": "2022-HF3545-Senate-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
         }
       ],
       "proposalSpecificSponsorshipReview": [
@@ -26207,9 +27080,9 @@
     }
   ],
   "historicalProposalReview": {
-    "scope": "Six individually reconciled official published roll calls; four substantive proposals (two House passage, two Senate passage), two procedural motions excluded; historical direction not current 2027 position.",
+    "scope": "Nine independently reconciled published roll calls, seven substantive (six passage and one exact amendment), two procedural excluded. Historical votes not current stances; originals and exact assembled-version limitations remain.",
     "normalization": "case, punctuation and whitespace only; no fuzzy name matching; projected identities use existing exact LRL joins",
-    "sourceVoteRowsMatched": 467,
+    "sourceVoteRowsMatched": 673,
     "originalArchiveAdmission": "not newly admitted; existing exact papers linked separately; actual retained original bytes not claimed for these vote records",
     "byCohort": {
       "all": {
@@ -26225,17 +27098,35 @@
           "conflicting": 0,
           "unknown": 147
         },
+        "2024-SF2219-House-HHR-prohibition": {
+          "supportive": 50,
+          "opposed": 33,
+          "conflicting": 0,
+          "unknown": 118
+        },
         "2026-SF4511-amended-passage": {
           "supportive": 38,
           "opposed": 7,
           "conflicting": 0,
           "unknown": 156
         },
+        "2022-HF3545-Senate-breeder-fund-use": {
+          "supportive": 25,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 176
+        },
         "2026-SF4474-online-sweepstakes-prohibition": {
           "supportive": 42,
           "opposed": 2,
           "conflicting": 0,
           "unknown": 157
+        },
+        "2024-SF1949-A110-tax-base-amendment": {
+          "supportive": 1,
+          "opposed": 2,
+          "conflicting": 0,
+          "unknown": 198
         }
       },
       "incoming": {
@@ -26251,13 +27142,31 @@
           "conflicting": 0,
           "unknown": 50
         },
+        "2024-SF2219-House-HHR-prohibition": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 51
+        },
         "2026-SF4511-amended-passage": {
           "supportive": 0,
           "opposed": 0,
           "conflicting": 0,
           "unknown": 51
         },
+        "2022-HF3545-Senate-breeder-fund-use": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 51
+        },
         "2026-SF4474-online-sweepstakes-prohibition": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 51
+        },
+        "2024-SF1949-A110-tax-base-amendment": {
           "supportive": 0,
           "opposed": 0,
           "conflicting": 0,
@@ -26277,17 +27186,35 @@
           "conflicting": 0,
           "unknown": 97
         },
+        "2024-SF2219-House-HHR-prohibition": {
+          "supportive": 50,
+          "opposed": 33,
+          "conflicting": 0,
+          "unknown": 67
+        },
         "2026-SF4511-amended-passage": {
           "supportive": 38,
           "opposed": 7,
           "conflicting": 0,
           "unknown": 105
         },
+        "2022-HF3545-Senate-breeder-fund-use": {
+          "supportive": 25,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 125
+        },
         "2026-SF4474-online-sweepstakes-prohibition": {
           "supportive": 42,
           "opposed": 2,
           "conflicting": 0,
           "unknown": 106
+        },
+        "2024-SF1949-A110-tax-base-amendment": {
+          "supportive": 1,
+          "opposed": 2,
+          "conflicting": 0,
+          "unknown": 147
         }
       }
     },
@@ -26305,13 +27232,31 @@
           "conflicting": 0,
           "unknown": 89
         },
+        "2024-SF2219-House-HHR-prohibition": {
+          "supportive": 47,
+          "opposed": 31,
+          "conflicting": 0,
+          "unknown": 56
+        },
         "2026-SF4511-amended-passage": {
           "supportive": 0,
           "opposed": 0,
           "conflicting": 0,
           "unknown": 134
         },
+        "2022-HF3545-Senate-breeder-fund-use": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 134
+        },
         "2026-SF4474-online-sweepstakes-prohibition": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 134
+        },
+        "2024-SF1949-A110-tax-base-amendment": {
           "supportive": 0,
           "opposed": 0,
           "conflicting": 0,
@@ -26331,17 +27276,35 @@
           "conflicting": 0,
           "unknown": 58
         },
+        "2024-SF2219-House-HHR-prohibition": {
+          "supportive": 3,
+          "opposed": 2,
+          "conflicting": 0,
+          "unknown": 62
+        },
         "2026-SF4511-amended-passage": {
           "supportive": 38,
           "opposed": 7,
           "conflicting": 0,
           "unknown": 22
         },
+        "2022-HF3545-Senate-breeder-fund-use": {
+          "supportive": 25,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 42
+        },
         "2026-SF4474-online-sweepstakes-prohibition": {
           "supportive": 42,
           "opposed": 2,
           "conflicting": 0,
           "unknown": 23
+        },
+        "2024-SF1949-A110-tax-base-amendment": {
+          "supportive": 1,
+          "opposed": 2,
+          "conflicting": 0,
+          "unknown": 64
         }
       }
     },
@@ -26359,17 +27322,35 @@
           "conflicting": 0,
           "unknown": 87
         },
+        "2024-SF2219-House-HHR-prohibition": {
+          "supportive": 49,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 67
+        },
         "2026-SF4511-amended-passage": {
           "supportive": 25,
           "opposed": 0,
           "conflicting": 0,
           "unknown": 91
         },
+        "2022-HF3545-Senate-breeder-fund-use": {
+          "supportive": 14,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 102
+        },
         "2026-SF4474-online-sweepstakes-prohibition": {
           "supportive": 25,
           "opposed": 0,
           "conflicting": 0,
           "unknown": 91
+        },
+        "2024-SF1949-A110-tax-base-amendment": {
+          "supportive": 1,
+          "opposed": 2,
+          "conflicting": 0,
+          "unknown": 113
         }
       },
       "R": {
@@ -26385,17 +27366,35 @@
           "conflicting": 0,
           "unknown": 60
         },
+        "2024-SF2219-House-HHR-prohibition": {
+          "supportive": 1,
+          "opposed": 33,
+          "conflicting": 0,
+          "unknown": 51
+        },
         "2026-SF4511-amended-passage": {
           "supportive": 13,
           "opposed": 7,
           "conflicting": 0,
           "unknown": 65
         },
+        "2022-HF3545-Senate-breeder-fund-use": {
+          "supportive": 11,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 74
+        },
         "2026-SF4474-online-sweepstakes-prohibition": {
           "supportive": 17,
           "opposed": 2,
           "conflicting": 0,
           "unknown": 66
+        },
+        "2024-SF1949-A110-tax-base-amendment": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 85
         }
       }
     }
@@ -26411,7 +27410,7 @@
   },
   "coordination": {
     "governmentVoting": "#1697; PR #1700; Olson additional indexed lottery leads comment 7350129767; incoming House 179-document recovery baseline; no duplicate acquisitions",
-    "finance": "#1693 and #1695; finance protected-operation priority per comment 7350052391; no competing main change",
+    "finance": "#1693 and #1695 header workstream complete; #1704 independent V2 readback 123/201 including 51/51 incoming, 72/150 returning, Dec 2 slot consumed. Main pin released in comment 7350545118; shared policy/voting operations still coordinate. No new finance archive operation by #1696.",
     "policy": "#1701; PR #1702 active shared supplement changes; same-source follow-on coordination comment 7350212933; Bertschinger earliest Dec 3",
     "readiness": "#1698",
     "release": "#1685 and #732; no protected operation while concurrent finance sequence active"
@@ -27236,10 +28235,10 @@
   "reviewedEvidenceCoverage": {
     "all": {
       "total": 201,
-      "withReconciledSubstantiveRoll": 95,
+      "withReconciledSubstantiveRoll": 129,
       "withCorroboratedAuthorship": 40,
       "withAttributedPolicyStatement": 10,
-      "withAnyOfTheseThree": 110,
+      "withAnyOfTheseThree": 138,
       "withVerifiedOriginalStatementAwaitingAdmission": 3
     },
     "incoming": {
@@ -27252,42 +28251,42 @@
     },
     "returning": {
       "total": 150,
-      "withReconciledSubstantiveRoll": 94,
+      "withReconciledSubstantiveRoll": 128,
       "withCorroboratedAuthorship": 40,
       "withAttributedPolicyStatement": 3,
-      "withAnyOfTheseThree": 102,
+      "withAnyOfTheseThree": 130,
       "withVerifiedOriginalStatementAwaitingAdmission": 0
     },
     "house": {
       "total": 134,
-      "withReconciledSubstantiveRoll": 47,
+      "withReconciledSubstantiveRoll": 79,
       "withCorroboratedAuthorship": 13,
       "withAttributedPolicyStatement": 5,
-      "withAnyOfTheseThree": 58,
+      "withAnyOfTheseThree": 84,
       "withVerifiedOriginalStatementAwaitingAdmission": 1
     },
     "senate": {
       "total": 67,
-      "withReconciledSubstantiveRoll": 48,
+      "withReconciledSubstantiveRoll": 50,
       "withCorroboratedAuthorship": 27,
       "withAttributedPolicyStatement": 5,
-      "withAnyOfTheseThree": 52,
+      "withAnyOfTheseThree": 54,
       "withVerifiedOriginalStatementAwaitingAdmission": 2
     },
     "DFL": {
       "total": 116,
-      "withReconciledSubstantiveRoll": 54,
+      "withReconciledSubstantiveRoll": 73,
       "withCorroboratedAuthorship": 27,
       "withAttributedPolicyStatement": 6,
-      "withAnyOfTheseThree": 65,
+      "withAnyOfTheseThree": 78,
       "withVerifiedOriginalStatementAwaitingAdmission": 2
     },
     "R": {
       "total": 85,
-      "withReconciledSubstantiveRoll": 41,
+      "withReconciledSubstantiveRoll": 56,
       "withCorroboratedAuthorship": 13,
       "withAttributedPolicyStatement": 4,
-      "withAnyOfTheseThree": 45,
+      "withAnyOfTheseThree": 60,
       "withVerifiedOriginalStatementAwaitingAdmission": 1
     }
   }
