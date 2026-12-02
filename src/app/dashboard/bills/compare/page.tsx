@@ -34,7 +34,7 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
     {data.error?<p className={styles.notice} role="alert">{data.error}</p>:null}
     {bill?<section className={styles.panel} aria-labelledby="select-versions">
       <div className={styles.sectionHeader}><div><span className={styles.kicker}>2. Select versions · {bill.session_slug}</span><h2 id="select-versions">{bill.identifier} — {bill.title}</h2></div>{safeSource(bill.source_url)?<a href={safeSource(bill.source_url)} target="_blank" rel="noreferrer">Official bill ↗</a>:null}</div>
-      <p className={styles.note}>{versions.length} version record{versions.length!==1?'s':''} · {available.length} with stored text{knownDuplicates>0?' · '+knownDuplicates+' duplicate text record(s)':''}. Some version labels refer to identical text.</p>
+      <p className={styles.note}>{versions.length} version record{versions.length!==1?'s':''} · {available.length} with bill text{knownDuplicates>0?' · '+knownDuplicates+' duplicate text record(s)':''}. Some version labels refer to identical text.</p>
       {available.length<2?<p className={styles.notice}>{available.length===1?'Only one version has text. Comparison requires two.':'No bill text available.'} Other versions may be missing.</p>:null}
       <form action={COMPARE_ROUTE} method="get" className={styles.form}>
         <input type="hidden" name="bill" value={bill.id}/>
@@ -43,7 +43,7 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
         <label>To version<select name="to" required defaultValue={right?.id??''}><option value="">Select a different version</option>{versions.map(v=><option key={v.id} value={v.id} disabled={!v.has_text}>{versionName(v)} · {v.published_on??'Date unknown'}{v.has_text?'':' · Text missing'}</option>)}</select></label>
         <button type="submit" disabled={available.length<2}>Compare versions</button>
       </form>
-      <details className={styles.inventory} open={!comparison}><summary>All stored version records ({versions.length})</summary>{versions.length===0?<p>No versions listed.</p>:versions.map(v=><article key={v.id} className={styles.versionRow}><div><strong>{versionName(v)}</strong><small>{v.published_on??'Date unknown'} · {v.has_text?v.chars.toLocaleString('en-US')+' characters':'Missing text'}{v.text_hash?' · hash '+v.text_hash.slice(0,12):''}</small></div><VersionSource version={v}/></article>)}</details>
+      <details className={styles.inventory} open={!comparison}><summary>All versions ({versions.length})</summary>{versions.length===0?<p>No versions listed.</p>:versions.map(v=><article key={v.id} className={styles.versionRow}><div><strong>{versionName(v)}</strong><small>{v.published_on??'Date unknown'} · {v.has_text?v.chars.toLocaleString('en-US')+' characters':'Missing text'}{v.text_hash?' · hash '+v.text_hash.slice(0,12):''}</small></div><VersionSource version={v}/></article>)}</details>
       {available.length>=2&&!left&&!right&&!data.error?<p className={styles.note}>Select two versions; their order is not clear from the recorded dates.</p>:null}
     </section>:null}
     {bill&&left&&right&&comparison&&originals?<section className={styles.comparison} aria-label="Version comparison">

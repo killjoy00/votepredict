@@ -201,7 +201,7 @@ export function ForecastWorkflowDesk({ detail }: { detail: Detail }) {
           overrides: overriddenMembers.map((member) => ({
             membershipId: member.membershipId,
             yesProbability: scenarioOverrides[member.membershipId],
-            rationale: 'User-specified vote assumption',
+            rationale: 'User-controlled counterfactual assumption',
           })),
         }),
       });

@@ -67,7 +67,7 @@ export default async function ActivityPage({ params, searchParams }: PageProps) 
         <p>Bill authorship, sponsorship, committee and leadership records.</p>
         <div className={styles.metrics}>
           <div><span>Bills with authorship records</span><strong>{bills.length.toLocaleString('en-US')}</strong><small>Across {terms.length} stored memberships</small></div>
-          <div><span>Passed originating chamber</span><strong>{bills.filter((b) => b.recordedSourcePassage).length.toLocaleString('en-US')}</strong><small>Not necessarily enacted</small></div>
+          <div><span>Chamber passage recorded</span><strong>{bills.filter((b) => b.recordedSourcePassage).length.toLocaleString('en-US')}</strong><small>Not necessarily enacted</small></div>
           <div><span>Senate role records</span><strong>{roles.length.toLocaleString('en-US')}</strong><small>Reported roles, not confirmed appointments</small></div>
         </div>
       </header>
@@ -77,7 +77,7 @@ export default async function ActivityPage({ params, searchParams }: PageProps) 
         <h2 id="term-heading">Legislative activity across terms</h2>
         <div className={activityStyles.tableWrap} role="region" aria-label="Authorship and roles by term" tabIndex={0}>
           <table className={activityStyles.table}>
-            <thead><tr><th scope="col">Membership</th><th scope="col">Linked bills</th><th scope="col">Chief-author label</th><th scope="col">Chamber passage recorded</th><th scope="col">Senate roles</th></tr></thead>
+            <thead><tr><th scope="col">Membership</th><th scope="col">Linked bills</th><th scope="col">Chief author</th><th scope="col">Chamber passage recorded</th><th scope="col">Senate roles</th></tr></thead>
             <tbody>{summaries.map((summary) => (
               <tr key={summary.term.membership_id}>
                 <th scope="row"><Link href={route + activityQuery({...filters,term:summary.term.membership_id},1) + '#authorship'}>{termLabel(summary.term)}</Link></th>
@@ -97,7 +97,7 @@ export default async function ActivityPage({ params, searchParams }: PageProps) 
         <form method="get" action={route + '#authorship'} className={styles.filters}>
           <label>Search bill or title<input name="q" type="search" defaultValue={filters.q} maxLength={160} placeholder="SF 123, education…" /></label>
           <label>Membership<select name="term" defaultValue={filters.term}><option value="all">All terms</option>{terms.map((term) => <option key={term.membership_id} value={term.membership_id}>{termLabel(term)}</option>)}</select></label>
-          <label>Recorded activity<select name="type" defaultValue={filters.type}><option value="all">All records</option><option value="chief">Chief-author label</option><option value="coauthor">Coauthor label</option><option value="change">Recorded author changes</option><option value="passage">Chamber passage recorded</option></select></label>
+          <label>Recorded activity<select name="type" defaultValue={filters.type}><option value="all">All records</option><option value="chief">Chief author</option><option value="coauthor">Coauthor</option><option value="change">Recorded author changes</option><option value="passage">Chamber passage recorded</option></select></label>
           <div className={styles.actions}><button type="submit">Apply filters</button><Link href={route + '#authorship'}>Reset</Link></div>
         </form>
         <p className={styles.count}>{result.total === 0 ? 'No linked bills match these filters.' : 'Showing ' + (result.offset + 1) + '–' + (result.offset + result.rows.length) + ' of ' + result.total.toLocaleString('en-US') + ' linked bill records'}</p>
@@ -109,7 +109,7 @@ export default async function ActivityPage({ params, searchParams }: PageProps) 
                 <strong>{bill.recordedSourcePassage ? 'Chamber passage recorded' : 'Chamber passage not recorded'}</strong>
               </div>
               <h3>{bill.identifier} · {bill.title}</h3>
-              <div className={styles.recordMeta}><span>Stored introduction date: {bill.introducedAt ?? 'Not recorded'}</span><span>{bill.receipts.length} stored authorship receipt{bill.receipts.length === 1 ? '' : 's'}</span></div>
+              <div className={styles.recordMeta}><span>Introduction date: {bill.introducedAt ?? 'Not recorded'}</span><span>{bill.receipts.length} authorship record{bill.receipts.length === 1 ? '' : 's'}</span></div>
               {sourceLink(bill.sourceUrl,'Open bill record')}
               <details className={activityStyles.details}>
                 <summary>Inspect authorship receipts ({bill.receipts.length})</summary>

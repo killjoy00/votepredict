@@ -31,7 +31,7 @@ export function selectPair(versions:VersionMeta[],from:string,to:string) {
   if(from||to) {
     const left=available.find(v=>v.id===from),right=available.find(v=>v.id===to);
     if(!validId(from)||!validId(to)||!left||!right||left.id===right.id)
-      return {left:undefined,right:undefined,error:'Choose two different stored-text versions belonging to this bill.'};
+      return {left:undefined,right:undefined,error:'Choose two different versions of this bill that have text available.'};
     return {left,right,error:undefined};
   }
   // Select dated, distinct endpoints only. Do not infer a sequence from

@@ -322,7 +322,7 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
       return `No floor estimate: ${forecastResult.diagnostics.cannotPredictMembers} member vote${forecastResult.diagnostics.cannotPredictMembers === 1 ? '' : 's'} could not be predicted.`;
     }
     const call = probability >= 0.65 ? 'Passage is favored.' : probability <= 0.35 ? 'Passage is not favored.' : 'The vote is close.';
-    return `${call} ${forecastResult.diagnostics.directAnalogueMembers} members have voted on similar bills. This uncalibrated estimate assumes a floor vote, not enactment.`;
+    return `${call} ${forecastResult.diagnostics.directAnalogueMembers} members have voted on similar bills. This uncalibrated estimate assumes a floor vote; it does not predict enactment.`;
   }, [forecastResult]);
 
   function resetCreatedForecast() {

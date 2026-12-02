@@ -78,7 +78,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
           <p className={styles.heroMeta}>
             {member
               ? `${member.title} · ${member.chamberName} · District ${member.district}`
-              : 'Former or non-current Minnesota legislator'}
+              : 'Minnesota legislative profile'}
           </p>
           <div className={styles.heroBadges}>
             {member ? <span className={styles.badge}>{member.party}</span> : null}
@@ -355,7 +355,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                       {item.stance ? <span>{item.stance}</span> : null}
                       <span>{sourceKind(item.sourceQuality)}</span>
                       {item.publishedAt ? <span>{isCampaignFinanceSourceKind(item.sourceKind)
-                        ? `Public evidence date ${date(item.publishedAt)} (publication date unverified)`
+                        ? `Record date ${date(item.publishedAt)} (publication date unverified)`
                         : date(item.publishedAt)}</span> : null}
                       {isCampaignFinanceSourceKind(item.sourceKind) ? <span>Finance · original publication date unverified</span> : null}
                     </div>

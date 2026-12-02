@@ -14,7 +14,7 @@ export function DashboardNavigation() {
       <div className={styles.navInner}>
         <Link prefetch={false} href={DASHBOARD_ROUTES.home} className={styles.brand}>
           <span className={styles.brandMark} aria-hidden="true">VP</span>
-          <span>VotePredict<small>Legislative intelligence</small></span>
+          <span>VotePredict<small>Legislative research</small></span>
         </Link>
         <nav className={styles.primaryNav} aria-label="Primary navigation">
           {PRIMARY_DESTINATIONS.map(item => (
@@ -27,7 +27,7 @@ export function DashboardNavigation() {
       </div>
       {active === 'forecasts' && (
         <nav aria-label="Forecast navigation" className={styles.subnav}>
-          <Link prefetch={false} href={DASHBOARD_ROUTES.newForecast} aria-current={pathname === DASHBOARD_ROUTES.newForecast ? 'page' : undefined}>Current / floor</Link>
+          <Link prefetch={false} href={DASHBOARD_ROUTES.newForecast} aria-current={pathname === DASHBOARD_ROUTES.newForecast ? 'page' : undefined}>Floor forecast</Link>
           <Link prefetch={false} href={DASHBOARD_ROUTES.introduction} aria-current={pathname === DASHBOARD_ROUTES.introduction ? 'page' : undefined}>Introduction</Link>
           <Link prefetch={false} href={DASHBOARD_ROUTES.forecasts} aria-current={pathname === DASHBOARD_ROUTES.forecasts ? 'page' : undefined}>Saved forecasts</Link>
         </nav>
