@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+// This is an audit of a dated source-review receipt, not an evidence loader.
+// It must never be consumed as a second serving evidence store.
+const audit = JSON.parse(readFileSync(
+  "docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json",
+  "utf8",
+)) as {
+  members: Array<{
+    lrlId: string; seat: string; cohort: string;
+    proposalSpecificHistoricalRollReview?: Array<{ eventRef: string; classification: string }>;
+    proposalSpecificSponsorshipReview: Array<{ ref: string; status: string }>;
+    publicSearchReview?: { statements?: Array<{ sourceProof?: { bodySha256?: string } }> };
+  }>;
+  sourceEvents: Array<{ id: string; is_passage: boolean }>;
+  sponsorshipSourceReviews: Array<{ id: string; originalBodyRetentionVerified: boolean }>;
+  reviewedEvidenceCoverage: { all: { withReconciledSubstantiveRoll: number; withCorroboratedAuthorship: number; withAttributedPolicyStatement: number; withAnyOfTheseThree: number; withVerifiedOriginalStatementAwaitingAdmission: number } };
+};
+
+test("gambling audit covers the projected roster once with 51 incoming members", () => {
+  assert.equal(audit.members.length, 201);
+  assert.equal(new Set(audit.members.map(m => m.lrlId)).size, 201);
+  assert.equal(new Set(audit.members.map(m => m.seat)).size, 201);
+  assert.equal(audit.members.filter(m => m.cohort === "incoming").length, 51);
+  assert.equal(audit.members.filter(m => m.cohort === "incoming" && m.publicSearchReview).length, 51);
+});
+
+test("gambling audit does not encode procedural votes as substantive positions", () => {
+  const events = new Map(audit.sourceEvents.map(event => [event.id, event]));
+  for (const member of audit.members) {
+    for (const roll of member.proposalSpecificHistoricalRollReview ?? []) {
+      assert.equal(events.get(roll.eventRef)?.is_passage, true, roll.eventRef);
+      assert.ok(["supportive", "opposed"].includes(roll.classification));
+    }
+  }
+});
+
+test("gambling sponsorship receipt references deduplicate member-bill relationships", () => {
+  const sources = new Map(audit.sponsorshipSourceReviews.map(source => [source.id, source]));
+  assert.equal(sources.size, audit.sponsorshipSourceReviews.length);
+  assert.equal(sources.size, 44);
+  let count = 0;
+  for (const member of audit.members) {
+    const seen = new Set<string>();
+    for (const relationship of member.proposalSpecificSponsorshipReview) {
+      assert.ok(sources.has(relationship.ref));
+      assert.ok(!seen.has(relationship.ref));
+      assert.equal(sources.get(relationship.ref)?.originalBodyRetentionVerified, false);
+      assert.equal(relationship.status, "official_author_list_checked_original_retention_pending");
+      seen.add(relationship.ref);
+      count++;
+    }
+  }
+  assert.equal(count, 94);
+});
+
+test("gambling audit evidence coverage is a union rather than a sum of evidence types", () => {
+  const members = audit.members;
+  const roll = (m: typeof members[number]) => Boolean(m.proposalSpecificHistoricalRollReview?.length);
+  const authorship = (m: typeof members[number]) => Boolean(m.proposalSpecificSponsorshipReview.length);
+  const statement = (m: typeof members[number]) => Boolean(m.publicSearchReview?.statements?.length);
+  assert.deepEqual(audit.reviewedEvidenceCoverage.all, {
+    total: 201,
+    withReconciledSubstantiveRoll: members.filter(roll).length,
+    withCorroboratedAuthorship: members.filter(authorship).length,
+    withAttributedPolicyStatement: members.filter(statement).length,
+    withAnyOfTheseThree: members.filter(m => roll(m) || authorship(m) || statement(m)).length,
+    withVerifiedOriginalStatementAwaitingAdmission: members.filter(m => m.publicSearchReview?.statements?.some(s => s.sourceProof?.bodySha256)).length,
+  });
+});
