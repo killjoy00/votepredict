@@ -29371,7 +29371,7 @@
     "qualification": "Original retention pending; exact historical own-chamber identity and official bill status author actions. No general policy direction inferred from sponsorship."
   },
   "districtContextSourcePlan": {
-    "status": "sources_identified_geographic_join_pending",
+    "status": "dated_racing_inventory_and_official_boundary_catalog_identified_spatial_join_pending",
     "sources": [
       {
         "url": "https://mn.gov/gcb/data/",
@@ -29400,9 +29400,46 @@
       {
         "url": "https://www.house.mn.gov/hrd/pubs/indiangb.pdf",
         "description": "House Research tribal gaming reference; map is historical, current facility validation required"
+      },
+      {
+        "url": "https://gis.lcc.mn.gov/html/download.html",
+        "description": "Official bulk 2022 House and Senate boundary download selector; no bulk API use"
+      },
+      {
+        "url": "https://gis.lcc.mn.gov/metadata/L2022.html",
+        "description": "Official House polygon metadata, 2022 plan, current version 2023-05-26, no access/use constraints"
+      },
+      {
+        "url": "https://www.nigc.gov/wp-content/uploads/2025/12/12112025TribesByStateTribeList.pdf",
+        "description": "Federal gaming-tribe and facility register updated 2025-12-12; historical candidate list only until current operating status and individual physical addresses corroborated. Some entries use identical tribal office mailing addresses, so do not geocode directly."
+      },
+      {
+        "url": "https://mn.gov/mrc/resources/entry-requirements/",
+        "description": "Official 2026 racetrack admission policy explicitly names Canterbury Park and Running Aces"
+      },
+      {
+        "url": "https://mn.gov/mrc/about-us/locations/",
+        "description": "Official on-site Racing Commission office addresses corroborate physical venues; Running Aces address variant requires crosswalk"
       }
     ],
-    "method": "Obtain authoritative current public facility and licensed-site extracts with dated addresses, use official 2022-plan House/Senate boundary geometries applicable to roster, spatially join once, inspect boundary and address exceptions, retain original files and joins in shared context archive. No inference from proximity, donation, tribal affiliation or venue to vote direction. Do not scrape LCC API in bulk."
+    "method": "Obtain authoritative current public facility and licensed-site extracts with dated addresses, use official 2022-plan House/Senate boundary geometries applicable to roster, spatially join once, inspect boundary and address exceptions, retain original files and joins in shared context archive. No inference from proximity, donation, tribal affiliation or venue to vote direction. Do not scrape LCC API in bulk.",
+    "racingInventory": {
+      "sourceDate": "2026 admission policy",
+      "records": [
+        {
+          "name": "Canterbury Park",
+          "address": "1100 Canterbury Road, Shakopee, MN 55379",
+          "district": null
+        },
+        {
+          "name": "Running Aces",
+          "address": "15201 Running Aces Blvd / Zurich St NE, Columbus, MN 55025",
+          "district": null
+        }
+      ],
+      "qualification": "Only site identity and address reviewed; exact original bytes and physical point-in-polygon are not verified."
+    },
+    "charitableDataLimitation": "State GCB portal exposes active premises and latest financial data; public tool extraction did not return a bulk site-level dataset. Do not substitute licensed organization mailing addresses for premises."
   },
   "reviewedEvidenceCoverage": {
     "all": {
