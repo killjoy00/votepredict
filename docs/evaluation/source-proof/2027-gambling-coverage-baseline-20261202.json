@@ -14792,8 +14792,10 @@
               "observedAt": "2026-11-28T14:15:34.631Z",
               "runId": "46153502912:1",
               "validationReceiptSha256": "5df076a83db33b62df789e3c74bd46676570b8ecec889fa08f231f507527d33b",
-              "verification": "existing original hash and byte count matched in shared archive; reviewed new topic; admission pending"
-            }
+              "verification": "existing original hash and byte count matched in shared archive; reviewed new topic; admission pending",
+              "exactQuoteRecheckedAgainstOriginal": true
+            },
+            "quote": "small, local charities deserve meaningful tax cuts"
           },
           {
             "topic": "charitable",
@@ -21037,7 +21039,52 @@
           "calendarUrl": "https://www.legislature.mi.gov/documents/2011-2012/Calendar/house/pdf/2011-HC-12-08-099.pdf",
           "ownerIssue": 1697
         },
-        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending.",
+        "additionalGovernmentVoteLeads": [
+          {
+            "date": "2012-02-21",
+            "identifier": "HB5032",
+            "roll": 66,
+            "choice": "yea",
+            "tally": "105 yeas; remainder unverified",
+            "scope": "Michigan lottery act section 32a",
+            "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-21-017.pdf#page=8",
+            "status": "indexed_journal_text_lead_only_original_not_retrieved",
+            "ownerIssue": 1697,
+            "sourceHandoffComment": 7350129767
+          },
+          {
+            "date": "2012-06-14",
+            "identifier": "HB5437",
+            "roll": 464,
+            "choice": "yea",
+            "tally": "110–0",
+            "scope": "Michigan lottery act section 32",
+            "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf#page=27",
+            "status": "indexed_journal_text_lead_only_original_not_retrieved",
+            "ownerIssue": 1697,
+            "sourceHandoffComment": 7350129767
+          },
+          {
+            "date": "2012-07-18",
+            "identifier": "SB601",
+            "roll": 501,
+            "choice": "yea",
+            "tally": "79 yeas; remainder unverified",
+            "scope": "Michigan lottery act sections 11 and 18; add section 45",
+            "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-07-18-063.pdf#page=47",
+            "status": "indexed_journal_text_lead_only_original_not_retrieved",
+            "ownerIssue": 1697,
+            "sourceHandoffComment": 7350129767
+          },
+          {
+            "date": "2012-03-29",
+            "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-29-034.pdf#page=25",
+            "status": "unresolved_indexed_lead_no_verified_named_vote",
+            "ownerIssue": 1697,
+            "sourceHandoffComment": 7350129767
+          }
+        ]
       },
       "proposalSpecificSponsorshipReview": []
     },
@@ -26363,9 +26410,9 @@
     "qualification": "Screening completed for each incoming roster identity, not exhaustive final review or production evidence admission. New findings and archive references only, existing source evidence remains canonical."
   },
   "coordination": {
-    "governmentVoting": "#1697; draft #1700",
-    "finance": "#1693; live acquisition and original-summary recovery",
-    "policy": "#1701; handoff comment 7349967402",
+    "governmentVoting": "#1697; PR #1700; Olson additional indexed lottery leads comment 7350129767; incoming House 179-document recovery baseline; no duplicate acquisitions",
+    "finance": "#1693 and #1695; finance protected-operation priority per comment 7350052391; no competing main change",
+    "policy": "#1701; PR #1702 active shared supplement changes; same-source follow-on coordination comment 7350212933; Bertschinger earliest Dec 3",
     "readiness": "#1698",
     "release": "#1685 and #732; no protected operation while concurrent finance sequence active"
   },
@@ -27151,5 +27198,97 @@
     },
     "unmatchedExpectedAuthorRows": [],
     "qualification": "Only preexisting exact member-linked leads are eligible for cross-check; broader authorship universe and original retention still need review."
+  },
+  "districtContextSourcePlan": {
+    "status": "sources_identified_geographic_join_pending",
+    "sources": [
+      {
+        "url": "https://mn.gov/gcb/data/",
+        "description": "Minnesota Gambling Control Board public data portal"
+      },
+      {
+        "url": "https://mn.gov/gcb/data/site-financial-data/",
+        "description": "Lawful gambling site financial data, not legislator positions"
+      },
+      {
+        "url": "https://gis.lcc.mn.gov/html/maps.html",
+        "description": "Minnesota legislative district geography"
+      },
+      {
+        "url": "https://sos.mn.gov/election-administration-campaigns/data-maps/geojson-files/",
+        "description": "Minnesota Secretary of State district geometry files"
+      },
+      {
+        "url": "https://gis.lcc.mn.gov/api/terms.html",
+        "description": "LCC GIS API terms; avoid bulk automated address queries"
+      },
+      {
+        "url": "https://mn.gov/mrc/",
+        "description": "Minnesota Racing Commission, official racing venue source"
+      },
+      {
+        "url": "https://www.house.mn.gov/hrd/pubs/indiangb.pdf",
+        "description": "House Research tribal gaming reference; map is historical, current facility validation required"
+      }
+    ],
+    "method": "Obtain authoritative current public facility and licensed-site extracts with dated addresses, use official 2022-plan House/Senate boundary geometries applicable to roster, spatially join once, inspect boundary and address exceptions, retain original files and joins in shared context archive. No inference from proximity, donation, tribal affiliation or venue to vote direction. Do not scrape LCC API in bulk."
+  },
+  "reviewedEvidenceCoverage": {
+    "all": {
+      "total": 201,
+      "withReconciledSubstantiveRoll": 95,
+      "withCorroboratedAuthorship": 40,
+      "withAttributedPolicyStatement": 10,
+      "withAnyOfTheseThree": 110,
+      "withVerifiedOriginalStatementAwaitingAdmission": 3
+    },
+    "incoming": {
+      "total": 51,
+      "withReconciledSubstantiveRoll": 1,
+      "withCorroboratedAuthorship": 0,
+      "withAttributedPolicyStatement": 7,
+      "withAnyOfTheseThree": 8,
+      "withVerifiedOriginalStatementAwaitingAdmission": 3
+    },
+    "returning": {
+      "total": 150,
+      "withReconciledSubstantiveRoll": 94,
+      "withCorroboratedAuthorship": 40,
+      "withAttributedPolicyStatement": 3,
+      "withAnyOfTheseThree": 102,
+      "withVerifiedOriginalStatementAwaitingAdmission": 0
+    },
+    "house": {
+      "total": 134,
+      "withReconciledSubstantiveRoll": 47,
+      "withCorroboratedAuthorship": 13,
+      "withAttributedPolicyStatement": 5,
+      "withAnyOfTheseThree": 58,
+      "withVerifiedOriginalStatementAwaitingAdmission": 1
+    },
+    "senate": {
+      "total": 67,
+      "withReconciledSubstantiveRoll": 48,
+      "withCorroboratedAuthorship": 27,
+      "withAttributedPolicyStatement": 5,
+      "withAnyOfTheseThree": 52,
+      "withVerifiedOriginalStatementAwaitingAdmission": 2
+    },
+    "DFL": {
+      "total": 116,
+      "withReconciledSubstantiveRoll": 54,
+      "withCorroboratedAuthorship": 27,
+      "withAttributedPolicyStatement": 6,
+      "withAnyOfTheseThree": 65,
+      "withVerifiedOriginalStatementAwaitingAdmission": 2
+    },
+    "R": {
+      "total": 85,
+      "withReconciledSubstantiveRoll": 41,
+      "withCorroboratedAuthorship": 13,
+      "withAttributedPolicyStatement": 4,
+      "withAnyOfTheseThree": 45,
+      "withVerifiedOriginalStatementAwaitingAdmission": 1
+    }
   }
 }
