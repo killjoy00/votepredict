@@ -4,16 +4,19 @@ import { test } from "node:test";
 
 // This is an audit of a dated source-review receipt, not an evidence loader.
 // It must never be consumed as a second serving evidence store.
+type IssueRef = { type: string; ref: string; choice: string; retainedOriginal?: boolean };
 const audit = JSON.parse(readFileSync(
   "docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json",
   "utf8",
 )) as {
   members: Array<{
-    lrlId: string; seat: string; cohort: string;
+    lrlId: string; seat: string; cohort: string; party: string;
+    issueEvidenceMatrix: Record<string, { direct: IssueRef[]; package: IssueRef[]; leads: IssueRef[]; presentPosition: string; status: string; productionAdmission: string }>;
     proposalSpecificHistoricalRollReview?: Array<{ eventRef: string; classification: string }>;
     proposalSpecificSponsorshipReview: Array<{ ref: string; status: string }>;
     publicSearchReview?: { statements?: Array<{ sourceProof?: { bodySha256?: string } }> };
   }>;
+  issueEvidenceMatrix: { topics: string[]; rows: number; cells: number; groups: Record<string, Record<string, { direct: number; packageOnly: number; leadOnly: number; unknown: number; byEvidenceType: Record<string, number> }>> };
   newPublisherRollReviews: {
     reviews: Array<{ id: string; bill: string; session: string; amendment: string; motion: string; passed: boolean; sourceUrl: string; amendmentUrl: string; baseUrl: string; originalRetentionVerified: boolean; productionAdmissionVerified: boolean; servingEligible: boolean; modelWeight: number; oralAmendment?: string[]; choices: Array<{ lrlId: string; historicalName: string; historicalDistrict: string; historicalParty: string; projectedRosterMember: boolean; choice: string; classification: string }> }>;
     summary: { rolls: number; publishedEntries: number; namedYeaNay: number; projectedNamedYeaNay: number; projectedMembersWithNamedChoices: number; unionIncludingPendingNewRolls: number };
@@ -130,4 +133,87 @@ test("new publisher amendment reviews stay separate from retained canonical vote
   assert.equal(summary.projectedMembersWithNamedChoices, projectedMembers.size);
   const previouslyCovered = audit.members.filter(m => m.proposalSpecificHistoricalRollReview?.length || m.proposalSpecificSponsorshipReview.length || m.publicSearchReview?.statements?.length).map(m => m.lrlId);
   assert.equal(summary.unionIncludingPendingNewRolls, new Set([...previouslyCovered, ...projectedMembers]).size);
+});
+
+test("all projected members have explicit issue cells, exact references, and no inferred current position", () => {
+  const topics = ["sports","mobile_sports","retail_sports","tribal_exclusivity","racing","charitable","electronic_pulltabs","casino_expansion","online_emerging","tax_revenue_regulation","safeguards","general_expansion","lottery"];
+  assert.deepEqual(audit.issueEvidenceMatrix.topics, topics);
+  assert.equal(audit.issueEvidenceMatrix.rows, 201);
+  assert.equal(audit.issueEvidenceMatrix.cells, 201 * topics.length);
+  for (const member of audit.members) {
+    assert.deepEqual(Object.keys(member.issueEvidenceMatrix), topics);
+    for (const [topic, cell] of Object.entries(member.issueEvidenceMatrix)) {
+      assert.equal(cell.presentPosition, "unknown");
+      assert.equal(cell.productionAdmission, "not_certified");
+      assert.equal(cell.status, cell.direct.length ? "proposal_specific_source_reviewed" : cell.package.length ? "package_context_only" : cell.leads.length ? "cross_agent_lead_pending" : "unknown_no_reviewed_issue_evidence");
+      const refs = [...cell.direct, ...cell.package, ...cell.leads];
+      assert.equal(new Set(refs.map(ref => ref.type + ":" + ref.ref)).size, refs.length);
+      for (const ref of refs) {
+        if (ref.type === "reconciled_roll") {
+          const v = member.proposalSpecificHistoricalRollReview?.find(r => r.eventRef === ref.ref);
+          assert.ok(v, ref.ref);
+          assert.equal(ref.choice, v.classification === "supportive" ? "yea" : "nay");
+        } else if (ref.type === "new_publisher_roll") {
+          const choice = audit.newPublisherRollReviews.reviews.find(r => r.id === ref.ref)?.choices.find(c => c.lrlId === member.lrlId);
+          assert.ok(choice?.projectedRosterMember);
+          assert.ok(["yea","nay"].includes(ref.choice));
+          assert.equal(ref.choice, choice.choice);
+        } else if (ref.type === "sponsorship") {
+          assert.ok(member.proposalSpecificSponsorshipReview.some(r => r.ref === ref.ref));
+          assert.equal(ref.choice, "listed_author");
+        } else if (ref.type === "candidate_statement" || ref.type === "representative_testimony") {
+          assert.match(ref.ref, /^statement:[0-9]+$/);
+          assert.ok(member.publicSearchReview?.statements?.[Number(ref.ref.split(":")[1])]);
+        } else {
+          assert.equal(ref.type, "cross_agent_vote");
+          assert.equal(topic, "lottery");
+          assert.equal(member.lrlId, "15701");
+          assert.ok(cell.leads.includes(ref));
+        }
+      }
+    }
+  }
+  // A broad anti-expansion questionnaire is not opposition to a casino or a sportsbook.
+  const claussen = audit.members.find(m => m.lrlId === "15658")!;
+  assert.equal(claussen.issueEvidenceMatrix.general_expansion.direct.length, 1);
+  assert.equal(claussen.issueEvidenceMatrix.casino_expansion.direct.length, 0);
+  assert.equal(claussen.issueEvidenceMatrix.mobile_sports.direct.length, 0);
+  // A sports package is context, not a standalone mobile, tribal, or safeguard vote.
+  for (const m of audit.members) {
+    const mobile = m.issueEvidenceMatrix.mobile_sports;
+    assert.equal(mobile.direct.length, 0);
+    assert.ok(!mobile.package.some(r => r.ref === "V15" || r.ref === "V19"));
+  }
+  const cumings = audit.members.find(m => m.lrlId === "15698")!;
+  assert.equal(cumings.issueEvidenceMatrix.sports.direct[0].choice, "conditional");
+  assert.equal(cumings.issueEvidenceMatrix.safeguards.direct[0].choice, "conditional");
+  const olson = audit.members.find(m => m.lrlId === "15701")!;
+  assert.equal(olson.issueEvidenceMatrix.lottery.direct.length, 0);
+  assert.equal(olson.issueEvidenceMatrix.lottery.leads.length, 5);
+});
+
+test("issue coverage reconciles by cohort, chamber, party, and evidence type", () => {
+  const groups = {
+    all: audit.members,
+    incoming: audit.members.filter(m => m.cohort === "incoming"),
+    returning: audit.members.filter(m => m.cohort === "returning"),
+    house: audit.members.filter(m => m.seat.startsWith("house:")),
+    senate: audit.members.filter(m => m.seat.startsWith("senate:")),
+    DFL: audit.members.filter(m => m.party === "DFL"),
+    R: audit.members.filter(m => m.party === "R"),
+  };
+  for (const [key, members] of Object.entries(groups)) {
+    for (const topic of audit.issueEvidenceMatrix.topics) {
+      const cells = members.map(m => m.issueEvidenceMatrix[topic]);
+      const counts = audit.issueEvidenceMatrix.groups[key][topic];
+      assert.equal(counts.direct, cells.filter(c => c.direct.length > 0).length);
+      assert.equal(counts.packageOnly, cells.filter(c => !c.direct.length && c.package.length > 0).length);
+      assert.equal(counts.leadOnly, cells.filter(c => !c.direct.length && !c.package.length && c.leads.length > 0).length);
+      assert.equal(counts.unknown, cells.filter(c => !c.direct.length && !c.package.length && !c.leads.length).length);
+      assert.equal(counts.direct + counts.packageOnly + counts.leadOnly + counts.unknown, members.length);
+      for (const [type, count] of Object.entries(counts.byEvidenceType)) {
+        assert.equal(count, cells.filter(c => [...c.direct,...c.package,...c.leads].some(r => r.type === type)).length);
+      }
+    }
+  }
 });
