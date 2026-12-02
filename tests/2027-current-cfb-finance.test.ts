@@ -189,6 +189,7 @@ test('only both SHA-bound reviewed header holds may be retried once in the exist
  assert.equal(before.attempted.size,2);assert.equal(before.archived.size,0);
  const after=financeCollectionHistory(members,reports,[newEvent,oldEvent],'2026-12-02');
  assert.equal(after.archived.size,2);assert.equal(after.attempted.size,2);assert.equal(after.days.size,2);assert.equal(after.headerRetryEligible.size,0);
+ assert.throws(()=>financeCollectionHistory(members,reports,[oldEvent,{...newEvent,value:{...newEvent.value,inventory:{...inventory,reviewedHeaderRetryIds:[FINANCE_HEADER_RETRY_IDS[0]]}}}],'2026-12-02'),/finance_history_header_retry_event/);
  assert.throws(()=>financeCollectionHistory(members,reports,[newEvent],'2026-12-02'),/finance_history_header_retry_event/);
  assert.throws(()=>financeCollectionHistory(members,reports,[newEvent,{...oldEvent,sha:'e'.repeat(64)}],'2026-12-02'),/finance_history_header_retry_event/);
  assert.throws(()=>financeCollectionHistory(members,reports,[newEvent,{...oldEvent,value:{...oldEvent.value,failures:oldEvent.value.failures.map(f=>({...f,reason:'finance_http_404'}))}}],'2026-12-02'),/finance_history_header_retry_event/);

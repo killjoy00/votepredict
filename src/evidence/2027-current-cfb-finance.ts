@@ -387,6 +387,7 @@ export function financeCollectionHistory(members:readonly FinanceHistoryMember[]
       [...selectedIds,...holds].filter(id=>roster.get(id)?.cohort==='returning').length>FINANCE_LIMITS.returning)throw Error('finance_history_holds');
     const retryIds:unknown=v.inventory.reviewedHeaderRetryIds??[];
     if(!Array.isArray(retryIds)||new Set(retryIds).size!==retryIds.length||
+      (retryIds.length!==0&&(retryIds.length!==FINANCE_HEADER_RETRY_IDS.length||FINANCE_HEADER_RETRY_IDS.some(id=>!retryIds.includes(id))))||
       retryIds.some(id=>typeof id!=='string'||!reviewedHeaderHolds.has(id)||!attempted.has(id)||!collected.includes(id)||!exactHeaderRetryReport(reportById.get(id))))throw Error('finance_history_header_retry_event');
     for(const id of collected)if((reportById.get(id).headerRetry!==undefined)!==retryIds.includes(id))throw Error('finance_history_header_retry_binding');
     for(const id of [...selectedIds,...holds]){
