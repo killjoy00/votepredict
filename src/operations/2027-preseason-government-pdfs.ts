@@ -9,7 +9,7 @@ import {PRESEASON_LIMITS,type PreseasonTarget,type PreseasonBudget,type Preseaso
 export const GOVERNMENT_PDF_KIND='historical_government_document_pdf';
 export const GOVERNMENT_PDF_BATCH='government-document-1';
 const ROSTER_SHA='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
-const ALLOWED_HOSTS=new Set(['corcoranmn.granicus.com','www.hawley.k12.mn.us','meetings.boardbook.org','mccmeetings.blob.core.usgovcloudapi.net','www.legislature.mi.gov','legislature.mi.gov','regents.umn.edu','richfieldmn.gov','www.richfieldmn.gov','www.ci.stcloud.mn.us','cms5.revize.com','cms2.revize.com','www.washingtoncountymn.gov']);
+const ALLOWED_HOSTS=new Set(['corcoranmn.granicus.com','www.hawley.k12.mn.us','meetings.boardbook.org','mccmeetings.blob.core.usgovcloudapi.net','www.legislature.mi.gov','legislature.mi.gov','regents.umn.edu','richfieldmn.gov','www.richfieldmn.gov','www.ci.stcloud.mn.us','cms5.revize.com','cms2.revize.com','www.washingtoncountymn.gov','www.bentoncountymn.gov']);
 const digest=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
 type Person={lrlId:string;seat:string;name:string;electionName:string};
 type Lead=Person&{publisher:string;url:string;pages:[number,number];printedName:string;anchors:string[];purpose:'named_vote_leads'|'service_only'|'service_identity_review';identitySourceUrl:string};
@@ -18,13 +18,13 @@ export type GovernmentPdfTarget=PreseasonTarget&{lead:Lead};
 export function buildGovernmentPdfTargets(rosterRaw:string,cohort:{summary:{rosterSha256:string};targets:Person[]},manifest:Manifest){
  const roster=JSON.parse(rosterRaw) as {session:string;members:Person[]};
  if(digest(rosterRaw)!==ROSTER_SHA||cohort.summary.rosterSha256!==ROSTER_SHA||cohort.targets.length!==51||roster.session!=='2027-2028'||roster.members.length!==201||
- manifest.schemaVersion!=='2027-incoming-government-pdf-leads-v1'||manifest.ownerIssue!==1697||manifest.rosterSha256!==ROSTER_SHA||manifest.status!=='source_acquisition_only_no_verified_vote_claim'||manifest.sources.length!==20||new Set(manifest.sources.map(s=>s.url)).size!==20)throw Error('GOVERNMENT_PDF_MANIFEST');
+ manifest.schemaVersion!=='2027-incoming-government-pdf-leads-v1'||manifest.ownerIssue!==1697||manifest.rosterSha256!==ROSTER_SHA||manifest.status!=='source_acquisition_only_no_verified_vote_claim'||manifest.sources.length!==26||new Set(manifest.sources.map(s=>s.url)).size!==26)throw Error('GOVERNMENT_PDF_MANIFEST');
  return manifest.sources.map(s=>{
   const p=roster.members.find(m=>m.lrlId===s.lrlId&&m.seat===s.seat&&m.name===s.name&&m.electionName===s.electionName);
   if(!p||!cohort.targets.some(m=>m.lrlId===s.lrlId&&m.seat===s.seat&&m.name===s.name)||s.identitySourceUrl!=='https://www.lrl.mn.gov/legdb/fulldetail?ID='+s.lrlId)throw Error('GOVERNMENT_PDF_IDENTITY_SCOPE');
   const u=new URL(s.url);
   if(u.href!==s.url||u.protocol!=='https:'||!ALLOWED_HOSTS.has(u.hostname)||u.username||u.password||u.port||u.hash||
-     !s.publisher||s.publisher.length>100||!Array.isArray(s.pages)||s.pages.length!==2||!s.pages.every(n=>Number.isSafeInteger(n)&&n>=1&&n<=80)||s.pages[1]<s.pages[0]||s.pages[1]-s.pages[0]>20||
+     !s.publisher||s.publisher.length>100||!Array.isArray(s.pages)||s.pages.length!==2||!s.pages.every(n=>Number.isSafeInteger(n)&&n>=1&&n<=120)||s.pages[1]<s.pages[0]||s.pages[1]-s.pages[0]>20||
      !s.printedName||s.printedName.length>100||!Array.isArray(s.anchors)||!s.anchors.length||s.anchors.length>4||s.anchors.some(x=>!x||x.length>100)||!['named_vote_leads','service_only','service_identity_review'].includes(s.purpose))throw Error('GOVERNMENT_PDF_SOURCE_SCOPE');
   return {...p,url:s.url,kind:GOVERNMENT_PDF_KIND,publisher:s.publisher,rosterSha256:ROSTER_SHA,lead:s};
  });

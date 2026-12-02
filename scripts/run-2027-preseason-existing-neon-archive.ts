@@ -13,7 +13,7 @@ const roster=read('2027-preseason-roster-20261126.json'),pilot=JSON.parse(read('
 const initial=addRonnenbergTarget(buildPreseasonTargets(roster,JSON.parse(read('2027-incoming-evidence-manual-leads-20261126.json')),JSON.parse(read('2027-incoming-evidence-depth-review-20261126.json')),pilot),roster,pilot);
 const governmentPdfTargets=buildGovernmentPdfTargets(roster,pilot,JSON.parse(read('2027-incoming-government-pdf-leads-20261202.json')));
 const inventory={...buildFullPreseasonInventory(roster,initial,pilot,JSON.parse(read('2027-incoming-evidence-pilot-20261126-part2.json'))),...buildEducationTargets(roster,pilot,JSON.parse(read('2027-education-questionnaire-leads-20261127.json'))),'policy-closeout-1':buildPolicyCloseoutTargets(roster,pilot),[GOVERNMENT_PDF_BATCH]:governmentPdfTargets};
-if(new Set(Object.values(inventory).flat().map(t=>t.url)).size!==169)throw Error('Expanded source inventory mismatch');
+if(new Set(Object.values(inventory).flat().map(t=>t.url)).size!==175)throw Error('Expanded source inventory mismatch');
 const governmentInventory=parseHouseRecoveryManifest(read('2027-incoming-house-original-recovery-baseline-20261202.json'));
 async function assertCanonicalRecoveryBaseline(db:Pool,targets:HouseRecoveryDocument[]){
  const documents=targets.filter(d=>!d.receiptSha);

@@ -53,7 +53,7 @@ export type RecoveredChoice={key:string;bill:string;date:string;choice:'yea'|'na
 export type RetainedGovernmentDocument={sourceUrl:string;publisher:string;pages:number[];purpose:string;bodySha:string;receiptSha:string};
 export function reviewGovernmentOriginals(member:ProjectedMember,rows:GovernmentOriginalRow[]){
  if(house.ownerIssue!==1697||house.rosterSha256!==ROSTER_SHA||house.servingEligible||house.canonicalWriteAllowed||house.modelWeight!==0||
- documents.length!==179||new Set(documents.map(d=>d.url)).size!==179||pdfs.ownerIssue!==1697||pdfs.rosterSha256!==ROSTER_SHA||pdfs.sources.length!==20||rows.length>200)
+ documents.length!==179||new Set(documents.map(d=>d.url)).size!==179||pdfs.ownerIssue!==1697||pdfs.rosterSha256!==ROSTER_SHA||pdfs.sources.length!==26||rows.length>200)
  throw Error('Pinned government original profile scope');
  const accepted=new Map<string,RecoveredChoice[]>(),local=new Map<string,RetainedGovernmentDocument>(),seen=new Set<string>(),duplicates=new Set<string>();let held=0;
  for(const row of rows){

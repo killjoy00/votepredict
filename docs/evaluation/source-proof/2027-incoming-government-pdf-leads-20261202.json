@@ -372,6 +372,123 @@
       ],
       "purpose": "service_identity_review",
       "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15694"
+    },
+    {
+      "lrlId": "15687",
+      "seat": "senate:13",
+      "name": "Jared J. Gapinski",
+      "electionName": "Jared J. Gapinski",
+      "publisher": "Benton County Board of Commissioners",
+      "url": "https://www.bentoncountymn.gov/AgendaCenter/ViewFile/Minutes/_05192026-1082",
+      "pages": [
+        2,
+        4
+      ],
+      "printedName": "Gapinski",
+      "anchors": [
+        "Sunset Village",
+        "abstained",
+        "271,069"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15687"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "name": "Richard Olson",
+      "electionName": "Rick Olson",
+      "publisher": "Michigan House",
+      "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-09-054.pdf",
+      "pages": [
+        6,
+        8
+      ],
+      "printedName": "Olson",
+      "anchors": [
+        "4626",
+        "170"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "name": "Richard Olson",
+      "electionName": "Rick Olson",
+      "publisher": "Michigan House",
+      "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-07-098.pdf",
+      "pages": [
+        28,
+        30
+      ],
+      "printedName": "Olson",
+      "anchors": [
+        "5189",
+        "530"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "name": "Richard Olson",
+      "electionName": "Rick Olson",
+      "publisher": "Michigan House",
+      "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/house/pdf/2011-HJ-12-01-096.pdf",
+      "pages": [
+        10,
+        11
+      ],
+      "printedName": "Olson",
+      "anchors": [
+        "4346",
+        "4658",
+        "4804",
+        "Tax Policy"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "name": "Richard Olson",
+      "electionName": "Rick Olson",
+      "publisher": "Michigan House",
+      "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/house/pdf/2012-HJ-09-12-066.pdf",
+      "pages": [
+        11,
+        13
+      ],
+      "printedName": "Olson",
+      "anchors": [
+        "5523",
+        "519"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "name": "Richard Olson",
+      "electionName": "Rick Olson",
+      "publisher": "Michigan House",
+      "url": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-13-082.pdf",
+      "pages": [
+        102,
+        104
+      ],
+      "printedName": "Olson",
+      "anchors": [
+        "1069",
+        "864"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
     }
   ]
 }
