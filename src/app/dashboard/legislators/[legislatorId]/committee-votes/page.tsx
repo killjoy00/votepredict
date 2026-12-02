@@ -21,7 +21,7 @@ async function loadCommittee(id:string){
     try{await client.query('ROLLBACK');}finally{client.release();}
   }
 }
-function termLabel(t:VotingTerm|undefined){return t?t.session_name+' · '+t.chamber_name+' · District '+t.district+' · '+t.party:'Stored membership';}
+function termLabel(t:VotingTerm|undefined){return t?t.session_name+' · '+t.chamber_name+' · District '+t.district+' · '+t.party:'Recorded term';}
 function voteLabel(c:string|null){return c==='yea'?'Yes':c==='nay'?'No':c===null?'Conflicting records':'Recorded '+c.replaceAll('_',' ');}
 function tallyLabel(c:boolean|null){return c===true?'Parser names match tally':c===false?'Names do not match tally':'Tally match not recorded';}
 export default async function CommitteePage({params,searchParams}:{params:Promise<{legislatorId:string}>;searchParams:Promise<CommitteeParams>}){
@@ -43,20 +43,20 @@ export default async function CommitteePage({params,searchParams}:{params:Promis
       <Link href={path}>← Legislator profile</Link><Link href={path+'/votes'}>Voting record</Link><Link href={path+'/activity'}>Legislative activity</Link><Link href="/dashboard/legislators">All legislators</Link>
     </nav>
     <header className={styles.hero}>
-      <span className={styles.kicker}>Legislator intelligence · historical committee votes</span>
+      <span className={styles.kicker}>Committee votes</span>
       <h1>{identity.name}</h1>
-      <p>Named Senate committee roll calls linked to exact stored memberships. Accepted vote events and raw parser observations have separate trust boundaries and may describe the same motion.</p>
+      <p>Senate committee votes, with included voting records and additional source records shown separately.</p>
       <div className={styles.metrics}>
-        <div><span>Accepted event–membership pairs</span><strong>{accepted.total}</strong><small>{accepted.yea} Yes · {accepted.nay} No · {accepted.other+accepted.conflicts} other/conflicting</small></div>
-        <div><span>Accepted named committees</span><strong>{accepted.committees}</strong><small>Distinct stored committee labels</small></div>
-        <div><span>Raw source–membership observations</span><strong>{raw.total}</strong><small>Not additional accepted votes</small></div>
-        <div><span>Raw observations with tally match</span><strong>{raw.matched}</strong><small>Parser flag, not independent acceptance</small></div>
+        <div><span>Votes in voting history</span><strong>{accepted.total}</strong><small>{accepted.yea} Yes · {accepted.nay} No · {accepted.other+accepted.conflicts} other/conflicting</small></div>
+        <div><span>Committees in voting history</span><strong>{accepted.committees}</strong><small>Distinct committees</small></div>
+        <div><span>Additional source records</span><strong>{raw.total}</strong><small>May overlap with voting history</small></div>
+        <div><span>Source records matching tally</span><strong>{raw.matched}</strong><small>Tally match alone is not verification</small></div>
       </div>
-      <p className={styles.note}>Do not add these totals. The accepted records already occur in the overall voting ledger. This inventory is Senate-only, incomplete, and does not measure attendance, legislative effectiveness or floor passage.</p>
+      <p className={styles.note}>Do not add these totals: records may overlap. Senate only; coverage is incomplete and does not measure attendance or effectiveness.</p>
     </header>
     <section className={styles.panel} aria-labelledby="committee-heading">
-      <span className={styles.kicker}>{rawMode?'Raw source inventory · not accepted events':'Accepted linked vote events'}</span>
-      <h2 id="committee-heading">{rawMode?'Raw named committee observations':'Accepted committee voting record'}</h2>
+      <span className={styles.kicker}>{rawMode?'Source records · not included in voting history':'Included committee votes'}</span>
+      <h2 id="committee-heading">{rawMode?'Additional committee source records':'Committee voting history'}</h2>
       <nav className={styles.nav} aria-label="Committee source families"><Link href={route} aria-current={!rawMode?'page':undefined}>Accepted records ({accepted.total})</Link><Link href={route+'?family=raw'} aria-current={rawMode?'page':undefined}>Raw observations ({raw.total})</Link></nav>
       <form method="get" action={route} className={styles.filters}>
         <input type="hidden" name="family" value={f.family}/>
@@ -64,10 +64,10 @@ export default async function CommitteePage({params,searchParams}:{params:Promis
         <label>Membership<select name="term" defaultValue={f.term}><option value="all">All memberships</option>{terms.map(t=><option key={t.membership_id} value={t.membership_id}>{termLabel(t)}</option>)}</select></label>
         <label>Committee<select name="committee" defaultValue={f.committee}><option value="all">All committees</option>{committees.map(c=><option key={c}>{c}</option>)}</select></label>
         <label>Recorded choice<select name="choice" defaultValue={f.choice}><option value="all">All choices</option><option value="yea">Yes</option><option value="nay">No</option><option value="other">Other</option><option value="conflict">Conflicting records</option></select></label>
-        {rawMode?<label>Parser tally status<select name="tally" defaultValue={f.tally}><option value="all">All statuses</option><option value="matched">Names match tally</option><option value="mismatch">Names do not match</option><option value="unknown">Unknown</option></select></label>:null}
+        {rawMode?<label>Tally match<select name="tally" defaultValue={f.tally}><option value="all">All statuses</option><option value="matched">Names match tally</option><option value="mismatch">Names do not match</option><option value="unknown">Unknown</option></select></label>:null}
         <div className={styles.actions}><button type="submit">Apply filters</button><Link href={route+(rawMode?'?family=raw':'')}>Reset</Link></div>
       </form>
-      <p className={styles.count}>{result.total?'Showing '+(result.offset+1)+'–'+(result.offset+result.rows.length)+' of '+result.total+' records':'No linked records match these filters. Missing votes are not inferred.'}</p>
+      <p className={styles.count}>{result.total?'Showing '+(result.offset+1)+'–'+(result.offset+result.rows.length)+' of '+result.total+' records':'No matching records.'}</p>
       <div className={styles.records}>{result.rows.map(r=>{
         const source=publicSourceUrl(r.source_url),category=choiceCategory(r.choice);
         return <article className={styles.record} key={r.family+':'+r.membership_id+':'+r.record_key}>
@@ -81,7 +81,7 @@ export default async function CommitteePage({params,searchParams}:{params:Promis
       <nav className={styles.pagination} aria-label="Committee record pages">
         {result.page>1?<Link href={route+committeeQuery(f,result.page-1)}>← Previous</Link>:<span>Previous</span>}<span>Page {result.page} of {result.pages}</span>{result.page<result.pages?<Link href={route+committeeQuery(f,result.page+1)}>Next →</Link>:<span>Next</span>}
       </nav>
-      <p className={styles.note}>Source aliases within the exact membership/event identity are collapsed; conflicting choices are unknown. Raw records retain source document and record identity and are never promoted into the accepted ledger here. Bill titles are stored labels, not reconstructed versions. Absence from the archive does not establish absence from a committee or a vote.</p>
+      <p className={styles.note}>Duplicates are grouped and conflicting choices are unknown. Additional source records are excluded from voting totals. Missing records do not imply absence from a vote.</p>
     </section>
   </main>;
 }
