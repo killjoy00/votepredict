@@ -68,7 +68,7 @@ export function ProductionReadinessPanel(props: Props) {
         <div>
           <span>Production readiness</span>
           <h2>{overall}</h2>
-          <p>One view of the live serving path, evidence substrate, and next-session preparation. A Deep warning does not imply the Quick model is unavailable.</p>
+          <p>Model status, data updates and next-session preparation. Quick and Deep are checked separately.</p>
         </div>
         <div className={`overall-state ${runtimeState}`}>{stateLabel(runtimeState)}</div>
       </div>
@@ -76,15 +76,15 @@ export function ProductionReadinessPanel(props: Props) {
       <div className="readiness-grid">
         <article>
           <div className={`state-dot ${runtimeState}`} />
-          <div><span>Core runtime</span><strong>{stateLabel(runtimeState)}</strong><small>Deploy {shortSha(readiness.deploymentSha)} · DB-backed Operations loaded</small></div>
+          <div><span>Application</span><strong>{stateLabel(runtimeState)}</strong><small>Deploy {shortSha(readiness.deploymentSha)} · Database connected</small></div>
         </article>
         <article>
           <div className={`state-dot ${quickState}`} />
-          <div><span>Current/floor Quick</span><strong>{servingModel}</strong><small>{rollbackActive ? 'Rollback arm is serving' : 'Primary serving model · rollback standby'}</small></div>
+          <div><span>Quick floor model</span><strong>{servingModel}</strong><small>{rollbackActive ? 'Previous model active' : 'Current model active'}</small></div>
         </article>
         <article>
           <div className={`state-dot ${introductionState}`} />
-          <div><span>Introduction forecast</span><strong>{introductionVerified ? 'Integrity verified' : 'Integrity failed'}</strong><small>{introductionModel ?? 'Serving artifact unavailable'}</small></div>
+          <div><span>Introduction forecast</span><strong>{introductionVerified ? 'Integrity verified' : 'Integrity failed'}</strong><small>{introductionModel ?? 'Model unavailable'}</small></div>
         </article>
         <article>
           <div className={`state-dot ${schedulerState}`} />
@@ -97,32 +97,32 @@ export function ProductionReadinessPanel(props: Props) {
         <article>
           <div className={`state-dot ${evidenceState}`} />
           <div>
-            <span>Public evidence pipeline</span>
-            <strong>{readiness.evidence.latestPublicEvidenceStatus === 'complete' ? 'Crawler operational' : readiness.evidence.latestPublicEvidenceStatus === 'failed' ? 'Crawler failed' : 'Crawler not verified'}</strong>
+            <span>Public data updates</span>
+            <strong>{readiness.evidence.latestPublicEvidenceStatus === 'complete' ? 'Last update succeeded' : readiness.evidence.latestPublicEvidenceStatus === 'failed' ? 'Last update failed' : 'No verified update'}</strong>
             <small>{readiness.evidence.currentCampaignFinanceItems.toLocaleString()} finance · {readiness.evidence.campaignSiteItems} campaign-site · {readiness.evidence.memberPrimaryItems} member-primary · {readiness.evidence.publicNewsItems} news / {readiness.evidence.publicNewsMembers} members · {readiness.evidence.publicEvidenceMembers} web-covered members · {ageLabel(readiness.evidence.latestPublicEvidenceRun)}</small>
           </div>
         </article>
         <article>
           <div className={`state-dot ${sourceWarningCount === 0 ? 'ready' : 'attention'}`} />
-          <div><span>Official-source health</span><strong>{sourceWarningCount === 0 ? 'Clear' : `${sourceWarningCount} warning${sourceWarningCount === 1 ? '' : 's'}`}</strong><small>Ingestion/source warnings excluding Deep research</small></div>
+          <div><span>Official data sources</span><strong>{sourceWarningCount === 0 ? 'Clear' : `${sourceWarningCount} warning${sourceWarningCount === 1 ? '' : 's'}`}</strong><small>Data source warnings (excludes Deep research)</small></div>
         </article>
         <article>
           <div className={`state-dot ${futureState}`} />
-          <div><span>2027–28 opening day</span><strong>{futureState === 'ready' ? 'Provisioned' : 'Not provisioned yet'}</strong><small>{readiness.futureSession.memberships} memberships · {readiness.futureSession.bills} bills · session {readiness.futureSession.exists ? 'exists' : 'absent'}</small></div>
+          <div><span>2027–28 opening day</span><strong>{futureState === 'ready' ? 'Set up' : 'Not set up yet'}</strong><small>{readiness.futureSession.memberships} memberships · {readiness.futureSession.bills} bills · session {readiness.futureSession.exists ? 'exists' : 'absent'}</small></div>
         </article>
       </div>
 
       <div className="evidence-footnote">
-        Public evidence is stored independently of serving model impact. Quick Evidence candidate corpus: <strong>{readiness.evidence.quickEvidenceCandidateItems} items across {readiness.evidence.quickEvidenceCandidateMembers} members</strong>. Serving mechanical public-evidence items: <strong>{readiness.evidence.mechanicallyActionableItems}</strong>. Curated legacy items: <strong>{readiness.evidence.currentCuratedItems}</strong>. Campaign-finance members: <strong>{readiness.evidence.campaignFinanceMembers}</strong>. Member-primary source members: <strong>{readiness.evidence.memberPrimaryMembers}</strong>. Latest news batch: <strong>{readiness.evidence.latestNewsInserted} inserted</strong>, <strong>{readiness.evidence.latestNewsFailures} failures</strong>, <strong>{readiness.evidence.latestNewsNoLeadMembers} no-lead members</strong>. Prospective capture began <strong>{ageLabel(readiness.evidence.prospectiveEvidenceSince)}</strong>.
+        Public evidence does not automatically affect forecasts. Quick Evidence research: <strong>{readiness.evidence.quickEvidenceCandidateItems} items across {readiness.evidence.quickEvidenceCandidateMembers} members</strong>. Public records used by the live model: <strong>{readiness.evidence.mechanicallyActionableItems}</strong>. Earlier reviewed records: <strong>{readiness.evidence.currentCuratedItems}</strong>. Campaign-finance members: <strong>{readiness.evidence.campaignFinanceMembers}</strong>. Members with official publications: <strong>{readiness.evidence.memberPrimaryMembers}</strong>. Latest news update: <strong>{readiness.evidence.latestNewsInserted} added</strong>, <strong>{readiness.evidence.latestNewsFailures} failures</strong>, <strong>{readiness.evidence.latestNewsNoLeadMembers} members with no matching news</strong>. Evaluation collection began <strong>{ageLabel(readiness.evidence.prospectiveEvidenceSince)}</strong>.
       </div>
 
       <div className="evidence-footnote structured-family-footnote">
-        Current-session structured zero-weight corpus ({readiness.evidence.structuredSessionSlug ?? 'session unavailable'}, historical backfills excluded):
+        Current-session records not used in predictions ({readiness.evidence.structuredSessionSlug ?? 'session unavailable'}, excludes earlier record imports):
         {' '}district <strong>{readiness.evidence.structuredFamilies.districtContext.items} items / {readiness.evidence.structuredFamilies.districtContext.members} members</strong>
         {' '}· floor <strong>{readiness.evidence.structuredFamilies.floorActivity.items} items / {readiness.evidence.structuredFamilies.floorActivity.members} members / {readiness.evidence.structuredFamilies.floorActivity.bills} bills</strong>
         {' '}· speech <strong>{readiness.evidence.structuredFamilies.sessionDailySpeech.items} items / {readiness.evidence.structuredFamilies.sessionDailySpeech.members} members / {readiness.evidence.structuredFamilies.sessionDailySpeech.bills} bills</strong>
         {' '}· conferees <strong>{readiness.evidence.structuredFamilies.conferenceConferee.items} items / {readiness.evidence.structuredFamilies.conferenceConferee.members} members / {readiness.evidence.structuredFamilies.conferenceConferee.bills} bills</strong>
-        {' '}· committee rolls <strong>{readiness.evidence.structuredFamilies.committeeRollcall.items} items / {readiness.evidence.structuredFamilies.committeeRollcall.members} members / {readiness.evidence.structuredFamilies.committeeRollcall.bills} bills</strong>
+        {' '}· committee votes <strong>{readiness.evidence.structuredFamilies.committeeRollcall.items} items / {readiness.evidence.structuredFamilies.committeeRollcall.members} members / {readiness.evidence.structuredFamilies.committeeRollcall.bills} bills</strong>
         {' '}· bill context <strong>{readiness.evidence.structuredFamilies.billContext.items} items / {readiness.evidence.structuredFamilies.billContext.bills} bills</strong>.
       </div>
 

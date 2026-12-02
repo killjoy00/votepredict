@@ -160,9 +160,9 @@ type ForecastResponse = {
 
 function modeDescription(mode: ResearchMode) {
   if (mode === 'deep') {
-    return 'Adds targeted current-source research for the members who are both consequential and uncertain.';
+    return 'Adds current research on uncertain votes that could affect the outcome.';
   }
-  return 'Uses the historical model, bill analogues, and evidence already stored in VotePredict.';
+  return 'Uses past votes, similar bills and existing evidence.';
 }
 
 function formatProbability(value: number | undefined): string {
@@ -259,7 +259,7 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
         setBillResults(data.bills ?? []);
       } catch (error) {
         if ((error as Error).name !== 'AbortError') {
-          setSearchError('Could not search the bill store.');
+          setSearchError('Could not search bills.');
           setBillResults([]);
         }
       } finally {
@@ -317,12 +317,12 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
 
   const outcomeSummary = useMemo(() => {
     const probability = forecastResult?.chamber.passageProbability;
-    if (!forecastResult) return 'Select a measure and run a forecast. The chamber conclusion will appear here first.';
+    if (!forecastResult) return 'Choose a bill or proposal to forecast.';
     if (probability === undefined) {
-      return `Floor-vote estimate is withheld because ${forecastResult.diagnostics.cannotPredictMembers} member row${forecastResult.diagnostics.cannotPredictMembers === 1 ? '' : 's'} remain cannot-predict.`;
+      return `No floor estimate: ${forecastResult.diagnostics.cannotPredictMembers} member vote${forecastResult.diagnostics.cannotPredictMembers === 1 ? '' : 's'} could not be predicted.`;
     }
-    const call = probability >= 0.65 ? 'Passage is favored.' : probability <= 0.35 ? 'Passage is not favored.' : 'The chamber call is close.';
-    return `${call} ${forecastResult.diagnostics.directAnalogueMembers} active members have direct votes on the selected historical analogues. This is an uncalibrated estimate conditional on the measure reaching this chamber's floor—not an enactment probability.`;
+    const call = probability >= 0.65 ? 'Passage is favored.' : probability <= 0.35 ? 'Passage is not favored.' : 'The vote is close.';
+    return `${call} ${forecastResult.diagnostics.directAnalogueMembers} members have voted on similar bills. This uncalibrated estimate assumes a floor vote, not enactment.`;
   }, [forecastResult]);
 
   function resetCreatedForecast() {
@@ -374,17 +374,17 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
       const data = (await response.json()) as ForecastResponse;
 
       if (!response.ok || !data.forecastId || !data.result) {
-        throw new Error(data.error || 'Could not execute the forecast.');
+        throw new Error(data.error || 'Could not run the forecast.');
       }
 
       setCreatedForecastId(data.forecastId);
       setForecastResult(data.result);
       setDeepWarning(data.deepError ?? null);
       setRunNotice(data.deepError
-        ? `Deep research did not complete, so VotePredict is showing the persisted Quick baseline. ${data.deepError}`
+        ? `Deep research failed; showing the saved Quick forecast. ${data.deepError}`
         : `${data.result.researchMode === 'deep' ? 'Deep' : 'Quick'} revision ${data.result.revisionNumber} saved privately.`);
     } catch (error) {
-      setRunNotice(error instanceof Error ? error.message : 'Could not execute the forecast.');
+      setRunNotice(error instanceof Error ? error.message : 'Could not run the forecast.');
     } finally {
       setIsCreatingForecast(false);
     }
@@ -392,15 +392,15 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
 
   const resultTitle = forecastResult
     ? `${sourceMode === 'official' ? selectedBill?.identifier ?? 'Bill' : proposalTitle.trim() || 'Proposal'} · ${forecastResult.chamber.name}`
-    : 'No forecast run yet';
+    : 'No forecast yet';
 
   return (
     <main className="workspace-shell">
       <header className="workspace-header">
         <div className="brand">
           <span>
-            <strong>Current / floor forecast</strong>
-            <small>Private forecast workspace</small>
+            <strong>Floor forecast</strong>
+            <small>Private forecast</small>
           </span>
         </div>
         <div className="workspace-meta">
@@ -413,8 +413,8 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
         <section className="composer" aria-labelledby="new-forecast-heading">
           <div className="section-kicker">New forecast</div>
           <div className="composer-heading">
-            <h1 id="new-forecast-heading">Run the vote.</h1>
-            <p>Start with an official Minnesota bill or paste a proposal. The forecast stays private.</p>
+            <h1 id="new-forecast-heading">Create a forecast</h1>
+            <p>Select a Minnesota bill or enter a proposal.</p>
           </div>
 
           <div className="field-group">
@@ -458,7 +458,7 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
                 />
                 <span className="search-status" aria-live="polite">{isSearching ? 'Searching…' : ''}</span>
               </div>
-              <p id="bill-search-help" className="field-help">Searches the current-session bill store by identifier or title.</p>
+              <p id="bill-search-help" className="field-help">Search by bill number or title.</p>
 
               {searchError ? <p className="inline-error" role="alert">{searchError}</p> : null}
 
@@ -513,7 +513,7 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
                     setProposalText(event.target.value);
                     resetCreatedForecast();
                   }}
-                  placeholder="Paste bill language or describe the proposal precisely enough to compare it with historical legislation."
+                  placeholder="Paste bill text or describe the proposed changes."
                   rows={8}
                 />
                 <p className="field-help">At least 20 characters. The original text is preserved with the forecast.</p>
@@ -577,7 +577,7 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
             onClick={handleRun}
           >
             <span>{isCreatingForecast
-              ? researchMode === 'deep' ? 'Researching targeted members…' : 'Running forecast…'
+              ? researchMode === 'deep' ? 'Researching members…' : 'Running forecast…'
               : researchMode === 'deep' ? 'Run Deep forecast' : 'Run Quick forecast'}</span>
             <span aria-hidden="true">→</span>
           </button>
@@ -606,7 +606,7 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
 
           <article className={`outcome-card ${forecastResult ? 'has-result' : 'empty-outcome'}`}>
             <div className="outcome-copy">
-              <span className="outcome-label">Floor passage estimate · uncalibrated</span>
+              <span className="outcome-label">Estimated floor passage · uncalibrated</span>
               <strong className="outcome-value">{formatProbability(forecastResult?.chamber.passageProbability)}</strong>
               <p>{outcomeSummary}</p>
             </div>
@@ -665,8 +665,8 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
                 {!forecastResult ? (
                   <div className="table-empty-state">
                     <div className="empty-rule" />
-                    <strong>Member calls will appear here.</strong>
-                    <p>Sort by probability or uncertainty, isolate parties, researched members, and cannot-predict cases, then open a member for the evidence trail.</p>
+                    <strong>No member predictions yet.</strong>
+                    <p>Run a forecast to see predictions and supporting evidence.</p>
                   </div>
                 ) : visibleMembers.length === 0 ? (
                   <div className="table-empty-state compact-empty">
@@ -716,24 +716,24 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
                   ) : null}
 
                   <div className="detail-section">
-                    <h5>Why this number</h5>
+                    <h5>Prediction details</h5>
                     <p>{selectedMember.strongestReason}</p>
                     <dl className="support-trail">
                       <div><dt>Global history</dt><dd>{selectedMember.support.global}</dd></div>
                       <div><dt>Party history</dt><dd>{selectedMember.support.party}</dd></div>
                       <div><dt>Member history</dt><dd>{selectedMember.support.member}</dd></div>
-                      <div><dt>Analogue weight</dt><dd>{selectedMember.support.analogue.toFixed(2)}</dd></div>
+                      <div><dt>Similar-bill weight</dt><dd>{selectedMember.support.analogue.toFixed(2)}</dd></div>
                     </dl>
                   </div>
 
                   <div className="detail-section">
-                    <h5>Historical analogue</h5>
+                    <h5>Similar bill</h5>
                     {selectedMember.analogue ? (
                       <div className="member-analogue">
                         <div><strong>{selectedMember.analogue.identifier}</strong><span>{selectedMember.analogue.occurredOn} · member voted {selectedMember.analogue.memberChoice === 'yea' ? 'Yes' : 'No'}</span></div>
                         <p>{selectedMember.analogue.reasons.join(' · ')}</p>
                       </div>
-                    ) : <p>No direct member vote was found on the selected analogue set.</p>}
+                    ) : <p>No recorded vote on the selected similar bills.</p>}
                   </div>
 
                   <div className="detail-section">
@@ -765,12 +765,12 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
                               </article>
                             ))}
                           </div>
-                        ) : <p>No source-backed evidence was returned for this target.</p>}
+                        ) : <p>No supporting sources found.</p>}
                       </>
                     ) : forecastResult?.researchMode === 'deep' ? (
-                      <p>This member was not selected for Deep research; targeting was limited to the most pivotal, uncertain, under-evidenced members.</p>
+                      <p>This member was not selected for Deep research.</p>
                     ) : (
-                      <p>Run Deep mode to target consequential uncertain members for current-source research.</p>
+                      <p>Deep adds current research for key uncertain votes.</p>
                     )}
                   </div>
                 </section>
@@ -779,37 +779,37 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
 
             <aside className="result-panel diagnostic-panel">
               <span className="section-kicker">{forecastResult?.researchMode === 'deep' ? 'Deep research' : 'Diagnostics'}</span>
-              <h3>{forecastResult?.researchMode === 'deep' ? 'Research only where it matters.' : 'Evidence without the clutter.'}</h3>
+              <h3>{forecastResult?.researchMode === 'deep' ? 'Research details' : 'Model details'}</h3>
               <p>
                 {forecastResult
                   ? forecastResult.researchMode === 'deep'
-                    ? 'Target selection, source-backed evidence, exclusions, contradictions, and chamber movement stay visible below the call.'
-                    : 'Quick mode combines historical member tendencies with direct member votes on as-of-safe historical analogues. Historical backtesting shows a small member-level lift from the analogue layer, but not validated passage-odds skill.'
+                    ? 'See the research sources and how predictions changed.'
+                    : 'Quick uses voting history and earlier similar bills. Testing showed a small gain in member predictions, not validated passage probabilities.'
                   : researchMode === 'deep'
-                    ? 'Deep mode ranks members by exact pivotality, uncertainty, and evidence need instead of researching the entire chamber.'
-                    : 'The result view keeps model support, analogues, direct evidence, exclusions, and source provenance inspectable without crowding the chamber call.'}
+                    ? 'Deep focuses on uncertain votes that could affect the result.'
+                    : 'See the evidence and similar bills behind the estimate.'}
               </p>
               <dl className="diagnostic-list">
                 <div><dt>Target chamber</dt><dd>{forecastResult?.chamber.name ?? selectedChamber?.name ?? 'Not selected'}</dd></div>
                 <div><dt>Research mode</dt><dd>{forecastResult ? forecastResult.researchMode === 'deep' ? 'Deep' : 'Quick' : researchMode === 'deep' ? 'Deep' : 'Quick'}</dd></div>
-                <div><dt>As-of policy</dt><dd>Locked</dd></div>
-                <div><dt>Selected analogues</dt><dd>{forecastResult?.diagnostics.selectedAnalogues ?? '—'}</dd></div>
-                <div><dt>Direct member coverage</dt><dd>{forecastResult ? `${forecastResult.diagnostics.directAnalogueMembers}/${forecastResult.chamber.activeMembers}` : '—'}</dd></div>
+                <div><dt>Evidence cutoff</dt><dd>Locked</dd></div>
+                <div><dt>Similar bills</dt><dd>{forecastResult?.diagnostics.selectedAnalogues ?? '—'}</dd></div>
+                <div><dt>Members with similar-bill votes</dt><dd>{forecastResult ? `${forecastResult.diagnostics.directAnalogueMembers}/${forecastResult.chamber.activeMembers}` : '—'}</dd></div>
                 <div><dt>Cannot predict</dt><dd>{forecastResult?.diagnostics.cannotPredictMembers ?? '—'}</dd></div>
                 {forecastResult?.research ? (
                   <>
-                    <div><dt>Research targets</dt><dd>{forecastResult.research.targetCount}</dd></div>
+                    <div><dt>Members researched</dt><dd>{forecastResult.research.targetCount}</dd></div>
                     <div><dt>Evidence included</dt><dd>{forecastResult.research.includedEvidenceCount}</dd></div>
                     <div><dt>Evidence excluded</dt><dd>{forecastResult.research.excludedEvidenceCount}</dd></div>
                     <div><dt>Contradictions</dt><dd>{forecastResult.research.contradictions}</dd></div>
-                    <div><dt>Passage movement</dt><dd>{formatMovement(forecastResult.research.chamberPassageMovement)}</dd></div>
+                    <div><dt>Change in passage probability</dt><dd>{formatMovement(forecastResult.research.chamberPassageMovement)}</dd></div>
                   </>
                 ) : null}
               </dl>
 
               {forecastResult?.analogues.length ? (
                 <div className="diagnostic-section">
-                  <h4>Strongest analogues</h4>
+                  <h4>Most similar bills</h4>
                   <div className="analogue-list">
                     {forecastResult.analogues.slice(0, 5).map((analogue) => (
                       <div key={analogue.voteEventId} className="analogue-row">
@@ -835,9 +835,9 @@ export function ForecastWorkspace({ ownerEmail, session, chambers }: ForecastWor
           </div>
 
           <footer className="provenance-bar">
-            <span>Historical votes + dated as-of-safe bill analogues</span>
-            <span>Source-backed Deep evidence</span>
-            <span>Explicit cannot-predict</span>
+            <span>Historical votes and similar bills</span>
+            <span>Deep research sources</span>
+            <span>Missing predictions flagged</span>
           </footer>
         </section>
       </div>

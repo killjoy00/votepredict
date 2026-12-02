@@ -201,7 +201,7 @@ export function ForecastWorkflowDesk({ detail }: { detail: Detail }) {
           overrides: overriddenMembers.map((member) => ({
             membershipId: member.membershipId,
             yesProbability: scenarioOverrides[member.membershipId],
-            rationale: 'User-controlled counterfactual assumption',
+            rationale: 'User-specified vote assumption',
           })),
         }),
       });
@@ -288,7 +288,7 @@ export function ForecastWorkflowDesk({ detail }: { detail: Detail }) {
     <div className="workflow-desk">
       <section className="workflow-section revision-section">
         <div className="section-heading">
-          <div><span className="kicker">Immutable history</span><h2>Revisions</h2></div>
+          <div><span className="kicker">History</span><h2>Revisions</h2></div>
           <div className="update-actions">
             <button type="button" onClick={() => updateForecast('quick')} disabled={Boolean(updating)}>{updating === 'quick' ? 'Updating…' : 'Update Quick'}</button>
             <button type="button" className="deep" onClick={() => updateForecast('deep')} disabled={Boolean(updating)}>{updating === 'deep' ? 'Researching…' : 'Update Deep'}</button>
@@ -321,16 +321,16 @@ export function ForecastWorkflowDesk({ detail }: { detail: Detail }) {
 
         {diff ? (
           <div className="diff-result">
-            <div className="diff-metrics"><div><span>Passage movement</span><strong>{movement(diff.passageProbabilityDelta)}</strong></div><div><span>Expected Yes</span><strong>{diff.expectedYesDelta === undefined ? '—' : `${diff.expectedYesDelta > 0 ? '+' : ''}${diff.expectedYesDelta.toFixed(1)}`}</strong></div><div><span>Members changed</span><strong>{diff.memberChanges.length}</strong></div></div>
-            {diff.memberChanges.length ? <div className="change-list">{diff.memberChanges.slice(0, 15).map((change) => <div key={change.membershipId}><strong>{change.memberName}</strong><span>{percent(change.fromProbability)} → {percent(change.toProbability)}</span><small>{movement(change.delta)}</small></div>)}</div> : <p className="quiet">No member point probabilities changed between these revisions.</p>}
+            <div className="diff-metrics"><div><span>Change in passage probability</span><strong>{movement(diff.passageProbabilityDelta)}</strong></div><div><span>Expected Yes</span><strong>{diff.expectedYesDelta === undefined ? '—' : `${diff.expectedYesDelta > 0 ? '+' : ''}${diff.expectedYesDelta.toFixed(1)}`}</strong></div><div><span>Members changed</span><strong>{diff.memberChanges.length}</strong></div></div>
+            {diff.memberChanges.length ? <div className="change-list">{diff.memberChanges.slice(0, 15).map((change) => <div key={change.membershipId}><strong>{change.memberName}</strong><span>{percent(change.fromProbability)} → {percent(change.toProbability)}</span><small>{movement(change.delta)}</small></div>)}</div> : <p className="quiet">No member predictions changed.</p>}
           </div>
         ) : null}
       </section>
 
       <section className="workflow-grid">
         <article className="workflow-section">
-          <div className="section-heading"><div><span className="kicker">Counterfactual</span><h2>Scenario</h2></div></div>
-          <p className="section-copy">Branch from the latest official revision. These assumptions never alter the saved forecast, evidence, or training truth.</p>
+          <div className="section-heading"><div><span className="kicker">What-if analysis</span><h2>Scenario</h2></div></div>
+          <p className="section-copy">Try different member votes without changing the saved forecast.</p>
           <label className="text-field"><span>Name</span><input value={scenarioName} onChange={(event) => setScenarioName(event.target.value)} /></label>
           <div className="member-picker scenario-picker">
             {detail.latestMembers.map((member) => {
@@ -339,24 +339,24 @@ export function ForecastWorkflowDesk({ detail }: { detail: Detail }) {
             })}
           </div>
           <button className="primary" type="button" onClick={createScenario} disabled={scenarioLoading}>{scenarioLoading ? 'Calculating…' : `Create scenario${overriddenMembers.length ? ` · ${overriddenMembers.length} override${overriddenMembers.length === 1 ? '' : 's'}` : ''}`}</button>
-          {scenario ? <div className="derived-result"><span>No official data changed</span><div><strong>{percent(scenario.base.passageProbability)}</strong><b>→</b><strong>{percent(scenario.scenario.passageProbability)}</strong></div><small>Expected Yes {scenario.base.expectedYes?.toFixed(1) ?? '—'} → {scenario.scenario.expectedYes?.toFixed(1) ?? '—'} · {scenario.scenario.cannotPredictCount} unresolved</small></div> : null}
+          {scenario ? <div className="derived-result"><span>Saved forecast unchanged</span><div><strong>{percent(scenario.base.passageProbability)}</strong><b>→</b><strong>{percent(scenario.scenario.passageProbability)}</strong></div><small>Expected Yes {scenario.base.expectedYes?.toFixed(1) ?? '—'} → {scenario.scenario.expectedYes?.toFixed(1) ?? '—'} · {scenario.scenario.cannotPredictCount} unresolved</small></div> : null}
         </article>
 
         <article className="workflow-section">
-          <div className="section-heading"><div><span className="kicker">Selected members</span><h2>Subset</h2></div></div>
-          <p className="section-copy">Analyze any named group against the latest revision. Vote distribution only—no procedural pass/fail threshold is inferred.</p>
+          <div className="section-heading"><div><span className="kicker">Selected members</span><h2>Group analysis</h2></div></div>
+          <p className="section-copy">See expected votes for a selected group. No passage estimate is calculated.</p>
           <label className="text-field"><span>Name</span><input value={subsetName} onChange={(event) => setSubsetName(event.target.value)} /></label>
           <div className="member-picker subset-picker">
             {detail.latestMembers.map((member) => <label className="picker-row subset-row" key={member.membershipId}><div><strong>{member.memberName}</strong><small>{member.party} · {member.district} · {percent(member.yesProbability)}</small></div><input type="checkbox" checked={subsetMembers.has(member.membershipId)} onChange={() => toggleSubsetMember(member.membershipId)} /></label>)}
           </div>
-          <button className="primary" type="button" onClick={createSubset} disabled={subsetLoading}>{subsetLoading ? 'Calculating…' : `Analyze subset${subsetMembers.size ? ` · ${subsetMembers.size}` : ''}`}</button>
+          <button className="primary" type="button" onClick={createSubset} disabled={subsetLoading}>{subsetLoading ? 'Calculating…' : `Analyze group${subsetMembers.size ? ` · ${subsetMembers.size}` : ''}`}</button>
           {subset ? <div className="derived-result subset-result"><span>{subset.aggregate.proceduralNote}</span><div><strong>{subset.aggregate.expectedYes?.toFixed(1) ?? '—'} expected Yes</strong></div><small>80% member-count range {subset.aggregate.yesLow ?? '—'}–{subset.aggregate.yesHigh ?? '—'} · {subset.aggregate.cannotPredictCount} unresolved</small></div> : null}
         </article>
       </section>
 
       <section className="workflow-section share-section">
-        <div className="section-heading"><div><span className="kicker">Explicit access</span><h2>Read-only share</h2></div><button type="button" className="quiet-button" onClick={refreshShares}>{sharesLoaded ? 'Refresh links' : 'Show existing links'}</button></div>
-        <p className="section-copy">A link exposes one selected revision only. It does not grant workspace access, and it can be revoked here.</p>
+        <div className="section-heading"><div><span className="kicker">Sharing</span><h2>Share forecast</h2></div><button type="button" className="quiet-button" onClick={refreshShares}>{sharesLoaded ? 'Refresh links' : 'Show existing links'}</button></div>
+        <p className="section-copy">Share one saved revision without giving access to your workspace.</p>
         <div className="share-controls"><select value={shareRevisionId} onChange={(event) => setShareRevisionId(event.target.value)}>{detail.revisions.map((revision) => <option value={revision.id} key={revision.id}>Revision {revision.revisionNumber} · {revision.researchMode}</option>)}</select><input value={shareLabel} onChange={(event) => setShareLabel(event.target.value)} placeholder="Optional label" /><button type="button" onClick={createShare} disabled={shareLoading || !shareRevisionId}>{shareLoading ? 'Creating…' : 'Create link'}</button></div>
         {shareUrl ? <div className="share-url"><input readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /><button type="button" onClick={() => navigator.clipboard?.writeText(shareUrl)}>Copy</button></div> : null}
         {sharesLoaded ? <div className="share-list">{shares.length === 0 ? <p className="quiet">No share links created yet.</p> : shares.map((share) => <div key={share.id}><span>r{share.revisionNumber}{share.label ? ` · ${share.label}` : ''}</span><small>{share.revokedAt ? 'Revoked' : `Created ${date(share.createdAt)}`}</small>{share.revokedAt ? null : <button type="button" onClick={() => revokeShare(share.id)}>Revoke</button>}</div>)}</div> : null}
