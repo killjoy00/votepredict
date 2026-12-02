@@ -261,3 +261,53 @@ test("finance remains separate from policy direction; exact original summary is 
   assert.equal(c.groups.all.withExact2026ReportAndV2Summary,123);
   assert.equal(c.groups.incoming.withExact2026ReportAndV2Summary,51);
 });
+
+test("reviewed racetrack context binds only exact projected seats and cannot become directional evidence", () => {
+  const raw = JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json", "utf8")) as {
+    districtContextSourcePlan: { municipalityDistrictReview: {
+      links: Array<{ id: string; venue: string; seat: string; lrlId: string; premisesSource: string; districtSource: string;
+        originalRetentionVerified: boolean; productionAdmissionVerified: boolean; positionInferenceAllowed: boolean; servingEligible: boolean; canonicalWriteAllowed: boolean; modelWeight: number }>;
+      coverage: { distinctVenues: number; distinctProjectedMembers: number; houseDistrictLinks: number; senateDistrictLinks: number; remainingMembersWithoutVerifiedFacilityLink: number };
+      holds: Array<{ venue: string; chamber: string; candidateDistricts: string[] }>;
+    } };
+    members: Array<{ lrlId: string; seat: string; districtContextReferences?: string[] }>;
+  };
+  const context = raw.districtContextSourcePlan.municipalityDistrictReview;
+  const links = context.links;
+  assert.equal(new Set(links.map(l => l.id)).size, links.length);
+  assert.deepEqual(links.map(l => [l.venue, l.seat, l.lrlId]), [
+    ["Running Aces", "house:32A", "15476"],
+    ["Running Aces", "senate:32", "15691"],
+    ["Canterbury Park", "senate:54", "15701"],
+  ]);
+  for (const l of links) {
+    assert.equal(new URL(l.premisesSource).protocol, "https:");
+    assert.equal(new URL(l.districtSource).protocol, "https:");
+    assert.equal(l.originalRetentionVerified, false);
+    assert.equal(l.productionAdmissionVerified, false);
+    assert.equal(l.positionInferenceAllowed, false);
+    assert.equal(l.servingEligible, false);
+    assert.equal(l.canonicalWriteAllowed, false);
+    assert.equal(l.modelWeight, 0);
+    const member = raw.members.find(m => m.lrlId === l.lrlId);
+    assert.ok(member);
+    assert.equal(member.seat, l.seat);
+    assert.ok(member.districtContextReferences?.includes(l.id));
+    const issueMember = audit.members.find(m => m.lrlId === l.lrlId)!;
+    assert.ok(Object.values(issueMember.issueEvidenceMatrix).every(cell =>
+      [...cell.direct, ...cell.package, ...cell.leads].every(ref => ref.ref !== l.id)));
+  }
+  for (const m of raw.members) {
+    assert.deepEqual(m.districtContextReferences ?? [], links.filter(l => l.lrlId === m.lrlId).map(l => l.id));
+  }
+  assert.deepEqual(context.coverage, {
+    distinctVenues: new Set(links.map(l => l.venue)).size,
+    distinctProjectedMembers: new Set(links.map(l => l.lrlId)).size,
+    houseDistrictLinks: links.filter(l => l.seat.startsWith("house:")).length,
+    senateDistrictLinks: links.filter(l => l.seat.startsWith("senate:")).length,
+    remainingMembersWithoutVerifiedFacilityLink: raw.members.filter(m => !m.districtContextReferences?.length).length,
+  });
+  assert.ok(context.holds.some(h => h.venue === "Canterbury Park" && h.chamber === "house" &&
+    h.candidateDistricts.includes("54A") && h.candidateDistricts.includes("54B")));
+  assert.ok(!links.some(l => l.venue === "Canterbury Park" && l.seat.startsWith("house:")));
+});
