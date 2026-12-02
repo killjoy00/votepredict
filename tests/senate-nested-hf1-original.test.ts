@@ -14,6 +14,43 @@ import {fetchCanonicalGovernmentSource,boundedBody} from '../src/operations/sena
 import {hash} from '../src/operations/senate-vote-paper-parser.js';
 import {parseSenateJournalText} from '../src/sources/minnesota/senate-journals.js';
 
+// The original-source canary must still acquire and authenticate the exact
+// publisher bytes. Retry only fetch transport exceptions, not HTTP responses,
+// publisher-identity failures, parser failures or digest/length mismatches.
+async function retryCanaryTransport<T>(operation:()=>Promise<T>,
+ wait:(ms:number)=>Promise<void>=ms=>new Promise(resolve=>setTimeout(resolve,ms))):Promise<T>{
+ const delays=[2_000,6_000];
+ for(let attempt=0;;attempt++){
+  try{return await operation()}
+  catch(error){
+   const transient=(error instanceof TypeError&&error.message==='fetch failed')
+    ||(error instanceof Error&&error.name==='TimeoutError');
+   if(!transient||attempt>=delays.length)throw error;
+   await wait(delays[attempt]);
+  }
+ }
+}
+
+test('original-source canary transport retry is bounded and preserves failure gates',async()=>{
+ const failure=new TypeError('fetch failed');let calls=0;const delays:number[]=[];
+ const wait=async(ms:number)=>{delays.push(ms)};
+ assert.equal(await retryCanaryTransport(async()=>{
+  if(++calls<3)throw failure;return 'original';
+ },wait),'original');
+ assert.equal(calls,3);assert.deepEqual(delays,[2000,6000]);
+ calls=0;delays.length=0;
+ await assert.rejects(retryCanaryTransport(async()=>{calls++;throw failure},wait),error=>error===failure);
+ assert.equal(calls,3);assert.deepEqual(delays,[2000,6000]);
+ for(const invalid of [new Error('Invalid publisher alias'),new Error('digest mismatch'),new TypeError('unexpected parser error')]){
+  calls=0;delays.length=0;
+  await assert.rejects(retryCanaryTransport(async()=>{calls++;throw invalid},wait),error=>error===invalid);
+  assert.equal(calls,1);assert.deepEqual(delays,[]);
+ }
+ calls=0;delays.length=0;
+ const http=await retryCanaryTransport(async()=>{calls++;return new Response(null,{status:503})},wait);
+ assert.equal(http.status,503);assert.equal(calls,1);assert.deepEqual(delays,[]);
+});
+
 /**
  * A keyless primary-source proof in ordinary PR CI, not a protected production
  * action. It outputs only the government PDF digest and safe aggregate counts.
@@ -157,7 +194,7 @@ test('HF100 original paper verifier replay has complete named rolls and explicit
   // Independently verify the literal printed page.line numbering in the
   // Revisor FIRST UNOFFICIAL PDF, not in a latest/engrossed substitute.
   // In-memory anchor proof is not an assembled amended bill or publication proof.
-  const {response,resolvedUrl}=await fetchCanonicalGovernmentSource(HF100_FIRST_UE_PDF,'bill_text');
+  const {response,resolvedUrl}=await retryCanaryTransport(()=>fetchCanonicalGovernmentSource(HF100_FIRST_UE_PDF,'bill_text'));
   assert.equal(response.ok,true);
   assert.equal(resolvedUrl,HF100_FIRST_UE_PDF);
   const pdfBytes=await boundedBody(response,15_000_000);
@@ -231,7 +268,7 @@ test('HF100 original paper verifier replay has complete named rolls and explicit
   // Independent current official Revisor SECOND unofficial successor source.
   // The original first-UE / journal hashes above remain hard gates. Source
   // witnessing is retrospective, never publication-by-the-vote verification.
-  const secondSource=await fetchCanonicalGovernmentSource(HF100_SECOND_UE_PDF,'bill_text');
+  const secondSource=await retryCanaryTransport(()=>fetchCanonicalGovernmentSource(HF100_SECOND_UE_PDF,'bill_text'));
   assert.equal(secondSource.response.ok,true);
   assert.equal(secondSource.resolvedUrl,HF100_SECOND_UE_PDF);
   const secondBytes=await boundedBody(secondSource.response,15_000_000);

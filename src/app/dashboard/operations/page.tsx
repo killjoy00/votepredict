@@ -46,8 +46,8 @@ export default async function OperationsPage() {
   return (
     <main className="ops-shell">
       <header className="ops-header">
-        <a href="/dashboard">← Forecast desk</a>
-        <div><span className="kicker">Production operations</span><h1>Health + scorecards</h1><p>Freshness, serving integrity, official outcome reconciliation, and forecast performance by stage.</p></div>
+        <a href="/dashboard">← Home</a>
+        <div><span className="kicker">Operations</span><h1>System health and model performance</h1><p>Data updates, model checks and forecast accuracy.</p></div>
         <div className={`health-chip ${health.warnings.length || introductionResult.error ? 'warning' : 'clear'}`}>{health.warnings.length || introductionResult.error ? 'Review warnings' : 'No active warnings'}</div>
       </header>
 
@@ -67,17 +67,17 @@ export default async function OperationsPage() {
 
       <section className={`panel intro-scorecard ${introductionResult.error ? 'intro-failed' : ''}`}>
         <div className="panel-heading">
-          <div><span className="kicker">Introduction stage · source_chamber_passage</span><h2>Frozen v4 serving accountability</h2></div>
+          <div><span className="kicker">Introduction model</span><h2>Introduction model v4 performance</h2></div>
           <span>{introduction ? `${introduction.targetSession} · ${introduction.modelVersion}` : 'integrity check failed'}</span>
         </div>
         {introductionResult.error ? (
-          <div className="intro-error"><strong>Introduction serving verification failed.</strong><p>{introductionResult.error}</p></div>
+          <div className="intro-error"><strong>Introduction model verification failed.</strong><p>{introductionResult.error}</p></div>
         ) : introduction ? (
           <>
-            <p className="panel-copy intro-copy">Replays the exact frozen 2025–26 prediction set against authoritative source-chamber outcomes. The prediction digest must match the promotion artifact before metrics are shown.</p>
+            <p className="panel-copy intro-copy">Compares the original 2025–26 predictions with official outcomes. Metrics appear only if the saved predictions pass verification.</p>
             <div className="intro-strip">
-              <div><span>Prediction integrity</span><strong className={introduction.predictionIntegrity.verified ? 'good' : 'bad'}>{introduction.predictionIntegrity.verified ? 'Verified' : 'Mismatch'}</strong></div>
-              <div><span>Corpus</span><strong>{introduction.corpus.observedBills.toLocaleString()} / {introduction.corpus.expectedBills.toLocaleString()}</strong></div>
+              <div><span>Prediction verification</span><strong className={introduction.predictionIntegrity.verified ? 'good' : 'bad'}>{introduction.predictionIntegrity.verified ? 'Verified' : 'Mismatch'}</strong></div>
+              <div><span>Bills</span><strong>{introduction.corpus.observedBills.toLocaleString()} / {introduction.corpus.expectedBills.toLocaleString()}</strong></div>
               <div><span>Outcomes labeled</span><strong>{introduction.corpus.labeledBills.toLocaleString()}</strong></div>
               <div><span>Brier</span><strong>{metric(introduction.metrics.brier, 5)}</strong></div>
               <div><span>Log loss</span><strong>{metric(introduction.metrics.logLoss, 5)}</strong></div>
@@ -87,17 +87,17 @@ export default async function OperationsPage() {
             </div>
             <div className="intro-details">
               <div>
-                <span className="kicker">Corpus + inputs</span>
-                <p><strong>{introduction.corpus.textEligibleBills.toLocaleString()}</strong> title + purpose-text · <strong>{introduction.corpus.titleOnlyFallbackBills}</strong> title-only fallback · <strong>{introduction.corpus.unlabeledBills}</strong> unresolved outcomes</p>
+                <span className="kicker">Data and inputs</span>
+                <p><strong>{introduction.corpus.textEligibleBills.toLocaleString()}</strong> title and purpose statement · <strong>{introduction.corpus.titleOnlyFallbackBills}</strong> title only · <strong>{introduction.corpus.unlabeledBills}</strong> unresolved outcomes</p>
                 <p>Observed pass rate {percent(introduction.metrics.observedRate)} · mean predicted {percent(introduction.metrics.meanProbability)}</p>
               </div>
               <div>
-                <span className="kicker">Chamber slices</span>
+                <span className="kicker">By chamber</span>
                 <p>House · {introduction.byChamber.house.bills.toLocaleString()} bills · Brier {metric(introduction.byChamber.house.brier, 5)} · AP {metric(introduction.byChamber.house.averagePrecision, 4)}</p>
                 <p>Senate · {introduction.byChamber.senate.bills.toLocaleString()} bills · Brier {metric(introduction.byChamber.senate.brier, 5)} · AP {metric(introduction.byChamber.senate.averagePrecision, 4)}</p>
               </div>
               <div>
-                <span className="kicker">Frozen provenance</span>
+                <span className="kicker">Training and evaluation</span>
                 <p>Trained through {introduction.trainedThroughSession} · {introduction.provenance.trainingRows.toLocaleString()} bills / {introduction.provenance.trainingPositives} passes</p>
                 <p title={introduction.provenance.predictionSha256}>Prediction set {shortHash(introduction.provenance.predictionSha256)} · eval {introduction.provenance.evaluationCommit.slice(0, 8)}</p>
               </div>
@@ -118,23 +118,23 @@ export default async function OperationsPage() {
 
       <div className="ops-grid">
         <section className="panel">
-          <div className="panel-heading"><div><span className="kicker">Official floor truth</span><h2>Outcome reconciliation</h2></div><span>{queue.length} open</span></div>
-          <p className="panel-copy">VotePredict never guesses which passage event is the final floor scorecard outcome. Review matching official bill/chamber passage votes and explicitly link the right one.</p>
+          <div className="panel-heading"><div><span className="kicker">Official outcomes</span><h2>Link official votes</h2></div><span>{queue.length} open</span></div>
+          <p className="panel-copy">Select the official passage vote to score each forecast.</p>
           <OutcomeResolutionQueue rows={queue} />
         </section>
 
         <section className="panel">
           <div className="panel-heading"><div><span className="kicker">System state</span><h2>Operational health</h2></div><span>as of {new Date(health.generatedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span></div>
-          {health.warnings.length ? <div className="warning-list">{health.warnings.map((warning) => <div key={warning}>{warning}</div>)}</div> : <div className="clear-state">No ingestion, source, or Deep research warnings are active.</div>}
+          {health.warnings.length ? <div className="warning-list">{health.warnings.map((warning) => <div key={warning}>{warning}</div>)}</div> : <div className="clear-state">No data or research warnings.</div>}
           <div className={`model-state ${memberModel.rollbackActive ? 'rollback' : ''}`}>
-            <div><span>Serving member model</span><strong>{memberModel.modelVersion}</strong></div>
-            <div><span>Member history</span><strong>{memberModel.memberHistoryHalfLifeDays === null ? 'Raw history' : `${memberModel.memberHistoryHalfLifeDays}-day half-life`}</strong></div>
+            <div><span>Current member model</span><strong>{memberModel.modelVersion}</strong></div>
+            <div><span>Member history</span><strong>{memberModel.memberHistoryHalfLifeDays === null ? 'Unweighted history' : `${memberModel.memberHistoryHalfLifeDays}-day half-life`}</strong></div>
             <div><span>Rollback</span><strong>{memberModel.rollbackActive ? 'ACTIVE' : 'Standby'}</strong></div>
-            <div><span>Non-serving shadow</span><strong>{memberModel.shadowModelVersion}</strong></div>
+            <div><span>Comparison model (inactive)</span><strong>{memberModel.shadowModelVersion}</strong></div>
             <small>{memberModel.rollbackActive ? 'Legacy v1.1 is serving. Clear the rollback control and redeploy to restore decay-180.' : `Emergency rollback control: ${memberModel.rollbackControl}=1, then redeploy.`}</small>
           </div>
-          <div className="health-block"><h3>Latest ingestion runs</h3>{health.ingestion.length === 0 ? <p>No ingestion run history recorded.</p> : health.ingestion.map((run) => <div className="health-row" key={`${run.sourceSystem}-${run.scope}`}><div><strong>{run.sourceSystem}</strong><small>{run.scope}</small></div><span className={`status ${run.status}`}>{run.status}</span><span>{hours(run.ageHours)} ago</span><small>{run.voteEvents} votes · {run.memberVotes} member votes</small></div>)}</div>
-          <div className="health-block"><h3>Source freshness</h3>{health.sourceFreshness.map((source) => <div className="health-row" key={source.sourceKind}><div><strong>{source.sourceKind}</strong><small>{source.documents} documents</small></div><span>{hours(source.ageHours)} ago</span><small>{source.recentHttpFailures ? `${source.recentHttpFailures} recent HTTP failures` : 'no recent HTTP failures'}</small></div>)}</div>
+          <div className="health-block"><h3>Latest data updates</h3>{health.ingestion.length === 0 ? <p>No recorded data updates.</p> : health.ingestion.map((run) => <div className="health-row" key={`${run.sourceSystem}-${run.scope}`}><div><strong>{run.sourceSystem}</strong><small>{run.scope}</small></div><span className={`status ${run.status}`}>{run.status}</span><span>{hours(run.ageHours)} ago</span><small>{run.voteEvents} votes · {run.memberVotes} member votes</small></div>)}</div>
+          <div className="health-block"><h3>Source update dates</h3>{health.sourceFreshness.map((source) => <div className="health-row" key={source.sourceKind}><div><strong>{source.sourceKind}</strong><small>{source.documents} documents</small></div><span>{hours(source.ageHours)} ago</span><small>{source.recentHttpFailures ? `${source.recentHttpFailures} recent HTTP failures` : 'no recent HTTP failures'}</small></div>)}</div>
           <div className="research-line"><span>Deep research, last 24h</span><strong>{health.research.completed} completed · {health.research.failed} failed · {health.research.running} active</strong></div>
           <div className="research-line"><span>Daily forecast snapshots</span><strong>{health.continuousForecasting.enabledSchedules} enabled · {health.continuousForecasting.completed24Hours} completed · {health.continuousForecasting.failed24Hours} failed</strong></div>
           <div className="research-line"><span>Model monitoring</span><strong>{health.continuousForecasting.openDriftAlerts} open drift alerts · {health.continuousForecasting.dueSchedules} overdue</strong></div>
@@ -142,11 +142,11 @@ export default async function OperationsPage() {
       </div>
 
       <section className="panel revisions-panel">
-        <div className="panel-heading"><div><span className="kicker">Current/floor frozen predictions vs actuals</span><h2>Scored revisions</h2></div><span>{floorScorecard.scoredRevisions} revision{floorScorecard.scoredRevisions === 1 ? '' : 's'}</span></div>
-        {floorScorecard.revisions.length === 0 ? <div className="empty-score"><strong>No production floor outcomes have been reconciled yet.</strong><p>The scorecard starts only after you explicitly link a saved bill forecast to its official passage vote. Revisions generated on the same calendar date as the official vote are excluded because the source data does not establish which came first.</p></div> : <div className="revision-table"><div className="revision-head"><span>Forecast</span><span>Revision</span><span>Passage</span><span>Brier</span><span>Yes error</span><span>Members</span></div>{floorScorecard.revisions.map((row) => <div className="revision-score" key={row.revisionId}><div><strong>{row.targetLabel}</strong><small>{row.chamberName} · actual {row.actualYes} Yes on {row.actualOccurredOn}</small></div><span>r{row.revisionNumber} · {row.researchMode}</span><span>{percent(row.passageProbability)} → {row.actualPassed === null ? '—' : row.actualPassed ? 'pass' : 'fail'}</span><span>{metric(row.passageBrier)}</span><span>{row.yesAbsoluteError === undefined ? '—' : row.yesAbsoluteError.toFixed(1)}</span><span>{percent(row.memberAccuracy)}<small>{row.memberResolved} scored</small></span></div>)}</div>}
+        <div className="panel-heading"><div><span className="kicker">Floor forecast results</span><h2>Scored forecasts</h2></div><span>{floorScorecard.scoredRevisions} revision{floorScorecard.scoredRevisions === 1 ? '' : 's'}</span></div>
+        {floorScorecard.revisions.length === 0 ? <div className="empty-score"><strong>No linked official floor outcomes yet.</strong><p>Link an official passage vote to score earlier forecasts. Same-day revisions are excluded because the order of events is unknown.</p></div> : <div className="revision-table"><div className="revision-head"><span>Forecast</span><span>Revision</span><span>Passage</span><span>Brier</span><span>Yes error</span><span>Members</span></div>{floorScorecard.revisions.map((row) => <div className="revision-score" key={row.revisionId}><div><strong>{row.targetLabel}</strong><small>{row.chamberName} · actual {row.actualYes} Yes on {row.actualOccurredOn}</small></div><span>r{row.revisionNumber} · {row.researchMode}</span><span>{percent(row.passageProbability)} → {row.actualPassed === null ? '—' : row.actualPassed ? 'pass' : 'fail'}</span><span>{metric(row.passageBrier)}</span><span>{row.yesAbsoluteError === undefined ? '—' : row.yesAbsoluteError.toFixed(1)}</span><span>{percent(row.memberAccuracy)}<small>{row.memberResolved} scored</small></span></div>)}</div>}
       </section>
 
-      <footer>Introduction scoring verifies the frozen session prediction digest before showing retrospective metrics. Current/floor scoring uses only unambiguously pre-vote frozen revisions. The two targets remain separate.</footer>
+      <footer>Introduction and floor forecasts are scored separately. Only confirmed pre-vote floor predictions qualify.</footer>
 
       <style>{`
         :global(body) { background: #f5f6f2; }

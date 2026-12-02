@@ -57,13 +57,13 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
         <nav className={styles.topLinks} aria-label="Workspace navigation">
           <Link href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
           <Link href="/dashboard/legislators">All legislators</Link>
-          <Link href="/dashboard">Forecast desk</Link>
+          
         </nav>
       </header>
 
       <section className={styles.hero}>
         <div>
-          <span className={styles.kicker}>Issue dossier</span>
+          <span className={styles.kicker}>Issue profile</span>
           <h1>{dossier.label}</h1>
           <p className={styles.heroName}>{dossier.profile.name}</p>
           <p className={styles.heroMeta}>
@@ -84,7 +84,7 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
           <small>{summary.passageVotes} final-passage votes</small>
         </article>
         <article>
-          <span>Recorded Yes rate</span>
+          <span>Yes vote rate</span>
           <strong>{percent(summary.yesRate)}</strong>
           <small>{summary.yesVotes} Yes · {summary.noVotes} No</small>
         </article>
@@ -94,7 +94,7 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
           <small>{summary.partyAlignedVotes}/{summary.partyComparableVotes} comparable roll calls</small>
         </article>
         <article>
-          <span>Party breaks</span>
+          <span>Votes against party</span>
           <strong>{summary.partyBreaks}</strong>
           <small>Votes opposite the member&apos;s party majority</small>
         </article>
@@ -106,9 +106,9 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Voting record</span>
-                <h2>Where this member breaks from the party</h2>
+                <h2>Votes against the party majority</h2>
               </div>
-              <span>Descriptive roll-call behavior · not a policy-position score</span>
+              <span>Recorded votes, not a policy rating</span>
             </header>
             {dossier.partyBreakVotes.length > 0 ? (
               <div className={styles.voteList}>
@@ -136,7 +136,7 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
-                <span className={styles.kicker}>High leverage</span>
+                <span className={styles.kicker}>Close votes</span>
                 <h2>Closest roll calls on this issue</h2>
               </div>
               <span>Smallest chamber Yes–No margins first</span>
@@ -163,10 +163,10 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
-                <span className={styles.kicker}>Source-backed intelligence</span>
+                <span className={styles.kicker}>Public records</span>
                 <h2>Evidence tied to {dossier.label.toLowerCase()} bills</h2>
               </div>
-              <span>Only persisted evidence attached to this legislator and an issue bill</span>
+              <span>Public records linked to this legislator and issue</span>
             </header>
             {dossier.evidence.length > 0 ? (
               <div className={styles.evidenceList}>
@@ -185,7 +185,7 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
                 ))}
               </div>
             ) : (
-              <p className={styles.note}>No persisted Deep-research evidence is tied to this legislator and these issue bills yet. Future Deep forecasts on these measures will accumulate here.</p>
+              <p className={styles.note}>No linked public records available for this issue.</p>
             )}
           </section>
 
@@ -193,9 +193,9 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Recent coverage</span>
-                <h2>News leads for this member + issue</h2>
+                <h2>Related news</h2>
               </div>
-              <span>GDELT article index · last 120 days</span>
+              <span>News index · last 120 days</span>
             </header>
             {dossier.recentNews.length > 0 ? (
               <div className={styles.newsList}>
@@ -209,11 +209,11 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
             ) : (
               <p className={styles.note}>
                 {dossier.newsStatus === 'unavailable'
-                  ? 'The live news index was unavailable for this request. The voting and persisted-evidence sections are unaffected.'
-                  : 'No recent indexed coverage matched this legislator and issue.'}
+                  ? 'News search is temporarily unavailable.'
+                  : 'No recent matching news.'}
               </p>
             )}
-            <p className={styles.note}>News-index results are research leads, not model evidence until a source is reviewed and persisted with provenance.</p>
+            <p className={styles.note}>News results are unreviewed and not model inputs.</p>
           </section>
         </div>
 
@@ -221,8 +221,8 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
-                <span className={styles.kicker}>Issue voting bloc</span>
-                <h3>Closest current-session co-voters</h3>
+                <span className={styles.kicker}>Voting alignment</span>
+                <h3>Closest current-session voting partners</h3>
               </div>
             </header>
             {dossier.closestAlignments.length > 0 ? (
@@ -237,14 +237,14 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
                   </Link>
                 ))}
               </div>
-            ) : <p className={styles.note}>Not enough current-session shared issue roll calls to calculate a stable comparison.</p>}
+            ) : <p className={styles.note}>Not enough shared issue votes for a comparison.</p>}
           </section>
 
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Cross-party overlap</span>
-                <h3>Other-party co-voting on this issue</h3>
+                <h3>Voting partners in other parties</h3>
               </div>
             </header>
             {dossier.crossPartyAlignments.length > 0 ? (
@@ -259,15 +259,15 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
                   </Link>
                 ))}
               </div>
-            ) : <p className={styles.note}>No stable cross-party issue comparison is available.</p>}
-            <p className={styles.note}>Co-voting is descriptive. It does not establish coordination, ideology, or membership in a formal voting bloc.</p>
+            ) : <p className={styles.note}>No reliable cross-party comparison available.</p>}
+            <p className={styles.note}>Similar votes do not establish coordination or shared ideology.</p>
           </section>
 
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Campaign finance context</span>
-                <h3>Current 2025–26 CFB disclosure</h3>
+                <h3>2025–26 campaign finance</h3>
               </div>
             </header>
             {finance ? (
@@ -309,9 +309,9 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
                     ))}
                   </div>
                 ) : null}
-                <p className={styles.note}>This current finance context comes from the persisted CFB evidence refresh. It is candidate-level, not issue-specific, and is never treated as proof of a policy position.</p>
+                <p className={styles.note}>Finance records cover the candidate, not this issue. They do not establish policy positions.</p>
               </>
-            ) : <p className={styles.note}>No current 2025–26 campaign-finance evidence is available for this legislator.</p>}
+            ) : <p className={styles.note}>No 2025–26 finance records available.</p>}
           </section>
 
           <section className={styles.panel}>

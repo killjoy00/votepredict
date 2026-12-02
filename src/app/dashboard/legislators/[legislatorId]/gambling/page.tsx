@@ -38,14 +38,10 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
 
   return (
     <main className={styles.shell}>
-      <header className={styles.topbar}>
-        <Link href="/dashboard" className={styles.brandLink}><span className={styles.brandMark}>VP</span><span>VotePredict</span></Link>
-        <nav className={styles.topLinks} aria-label="Workspace navigation">
-          <Link href="/dashboard/gambling">Gambling intelligence</Link>
-          <Link href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
-          <Link href="/dashboard/legislators">All legislators</Link>
-        </nav>
-      </header>
+      <nav className={styles.topLinks} aria-label="Gambling profile navigation">
+        <Link prefetch={false} href="/dashboard/gambling">Gambling intelligence</Link>
+        <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
+      </nav>
 
       <section className={styles.hero}>
         <div>
@@ -56,23 +52,22 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
         <div className={styles.ratingCard}>
           <span>Tribal gaming alignment</span>
           <strong>{alignment.score ?? '—'}</strong>
-          <small>{alignment.confidence === 'none' ? 'No documented benchmark signal' : `${alignment.confidence} confidence · ${alignment.signals.length} signal${alignment.signals.length === 1 ? '' : 's'} · ${alignment.observedWeight.toFixed(2)} evidence weight`}</small>
+          <small>{alignment.confidence === 'none' ? 'Not enough evidence to rate' : `${alignment.confidence} confidence · ${alignment.signals.length} record${alignment.signals.length === 1 ? '' : 's'} · ${alignment.observedWeight.toFixed(2)} evidence weight`}</small>
         </div>
       </section>
 
       <section className={styles.disclaimer}>
         <strong>What this rating means</strong>
         <span>
-          Agreement with specific public gaming-policy positions documented by MIGA and SMSC. It does not measure tribal identity,
-          personal relationships, campaign support, or this legislator&apos;s views on tribal policy outside gaming. Sparse records are shrunk toward neutral.
+          Agreement with specific gaming positions documented by MIGA and SMSC, not broader tribal policy or personal relationships. Limited evidence pulls the rating toward neutral.
         </span>
       </section>
 
       <section className={styles.metrics}>
         <article><span>Direct gambling votes</span><strong>{directVotes.length}</strong><small>Dedicated gambling legislation</small></article>
-        <article><span>Embedded-bill votes</span><strong>{embeddedVotes.length}</strong><small>Shown as context, not automatic stance</small></article>
-        <article><span>Public-position records</span><strong>{profile.publicRecord.length + (osbProcedural ? 1 : 0)}</strong><small>Votes, sponsorships and sourced statements</small></article>
-        <article><span>Gaming finance matches</span><strong>{profile.gamingFinance.length}</strong><small>Keyword-matched disclosure context only</small></article>
+        <article><span>Votes on broader bills</span><strong>{embeddedVotes.length}</strong><small>Bills containing gambling provisions</small></article>
+        <article><span>Public records</span><strong>{profile.publicRecord.length + (osbProcedural ? 1 : 0)}</strong><small>Votes, sponsorships and sourced statements</small></article>
+        <article><span>Gaming finance matches</span><strong>{profile.gamingFinance.length}</strong><small>Keyword matches in disclosures</small></article>
       </section>
 
       <div className={styles.grid}>
@@ -80,7 +75,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
           {osbProcedural ? (
             <section className={styles.panel}>
               <header className={styles.panelHeader}>
-                <div><span className={styles.kicker}>High-value procedural signal</span><h2>2025 Senate OSB advancement vote</h2></div>
+                <div><span className={styles.kicker}>Procedural vote</span><h2>2025 Senate sports betting motion</h2></div>
                 <span>SF3414 · Apr 23, 2025 · motion failed 15–50</span>
               </header>
               <div className={styles.voteList}>
@@ -91,7 +86,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                       <span>procedural</span>
                       <span>sports betting</span>
                       <span>{date(osbProcedural.occurredOn)}</span>
-                      {osbProcedural.supportsOsb ? <span>OSB support signal</span> : <span>not scored as OSB opposition</span>}
+                      {osbProcedural.supportsOsb ? <span>Voted to advance this proposal</span> : <span>not a vote against legalization</span>}
                     </div>
                     <strong>{osbProcedural.identifier} · motion to advance the sports-betting bill</strong>
                     <small>{osbProcedural.motion} · Senate tally {osbProcedural.tally}</small>
@@ -100,13 +95,13 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                 </article>
               </div>
               <p className={styles.note}>
-                A Yes vote is treated as affirmative evidence of support for advancing online sports betting. A No vote is preserved as a procedural action but is not automatically treated as substantive opposition to OSB.
+                This records a vote to advance SF3414 to another committee, not a vote on final passage. Neither choice establishes support or opposition to sports betting legalization generally.
               </p>
             </section>
           ) : null}
 
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Public record</span><h2>Position by gambling topic</h2></div><span>Statements stay separate from inferred positions</span></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Public record</span><h2>Position by gambling topic</h2></div><span>Documented positions on specific proposals</span></header>
             {profile.topicSummaries.length > 0 ? (
               <div className={styles.topicGrid}>
                 {profile.topicSummaries.map((topic) => (
@@ -117,11 +112,11 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                   </article>
                 ))}
               </div>
-            ) : <p className={styles.note}>No clear gambling-position record is available for this legislator yet.</p>}
+            ) : <p className={styles.note}>No documented position available.</p>}
           </section>
 
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Recorded votes</span><h2>Gambling roll-call history</h2></div><span>Direct bills first · broader provisions labeled</span></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Recorded votes</span><h2>Gambling roll-call history</h2></div><span>Dedicated gambling bills shown first</span></header>
             {profile.votes.length > 0 ? (
               <div className={styles.voteList}>
                 {profile.votes.map((vote) => (
@@ -132,7 +127,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                       <strong>{vote.identifier} · {vote.title}</strong>
                       <small>{vote.chamberName} · {vote.yeaCount}-{vote.nayCount} · {recordKind(vote.voteKind)}</small>
                     </div>
-                    {vote.sourceUrl ? <a href={vote.sourceUrl} target="_blank" rel="noreferrer">Bill ↗</a> : null}
+                    {vote.sourceUrl ? <a href={vote.sourceUrl} target="_blank" rel="noreferrer">Roll-call source ↗</a> : null}
                   </article>
                 ))}
               </div>
@@ -140,7 +135,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
           </section>
 
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Views & actions</span><h2>Sourced public-position record</h2></div><span>Official votes, sponsorships and statements</span></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Views & actions</span><h2>Public positions</h2></div><span>Official votes, sponsorships and statements</span></header>
             {profile.publicRecord.length > 0 ? (
               <div className={styles.recordList}>
                 {profile.publicRecord.map((record, index) => (
@@ -152,11 +147,11 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                   </article>
                 ))}
               </div>
-            ) : <p className={styles.note}>No sourced gambling position has been attached yet.</p>}
+            ) : <p className={styles.note}>No sourced positions available.</p>}
           </section>
 
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Recent coverage</span><h2>Gambling news leads</h2></div><span>Discovery leads only · not model evidence until reviewed</span></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Recent coverage</span><h2>Gambling news</h2></div><span>Previously collected coverage</span></header>
             {profile.recentNews.length > 0 ? (
               <div className={styles.newsList}>
                 {profile.recentNews.map((item) => (
@@ -166,13 +161,13 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                   </a>
                 ))}
               </div>
-            ) : <p className={styles.note}>{profile.newsStatus === 'unavailable' ? 'Live news search is temporarily unavailable.' : 'No recent gambling-related coverage was found.'}</p>}
+            ) : <p className={styles.note}>{profile.newsStatus === 'stored_only' ? 'No live news search.' : profile.newsStatus === 'unavailable' ? 'News coverage is unavailable.' : 'No collected gambling news available.'}</p>}
           </section>
         </div>
 
         <aside className={styles.sideStack}>
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Auditable rating</span><h3>Tribal gaming signals</h3></div></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Rating details</span><h3>Tribal gaming rating sources</h3></div></header>
             {alignment.signals.length > 0 ? (
               <div className={styles.signalList}>
                 {alignment.signals.map((signal) => (
@@ -188,11 +183,11 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                   </article>
                 ))}
               </div>
-            ) : <p className={styles.note}>No benchmark signal is available, so VotePredict does not assign a tribal gaming alignment score.</p>}
+            ) : <p className={styles.note}>Not enough documented evidence to assign a rating.</p>}
           </section>
 
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Campaign finance</span><h3>Gaming-related disclosure matches</h3></div></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Campaign finance</span><h3>Gaming-related disclosures</h3></div></header>
             {profile.gamingFinance.length > 0 ? (
               <div className={styles.financeList}>
                 {profile.gamingFinance.map((item, index) => (
@@ -204,8 +199,8 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                   </article>
                 ))}
               </div>
-            ) : <p className={styles.note}>No gaming/tribal/casino keyword match appears among the top items in the bundled 2025–26 CFB snapshot.</p>}
-            <p className={styles.note}>Finance matches are context only. They do not count toward the tribal alignment score or establish a policy position.</p>
+            ) : <p className={styles.note}>No gaming-related keyword matches in available disclosure summaries.</p>}
+            <p className={styles.note}>Finance records do not affect the alignment rating or establish policy positions.</p>
           </section>
         </aside>
       </div>
