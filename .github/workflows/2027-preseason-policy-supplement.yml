@@ -5,6 +5,9 @@ on:
       - '.github/workflows/2027-preseason-policy-supplement.yml'
       - 'src/operations/2027-preseason-policy-supplement.ts'
       - 'src/operations/2027-preseason-education-policy-review.ts'
+      - 'src/operations/2027-preseason-gambling-policy-review.ts'
+      - 'src/evidence/2027-gambling-policy-pins.ts'
+      - 'tests/2027-preseason-gambling-policy-review.test.ts'
       - 'tests/2027-preseason-education-policy-review.test.ts'
       - 'docs/evaluation/source-proof/2027-incoming-final-education-review-20261202.json'
       - 'scripts/run-2027-preseason-policy-supplement.ts'
@@ -20,6 +23,9 @@ on:
       - '.github/workflows/2027-preseason-policy-supplement.yml'
       - 'src/operations/2027-preseason-policy-supplement.ts'
       - 'src/operations/2027-preseason-education-policy-review.ts'
+      - 'src/operations/2027-preseason-gambling-policy-review.ts'
+      - 'src/evidence/2027-gambling-policy-pins.ts'
+      - 'tests/2027-preseason-gambling-policy-review.test.ts'
       - 'tests/2027-preseason-education-policy-review.test.ts'
       - 'docs/evaluation/source-proof/2027-incoming-final-education-review-20261202.json'
       - 'scripts/run-2027-preseason-policy-supplement.ts'
@@ -66,7 +72,7 @@ jobs:
       - run: npm ci --no-fund --no-audit
       - run: npm run db:migrate
       - run: npm run check
-      - run: node --import tsx --test tests/2027-preseason-policy-supplement.test.ts tests/2027-preseason-education-policy-review.test.ts tests/legislator-preseason-preview.test.ts
+      - run: node --import tsx --test tests/2027-preseason-policy-supplement.test.ts tests/2027-preseason-education-policy-review.test.ts tests/legislator-preseason-preview.test.ts tests/2027-preseason-gambling-policy-review.test.ts
       - run: node --import tsx scripts/run-2027-preseason-policy-supplement.ts --plan
   archive:
     needs: verify
@@ -78,7 +84,8 @@ jobs:
       (contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT_A_20261128') ||
       contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT_B_20261128') ||
       contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT_C_20261129') ||
-      contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT_EDUCATION_20261202'))
+      contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT_EDUCATION_20261202') ||
+      contains(github.event.head_commit.message, 'VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT_GAMBLING_20261202'))
     environment: evidence-readonly-sandbox
     runs-on: ubuntu-latest
     timeout-minutes: 8

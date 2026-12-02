@@ -59,3 +59,29 @@ export async function fetchGovernmentPdf(target:GovernmentPdfTarget,budget:Prese
  const receipt:PreseasonReceipt={schemaVersion:'2027-preseason-source-review-v1',session:'2027-2028',runId,rosterSha256:target.rosterSha256,lrlId:target.lrlId,seat:target.seat,sourceUrl:target.url,sourceKind:target.kind,publisher:target.publisher,observedAt,bodySha256:digest(raw),bodyBytes:raw.length,claimedPublicationAt:null,identityNameMentioned:true,rawBodyRetained:false,reviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
  return {receipt,raw};
 }
+
+type ProbeRow={lrlId:string;sourceUrl:string;state:string;bodySha256?:string;bodyBytes?:number;rawBodyRetained:false;namedVoteVerified:false};
+type Probe={schemaVersion:string;ownerIssue:number;sourceHead:string;workflowRunId:string;jobId:string;rosterSha256:string;summary:{attempted:number;bytes:number;located:number;targets:number;rawBodyRetained:number;newVotesInserted:number};results:ProbeRow[];rawBodyRetained:boolean;servingEligible:boolean;canonicalWriteAllowed:boolean;modelWeight:number};
+export type ApprovedGovernmentPdf=GovernmentPdfTarget&{expectedBodySha256:string;expectedBodyBytes:number};
+export function selectGovernmentPdfTargets(targets:GovernmentPdfTarget[],probe:Probe):ApprovedGovernmentPdf[]{
+ if(probe.schemaVersion!=='2027-incoming-government-pdf-probe-v1'||probe.ownerIssue!==1697||probe.sourceHead!=='0b6d49c7d82e95d45b087c5e3333d0bf2f51df23'||probe.workflowRunId!=='46942768859'||probe.jobId!=='143683228202'||probe.rosterSha256!==ROSTER_SHA||
+  probe.rawBodyRetained!==false||probe.servingEligible!==false||probe.canonicalWriteAllowed!==false||probe.modelWeight!==0||
+  targets.length!==26||probe.results.length!==26||new Set(probe.results.map(r=>r.sourceUrl)).size!==26||
+  probe.summary.targets!==26||probe.summary.attempted!==26||probe.summary.located!==18||probe.summary.rawBodyRetained!==0||probe.summary.newVotesInserted!==0||
+  !Number.isSafeInteger(probe.summary.bytes)||probe.summary.bytes<1||probe.summary.bytes>PRESEASON_LIMITS.maxBytes)throw Error('GOVERNMENT_PDF_PROBE_SCOPE');
+ const held=new Set(['GOVERNMENT_PDF_SIZE','GOVERNMENT_PDF_HTTP_TYPE_OR_URL','SOURCE_UNAVAILABLE_OR_UNVERIFIED','GOVERNMENT_PDF_PRINTED_NAME_NOT_LOCATED']);
+ const approved:ApprovedGovernmentPdf[]=[];
+ for(const r of probe.results){
+  const t=targets.find(t=>t.url===r.sourceUrl&&t.lrlId===r.lrlId);
+  if(!t||r.rawBodyRetained!==false||r.namedVoteVerified!==false)throw Error('GOVERNMENT_PDF_PROBE_IDENTITY');
+  if(r.state==='publisher_pdf_context_located'){
+   if(!/^[a-f0-9]{64}$/.test(r.bodySha256??'')||typeof r.bodyBytes!=='number'||!Number.isSafeInteger(r.bodyBytes)||r.bodyBytes<300||r.bodyBytes>PRESEASON_LIMITS.maxPageBytes)throw Error('GOVERNMENT_PDF_PROBE_DIGEST');
+   approved.push({...t,expectedBodySha256:r.bodySha256!,expectedBodyBytes:r.bodyBytes});
+  }else if(!held.has(r.state)||r.bodySha256!==undefined||r.bodyBytes!==undefined)throw Error('GOVERNMENT_PDF_PROBE_HOLD');
+ }
+ if(approved.length!==18)throw Error('GOVERNMENT_PDF_PROBE_COUNT');
+ return approved;
+}
+export function assertGovernmentPdfCapture(target:ApprovedGovernmentPdf,receipt:PreseasonReceipt){
+ if(receipt.sourceUrl!==target.url||receipt.lrlId!==target.lrlId||receipt.bodySha256!==target.expectedBodySha256||receipt.bodyBytes!==target.expectedBodyBytes)throw Error('GOVERNMENT_PDF_BODY_CHANGED_SINCE_PROBE');
+}

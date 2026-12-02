@@ -159,3 +159,18 @@ Michigan House 55, Republican 2011–12 (same independently verified identity); 
 | 2012-12-13 | SB1069 third reading and passage, roll 864 | Yea | 57–51, passed | property tax act section 9m | [journal p103](https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-13-082.pdf#page=103) |
 
 Committee dates are reported in the adjacent official attendance report; do not mistake committee recommendation for final passage. Complete bill-version and question verification remains pending. The complete 2011/2012 journal index direct fetch failed; a full session enumeration is unresolved. The 26-source bounded government PDF manifest now covers 12 incoming identities, with 21 vote-lead documents and five service-context documents; this is a queue, not a new verified-production count. Keyless diagnostic reports only URL, byte hash, size, and locator status, no raw text. Owner-only profile integration separately validates actual body digest, review receipt, archive start/completion event and pinned choices; it does not expose a named local decision on the basis of source capture alone.
+
+### Keyless source accessibility result and exact next acquisition tranche (Dec 2)
+
+Exact prior PR head `0b6d49c7d82e95d45b087c5e3333d0bf2f51df23` passed [CI 46942768910](https://github.com/killjoy00/votepredict/actions/runs/46942768910) and [archive verification / keyless diagnostic 46942768859](https://github.com/killjoy00/votepredict/actions/runs/46942768859). The [26-row probe receipt](source-proof/2027-incoming-government-pdf-probe-20261202.json) independently pins 18 accessible PDFs by SHA-256 and size. The probe did not retain original bodies or verify named choices. Restrict the first protected government-document tranche to those 18, require identical capture hash/size, and retain all eight unsuccessful leads as explicit holds. Do not repeat exhausted URLs on each CI run. The original 2 MiB per-document and 32 MiB aggregate limits and shared daily gate are unchanged. The 18 accessible PDFs cover six people: nine Michigan Olson journals, four Gulley Regents documents, two Hawley Peterson minutes, one Gapinski county minutes and two service-context documents for Wollum and Rosemark. This is source acquisition only.
+
+| Held member | Exact failure | Next source-specific action |
+|---|---|---|
+| McKee | Corcoran packet exceeds size cap | Locate separately published approved meeting minutes / exact resolution pages, not a truncated original. |
+| Márquez Simula | Columbia Heights combined packet exceeds cap | Locate standalone approved Sep 28 minutes. |
+| Stout | Boardbook HTTP/media/URL mismatch | Inspect official board minute index for a directly served PDF. |
+| Trautmann Cordova (2) | One inaccessible response, one oversized combined packet | Use standalone approved Richfield council minutes or archived official publisher copy. |
+| Daisane (2) | Printed name not located on selected pages | Check exact printed alias and page layout in original; no relaxed name check or inferred vote. |
+| Loberg | Joint meeting packet exceeds cap | Locate separate appointment/minutes document. |
+
+The protected archive cannot start a second batch Dec 2. #1706 gambling retained-original admission owns the current exact-main protected operation; integrate its merged changes on the historical branch only, then wait for terminal independent release before merging. #1701 Bertschinger remains Dec 3 acquisition priority.

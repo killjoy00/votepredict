@@ -7,13 +7,14 @@ import {storeBlob} from '../src/operations/2027-daily-collection.js';
 import {buildFullPreseasonInventory,buildPolicyCloseoutTargets,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
 import {buildEducationTargets,fetchEducationPdf,EDUCATION_KIND} from '../src/operations/2027-preseason-education-questionnaires.js';
 import {parseHouseRecoveryManifest,selectGovernmentHouseBatch,fetchHouseOriginal,archiveGovernmentHouseBatch,GOVERNMENT_HOUSE_BATCHES,type HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery.js';
-import {buildGovernmentPdfTargets,fetchGovernmentPdf,GOVERNMENT_PDF_KIND,GOVERNMENT_PDF_BATCH} from '../src/operations/2027-preseason-government-pdfs.js';
+import {buildGovernmentPdfTargets,selectGovernmentPdfTargets,assertGovernmentPdfCapture,fetchGovernmentPdf,GOVERNMENT_PDF_KIND,GOVERNMENT_PDF_BATCH} from '../src/operations/2027-preseason-government-pdfs.js';
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
 const roster=read('2027-preseason-roster-20261126.json'),pilot=JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json'));
 const initial=addRonnenbergTarget(buildPreseasonTargets(roster,JSON.parse(read('2027-incoming-evidence-manual-leads-20261126.json')),JSON.parse(read('2027-incoming-evidence-depth-review-20261126.json')),pilot),roster,pilot);
 const governmentPdfTargets=buildGovernmentPdfTargets(roster,pilot,JSON.parse(read('2027-incoming-government-pdf-leads-20261202.json')));
-const inventory={...buildFullPreseasonInventory(roster,initial,pilot,JSON.parse(read('2027-incoming-evidence-pilot-20261126-part2.json'))),...buildEducationTargets(roster,pilot,JSON.parse(read('2027-education-questionnaire-leads-20261127.json'))),'policy-closeout-1':buildPolicyCloseoutTargets(roster,pilot),[GOVERNMENT_PDF_BATCH]:governmentPdfTargets};
-if(new Set(Object.values(inventory).flat().map(t=>t.url)).size!==175)throw Error('Expanded source inventory mismatch');
+const approvedGovernmentPdfs=selectGovernmentPdfTargets(governmentPdfTargets,JSON.parse(read('2027-incoming-government-pdf-probe-20261202.json')));
+const inventory={...buildFullPreseasonInventory(roster,initial,pilot,JSON.parse(read('2027-incoming-evidence-pilot-20261126-part2.json'))),...buildEducationTargets(roster,pilot,JSON.parse(read('2027-education-questionnaire-leads-20261127.json'))),'policy-closeout-1':buildPolicyCloseoutTargets(roster,pilot),[GOVERNMENT_PDF_BATCH]:approvedGovernmentPdfs};
+if(new Set(Object.values(inventory).flat().map(t=>t.url)).size!==167)throw Error('Expanded source inventory mismatch');
 const governmentInventory=parseHouseRecoveryManifest(read('2027-incoming-house-original-recovery-baseline-20261202.json'));
 async function assertCanonicalRecoveryBaseline(db:Pool,targets:HouseRecoveryDocument[]){
  const documents=targets.filter(d=>!d.receiptSha);
@@ -52,20 +53,8 @@ async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[n
  }finally{await db.end();}
 }
 async function main(){
-  if(process.argv.length!==3||!['--plan','--archive','--probe-government-pdfs'].includes(process.argv[2]))throw Error('Invalid archive mode');
+  if(process.argv.length!==3||!['--plan','--archive'].includes(process.argv[2]))throw Error('Invalid archive mode');
   if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),governmentHouseOriginalRecovery:GOVERNMENT_HOUSE_BATCHES.map(batch=>({batch,targets:governmentInventory[batch].length,existingChoices:governmentInventory[batch].reduce((n,d)=>n+d.namedCount,0)})),maxBytes:PRESEASON_LIMITS.maxBytes,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
-  if(process.argv[2]==='--probe-government-pdfs'){
-    if(process.env.GITHUB_REPOSITORY!=='killjoy00/votepredict'||process.env.GITHUB_EVENT_NAME!=='pull_request'||process.env.GITHUB_HEAD_REF!=='evidence/1697-incoming-government-votes'||process.env.GITHUB_RUN_ATTEMPT!=='1'||process.env.NEON_API_KEY)throw Error('Keyless government document probe gate');
-    const budget={started:Date.now()-(PRESEASON_LIMITS.runMs-180000),bytes:0,requests:0};
-    const results=[];
-    for(const target of governmentPdfTargets){
-      try{const {receipt}=await fetchGovernmentPdf(target,budget,'0:1',governmentPdfTargets);results.push({lrlId:target.lrlId,sourceUrl:target.url,state:'publisher_pdf_context_located',bodySha256:receipt.bodySha256,bodyBytes:receipt.bodyBytes,rawBodyRetained:false,namedVoteVerified:false});}
-      catch(e){const m=e instanceof Error?e.message:'';results.push({lrlId:target.lrlId,sourceUrl:target.url,state:/^GOVERNMENT_PDF_[A-Z0-9_]+$/.test(m)?m:/timeout|aborted/i.test(m)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED',rawBodyRetained:false,namedVoteVerified:false});}
-    }
-    for(const result of results)console.log('GOVERNMENT_PDF_PROBE '+JSON.stringify(result));
-    console.log('GOVERNMENT_PDF_PROBE_SUMMARY '+JSON.stringify({attempted:budget.requests,bytes:budget.bytes,located:results.filter(r=>r.state==='publisher_pdf_context_located').length,targets:results.length,rawBodyRetained:0,newVotesInserted:0}));
-    return;
-  }
   const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!,'utf8')) as Record<string,unknown>;
   const {day,runId}=assertExistingArchiveRun(process.env,event,new Date());
   const governmentBatch=selectGovernmentHouseBatch(process.env.GITHUB_EVENT_NAME,event);
@@ -83,7 +72,7 @@ async function main(){
   const captured:Array<{target:(typeof targets)[number];data:Awaited<ReturnType<typeof fetchPreseasonTarget>>}>=[];
   const failures:Array<{lrlId:string;seat:string;sourceUrl:string;state:string}>=[];
   for(const target of targets){
-    try{const data=await (target.kind===EDUCATION_KIND?fetchEducationPdf(target,budget,runId):target.kind===GOVERNMENT_PDF_KIND?fetchGovernmentPdf(governmentPdfTargets.find(p=>p.url===target.url)!,budget,runId,governmentPdfTargets):fetchPreseasonTarget(target,budget,runId));if(batch==='policy-closeout-1'&&!data.receipt.identityNameMentioned)throw Error('SOURCE_IDENTITY_UNVERIFIED');captured.push({target,data});}
+    try{const data=await (target.kind===EDUCATION_KIND?fetchEducationPdf(target,budget,runId):target.kind===GOVERNMENT_PDF_KIND?fetchGovernmentPdf(approvedGovernmentPdfs.find(p=>p.url===target.url)!,budget,runId,approvedGovernmentPdfs):fetchPreseasonTarget(target,budget,runId));if(target.kind===GOVERNMENT_PDF_KIND)assertGovernmentPdfCapture(approvedGovernmentPdfs.find(p=>p.url===target.url)!,data.receipt);if(batch==='policy-closeout-1'&&!data.receipt.identityNameMentioned)throw Error('SOURCE_IDENTITY_UNVERIFIED');captured.push({target,data});}
     catch(e){const m=e instanceof Error?e.message:'';failures.push({lrlId:target.lrlId,seat:target.seat,sourceUrl:target.url,state:/^(?:SOURCE|GOVERNMENT_PDF)_[A-Z0-9_]+$/.test(m)?m:/timeout|aborted/i.test(m)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED'});}
   }
   if(!captured.length)throw Error('No verified source bodies captured');

@@ -1,4 +1,7 @@
 import {readFileSync} from 'node:fs';
+import {gamblingPolicySelected} from '../src/evidence/2027-gambling-policy-pins.js';
+import {gamblingPolicyPlan,bindRetainedGamblingPolicy} from '../src/operations/2027-preseason-gambling-policy-review.js';
+import {POLICY_VALIDATION_TYPE} from '../src/operations/2027-preseason-exact-policy-review.js';
 import {Pool} from 'pg';
 import {educationPolicyManifest,bindEducationPolicy,educationCloseoutSelected,EDUCATION_CLOSEOUT_FILE} from '../src/operations/2027-preseason-education-policy-review.js';
 import type {BlobRow} from '../src/legislators/preseason-education-original.js';
@@ -13,7 +16,7 @@ const plan=(file:{filename:string;batch:string})=>{const result=supplementManife
 let stage='approval';
 async function main(){
  if(process.argv.length!==3)throw Error('supplement_mode');
- if(process.argv[2]==='--plan'){const education=educationPolicyManifest(read(EDUCATION_CLOSEOUT_FILE));console.log(JSON.stringify({filename:EDUCATION_CLOSEOUT_FILE,records:education.records.length,observations:education.records.reduce((n,r)=>n+r.statements.length,0),newSourceDownloads:0}));for(const file of supplementFiles()){const {m,observations}=plan(file);console.log(JSON.stringify({filename:file.filename,records:m.records.length,observations,newSourceDownloads:0}));}for(const filename of ['2027-pilot-2-homepage-dispositions-20261128.json','2027-pilot-3-homepage-dispositions-20261129.json']){const dispositions=validateHomepageDispositions(read(filename),rosterRaw,pilot);console.log(JSON.stringify({filename,repositoryOnlyDispositions:dispositions.records.length}));}return;}
+ if(process.argv[2]==='--plan'){const gambling=gamblingPolicyPlan();console.log(JSON.stringify({batch:'2026-12-02-gambling-retained-policy',records:gambling.length,observations:gambling.length,newSourceDownloads:0}));const education=educationPolicyManifest(read(EDUCATION_CLOSEOUT_FILE));console.log(JSON.stringify({filename:EDUCATION_CLOSEOUT_FILE,records:education.records.length,observations:education.records.reduce((n,r)=>n+r.statements.length,0),newSourceDownloads:0}));for(const file of supplementFiles()){const {m,observations}=plan(file);console.log(JSON.stringify({filename:file.filename,records:m.records.length,observations,newSourceDownloads:0}));}for(const filename of ['2027-pilot-2-homepage-dispositions-20261128.json','2027-pilot-3-homepage-dispositions-20261129.json']){const dispositions=validateHomepageDispositions(read(filename),rosterRaw,pilot);console.log(JSON.stringify({filename,repositoryOnlyDispositions:dispositions.records.length}));}return;}
  if(process.argv[2]!=='--archive')throw Error('supplement_mode');
  const e=process.env,event=JSON.parse(readFileSync(e.GITHUB_EVENT_PATH!,'utf8'));
  if(e.VERCEL||e.GITHUB_REPOSITORY!=='killjoy00/votepredict'||event.repository?.full_name!==e.GITHUB_REPOSITORY||event.repository?.default_branch!=='main'||
@@ -22,7 +25,8 @@ async function main(){
  e.POLICY_SUPPLEMENT_CI_VERIFIED!=='true'||e.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT||event.after!==e.GITHUB_SHA||event.head_commit?.id!==e.GITHUB_SHA||
  event.forced===true||event.deleted===true)throw Error('supplement_approval');
  const education=educationCloseoutSelected(event.head_commit?.message??'')?educationPolicyManifest(read(EDUCATION_CLOSEOUT_FILE)):null;
- const legacy=education?null:plan(selectedSupplementFile(event.head_commit?.message??''));
+ const gambling=gamblingPolicySelected(event.head_commit?.message??'')?gamblingPolicyPlan():null;
+ const legacy=education||gambling?null:plan(selectedSupplementFile(event.head_commit?.message??''));
  stage='exact_main';
  const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+e.GITHUB_TOKEN,Accept:'application/vnd.github+json'},redirect:'error',signal:AbortSignal.timeout(15000)});
  if(!current.ok||(await current.json()).object?.sha!==e.GITHUB_SHA)throw Error('supplement_main');
@@ -44,6 +48,26 @@ async function main(){
     }
     if(written!==2||added!==6)throw Error('education_review_count');
     stage='commit';return {written,newExactObservations:added,newSourceDownloads:0,canonicalWrites:0,modelChanges:0};
+   }
+   if(gambling){
+    const loadExact=async(sha:string,type:string)=>{
+      const rows=(await client.query<BlobRow>('SELECT sha256,media_type,body FROM evidence_content_blobs WHERE sha256=$1 AND media_type=$2 LIMIT 2',[sha,type])).rows;
+      if(rows.length!==1)throw Error('gambling_missing_blob');
+      return rows[0];
+    };
+    const records=[];
+    for(const p of gambling){
+      stage='gambling_exact_source_binding';
+      const prior=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=ANY($1::text[]) AND convert_from(body,'UTF8')::jsonb->>'lrlId'=$2 ORDER BY sha256 LIMIT 41",[PRIOR_TYPES,p.lrlId])).rows;
+      const events=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 ORDER BY sha256 LIMIT 3",[PRESEASON_EVENT_TYPE,p.sourceRunId])).rows;
+      const validationRows=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'priorReviewSha256'=$2 ORDER BY sha256 LIMIT 2",[POLICY_VALIDATION_TYPE,p.priorReviewSha256])).rows;
+      if(validationRows.length!==1)throw Error('gambling_validation_inventory');
+      records.push(bindRetainedGamblingPolicy(p,await loadExact(p.sourceReceiptSha256,PRESEASON_RECEIPT_TYPE),await loadExact(p.sourceBodySha256,'application/octet-stream'),prior,validationRows[0],events));
+    }
+    if(records.length!==3||records.some(r=>r.statements.length!==1))throw Error('gambling_batch_count');
+    stage='gambling_append';
+    for(const record of records)await storeBlob(client,Buffer.from(JSON.stringify(record)),SUPPLEMENT_TYPE,true);
+    stage='commit';return {written:records.length,newExactObservations:records.length,newSourceDownloads:0,canonicalWrites:0,modelChanges:0};
    }
    if(!legacy)throw Error('supplement_selection');
    const {m,observations}=legacy;

@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import house from '../../docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json';
 import pdfs from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json';
+import pdfProbe from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json';
 import {ROSTER_SHA,type ProjectedMember} from './preseason-preview';
 import type {HouseRecoveryDocument} from '../operations/2027-preseason-house-original-recovery';
 const HOUSE_TYPE='application/vnd.votepredict.2027-preseason-house-original-review+json';
@@ -14,7 +15,7 @@ type Obj=Record<string,unknown>;
 function obj(v:unknown):Obj|undefined{return v!==null&&typeof v==='object'&&!Array.isArray(v)?v as Obj:undefined;}
 export function governmentOriginalParams(id:string){
  const h=documents.filter(d=>d.votes.some(v=>(v.lrlId??d.lrlId)===id)).map(d=>d.url);
- const p=pdfs.sources.filter(s=>s.lrlId===id).map(s=>s.url);
+ const p=pdfs.sources.filter(s=>s.lrlId===id&&pdfProbe.results.some(r=>r.sourceUrl===s.url&&r.state==='publisher_pdf_context_located')).map(s=>s.url);
  return [[...h,...p],[HOUSE_TYPE,SOURCE_TYPE],EVENT_TYPE];
 }
 export type GovernmentOriginalRow={receipt_sha:string;media_type:string;value:unknown;receipt_hash_ok:boolean;original_ok:boolean;archive_completed:boolean};
@@ -73,7 +74,8 @@ export function reviewGovernmentOriginals(member:ProjectedMember,rows:Government
    accepted.set(url,expected.filter(v=>v.lrlId===member.lrlId).map(v=>({key:v.eventKey,bill:v.eventKey.split(':')[1],date:v.occurredOn,choice:v.choice,district:v.historicalDistrict!,party:v.historicalParty,session:d.session,page:v.journalPage,yeas:v.yeas,nays:v.nays,sourceUrl:url,bodySha:r.bodySha256 as string,receiptSha:row.receipt_sha,exactByteMatch:r.exactByteMatch===true})));
   }else if(row.media_type===SOURCE_TYPE){
    const d=pdfs.sources.find(s=>s.url===url&&s.lrlId===member.lrlId&&s.seat===member.seat&&s.name===member.name&&s.electionName===member.electionName);
-   if(!d||r.schemaVersion!=='2027-preseason-source-review-v1'||r.session!=='2027-2028'||r.lrlId!==member.lrlId||r.seat!==member.seat||
+   const p=pdfProbe.results.find(p=>p.sourceUrl===url&&p.lrlId===member.lrlId&&p.state==='publisher_pdf_context_located');
+   if(!d||!p||r.bodySha256!==p.bodySha256||r.bodyBytes!==p.bodyBytes||r.schemaVersion!=='2027-preseason-source-review-v1'||r.session!=='2027-2028'||r.lrlId!==member.lrlId||r.seat!==member.seat||
     r.sourceKind!=='historical_government_document_pdf'||r.publisher!==d.publisher||r.reviewRequired!==true||r.identityNameMentioned!==true||r.claimedPublicationAt!==null){held++;continue;}
    local.set(url,{sourceUrl:url,publisher:d.publisher,pages:d.pages,purpose:d.purpose,bodySha:r.bodySha256,receiptSha:row.receipt_sha});
   }else held++;

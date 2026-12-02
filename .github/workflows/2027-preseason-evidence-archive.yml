@@ -5,6 +5,7 @@ on:
       - 'docs/evaluation/source-proof/2027-education-questionnaire-leads-20261127.json'
       - 'docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json'
       - 'docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -17,6 +18,7 @@ on:
       - 'docs/evaluation/source-proof/2027-education-questionnaire-leads-20261127.json'
       - 'docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json'
       - 'docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -73,11 +75,6 @@ jobs:
       - run: npm run db:migrate
       - run: npm run check
       - run: node --import tsx scripts/run-2027-preseason-existing-neon-archive.ts --plan
-      - name: Keyless pinned government PDF source probe
-        if: github.event_name == 'pull_request' && github.head_ref == 'evidence/1697-incoming-government-votes' && github.run_attempt == 1
-        run: |
-          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
-          node --import tsx scripts/run-2027-preseason-existing-neon-archive.ts --probe-government-pdfs
   archive:
     needs: verify
     if: >-
