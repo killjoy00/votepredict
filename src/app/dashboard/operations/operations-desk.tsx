@@ -95,24 +95,24 @@ function ProspectiveShadowCapturePanel() {
       .then(async ([healthResponse, scoreResponse]) => {
         const healthPayload = await healthResponse.json() as ShadowHealth & { error?: string };
         const scorePayload = await scoreResponse.json() as QuickScorecardGate & { error?: string };
-        if (!healthResponse.ok) throw new Error(healthPayload.error || 'Could not load prospective validation health.');
-        if (!scoreResponse.ok) throw new Error(scorePayload.error || 'Could not load Quick Evidence scorecard gate.');
+        if (!healthResponse.ok) throw new Error(healthPayload.error || 'Could not load evaluation progress.');
+        if (!scoreResponse.ok) throw new Error(scorePayload.error || 'Could not load Quick Evidence scorecard.');
         if (active) {
           setHealth(healthPayload);
           setScorecard(scorePayload);
         }
       })
       .catch((reason) => {
-        if (active) setError(reason instanceof Error ? reason.message : 'Could not load prospective validation health.');
+        if (active) setError(reason instanceof Error ? reason.message : 'Could not load evaluation progress.');
       });
     return () => { active = false; };
   }, []);
 
   return (
-    <section className={`shadow-health ${error ? 'shadow-health-error' : ''}`} aria-label="Prospective validation health">
+    <section className={`shadow-health ${error ? 'shadow-health-error' : ''}`} aria-label="2027 model evaluation">
       <div className="shadow-health-heading">
-        <div><span>2027–28 prospective validation</span><strong>Evidence and shadow readiness</strong></div>
-        <small>{health ? `failure grace ${health.failureGraceHours}h` : error ? 'unavailable' : 'loading…'}</small>
+        <div><span>2027–28 prospective validation</span><strong>Evaluation progress</strong></div>
+        <small>{health ? `Failure threshold: ${health.failureGraceHours}h` : error ? 'unavailable' : 'loading…'}</small>
       </div>
       {error ? <p>{error}</p> : health ? (
         <>
@@ -124,14 +124,14 @@ function ProspectiveShadowCapturePanel() {
           )}
           <div className="shadow-health-grid">
             <div className="shadow-experiment">
-              <div><strong>Independent serving evidence</strong><small>{health.productionEvidence.session} · real bills · no historical backfill</small></div>
+              <div><strong>Live model evaluation</strong><small>{health.productionEvidence.session} · New bills only</small></div>
               <div className="shadow-counts">
                 <span>Forecasts<strong>{health.productionEvidence.forecasts}</strong></span>
                 <span>Revisions<strong>{health.productionEvidence.revisions}</strong></span>
                 <span>Resolved<strong>{health.productionEvidence.resolvedForecasts}</strong></span>
                 <span>Due now<strong>{health.productionEvidence.dueSchedules}</strong></span>
               </div>
-              <small>{health.productionEvidence.enabledSchedules} active schedules. Eligible future bills are discovered hourly; immutable Quick revisions retain a 24-hour cadence until official resolution.</small>
+              <small>{health.productionEvidence.enabledSchedules} active schedules. When scheduling is enabled, eligible bills are checked hourly and Quick forecasts are saved daily.</small>
             </div>
             <div className="shadow-experiment">
               <div>
@@ -141,20 +141,20 @@ function ProspectiveShadowCapturePanel() {
               <div className="shadow-counts">
                 <span>Eligible<strong>{health.quickEvidence.eligibleRevisions}</strong></span>
                 <span>Captured<strong>{health.quickEvidence.capturedRevisions}</strong></span>
-                <span>Member shadows<strong>{health.quickEvidence.memberShadows}</strong></span>
-                <span>Moved<strong>{health.quickEvidence.movedMemberShadows}</strong></span>
+                <span>Comparison predictions<strong>{health.quickEvidence.memberShadows}</strong></span>
+                <span>Changed<strong>{health.quickEvidence.movedMemberShadows}</strong></span>
               </div>
               <small>
-                Directional-evidence members: <strong>{health.quickEvidence.distinctMembersWithDirectionalEvidence}</strong>.
-                {' '}Schema gaps: <strong className={health.quickEvidence.schemaMissingMemberShadows ? 'bad' : ''}>{health.quickEvidence.schemaMissingMemberShadows}</strong>.
+                Members with directional evidence: <strong>{health.quickEvidence.distinctMembersWithDirectionalEvidence}</strong>.
+                {' '}Missing prediction fields: <strong className={health.quickEvidence.schemaMissingMemberShadows ? 'bad' : ''}>{health.quickEvidence.schemaMissingMemberShadows}</strong>.
                 {' '}Failed &gt;{health.failureGraceHours}h: <strong className={health.quickEvidence.failedRevisions ? 'bad' : ''}>{health.quickEvidence.failedRevisions}</strong>.
               </small>
               {scorecard ? (
                 <small>
-                  Primary scoring gate: forecasts {scorecard.minimums.resolvedForecasts.observed}/{scorecard.minimums.resolvedForecasts.required}
+                  Minimums for scoring: forecasts {scorecard.minimums.resolvedForecasts.observed}/{scorecard.minimums.resolvedForecasts.required}
                   {' '}· member outcomes {scorecard.minimums.memberOutcomes.observed}/{scorecard.minimums.memberOutcomes.required}
                   {' '}· directional members {scorecard.minimums.membersWithAppliedDirectionalEvidence.observed}/{scorecard.minimums.membersWithAppliedDirectionalEvidence.required}
-                  {' '}· {scorecard.primaryScoringAllowed ? 'READY' : 'sealed while accruing'}.
+                  {' '}· {scorecard.primaryScoringAllowed ? 'READY' : 'Waiting for more outcomes'}.
                 </small>
               ) : null}
               {health.quickEvidence.alerts.length > 0 ? (
@@ -166,9 +166,9 @@ function ProspectiveShadowCapturePanel() {
                   ))}
                 </div>
               ) : (
-                <small>No Quick Evidence accrual alerts.</small>
+                <small>No Quick Evidence alerts.</small>
               )}
-              <small>Serving Quick remains {health.quickEvidence.servingMemberModelVersion}; the candidate is non-serving and metrics stay sealed until the frozen minimums are met.</small>
+              <small>Quick still uses {health.quickEvidence.servingMemberModelVersion}. The experimental model is not live; results remain hidden until the minimum sample is reached.</small>
             </div>
             <div className="shadow-experiment">
               <div><strong>Member-history cap 20</strong><small>{health.cap20.session} · House + Senate · {health.cap20.scopeRevisions} in scope</small></div>
@@ -178,7 +178,7 @@ function ProspectiveShadowCapturePanel() {
                 <span>Excluded<strong>{health.cap20.excludedRevisions}</strong></span>
                 <span>Failed &gt;{health.failureGraceHours}h<strong className={health.cap20.failedRevisions ? 'bad' : ''}>{health.cap20.failedRevisions}</strong></span>
               </div>
-              <small>Frozen baseline {health.cap20.frozenBaselineModelVersion}; newer serving-model revisions are deliberate exclusions, not capture failures.</small>
+              <small>Baseline: {health.cap20.frozenBaselineModelVersion}. Revisions from newer models are excluded.</small>
             </div>
             <div className="shadow-experiment">
               <div><strong>Passage fragility</strong><small>{health.passageFragility.session} · House · {health.passageFragility.scopeRevisions} in scope</small></div>
@@ -188,12 +188,12 @@ function ProspectiveShadowCapturePanel() {
                 <span>Excluded<strong>{health.passageFragility.excludedRevisions}</strong></span>
                 <span>Failed &gt;{health.failureGraceHours}h<strong className={health.passageFragility.failedRevisions ? 'bad' : ''}>{health.passageFragility.failedRevisions}</strong></span>
               </div>
-              <small>Requires serving model {health.passageFragility.servingMemberModelVersion}; capture remains non-serving and outcome-blind.</small>
+              <small>Uses model {health.passageFragility.servingMemberModelVersion}. Experimental predictions are recorded before outcomes.</small>
             </div>
           </div>
-          <p>The serving-evidence cohort records real pre-outcome forecasts. Shadow experiments remain non-serving. No 2025–26 outcomes are backfilled into the prospective cohort.</p>
+          <p>Evaluations use forecasts saved before outcomes. Experimental models are not live, and prior-session outcomes are excluded.</p>
         </>
-      ) : <p>Loading frozen prospective validation status…</p>}
+      ) : <p>Loading evaluation progress…</p>}
     </section>
   );
 }
@@ -236,7 +236,7 @@ export function OutcomeResolutionQueue({ rows }: { rows: QueueRow[] }) {
       });
       const payload = await response.json() as { resolved?: boolean; error?: string };
       if (!response.ok || !payload.resolved) throw new Error(payload.error || 'Could not reconcile forecast.');
-      setNotice('Official outcome linked. The frozen pre-vote revisions are now included in the scorecard.');
+      setNotice('Official vote linked. Earlier forecasts are included in the scorecard.');
       window.setTimeout(() => window.location.reload(), 300);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Could not reconcile forecast.');
@@ -249,7 +249,7 @@ export function OutcomeResolutionQueue({ rows }: { rows: QueueRow[] }) {
       <ReleaseSmokePanel />
       <ProspectiveShadowCapturePanel />
       {rows.length === 0 ? (
-        <div className="resolution-empty"><strong>No unresolved production bill forecasts.</strong><span>When an official passage vote becomes available, it will appear here for explicit reconciliation.</span></div>
+        <div className="resolution-empty"><strong>No forecasts awaiting an official outcome.</strong><span>Link official passage votes here when available.</span></div>
       ) : (
         <div className="resolution-queue">
           {rows.map((row) => (

@@ -57,7 +57,7 @@ export function ReleaseSmokePanel() {
   const [steps, setSteps] = useState<SmokeStep[]>(INITIAL_STEPS);
   const [running, setRunning] = useState(false);
   const [verdict, setVerdict] = useState<'idle' | 'passed' | 'failed'>('idle');
-  const [summary, setSummary] = useState('Runs against an archived proposal fixture, never a production bill forecast.');
+  const [summary, setSummary] = useState('Uses an isolated test proposal, not a real bill.');
 
   function mark(key: StepKey, status: StepStatus, detail: string) {
     setSteps((current) => current.map((step) => step.key === key ? { ...step, status, detail } : step));
@@ -68,7 +68,7 @@ export function ReleaseSmokePanel() {
     setRunning(true);
     setVerdict('idle');
     setSteps(INITIAL_STEPS.map((step) => ({ ...step })));
-    setSummary('Authenticated smoke is running…');
+    setSummary('Release test running…');
 
     let active: StepKey = 'auth';
     let anyFailure = false;
@@ -77,7 +77,7 @@ export function ReleaseSmokePanel() {
     let shareRevoked = false;
 
     try {
-      mark('auth', 'running', 'Checking deployed SHA and preparing the archived smoke fixture…');
+      mark('auth', 'running', 'Checking the deployed version and preparing a test proposal…');
       const [health, fixture] = await Promise.all([
         fetch('/api/health', { cache: 'no-store' }).then((response) => json<HealthPayload>(response)),
         fetch('/api/operations/release-smoke', { method: 'POST' }).then((response) => json<Fixture>(response)),
@@ -86,7 +86,7 @@ export function ReleaseSmokePanel() {
       mark('auth', 'passed', `${shortSha(health.deploymentCommitSha)} · ${fixture.session.name} · ${fixture.chamber.name} (${fixture.chamber.memberCount} members) · ${fixture.reused ? 'reused fixture' : 'created fixture'}`);
 
       active = 'quick';
-      mark('quick', 'running', 'Calling the real authenticated Quick revision endpoint…');
+      mark('quick', 'running', 'Testing Quick forecasting…');
       const quick = await fetch(`/api/forecasts/${fixture.forecastId}/revisions`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -97,14 +97,14 @@ export function ReleaseSmokePanel() {
       mark('quick', 'passed', `Saved smoke revision r${quick.result.revisionNumber}.`);
 
       active = 'revisions';
-      mark('revisions', 'running', 'Reading the owner-only immutable revision history…');
+      mark('revisions', 'running', 'Checking saved revisions…');
       const firstHistory = await fetch(`/api/forecasts/${fixture.forecastId}/revisions`, { cache: 'no-store' })
         .then((response) => json<{ revisions: Revision[] }>(response));
       if (!firstHistory.revisions.some((revision) => revision.id === quickRevisionId)) throw new Error('Quick revision was not returned by revision history.');
       mark('revisions', 'passed', `${firstHistory.revisions.length} smoke revision${firstHistory.revisions.length === 1 ? '' : 's'} persisted.`);
 
       active = 'deep';
-      mark('deep', 'running', 'Calling the real Deep endpoint and research provider…');
+      mark('deep', 'running', 'Testing Deep research…');
       const deep = await fetch(`/api/forecasts/${fixture.forecastId}/revisions`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -120,14 +120,14 @@ export function ReleaseSmokePanel() {
       }
 
       active = 'diff';
-      mark('diff', 'running', 'Comparing the Quick revision to the Deep request result…');
+      mark('diff', 'running', 'Comparing Quick and Deep forecasts…');
       if (comparisonRevisionId === quickRevisionId) throw new Error('Quick and comparison revision IDs unexpectedly match.');
       const diff = await fetch(`/api/forecasts/${fixture.forecastId}/diff?from=${encodeURIComponent(quickRevisionId)}&to=${encodeURIComponent(comparisonRevisionId)}`, { cache: 'no-store' })
         .then((response) => json<{ diff: { from: Revision; to: Revision; memberChanges: unknown[] } }>(response));
       mark('diff', 'passed', `r${diff.diff.from.revisionNumber} → r${diff.diff.to.revisionNumber} · ${diff.diff.memberChanges.length} member changes.`);
 
       active = 'share';
-      mark('share', 'running', 'Creating a revision-specific share and rendering it without owner credentials…');
+      mark('share', 'running', 'Testing a share link without signing in…');
       const share = await fetch(`/api/forecasts/${fixture.forecastId}/shares`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -146,7 +146,7 @@ export function ReleaseSmokePanel() {
       mark('share', 'passed', `Public read-only share rendered with no owner cookie (${publicPage.status}).`);
 
       active = 'revoke';
-      mark('revoke', 'running', 'Revoking the share and verifying the public URL disappears…');
+      mark('revoke', 'running', 'Revoking the share link and checking access…');
       await fetch(`/api/shares/${shareId}`, { method: 'DELETE' }).then((response) => json<{ revoked: boolean }>(response));
       shareRevoked = true;
       const revokedPage = await fetch(sharePath, { cache: 'no-store', credentials: 'omit' });
@@ -182,10 +182,10 @@ export function ReleaseSmokePanel() {
   }
 
   return (
-    <section className={`release-smoke release-smoke-${verdict}`} aria-label="Authenticated release smoke">
+    <section className={`release-smoke release-smoke-${verdict}`} aria-label="Release test">
       <div className="release-smoke-heading">
-        <div><span>Owner-only production verification</span><strong>Authenticated release smoke</strong></div>
-        <button type="button" onClick={runSmoke} disabled={running}>{running ? 'Running smoke…' : 'Run authenticated smoke'}</button>
+        <div><span>Owner-only release check</span><strong>Release test</strong></div>
+        <button type="button" onClick={runSmoke} disabled={running}>{running ? 'Running test…' : 'Run release test'}</button>
       </div>
       <p className="release-smoke-summary">{summary}</p>
       <div className="release-smoke-steps">
@@ -196,7 +196,7 @@ export function ReleaseSmokePanel() {
           </div>
         ))}
       </div>
-      <p className="release-smoke-note">The fixture is an archived proposal forecast pinned to the current session, so it never appears in normal forecast history or bill scorecards. Quick/Deep revisions are intentionally retained as a smoke audit trail. Deep uses the real research provider and normal budget controls. Temporary share links are revoked automatically.</p>
+      <p className="release-smoke-note">Runs on an isolated test proposal, not a real bill. Test revisions are retained separately. Deep uses the live research service and normal budget limits. Test links are revoked automatically.</p>
       <style>{`
         .release-smoke { margin: 0 0 12px; border: 1px solid #d9e0da; border-radius: 10px; padding: 11px; background: #fbfcfa; }
         .release-smoke-passed { border-color: #b9d7c3; background: #f7fbf8; }

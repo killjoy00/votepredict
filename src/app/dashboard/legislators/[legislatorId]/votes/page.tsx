@@ -64,24 +64,24 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
         
       </nav>
       <header className={styles.hero}>
-        <span className={styles.kicker}>Legislator intelligence · voting record</span>
+        <span className={styles.kicker}>Voting record</span>
         <h1>{identity.name}</h1>
-        <p>Explore the recorded roll-call history by term, vote type, choice and departures from the recorded party majority.</p>
+        <p>Browse votes by term, type and party alignment.</p>
         <div className={styles.metrics}>
-          <div><span>Recorded event–membership pairs</span><strong>{votes.length.toLocaleString('en-US')}</strong><small>{binary.toLocaleString('en-US')} Yes/No choices</small></div>
-          <div><span>Memberships in corpus</span><strong>{terms.length}</strong><small>{summaries.filter((s) => s.recorded > 0).length} with recorded votes</small></div>
-          <div><span>Party-majority departures</span><strong>{departures}</strong><small>of {comparable} comparable binary votes</small></div>
-          <div><span>Party-majority alignment</span><strong>{pct(fraction(comparable - departures, comparable))}</strong><small>Excludes ties, self and insufficient peers</small></div>
+          <div><span>Recorded votes</span><strong>{votes.length.toLocaleString('en-US')}</strong><small>{binary.toLocaleString('en-US')} Yes/No choices</small></div>
+          <div><span>Recorded terms</span><strong>{terms.length}</strong><small>{summaries.filter((s) => s.recorded > 0).length} with recorded votes</small></div>
+          <div><span>Votes against party majority</span><strong>{departures}</strong><small>of {comparable} comparable binary votes</small></div>
+          <div><span>Party-majority alignment</span><strong>{pct(fraction(comparable - departures, comparable))}</strong><small>Excludes ties and insufficient comparisons</small></div>
         </div>
       </header>
 
       <section className={styles.panel} aria-labelledby="term-heading">
-        <span className={styles.kicker}>Longitudinal record</span>
+        <span className={styles.kicker}>Voting history</span>
         <h2 id="term-heading">Term-by-term comparison</h2>
-        {summaries.length === 0 ? <p>No membership records are available in the corpus.</p> : (
-          <div className={styles.tableWrap} role="region" aria-label="Voting comparison by membership" tabIndex={0}>
+        {summaries.length === 0 ? <p>No membership records available.</p> : (
+          <div className={styles.tableWrap} role="region" aria-label="Voting comparison by term" tabIndex={0}>
             <table className={styles.table}>
-              <thead><tr><th scope="col">Membership</th><th scope="col">Recorded events</th><th scope="col">Passage Yes / No</th><th scope="col">Party departures</th><th scope="col">Matched passage Yes rate</th><th scope="col">Chamber peers Yes rate</th></tr></thead>
+              <thead><tr><th scope="col">Membership</th><th scope="col">Recorded events</th><th scope="col">Passage Yes / No</th><th scope="col">Party departures</th><th scope="col">Yes rate on shared passage votes</th><th scope="col">Other members’ Yes rate</th></tr></thead>
               <tbody>{summaries.map((summary) => (
                 <tr key={summary.term.membership_id}>
                   <th scope="row">
@@ -103,14 +103,14 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
         <details className={styles.method}>
           <summary>How to interpret these comparisons</summary>
           <p>Party comparison uses the stored session membership party, excluding the subject, and requires at least {MIN_PARTY_PEERS} other recorded Yes/No voters of that party and a non-tied majority. This is a descriptive measure, not a policy or ideology score; intra-term caucus changes may not be captured. Unknown and unaffiliated party labels are excluded. The older overview uses a different party-majority denominator.</p>
-          <p>Matched passage rates use only recorded final-passage events with a binary choice from the subject and at least one identified binary peer. The chamber-peer rate averages the other members' Yes share across the same events, giving each event equal weight. A Yes vote is not necessarily a vote for a particular policy.</p>
-          <p>Identical alias rows linked to the same membership/event are counted once; conflicting choices are shown separately. Other recorded choices are not treated as No or inferred absences. Missing ballots, unlinked people and incomplete source coverage are not counted as participation or nonparticipation. A zero count means no matching record in this corpus, not proof of no activity.</p>
+          <p>Passage rates compare Yes/No votes on the same final-passage events, weighted equally. A Yes vote does not necessarily indicate support for a specific policy.</p>
+          <p>Duplicate votes are counted once. Conflicting, other and missing votes are not counted as No votes or absences.</p>
         </details>
       </section>
 
       <section className={styles.panel} id="ledger" aria-labelledby="ledger-heading">
-        <span className={styles.kicker}>Source-linked history</span>
-        <h2 id="ledger-heading">Roll-call ledger</h2>
+        <span className={styles.kicker}>Voting history</span>
+        <h2 id="ledger-heading">Roll calls</h2>
         <form className={styles.filters} action={path + '#ledger'} method="get">
           <label>Search bill, date or recorded question<input name="q" type="search" defaultValue={filters.q} maxLength={160} placeholder="HF 123, 2025-05, amendment…" /></label>
           <label>Membership<select name="term" defaultValue={filters.term}>
@@ -138,7 +138,7 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
                 {vote.motion_excerpt ? <p>{vote.motion_excerpt}{vote.motion_truncated ? '…' : ''}</p> : <p>Recorded question unavailable.</p>}
                 <div className={styles.recordMeta}>
                   <span>Recorded chamber tally: {vote.yea_count} Yes · {vote.nay_count} No · {vote.other_count} other{vote.passed === null ? ' · Outcome unavailable' : vote.passed ? ' · Passed' : ' · Failed'}</span>
-                  <span>{comparison === 'departure' ? 'Party-majority departure' : comparison === 'aligned' ? 'Aligned with party majority' : 'Party comparison unavailable'} · {vote.party_yea} Yes / {vote.party_nay} No same-party peers</span>
+                  <span>{comparison === 'departure' ? 'Against party majority' : comparison === 'aligned' ? 'Aligned with party majority' : 'Party comparison unavailable'} · {vote.party_yea} Yes / {vote.party_nay} No same-party peers</span>
                   <span>Identified chamber peers: {vote.peer_yea} Yes / {vote.peer_nay} No</span>
                 </div>
                 {source ? <a href={source} target="_blank" rel="noreferrer">Open recorded vote source{vote.journal_page ? ' · page ' + vote.journal_page : ''} ↗</a> : <span>Source link unavailable</span>}
@@ -151,7 +151,7 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
           <span>Page {result.page} of {result.pageCount}</span>
           {result.page < result.pageCount ? <Link href={path + votingQuery(filters, result.page + 1) + '#ledger'}>Next →</Link> : <span>Next</span>}
         </nav>
-        <p className={styles.note}>Bill titles are the stored bill labels, not necessarily the historical title or exact text under consideration. Use the recorded question and source document to verify the event. Search covers the stored bill label, date, vote kind and first 500 characters of the question. This is a read-only record of stored data, not a forecast.</p>
+        <p className={styles.note}>Bill titles may differ from the wording at the time of the vote. Check the original roll-call source for the exact question.</p>
       </section>
     </main>
   );

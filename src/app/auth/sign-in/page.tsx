@@ -19,7 +19,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <div className="brand-mark">VP</div>
         <p className="eyebrow">Private workspace</p>
         <h1>Sign in to VotePredict</h1>
-        <p className="muted">Forecasts, evidence, and revisions stay behind your owner account.</p>
+        <p className="muted">Sign in to access your private workspace.</p>
         {query.reset === 'success' && <p role="status">Your password was reset. Sign in with your new password.</p>}
         <SignInForm />
       </section>

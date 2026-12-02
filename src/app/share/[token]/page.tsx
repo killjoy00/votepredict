@@ -39,7 +39,7 @@ export default async function SharedForecastPage({ params }: PageProps) {
           <strong>{probability(shared.revision.passageProbability)}</strong>
         </div>
       </section>
-      <p className="forecast-caveat">Conditional on the measure reaching this chamber&apos;s floor. This is not an enactment probability or calibrated wagering odds.</p>
+      <p className="forecast-caveat">Assumes the bill reaches a floor vote. Not an estimate of enactment.</p>
 
       <section className="metrics" aria-label="Forecast metrics">
         <div><span>Expected Yes</span><strong>{number(shared.revision.expectedYes)}</strong></div>
@@ -66,7 +66,7 @@ export default async function SharedForecastPage({ params }: PageProps) {
         </div>
       </section>
 
-      <footer>This link exposes only this saved revision. It does not grant access to the private VotePredict workspace. The passage estimate is experimental and the vote range is not historically calibrated.</footer>
+      <footer>This link shows one saved revision only. The estimate and vote range are experimental and uncalibrated.</footer>
 
       <style>{`
         :global(body) { margin: 0; background: #f5f6f2; color: #17201b; font-family: Arial, Helvetica, sans-serif; }

@@ -2,11 +2,11 @@
 export function legislatorProfileLinks(id:string){
   const path='/dashboard/legislators/'+encodeURIComponent(id);
   return [
-    {key:'votes',title:'Voting history',description:'Term-by-term roll calls, party departures and source records.',href:path+'/votes'},
-    {key:'committee',title:'Committee voting',description:'Accepted Senate votes and separate raw observations.',href:path+'/committee-votes'},
-    {key:'activity',title:'Legislative activity',description:'Authorship, recorded passage, committee and leadership records.',href:path+'/activity'},
-    {key:'evidence',title:'Evidence library',description:'Search source-backed statements, context and provenance.',href:path+'/evidence'},
-    {key:'compare',title:'Compare legislators',description:'Shared exact roll calls, agreement and different choices.',href:'/dashboard/legislators/compare?left='+encodeURIComponent(id)},
-    {key:'accuracy',title:'Forecast accuracy',description:'Saved pre-vote predictions, official outcomes and calibration.',href:path+'/forecast-accuracy'},
+    {key:'votes',title:'Voting history',description:'Votes by term, party alignment and original sources.',href:path+'/votes'},
+    {key:'committee',title:'Committee voting',description:'Senate committee votes and additional source records.',href:path+'/committee-votes'},
+    {key:'activity',title:'Legislative activity',description:'Bill authorship, committee roles and leadership.',href:path+'/activity'},
+    {key:'evidence',title:'Evidence library',description:'Public statements and official records.',href:path+'/evidence'},
+    {key:'compare',title:'Compare legislators',description:'Compare votes on the same roll calls.',href:'/dashboard/legislators/compare?left='+encodeURIComponent(id)},
+    {key:'accuracy',title:'Forecast accuracy',description:'Compare earlier predictions with official votes.',href:path+'/forecast-accuracy'},
   ] as const;
 }

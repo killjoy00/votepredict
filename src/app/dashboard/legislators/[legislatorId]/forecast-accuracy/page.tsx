@@ -28,15 +28,15 @@ export default async function ForecastAccuracyPage({params,searchParams}:{params
   const path='/dashboard/legislators/'+legislatorId,route=path+'/forecast-accuracy';
   return <main className={styles.shell}>
     <nav className={styles.nav} aria-label="Workspace navigation"><Link href={path}>← Legislator profile</Link><Link href={path+'/votes'}>Voting record</Link><Link href="/dashboard/forecasts">Saved forecasts</Link></nav>
-    <header className={styles.hero}><span className={styles.kicker}>Legislator intelligence · prospective forecast accuracy</span><h1>{identity.name}</h1>
-      <p>How well have your saved, genuinely pre-vote forecasts predicted this legislator’s recorded binary choices? Quick and Deep are separate; retrospective training or replay scores never enter this view.</p>
+    <header className={styles.hero}><span className={styles.kicker}>Forecast accuracy</span><h1>{identity.name}</h1>
+      <p>How accurately did saved forecasts predict this legislator’s votes? Only forecasts made before the vote are included.</p>
       <div className={styles.metrics}>
-        <div><span>Scored event predictions</span><strong>{s.n}</strong><small>Of {s.records} eligible stored records</small></div>
-        <div><span>Binary accuracy</span><strong>{pct(s.accuracy)}</strong><small>{s.correct} correct of {s.n}; 50% threshold</small></div>
-        <div><span>Brier score</span><strong>{decimal(s.brier)}</strong><small>Mean squared probability error; lower is better</small></div>
-        <div><span>Log loss</span><strong>{decimal(s.logloss)}</strong><small>Mean negative log likelihood; lower is better</small></div>
+        <div><span>Predictions scored</span><strong>{s.n}</strong><small>Of {s.records} eligible stored records</small></div>
+        <div><span>Vote accuracy</span><strong>{pct(s.accuracy)}</strong><small>{s.correct} correct of {s.n}; 50% threshold</small></div>
+        <div><span>Brier score</span><strong>{decimal(s.brier)}</strong><small>Probability error; lower is better</small></div>
+        <div><span>Log loss</span><strong>{decimal(s.logloss)}</strong><small>Probability accuracy; lower is better</small></div>
       </div>
-      {s.n===0?<p><strong>No eligible scored predictions yet.</strong> No accuracy or calibration estimate is available until saved pre-vote predictions have official matched outcomes.</p>:s.n<20?<p><strong>Limited sample.</strong> These descriptive results are not a reliable individual calibration or model-quality conclusion.</p>:null}
+      {s.n===0?<p><strong>No predictions scored yet.</strong> Accuracy is available once saved predictions have matching official outcomes.</p>:s.n<20?<p><strong>Limited sample.</strong> Too few predictions for a reliable accuracy assessment.</p>:null}
     </header>
     <section className={styles.panel}>
       <h2>Forecast selection</h2><form method="get" action={route} className={styles.filters}>
@@ -46,14 +46,14 @@ export default async function ForecastAccuracyPage({params,searchParams}:{params
         <div className={styles.actions}><button type="submit">Apply filters</button><Link href={route}>Reset</Link></div>
       </form>
       <p className={styles.note}>Excluded from scored metrics: {s.missing} missing pre-vote predictions, {s.cannot} cannot-predict or unavailable probabilities, {s.unknown} unknown/nonbinary outcomes. These categories are mutually exclusive. No missing value is treated as zero.</p>
-      <details className={styles.method}><summary>Eligibility and methodology</summary><p>Use the latest revision per exact resolved passage event and research mode, selected before checking this member’s prediction or outcome. Forecast, revision generation/storage and prediction storage must precede the UTC vote calendar date. Same-day, later, wrong-target and other-owner records do not qualify. The person must have exactly one matching stored membership for that session/chamber. A conflicting or nonbinary linked vote is not scored. Quick and Deep are never pooled; model-version filters may reduce the sample. This is a descriptive profile view, not the frozen prospective acceptance scorecard or an authorization to change the model.</p></details>
+      <details className={styles.method}><summary>How forecasts are scored</summary><p>The latest revision saved before the vote date (UTC) is used for each matching passage vote and research mode. Only unambiguous Yes/No outcomes and verified term matches qualify. Quick and Deep are scored separately. These results do not determine model acceptance.</p></details>
     </section>
-    <section className={styles.panel}><h2>Observed calibration</h2>
-      {s.n===0?<p>No data for calibration.</p>:<div className={styles.tableWrap} role="region" aria-label="Calibration bins" tabIndex={0}><table className={styles.table}><thead><tr><th>Predicted Yes range</th><th>Scored votes</th><th>Mean prediction</th><th>Observed Yes share</th></tr></thead><tbody>{s.bins.map(b=><tr key={b.low}><td>{Math.round(b.low*100)}–{Math.round(b.high*100)}%{b.high<1?' (upper exclusive)':''}</td><td>{b.n}</td><td>{pct(b.meanPrediction)}</td><td>{pct(b.observedYes)}</td></tr>)}</tbody></table></div>}
-      <p className={styles.note}>Five fixed probability bins; empty bins are unavailable. Small bins are descriptive, not calibration evidence.</p>
+    <section className={styles.panel}><h2>Probability calibration</h2>
+      {s.n===0?<p>No data for calibration.</p>:<div className={styles.tableWrap} role="region" aria-label="Calibration bins" tabIndex={0}><table className={styles.table}><thead><tr><th>Predicted Yes range</th><th>Votes scored</th><th>Mean prediction</th><th>Observed Yes share</th></tr></thead><tbody>{s.bins.map(b=><tr key={b.low}><td>{Math.round(b.low*100)}–{Math.round(b.high*100)}%{b.high<1?' (upper exclusive)':''}</td><td>{b.n}</td><td>{pct(b.meanPrediction)}</td><td>{pct(b.observedYes)}</td></tr>)}</tbody></table></div>}
+      <p className={styles.note}>Five probability ranges. Small samples are not reliable.</p>
     </section>
-    <section className={styles.panel}><h2>Resolved prediction history</h2>
-      <p>{result.total?'Showing '+(result.offset+1)+'–'+(result.offset+result.rows.length)+' of '+result.total+' records':'No eligible stored records for these filters.'}</p>
+    <section className={styles.panel}><h2>Prediction history</h2>
+      <p>{result.total?'Showing '+(result.offset+1)+'–'+(result.offset+result.rows.length)+' of '+result.total+' records':'No eligible predictions match.'}</p>
       <div className={styles.records}>{result.rows.map(r=>{
         const source=publicSourceUrl(r.source_url),status=accuracyStatus(r);
         return <article className={styles.record} key={r.event_id+':'+r.research_mode}>

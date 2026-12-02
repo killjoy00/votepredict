@@ -21,11 +21,11 @@ export function LegislatorDirectory({members,input}:{members:DirectoryMembership
         {[...scopes,'all'].map(scope=>(
           <Link key={scope} href={path+directoryQuery({...filters,scope,term:'all'},1)} aria-current={filters.scope===scope?'page':undefined} className={filters.scope===scope?directoryStyles.active:undefined}>
             <strong>{(scope==='all'?members.length:counts[scope as DirectoryStatus]).toLocaleString('en-US')}</strong>
-            <span>{scope==='all'?'All stored memberships':STATUS_LABELS[scope as DirectoryStatus]}</span>
+            <span>{scope==='all'?'All memberships':STATUS_LABELS[scope as DirectoryStatus]}</span>
           </Link>
         ))}
       </nav>
-      <p className={directoryStyles.note}>These counts are stored membership records, not unique people. Future-dated and non-current records are not a sworn-in roster; the separate 2027 preseason planning/archive dataset is not promoted to current membership here.</p>
+      <p className={directoryStyles.note}>Counts include each recorded term, so a legislator may appear more than once. The projected 2027 roster is separate.</p>
       <form method="get" action={path} className={directoryStyles.filters} aria-label="Legislator filters">
         <input type="hidden" name="scope" value={filters.scope} />
         <label><span>Find a legislator</span><input name="q" type="search" maxLength={120} defaultValue={filters.q} placeholder="Name, district, party…" /></label>
@@ -43,7 +43,7 @@ export function LegislatorDirectory({members,input}:{members:DirectoryMembership
         </select></label>
         <div className={directoryStyles.actions}><button type="submit">Apply filters</button><Link href={path+directoryQuery({scope:filters.scope,term:'all',chamber:'all',party:'all',q:'',page:1},1)}>Reset</Link></div>
       </form>
-      <p className={directoryStyles.count}>{result.total?('Showing '+(result.offset+1)+'–'+(result.offset+result.rows.length)+' of '+result.total.toLocaleString('en-US')+' '+membershipText+' · '+result.people.toLocaleString('en-US')+' unique people across matching records'):'No stored memberships match these filters.'}</p>
+      <p className={directoryStyles.count}>{result.total?('Showing '+(result.offset+1)+'–'+(result.offset+result.rows.length)+' of '+result.total.toLocaleString('en-US')+' '+membershipText+' · '+result.people.toLocaleString('en-US')+' unique people across matching records'):'No legislators match these filters.'}</p>
       <section className={styles.directoryGrid} aria-label="Matching legislator memberships">
         {result.rows.map(member=>(
           <Link key={member.membership_id} href={'/dashboard/legislators/'+member.legislator_id} className={styles.memberCard}>
@@ -51,11 +51,11 @@ export function LegislatorDirectory({members,input}:{members:DirectoryMembership
             <strong>{member.name}</strong>
             <p>{member.title} · District {member.district}</p>
             <p>{member.session_name} · {STATUS_LABELS[member.status]}</p>
-            <span className={styles.openProfile}>Open person profile →</span>
+            <span className={styles.openProfile}>View profile →</span>
           </Link>
         ))}
       </section>
-      {result.total===0?<div className={styles.emptyState}><strong>No memberships match this scope.</strong><span>Try all terms or all stored memberships. Missing rows do not establish that a person did not serve or is not elected.</span></div>:null}
+      {result.total===0?<div className={styles.emptyState}><strong>No matching records.</strong><span>Try searching all terms. Some records may be missing.</span></div>:null}
       <nav className={directoryStyles.pagination} aria-label="Directory pages">
         {result.page>1?<Link href={path+directoryQuery(filters,result.page-1)}>← Previous</Link>:<span>Previous</span>}
         <span>Page {result.page} of {result.pages}</span>

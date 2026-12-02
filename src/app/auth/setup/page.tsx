@@ -18,7 +18,7 @@ export default async function OwnerSetupPage() {
           <div className="brand-mark">VP</div>
           <p className="eyebrow">Private workspace</p>
           <h1>Owner setup is temporarily unavailable</h1>
-          <p className="muted">VotePredict cannot currently reach its production database. The account setup form will return once the database connection is healthy.</p>
+          <p className="muted">Account setup is unavailable because the database cannot be reached.</p>
         </section>
       </main>
     );

@@ -78,14 +78,14 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
           <p className={styles.heroMeta}>
             {member
               ? `${member.title} · ${member.chamberName} · District ${member.district}`
-              : 'Minnesota legislator · non-current stored membership'}
+              : 'Minnesota legislative profile'}
           </p>
           <div className={styles.heroBadges}>
             {member ? <span className={styles.badge}>{member.party}</span> : null}
             {member ? <span className={styles.badge}>District {member.district}</span> : null}
             <span className={styles.badge}>{profile.voteSummary.recordedVotes} roll calls recorded</span>
-            {profile.evidence.length > 0 ? <span className={styles.badge}>Stored source evidence</span> : null}
-            {profile.memberPrimaryEvidence.length > 0 ? <span className={styles.badge}>Member-primary sources</span> : null}
+            {profile.evidence.length > 0 ? <span className={styles.badge}>Public records</span> : null}
+            {profile.memberPrimaryEvidence.length > 0 ? <span className={styles.badge}>Member publications</span> : null}
           </div>
         </div>
         <div className={styles.heroAside}>
@@ -102,7 +102,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
           <small>{profile.voteSummary.passageVotes} final-passage votes</small>
         </article>
         <article className={styles.metricCard}>
-          <span>Passage Yes rate</span>
+          <span>Yes votes on passage</span>
           <strong>{percent(profile.voteSummary.yesRate)}</strong>
           <small>{profile.voteSummary.yesVotes} Yes · {profile.voteSummary.noVotes} No</small>
         </article>
@@ -114,13 +114,13 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
         <article className={styles.metricCard}>
           <span>Primary issue areas</span>
           <strong>{issueSummaries.length}</strong>
-          <small>Top classified policy areas · “Other” excluded</small>
+          <small>Excludes uncategorized bills</small>
         </article>
       </section>
 
       <section className={styles.exploreSection} aria-labelledby="profile-explore-heading">
         <div className={styles.exploreHeading}>
-          <div><span className={styles.kicker}>Explore this legislator</span><h2 id="profile-explore-heading">Research workspace</h2></div>
+          <div><span className={styles.kicker}>Explore this legislator</span><h2 id="profile-explore-heading">Profile sections</h2></div>
           <nav className={styles.profileJump} aria-label="Jump to profile details">
             <a href="#issue-intelligence">Issues</a>
             <a href="#source-evidence">Evidence</a>
@@ -141,7 +141,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
       {gambling ? (
         <Link href={`/dashboard/legislators/${legislatorId}/gambling`} className={gamblingStyles.card}>
           <div className={gamblingStyles.heading}>
-            <span>Priority issue · specialized intelligence</span>
+            <span>Policy focus</span>
             <h2>Gaming & gambling</h2>
             <p>{gambling.sportsBettingPosition}</p>
           </div>
@@ -154,14 +154,14 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <div>
               <span>Tribal gaming alignment</span>
               <strong>{gambling.tribalGamingAlignment.score ?? '—'}</strong>
-              <small>{gambling.tribalGamingAlignment.score === undefined ? 'no benchmark signal' : `${gambling.tribalGamingAlignment.confidence} confidence`}</small>
+              <small>{gambling.tribalGamingAlignment.score === undefined ? 'No rating available' : `${gambling.tribalGamingAlignment.confidence} confidence`}</small>
             </div>
             <div>
-              <span>Rating evidence</span>
+              <span>Rating sources</span>
               <strong>{gambling.tribalGamingAlignment.signals.length}</strong>
               <small>{gambling.tribalGamingAlignment.observedWeight.toFixed(2)} evidence weight</small>
             </div>
-            <span className={gamblingStyles.open}>Open gambling dossier →</span>
+            <span className={gamblingStyles.open}>View gambling profile →</span>
           </div>
         </Link>
       ) : null}
@@ -171,10 +171,10 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
-                <span className={styles.kicker}>Issue intelligence</span>
-                <h2 id="issue-intelligence">How this legislator behaves by issue</h2>
+                <span className={styles.kicker}>Policy issues</span>
+                <h2 id="issue-intelligence">Voting by issue</h2>
               </div>
-              <span>Voting patterns, party breaks, cross-party overlap and sourced evidence · tap for full dossier</span>
+              <span>Voting patterns, party differences and public statements.</span>
             </header>
             {issueSummaries.length > 0 ? (
               <div className={issueStyles.summaryList}>
@@ -193,11 +193,11 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                         </div>
                         <div className={issueStyles.yesRate}>
                           {percent(issue.yesRate)}
-                          <small>Yes activity</small>
+                          <small>Yes votes</small>
                         </div>
                       </div>
 
-                      <div className={issueStyles.bar} aria-label={`${percent(issue.yesRate)} Yes activity`}>
+                      <div className={issueStyles.bar} aria-label={`${percent(issue.yesRate)} Yes votes`}>
                         <span style={{ width: `${Math.round((issue.yesRate ?? 0) * 100)}%` }} />
                       </div>
 
@@ -207,7 +207,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                           <strong>{percent(issue.partyAlignment)}</strong>
                         </div>
                         <div className={issueStyles.stat}>
-                          <span>Party breaks</span>
+                          <span>Votes against party</span>
                           <strong>{issue.partyBreaks}</strong>
                         </div>
                         <div className={issueStyles.stat}>
@@ -215,7 +215,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                           <strong>{issue.closestMargin ?? '—'}</strong>
                         </div>
                         <div className={issueStyles.stat}>
-                          <span>Sourced evidence</span>
+                          <span>Public records</span>
                           <strong>{issue.evidenceCount}</strong>
                         </div>
                       </div>
@@ -226,7 +226,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                             {issue.partyBreaks} party break{issue.partyBreaks === 1 ? '' : 's'} worth reviewing
                           </span>
                         ) : (
-                          <span className={issueStyles.signal}>No recorded party breaks</span>
+                          <span className={issueStyles.signal}>No recorded votes against party</span>
                         )}
                         {issue.closestMargin !== undefined && issue.closestMargin <= 3 ? (
                           <span className={issueStyles.signalStrong}>Close chamber vote in record</span>
@@ -245,8 +245,8 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                         </div>
                       ) : (
                         <div className={issueStyles.crossParty}>
-                          <span>No cross-party comparison with at least 8 shared issue votes</span>
-                          <strong className={issueStyles.openCue}>Open dossier →</strong>
+                          <span>No other-party comparison with at least 8 shared votes</span>
+                          <strong className={issueStyles.openCue}>View issue profile →</strong>
                         </div>
                       )}
                     </Link>
@@ -254,10 +254,10 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                 })}
               </div>
             ) : (
-              <p className={styles.note}>No classified bill-linked roll-call history is available for this legislator yet.</p>
+              <p className={styles.note}>No categorized bill votes available.</p>
             )}
             <p className={styles.note}>
-              Issue categories are derived from bill titles. Yes activity is descriptive, not an ideology or support score. Party alignment compares each vote with the member’s party majority on that roll call; cross-party overlap is descriptive co-voting, not evidence of coordination.
+              Issue categories are derived from bill titles. Yes votes is descriptive, not an ideology or support score. Party alignment compares each vote with the member’s party majority on that roll call; cross-party overlap is descriptive co-voting, not evidence of coordination.
             </p>
           </section>
 
@@ -282,13 +282,13 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                 ))}
               </div>
             ) : <p className={styles.note}>Not enough shared current-session roll calls to calculate alignment.</p>}
-            <p className={styles.note}>Alignment is descriptive co-voting, not evidence of coordination or a formal caucus bloc.</p>
+            <p className={styles.note}>Similar votes do not establish coordination.</p>
           </section>
 
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
-                <span className={styles.kicker}>High-leverage history</span>
+                <span className={styles.kicker}>Close votes</span>
                 <h2>Closest passage votes</h2>
               </div>
               <span>Smallest Yes–No margins first</span>
@@ -312,7 +312,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
-                <span className={styles.kicker}>Member-primary evidence</span>
+                <span className={styles.kicker}>Member publications</span>
                 <h2>Statements & legislative updates</h2>
               </div>
               <Link href={`/dashboard/legislators/${legislatorId}/evidence?family=member_primary_article`} className={styles.sourceLink}>Browse member publications →</Link>
@@ -333,18 +333,18 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                 ))}
               </div>
             ) : (
-              <p className={styles.note}>No current member-primary publication has been captured for this legislator yet.</p>
+              <p className={styles.note}>No member publications available.</p>
             )}
-            <p className={styles.note}>These are primary-source publications from the legislator’s House or Senate caucus channel. They show what the member or office published; they are not independently verified facts and do not mechanically change forecast probabilities.</p>
+            <p className={styles.note}>Statements published by the member or their office. They are not independently verified.</p>
           </section>
 
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
-                <span className={styles.kicker}>Source-backed intelligence</span>
-                <h2 id="source-evidence">Stored evidence</h2>
+                <span className={styles.kicker}>Public records</span>
+                <h2 id="source-evidence">Public evidence</h2>
               </div>
-              <Link href={`/dashboard/legislators/${legislatorId}/evidence`} className={styles.sourceLink}>Browse all stored evidence →</Link>
+              <Link href={`/dashboard/legislators/${legislatorId}/evidence`} className={styles.sourceLink}>View all evidence →</Link>
             </header>
             {profile.evidence.length > 0 ? (
               <div className={styles.evidenceList}>
@@ -355,9 +355,9 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                       {item.stance ? <span>{item.stance}</span> : null}
                       <span>{sourceKind(item.sourceQuality)}</span>
                       {item.publishedAt ? <span>{isCampaignFinanceSourceKind(item.sourceKind)
-                        ? `Stored evidence date ${date(item.publishedAt)} (not verified exact-report publication)`
+                        ? `Record date ${date(item.publishedAt)} (publication date unverified)`
                         : date(item.publishedAt)}</span> : null}
-                      {isCampaignFinanceSourceKind(item.sourceKind) ? <span>Financial context · historical public-by unverified</span> : null}
+                      {isCampaignFinanceSourceKind(item.sourceKind) ? <span>Finance · original publication date unverified</span> : null}
                     </div>
                     <strong>{item.claim}</strong>
                     {item.excerpt ? <p>“{item.excerpt}”</p> : null}
@@ -366,7 +366,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                 ))}
               </div>
             ) : (
-              <p className={styles.note}>No other current durable evidence has been attached to this legislator yet.</p>
+              <p className={styles.note}>No other public records available.</p>
             )}
           </section>
         </div>
@@ -376,7 +376,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Cross-party overlap</span>
-                <h3>Most similar other-party voters</h3>
+                <h3>Closest voting partners in other parties</h3>
               </div>
             </header>
             {profile.crossPartyAlignments.length > 0 ? (
@@ -408,8 +408,8 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                   {' '}({historicalFilings.originalVersions} original reports and {historicalFilings.amendedVersions} amendments)
                   for this senator's committee. {historicalFilings.downloadedVersions} report-version PDFs have been retrieved.
                   {historicalFilings.downloadedVersions === historicalFilings.observedVersions
-                    ? ' Every currently indexed version has an official PDF source and an estimated availability date. Dates use Board receipt/release rules and website evidence, not a verified exact historical publication time.'
-                    : ' Other indexed versions remain linked to CFB, even when a PDF is not yet retrievable.'}
+                    ? ' Each listed version has an official PDF and an estimated public release date.'
+                    : ' Other versions link to the CFB, even if a PDF is unavailable.'}
                   {historicalFilings.officialNameLink === 'documented_official_name_variant'
                     ? ' The CFB uses a longer or shorter version of the senator’s name.'
                     : ''}
@@ -462,7 +462,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Campaign finance</span>
-                <h3>Recent 2025–26 CFB-derived activity</h3>
+                <h3>2025–26 campaign finance</h3>
               </div>
             </header>
             {finance ? (
@@ -518,16 +518,16 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                     </div>
                   </>
                 ) : null}
-                <p className={styles.note}>These are CFB-derived activity aggregates, not a version-by-version audited filing balance or proof of when each underlying item became public. Independent spending is by third parties, not a contribution to the candidate committee. A listed contributor's employer does not mean that employer gave the contribution. Financial relationships are context only, not evidence of how a legislator will vote.</p>
+                <p className={styles.note}>Totals summarize CFB activity, not audited filing balances. Independent spending is separate from contributions; a contributor’s employer is not necessarily a donor. Financial records do not establish voting intent.</p>
               </>
-            ) : <p className={styles.note}>No current 2025–26 campaign-finance evidence is available for this legislator.</p>}
+            ) : <p className={styles.note}>No 2025–26 finance records available.</p>}
           </section>
 
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div>
-                <span className={styles.kicker}>Prior-cycle CFB context</span>
-                <h3>Stored prior-cycle finance eligibility (under audit)</h3>
+                <span className={styles.kicker}>Earlier election cycles</span>
+                <h3>Prior-cycle finance records under review</h3>
               </div>
             </header>
             {priorCycleFinance.length > 0 ? (
@@ -548,7 +548,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                 ))}
               </div>
             ) : (
-              <p className={styles.note}>No prior-cycle CFB rows currently match the existing stored pre-cutoff eligibility selection for this legislator. This is not evidence of no historical filing.</p>
+              <p className={styles.note}>No earlier finance records meet the current review criteria.</p>
             )}
             <p className={styles.note}>
               Prior-cycle rows stay attached to their original membership and are shown separately from current-cycle totals.
@@ -562,7 +562,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Service history</span>
-                <h3 id="service-history">Memberships in the corpus</h3>
+                <h3 id="service-history">Recorded legislative terms</h3>
               </div>
             </header>
             <div className={styles.membershipList}>

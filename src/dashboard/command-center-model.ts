@@ -17,10 +17,10 @@ export function storedSessionState(session: StoredSession): SessionState {
 }
 
 export const SESSION_STATE_LABELS: Record<SessionState, string> = {
-  'current-range': 'Within stored biennium dates',
-  future: 'Future-dated session record',
-  ended: 'Stored biennium has ended',
-  unknown: 'Session dates incomplete or inconsistent',
+  'current-range': 'Within the recorded legislative term',
+  future: 'Upcoming term',
+  ended: 'Term ended',
+  unknown: 'Session dates uncertain',
 };
 
 export interface ChamberPartyCount {

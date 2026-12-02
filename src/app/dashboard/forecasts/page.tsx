@@ -15,12 +15,12 @@ export default async function ForecastHistoryPage() {
     <main className="history-shell">
       <header className="history-header">
         <a className="back" href="/dashboard/forecasts/new">← New forecast</a>
-        <div><span className="kicker">Private history</span><h1>Saved forecasts</h1><p>Every update stays under the same forecast identity as an immutable revision.</p></div>
+        <div><span className="kicker">Forecast history</span><h1>Saved forecasts</h1><p>Each update is saved as a new revision.</p></div>
       </header>
 
       <section className="history-list">
         {forecasts.length === 0 ? (
-          <div className="empty"><strong>No saved forecasts yet.</strong><p>Create a forecast to start a revision history.</p></div>
+          <div className="empty"><strong>No saved forecasts yet.</strong><p>Create a forecast to get started.</p></div>
         ) : forecasts.map((forecast) => (
           <a className="forecast-row" href={`/dashboard/forecasts/${forecast.id}`} key={forecast.id}>
             <div className="forecast-title"><span>{forecast.targetType === 'bill' ? 'Official' : 'Proposal'}</span><strong>{forecast.targetLabel}</strong><small>{forecast.chamberName} · updated {new Date(forecast.updatedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</small></div>

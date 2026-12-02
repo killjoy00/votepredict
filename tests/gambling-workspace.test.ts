@@ -11,9 +11,9 @@ test('workspace destinations keep existing topic classification and literal text
  assert.equal(inSection({topic:'sports_betting'},'other'),false);
 });
 test('recorded votes alone never become a support or opposition stance',()=>{
- assert.equal(positionLabel(0,0,0,12),'Insufficient directional evidence');
- assert.equal(positionLabel(0,0,0,0),'Unknown — no linked record');
- assert.equal(positionLabel(1,1,2,0),'Mixed recorded directions');
+ assert.equal(positionLabel(0,0,0,12),'Not enough evidence');
+ assert.equal(positionLabel(0,0,0,0),'No recorded position');
+ assert.equal(positionLabel(1,1,2,0),'Mixed positions');
  assert.equal(positionLabel(1,0,1,0),'Recorded support');
  assert.equal(positionLabel(0,1,1,0),'Recorded opposition');
 });

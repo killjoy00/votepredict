@@ -6,7 +6,7 @@ export const SECTIONS = [
   ['charitable','Charitable gambling'],['pull-tabs','Electronic pull-tabs'],
   ['racing','Horse racing'],['other','Casinos & other'],['timeline','Legislative history'],
   ['members','Legislators'],['finance','Campaign finance'],['forecasts','Saved forecasts'],
-  ['sources','Coverage & methodology'],
+  ['sources','Data coverage'],
 ] as const;
 export type Section = typeof SECTIONS[number][0];
 export type Params = Record<string,string|string[]|undefined>;
@@ -33,11 +33,11 @@ export function inSection(bill:Pick<GamblingBillRecord,'topic'> & Partial<BillLe
   return !TOPICS[section]||TOPICS[section].includes(bill.topic);
 }
 export function positionLabel(support:number,opposition:number,records:number,votes:number) {
-  if(support&&opposition)return 'Mixed recorded directions';
+  if(support&&opposition)return 'Mixed positions';
   if(support)return 'Recorded support';
   if(opposition)return 'Recorded opposition';
-  if(records||votes)return 'Insufficient directional evidence';
-  return 'Unknown — no linked record';
+  if(records||votes)return 'Not enough evidence';
+  return 'No recorded position';
 }
 export function pageOf<T>(rows:readonly T[],raw:string,per=25) {
   const pages=Math.max(1,Math.ceil(rows.length/per));
