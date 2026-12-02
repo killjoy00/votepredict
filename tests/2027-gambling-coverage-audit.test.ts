@@ -15,7 +15,8 @@ const audit = JSON.parse(readFileSync(
     publicSearchReview?: { statements?: Array<{ sourceProof?: { bodySha256?: string } }> };
   }>;
   sourceEvents: Array<{ id: string; is_passage: boolean; vote_kind: string; amendment_ref?: string; proposalReview?: { amendmentUrl?: string; verification?: string } }>;
-  sponsorshipSourceReviews: Array<{ id: string; originalBodyRetentionVerified: boolean }>;
+  sponsorshipSourceReviews: Array<{ id: string; session: string; identifier: string; originalBodyRetentionVerified: boolean }>;
+  sponsorshipReviewSummary: { billStatusPagesReviewed: number; all: { memberBillPairs: number; withSponsorship: number } };
   reviewedEvidenceCoverage: { all: { withReconciledSubstantiveRoll: number; withCorroboratedAuthorship: number; withAttributedPolicyStatement: number; withAnyOfTheseThree: number; withVerifiedOriginalStatementAwaitingAdmission: number } };
 };
 
@@ -46,7 +47,9 @@ test("gambling audit does not encode procedural votes as substantive positions",
 test("gambling sponsorship receipt references deduplicate member-bill relationships", () => {
   const sources = new Map(audit.sponsorshipSourceReviews.map(source => [source.id, source]));
   assert.equal(sources.size, audit.sponsorshipSourceReviews.length);
-  assert.equal(sources.size, 44);
+  assert.equal(sources.size, audit.sponsorshipReviewSummary.billStatusPagesReviewed);
+  assert.equal(new Set(audit.sponsorshipSourceReviews.map(s => `${s.session}:${s.identifier}`)).size, sources.size);
+  assert.ok(sources.size >= 55);
   let count = 0;
   for (const member of audit.members) {
     const seen = new Set<string>();
@@ -59,7 +62,9 @@ test("gambling sponsorship receipt references deduplicate member-bill relationsh
       count++;
     }
   }
-  assert.equal(count, 94);
+  assert.equal(count, audit.sponsorshipReviewSummary.all.memberBillPairs);
+  assert.ok(count >= 137);
+  assert.equal(audit.members.filter(m => m.proposalSpecificSponsorshipReview.length > 0).length, audit.sponsorshipReviewSummary.all.withSponsorship);
 });
 
 test("gambling audit evidence coverage is a union rather than a sum of evidence types", () => {
