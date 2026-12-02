@@ -1,5 +1,9 @@
 # VotePredict repository guidance for coding agents
 
+## Current work queue
+
+Use the [master plan](docs/MASTER_PLAN.md) to pick and scope VotePredict work. The dashboard release and the forecast-to-official-outcome rehearsal are the active priorities. Earlier plans, research notes and source receipts record their own dated scope. Keep a deferred item out of the active queue until its reopening condition is met.
+
 ## End-to-end completion without owner bottlenecks
 
 The repository owner explicitly prefers that agents carry authorized work through implementation, tests, review, merge and any requested launch without requiring the owner to write special GitHub issue comments, click manual GitHub Actions dispatch buttons, paste secrets or repeatedly approve ordinary steps. On October 15, 2026 the owner specifically asked that no routine work in this repository be gated on their personal intervention.

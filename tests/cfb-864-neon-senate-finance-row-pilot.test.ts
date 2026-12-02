@@ -147,7 +147,7 @@ test('private SQL role identity mismatch blocks all finance SELECTs, still rolls
  assert.equal(calls.includes(FIXED_FINANCE_SAMPLE_SQL),false);
 });
 test('dedicated pilot CI never exposes protected Neon key on PR and never persists details',()=>{
- const wf=readFileSync('.github/workflows/senate-864-finance-row-readonly-pilot.yml','utf8');
+ const wf=readFileSync('research/archived-workflows/senate-864-finance-row-readonly-pilot.yml','utf8');
  assert.match(wf,/environment: evidence-readonly-sandbox/);
  assert.match(wf,/one-shot-verify:/);
  assert.match(wf,/one-shot-readonly:/);

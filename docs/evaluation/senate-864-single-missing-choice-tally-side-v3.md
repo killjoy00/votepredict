@@ -43,7 +43,7 @@ contains only digests for that roll, not a reversible stored member roster.
 
 ## Protected execution boundary
 
-[The one-time review workflow](../../.github/workflows/senate-864-single-choice-tally-side-readonly-v3.yml)
+[The one-time review workflow](../../research/archived-workflows/senate-864-single-choice-tally-side-readonly-v3.yml)
 requires the **new** unique `SENATE_864_SINGLE_CHOICE_TALLY_SIDE_ONESHOT_20261012_V4`
 marker on a first-attempt *reviewed main merge*. A PR can perform only same-repo
 synthetic tests, disposable migrations/`EXPLAIN` **without ANALYZE**, and

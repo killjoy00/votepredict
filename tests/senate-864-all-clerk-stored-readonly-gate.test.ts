@@ -37,7 +37,7 @@ test('exact original main-only one-shot marker, all correct approvals and no rep
  }))assert.throws(()=>assertProtectedSourceParityApproval({...ok,[k]:v}),/safe-gate/);
 });
 test('workflow never gives secrets to PR and protected source audit only runs after main full CI and original SHA preflight',()=>{
- const y=readFileSync('.github/workflows/senate-864-all-clerk-stored-readonly.yml','utf8');
+ const y=readFileSync('research/archived-workflows/senate-864-all-clerk-stored-readonly.yml','utf8');
  assert.match(y,/environment: evidence-readonly-sandbox/);
  assert.match(y,/github\.event_name == 'push'/);
  assert.match(y,/github\.ref == 'refs\/heads\/main'/);

@@ -3,7 +3,7 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 
 const workflow=readFileSync(
- '.github/workflows/senate-864-single-choice-tally-side-readonly-v3.yml','utf8');
+ 'research/archived-workflows/senate-864-single-choice-tally-side-readonly-v3.yml','utf8');
 const v4Marker='SENATE_864_SINGLE_CHOICE_TALLY_SIDE_ONESHOT_20261012_V4';
 
 function job(name:string,next:string){

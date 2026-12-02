@@ -224,7 +224,7 @@ test('V6 exact reviewed main marker, first attempt and full CI are mandatory',()
   'SENATE_864_CFB_CANDIDATE_PARITY_READONLY_V6_20261012');
 });
 test('new workflow keeps all production credentials behind exact main CI and protected environment',()=>{
- const yml=readFileSync('.github/workflows/senate-864-cfb-candidate-parity-v6.yml','utf8');
+ const yml=readFileSync('research/archived-workflows/senate-864-cfb-candidate-parity-v6.yml','utf8');
  assert.match(yml,/environment: evidence-readonly-sandbox/);
  assert.match(yml,/github\.event\.issue\.number == 864/);
  assert.match(yml,/github\.event\.comment\.author_association == 'OWNER'/);

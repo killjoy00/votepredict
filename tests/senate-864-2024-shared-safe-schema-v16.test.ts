@@ -87,7 +87,7 @@ test('V15 fails closed on old raw-SHA-equivalence claim, private names, unsuppor
 });
 test('V15 keyless and protected strict allowlists use the same 33 fields and fixed 20 phases',()=>{
  const workflow=readFileSync(
-  '.github/workflows/senate-864-2024-single-yea-shared-safe-schema-v16.yml','utf8');
+  'research/archived-workflows/senate-864-2024-single-yea-shared-safe-schema-v16.yml','utf8');
  const keys=workflow.match(/const allowed=\('([^']+)'\)\.split\(' '\);/);
  assert.ok(keys);
  assert.deepEqual(keys[1]!.split(' ').sort(),
@@ -119,7 +119,7 @@ test('V16 protected producer and approved serializer share the EXACT version con
  const script=readFileSync(
   'scripts/audit-senate-864-2024-one-yea-shared-safe-schema-v16.ts','utf8');
  const workflow=readFileSync(
-  '.github/workflows/senate-864-2024-single-yea-shared-safe-schema-v16.yml','utf8');
+  'research/archived-workflows/senate-864-2024-single-yea-shared-safe-schema-v16.yml','utf8');
  assert.match(script,/import \{serializeApprovedYeaV15SafeScalars,V15_SAFE_SCHEMA_VERSION\} from/);
  assert.match(script,/return\{\s*schemaVersion:V15_SAFE_SCHEMA_VERSION,/);
  assert.match(script,/serializeApprovedYeaV15SafeScalars\(safe\)/);

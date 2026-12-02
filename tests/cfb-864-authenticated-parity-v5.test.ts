@@ -201,7 +201,7 @@ test('exact main SHA + first attempt + approval code cannot be forged by PR or r
  assert.equal(CFB_864_PARITY_V5_MARKER,'SENATE_864_CFB_ORIGINAL_PARITY_READONLY_V5_20261012');
 });
 test('privileged protected job only after independently green full CI, no writes or row artifacts',()=>{
- const path='.github/workflows/senate-864-cfb-authenticated-parity-v5.yml';
+ const path='research/archived-workflows/senate-864-cfb-authenticated-parity-v5.yml';
  const yml=readFileSync(path,'utf8');
  assert.match(yml,/environment: evidence-readonly-sandbox/);
  assert.match(yml,/issue_comment:\n    types: \[created\]/);

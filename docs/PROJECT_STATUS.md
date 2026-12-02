@@ -1,6 +1,6 @@
-# VotePredict project status
+# VotePredict V2 status snapshot
 
-_Last updated: 2026-10-09_
+This is the October 9, 2026 snapshot of V2. See the [master plan](MASTER_PLAN.md) for the current production baseline and priorities.
 
 VotePredict V2 is no longer a rebuild project. The clean-slate V2 sequence is complete through production hardening, introduction forecasting, current/floor forecasting, immutable revisions, evidence storage, scheduled production forecasting, forecast-vs-actual scoring infrastructure, and the automated 2027-28 Opening Day transition path. The **2027 Opening Day Ready** release-integrity milestone is now complete; the project is in **operate, validate prospectively, and selectively expand** mode.
 
@@ -148,7 +148,7 @@ The production reconciliation repaired the release-integrity drift found during 
 3. **Prospective production evidence.** The production scorecard infrastructure is built and the single unified `quick-evidence-v1` candidate is frozen for 2027-28 Quick revisions. It records the serving base probability, a bounded non-serving evidence candidate probability, and the complete as-of feature vector. The project still needs real pre-outcome forecasts that later resolve to official votes before promotion-quality scoring is possible.
 4. **Durable external-evidence breadth.** Campaign finance, campaign-site ingestion, and systematic House/Senate member-primary publication capture are durable. The press/article lane now uses a 120-day live-discovery window with higher per-member review caps and a 44-source historical Wayback universe spanning statewide, regional, community, culturally focused, student-media, public-affairs television, radio-network, broadcast/public-radio, and business/trade publishers. The completed v3 broad review raised historically timed local/trade news from **112 to 410 items** (**+298**), with **138 / 113 / 159** items across 2021-22 / 2023-24 / 2025-26; post-retry verification is workflow `37090752375`. The completed final depth pass then re-ran the same 44 sources at the collector's 40-capture-per-source hard ceiling and raised the canonical corpus to **948 historically timed items**, a further **+538** over the broad-pass baseline, split **313 / 273 / 362** across 2021-22 / 2023-24 / 2025-26; final read-only verification is workflow `37095808223`. A temporary deep-pass `local-trade-news-history-v4` bookkeeping identity was repaired back to canonical `local-trade-news-history-v3` in workflow `37095431102`: 422 legacy rows were examined, 187 true duplicates were removed, 235 valid v4-only rows were canonicalized, and 135 evidence relationships were rewired without changing article content, provenance, evidence semantics, or serving/model behavior. Historical article acceptance includes unambiguous legislator-name matches so local district reporting is not discarded merely because it omits a generic “Minnesota Legislature” phrase. The first broadened live refresh inserted 4 verified publisher-news articles and 38 member-primary publications across 24 memberships. Generic publisher-verified news remains supplemental, context-only, and non-mechanical. Operations exposes news coverage and prospective-corpus accrual metrics so remaining yield gaps are measurable.
 
-## Plan from here
+## October operating plan
 
 ### P0 — operate release integrity and core forecasting
 

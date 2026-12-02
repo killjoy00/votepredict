@@ -172,7 +172,7 @@ test('private SQL failure and mismatched DB identity roll back without leaking p
  assert.equal(calls.includes(FIXED_FINANCE_V2_SQL),false);
 });
 test('V2 Actions gate: PR keyless, exact SHA verified, one-shot protected, keyless issue reporter',()=>{
- const wf=readFileSync('.github/workflows/senate-864-finance-proof-metadata-v2.yml','utf8');
+ const wf=readFileSync('research/archived-workflows/senate-864-finance-proof-metadata-v2.yml','utf8');
  assert.match(wf,/environment: evidence-readonly-sandbox/);
  assert.match(wf,/issue_comment:\n    types: \[created\]/);
  assert.match(wf,/github\.event\.issue\.number == 864/);

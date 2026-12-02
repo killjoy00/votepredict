@@ -196,7 +196,7 @@ test('exact reviewed main-only first attempt; issue-comment requires verified ow
  assert.equal(CFB_864_ACCESS_V3_MARKER,'SENATE_864_CFB_CDX_ACCESS_DIAGNOSTIC_V3_20261012');
 });
 test('one-shot workflow is source-only, no credentials, no scheduling or artifact publishing',()=>{
- const yml=readFileSync('.github/workflows/senate-864-cfb-wayback-access-v3.yml','utf8');
+ const yml=readFileSync('research/archived-workflows/senate-864-cfb-wayback-access-v3.yml','utf8');
  assert.match(yml,/issue_comment:\n    types: \[created\]/);
  assert.match(yml,/github\.event\.issue\.number == 864/);
  assert.match(yml,/github\.event\.comment\.user\.login == 'killjoy00'/);

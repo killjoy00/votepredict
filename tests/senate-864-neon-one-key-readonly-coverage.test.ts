@@ -168,7 +168,7 @@ test('unsafe identity or missing VotePredict relations means NO evidence SELECT 
  }
 });
 test('workflow cannot use existing key on PR, unmarked main push or failed independent CI',()=>{
- const yml=readFileSync('.github/workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
+ const yml=readFileSync('research/archived-workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
  assert.match(yml,/evidence-readonly-sandbox/);
  assert.match(yml,/secrets\.NEON_API_KEY/);
  assert.match(yml,/vars\.VOTEPREDICT_NEON_PROJECT_ID/);
@@ -187,7 +187,7 @@ test('workflow cannot use existing key on PR, unmarked main push or failed indep
 
 
 test('safe aggregate receipt: keyless issue-write job only, fail-closed status and decoded integer-only fields',()=>{
- const yaml=readFileSync('.github/workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
+ const yaml=readFileSync('research/archived-workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
  assert.match(yaml,/publish-sanitized-counts:/);
  const parts=yaml.split('  publish-sanitized-counts:\n');
  assert.equal(parts.length,2);
@@ -239,7 +239,7 @@ test('only fixed non-sensitive SQLSTATE error classifications are permitted to e
  assert.equal(safeSqlFailureReason(new Error('private data')),'unknown_query_or_validation');
 });
 test('keyless issue receipt explicitly separates all-chamber finance source-only discovery and verified group holds',()=>{
- const workflow=readFileSync('.github/workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
+ const workflow=readFileSync('research/archived-workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
  assert.match(workflow,/financeQuerySourceDocumentOnlyAcrossAllChambers!==true/);
  assert.match(workflow,/financeEvidenceItemRowsAndEligibilityNotAudited!==true/);
  assert.match(workflow,/groupHoldsAreNotZeroCounts!==true/);
@@ -253,7 +253,7 @@ test('keyless issue receipt explicitly separates all-chamber finance source-only
  assert.match(source,/safeSqlFailureReason\(error\)/);
 });
 test('dedicated pre-secret main verification EXPLAINs seven source SELECTs on disposable local Postgres only',()=>{
- const workflow=readFileSync('.github/workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
+ const workflow=readFileSync('research/archived-workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
  const beforeSecrets=workflow.split('  one-shot-readonly:\n')[0];
  assert.match(beforeSecrets,/npm run db:migrate[\s\S]*?node --import tsx scripts\/verify-senate-864-aggregate-sql-local\.ts[\s\S]*?npm run check/);
  assert.doesNotMatch(beforeSecrets,/secrets\.NEON_API_KEY/);
@@ -272,7 +272,7 @@ test('dedicated pre-secret main verification EXPLAINs seven source SELECTs on di
 
 
 test('PR no-key SQL compilation job actually runs before merge, with isolated disposable Postgres',()=>{
- const yml=readFileSync('.github/workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
+ const yml=readFileSync('research/archived-workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
  const pr=yml.split('  pr-local-sql-plan:\n')[1]?.split('  one-shot-verify:\n')[0];
  assert.ok(pr);
  assert.match(pr,/github\.event_name == 'pull_request'/);
@@ -289,7 +289,7 @@ test('PR no-key SQL compilation job actually runs before merge, with isolated di
  assert.match(local,/process\.env\.NEON_API_KEY/);
 });
 test('dedicated keyless reporter also emits a receipt for pre-secret full CI failure',()=>{
- const yml=readFileSync('.github/workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
+ const yml=readFileSync('research/archived-workflows/senate-864-existing-neon-key-cross-track-counts.yml','utf8');
  const report=yml.split('  publish-sanitized-counts:\n')[1];
  assert.ok(report);
  assert.match(report,/VERIFY_JOB_RESULT: \$\{\{ needs\.one-shot-verify\.result \}\}/);

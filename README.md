@@ -2,7 +2,7 @@
 
 VotePredict is a private-first legislative forecasting system. Minnesota is the first implementation; the architecture is intended to support additional jurisdictions later.
 
-VotePredict V2 is the active product. The rebuild sequence defined in [CHARTER.md](./CHARTER.md) and [`docs/REBUILD_PLAN.md`](./docs/REBUILD_PLAN.md) is complete through production hardening and forecast-vs-actual scoring. The project is now in an operate / prospective-validation / selective-expansion phase. See [`docs/PROJECT_STATUS.md`](./docs/PROJECT_STATUS.md) for the current production posture and roadmap.
+The [master plan](docs/MASTER_PLAN.md) is the current work queue and production baseline. The next milestone is one real Minnesota bill followed from a saved forecast through its official vote and a scored result. The [project status snapshot](docs/PROJECT_STATUS.md) records the earlier V2 work.
 
 ## Forecast surfaces
 
@@ -46,7 +46,7 @@ Calibration remains off by default for the member/floor model because the evalua
 
 **As of October 8, 2026, Vercel automation is paused.** GitHub pull requests still use full CI, but the production deploy, production forecast scheduler, evidence refresh and identified Vercel-dependent maintenance workflows are **manual-only** under [issue #732](https://github.com/killjoy00/votepredict/issues/732). The active public-evidence refresh workflow still uses `vercel env pull`, so it is **not** an independently operable GitHub/Neon pipeline while the pause remains. The source-controlled cron configuration has been removed; the old *live deployment's* cron is **unverified**. Do not claim automatic evidence freshness, production scheduling or deployment from older operational documentation.
 
-Historical evidence and source-family work is tracked in the [evidence operating scorecard](docs/evaluation/evidence-program-scorecard.md) and [issue #847](https://github.com/killjoy00/votepredict/issues/847). The primary outstanding historical directional-coverage gap is 2021-22 under [#718](https://github.com/killjoy00/votepredict/issues/718). Historical source acquisition is public self-service only: do not contact the Legislative Reference Library or other offices.
+The [evidence operating scorecard](docs/evaluation/evidence-program-scorecard.md) records historical coverage and source holds. The [master plan](docs/MASTER_PLAN.md#what-gets-time) sets current priorities for evidence work. Historical source acquisition is public self-service only.
 
 Deep research remains unavailable while AI Gateway returns `billing_required`; the Quick serving model is unchanged. No model-weight, serving, database or production actions are authorized by the evidence operating tracker.
 
@@ -105,13 +105,14 @@ See [deployment policy](docs/DEPLOYMENT.md) and the [evidence operating scorecar
 ## Governing documents
 
 - [CHARTER.md](./CHARTER.md)
-- [docs/PROJECT_STATUS.md](./docs/PROJECT_STATUS.md)
+- [Master plan](./docs/MASTER_PLAN.md)
+- [Historical project status](./docs/PROJECT_STATUS.md)
 - [docs/ARCHITECTURE_V2.md](./docs/ARCHITECTURE_V2.md)
 - [docs/DATA_AND_EVIDENCE.md](./docs/DATA_AND_EVIDENCE.md)
 - [docs/EVIDENCE-INGESTION.md](./docs/EVIDENCE-INGESTION.md)
 - [docs/evaluation/evidence-program-scorecard.md](./docs/evaluation/evidence-program-scorecard.md)
 - [docs/EVALUATION_STANDARD.md](./docs/EVALUATION_STANDARD.md)
-- [docs/REBUILD_PLAN.md](./docs/REBUILD_PLAN.md)
+- [V2 rebuild plan archive](./docs/REBUILD_PLAN.md)
 - [docs/OPERATIONS.md](./docs/OPERATIONS.md)
 - [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md)
 - [docs/modeling/source-chamber-introduction-v4.md](./docs/modeling/source-chamber-introduction-v4.md)
