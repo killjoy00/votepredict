@@ -15831,6 +15831,20 @@
             "sourceKind": "signed committee testimony",
             "role": "Minnesota American Legion legislative chair",
             "qualification": "Concern only; no specific amendment vote or broad legalization stance."
+          },
+          {
+            "topic": "charitable",
+            "proposal": "support for HF2000 as amended at March 21 2024 hearing, on behalf of American Legion, emphasizing charitable gambling tax reductions",
+            "classification": "supportive",
+            "sourceUrl": "https://www.house.mn.gov/comm/docs/ZxjEtt9PkkiD9D97pyMAiA.pdf",
+            "publishedDate": "2024-03-20",
+            "locator": "signed written testimony p.1 posted March 20; committee minutes March 21 corroborate testifier identity",
+            "quote": "We support the amended version of the Sports Betting Bill HF 2000.",
+            "sourceKind": "signed committee testimony",
+            "role": "American Legion Department of Minnesota legislative chair",
+            "summary": "Explicit organizational support for the amended bill grounded in charitable tax relief; historical representative capacity, no inferred personal stance on mobile or retail sports betting.",
+            "archiveStatus": "publisher PDF visually reviewed; shared original retention and admission pending",
+            "qualification": "March hearing version, not later April A32 or 2025 SF757; published date is posted document date, signature undated."
           }
         ],
         "lead": {
@@ -29504,5 +29518,961 @@
     "screenedThisPass": 11,
     "scope": "All 11 returning members without prior directional reviewed leads at start of this pass; remaining returning members with bill/roll coverage still require individual public statement review.",
     "specificCaution": "Unofficial Jan 22 2025 House journal HF28 introduction occurred before quorum ruling; do not count as valid legislative authorship absent later valid reintroduction."
+  },
+  "newPublisherRollReviews": {
+    "qualification": "New named amendment roll discoveries absent from existing canonical vote events; audit-only pending original retention and canonical admission. Separate from reconciled stored roll count. Support/opposition is to exact motion as offered, not constituent provisions. Excused is unknown.",
+    "reviews": [
+      {
+        "amendment": "A21",
+        "date": "2024-03-21",
+        "committee": "State and Local Government Finance and Policy",
+        "sourceUrl": "https://www.house.mn.gov/committees/minutes/93022/100769",
+        "amendmentUrl": "https://www.house.mn.gov/comm/docs/_CD6IscbgkWOeh5ypRWXkQ.pdf",
+        "sourceLocator": "HF2000 first named roll",
+        "amendmentLocator": "37-page H2000A21, 2024-03-19 12:24 pm; pp. 1–3 reviewed",
+        "baseVersion": 2,
+        "scope": "Multi-provision amendment to second engrossment including licensing fees, sports revenue distribution, problem gambling programs and fantasy-contest regulation. Vote only on entire A21 package; no individual provision stance.",
+        "topics": [
+          "sports",
+          "tax_revenue_regulation",
+          "safeguards",
+          "online_emerging"
+        ],
+        "passed": true,
+        "id": "HF2000-2024-03-21-A21",
+        "session": "2023-2024",
+        "bill": "HF2000",
+        "chamber": "house",
+        "baseUrl": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/2/",
+        "motion": "Adopt A21",
+        "sourceReview": "Official minutes named roll checked; publisher amendment PDF inspected visually; exact historical name mapped using official committee roster full name and session membership, exact LRL ID. No canonical HF2000 vote events in independent primary read-only baseline.",
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "modelWeight": 0,
+        "choices": [
+          {
+            "sourceName": "Klevorn",
+            "lrlId": "15512",
+            "historicalName": "Ginny Klevorn",
+            "historicalDistrict": "42B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Huot",
+            "lrlId": "15527",
+            "historicalName": "John Huot",
+            "historicalDistrict": "56B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Bahner",
+            "lrlId": "15505",
+            "historicalName": "Kristin Bahner",
+            "historicalDistrict": "37B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Berg",
+            "lrlId": "15550",
+            "historicalName": "Kaela Berg",
+            "historicalDistrict": "55B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Freiberg",
+            "lrlId": "15398",
+            "historicalName": "Mike Freiberg",
+            "historicalDistrict": "43B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Her",
+            "lrlId": "15532",
+            "historicalName": "Kaohly Vang Her",
+            "historicalDistrict": "64A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Nadeau",
+            "lrlId": "15612",
+            "historicalName": "Danny Nadeau",
+            "historicalDistrict": "34A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Newton",
+            "lrlId": "15315",
+            "historicalName": "Jerry Newton",
+            "historicalDistrict": "35B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Nash",
+            "lrlId": "15441",
+            "historicalName": "Jim Nash",
+            "historicalDistrict": "48A",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Harder",
+            "lrlId": "15601",
+            "historicalName": "Bobbie V. Harder",
+            "historicalDistrict": "17B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Joy",
+            "lrlId": "15591",
+            "historicalName": "Jim Joy",
+            "historicalDistrict": "4B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Koznick",
+            "lrlId": "15436",
+            "historicalName": "Jon Koznick",
+            "historicalDistrict": "57A",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Hansen",
+            "lrlId": "12282",
+            "historicalName": "Rick Hansen",
+            "historicalDistrict": "53B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "excused",
+            "classification": "unknown"
+          }
+        ]
+      },
+      {
+        "amendment": "A28",
+        "date": "2024-04-30",
+        "committee": "Taxes",
+        "sourceUrl": "https://www.house.mn.gov/Committees/minutes/93024/100928",
+        "amendmentUrl": "https://www.house.mn.gov/comm/docs/3awxKaF-qk2xwN8NYPWpYw.pdf",
+        "sourceLocator": "HF2000 first named amendment roll",
+        "amendmentLocator": "p. 1, H2000A28, 2024-04-27 12:03 pm",
+        "baseVersion": 3,
+        "scope": "Delete articles 1–6 and 8–9 and page 61 lines 16–17 from third engrossment; package vote only. A32 was adopted first; exact interaction with A32 not resolved.",
+        "topics": [
+          "sports",
+          "charitable",
+          "racing",
+          "tax_revenue_regulation",
+          "online_emerging"
+        ],
+        "passed": false,
+        "id": "HF2000-2024-04-30-A28",
+        "session": "2023-2024",
+        "bill": "HF2000",
+        "chamber": "house",
+        "baseUrl": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/3/",
+        "priorAdoptedAmendmentUrl": "https://www.house.mn.gov/comm/docs/Y9HpehdoO0q-GHYkDKqIzw.pdf",
+        "motion": "Adopt A28",
+        "sourceReview": "Official minutes named roll checked; publisher amendment PDF inspected visually; exact historical name mapped using official committee roster full name and session membership, exact LRL ID. No canonical HF2000 vote events in independent primary read-only baseline.",
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "modelWeight": 0,
+        "choices": [
+          {
+            "sourceName": "Davids",
+            "lrlId": "10123",
+            "historicalName": "Gregory M. Davids",
+            "historicalDistrict": "26B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Anderson",
+            "lrlId": "15610",
+            "historicalName": "Patricia Anderson",
+            "historicalDistrict": "33A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Joy",
+            "lrlId": "15591",
+            "historicalName": "Jim Joy",
+            "historicalDistrict": "4B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Koznick",
+            "lrlId": "15436",
+            "historicalName": "Jon Koznick",
+            "historicalDistrict": "57A",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Olson, B.",
+            "lrlId": "15544",
+            "historicalName": "Bjorn Olson",
+            "historicalDistrict": "22A",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Robbins",
+            "lrlId": "15504",
+            "historicalName": "Kristin Robbins",
+            "historicalDistrict": "37A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Swedzinski",
+            "lrlId": "15369",
+            "historicalName": "Chris Swedzinski",
+            "historicalDistrict": "15A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Wiener",
+            "lrlId": "15593",
+            "historicalName": "Mike Wiener",
+            "historicalDistrict": "5B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Witte",
+            "lrlId": "15570",
+            "historicalName": "Jeff Witte",
+            "historicalDistrict": "57B",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Gomez",
+            "lrlId": "15531",
+            "historicalName": "Aisha Gomez",
+            "historicalDistrict": "62A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Norris",
+            "lrlId": "15609",
+            "historicalName": "Matt Norris",
+            "historicalDistrict": "32B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Agbaje",
+            "lrlId": "15551",
+            "historicalName": "Esther Agbaje",
+            "historicalDistrict": "59B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Brand",
+            "lrlId": "15501",
+            "historicalName": "Jeff Brand",
+            "historicalDistrict": "18A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Elkins",
+            "lrlId": "15517",
+            "historicalName": "Steve Elkins",
+            "historicalDistrict": "50B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Lee",
+            "lrlId": "15576",
+            "historicalName": "Liz Lee",
+            "historicalDistrict": "67A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Lislegard",
+            "lrlId": "15497",
+            "historicalName": "Dave Lislegard",
+            "historicalDistrict": "7B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Pinto",
+            "lrlId": "15444",
+            "historicalName": "Dave Pinto",
+            "historicalDistrict": "64B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Smith",
+            "lrlId": "15606",
+            "historicalName": "Andrew Smith",
+            "historicalDistrict": "25B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Youakim",
+            "lrlId": "15450",
+            "historicalName": "Cheryl Youakim",
+            "historicalDistrict": "46B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Howard",
+            "lrlId": "15518",
+            "historicalName": "Michael Howard",
+            "historicalDistrict": "51A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "excused",
+            "classification": "unknown"
+          },
+          {
+            "sourceName": "Olson, L.",
+            "lrlId": "15469",
+            "historicalName": "Liz Olson",
+            "historicalDistrict": "8A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "excused",
+            "classification": "unknown"
+          }
+        ]
+      },
+      {
+        "amendment": "A31",
+        "date": "2024-04-30",
+        "committee": "Taxes",
+        "sourceUrl": "https://www.house.mn.gov/Committees/minutes/93024/100928",
+        "amendmentUrl": "https://www.house.mn.gov/comm/docs/ijeKCeXaSU_25gzk3PA-uw.pdf",
+        "sourceLocator": "HF2000 second named amendment roll",
+        "amendmentLocator": "p. 1, H2000A31, 2024-04-28 4:06 pm",
+        "baseVersion": 3,
+        "scope": "As drafted, replacement flat five-percent lawful gambling tax with removal of pull-tab/tipboard/e-linked-bingo exclusions and repeal of combined net receipts tax, effective July 1 2024. A32 previously replaced same section; exact assembled interaction unresolved. Vote only on proposed A31, not all charitable tax reductions.",
+        "topics": [
+          "charitable",
+          "electronic_pulltabs",
+          "tax_revenue_regulation"
+        ],
+        "passed": false,
+        "id": "HF2000-2024-04-30-A31",
+        "session": "2023-2024",
+        "bill": "HF2000",
+        "chamber": "house",
+        "baseUrl": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/3/",
+        "priorAdoptedAmendmentUrl": "https://www.house.mn.gov/comm/docs/Y9HpehdoO0q-GHYkDKqIzw.pdf",
+        "motion": "Adopt A31",
+        "sourceReview": "Official minutes named roll checked; publisher amendment PDF inspected visually; exact historical name mapped using official committee roster full name and session membership, exact LRL ID. No canonical HF2000 vote events in independent primary read-only baseline.",
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "modelWeight": 0,
+        "choices": [
+          {
+            "sourceName": "Davids",
+            "lrlId": "10123",
+            "historicalName": "Gregory M. Davids",
+            "historicalDistrict": "26B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Anderson",
+            "lrlId": "15610",
+            "historicalName": "Patricia Anderson",
+            "historicalDistrict": "33A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Joy",
+            "lrlId": "15591",
+            "historicalName": "Jim Joy",
+            "historicalDistrict": "4B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Koznick",
+            "lrlId": "15436",
+            "historicalName": "Jon Koznick",
+            "historicalDistrict": "57A",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Olson, B.",
+            "lrlId": "15544",
+            "historicalName": "Bjorn Olson",
+            "historicalDistrict": "22A",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Robbins",
+            "lrlId": "15504",
+            "historicalName": "Kristin Robbins",
+            "historicalDistrict": "37A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Swedzinski",
+            "lrlId": "15369",
+            "historicalName": "Chris Swedzinski",
+            "historicalDistrict": "15A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Wiener",
+            "lrlId": "15593",
+            "historicalName": "Mike Wiener",
+            "historicalDistrict": "5B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Witte",
+            "lrlId": "15570",
+            "historicalName": "Jeff Witte",
+            "historicalDistrict": "57B",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Gomez",
+            "lrlId": "15531",
+            "historicalName": "Aisha Gomez",
+            "historicalDistrict": "62A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Norris",
+            "lrlId": "15609",
+            "historicalName": "Matt Norris",
+            "historicalDistrict": "32B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Agbaje",
+            "lrlId": "15551",
+            "historicalName": "Esther Agbaje",
+            "historicalDistrict": "59B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Brand",
+            "lrlId": "15501",
+            "historicalName": "Jeff Brand",
+            "historicalDistrict": "18A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Elkins",
+            "lrlId": "15517",
+            "historicalName": "Steve Elkins",
+            "historicalDistrict": "50B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Howard",
+            "lrlId": "15518",
+            "historicalName": "Michael Howard",
+            "historicalDistrict": "51A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Lee",
+            "lrlId": "15576",
+            "historicalName": "Liz Lee",
+            "historicalDistrict": "67A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Lislegard",
+            "lrlId": "15497",
+            "historicalName": "Dave Lislegard",
+            "historicalDistrict": "7B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Pinto",
+            "lrlId": "15444",
+            "historicalName": "Dave Pinto",
+            "historicalDistrict": "64B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Smith",
+            "lrlId": "15606",
+            "historicalName": "Andrew Smith",
+            "historicalDistrict": "25B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Youakim",
+            "lrlId": "15450",
+            "historicalName": "Cheryl Youakim",
+            "historicalDistrict": "46B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Olson, L.",
+            "lrlId": "15469",
+            "historicalName": "Liz Olson",
+            "historicalDistrict": "8A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "excused",
+            "classification": "unknown"
+          }
+        ]
+      },
+      {
+        "amendment": "A33",
+        "date": "2024-04-30",
+        "committee": "Taxes",
+        "sourceUrl": "https://www.house.mn.gov/Committees/minutes/93024/100928",
+        "amendmentUrl": "https://www.house.mn.gov/comm/docs/HAr0KS176EWNRpmPuxKM4w.pdf",
+        "sourceLocator": "HF2000 third named amendment roll; oral amendment recorded immediately before roll",
+        "amendmentLocator": "p. 1, H2000A33, 2024-04-29 4:27 pm",
+        "baseVersion": 3,
+        "scope": "Written amendment seeks to prevent a legislative prohibition on historical horse racing. Oral amendment changed deletion instructions to page 70 sections 1–4 and page 71 section 6. A32 had modified those sections; exact assembled text not certified. Vote on A33 as orally amended only.",
+        "oralAmendment": [
+          "Page 1, delete line 2 and insert 'Page 70, delete sections 1 to 4'",
+          "Page 1, after line 2, insert 'Page 71, delete section 6' and insert ':'"
+        ],
+        "topics": [
+          "racing",
+          "casino_expansion"
+        ],
+        "passed": false,
+        "id": "HF2000-2024-04-30-A33",
+        "session": "2023-2024",
+        "bill": "HF2000",
+        "chamber": "house",
+        "baseUrl": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/3/",
+        "priorAdoptedAmendmentUrl": "https://www.house.mn.gov/comm/docs/Y9HpehdoO0q-GHYkDKqIzw.pdf",
+        "motion": "Adopt A33 as orally amended",
+        "sourceReview": "Official minutes named roll checked; publisher amendment PDF inspected visually; exact historical name mapped using official committee roster full name and session membership, exact LRL ID. No canonical HF2000 vote events in independent primary read-only baseline.",
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "modelWeight": 0,
+        "choices": [
+          {
+            "sourceName": "Davids",
+            "lrlId": "10123",
+            "historicalName": "Gregory M. Davids",
+            "historicalDistrict": "26B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Anderson",
+            "lrlId": "15610",
+            "historicalName": "Patricia Anderson",
+            "historicalDistrict": "33A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Joy",
+            "lrlId": "15591",
+            "historicalName": "Jim Joy",
+            "historicalDistrict": "4B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Koznick",
+            "lrlId": "15436",
+            "historicalName": "Jon Koznick",
+            "historicalDistrict": "57A",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Olson, B.",
+            "lrlId": "15544",
+            "historicalName": "Bjorn Olson",
+            "historicalDistrict": "22A",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Robbins",
+            "lrlId": "15504",
+            "historicalName": "Kristin Robbins",
+            "historicalDistrict": "37A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Wiener",
+            "lrlId": "15593",
+            "historicalName": "Mike Wiener",
+            "historicalDistrict": "5B",
+            "historicalParty": "R",
+            "projectedRosterMember": true,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Witte",
+            "lrlId": "15570",
+            "historicalName": "Jeff Witte",
+            "historicalDistrict": "57B",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "yea",
+            "classification": "supportive"
+          },
+          {
+            "sourceName": "Gomez",
+            "lrlId": "15531",
+            "historicalName": "Aisha Gomez",
+            "historicalDistrict": "62A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Agbaje",
+            "lrlId": "15551",
+            "historicalName": "Esther Agbaje",
+            "historicalDistrict": "59B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Brand",
+            "lrlId": "15501",
+            "historicalName": "Jeff Brand",
+            "historicalDistrict": "18A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Elkins",
+            "lrlId": "15517",
+            "historicalName": "Steve Elkins",
+            "historicalDistrict": "50B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Howard",
+            "lrlId": "15518",
+            "historicalName": "Michael Howard",
+            "historicalDistrict": "51A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Lislegard",
+            "lrlId": "15497",
+            "historicalName": "Dave Lislegard",
+            "historicalDistrict": "7B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Pinto",
+            "lrlId": "15444",
+            "historicalName": "Dave Pinto",
+            "historicalDistrict": "64B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Smith",
+            "lrlId": "15606",
+            "historicalName": "Andrew Smith",
+            "historicalDistrict": "25B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Youakim",
+            "lrlId": "15450",
+            "historicalName": "Cheryl Youakim",
+            "historicalDistrict": "46B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "nay",
+            "classification": "opposed"
+          },
+          {
+            "sourceName": "Norris",
+            "lrlId": "15609",
+            "historicalName": "Matt Norris",
+            "historicalDistrict": "32B",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "excused",
+            "classification": "unknown"
+          },
+          {
+            "sourceName": "Lee",
+            "lrlId": "15576",
+            "historicalName": "Liz Lee",
+            "historicalDistrict": "67A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": true,
+            "choice": "excused",
+            "classification": "unknown"
+          },
+          {
+            "sourceName": "Olson, L.",
+            "lrlId": "15469",
+            "historicalName": "Liz Olson",
+            "historicalDistrict": "8A",
+            "historicalParty": "DFL",
+            "projectedRosterMember": false,
+            "choice": "excused",
+            "classification": "unknown"
+          },
+          {
+            "sourceName": "Swedzinski",
+            "lrlId": "15369",
+            "historicalName": "Chris Swedzinski",
+            "historicalDistrict": "15A",
+            "historicalParty": "R",
+            "projectedRosterMember": false,
+            "choice": "excused",
+            "classification": "unknown"
+          }
+        ]
+      }
+    ],
+    "excludedProcedure": [
+      {
+        "date": "2024-03-21",
+        "sourceUrl": "https://www.house.mn.gov/committees/minutes/93022/100769",
+        "motions": [
+          "Redirect referral to Commerce (5–8, failed)",
+          "Refer amended bill to Taxes (8–5, passed)"
+        ],
+        "reason": "Procedural referrals only."
+      },
+      {
+        "date": "2024-04-30",
+        "sourceUrl": "https://www.house.mn.gov/Committees/minutes/93024/100928",
+        "motions": [
+          "Refer amended bill to Ways and Means"
+        ],
+        "reason": "Procedural referral; source lists 12 yes and 9 no but printed tally 12–12; discrepancy not silently corrected."
+      }
+    ],
+    "summary": {
+      "rolls": 4,
+      "publishedEntries": 76,
+      "namedYeaNay": 68,
+      "projectedNamedYeaNay": 47,
+      "projectedMembersWithNamedChoices": 20,
+      "additionalPreviouslyUncoveredMembers": [],
+      "unionIncludingPendingNewRolls": 147,
+      "byProposal": [
+        {
+          "id": "HF2000-2024-03-21-A21",
+          "yea": 8,
+          "nay": 4,
+          "excused": 1,
+          "projectedYea": 4,
+          "projectedNay": 4
+        },
+        {
+          "id": "HF2000-2024-04-30-A28",
+          "yea": 9,
+          "nay": 10,
+          "excused": 2,
+          "projectedYea": 5,
+          "projectedNay": 8
+        },
+        {
+          "id": "HF2000-2024-04-30-A31",
+          "yea": 9,
+          "nay": 11,
+          "excused": 1,
+          "projectedYea": 5,
+          "projectedNay": 9
+        },
+        {
+          "id": "HF2000-2024-04-30-A33",
+          "yea": 8,
+          "nay": 9,
+          "excused": 4,
+          "projectedYea": 5,
+          "projectedNay": 7
+        }
+      ]
+    }
   }
 }
