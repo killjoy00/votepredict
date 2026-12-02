@@ -5,6 +5,7 @@ import { pool } from '@/lib/db';
 import { archiveParams, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_URL, isIncoming,
   PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, groupPolicyObservations, type ArchiveRow } from '@/legislators/preseason-preview';
 import { historicalVotes,HISTORICAL_VOTES_SQL,historicalVoteParams,type HistoricalRow } from '@/legislators/preseason-historical-votes';
+import {GOVERNMENT_ORIGINALS_SQL,governmentOriginalParams,reviewGovernmentOriginals,type GovernmentOriginalRow} from '@/legislators/preseason-government-originals';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
 
@@ -38,6 +39,16 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
     history=historicalVotes(member,rows);
   }catch{
     // This separate receipt inventory must not hide the exact-source dossiers.
+  }
+  let recovered:ReturnType<typeof reviewGovernmentOriginals>|undefined;
+  try{
+    if(isIncoming(member)){
+      const params=governmentOriginalParams(member.lrlId);
+      const rows=(params[0] as string[]).length?(await pool.query<GovernmentOriginalRow>(GOVERNMENT_ORIGINALS_SQL,params)).rows:[];
+      recovered=reviewGovernmentOriginals(member,rows);
+    }
+  }catch{
+    // Never present a source as retained when its independent linkage fails.
   }
   return (
     <main className={styles.shell}>
@@ -159,7 +170,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                         <p>{v.motionText}</p><p className={preview.note}>{v.occurredOn} · Prior district {v.priorDistrict} · Printed name {v.sourceName} · {label(v.voteKind)} · Journal page {v.journalPage} · Printed tally {v.yeaCount} Yes / {v.nayCount} No</p>
                         <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Open official historical roll call ↗</a> · <a href={v.identityUrl} target="_blank" rel="noreferrer">LRL prior-service identity ↗</a></p>
                         <details className={preview.note}><summary>Source verification details</summary>
-                          <p>Source checksum (original unavailable): <code>{v.bodySha}</code></p><p>Observed {v.observedAt}</p>
+                          <p>Earlier observed source checksum: <code>{v.bodySha}</code></p><p>Observed {v.observedAt}</p>
                           <p>Document checksum: <code>{v.documentSha}</code></p><p>Review checksum: <code>{v.reviewSha}</code></p><p>Collection checksum: <code>{v.manifestSha}</code></p>
                         </details>
                       </article>
@@ -169,8 +180,27 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               </>
             )}
             {history?.held?<p className={preview.note}>{history.held} historical record(s) excluded by source or duplicate checks.</p>:null}
-            <p className={preview.note}>These sampled records are for reference only; original responses are unavailable. They are excluded from official vote totals and forecasting.</p>
+            <p className={preview.note}>These sampled records are for reference only; the original capture retained only checksums. Recovered originals, where available, appear separately below. They are excluded from official vote totals and forecasting.</p>
           </section>
+          {isIncoming(member)?<section id="government-originals" className={preview.panel}>
+            <span className={styles.kicker}>Historical government sources</span>
+            <h2>Recovered original voting records</h2>
+            {!recovered?<p>Original verification is temporarily unavailable.</p>:<>
+              <p>{recovered.choices.length} existing named Minnesota House choices replayed against {recovered.houseDocuments} retained source document(s). These overlap historical records; do not add the counts.</p>
+              <p className={preview.note}>Named choice, date and printed tally matched. Exact motion text, substantive topic and outcome require further review; no forecasting use.</p>
+              {recovered.choices.map(v=><details className={preview.record} key={v.key}><summary><strong>{v.bill} · {v.choice==='yea'?'Yes':'No'}</strong> · {v.date}</summary>
+                <p>{v.session} · Minnesota House {v.district} · Historical party {v.party} · Journal page {v.page} · Printed tally {v.yeas} Yes / {v.nays} No</p>
+                <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Official roll call ↗</a> · {v.exactByteMatch?'Original matches earlier checksum':'Publisher response changed; named choice replay matched'}</p>
+                <p className={preview.note}>Original SHA-256: <code>{v.bodySha}</code> · Receipt SHA-256: <code>{v.receiptSha}</code></p>
+              </details>)}
+              <h3>Other retained government documents awaiting individual decision review</h3>
+              {!recovered.documents.length?<p>No retained reviewed-source originals available for this category.</p>:recovered.documents.map(d=><details className={preview.record} key={d.sourceUrl}><summary><strong>{d.publisher}</strong> · Pages {d.pages.join('–')}</summary>
+                <p><a href={d.sourceUrl} target="_blank" rel="noreferrer">Official source ↗</a> · {label(d.purpose)}. Source acquisition only; no individual choice or complete service claim is inferred.</p>
+                <p className={preview.note}>Original SHA-256: <code>{d.bodySha}</code> · Receipt SHA-256: <code>{d.receiptSha}</code></p>
+              </details>)}
+              {recovered.held?<p className={preview.note}>{recovered.held} source record(s) excluded by provenance or duplicate checks.</p>:null}
+            </>}
+          </section>:null}
     </main>
   );
 }
