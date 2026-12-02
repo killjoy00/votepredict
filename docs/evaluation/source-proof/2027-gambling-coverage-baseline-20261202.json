@@ -623,7 +623,10 @@
         "sourcePayloadSha256": "191da3da772956c683ca5f1740f8cadaa6e9a9fa20ca09b244dbbc4a00f84d8c",
         "originalSourceVerifiedByExistingPaper": true,
         "completeAssembledBillText": false,
-        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
+        "qualification": "Existing exact question verification and original hash/size confirmed. Original bytes not found in evidence_content_blobs; no new archive admission or complete assembled bill text claimed.",
+        "verifiedOriginalSha256": "77572b5937abc3d37e077192c1baef184ea4c6933b0bb1e5cb4267c2e69c27c8",
+        "verifiedOriginalBytes": 1936691,
+        "originalBodyFoundInSharedContentBlob": false
       }
     },
     {
@@ -784,7 +787,10 @@
         "sourcePayloadSha256": "622849a01a8fe74e3c3383ac0307024812e9db8e85e6c14d1f18547417e7c21e",
         "originalSourceVerifiedByExistingPaper": true,
         "completeAssembledBillText": false,
-        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
+        "qualification": "Existing exact question verification and original hash/size confirmed. Original bytes not found in evidence_content_blobs; no new archive admission or complete assembled bill text claimed.",
+        "verifiedOriginalSha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
+        "verifiedOriginalBytes": 28283947,
+        "originalBodyFoundInSharedContentBlob": false
       }
     },
     {
@@ -817,7 +823,10 @@
         "sourcePayloadSha256": "622849a01a8fe74e3c3383ac0307024812e9db8e85e6c14d1f18547417e7c21e",
         "originalSourceVerifiedByExistingPaper": true,
         "completeAssembledBillText": false,
-        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
+        "qualification": "Existing exact question verification and original hash/size confirmed. Original bytes not found in evidence_content_blobs; no new archive admission or complete assembled bill text claimed.",
+        "verifiedOriginalSha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
+        "verifiedOriginalBytes": 28283947,
+        "originalBodyFoundInSharedContentBlob": false
       }
     },
     {
@@ -889,7 +898,10 @@
         "sourcePayloadSha256": "3edda2faac07d1ebcbc3d135485430e85e4ea55d4ba4a2efc28c60b789e8f154",
         "originalSourceVerifiedByExistingPaper": true,
         "completeAssembledBillText": false,
-        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
+        "qualification": "Existing exact question verification and original hash/size confirmed. Original bytes not found in evidence_content_blobs; no new archive admission or complete assembled bill text claimed.",
+        "verifiedOriginalSha256": "71ca17ce411eea0d42cc2a009cb3fe4aab2d43c3ab4f2a4ba684b23dd32ae5c9",
+        "verifiedOriginalBytes": 1330251,
+        "originalBodyFoundInSharedContentBlob": false
       },
       "proposalReview": {
         "label": "Murphy motion: committee report for re-referral to Commerce and Consumer Protection",
@@ -951,7 +963,10 @@
         "sourcePayloadSha256": "c926cf30e1fb0c578e6595740583057e83bc2d53bfc041543905d2057a243125",
         "originalSourceVerifiedByExistingPaper": true,
         "completeAssembledBillText": false,
-        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
+        "qualification": "Existing exact question verification and original hash/size confirmed. Original bytes not found in evidence_content_blobs; no new archive admission or complete assembled bill text claimed.",
+        "verifiedOriginalSha256": "7de79be65ec512a0114b705e094e8ba8f55fef82ea4c4cefa4bb33473d616eb7",
+        "verifiedOriginalBytes": 1233706,
+        "originalBodyFoundInSharedContentBlob": false
       }
     },
     {
@@ -996,7 +1011,10 @@
         "sourcePayloadSha256": "c926cf30e1fb0c578e6595740583057e83bc2d53bfc041543905d2057a243125",
         "originalSourceVerifiedByExistingPaper": true,
         "completeAssembledBillText": false,
-        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
+        "qualification": "Existing exact question verification and original hash/size confirmed. Original bytes not found in evidence_content_blobs; no new archive admission or complete assembled bill text claimed.",
+        "verifiedOriginalSha256": "7de79be65ec512a0114b705e094e8ba8f55fef82ea4c4cefa4bb33473d616eb7",
+        "verifiedOriginalBytes": 1233706,
+        "originalBodyFoundInSharedContentBlob": false
       }
     },
     {
@@ -1175,7 +1193,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15631",
@@ -1264,7 +1283,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15485",
@@ -1425,7 +1445,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15629",
@@ -1514,7 +1535,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15458",
@@ -1631,7 +1653,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15395",
@@ -1806,7 +1829,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15623",
@@ -1900,7 +1924,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15656",
@@ -1999,7 +2024,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/95898/race/34444/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15577",
@@ -2163,6 +2189,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A01",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -2262,7 +2299,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/96959/race/34378/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15591",
@@ -2356,7 +2394,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15703",
@@ -2469,7 +2508,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/92232/race/34311/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15592",
@@ -2563,7 +2603,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15658",
@@ -2682,7 +2723,8 @@
           }
         ],
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15593",
@@ -2776,7 +2818,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15594",
@@ -2870,7 +2913,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15435",
@@ -2987,7 +3031,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15651",
@@ -3104,7 +3149,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15540",
@@ -3221,7 +3267,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15648",
@@ -3310,7 +3357,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15579",
@@ -3470,6 +3518,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A01",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -3570,7 +3629,18 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A02",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15595",
@@ -3685,7 +3755,18 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A02",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15537",
@@ -3849,6 +3930,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A03",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2024-04-18",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -3966,7 +4058,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15596",
@@ -4060,7 +4153,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15541",
@@ -4281,6 +4375,26 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A04",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A05",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -4391,7 +4505,8 @@
           }
         ],
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15597",
@@ -4485,7 +4600,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15580",
@@ -4638,7 +4754,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15660",
@@ -4733,7 +4850,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15534",
@@ -4850,7 +4968,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15445",
@@ -5014,6 +5133,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A06",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -5131,7 +5261,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15347",
@@ -5248,7 +5379,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "10709",
@@ -5397,7 +5529,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15661",
@@ -5496,7 +5629,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/93731/race/34387/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15662",
@@ -5606,7 +5740,8 @@
           }
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15687",
@@ -5701,7 +5836,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15663",
@@ -5796,7 +5932,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15393",
@@ -5896,7 +6033,8 @@
         },
         "dependency": "#1697 historical government voting",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15564",
@@ -6078,6 +6216,44 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A01",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A07",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A08",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A09",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -6177,7 +6353,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/93492/race/34389/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15665",
@@ -6276,7 +6453,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/93497/race/34456/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15688",
@@ -6378,7 +6556,8 @@
           "qualification": "Video title only; no transcript or position inferred."
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15647",
@@ -6467,7 +6646,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15429",
@@ -6573,7 +6753,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15489",
@@ -6770,6 +6951,44 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A10",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A11",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A12",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A13",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -6864,7 +7083,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15601",
@@ -6958,7 +7178,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15350",
@@ -7133,7 +7354,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15666",
@@ -7228,7 +7450,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15542",
@@ -7345,7 +7568,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15481",
@@ -7550,6 +7774,62 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A14",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A15",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A16",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A17",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A18",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A19",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-03-27",
+          "authorDateNote": "Date of chief-author change, not first sponsorship date",
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -7639,7 +7919,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15645",
@@ -7728,7 +8009,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15483",
@@ -7898,6 +8180,26 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A20",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A21",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -7992,7 +8294,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15667",
@@ -8102,7 +8405,8 @@
           }
         ],
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15603",
@@ -8196,7 +8500,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15668",
@@ -8295,7 +8600,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/93758/race/34395/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15604",
@@ -8389,7 +8695,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15689",
@@ -8484,7 +8791,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15544",
@@ -8601,7 +8909,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15646",
@@ -8690,7 +8999,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15496",
@@ -8810,7 +9120,8 @@
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "dependency": "#1697 historical records; two reconciled historical House votes already referenced above",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15669",
@@ -8905,7 +9216,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15561",
@@ -9011,7 +9323,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15560",
@@ -9175,6 +9488,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A22",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -9292,7 +9616,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "12268",
@@ -9409,7 +9734,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15702",
@@ -9504,7 +9830,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15605",
@@ -9598,7 +9925,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15606",
@@ -9692,7 +10020,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15545",
@@ -9867,7 +10196,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15670",
@@ -9962,7 +10292,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "10123",
@@ -10100,6 +10431,26 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A23",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A24",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -10199,7 +10550,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/93447"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15500",
@@ -10316,7 +10668,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15626",
@@ -10410,7 +10763,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15491",
@@ -10559,7 +10913,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15632",
@@ -10648,7 +11003,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15643",
@@ -10737,7 +11093,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15487",
@@ -10946,6 +11303,62 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A12",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A22",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A25",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2022-03-10",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A26",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A27",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A28",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -11052,7 +11465,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15409",
@@ -11169,7 +11583,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15653",
@@ -11286,7 +11701,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15607",
@@ -11375,7 +11791,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15671",
@@ -11470,7 +11887,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15438",
@@ -11652,6 +12070,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A29",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -11746,7 +12175,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15314",
@@ -11863,7 +12293,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15455",
@@ -12058,6 +12489,26 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A30",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A31",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -12171,7 +12622,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15609",
@@ -12276,7 +12728,18 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A02",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15691",
@@ -12378,7 +12841,8 @@
           "qualification": "No verified named vote; #1697 acquisition."
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15672",
@@ -12477,7 +12941,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/93500/race/34407/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15611",
@@ -12571,7 +13036,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15382",
@@ -12775,6 +13241,89 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A10",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2021-02-01",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A15",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A20",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A25",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A32",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2022-02-24",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A33",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2021-02-01",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A34",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A35",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A36",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -12870,7 +13419,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15652",
@@ -12959,7 +13509,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15381",
@@ -13129,6 +13680,26 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A37",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2021-04-15",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A38",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -13294,6 +13865,26 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A02",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A39",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -13394,7 +13985,18 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A02",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15692",
@@ -13493,7 +14095,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/95345/race/34342/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15674",
@@ -13592,7 +14195,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/95760/race/34410/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15614",
@@ -13686,7 +14290,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15582",
@@ -13854,7 +14459,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15675",
@@ -13955,7 +14561,8 @@
           "qualification": "Agenda, not a verified named vote; #1697 to confirm."
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15505",
@@ -14072,7 +14679,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15693",
@@ -14222,7 +14830,8 @@
           "qualification": "Consent motion excluded item; cannot infer Janigo's vote. #1697 owns acquisition."
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15634",
@@ -14311,7 +14920,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15510",
@@ -14428,7 +15038,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15583",
@@ -14581,7 +15192,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15676",
@@ -14676,7 +15288,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15677",
@@ -14771,7 +15384,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15466",
@@ -14974,6 +15588,35 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A05",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A14",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2023-02-21",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A19",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -15069,7 +15712,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15650",
@@ -15158,7 +15802,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "10403",
@@ -15387,6 +16032,44 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A03",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A04",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A05",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A40",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -15483,7 +16166,8 @@
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "dependency": "#1701 policy verification; education questionnaire not a gambling position",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15680",
@@ -15578,7 +16262,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15584",
@@ -15731,7 +16416,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15617",
@@ -15825,7 +16511,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15512",
@@ -15942,7 +16629,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15585",
@@ -16095,7 +16783,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15681",
@@ -16194,7 +16883,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/95524"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15682",
@@ -16289,7 +16979,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15398",
@@ -16406,7 +17097,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15396",
@@ -16534,6 +17226,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A23",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -16658,6 +17361,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A39",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2022-03-03",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -16753,7 +17467,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15618",
@@ -16847,7 +17562,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15513",
@@ -16964,7 +17680,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15555",
@@ -17108,7 +17825,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15619",
@@ -17202,7 +17920,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15450",
@@ -17319,7 +18038,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "10772",
@@ -17476,7 +18196,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15655",
@@ -17565,7 +18286,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15621",
@@ -17670,7 +18392,18 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A24",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15620",
@@ -17791,7 +18524,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15441",
@@ -17908,7 +18642,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15622",
@@ -18002,7 +18737,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15556",
@@ -18207,6 +18943,62 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A17",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A19",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A20",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A21",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A34",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2021-03-04",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A41",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2024-02-19",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -18296,7 +19088,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15515",
@@ -18413,7 +19206,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15695",
@@ -18508,7 +19302,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15633",
@@ -18597,7 +19392,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15517",
@@ -18714,7 +19510,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15696",
@@ -18813,7 +19610,8 @@
           "sourceUrl": "https://ivoterguide.com/candidate/96947/race/34357/election/1498"
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15518",
@@ -18930,7 +19728,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15567",
@@ -19024,7 +19823,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15697",
@@ -19124,7 +19924,8 @@
         },
         "dependency": "#1701 policy verification; education questionnaire not a gambling position",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15683",
@@ -19219,7 +20020,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15625",
@@ -19343,7 +20145,18 @@
             "quote": "No. From a public health perspective, I have deep concerns about sports betting."
           }
         ]
-      }
+      },
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A24",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2026-03-18",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15549",
@@ -19490,7 +20303,18 @@
             "quote": "No."
           }
         ]
-      }
+      },
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A24",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15568",
@@ -19603,7 +20427,8 @@
             "quote": "Yes"
           }
         ]
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "12282",
@@ -19720,7 +20545,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15698",
@@ -19838,7 +20664,8 @@
           }
         ],
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15523",
@@ -19963,7 +20790,36 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A02",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A23",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A24",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2026-03-25",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
+      ]
     },
     {
       "lrlId": "15684",
@@ -20058,7 +20914,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15701",
@@ -20181,7 +21038,8 @@
           "ownerIssue": 1697
         },
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15563",
@@ -20298,7 +21156,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15524",
@@ -20394,7 +21253,8 @@
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "dependency": "#1697 historical government voting",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15557",
@@ -20551,7 +21411,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15526",
@@ -20668,7 +21529,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15527",
@@ -20802,6 +21664,26 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A02",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A39",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2022-03-03",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
         }
       ]
     },
@@ -21028,6 +21910,44 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A03",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A04",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A05",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A40",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2025-02-06",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -21145,7 +22065,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15685",
@@ -21240,7 +22161,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15558",
@@ -21428,6 +22350,53 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A10",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A11",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A30",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2024-02-29",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A32",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A41",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2024-04-02",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -21522,7 +22491,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15642",
@@ -21611,7 +22581,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15699",
@@ -21706,7 +22677,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15468",
@@ -21823,7 +22795,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15551",
@@ -21940,7 +22913,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15317",
@@ -22119,6 +23093,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A42",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -22236,7 +23221,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15528",
@@ -22353,7 +23339,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15649",
@@ -22478,7 +23465,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15638",
@@ -22567,7 +23555,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15529",
@@ -22684,7 +23673,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "10142",
@@ -22864,6 +23854,35 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A03",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A40",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A42",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -22981,7 +24000,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15639",
@@ -23070,7 +24090,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15559",
@@ -23249,6 +24270,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A42",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -23343,7 +24375,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15552",
@@ -23470,6 +24503,17 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A23",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
         }
       ]
     },
@@ -23631,6 +24675,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A42",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -23720,7 +24775,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15444",
@@ -23837,7 +24893,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15284",
@@ -24001,6 +25058,17 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A43",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        }
       ]
     },
     {
@@ -24095,7 +25163,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15686",
@@ -24190,7 +25259,8 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15700",
@@ -24311,7 +25381,8 @@
           }
         ],
         "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
-      }
+      },
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15575",
@@ -24405,7 +25476,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15553",
@@ -24522,7 +25594,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15589",
@@ -24675,7 +25748,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15576",
@@ -24769,7 +25843,8 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15533",
@@ -24875,7 +25950,8 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "proposalSpecificSponsorshipReview": []
     },
     {
       "lrlId": "15380",
@@ -25050,6 +26126,35 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ],
+      "proposalSpecificSponsorshipReview": [
+        {
+          "ref": "A14",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A33",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2021-02-04",
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A44",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": null,
+          "authorDateNote": null,
+          "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
         }
       ]
     }
@@ -25263,5 +26368,788 @@
     "policy": "#1701; handoff comment 7349967402",
     "readiness": "#1698",
     "release": "#1685 and #732; no protected operation while concurrent finance sequence active"
+  },
+  "sponsorshipSourceReviews": [
+    {
+      "id": "A01",
+      "session": "2023-2024",
+      "identifier": "SF4100",
+      "introducedOn": "2024-02-22",
+      "proposal": "Lawful gambling income unrelated business tax modification",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2024/0/SF/4100/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A02",
+      "session": "2025-2026",
+      "identifier": "HF1842",
+      "introducedOn": "2025-03-03",
+      "proposal": "Sports betting and fantasy contest licensing, tax, penalties and racing package",
+      "issueTopics": [
+        "sports",
+        "racing",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A03",
+      "session": "2023-2024",
+      "identifier": "SF5330",
+      "introducedOn": "2024-04-04",
+      "proposal": "Sports betting authorization, licenses, taxation and penalties",
+      "issueTopics": [
+        "sports",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2024/0/SF/5330/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A04",
+      "session": "2025-2026",
+      "identifier": "SF4474",
+      "introducedOn": "2026-03-17",
+      "proposal": "Online sweepstakes prohibition",
+      "issueTopics": [
+        "online_emerging"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A05",
+      "session": "2025-2026",
+      "identifier": "SF4511",
+      "introducedOn": "2026-03-17",
+      "proposal": "Prediction-market restrictions and licensing disqualifications",
+      "issueTopics": [
+        "online_emerging",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A06",
+      "session": "2021-2022",
+      "identifier": "SF1863",
+      "introducedOn": "2021-03-08",
+      "proposal": "Lawful gambling electronic games definitions",
+      "issueTopics": [
+        "charitable",
+        "electronic_pulltabs"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/SF/1863/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A07",
+      "session": "2023-2024",
+      "identifier": "SF5006",
+      "introducedOn": "2024-03-18",
+      "proposal": "Use of gambling profits for real property or capital assets",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2024/0/SF/5006/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A08",
+      "session": "2025-2026",
+      "identifier": "SF2728",
+      "introducedOn": "2025-03-20",
+      "proposal": "Increase charitable lawful expenditures cap",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2728/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A09",
+      "session": "2025-2026",
+      "identifier": "SF2947",
+      "introducedOn": "2025-03-24",
+      "proposal": "Charitable gambling tax rates and brackets modification",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2947/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A10",
+      "session": "2021-2022",
+      "identifier": "SF458",
+      "introducedOn": "2021-01-28",
+      "proposal": "Veterans organizations use of gambling profits for real property",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/SF/458/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A11",
+      "session": "2023-2024",
+      "identifier": "SF1869",
+      "introducedOn": "2023-02-20",
+      "proposal": "Veterans organizations use of gambling profits for real property",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/1869/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A12",
+      "session": "2025-2026",
+      "identifier": "SF3323",
+      "introducedOn": "2025-04-07",
+      "proposal": "Lawful gambling fund loss requests",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3323/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A13",
+      "session": "2025-2026",
+      "identifier": "SF4436",
+      "introducedOn": "2026-03-12",
+      "proposal": "Allow lessor employees to play pull-tabs off duty",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4436/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A14",
+      "session": "2023-2024",
+      "identifier": "SF1949",
+      "introducedOn": "2023-02-20",
+      "proposal": "Sports betting proposal",
+      "issueTopics": [
+        "sports"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/1949/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A15",
+      "session": "2025-2026",
+      "identifier": "SF3152",
+      "introducedOn": "2025-04-01",
+      "proposal": "Sports facilities appropriation contingent on electronic pull-tab revenue",
+      "issueTopics": [
+        "electronic_pulltabs",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3152/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A16",
+      "session": "2025-2026",
+      "identifier": "SF3414",
+      "introducedOn": "2025-04-22",
+      "proposal": "Sports betting and fantasy contest taxation and licensing",
+      "issueTopics": [
+        "sports",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3414/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A17",
+      "session": "2025-2026",
+      "identifier": "SF4139",
+      "introducedOn": "2026-03-04",
+      "proposal": "Sports betting authorization and regulation",
+      "issueTopics": [
+        "sports",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4139/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A18",
+      "session": "2025-2026",
+      "identifier": "SF5045",
+      "introducedOn": "2026-04-09",
+      "proposal": "Allocate electronic pull-tab revenue to thoroughbred racing; subsequently withdrawn",
+      "issueTopics": [
+        "electronic_pulltabs",
+        "racing",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/5045/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A19",
+      "session": "2025-2026",
+      "identifier": "SF757",
+      "introducedOn": "2025-01-30",
+      "proposal": "Sports betting and fantasy contests; Frentz became chief author March 27",
+      "issueTopics": [
+        "sports"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A20",
+      "session": "2023-2024",
+      "identifier": "SF2425",
+      "introducedOn": "2023-03-02",
+      "proposal": "Minnesota Sports Betting Act",
+      "issueTopics": [
+        "sports"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2425/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A21",
+      "session": "2025-2026",
+      "identifier": "SF5192",
+      "introducedOn": "2026-04-21",
+      "proposal": "Township authority to regulate lawful gambling",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/5192/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A22",
+      "session": "2021-2022",
+      "identifier": "SF368",
+      "introducedOn": "2021-01-28",
+      "proposal": "Lawful gambling tax reductions",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/SF/368/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A23",
+      "session": "2025-2026",
+      "identifier": "HF4437",
+      "introducedOn": "2026-03-18",
+      "proposal": "Prediction-market restrictions and license conviction disqualification",
+      "issueTopics": [
+        "online_emerging",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A24",
+      "session": "2025-2026",
+      "identifier": "HF4410",
+      "introducedOn": "2026-03-16",
+      "proposal": "Online sweepstakes prohibition",
+      "issueTopics": [
+        "online_emerging"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A25",
+      "session": "2021-2022",
+      "identifier": "SF2862",
+      "introducedOn": "2022-02-03",
+      "proposal": "Electronic pull-tab rule changes require legislature",
+      "issueTopics": [
+        "electronic_pulltabs",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2022/0/SF/2862/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A26",
+      "session": "2021-2022",
+      "identifier": "SF746",
+      "introducedOn": "2021-02-08",
+      "proposal": "Lawful gambling expenditure restriction modification",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/SF/746/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A27",
+      "session": "2023-2024",
+      "identifier": "SF3101",
+      "introducedOn": "2023-03-22",
+      "proposal": "Pull-tab restrictions and requirements",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/3101/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A28",
+      "session": "2025-2026",
+      "identifier": "SF2692",
+      "introducedOn": "2025-03-20",
+      "proposal": "Charitable gambling tax rate modification",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2692/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A29",
+      "session": "2025-2026",
+      "identifier": "SF2263",
+      "introducedOn": "2025-03-06",
+      "proposal": "Compound income tax subtraction proposal including nonprofit gambling winnings",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2263/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A30",
+      "session": "2023-2024",
+      "identifier": "SF2932",
+      "introducedOn": "2023-03-15",
+      "proposal": "Repeal tax on all lawful gambling receipts",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2932/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A31",
+      "session": "2025-2026",
+      "identifier": "SF1956",
+      "introducedOn": "2025-02-27",
+      "proposal": "Repeal lawful gambling receipts taxes",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1956/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A32",
+      "session": "2021-2022",
+      "identifier": "SF2950",
+      "introducedOn": "2022-02-07",
+      "proposal": "Horse racing breeder fund use; HF3545 substituted",
+      "issueTopics": [
+        "racing"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2022/0/SF/2950/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A33",
+      "session": "2021-2022",
+      "identifier": "SF410",
+      "introducedOn": "2021-01-28",
+      "proposal": "Sports wagering commission, crimes and taxation",
+      "issueTopics": [
+        "sports",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/SF/410/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A34",
+      "session": "2021-2022",
+      "identifier": "SF574",
+      "introducedOn": "2021-02-04",
+      "proposal": "Sports wagering commission, regulation and taxation",
+      "issueTopics": [
+        "sports",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/SF/574/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A35",
+      "session": "2021-2022",
+      "identifier": "SF63",
+      "introducedOn": "2021-01-14",
+      "proposal": "Sales and use tax exemption for lawful gambling equipment",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/SF/63/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A36",
+      "session": "2025-2026",
+      "identifier": "SF1124",
+      "introducedOn": "2025-02-06",
+      "proposal": "Sports Betting 3.0",
+      "issueTopics": [
+        "sports"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1124/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A37",
+      "session": "2021-2022",
+      "identifier": "SF2324",
+      "introducedOn": "2021-04-06",
+      "proposal": "Horse racing advance deposit wagering",
+      "issueTopics": [
+        "racing"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/SF/2324/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A38",
+      "session": "2023-2024",
+      "identifier": "SF187",
+      "introducedOn": "2023-01-12",
+      "proposal": "Lawful gambling combined net receipts tax modification",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/187/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A39",
+      "session": "2021-2022",
+      "identifier": "HF778",
+      "introducedOn": "2021-02-04",
+      "proposal": "Sports betting authorization package, multiple subsequent versions",
+      "issueTopics": [
+        "sports"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A40",
+      "session": "2025-2026",
+      "identifier": "SF978",
+      "introducedOn": "2025-02-03",
+      "proposal": "Sports betting law",
+      "issueTopics": [
+        "sports"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/978/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A41",
+      "session": "2023-2024",
+      "identifier": "SF3803",
+      "introducedOn": "2024-02-15",
+      "proposal": "Minnesota Sports Betting Act 2.0",
+      "issueTopics": [
+        "sports"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2024/0/SF/3803/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A42",
+      "session": "2023-2024",
+      "identifier": "SF2815",
+      "introducedOn": "2023-03-13",
+      "proposal": "Compound Minneapolis sales/use/lawful gambling tax and stadium package",
+      "issueTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2815/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A43",
+      "session": "2023-2024",
+      "identifier": "SF5354",
+      "introducedOn": "2024-04-08",
+      "proposal": "Horse racing advance deposit, card playing, pari-mutuel and HHR package",
+      "issueTopics": [
+        "racing"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2024/0/SF/5354/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    },
+    {
+      "id": "A44",
+      "session": "2021-2022",
+      "identifier": "SF2069",
+      "introducedOn": "2021-03-15",
+      "proposal": "Veterans organizations use gambling profits for property",
+      "issueTopics": [
+        "charitable"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/92/2021/0/SF/2069/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-02",
+      "originalBodyRetentionVerified": false,
+      "qualification": "Author list establishes sponsorship of the named bill; not a final passage vote, an exact version at each author's joining date, or endorsement of every provision."
+    }
+  ],
+  "sponsorshipReviewSummary": {
+    "billStatusPagesReviewed": 44,
+    "all": {
+      "members": 201,
+      "withSponsorship": 40,
+      "memberBillPairs": 94,
+      "topics": {
+        "charitable": 19,
+        "tax_revenue_regulation": 33,
+        "sports": 19,
+        "racing": 12,
+        "online_emerging": 11,
+        "electronic_pulltabs": 4
+      }
+    },
+    "incoming": {
+      "members": 51,
+      "withSponsorship": 0,
+      "memberBillPairs": 0,
+      "topics": {
+        "charitable": 0,
+        "tax_revenue_regulation": 0,
+        "sports": 0,
+        "racing": 0,
+        "online_emerging": 0,
+        "electronic_pulltabs": 0
+      }
+    },
+    "returning": {
+      "members": 150,
+      "withSponsorship": 40,
+      "memberBillPairs": 94,
+      "topics": {
+        "charitable": 19,
+        "tax_revenue_regulation": 33,
+        "sports": 19,
+        "racing": 12,
+        "online_emerging": 11,
+        "electronic_pulltabs": 4
+      }
+    },
+    "house": {
+      "members": 134,
+      "withSponsorship": 13,
+      "memberBillPairs": 18,
+      "topics": {
+        "charitable": 0,
+        "tax_revenue_regulation": 10,
+        "sports": 8,
+        "racing": 7,
+        "online_emerging": 6,
+        "electronic_pulltabs": 0
+      }
+    },
+    "senate": {
+      "members": 67,
+      "withSponsorship": 27,
+      "memberBillPairs": 76,
+      "topics": {
+        "charitable": 19,
+        "tax_revenue_regulation": 23,
+        "sports": 11,
+        "racing": 5,
+        "online_emerging": 5,
+        "electronic_pulltabs": 4
+      }
+    },
+    "DFL": {
+      "members": 116,
+      "withSponsorship": 27,
+      "memberBillPairs": 52,
+      "topics": {
+        "charitable": 8,
+        "tax_revenue_regulation": 22,
+        "sports": 15,
+        "racing": 10,
+        "online_emerging": 9,
+        "electronic_pulltabs": 1
+      }
+    },
+    "R": {
+      "members": 85,
+      "withSponsorship": 13,
+      "memberBillPairs": 42,
+      "topics": {
+        "charitable": 11,
+        "tax_revenue_regulation": 11,
+        "sports": 4,
+        "racing": 2,
+        "online_emerging": 2,
+        "electronic_pulltabs": 3
+      }
+    },
+    "unmatchedExpectedAuthorRows": [],
+    "qualification": "Only preexisting exact member-linked leads are eligible for cross-check; broader authorship universe and original retention still need review."
   }
 }
