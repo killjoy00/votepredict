@@ -4,6 +4,8 @@ import { test } from "node:test";
 
 // This is an audit of a dated source-review receipt, not an evidence loader.
 // It must never be consumed as a second serving evidence store.
+type FinanceLead = { contributor_reg:string; organization:string; distinct_rows:number; evidence_rows:number; exact_pdf_rows:number; bulk_exact_rows:number; bulk_retained_rows:number; same_report_retained_rows:number; filing_url_leads:string[]|null };
+type FinanceCoverage = { total:number; withHistoricalOrganizationLeads:number; organizationMemberPairs:number; distinctStoredMemberTransactionRows:number; exactOriginalVerifiedHistoricalTransactionRows:number; withExact2026ReportAndV2Summary:number };
 type IssueRef = { type: string; ref: string; choice: string; retainedOriginal?: boolean };
 const audit = JSON.parse(readFileSync(
   "docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json",
@@ -11,11 +13,13 @@ const audit = JSON.parse(readFileSync(
 )) as {
   members: Array<{
     lrlId: string; seat: string; cohort: string; party: string;
+    financeContextReview: { status:string; organizationLeads:FinanceLead[]; exact2026PreGeneralSummary:null|{ registration:string; reviewSha256:string; validationSha256:string; originalSha256:string; bytes:number; reportUrl:string; verification:string }; positionInferenceAllowed:boolean; modelWeight:number };
     issueEvidenceMatrix: Record<string, { direct: IssueRef[]; package: IssueRef[]; leads: IssueRef[]; presentPosition: string; status: string; productionAdmission: string }>;
     proposalSpecificHistoricalRollReview?: Array<{ eventRef: string; classification: string }>;
     proposalSpecificSponsorshipReview: Array<{ ref: string; status: string }>;
     publicSearchReview?: { statements?: Array<{ sourceProof?: { bodySha256?: string } }> };
   }>;
+  financeContextReview: { registryIds:string[]; groups:Record<string,FinanceCoverage>; positionInferenceAllowed:boolean; modelWeight:number };
   issueEvidenceMatrix: { topics: string[]; rows: number; cells: number; groups: Record<string, Record<string, { direct: number; packageOnly: number; leadOnly: number; unknown: number; byEvidenceType: Record<string, number> }>> };
   newPublisherRollReviews: {
     reviews: Array<{ id: string; bill: string; session: string; amendment: string; motion: string; passed: boolean; sourceUrl: string; amendmentUrl: string; baseUrl: string; originalRetentionVerified: boolean; productionAdmissionVerified: boolean; servingEligible: boolean; modelWeight: number; oralAmendment?: string[]; choices: Array<{ lrlId: string; historicalName: string; historicalDistrict: string; historicalParty: string; projectedRosterMember: boolean; choice: string; classification: string }> }>;
@@ -216,4 +220,44 @@ test("issue coverage reconciles by cohort, chamber, party, and evidence type", (
       }
     }
   }
+});
+
+test("finance remains separate from policy direction; exact original summary is not itemized transaction verification",()=>{
+  const c=audit.financeContextReview;
+  assert.equal(c.positionInferenceAllowed,false);
+  assert.equal(c.modelWeight,0);
+  assert.deepEqual([...c.registryIds].sort(),["30315","30555","30563","30750","40550","40889"]);
+  for(const m of audit.members){
+    const f=m.financeContextReview;
+    assert.equal(f.positionInferenceAllowed,false);
+    assert.equal(f.modelWeight,0);
+    assert.equal(f.status,f.organizationLeads.length?"historical_organization_transaction_leads_original_not_verified":"no_matching_organization_lead_in_bounded_screen");
+    assert.equal(new Set(f.organizationLeads.map(x=>x.contributor_reg+":"+x.organization)).size,f.organizationLeads.length);
+    for(const lead of f.organizationLeads){
+      assert.ok(c.registryIds.includes(lead.contributor_reg));
+      assert.ok(lead.distinct_rows>0 && lead.evidence_rows>=lead.distinct_rows);
+      assert.equal(lead.exact_pdf_rows,0);
+      assert.equal(lead.bulk_exact_rows,0);
+      assert.equal(lead.bulk_retained_rows,0);
+      assert.equal(lead.same_report_retained_rows,0);
+      for(const url of lead.filing_url_leads??[])assert.equal(new URL(url).protocol,"https:");
+    }
+    if(f.exact2026PreGeneralSummary){
+      const v=f.exact2026PreGeneralSummary;
+      for(const h of [v.reviewSha256,v.validationSha256,v.originalSha256])assert.match(h,/^[0-9a-f]{64}$/);
+      assert.match(v.registration,/^[0-9]+$/);
+      assert.ok(v.bytes>0);
+      assert.match(v.verification,/aggregate only; schedule not reviewed/);
+      assert.equal(new URL(v.reportUrl).protocol,"https:");
+    }
+  }
+  const groups={all:audit.members,incoming:audit.members.filter(m=>m.cohort==="incoming"),returning:audit.members.filter(m=>m.cohort==="returning"),house:audit.members.filter(m=>m.seat.startsWith("house:")),senate:audit.members.filter(m=>m.seat.startsWith("senate:")),DFL:audit.members.filter(m=>m.party==="DFL"),R:audit.members.filter(m=>m.party==="R")};
+  for(const [name,ms] of Object.entries(groups)){
+    const leads=ms.flatMap(m=>m.financeContextReview.organizationLeads);
+    assert.deepEqual(c.groups[name],{total:ms.length,withHistoricalOrganizationLeads:ms.filter(m=>m.financeContextReview.organizationLeads.length).length,organizationMemberPairs:leads.length,distinctStoredMemberTransactionRows:leads.reduce((n,l)=>n+l.distinct_rows,0),exactOriginalVerifiedHistoricalTransactionRows:leads.reduce((n,l)=>n+l.exact_pdf_rows,0),withExact2026ReportAndV2Summary:ms.filter(m=>m.financeContextReview.exact2026PreGeneralSummary!==null).length});
+  }
+  assert.equal(c.groups.all.withHistoricalOrganizationLeads,86);
+  assert.equal(c.groups.all.distinctStoredMemberTransactionRows,269);
+  assert.equal(c.groups.all.withExact2026ReportAndV2Summary,123);
+  assert.equal(c.groups.incoming.withExact2026ReportAndV2Summary,51);
 });
