@@ -222,6 +222,8 @@ test('38 returning reviews are manifest and prior-gap-event bound, exact, and pr
  const fullRoster=financeRoster(readFileSync(root+'2027-preseason-roster-20261126.json','utf8'),JSON.parse(readFileSync(root+'2027-incoming-evidence-pilot-20261126-part1.json','utf8')));
  const fullReview=matchFinanceRosterWithReturningReview(fullRoster,[...regs,...former],true,true);
  assert.equal(fullReview.matches.filter(x=>x.identityReview?.kind==='reviewed_returning_registry_alias').length,38);
+ assert.equal(new Set(fullReview.matches.map(x=>x.registration.registrationNumber)).size,fullReview.matches.length);
+ assert.equal(fullReview.gaps.some(g=>ms.some(m=>m.lrlId===g.lrlId)),false);
  for(const x of got.matches){
    const a=rs.find(a=>a.lrlId===x.member.lrlId)!;const p=x.identityReview as ReturningFinanceAliasProof;
    assert.equal(p.kind,'reviewed_returning_registry_alias');
