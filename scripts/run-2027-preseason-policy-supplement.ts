@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {gamblingPolicySelected} from '../src/evidence/2027-gambling-policy-pins.js';
-import {gamblingPolicyPlan,bindRetainedGamblingPolicy} from '../src/operations/2027-preseason-gambling-policy-review.js';
+import {gamblingPolicyPlan,bindRetainedGamblingPolicy,assertNoPriorGamblingAdmission} from '../src/operations/2027-preseason-gambling-policy-review.js';
 import {POLICY_VALIDATION_TYPE} from '../src/operations/2027-preseason-exact-policy-review.js';
 import {Pool} from 'pg';
 import {educationPolicyManifest,bindEducationPolicy,educationCloseoutSelected,EDUCATION_CLOSEOUT_FILE} from '../src/operations/2027-preseason-education-policy-review.js';
@@ -50,6 +50,8 @@ async function main(){
     stage='commit';return {written,newExactObservations:added,newSourceDownloads:0,canonicalWrites:0,modelChanges:0};
    }
    if(gambling){
+    stage='gambling_no_prior_admission';
+    await assertNoPriorGamblingAdmission(client);
     const loadExact=async(sha:string,type:string)=>{
       const rows=(await client.query<BlobRow>('SELECT sha256,media_type,body FROM evidence_content_blobs WHERE sha256=$1 AND media_type=$2 LIMIT 2',[sha,type])).rows;
       if(rows.length!==1)throw Error('gambling_missing_blob');
