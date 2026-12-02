@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
+import {GAMBLING_POLICY_BATCH,GAMBLING_POLICY_METHOD,GAMBLING_POLICY_REVIEWED_ON,GAMBLING_POLICY_PINS,gamblingPolicyStatement} from '../evidence/2027-gambling-policy-pins';
 import roster from '../../docs/evaluation/source-proof/2027-preseason-roster-20261126.json';
 import district from '../../docs/evaluation/source-proof/2027-preseason-district-context-20261127.json';
 import incoming from '../../docs/evaluation/source-proof/2027-incoming-evidence-pilot-20261126-part1.json';
@@ -259,6 +260,23 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
       continue;
     }
     const receipt=obj(row.receipt_value),source=web(v.sourceUrl),observedAt=date(v.observedAt),reviewedOn=date(v.reviewedOn),bodySha=v.sourceBodySha256;
+    const gambling=v.batch===GAMBLING_POLICY_BATCH;
+    const gamblingPin=GAMBLING_POLICY_PINS.find(p=>p.lrlId===member.lrlId);
+    if(gambling){
+      const p=gamblingPin,prior=obj(row.prior_value);
+      const validation=rows.filter(r=>r.media_type===TYPES.validation&&r.sha256===p?.priorValidationSha256);
+      const originalReview=obj(validation[0]?.value);
+      if(row.media_type!==TYPES.supplement||!p||!isIncoming(member)||p.seat!==member.seat||p.memberName!==member.name||v.sourceUrl!==p.sourceUrl||v.sourceKind!==p.sourceKind||
+         v.publisher!==p.publisher||v.sourceRunId!==p.sourceRunId||v.sourceReceiptSha256!==p.sourceReceiptSha256||v.sourceBodySha256!==p.sourceBodySha256||
+         v.sourceBodyBytes!==p.sourceBodyBytes||v.observedAt!==p.observedAt||v.reviewedOn!==GAMBLING_POLICY_REVIEWED_ON||v.sourceClaimedDate!==p.sourceClaimedDate||
+         v.reviewMethod!==GAMBLING_POLICY_METHOD||v.priorReviewSha256!==p.priorReviewSha256||v.priorValidationSha256!==p.priorValidationSha256||
+         !isDeepStrictEqual(v.priorObservationReviewSha256s,p.priorReviewSha256s)||!isDeepStrictEqual(v.statements,[gamblingPolicyStatement(p)])||
+         receipt?.publisher!==p.publisher||receipt?.runId!==p.sourceRunId||receipt?.claimedPublicationAt!==p.claimedPublicationAt||receipt?.identityNameMentioned!==true||
+         !prior||!projected(prior,member)||prior.sourceUrl!==p.sourceUrl||prior.sourceKind!==p.sourceKind||!Array.isArray(prior.statements)||prior.statements.some(x=>obj(x)?.topic===p.statement.topic)||
+         validation.length!==1||!validation[0].original_present||!originalReview||!projected(originalReview,member)||
+         originalReview.priorReviewSha256!==p.priorReviewSha256||originalReview.sourceReceiptSha256!==p.sourceReceiptSha256||
+         originalReview.sourceBodySha256!==p.sourceBodySha256||originalReview.exactRawBodyMatchingReviewProved!==true){held++;continue;}
+    }
     const educationScope=EDUCATION_CLOSEOUT_SCOPE[member.lrlId];
     const education=row.media_type===TYPES.supplement&&v.batch===EDUCATION_CLOSEOUT_BATCH&&v.sourceKind==='published_education_questionnaire_pdf'&&v.reviewMethod===EDUCATION_REVIEW_METHOD&&v.sourceScreeningYear===2026&&v.sourceClaimedDate===null&&!!educationScope&&v.sourceUrl===educationScope.url&&v.sourceRunId===educationScope.run&&receipt?.runId===educationScope.run&&receipt?.sourceKind==='published_education_questionnaire_pdf'&&receipt?.publisher==='Education Minnesota'&&receipt?.identityNameMentioned===true&&v.publisher==='Education Minnesota';
     const kind=education?'published_candidate_questionnaire':sourceKind(receipt?.sourceKind);
@@ -293,7 +311,7 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
          (housing&&(!Number.isInteger(original.questionNumber)||Number(original.questionNumber)<1||Number(original.questionNumber)>6))||
          (exact&&(item.statementIndex!==i||!['supported','supported_with_clarification'].includes(status)&&!NON_DIRECTIONAL_STATUSES.has(status)||
            (status==='supported_with_clarification'&&!str(item.clarification,500)))))break;
-      accepted.push({key:row.sha256+':'+i,topic,direction,paraphrase:str(original.paraphrase,600),exactQuote:education?str(original.exactQuote,300):undefined,locator,clarification:str(item.clarification,500),source,observedAt,reviewedOn,bodySha,reviewSha:row.sha256,sourceKind:kind,nonDirectional,reviewStatus:status,homepageSource:attribution.home});
+      accepted.push({key:row.sha256+':'+i,topic,direction,paraphrase:str(original.paraphrase,600),exactQuote:education||gambling?str(original.exactQuote,300):undefined,locator,clarification:str(item.clarification,500),source,observedAt,reviewedOn,bodySha,reviewSha:row.sha256,sourceKind:kind,nonDirectional,reviewStatus:status,homepageSource:attribution.home});
     }
     if(accepted.length!==statements.length){held++;continue;}
     policies.push(...accepted);
@@ -309,6 +327,15 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
   if(duplicateReviews.size){
     held+=duplicateReviews.size;
     for(let i=policies.length-1;i>=0;i--)if(duplicateReviews.has(policies[i].reviewSha))policies.splice(i,1);
+  }
+  // A retained gambling topic is admitted only once, and only when its
+  // pinned earlier exact review also survives the normal profile checks.
+  const gamblingReviews=rows.filter(r=>obj(r.value)?.batch===GAMBLING_POLICY_BATCH&&policies.some(p=>p.reviewSha===r.sha256));
+  const badGambling=gamblingReviews.length>1||gamblingReviews.some(r=>!policies.some(p=>p.reviewSha===obj(r.value)?.priorValidationSha256));
+  if(badGambling){
+    held+=gamblingReviews.length;
+    const duplicates=new Set(gamblingReviews.map(r=>r.sha256));
+    for(let i=policies.length-1;i>=0;i--)if(duplicates.has(policies[i].reviewSha))policies.splice(i,1);
   }
   const educationReviews=rows.filter(r=>obj(r.value)?.batch===EDUCATION_CLOSEOUT_BATCH&&policies.some(p=>p.reviewSha===r.sha256));
   if(educationReviews.length>1){
