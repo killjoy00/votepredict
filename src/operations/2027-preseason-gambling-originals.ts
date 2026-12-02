@@ -106,7 +106,7 @@ export async function archiveGamblingOriginalBatch(client:Pick<PoolClient,'query
  if(targets.length!==PRESEASON_LIMITS.sources||new Set(targets.map(x=>x.url)).size!==targets.length||captured.length+failures.length!==targets.length||
   new Set([...captured.map(x=>x.target.url),...failures.map(x=>x.sourceUrl)]).size!==targets.length||
   captured.some(x=>!targets.some(t=>isDeepStrictEqual(t,x.target)))||failures.some(x=>!targets.some(t=>t.url===x.sourceUrl)||!/^GAMBLING_ORIGINAL_[A-Z_]+$|^SOURCE_UNAVAILABLE_OR_UNVERIFIED$|^TIMEOUT$/.test(x.state))||
-  !/^\d{1,20}:1$/.test(runId)||!/^2026-12-\d{2}$/.test(day)||day<'2026-12-05'||budget.requests>PRESEASON_LIMITS.sources||budget.bytes>PRESEASON_LIMITS.maxBytes)throw Error('GAMBLING_ORIGINAL_BATCH_SCOPE');
+  !/^\d{1,20}:1$/.test(runId)||!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<'2026-12-05'||day>='2027-01-12'||budget.requests>PRESEASON_LIMITS.sources||budget.bytes>PRESEASON_LIMITS.maxBytes)throw Error('GAMBLING_ORIGINAL_BATCH_SCOPE');
  const dayNow=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  if(dayNow!==day)throw Error('GAMBLING_ORIGINAL_DAY');
  // Every capture must still bind the observed raw bytes. Context review is
