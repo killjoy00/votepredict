@@ -30,7 +30,7 @@ on:
         type: choice
         required: true
         default: initial
-        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2]
+        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2, policy-closeout-1]
 permissions:
   contents: read
   actions: read
