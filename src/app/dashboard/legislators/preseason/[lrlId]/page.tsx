@@ -96,6 +96,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                           <article key={item.key}>
                             <p><strong>{item.nonDirectional?'No clear position':label(item.direction)}</strong>{item.paraphrase?' · '+item.paraphrase:''}</p>
                             {item.clarification?<p><strong>Review note:</strong> {item.clarification}</p>:null}
+                            {item.exactQuote?<p><q>{item.exactQuote}</q></p>:null}
                             <p className={preview.note}>Source: {item.locator} · Observed {item.observedAt.slice(0,10)} · Reviewed {item.reviewedOn.slice(0,10)}</p>
                             <a href={item.source} target="_blank" rel="noreferrer">Original source ↗</a>
                             {item.homepageSource?<p className={preview.note}>Attribution verified via <a href={item.homepageSource} target="_blank" rel="noreferrer">campaign website</a>.</p>:null}

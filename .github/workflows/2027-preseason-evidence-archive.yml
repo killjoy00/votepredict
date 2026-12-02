@@ -32,7 +32,7 @@ on:
         type: choice
         required: true
         default: initial
-        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2, government-house-1, government-house-2, government-house-3, government-house-4, government-house-5, government-house-6, government-house-7]
+        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2, policy-closeout-1, government-house-1, government-house-2, government-house-3, government-house-4, government-house-5, government-house-6, government-house-7]
 permissions:
   contents: read
   actions: read

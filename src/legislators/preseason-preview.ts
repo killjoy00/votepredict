@@ -43,6 +43,12 @@ export function filterPreview(params:Params) {
 }
 
 const PREFIX='application/vnd.votepredict.2027-preseason-';
+const EDUCATION_CLOSEOUT_BATCH='2026-12-02-incoming-education-closeout';
+const EDUCATION_REVIEW_METHOD='manual_visual_review_exact_pdf_page_instructions_and_embedded_glyphs';
+const EDUCATION_CLOSEOUT_SCOPE:Record<string,{page:number;question:number;url:string;run:string}>={
+ '15679':{page:6,question:10,url:'https://www.edmnvotes.org/wp-content/uploads/2026/07/41A-Cole-Birkeland.pdf',run:'46446775696:1'},
+ '15697':{page:7,question:15,url:'https://www.edmnvotes.org/wp-content/uploads/2026/07/51-Simon-Trautmann-Cordova.pdf',run:'46717276194:1'},
+};
 export const TYPES={
   validation:PREFIX+'exact-policy-validation+json',
   supplement:PREFIX+'archived-policy-review+json',
@@ -69,7 +75,7 @@ export const PREVIEW_ARCHIVE_SQL=`
   SELECT s.sha256,s.media_type,s.value,
          COALESCE(original.sha256 IS NOT NULL AND
            octet_length(original.body)::text=COALESCE(s.value->>'sourceBodyBytes',s.value#>>'{sourceReceipt,bodyBytes}')
-           AND (CASE WHEN s.media_type IN ($5,$6) THEN original.media_type='application/pdf'
+           AND (CASE WHEN s.media_type IN ($5,$6) OR (s.media_type='${TYPES.supplement}' AND s.value->>'batch'='${EDUCATION_CLOSEOUT_BATCH}' AND s.value->>'sourceKind'='published_education_questionnaire_pdf') THEN original.media_type='application/pdf'
                 ELSE (original.media_type='application/octet-stream' OR original.media_type LIKE 'text/html%') END),false) AS original_present,
          CASE WHEN receipt.media_type=$3 AND octet_length(receipt.body)<=131072
            THEN convert_from(receipt.body,'UTF8')::jsonb END AS receipt_value,
@@ -122,7 +128,7 @@ function projected(v:Obj,m:ProjectedMember) {
   return bound(v,m)&&v.rosterStatus==='projected_not_activation_verified';
 }
 export type PolicySourceKind='candidate_campaign_page'|'published_candidate_questionnaire'|'candidate_interview';
-export type PolicyItem={key:string;topic:string;direction:string;paraphrase?:string;locator:string;clarification?:string;source:string;observedAt:string;reviewedOn:string;bodySha:string;reviewSha:string;sourceKind:PolicySourceKind;nonDirectional:boolean;reviewStatus:string;homepageSource?:string};
+export type PolicyItem={key:string;topic:string;direction:string;paraphrase?:string;exactQuote?:string;locator:string;clarification?:string;source:string;observedAt:string;reviewedOn:string;bodySha:string;reviewSha:string;sourceKind:PolicySourceKind;nonDirectional:boolean;reviewStatus:string;homepageSource?:string};
 export const POLICY_SOURCE_LABELS:Record<PolicySourceKind,string>={
   candidate_campaign_page:'Campaign platforms',
   published_candidate_questionnaire:'Candidate questionnaires',
@@ -253,13 +259,15 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
       continue;
     }
     const receipt=obj(row.receipt_value),source=web(v.sourceUrl),observedAt=date(v.observedAt),reviewedOn=date(v.reviewedOn),bodySha=v.sourceBodySha256;
-    const kind=sourceKind(receipt?.sourceKind);
+    const educationScope=EDUCATION_CLOSEOUT_SCOPE[member.lrlId];
+    const education=row.media_type===TYPES.supplement&&v.batch===EDUCATION_CLOSEOUT_BATCH&&v.sourceKind==='published_education_questionnaire_pdf'&&v.reviewMethod===EDUCATION_REVIEW_METHOD&&v.sourceScreeningYear===2026&&v.sourceClaimedDate===null&&!!educationScope&&v.sourceUrl===educationScope.url&&v.sourceRunId===educationScope.run&&receipt?.runId===educationScope.run&&receipt?.sourceKind==='published_education_questionnaire_pdf'&&receipt?.publisher==='Education Minnesota'&&receipt?.identityNameMentioned===true&&v.publisher==='Education Minnesota';
+    const kind=education?'published_candidate_questionnaire':sourceKind(receipt?.sourceKind);
     const exact=row.media_type===TYPES.validation&&v.schemaVersion==='2027-preseason-exact-policy-validation-v1';
     const supplement=row.media_type===TYPES.supplement&&v.schemaVersion==='2027-preseason-archived-policy-review-v1';
     if(!isIncoming(member)||v.memberName!==member.name||v.exactRawBodyMatchingReviewProved!==true||!source||!observedAt||!reviewedOn||reviewedOn.slice(0,10)<chicagoDay(observedAt)||!sha(bodySha)||
        (!exact&&!supplement)||!kind||!sha(v.sourceReceiptSha256)||!integer(v.sourceBodyBytes)||!receipt||!bound(receipt,member)||receipt.schemaVersion!=='2027-preseason-source-review-v1'||receipt.rawBodyRetained!==true||
        receipt.sourceUrl!==v.sourceUrl||receipt.bodySha256!==bodySha||receipt.bodyBytes!==v.sourceBodyBytes||receipt.observedAt!==v.observedAt||
-       (v.sourceKind!==undefined&&v.sourceKind!==kind)){held++;continue;}
+       (!education&&v.sourceKind!==undefined&&v.sourceKind!==kind)){held++;continue;}
     const attribution=archivedAttribution(member,row,v,receipt,kind,exact);
     if(!attribution.ok){held++;continue;}
     const prior=obj(row.prior_value);
@@ -277,6 +285,7 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
       const original=exact?obj((prior!.statements as unknown[])[i]):item;
       const topic=str(item.topic,150),direction=str(item.direction,150),locator=str(item.sourceLocator,350);
       const status=exact?String(item.status):'exact_source_reviewed';
+      if(education&&(!str(item.exactQuote,300)||item.pageNumber!==educationScope.page||item.questionNumber!==educationScope.question||locator!=='Page '+educationScope.page+', Q'+educationScope.question+' candidate-written answer'))break;
       const nonDirectional=NON_DIRECTIONAL_STATUSES.has(status)||original?.directionalCandidate===false;
       const representation=housing?'reviewer_paraphrase_of_candidate_response':'reviewer_paraphrase_of_candidate_position';
       if(!original||!topic||!direction||!locator||original.topic!==topic||original.direction!==direction||
@@ -284,7 +293,7 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
          (housing&&(!Number.isInteger(original.questionNumber)||Number(original.questionNumber)<1||Number(original.questionNumber)>6))||
          (exact&&(item.statementIndex!==i||!['supported','supported_with_clarification'].includes(status)&&!NON_DIRECTIONAL_STATUSES.has(status)||
            (status==='supported_with_clarification'&&!str(item.clarification,500)))))break;
-      accepted.push({key:row.sha256+':'+i,topic,direction,paraphrase:str(original.paraphrase,600),locator,clarification:str(item.clarification,500),source,observedAt,reviewedOn,bodySha,reviewSha:row.sha256,sourceKind:kind,nonDirectional,reviewStatus:status,homepageSource:attribution.home});
+      accepted.push({key:row.sha256+':'+i,topic,direction,paraphrase:str(original.paraphrase,600),exactQuote:education?str(original.exactQuote,300):undefined,locator,clarification:str(item.clarification,500),source,observedAt,reviewedOn,bodySha,reviewSha:row.sha256,sourceKind:kind,nonDirectional,reviewStatus:status,homepageSource:attribution.home});
     }
     if(accepted.length!==statements.length){held++;continue;}
     policies.push(...accepted);
@@ -300,6 +309,12 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
   if(duplicateReviews.size){
     held+=duplicateReviews.size;
     for(let i=policies.length-1;i>=0;i--)if(duplicateReviews.has(policies[i].reviewSha))policies.splice(i,1);
+  }
+  const educationReviews=rows.filter(r=>obj(r.value)?.batch===EDUCATION_CLOSEOUT_BATCH&&policies.some(p=>p.reviewSha===r.sha256));
+  if(educationReviews.length>1){
+    held+=educationReviews.length;
+    const duplicates=new Set(educationReviews.map(r=>r.sha256));
+    for(let i=policies.length-1;i>=0;i--)if(duplicates.has(policies[i].reviewSha))policies.splice(i,1);
   }
   // Attach V2 detail only to an already accepted report. Never sum report
   // versions or select the newest conflicting detail by retrieval time.

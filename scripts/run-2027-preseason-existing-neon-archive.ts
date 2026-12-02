@@ -4,14 +4,14 @@ import {buildPreseasonTargets,fetchPreseasonTarget,retainPreseasonSourceInTransa
 import {assertExistingArchiveRun,assertArchiveConnection,withRestrictedArchiveTransaction,addRonnenbergTarget,ARCHIVE_OWNER,ARCHIVE_ROLE,ARCHIVE_PROJECT} from '../src/operations/2027-preseason-existing-neon-archive.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {storeBlob} from '../src/operations/2027-daily-collection.js';
-import {buildFullPreseasonInventory,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
+import {buildFullPreseasonInventory,buildPolicyCloseoutTargets,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
 import {buildEducationTargets,fetchEducationPdf,EDUCATION_KIND} from '../src/operations/2027-preseason-education-questionnaires.js';
 import {parseHouseRecoveryManifest,selectGovernmentHouseBatch,fetchHouseOriginal,archiveGovernmentHouseBatch,GOVERNMENT_HOUSE_BATCHES,type HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery.js';
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
 const roster=read('2027-preseason-roster-20261126.json'),pilot=JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json'));
 const initial=addRonnenbergTarget(buildPreseasonTargets(roster,JSON.parse(read('2027-incoming-evidence-manual-leads-20261126.json')),JSON.parse(read('2027-incoming-evidence-depth-review-20261126.json')),pilot),roster,pilot);
-const inventory={...buildFullPreseasonInventory(roster,initial,pilot,JSON.parse(read('2027-incoming-evidence-pilot-20261126-part2.json'))),...buildEducationTargets(roster,pilot,JSON.parse(read('2027-education-questionnaire-leads-20261127.json')))};
-if(new Set(Object.values(inventory).flat().map(t=>t.url)).size!==148)throw Error('Expanded source inventory mismatch');
+const inventory={...buildFullPreseasonInventory(roster,initial,pilot,JSON.parse(read('2027-incoming-evidence-pilot-20261126-part2.json'))),...buildEducationTargets(roster,pilot,JSON.parse(read('2027-education-questionnaire-leads-20261127.json'))),'policy-closeout-1':buildPolicyCloseoutTargets(roster,pilot)};
+if(new Set(Object.values(inventory).flat().map(t=>t.url)).size!==149)throw Error('Expanded source inventory mismatch');
 const governmentInventory=parseHouseRecoveryManifest(read('2027-incoming-house-original-recovery-baseline-20261202.json'));
 async function assertCanonicalRecoveryBaseline(db:Pool,targets:HouseRecoveryDocument[]){
  const documents=targets.filter(d=>!d.receiptSha);
@@ -60,6 +60,7 @@ async function main(){
   if(process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT)throw Error('Configured VotePredict project mismatch');
   if(governmentBatch){await runGovernmentHouseArchive(governmentBatch,day,runId);return;}
   const batch=selectApprovedArchiveBatch(process.env.GITHUB_EVENT_NAME,event),targets=inventory[batch];
+  if(batch==='policy-closeout-1'&&day<'2026-12-03')throw Error('Policy closeout next-day gate');
   // Capture untrusted public sources before obtaining owner DB credentials. No
   // body or response text enters public logs. Three-minute acquisition window
   // leaves time to commit inside the five-minute receipt acceptance guard.
@@ -67,7 +68,7 @@ async function main(){
   const captured:Array<{target:(typeof targets)[number];data:Awaited<ReturnType<typeof fetchPreseasonTarget>>}>=[];
   const failures:Array<{lrlId:string;seat:string;sourceUrl:string;state:string}>=[];
   for(const target of targets){
-    try{captured.push({target,data:await (target.kind===EDUCATION_KIND?fetchEducationPdf(target,budget,runId):fetchPreseasonTarget(target,budget,runId))});}
+    try{const data=await (target.kind===EDUCATION_KIND?fetchEducationPdf(target,budget,runId):fetchPreseasonTarget(target,budget,runId));if(batch==='policy-closeout-1'&&!data.receipt.identityNameMentioned)throw Error('SOURCE_IDENTITY_UNVERIFIED');captured.push({target,data});}
     catch(e){const m=e instanceof Error?e.message:'';failures.push({lrlId:target.lrlId,seat:target.seat,sourceUrl:target.url,state:/^SOURCE_[A-Z0-9_]+$/.test(m)?m:/timeout|aborted/i.test(m)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED'});}
   }
   if(!captured.length)throw Error('No verified source bodies captured');

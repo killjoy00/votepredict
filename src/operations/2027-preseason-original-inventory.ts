@@ -3,7 +3,7 @@ import {canonicalPublicUrl} from '@/evidence/public-http';
 import {PRESEASON_LIMITS,type PreseasonTarget} from './2027-preseason-evidence-archive';
 import {ARCHIVE_MARKER} from './2027-preseason-existing-neon-archive';
 export const BASE_ARCHIVE_BATCHES=['initial','pilot-1','pilot-2','pilot-3'] as const;
-export const ARCHIVE_BATCHES=[...BASE_ARCHIVE_BATCHES,'education-1','education-2'] as const;
+export const ARCHIVE_BATCHES=[...BASE_ARCHIVE_BATCHES,'education-1','education-2','policy-closeout-1'] as const;
 export type ArchiveBatch=(typeof ARCHIVE_BATCHES)[number];
 type Person={lrlId:string;seat:string;name:string;electionName:string};
 type Receipt={url:string;kind:string;observedAt:string;bodySha256:string;bytes:number;rawBodyRetained:boolean;servingEligible:boolean;completeAnswers?:number};
@@ -50,6 +50,15 @@ export function buildFullPreseasonInventory(rosterRaw:string,initial:readonly Pr
   extra.sort((a,b)=>a.priority-b.priority||Number(a.lrlId)-Number(b.lrlId)||a.url.localeCompare(b.url));
   const clean=extra.map(({priority:_,...target})=>target);
   return {initial:[...initial],'pilot-1':clean.slice(0,29),'pilot-2':clean.slice(29,58),'pilot-3':clean.slice(58)} satisfies Record<(typeof BASE_ARCHIVE_BATCHES)[number],PreseasonTarget[]>;
+}
+// One new publisher original, not a retry of the eight failed legacy HTML sources.
+export function buildPolicyCloseoutTargets(rosterRaw:string,pilot:Pilot):PreseasonTarget[]{
+ const roster=JSON.parse(rosterRaw) as {session:string;members:Person[]};
+ const sha=createHash('sha256').update(rosterRaw).digest('hex');
+ const url='https://freedomvoterguide.com/candidates/sara-bertschinger/';
+ const people=roster.members.filter(p=>p.lrlId==='15667'&&p.seat==='house:20B'&&p.name==='Sara Bertschinger'&&p.electionName==='Sara Bertschinger');
+ if(roster.session!=='2027-2028'||roster.members.length!==201||sha!==pilot.summary.rosterSha256||people.length!==1||!pilot.targets.some(t=>t.lrlId==='15667'&&t.seat==='house:20B'&&t.name==='Sara Bertschinger')||canonicalPublicUrl(url)!==url)throw Error('Policy closeout identity');
+ return [{...people[0],url,kind:'published_candidate_questionnaire',publisher:'Freedom Voter Guide (Alliance Defending Freedom)',rosterSha256:sha}];
 }
 export function selectApprovedArchiveBatch(eventName:string|undefined,event:Record<string,unknown>):ArchiveBatch{
   let value:unknown;
