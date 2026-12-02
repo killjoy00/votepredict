@@ -28213,7 +28213,7 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed",
+      "districtGamblingInterests": "partial_official_municipal_facility_context_source_reviewed_original_retention_pending",
       "proposalSpecificHistoricalRollReview": [
         {
           "eventRef": "V1",
@@ -28477,7 +28477,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "districtContextReferences": [
+        "D-RACE-01-H"
+      ]
     },
     {
       "lrlId": "15609",
@@ -28872,7 +28875,7 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed",
+      "districtGamblingInterests": "partial_official_municipal_facility_context_source_reviewed_original_retention_pending",
       "proposalSpecificHistoricalRollReview": [],
       "publicSearchReview": {
         "date": "2026-12-02",
@@ -29009,7 +29012,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "districtContextReferences": [
+        "D-RACE-01-S"
+      ]
     },
     {
       "lrlId": "15672",
@@ -47767,7 +47773,7 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed",
+      "districtGamblingInterests": "partial_official_municipal_facility_context_source_reviewed_original_retention_pending",
       "proposalSpecificHistoricalRollReview": [],
       "crossAgentLead": {
         "tracker": 1697,
@@ -48001,7 +48007,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "districtContextReferences": [
+        "D-RACE-02-S"
+      ]
     },
     {
       "lrlId": "15563",
@@ -61965,6 +61974,98 @@
       ],
       "status": "publisher_points_verified_geometry_unavailable",
       "next": "Use single official bulk extract in existing approved acquisition environment once eligible, not repeated failed requests or bulk lookup API. Verify 2022-plan applicable geometry, unique point-in-polygon, boundary clearance and exact roster seat. Retain original bytes in existing archive."
+    },
+    "municipalityDistrictReview": {
+      "status": "partial_district_context_source_reviewed_no_original_admission",
+      "links": [
+        {
+          "id": "D-RACE-01-H",
+          "venue": "Running Aces",
+          "seat": "house:32A",
+          "lrlId": "15476",
+          "municipality": "Columbus",
+          "premises": "15201 and 15215 Zurich Street, also known as Running Aces Boulevard",
+          "premisesSource": "https://www.ci.columbus.mn.us/vertical/sites/%7B3E6BBFCC-1CDD-4B18-AFB1-2CB97872D422%7D/uploads/03-12-2025_CC_Agenda_Packet.pdf",
+          "premisesLocator": "p.15, public hearing notice posted 2025-02-27; page image reviewed; municipal premises identified by legal operator",
+          "districtSource": "https://www.house.mn.gov/members/profile/news/15476/49891",
+          "districtLocator": "2025-01-14 official House release expressly includes all of Columbus in District 32A; current 2026 Secretary of State Senate 32 description also includes all Columbus",
+          "method": "municipal premises plus explicit whole-municipality House district description",
+          "qualification": "2025 House district description; not a fresh GIS polygon or parcel review.",
+          "observedOn": "2026-12-02",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-RACE-01-S",
+          "venue": "Running Aces",
+          "seat": "senate:32",
+          "lrlId": "15691",
+          "municipality": "Columbus",
+          "premises": "15201 and 15215 Zurich Street, also known as Running Aces Boulevard",
+          "premisesSource": "https://www.ci.columbus.mn.us/vertical/sites/%7B3E6BBFCC-1CDD-4B18-AFB1-2CB97872D422%7D/uploads/03-12-2025_CC_Agenda_Packet.pdf",
+          "premisesLocator": "p.15, public hearing notice posted 2025-02-27; page image reviewed",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/32.pdf",
+          "districtLocator": "p.2, official Secretary of State district description current September 2026; page image reviewed; entire Columbus listed without precinct exclusions",
+          "method": "municipal premises plus explicit whole-municipality Senate district description",
+          "qualification": "Current September 2026 district definition; projected member from pinned roster, not activated membership.",
+          "observedOn": "2026-12-02",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-RACE-02-S",
+          "venue": "Canterbury Park",
+          "seat": "senate:54",
+          "lrlId": "15701",
+          "municipality": "Shakopee",
+          "premises": "1100 Canterbury Road S",
+          "premisesSource": "https://www.shakopeemn.gov/business_development/shakopee_social_district.php",
+          "premisesLocator": "Licensed premises list updated May 11, 2026; Canterbury Park, 1100 Canterbury Road S",
+          "corroboratingPremisesSource": "https://www.shakopeemn.gov/job_detail_T9_R36.php",
+          "districtSource": "https://www.shakopeemn.gov/job_detail_T9_R63.php",
+          "districtLocator": "City Clerk 2026 general election notice posted October 12, 2026; Senate district 54 only, two House districts",
+          "corroboratingDistrictSource": "https://shakopeemn.gov/government/elections/index.php",
+          "method": "municipal premises plus current city-wide Senate district coverage",
+          "qualification": "House district not resolved: Shakopee straddles 54A and 54B. City election table contains overlapping 54A/54B precinct listings; do not use it alone for the House assignment.",
+          "observedOn": "2026-12-02",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        }
+      ],
+      "coverage": {
+        "distinctVenues": 2,
+        "distinctProjectedMembers": 3,
+        "houseDistrictLinks": 1,
+        "senateDistrictLinks": 2,
+        "remainingMembersWithoutVerifiedFacilityLink": 198
+      },
+      "holds": [
+        {
+          "venue": "Canterbury Park",
+          "chamber": "house",
+          "candidateDistricts": [
+            "54A",
+            "54B"
+          ],
+          "reason": "Municipality spans both districts; 2025 LCC 54A map screenshot unavailable; no verified site precinct or geometry. Do not assign either House seat until precise precinct/parcel or polygon verification."
+        }
+      ],
+      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 198 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
     }
   },
   "reviewedEvidenceCoverage": {
@@ -64314,7 +64415,15 @@
     "mergeCommit": "b8d96071cebea77a8f9ec5c2dda6c8fb7b05b696",
     "status": "merged_marked_zero_acquisition_pending_protected_execution_and_independent_readback",
     "newProductionRecordsAtCheckpoint": 0,
-    "qualification": "No change to reviewed coverage or admission counts yet; keep marked main pinned. Do not replay or claim admission from merge alone."
+    "qualification": "No change to reviewed coverage or admission counts yet; keep marked main pinned. Do not replay or claim admission from merge alone.",
+    "followup": {
+      "date": "2026-12-02",
+      "markedMergeCommit": "b8d96071cebea77a8f9ec5c2dda6c8fb7b05b696",
+      "observedPushRuns": 0,
+      "admittedGamblingReviews": 0,
+      "grantedAdvisoryLocks": 0,
+      "qualification": "Fresh exact-commit GitHub push listing and primary read-only counts; absence of runs/locks is not a terminal workflow receipt. Main reservation remains held; do not replay or infer success."
+    }
   },
   "financeContextReview": {
     "date": "2026-12-02",
