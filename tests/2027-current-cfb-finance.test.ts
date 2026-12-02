@@ -218,6 +218,10 @@ test('38 returning reviews are manifest and prior-gap-event bound, exact, and pr
  assert.equal(matchFinanceRosterWithReturningReview(ms,[...regs,...former],true,false).matches.filter(x=>x.identityReview?.kind==='reviewed_returning_registry_alias').length,0);
  const got=matchFinanceRosterWithReturningReview(ms,[...regs,...former],true,true);
  assert.equal(got.matches.length,38);assert.equal(got.gaps.length,0);
+ const root='docs/evaluation/source-proof/';
+ const fullRoster=financeRoster(readFileSync(root+'2027-preseason-roster-20261126.json','utf8'),JSON.parse(readFileSync(root+'2027-incoming-evidence-pilot-20261126-part1.json','utf8')));
+ const fullReview=matchFinanceRosterWithReturningReview(fullRoster,[...regs,...former],true,true);
+ assert.equal(fullReview.matches.filter(x=>x.identityReview?.kind==='reviewed_returning_registry_alias').length,38);
  for(const x of got.matches){
    const a=rs.find(a=>a.lrlId===x.member.lrlId)!;const p=x.identityReview as ReturningFinanceAliasProof;
    assert.equal(p.kind,'reviewed_returning_registry_alias');
@@ -239,7 +243,7 @@ test('38 returning reviews are manifest and prior-gap-event bound, exact, and pr
  assert.equal(matchFinanceRosterWithReturningReview(ms,[...regs,...former,{...regs[0],registrationNumber:'99999'}],true,true).matches.length,37);
  assert.equal(matchFinanceRosterWithReturningReview(ms,[...regs,...former,{...regs[0],seat:'house:2B',registrationNumber:'99999'}],true,true).matches.length,37);
  assert.equal(matchFinanceRosterWithReturningReview(ms,[...regs,{...former[0],seat:'house:6B'},former[1]],true,true).matches.length,37);
- const ordinary=Array.from({length:12},(_,i)=>({member:{lrlId:String(19000+i),seat:'house:1A',name:'Ordinary',electionName:'Ordinary',cohort:'returning' as const},registration:{registrationNumber:String(22000+i),seat:'house:1A',nameKey:'ordinary',registeredOn:'2026-01-01',terminatedOn:null}}));
+ const ordinary:typeof got.matches=Array.from({length:12},(_,i)=>({member:{lrlId:String(19000+i),seat:'house:1A',name:'Ordinary',electionName:'Ordinary',cohort:'returning' as const},registration:{registrationNumber:String(22000+i),seat:'house:1A',nameKey:'ordinary',registeredOn:'2026-01-01',terminatedOn:null}}));
  const selected=selectFinancePilot([...got.matches,...ordinary]);
  assert.deepEqual(selected.map(x=>x.member.lrlId),ordinary.map(x=>x.member.lrlId));
  assert.equal(selectFinancePilot([...got.matches,...ordinary],new Set(ordinary.slice(0,4).map(x=>x.member.lrlId))).filter(x=>x.identityReview?.kind==='reviewed_returning_registry_alias').length,4);
