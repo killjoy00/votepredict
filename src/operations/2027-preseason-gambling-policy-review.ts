@@ -1,4 +1,5 @@
 import {isDeepStrictEqual} from 'node:util';
+import type {PoolClient} from 'pg';
 import {previewRoster,isIncoming,ROSTER_SHA} from '../legislators/preseason-preview.js';
 import {digest,POLICY_PRIOR_TYPE,POLICY_VALIDATION_TYPE} from './2027-preseason-exact-policy-review.js';
 import {PRIOR_TYPES,SUPPLEMENT_TYPE} from './2027-preseason-policy-supplement.js';
@@ -73,4 +74,12 @@ export function bindRetainedGamblingPolicy(p:GamblingPolicyPin,receipt:Blob,orig
   priorReviewSha256:p.priorReviewSha256,priorValidationSha256:p.priorValidationSha256,priorObservationReviewSha256s:p.priorReviewSha256s,
   reviewMethod:GAMBLING_POLICY_METHOD,reviewOutcome:'candidate_attributed_positions_reviewed',observedThrough:'manual_semantic_review_of_exact_hash_verified_stored_html',
   statements:[gamblingPolicyStatement(p)],exactRawBodyMatchingReviewProved:true,rawBodyRetained:true,availableBeforeObservationProved:false,reviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
+}
+
+// This check is inside the existing serialized restricted transaction, not a
+// replacement for exact prior inventory binding. A late prior push or partial
+// batch must never trigger a second append or overwrite.
+export async function assertNoPriorGamblingAdmission(client:Pick<PoolClient,'query'>){
+ const rows=(await client.query<{n:number}>("SELECT count(*)::int AS n FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'batch'=$2",[SUPPLEMENT_TYPE,GAMBLING_POLICY_BATCH])).rows;
+ if(rows.length!==1||rows[0].n!==0)throw Error('gambling_batch_already_present_or_unknown');
 }
