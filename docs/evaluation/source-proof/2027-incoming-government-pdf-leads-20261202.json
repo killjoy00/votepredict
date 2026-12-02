@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "2027-incoming-government-pdf-leads-v1",
+  "ownerIssue": 1697,
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "status": "source_acquisition_only_no_verified_vote_claim",
+  "sources": [
+    {
+      "lrlId": "15675",
+      "seat": "house:37A",
+      "name": "Tom McKee",
+      "electionName": "Tom McKee",
+      "publisher": "Corcoran City Council",
+      "url": "https://corcoranmn.granicus.com/DocumentViewer.php?file=corcoranmn_8070ebfd62eb22c1d56273b57d793683.pdf&view=1",
+      "pages": [
+        4,
+        5
+      ],
+      "printedName": "McKee",
+      "anchors": [
+        "2026-78",
+        "2026-563"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15675"
+    },
+    {
+      "lrlId": "15703",
+      "seat": "senate:4",
+      "name": "Austin Peterson",
+      "electionName": "Austin Peterson",
+      "publisher": "Hawley Public Schools",
+      "url": "https://www.hawley.k12.mn.us/uploaded/email_files/1-27-25_Minutes.pdf",
+      "pages": [
+        2,
+        2
+      ],
+      "printedName": "Peterson",
+      "anchors": [
+        "reductions"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15703"
+    },
+    {
+      "lrlId": "15703",
+      "seat": "senate:4",
+      "name": "Austin Peterson",
+      "electionName": "Austin Peterson",
+      "publisher": "Hawley Public Schools",
+      "url": "https://www.hawley.k12.mn.us/uploaded/email/10-27-25_Minutes.pdf",
+      "pages": [
+        2,
+        2
+      ],
+      "printedName": "Peterson",
+      "anchors": [
+        "grant"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15703"
+    },
+    {
+      "lrlId": "15672",
+      "seat": "house:33A",
+      "name": "Stacey Stout",
+      "electionName": "Stacey Stout",
+      "publisher": "Mahtomedi Public Schools",
+      "url": "https://meetings.boardbook.org/Documents/DownloadPDF/b8384fcb-20db-4e97-b727-16fe4b35bb64?org=1077",
+      "pages": [
+        1,
+        6
+      ],
+      "printedName": "Stout",
+      "anchors": [
+        "hybrid",
+        "compensation"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15672"
+    },
+    {
+      "lrlId": "15677",
+      "seat": "house:39B",
+      "name": "Amáda Márquez Simula",
+      "electionName": "Amáda Márquez Simula",
+      "publisher": "Columbia Heights City Council",
+      "url": "https://mccmeetings.blob.core.usgovcloudapi.net/columbhtmn-pubu/MEET-Packet-b9bf1cd2709a42fe92d4f7345d5fee0a.pdf",
+      "pages": [
+        29,
+        30
+      ],
+      "printedName": "Márquez Simula",
+      "anchors": [
+        "2026-057"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15677"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "name": "Richard Olson",
+      "electionName": "Rick Olson",
+      "publisher": "Michigan House",
+      "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf",
+      "pages": [
+        7,
+        9
+      ],
+      "printedName": "Olson",
+      "anchors": [
+        "5147",
+        "537"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "name": "Richard Olson",
+      "electionName": "Rick Olson",
+      "publisher": "Michigan House",
+      "url": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-21-017.pdf",
+      "pages": [
+        7,
+        9
+      ],
+      "printedName": "Olson",
+      "anchors": [
+        "5032",
+        "66"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "name": "Richard Olson",
+      "electionName": "Rick Olson",
+      "publisher": "Michigan House",
+      "url": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf",
+      "pages": [
+        26,
+        28
+      ],
+      "printedName": "Olson",
+      "anchors": [
+        "5437",
+        "464"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
+    },
+    {
+      "lrlId": "15701",
+      "seat": "senate:54",
+      "name": "Richard Olson",
+      "electionName": "Rick Olson",
+      "publisher": "Michigan House",
+      "url": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-07-18-063.pdf",
+      "pages": [
+        46,
+        48
+      ],
+      "printedName": "Olson",
+      "anchors": [
+        "601",
+        "501"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
+    },
+    {
+      "lrlId": "15700",
+      "seat": "senate:65",
+      "name": "Robyn Gulley",
+      "electionName": "Robyn Gulley",
+      "publisher": "University of Minnesota Board of Regents",
+      "url": "https://regents.umn.edu/sites/regents.umn.edu/files/2025-03/minutes-feb2025.pdf",
+      "pages": [
+        22,
+        24
+      ],
+      "printedName": "Gulley",
+      "anchors": [
+        "bylaws"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700"
+    },
+    {
+      "lrlId": "15700",
+      "seat": "senate:65",
+      "name": "Robyn Gulley",
+      "electionName": "Robyn Gulley",
+      "publisher": "University of Minnesota Board of Regents",
+      "url": "https://regents.umn.edu/sites/regents.umn.edu/files/2026-10/minutes-jul2026.pdf",
+      "pages": [
+        1,
+        3
+      ],
+      "printedName": "Gulley",
+      "anchors": [
+        "employment agreement"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700"
+    },
+    {
+      "lrlId": "15700",
+      "seat": "senate:65",
+      "name": "Robyn Gulley",
+      "electionName": "Robyn Gulley",
+      "publisher": "University of Minnesota Board of Regents",
+      "url": "https://regents.umn.edu/sites/regents.umn.edu/files/2023-10/minutes-sep2023.pdf",
+      "pages": [
+        8,
+        20
+      ],
+      "printedName": "Gulley",
+      "anchors": [
+        "UMore"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700"
+    },
+    {
+      "lrlId": "15700",
+      "seat": "senate:65",
+      "name": "Robyn Gulley",
+      "electionName": "Robyn Gulley",
+      "publisher": "University of Minnesota Board of Regents",
+      "url": "https://regents.umn.edu/sites/regents.umn.edu/files/2024-09/minutes-jul2024.pdf",
+      "pages": [
+        2,
+        4
+      ],
+      "printedName": "Gulley",
+      "anchors": [
+        "hiring"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700"
+    },
+    {
+      "lrlId": "15697",
+      "seat": "senate:51",
+      "name": "Simon Trautmann Cordova",
+      "electionName": "Simon Trautmann Cordova",
+      "publisher": "Richfield City Council",
+      "url": "https://richfieldmn.gov/01-12-2021%20City%20Council%20Agenda.pdf",
+      "pages": [
+        16,
+        26
+      ],
+      "printedName": "Trautmann",
+      "anchors": [
+        "moratorium",
+        "11811"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697"
+    },
+    {
+      "lrlId": "15697",
+      "seat": "senate:51",
+      "name": "Simon Trautmann Cordova",
+      "electionName": "Simon Trautmann Cordova",
+      "publisher": "Richfield City Council",
+      "url": "https://www.richfieldmn.gov/DocumentCenter/View/508/Staff-Report-and-Approved-Plans---January-22-2022-PDF",
+      "pages": [
+        1,
+        20
+      ],
+      "printedName": "Trautmann",
+      "anchors": [
+        "11908",
+        "11909"
+      ],
+      "purpose": "named_vote_leads",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697"
+    },
+    {
+      "lrlId": "15663",
+      "seat": "house:14A",
+      "name": "Abdi Daisane",
+      "electionName": "Abdi Daisane",
+      "publisher": "St. Cloud Zoning Board of Appeals",
+      "url": "https://www.ci.stcloud.mn.us/Archive/ViewFile/Item/907",
+      "pages": [
+        2,
+        2
+      ],
+      "printedName": "Abdi Daisane",
+      "anchors": [
+        "membership"
+      ],
+      "purpose": "service_only",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15663"
+    },
+    {
+      "lrlId": "15663",
+      "seat": "house:14A",
+      "name": "Abdi Daisane",
+      "electionName": "Abdi Daisane",
+      "publisher": "St. Cloud Zoning Board of Appeals",
+      "url": "https://www.ci.stcloud.mn.us/Archive/ViewFile/Item/978",
+      "pages": [
+        1,
+        1
+      ],
+      "printedName": "Abdi Daisane",
+      "anchors": [
+        "2017-04"
+      ],
+      "purpose": "service_only",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15663"
+    },
+    {
+      "lrlId": "15662",
+      "seat": "house:13B",
+      "name": "Dawn Loberg",
+      "electionName": "Dawn Loberg",
+      "publisher": "Sartell City Council",
+      "url": "https://cms5.revize.com/revize/sartell/City%20Council%20Meetings/2017/052217ccp.pdf",
+      "pages": [
+        4,
+        4
+      ],
+      "printedName": "Dawn Loberg",
+      "anchors": [
+        "commission"
+      ],
+      "purpose": "service_only",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662"
+    },
+    {
+      "lrlId": "15668",
+      "seat": "house:21A",
+      "name": "Krist Wollum",
+      "electionName": "Krist Wollum",
+      "publisher": "Lincoln County",
+      "url": "https://cms2.revize.com/revize/lincolncountymn/Documents/Tourism/Township%20Board%20Listing.pdf",
+      "pages": [
+        2,
+        2
+      ],
+      "printedName": "Krist Wollum",
+      "anchors": [
+        "Marble",
+        "Supervisor"
+      ],
+      "purpose": "service_only",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15668"
+    },
+    {
+      "lrlId": "15694",
+      "seat": "senate:44",
+      "name": "Samuel J. Rosemark",
+      "electionName": "Sam Rosemark",
+      "publisher": "Washington County",
+      "url": "https://www.washingtoncountymn.gov/ArchiveCenter/ViewFile/ArchivedItem/2491",
+      "pages": [
+        1,
+        1
+      ],
+      "printedName": "Samuel Rosemark",
+      "anchors": [
+        "Family Homelessness Prevention"
+      ],
+      "purpose": "service_identity_review",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15694"
+    }
+  ]
+}
