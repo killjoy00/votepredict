@@ -1,7 +1,9 @@
 import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
+import type {PoolClient} from 'pg';
+import {storeBlob} from './2027-daily-collection';
 import {assertPublicHost,canonicalPublicUrl,decodePublicTextBytes} from '@/evidence/public-http';
-import {PRESEASON_LIMITS,type PreseasonBudget} from './2027-preseason-evidence-archive';
+import {PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE,type PreseasonBudget} from './2027-preseason-evidence-archive';
 
 export const GAMBLING_ORIGINAL_BATCH='gambling-original-1';
 export const GAMBLING_ORIGINAL_TYPE='application/vnd.votepredict.2027-preseason-gambling-original-review+json';
@@ -25,7 +27,7 @@ export function parseGamblingOriginalQueue(raw:string,rosterRaw:string,ledgerRaw
  for(const [i,s] of q.sources.entries()){
   const u=new URL(s.url);
   if(s.id!=='G'+String(i+1).padStart(2,'0')||u.href!==s.url||canonicalPublicUrl(s.url)!==s.url||u.protocol!=='https:'||!HOSTS.has(u.hostname)||u.username||u.password||u.hash||u.port||u.search||blocked.has(s.url)||
-   !['html','pdf'].includes(s.format)||s.format==='pdf'!==u.pathname.toLowerCase().endsWith('.pdf')||s.sharedOriginalRetainedAtPreflight!==false||
+   !['html','pdf'].includes(s.format)||(s.format==='pdf')!==u.pathname.toLowerCase().endsWith('.pdf')||s.sharedOriginalRetainedAtPreflight!==false||
    !Number.isSafeInteger(s.priorMetadataCount)||s.priorMetadataCount<0||!Array.isArray(s.reviewRefs)||s.reviewRefs.length<1||s.reviewRefs.length>4||new Set(s.reviewRefs).size!==s.reviewRefs.length||
    s.reviewRefs.some(x=>!refPattern.test(x))||!Array.isArray(s.contextAnchors)||s.contextAnchors.length>4||s.contextAnchors.some(a=>typeof a!=='string'||a.length<2||a.length>120))throw Error('GAMBLING_ORIGINAL_TARGET');
   const pinned=s.expectedBodySha256!==undefined||s.expectedBodyBytes!==undefined;
@@ -93,4 +95,51 @@ export async function fetchGamblingOriginal(target:Target,approved:readonly Targ
  if(target.format==='pdf'&&(type.split(';')[0].trim().toLowerCase()!=='application/pdf'||raw.subarray(0,5).toString('ascii')!=='%PDF-'))throw Error('GAMBLING_ORIGINAL_MIME');
  const text=target.format==='pdf'&&!target.expectedBodySha256?extractPdfText(raw):undefined;
  return {raw,observedAt,proof:verifyGamblingOriginal(target,raw,type,text)};
+}
+
+// Call only inside the existing restricted role-switch transaction, after
+// current-main/marker/CI gates and fresh coordination. Never a standalone job.
+type Captured={target:Target;data:Awaited<ReturnType<typeof fetchGamblingOriginal>>};
+type Failure={sourceUrl:string;state:string};
+const otherReceiptTypes=[PRESEASON_RECEIPT_TYPE,GAMBLING_ORIGINAL_TYPE,'application/vnd.votepredict.2027-preseason-house-original-review+json'];
+export async function archiveGamblingOriginalBatch(client:Pick<PoolClient,'query'>,targets:readonly Target[],captured:Captured[],failures:Failure[],budget:PreseasonBudget,day:string,runId:string){
+ if(targets.length!==PRESEASON_LIMITS.sources||new Set(targets.map(x=>x.url)).size!==targets.length||captured.length+failures.length!==targets.length||
+  new Set([...captured.map(x=>x.target.url),...failures.map(x=>x.sourceUrl)]).size!==targets.length||
+  captured.some(x=>!targets.some(t=>isDeepStrictEqual(t,x.target)))||failures.some(x=>!targets.some(t=>t.url===x.sourceUrl)||!/^GAMBLING_ORIGINAL_[A-Z_]+$|^SOURCE_UNAVAILABLE_OR_UNVERIFIED$|^TIMEOUT$/.test(x.state))||
+  !/^\d{1,20}:1$/.test(runId)||!/^2026-12-\d{2}$/.test(day)||day<'2026-12-05'||budget.requests>PRESEASON_LIMITS.sources||budget.bytes>PRESEASON_LIMITS.maxBytes)throw Error('GAMBLING_ORIGINAL_BATCH_SCOPE');
+ const dayNow=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ if(dayNow!==day)throw Error('GAMBLING_ORIGINAL_DAY');
+ // Every capture must still bind the observed raw bytes. Context review is
+ // deliberately not a verified choice or a policy admission.
+ for(const {target,data} of captured){
+  if(data.proof.bodySha256!==digest(data.raw)||data.proof.bodyBytes!==data.raw.length||data.raw.length<1||data.raw.length>PRESEASON_LIMITS.maxPageBytes||
+    data.proof.originalType!==(target.format==='pdf'?'application/pdf':'application/octet-stream')||
+    (target.format==='pdf'&&(data.raw.length<300||data.raw.subarray(0,5).toString('ascii')!=='%PDF-'))||
+    data.proof.contextOnly!==true||data.proof.semanticReviewRequired!==true||data.proof.priorExactHashMatched!==!!target.expectedBodySha256||
+    (target.expectedBodySha256&&(data.proof.bodySha256!==target.expectedBodySha256||data.proof.bodyBytes!==target.expectedBodyBytes))||
+    !Number.isFinite(Date.parse(data.observedAt))||Math.abs(Date.now()-Date.parse(data.observedAt))>300000)throw Error('GAMBLING_ORIGINAL_CAPTURE_BINDING');
+ }
+ const starts=(await client.query<{count:number}>("SELECT count(*)::int AS count FROM evidence_content_blobs WHERE media_type=$1 AND accepted_at>=($2::date::timestamp AT TIME ZONE 'America/Chicago') AND accepted_at<(($2::date+1)::timestamp AT TIME ZONE 'America/Chicago') AND convert_from(body,'UTF8')::jsonb->>'state'='started'",[PRESEASON_EVENT_TYPE,day])).rows[0]?.count;
+ if(starts!==0)throw Error('One preseason archive batch per day');
+ const prior=(await client.query<{url:string;verified:boolean}>("SELECT j.value->>'sourceUrl' AS url, EXISTS(SELECT 1 FROM evidence_content_blobs b WHERE b.sha256=j.value->>'bodySha256' AND encode(sha256(b.body),'hex')=b.sha256 AND octet_length(b.body)::text=j.value->>'bodyBytes') AS verified FROM (SELECT sha256,convert_from(body,'UTF8')::jsonb AS value FROM evidence_content_blobs WHERE media_type=ANY($1::text[])) j WHERE j.value->>'sourceUrl'=ANY($2::text[]) LIMIT 1001",[otherReceiptTypes,targets.map(t=>t.url)])).rows;
+ if(prior.length>1000||prior.some(r=>!r.verified))throw Error('GAMBLING_ORIGINAL_PRIOR_INVENTORY');
+ const existing=new Set(prior.map(r=>r.url));
+ const actionable=captured.filter(x=>!existing.has(x.target.url));
+ if(!actionable.length)throw Error('GAMBLING_ORIGINAL_NO_NEW_CAPTURE');
+ await storeBlob(client,Buffer.from(JSON.stringify({schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch:GAMBLING_ORIGINAL_BATCH,state:'started',auth:'existing-protected-neon-role-switch'})),PRESEASON_EVENT_TYPE,true);
+ const rows:Array<{sourceUrl:string;state:string;receiptSha256?:string;bodySha256?:string;bodyBytes?:number}>=[];
+ for(const {target,data} of captured){
+  if(existing.has(target.url)){rows.push({sourceUrl:target.url,state:'previously_archived'});continue;}
+  await storeBlob(client,data.raw,data.proof.originalType,target.format==='pdf');
+  const receipt={schemaVersion:'2027-preseason-gambling-original-review-v1',ownerIssue:1696,session:'2027-2028',rosterSha256:ROSTER_SHA,runId,batch:GAMBLING_ORIGINAL_BATCH,sourceId:target.id,sourceUrl:target.url,reviewRefs:target.reviewRefs,observedAt:data.observedAt,bodySha256:data.proof.bodySha256,bodyBytes:data.proof.bodyBytes,originalType:data.proof.originalType,priorExactHashMatched:data.proof.priorExactHashMatched,rawBodyRetained:true,contextOnly:true,semanticReviewRequired:true,namedVoteVerified:false,statementVerified:false,reviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
+  const receiptSha256=await storeBlob(client,Buffer.from(JSON.stringify(receipt)),GAMBLING_ORIGINAL_TYPE,true);
+  const accepted=(await client.query<{accepted_at:Date}>('SELECT accepted_at FROM evidence_content_blobs WHERE sha256=$1',[receiptSha256])).rows[0]?.accepted_at;
+  if(!accepted||Math.abs(accepted.getTime()-Date.parse(data.observedAt))>300000)throw Error('GAMBLING_ORIGINAL_ACCEPTANCE_CLOCK');
+  rows.push({sourceUrl:target.url,state:'archived_semantic_review_required',receiptSha256,bodySha256:data.proof.bodySha256,bodyBytes:data.proof.bodyBytes});
+ }
+ for(const failure of failures)rows.push(existing.has(failure.sourceUrl)?{sourceUrl:failure.sourceUrl,state:'previously_archived'}:failure);
+ const retained=rows.filter(r=>r.state==='archived_semantic_review_required').length,previouslyArchived=rows.filter(r=>r.state==='previously_archived').length;
+ const summary={batch:GAMBLING_ORIGINAL_BATCH,targets:targets.length,attempted:budget.requests,bytes:budget.bytes,rawBodiesRetained:retained,previouslyArchived,failed:rows.length-retained-previouslyArchived,newVotesInserted:0,newPolicyObservations:0,servingEvidenceCreated:0};
+ await storeBlob(client,Buffer.from(JSON.stringify({schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch:GAMBLING_ORIGINAL_BATCH,state:summary.failed?'partial_failure':'completed',summary})),PRESEASON_EVENT_TYPE,true);
+ return {rows,summary};
 }
