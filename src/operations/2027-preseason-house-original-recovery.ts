@@ -35,7 +35,7 @@ function validSource(d:HouseRecoveryDocument){
   const lrlId=v.lrlId??d.lrlId??'',term=targets[key]?.[lrlId];
   if(!term||v.sourceName!==term.name||(v.district??d.district)!==term.district||v.url!==d.url||!date(v.date)||v.date<term.from||v.date>term.to||
      !/^\d+$/.test(v.journalPage)||!v.eventKey.startsWith(key+':'+bill(id)+':'+v.date+':'+v.journalPage+':')||!/^\d+$/.test(v.eventKey.split(':').at(-1)??'')||
-     !v.motion||v.motion.length>2000||!['passage','amendment','motion','procedural','other'].includes(v.voteKind)||!['yea','nay'].includes(v.choice)||
+     !v.motion||v.motion.length>32768||!['passage','amendment','motion','procedural','other'].includes(v.voteKind)||!['yea','nay'].includes(v.choice)||
      !count(v.yeas)||!count(v.nays)||v.yeas+v.nays>134||(v.choice==='yea'?v.yeas:v.nays)===0||
      (d.receiptSha!==undefined?(!SHA.test(v.reviewSha??'')||v.reviewHashVerified!==true||v.batch!==d.batch||v.session!==d.session):v.oldBodySha!==d.oldBodySha))throw Error('HOUSE_ORIGINAL_VOTE_SCOPE');
   const k=lrlId+':'+v.eventKey;if(seen.has(k))throw Error('HOUSE_ORIGINAL_DUPLICATE_VOTE');seen.add(k);
@@ -107,6 +107,7 @@ export async function fetchHouseOriginal(d:HouseRecoveryDocument,budget:Preseaso
 }
 export async function retainHouseOriginal(client:Pick<PoolClient,'query'>,d:HouseRecoveryDocument,raw:Buffer,observedAt:string,runId:string){
  const proof=verifyHouseOriginal(d,raw);
+ const {key}=validSource(d);
  if(!/^\d{1,20}:1$/.test(runId)||!Number.isFinite(Date.parse(observedAt))||Math.abs(Date.now()-Date.parse(observedAt))>300000)throw Error('HOUSE_ORIGINAL_CLOCK');
  // Require exact still-retained prior receipt on older-pilot documents.
  if(d.receiptSha){
@@ -120,12 +121,14 @@ export async function retainHouseOriginal(client:Pick<PoolClient,'query'>,d:Hous
  const duplicate=(await client.query<{n:number}>("SELECT count(*)::int n FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'sourceUrl'=$2",[HOUSE_ORIGINAL_TYPE,d.url])).rows[0]?.n;
  if(duplicate!==0)throw Error('HOUSE_ORIGINAL_ALREADY_REVIEWED');
  await storeBlob(client,raw,'application/octet-stream');
- const receipt={schemaVersion:'2027-preseason-house-original-review-v1',ownerIssue:1697,rosterSha256:ROSTER_SHA,session:d.session,sourceUrl:d.url,priorBodySha256:d.oldBodySha,priorDocumentReceiptSha256:d.receiptSha??null,observedAt,runId,bodySha256:proof.originalSha,bodyBytes:proof.bodyBytes,exactByteMatch:proof.exactByteMatch,verifiedChoices:d.votes.map(v=>({lrlId:v.lrlId??d.lrlId,eventKey:v.eventKey,choice:v.choice,priorReviewSha256:v.reviewSha??null})),rawBodyRetained:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,availableBeforeObservationProved:false};
+ const receipt={schemaVersion:'2027-preseason-house-original-review-v1',ownerIssue:1697,rosterSha256:ROSTER_SHA,session:d.session,sourceUrl:d.url,priorBodySha256:d.oldBodySha,priorDocumentReceiptSha256:d.receiptSha??null,observedAt,runId,bodySha256:proof.originalSha,bodyBytes:proof.bodyBytes,exactByteMatch:proof.exactByteMatch,verifiedChoices:d.votes.map(v=>({lrlId:v.lrlId??d.lrlId,eventKey:v.eventKey,choice:v.choice,occurredOn:v.date,journalPage:v.journalPage,yeas:v.yeas,nays:v.nays,storedMotionSha256:digest(v.motion),historicalDistrict:targets[key][v.lrlId??d.lrlId??''].district,historicalOffice:'Minnesota House',historicalParty:(v.lrlId??d.lrlId)==='15496'?'R':'DFL',priorReviewSha256:v.reviewSha??null})),rawBodyRetained:true,storedMotionParityOnly:true,exactMotionTextVerified:false,motionReviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,availableBeforeObservationProved:false};
  const receiptSha=await storeBlob(client,Buffer.from(JSON.stringify(receipt)),HOUSE_ORIGINAL_TYPE,true);
  return {receiptSha,...proof};
 }
 export async function archiveGovernmentHouseBatch(client:Pick<PoolClient,'query'>,batch:Batch,targets:HouseRecoveryDocument[],day:string,runId:string,captured:Array<{target:HouseRecoveryDocument;data:Awaited<ReturnType<typeof fetchHouseOriginal>>}>,failures:Array<{sourceUrl:string;state:string}>,budget:PreseasonBudget){
  if(targets.length<1||targets.length>PRESEASON_LIMITS.sources||captured.length+failures.length!==targets.length||new Set([...captured.map(x=>x.target.url),...failures.map(x=>x.sourceUrl)]).size!==targets.length)throw Error('HOUSE_ORIGINAL_BATCH_SCOPE');
+ const expected=new Set(targets.map(t=>t.url));
+ if(expected.size!==targets.length||captured.some(x=>!expected.has(x.target.url)||!targets.some(t=>t===x.target))||failures.some(x=>!expected.has(x.sourceUrl)))throw Error('HOUSE_ORIGINAL_BATCH_MEMBERSHIP');
  const starts=(await client.query<{count:number}>("SELECT count(*)::int AS count FROM evidence_content_blobs WHERE media_type=$1 AND accepted_at>=($2::date::timestamp AT TIME ZONE 'America/Chicago') AND accepted_at<(($2::date+1)::timestamp AT TIME ZONE 'America/Chicago') AND convert_from(body,'UTF8')::jsonb->>'state'='started'",[PRESEASON_EVENT_TYPE,day])).rows[0]?.count;
  if(starts!==0)throw Error('One preseason archive batch per day');
  const prior=(await client.query<{url:string}>("SELECT DISTINCT convert_from(body,'UTF8')::jsonb->>'sourceUrl' AS url FROM evidence_content_blobs WHERE media_type=$1 LIMIT 1001",[HOUSE_ORIGINAL_TYPE])).rows;
