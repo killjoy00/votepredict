@@ -2,7 +2,7 @@
 
 ## Current work queue
 
-Use the [master plan](docs/MASTER_PLAN.md) to pick and scope VotePredict work. The dashboard release and the forecast-to-official-outcome rehearsal are the active priorities. Earlier plans, research notes and source receipts record their own dated scope. Keep a deferred item out of the active queue until its reopening condition is met.
+Use the [master plan](docs/MASTER_PLAN.md) to pick and scope VotePredict work. Complete the 2026 pre-general campaign-finance coverage gate in #1693 before forecast rehearsal, modeling or prospective forecast work. The dashboard verification and time-sensitive official election/roster checks may proceed independently. Reuse existing bounded, protected source acquisition and exact-original verification; never count a failed search as an exception. Earlier plans, research notes and source receipts record their own dated scope. Keep a deferred item out of the active queue until its reopening condition is met.
 
 ## End-to-end completion without owner bottlenecks
 
