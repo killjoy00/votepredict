@@ -14,6 +14,10 @@ const audit = JSON.parse(readFileSync(
     proposalSpecificSponsorshipReview: Array<{ ref: string; status: string }>;
     publicSearchReview?: { statements?: Array<{ sourceProof?: { bodySha256?: string } }> };
   }>;
+  newPublisherRollReviews: {
+    reviews: Array<{ id: string; bill: string; session: string; amendment: string; motion: string; passed: boolean; sourceUrl: string; amendmentUrl: string; baseUrl: string; originalRetentionVerified: boolean; productionAdmissionVerified: boolean; servingEligible: boolean; modelWeight: number; oralAmendment?: string[]; choices: Array<{ lrlId: string; historicalName: string; historicalDistrict: string; historicalParty: string; projectedRosterMember: boolean; choice: string; classification: string }> }>;
+    summary: { rolls: number; publishedEntries: number; namedYeaNay: number; projectedNamedYeaNay: number; projectedMembersWithNamedChoices: number; unionIncludingPendingNewRolls: number };
+  };
   sourceEvents: Array<{ id: string; is_passage: boolean; vote_kind: string; amendment_ref?: string; proposalReview?: { amendmentUrl?: string; verification?: string } }>;
   sponsorshipSourceReviews: Array<{ id: string; session: string; identifier: string; originalBodyRetentionVerified: boolean }>;
   sponsorshipReviewSummary: { billStatusPagesReviewed: number; all: { memberBillPairs: number; withSponsorship: number } };
@@ -80,4 +84,50 @@ test("gambling audit evidence coverage is a union rather than a sum of evidence 
     withAnyOfTheseThree: members.filter(m => roll(m) || authorship(m) || statement(m)).length,
     withVerifiedOriginalStatementAwaitingAdmission: members.filter(m => m.publicSearchReview?.statements?.some(s => s.sourceProof?.bodySha256)).length,
   });
+});
+
+test("new publisher amendment reviews stay separate from retained canonical votes and procedural referrals", () => {
+  const { reviews, summary } = audit.newPublisherRollReviews;
+  const roster = new Set(audit.members.map(m => m.lrlId));
+  const expected = { A21: [8, 4, 1, true], A28: [9, 10, 2, false], A31: [9, 11, 1, false], A33: [8, 9, 4, false] } as const;
+  assert.equal(reviews.length, 4);
+  assert.equal(new Set(reviews.map(r => r.id)).size, reviews.length);
+  let published = 0, named = 0, projectedNamed = 0;
+  const projectedMembers = new Set<string>();
+  for (const r of reviews) {
+    assert.equal(r.bill, "HF2000");
+    assert.equal(r.session, "2023-2024");
+    assert.equal(r.originalRetentionVerified, false);
+    assert.equal(r.productionAdmissionVerified, false);
+    assert.equal(r.servingEligible, false);
+    assert.equal(r.modelWeight, 0);
+    assert.ok(r.sourceUrl.startsWith("https://www.house.mn.gov/"));
+    assert.ok(r.amendmentUrl.startsWith("https://www.house.mn.gov/comm/docs/"));
+    assert.ok(r.baseUrl.startsWith("https://www.revisor.mn.gov/"));
+    assert.equal(r.motion, "Adopt " + r.amendment + (r.amendment === "A33" ? " as orally amended" : ""));
+    if (r.amendment === "A33") assert.equal(r.oralAmendment?.length, 2);
+    assert.equal(new Set(r.choices.map(c => c.lrlId)).size, r.choices.length);
+    assert.deepEqual([r.choices.filter(c => c.choice === "yea").length, r.choices.filter(c => c.choice === "nay").length, r.choices.filter(c => c.choice === "excused").length, r.passed], expected[r.amendment as keyof typeof expected]);
+    for (const c of r.choices) {
+      assert.equal(c.projectedRosterMember, roster.has(c.lrlId));
+      assert.ok(c.historicalName && c.historicalDistrict && c.historicalParty);
+      assert.ok(["yea", "nay", "excused"].includes(c.choice));
+      assert.equal(c.classification, c.choice === "yea" ? "supportive" : c.choice === "nay" ? "opposed" : "unknown");
+      published++;
+      if (c.choice !== "excused") {
+        named++;
+        if (c.projectedRosterMember) {
+          projectedNamed++;
+          projectedMembers.add(c.lrlId);
+        }
+      }
+    }
+  }
+  assert.equal(summary.rolls, reviews.length);
+  assert.equal(summary.publishedEntries, published);
+  assert.equal(summary.namedYeaNay, named);
+  assert.equal(summary.projectedNamedYeaNay, projectedNamed);
+  assert.equal(summary.projectedMembersWithNamedChoices, projectedMembers.size);
+  const previouslyCovered = audit.members.filter(m => m.proposalSpecificHistoricalRollReview?.length || m.proposalSpecificSponsorshipReview.length || m.publicSearchReview?.statements?.length).map(m => m.lrlId);
+  assert.equal(summary.unionIncludingPendingNewRolls, new Set([...previouslyCovered, ...projectedMembers]).size);
 });
