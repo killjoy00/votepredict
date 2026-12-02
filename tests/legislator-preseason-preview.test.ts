@@ -116,3 +116,16 @@ test('Chicago review date is not falsely earlier than a same-evening UTC archive
   assert.equal(reviewPreviewArchive(member,[fixture]).policies.length,1);
   assert.equal(reviewPreviewArchive(member,[{...fixture,value:{...corrected,reviewedOn:'2026-11-25'}}]).policies.length,0);
 });
+
+test('exact education PDF review displays candidate text only for pinned member, source, question and run',()=>{
+ const m=previewRoster().find(p=>p.lrlId==='15679')!;
+ const source='https://www.edmnvotes.org/wp-content/uploads/2026/07/41A-Cole-Birkeland.pdf';
+ const identity={...base,lrlId:m.lrlId,seat:m.seat,memberName:m.name};
+ const edReceipt={...receipt,...identity,sourceUrl:source,sourceKind:'published_education_questionnaire_pdf',publisher:'Education Minnesota',runId:'46446775696:1'};
+ const v={...supplement,...identity,batch:'2026-12-02-incoming-education-closeout',sourceUrl:source,sourceKind:edReceipt.sourceKind,publisher:edReceipt.publisher,sourceRunId:edReceipt.runId,sourceClaimedDate:null,sourceScreeningYear:2026,reviewMethod:'manual_visual_review_exact_pdf_page_instructions_and_embedded_glyphs',reviewedOn:'2026-12-02',statements:[{...statement,pageNumber:6,questionNumber:10,sourceLocator:'Page 6, Q10 candidate-written answer',exactQuote:'Exact candidate answer.'}]};
+ const valid=row(v,{receipt_value:edReceipt});
+ assert.equal(reviewPreviewArchive(m,[valid]).policies[0].exactQuote,'Exact candidate answer.');
+ assert.equal(reviewPreviewArchive(m,[valid]).policies[0].sourceKind,'published_candidate_questionnaire');
+ for(const bad of [row({...v,reviewMethod:'unreviewed'},{receipt_value:edReceipt}),row({...v,sourceRunId:'1:1'},{receipt_value:edReceipt}),row({...v,statements:[{...v.statements[0],pageNumber:2}]},{receipt_value:edReceipt}),row(v,{receipt_value:{...edReceipt,identityNameMentioned:false}}),row(v,{receipt_value:edReceipt,original_present:false})])assert.equal(reviewPreviewArchive(m,[bad]).policies.length,0);
+ assert.equal(reviewPreviewArchive(m,[valid,{...valid,sha256:'f'.repeat(64)}]).policies.length,0);
+});

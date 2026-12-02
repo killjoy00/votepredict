@@ -4,10 +4,10 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {Pool,type PoolClient} from 'pg';
-import {financeRoster,parseFinanceRegistry,currentFinanceReference,selectFinancePilot,reviewFinanceSummary,FINANCE_LIMITS,FINANCE_ROSTER_SHA,FINANCE_RECEIPT_TYPE,FINANCE_EVENT_TYPE,FINANCE_MARKER,FINANCE_EXPANSION_MARKER,financeCollectionHistory} from '../src/evidence/2027-current-cfb-finance.js';
+import {financeRoster,parseFinanceRegistry,currentFinanceReference,selectFinancePilot,reviewFinanceSummary,FINANCE_LIMITS,FINANCE_ROSTER_SHA,FINANCE_RECEIPT_TYPE,FINANCE_EVENT_TYPE,FINANCE_MARKER,FINANCE_EXPANSION_MARKER,FINANCE_HEADER_RETRY_MARKER,FINANCE_HEADER_RETRY_IDS,financeHeaderRetryTarget,financeHeaderRetryReference,financeHeaderRetryOriginal,financeHeaderRetryReceipt,financeCollectionHistory} from '../src/evidence/2027-current-cfb-finance.js';
 import {cfbReportViewerUrl} from '../src/evidence/cfb-current-report-acquisition.js';
 import {cfbCandidateReportsTabForm,parseCfbCandidateReportsTabResponse} from '../src/evidence/cfb-candidate-report-history.js';
-import {selectCurrentFinanceReference,financeIdentityGapDiagnostics,matchFinanceRosterWithReviewedAliases,verifyReviewedAliasReportHeader,type FinanceAliasProof,type FinanceMember,type FinanceRegistration} from '../src/evidence/2027-current-cfb-finance.js';
+import {selectCurrentFinanceReference,financeIdentityGapDiagnostics,matchFinanceRosterWithReturningReview,verifyReviewedAliasReportHeader,verifyReviewedReturningReportHeader,verifyReviewedReturningReference,type FinanceIdentityReview,type FinanceMember,type FinanceRegistration} from '../src/evidence/2027-current-cfb-finance.js';
 import type {CfbReportViewerReference} from '../src/evidence/cfb-report-pdf-proof.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {assertArchiveConnection,withRestrictedArchiveTransaction,ARCHIVE_OWNER,ARCHIVE_ROLE,ARCHIVE_PROJECT} from '../src/operations/2027-preseason-existing-neon-archive.js';
@@ -67,6 +67,8 @@ async function main(){
   const env=process.env,event=JSON.parse(readFileSync(env.GITHUB_EVENT_PATH!,'utf8')) as {repository?:{full_name?:string;default_branch?:string};head_commit?:{id?:string;message?:string};after?:string;forced?:boolean;deleted?:boolean;pull_request?:{head?:{repo?:{full_name?:string}}}};
   if(env.VERCEL||env.GITHUB_REPOSITORY!=='killjoy00/votepredict'||event.repository?.full_name!==env.GITHUB_REPOSITORY||event.repository.default_branch!=='main'||env.GITHUB_RUN_ATTEMPT!=='1'||!/^\d{1,20}$/.test(env.GITHUB_RUN_ID??''))throw Error('Finance runner scope rejected');
   const markedPilot=!!event.head_commit?.message?.includes(FINANCE_MARKER),markedExpansion=!!event.head_commit?.message?.includes(FINANCE_EXPANSION_MARKER);
+  const markedHeaderRetry=!!event.head_commit?.message?.includes(FINANCE_HEADER_RETRY_MARKER);
+  if(markedHeaderRetry&&(!markedExpansion||mode!=='--archive'))throw Error('finance_header_retry_approval_gate');
   const day=chicagoDay();
   if(mode==='--probe'){
     if(env.GITHUB_EVENT_NAME!=='pull_request'||env.GITHUB_HEAD_REF!=='feat/2027-current-cfb-finance-pilot'||event.pull_request?.head?.repo?.full_name!==env.GITHUB_REPOSITORY)throw Error('Finance PR scope rejected');
@@ -84,10 +86,17 @@ async function main(){
       history=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>readHistory(client,day));
     }finally{await db.end();}
     if(history.days.has(day))throw Error('finance_daily_cap_reached');
+    if(markedExpansion&&!history.returningDiagnosticVerified)throw Error('finance_returning_review_prior_event_hold');
     if(markedExpansion?history.committedBatches<1||history.archived.size<24:history.committedBatches!==0)throw Error('finance_batch_precondition');
     console.log('CFB_FINANCE_ARCHIVE_PREFLIGHT '+JSON.stringify({day,committedBatches:history.committedBatches,archived:history.archived.size,held:history.attempted.size-history.archived.size,fingerprint:history.fingerprint}));
   }
-  const prior=history?.attempted??new Set<string>();
+  const retryIds=new Set<string>();
+  if(markedHeaderRetry){
+    if(!history?.aliasDiagnosticVerified||history.headerRetryEligible.size!==FINANCE_HEADER_RETRY_IDS.length||FINANCE_HEADER_RETRY_IDS.some(id=>!history!.headerRetryEligible.has(id)))throw Error('finance_header_retry_precondition');
+    for(const id of FINANCE_HEADER_RETRY_IDS)retryIds.add(id);
+  }
+  const prior=new Set(history?.attempted??[]);
+  for(const id of retryIds)prior.delete(id);
   stage='official_app';
   const app=await bounded(APP,FINANCE_LIMITS.maxGridBytes);
   const headers=app.headers as Headers&{getSetCookie?:()=>string[]};
@@ -99,15 +108,20 @@ async function main(){
   }
   stage='registry_grid';const registry=await load('all-registered-candidates');
   stage='report_grid';const reports=await load('candidate-reports');
-  stage='registry_identity_join';const parsed=parseFinanceRegistry(registry.json),crosswalk=matchFinanceRosterWithReviewedAliases(members,parsed.rows,mode==='--archive'&&markedExpansion&&history?.aliasDiagnosticVerified===true);
+  stage='registry_identity_join';const parsed=parseFinanceRegistry(registry.json),crosswalk=matchFinanceRosterWithReturningReview(members,parsed.rows,mode==='--archive'&&markedExpansion&&history?.aliasDiagnosticVerified===true,mode==='--archive'&&markedExpansion&&history?.returningDiagnosticVerified===true);
   const identityGapDiagnostics=financeIdentityGapDiagnostics(members,parsed.rows);
   const safeGrid=(v:unknown)=>{const o=v&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:{};return {hasCols:Array.isArray(o.cols),columnCount:Array.isArray(o.cols)?o.cols.length:0,hasData:!!o.data&&typeof o.data==='object',hasTabcontent:typeof o.tabcontent==='string',hasError:Object.hasOwn(o,'error'),hasMessage:Object.hasOwn(o,'message')};};
   console.log('CFB_FINANCE_GRID_SHAPE '+JSON.stringify({registryRows:parsed.rawRows,registryMalformed:parsed.malformedLegislativeRows,matched:crosswalk.matches.length,reportGrid:safeGrid(reports.json)}));
   stage='report_reference_selection';
-  type Target={member:FinanceMember;registration:FinanceRegistration;identityReview?:FinanceAliasProof;reference:CfbReportViewerReference;reportReferenceReceipt:Record<string,unknown>};
+  type Target={member:FinanceMember;registration:FinanceRegistration;identityReview?:FinanceIdentityReview;reference:CfbReportViewerReference;reportReferenceReceipt:Record<string,unknown>};
   const referenceGaps:Array<{lrlId:string;seat:string;cohort:FinanceMember['cohort'];registrationNumber:string;reason:string}>=[];
   let gridUsable=false;let usedCandidateTabs=false;
   const candidates:Target[]=[];
+  for(const id of retryIds){
+    const target=financeHeaderRetryTarget(id)!;
+    const match=crosswalk.matches.find(x=>x.member.lrlId===id);
+    if(!match||match.member.cohort!=='incoming'||match.member.seat!==target.seat||match.registration.registrationNumber!==target.registrationNumber||match.identityReview?.registryNameKey!==target.registryNameKey)throw Error('finance_header_retry_registry_hold');
+  }
   const unattempted=crosswalk.matches.filter(x=>!prior.has(x.member.lrlId));
   if(!unattempted.length)throw Error('finance_no_unattempted_exact_matches');
   try{
@@ -143,8 +157,13 @@ async function main(){
     }
     selected=candidates;
   }
+  selected=selected.filter(x=>{
+    if(x.identityReview?.kind!=='reviewed_returning_registry_alias'||verifyReviewedReturningReference(x.member,x.identityReview,x.reference))return true;
+    referenceGaps.push({lrlId:x.member.lrlId,seat:x.member.seat,cohort:x.member.cohort,registrationNumber:x.registration.registrationNumber,reason:'finance_reviewed_returning_reference_changed'});return false;
+  });
   const counts=(arr:readonly {cohort:string}[])=>({incoming:arr.filter(x=>x.cohort==='incoming').length,returning:arr.filter(x=>x.cohort==='returning').length});
-  const inventory={rosterSha256:FINANCE_ROSTER_SHA,priorHistoryFingerprint:history?.fingerprint??null,previouslyArchived:history?.archived.size??0,previouslyHeld:history?history.attempted.size-history.archived.size:0,registry:registry.receipt,currentReportList:reports.receipt,referenceDiscovery:usedCandidateTabs?'candidate_report_tabs':'current_grid',registryColumns:parsed.columns,rawRegistryRows:parsed.rawRows,malformedLegislativeRows:parsed.malformedLegislativeRows,matched:counts(crosswalk.matches.map(x=>x.member)),currentPreGeneral:counts(candidates.map(x=>x.member)),selected:counts(selected.map(x=>x.member)),crosswalk:crosswalk.matches.map(x=>({lrlId:x.member.lrlId,seat:x.member.seat,cohort:x.member.cohort,registrationNumber:x.registration.registrationNumber,registeredOn:x.registration.registeredOn,terminatedOn:x.registration.terminatedOn,currentReportReference:candidates.find(c=>c.member.lrlId===x.member.lrlId)?.reference??null,...(x.identityReview?{identityReview:x.identityReview}:{})})),reviewedAliasMatches:crosswalk.matches.filter(x=>!!x.identityReview).length,gaps:crosswalk.gaps,referenceGaps,identityGapDiagnostics};
+  if([...retryIds].some(id=>!selected.some(x=>x.member.lrlId===id&&!!x.identityReview&&financeHeaderRetryReference(id,x.reference))))throw Error('finance_header_retry_reference_hold');
+  const inventory={...(retryIds.size?{reviewedHeaderRetryIds:[...retryIds]}:{}),rosterSha256:FINANCE_ROSTER_SHA,priorHistoryFingerprint:history?.fingerprint??null,previouslyArchived:history?.archived.size??0,previouslyHeld:history?history.attempted.size-history.archived.size:0,registry:registry.receipt,currentReportList:reports.receipt,referenceDiscovery:usedCandidateTabs?'candidate_report_tabs':'current_grid',registryColumns:parsed.columns,rawRegistryRows:parsed.rawRows,malformedLegislativeRows:parsed.malformedLegislativeRows,matched:counts(crosswalk.matches.map(x=>x.member)),currentPreGeneral:counts(candidates.map(x=>x.member)),selected:counts(selected.map(x=>x.member)),crosswalk:crosswalk.matches.map(x=>({lrlId:x.member.lrlId,seat:x.member.seat,cohort:x.member.cohort,registrationNumber:x.registration.registrationNumber,registeredOn:x.registration.registeredOn,terminatedOn:x.registration.terminatedOn,currentReportReference:candidates.find(c=>c.member.lrlId===x.member.lrlId)?.reference??null,...(x.identityReview?{identityReview:x.identityReview}:{})})),reviewedAliasMatches:crosswalk.matches.filter(x=>!!x.identityReview).length,gaps:crosswalk.gaps,referenceGaps,identityGapDiagnostics};
   console.log('CFB_FINANCE_REGISTRY '+JSON.stringify({rosterSha256:inventory.rosterSha256,registry:inventory.registry,rawRegistryRows:inventory.rawRegistryRows,malformedLegislativeRows:inventory.malformedLegislativeRows,matched:inventory.matched,crosswalk:inventory.crosswalk,gaps:inventory.gaps,identityGapDiagnostics:inventory.identityGapDiagnostics}));
   console.log('CFB_FINANCE_REFERENCE_SELECTION '+JSON.stringify({method:inventory.referenceDiscovery,selected:inventory.selected,referenceGaps}));
   if(!selected.length&&!(mode==='--archive'&&markedExpansion&&referenceGaps.length))throw Error('finance_no_verified_candidates');
@@ -163,11 +182,16 @@ async function main(){
       const summary=reviewFinanceSummary(text,reference,d.receipt.observedAt);
       if(identityReview){
         const header=execFileSync('pdftotext',['-f','1','-l','1','-layout',file,'-'],{encoding:'utf8',timeout:5000,maxBuffer:200000,stdio:['ignore','pipe','ignore']});
-        if(!verifyReviewedAliasReportHeader(header,member,identityReview))throw Error('finance_reviewed_alias_report_header_hold');
+        const verified=identityReview.kind==='reviewed_returning_registry_alias'?verifyReviewedReturningReportHeader(header,member,identityReview):verifyReviewedAliasReportHeader(header,member,identityReview);
+        if(!verified)throw Error('finance_reviewed_alias_report_header_hold');
+        if(retryIds.has(member.lrlId)&&(!financeHeaderRetryOriginal(member.lrlId,header,d.receipt,summary.boardReceivedOn)||summary.totalReceiptsCents===null))throw Error('finance_header_retry_original_changed');
       }
-      successes.push({raw:d.raw,record:{schemaVersion:'2027-preseason-finance-report-review-v1',session:'2027-2028',rosterSha256:FINANCE_ROSTER_SHA,rosterStatus:'projected_not_activation_verified',runId:env.GITHUB_RUN_ID+':1',...common,...(identityReview?{identityReview:{...identityReview,originalReportHeaderIdentityVerified:true}}:{}),sourceReceipt:d.receipt,summary,registryReceipt:registry.receipt,reportListReceipt:reportReferenceReceipt,availableBeforeObservationProved:false,rawBodyRetained:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,reviewRequired:true}});
+      successes.push({raw:d.raw,record:{schemaVersion:'2027-preseason-finance-report-review-v1',session:'2027-2028',rosterSha256:FINANCE_ROSTER_SHA,rosterStatus:'projected_not_activation_verified',runId:env.GITHUB_RUN_ID+':1',...common,...(retryIds.has(member.lrlId)?{headerRetry:financeHeaderRetryReceipt(member.lrlId)}:{}),...(identityReview?{identityReview:{...identityReview,originalReportHeaderIdentityVerified:true}}:{}),sourceReceipt:d.receipt,summary,registryReceipt:registry.receipt,reportListReceipt:reportReferenceReceipt,availableBeforeObservationProved:false,rawBodyRetained:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,reviewRequired:true}});
     }catch(e){failures.push({...common,reason:reason(e)});}finally{if(dir)rmSync(dir,{recursive:true,force:true});}
   }
+  // A changed or unavailable reviewed original leaves the old holds intact
+  // and aborts the entire transaction; no duplicate failed attempt is logged.
+  if([...retryIds].some(id=>!successes.some(x=>x.record.lrlId===id)))throw Error('finance_header_retry_held');
   const summary={mode,requests,bytes,selected:inventory.selected,verifiedReports:successes.length,verifiedReceiptTotals:successes.filter(x=>(x.record.summary as {totalReceiptsCents:number|null}).totalReceiptsCents!==null).length,verifiedDisbursementTotals:successes.filter(x=>(x.record.summary as {totalDisbursementsCents:number|null}).totalDisbursementsCents!==null).length,failures:failures.length,completeCoverageVerified:false,canonicalWrites:0,modelChanges:0};
   if(mode==='--archive'){
     if(!successes.length&&!(markedExpansion&&(failures.length||referenceGaps.length)))throw Error('finance_no_verified_official_reports');
@@ -178,7 +202,7 @@ async function main(){
         const current=await readHistory(client,day);
         if(current.days.has(day)||chicagoDay()!==day||current.fingerprint!==history!.fingerprint)throw Error('finance_archive_history_changed');
         const ids=[...successes.map(x=>String(x.record.lrlId)),...failures.map(x=>String(x.lrlId)),...referenceGaps.map(x=>x.lrlId)];
-        if(new Set(ids).size!==ids.length||ids.some(id=>current.attempted.has(id)))throw Error('finance_duplicate_attempt');
+        if(new Set(ids).size!==ids.length||ids.some(id=>current.attempted.has(id)&&!(retryIds.has(id)&&current.headerRetryEligible.has(id)&&successes.some(x=>x.record.lrlId===id))))throw Error('finance_duplicate_attempt');
         for(const x of successes){
           const receipt=x.record.sourceReceipt as {bodySha256:string;bodyBytes:number;observedAt:string};
           if(hash(x.raw)!==receipt.bodySha256||x.raw.length!==receipt.bodyBytes||Date.now()-Date.parse(receipt.observedAt)>300000)throw Error('Finance original acceptance window or hash mismatch');
@@ -186,6 +210,7 @@ async function main(){
           await storeBlob(client,Buffer.from(JSON.stringify({...x.record,rawBodyRetained:true})),FINANCE_RECEIPT_TYPE,true);
         }
         await storeBlob(client,Buffer.from(JSON.stringify({schemaVersion:'2027-preseason-finance-collection-v1',session:'2027-2028',day,runId:env.GITHUB_RUN_ID+':1',state:'committed',inventory,summary,failures,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0})),FINANCE_EVENT_TYPE,true);
+        if(retryIds.size){const validated=await readHistory(client,day);if([...retryIds].some(id=>!validated.archived.has(id)||validated.headerRetryEligible.has(id)))throw Error('finance_header_retry_commit_validation');}
       });
     }finally{await db.end();}
   }

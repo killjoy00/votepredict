@@ -1,5 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {Pool} from 'pg';
+import {educationPolicyManifest,bindEducationPolicy,educationCloseoutSelected,EDUCATION_CLOSEOUT_FILE} from '../src/operations/2027-preseason-education-policy-review.js';
+import type {BlobRow} from '../src/legislators/preseason-education-original.js';
 import {supplementManifest,bindSupplement,PRIOR_TYPES,SUPPLEMENT_TYPE,SUPPLEMENT_BATCH_C,selectedSupplementFile,supplementFiles,validateHomepageDispositions} from '../src/operations/2027-preseason-policy-supplement.js';
 import {PRESEASON_RECEIPT_TYPE,PRESEASON_EVENT_TYPE} from '../src/operations/2027-preseason-evidence-archive.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
@@ -11,7 +13,7 @@ const plan=(file:{filename:string;batch:string})=>{const result=supplementManife
 let stage='approval';
 async function main(){
  if(process.argv.length!==3)throw Error('supplement_mode');
- if(process.argv[2]==='--plan'){for(const file of supplementFiles()){const {m,observations}=plan(file);console.log(JSON.stringify({filename:file.filename,records:m.records.length,observations,newSourceDownloads:0}));}for(const filename of ['2027-pilot-2-homepage-dispositions-20261128.json','2027-pilot-3-homepage-dispositions-20261129.json']){const dispositions=validateHomepageDispositions(read(filename),rosterRaw,pilot);console.log(JSON.stringify({filename,repositoryOnlyDispositions:dispositions.records.length}));}return;}
+ if(process.argv[2]==='--plan'){const education=educationPolicyManifest(read(EDUCATION_CLOSEOUT_FILE));console.log(JSON.stringify({filename:EDUCATION_CLOSEOUT_FILE,records:education.records.length,observations:education.records.reduce((n,r)=>n+r.statements.length,0),newSourceDownloads:0}));for(const file of supplementFiles()){const {m,observations}=plan(file);console.log(JSON.stringify({filename:file.filename,records:m.records.length,observations,newSourceDownloads:0}));}for(const filename of ['2027-pilot-2-homepage-dispositions-20261128.json','2027-pilot-3-homepage-dispositions-20261129.json']){const dispositions=validateHomepageDispositions(read(filename),rosterRaw,pilot);console.log(JSON.stringify({filename,repositoryOnlyDispositions:dispositions.records.length}));}return;}
  if(process.argv[2]!=='--archive')throw Error('supplement_mode');
  const e=process.env,event=JSON.parse(readFileSync(e.GITHUB_EVENT_PATH!,'utf8'));
  if(e.VERCEL||e.GITHUB_REPOSITORY!=='killjoy00/votepredict'||event.repository?.full_name!==e.GITHUB_REPOSITORY||event.repository?.default_branch!=='main'||
@@ -19,7 +21,8 @@ async function main(){
  e.GITHUB_WORKFLOW_REF!=='killjoy00/votepredict/.github/workflows/2027-preseason-policy-supplement.yml@refs/heads/main'||
  e.POLICY_SUPPLEMENT_CI_VERIFIED!=='true'||e.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT||event.after!==e.GITHUB_SHA||event.head_commit?.id!==e.GITHUB_SHA||
  event.forced===true||event.deleted===true)throw Error('supplement_approval');
- const {m,observations}=plan(selectedSupplementFile(event.head_commit?.message??''));
+ const education=educationCloseoutSelected(event.head_commit?.message??'')?educationPolicyManifest(read(EDUCATION_CLOSEOUT_FILE)):null;
+ const legacy=education?null:plan(selectedSupplementFile(event.head_commit?.message??''));
  stage='exact_main';
  const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+e.GITHUB_TOKEN,Accept:'application/vnd.github+json'},redirect:'error',signal:AbortSignal.timeout(15000)});
  if(!current.ok||(await current.json()).object?.sha!==e.GITHUB_SHA)throw Error('supplement_main');
@@ -28,6 +31,22 @@ async function main(){
  const db=new Pool({host:target.host,port:target.port,database:target.database,user:target.role,password:target.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
  try{
   const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
+   if(education){
+    let written=0,added=0;
+    for(const r of education.records){
+      stage='education_exact_source_binding';
+      const receipts=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'lrlId'=$2 AND convert_from(body,'UTF8')::jsonb->>'sourceKind'='published_education_questionnaire_pdf' ORDER BY sha256 LIMIT 2",[PRESEASON_RECEIPT_TYPE,r.lrlId])).rows;
+      const events=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 ORDER BY sha256 LIMIT 3",[PRESEASON_EVENT_TYPE,r.sourceRunId])).rows;
+      const originals=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE sha256=$1 AND media_type='application/pdf' AND octet_length(body)=$2 LIMIT 2",[r.sourceBodySha256,r.sourceBodyBytes])).rows;
+      const prior=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=ANY($1::text[]) AND convert_from(body,'UTF8')::jsonb->>'lrlId'=$2 ORDER BY sha256 LIMIT 41",[PRIOR_TYPES,r.lrlId])).rows;
+      const record=await bindEducationPolicy(education,r,receipts,originals,events,prior);
+      stage='education_append';await storeBlob(client,Buffer.from(JSON.stringify(record)),SUPPLEMENT_TYPE,true);written++;added+=record.statements.length;
+    }
+    if(written!==2||added!==6)throw Error('education_review_count');
+    stage='commit';return {written,newExactObservations:added,newSourceDownloads:0,canonicalWrites:0,modelChanges:0};
+   }
+   if(!legacy)throw Error('supplement_selection');
+   const {m,observations}=legacy;
    stage='ledger';
    const isC=m.batch===SUPPLEMENT_BATCH_C;
    const events=(await client.query<{valid:boolean;summary:any;batch:string}>("SELECT encode(sha256(body),'hex')=sha256 AS valid,convert_from(body,'UTF8')::jsonb->'summary' AS summary,convert_from(body,'UTF8')::jsonb->>'batch' AS batch FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 AND convert_from(body,'UTF8')::jsonb->>'state'=$3 LIMIT 2",[PRESEASON_EVENT_TYPE,m.sourceRunId,isC?'partial_failure':'completed'])).rows;
