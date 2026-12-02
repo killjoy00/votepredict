@@ -83,7 +83,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-fund --no-audit
-      - run: command -v pdftotext
+      - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
       - run: node --import tsx scripts/probe-1693-returning-registration.mjs
   archive:
     needs: verify
