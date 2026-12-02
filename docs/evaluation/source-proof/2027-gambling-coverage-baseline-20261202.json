@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
   "tracker": 1696,
-  "scope": "Read-only stored-evidence census, not independently verified positions, not a new evidence store, not serving eligible",
+  "scope": "Read-only stored-evidence census and independently source-reviewed proposal references; all 51 incoming individually screened; not exhaustive evidence or serving eligible; audit receipt only, no parallel evidence store.",
   "rosterSource": "docs/evaluation/source-proof/2027-preseason-roster-20261126.json",
   "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
   "queryDefinition": {
@@ -617,7 +617,14 @@
       "amendment_ref": null,
       "leadTopics": [
         "racing"
-      ]
+      ],
+      "exactPaperReference": {
+        "actionKey": "8f198547973f24d0d79a6fb4318fa62faa13642168db37f98f4a91b1ee1ec7e7",
+        "sourcePayloadSha256": "191da3da772956c683ca5f1740f8cadaa6e9a9fa20ca09b244dbbc4a00f84d8c",
+        "originalSourceVerifiedByExistingPaper": true,
+        "completeAssembledBillText": false,
+        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
+      }
     },
     {
       "id": "V5",
@@ -771,6 +778,13 @@
         "versionUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/",
         "classification": "candidate proposal: specific historical horse racing prohibition",
         "individualRollVerified": false
+      },
+      "exactPaperReference": {
+        "actionKey": "2123b0bc37177a06c0b6706ac922e84105da190457e171d87e4fe44238719117",
+        "sourcePayloadSha256": "622849a01a8fe74e3c3383ac0307024812e9db8e85e6c14d1f18547417e7c21e",
+        "originalSourceVerifiedByExistingPaper": true,
+        "completeAssembledBillText": false,
+        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
       }
     },
     {
@@ -797,6 +811,13 @@
         "statusUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/",
         "classification": "motion to table; procedural evidence only",
         "individualRollVerified": false
+      },
+      "exactPaperReference": {
+        "actionKey": "ac9be5f4143602aa382e1168de45550f45f20db63576f2ee8e4c6214121f858d",
+        "sourcePayloadSha256": "622849a01a8fe74e3c3383ac0307024812e9db8e85e6c14d1f18547417e7c21e",
+        "originalSourceVerifiedByExistingPaper": true,
+        "completeAssembledBillText": false,
+        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
       }
     },
     {
@@ -862,7 +883,30 @@
       "leadTopics": [
         "sports",
         "tax_revenue_regulation"
-      ]
+      ],
+      "exactPaperReference": {
+        "actionKey": "232cb989a4799994a589a90f2052332c91cdf9c2aa43049dfee5daef74b59712",
+        "sourcePayloadSha256": "3edda2faac07d1ebcbc3d135485430e85e4ea55d4ba4a2efc28c60b789e8f154",
+        "originalSourceVerifiedByExistingPaper": true,
+        "completeAssembledBillText": false,
+        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
+      },
+      "proposalReview": {
+        "label": "Murphy motion: committee report for re-referral to Commerce and Consumer Protection",
+        "scope": "procedural only; not substantive sports wagering position",
+        "sourceUrl": "https://www.senate.mn/journals/2025-2026/20260323051.pdf",
+        "sourceLocator": "printed pp. 6891–6892",
+        "sourceRoll": {
+          "yea": 22,
+          "nay": 44,
+          "matched": 66,
+          "missing": 0,
+          "extra": 0
+        },
+        "verification": "official_published_roll_full_name_and_choice_reconciliation",
+        "directionRule": "Do not classify substantive policy direction.",
+        "archiveStatus": "no_new_original_archive_admission; existing exact paper where linked; exact assembled version not independently proven"
+      }
     },
     {
       "id": "V16",
@@ -885,10 +929,29 @@
         "online_emerging"
       ],
       "proposalReview": {
-        "verification": "official_bill_version_review_only",
+        "proposalId": "2026-SF4511-amended-passage",
+        "label": "Passage as amended: prediction-market restrictions and lawful-gambling license conviction disqualification",
+        "scope": "online/emerging gambling; compound proposal; not a clean standalone prediction-market policy vote",
         "versionUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/versions/3/",
-        "classification": "candidate proposal: prediction market restrictions plus lawful gambling license eligibility; not separate charitable gambling position",
-        "individualRollVerified": false
+        "sourceUrl": "https://www.mnsenate.gov/journals/2025-2026/20260430067.pdf",
+        "sourceLocator": "printed pp. 9310–9311",
+        "sourceRoll": {
+          "yea": 56,
+          "nay": 10,
+          "matched": 66,
+          "missing": 0,
+          "extra": 0
+        },
+        "verification": "official_published_roll_full_name_and_choice_reconciliation",
+        "directionRule": "Yea supports this amended package; nay opposes the package; no generic sports betting or charitable gambling inference.",
+        "archiveStatus": "no_new_original_archive_admission; existing exact paper where linked; exact assembled version not independently proven"
+      },
+      "exactPaperReference": {
+        "actionKey": "829e65fb9381711b6d0839df307de793380e2ce077b5cb9364dd6de05bd25c9d",
+        "sourcePayloadSha256": "c926cf30e1fb0c578e6595740583057e83bc2d53bfc041543905d2057a243125",
+        "originalSourceVerifiedByExistingPaper": true,
+        "completeAssembledBillText": false,
+        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
       }
     },
     {
@@ -911,10 +974,29 @@
         "online_emerging"
       ],
       "proposalReview": {
-        "verification": "official_bill_version_review_only",
+        "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+        "label": "Passage: online sweepstakes games prohibition",
+        "scope": "online/emerging gambling; specific prohibition",
         "versionUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/versions/1/",
-        "classification": "candidate proposal: online sweepstakes games prohibition, not all online casinos",
-        "individualRollVerified": false
+        "sourceUrl": "https://www.mnsenate.gov/journals/2025-2026/20260430067.pdf",
+        "sourceLocator": "printed p. 9311",
+        "sourceRoll": {
+          "yea": 62,
+          "nay": 3,
+          "matched": 65,
+          "missing": 0,
+          "extra": 0
+        },
+        "verification": "official_published_roll_full_name_and_choice_reconciliation",
+        "directionRule": "Yea supports prohibition; nay opposes prohibition; no inference of support or opposition to other online products.",
+        "archiveStatus": "no_new_original_archive_admission; existing exact paper where linked; exact assembled version not independently proven"
+      },
+      "exactPaperReference": {
+        "actionKey": "cdb18eeb07313ff39904c45d0f4d342234e3e2d34c3f23d7e3e8759c7564b5fe",
+        "sourcePayloadSha256": "c926cf30e1fb0c578e6595740583057e83bc2d53bfc041543905d2057a243125",
+        "originalSourceVerifiedByExistingPaper": true,
+        "completeAssembledBillText": false,
+        "qualification": "Existing exact question proof; payload SHA refers to stored source payload, not asserted original PDF bytes; no new archival admission."
       }
     },
     {
@@ -957,7 +1039,24 @@
       "leadTopics": [
         "sports",
         "online_emerging"
-      ]
+      ],
+      "proposalReview": {
+        "label": "Motion to recommend amended SF757 pass and be re-referred",
+        "scope": "committee procedural action, not adoption of A13",
+        "sourceUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250213/finstlocalgov_20250213_Minutes.pdf",
+        "sourceLocator": "p. 1",
+        "sourceRoll": {
+          "yea": 6,
+          "nay": 6,
+          "matched": 12,
+          "missing": 0,
+          "extra": 0
+        },
+        "verification": "official_published_roll_full_name_and_choice_reconciliation",
+        "directionRule": "No substantive policy classification. A13 was adopted separately by unspecified vote; do not assign named A13 positions.",
+        "storedKindDiscrepancy": "stored amendment label conflicts with official question; canonical record untouched.",
+        "archiveStatus": "no_new_original_archive_admission; existing exact paper where linked; exact assembled version not independently proven"
+      }
     }
   ],
   "members": [
@@ -1318,7 +1417,15 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15629",
@@ -1684,6 +1791,20 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
       ]
     },
@@ -1868,7 +1989,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/95898/race/34444/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15577",
@@ -2017,7 +2148,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15657",
@@ -2106,7 +2252,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/96959/race/34378/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15591",
@@ -2289,7 +2445,31 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "statements": [
+          {
+            "topic": "casino_expansion",
+            "proposal": "proposed Moorhead-area casino",
+            "classification": "conditional",
+            "sourceUrl": "https://www.am1100theflag.com/news/minnesota-senate-candidate-austin-peterson-focuses-on-affordability-economic-development-and-political-balance-in-district-4-race/",
+            "publishedDate": "2026-10-21",
+            "locator": "Proposed Moorhead-area casino raises concerns",
+            "summary": "Expresses significant concerns about water, taxes, land trust, local services and charitable gaming; wants negotiations; does not take an absolute position.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "sourceKind": "attributed interview",
+            "qualification": "Project-specific only, not broad tribal casino expansion or sports wagering."
+          }
+        ],
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/92232/race/34311/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15592",
@@ -2472,7 +2652,37 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "statements": [
+          {
+            "topic": "casino_expansion",
+            "proposal": "general gambling expansion (not a product-specific proposal)",
+            "classification": "opposed",
+            "sourceUrl": "https://ivoterguide.com/candidate/94149",
+            "publishedDate": null,
+            "locator": "Question: I support the expansion of gambling in my state.",
+            "summary": "Candidate answered Strongly Disagree.",
+            "archiveStatus": "existing_original_verified; new topic admission pending",
+            "sourceKind": "candidate questionnaire",
+            "quote": "Strongly Disagree",
+            "scope": "general gambling expansion only; do not infer a stance on specific products",
+            "sourceProof": {
+              "receiptSha256": "9a3ad00e923a4f707f320316e0930029ffc062651a4703792c44688847a112dc",
+              "bodySha256": "ba6735366070e877c4c73143f97fe32015bd9bac1ac7c4d9cd636dfe1eb63ee8",
+              "bytes": 154889,
+              "observedAt": "2026-11-27T04:44:34.825Z",
+              "runId": "45941461152:1",
+              "validationReceiptSha256": "8952f92bdbd8e0af6472e509cc19ead4dee009033ab6ca640d95a4b7b340f014",
+              "verification": "existing original hash and byte count matched in shared archive; reviewed new topic; admission pending"
+            }
+          }
+        ],
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15593",
@@ -2879,7 +3089,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15540",
@@ -3230,7 +3455,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15636",
@@ -3594,7 +3834,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15428",
@@ -4011,6 +4266,20 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
       ]
     },
@@ -4101,7 +4370,28 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "statements": [
+          {
+            "topic": "casino_expansion",
+            "proposal": "general gambling expansion (not a product-specific proposal)",
+            "classification": "opposed",
+            "sourceUrl": "https://ivoterguide.com/candidate/94145/race/34384/election/1498",
+            "publishedDate": null,
+            "locator": "2026 election questionnaire: expansion of gambling",
+            "summary": "Strongly Disagree; concern for economically vulnerable people.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "sourceKind": "candidate questionnaire",
+            "quote": "Strongly Disagree",
+            "qualification": "Bare candidate URL does not show this response; retain exact election-specific page; do not infer specific product stance."
+          }
+        ],
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15597",
@@ -4333,7 +4623,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15660",
@@ -4422,7 +4727,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15534",
@@ -4688,7 +4999,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15301",
@@ -5056,7 +5382,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15661",
@@ -5145,7 +5486,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/93731/race/34387/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15662",
@@ -5234,7 +5585,28 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/93733/race/34454/election/1498",
+          "quote": "Choose not to answer",
+          "archiveStatus": "existing_original_verified",
+          "sourceProof": {
+            "receiptSha256": "99d20076d8abf424f792ed79fa4192b161d938016e4d9a8cfa520d3a4ef9c0f3",
+            "bodySha256": "b288ae736110122cde8015ceb37e55116133f4efcec7bc9a267776449a1282e5",
+            "bytes": 165600,
+            "observedAt": "2026-11-27T04:44:34.981Z",
+            "runId": "45941461152:1",
+            "validationReceiptSha256": null,
+            "verification": "existing original hash and byte count matched in shared archive; reviewed new topic; admission pending"
+          }
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15687",
@@ -5323,7 +5695,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15663",
@@ -5412,7 +5790,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15393",
@@ -5501,7 +5885,18 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/96147/race/34455/election/1498"
+        },
+        "dependency": "#1697 historical government voting",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15564",
@@ -5668,7 +6063,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15664",
@@ -5757,7 +6167,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/93492/race/34389/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15665",
@@ -5846,7 +6266,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/93497/race/34456/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15688",
@@ -5935,7 +6365,20 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "video_lead_content_not_verified",
+        "lead": {
+          "status": "video_lead_content_not_verified",
+          "sourceUrl": "https://events.cd1gop.com/candidates/seifert",
+          "label": "Braxton Seifert on Pull-Tabs in Hanley Falls, MN",
+          "date": "2026-04-09",
+          "qualification": "Video title only; no transcript or position inferred."
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15647",
@@ -6312,7 +6755,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15600",
@@ -6660,6 +7118,20 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
       ]
     },
@@ -6750,7 +7222,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15542",
@@ -7057,7 +7535,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15627",
@@ -7390,7 +7883,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15602",
@@ -7573,7 +8081,28 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "statements": [
+          {
+            "topic": "casino_expansion",
+            "proposal": "general gambling expansion (not a product-specific proposal)",
+            "classification": "opposed",
+            "sourceUrl": "https://ivoterguide.com/candidate/93739/race/34461/election/1498",
+            "publishedDate": null,
+            "locator": "2026 election questionnaire: expansion of gambling",
+            "summary": "Strongly Disagree.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "quote": "Strongly Disagree",
+            "sourceKind": "candidate questionnaire",
+            "qualification": "General expansion only; exact original acquisition coordinated with #1701."
+          }
+        ],
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15603",
@@ -7756,7 +8285,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/93758/race/34395/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15604",
@@ -7939,7 +8478,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15544",
@@ -8258,7 +8803,14 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "dependency": "#1697 historical records; two reconciled historical House votes already referenced above",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15669",
@@ -8347,7 +8899,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15561",
@@ -8602,7 +9160,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15366",
@@ -8925,7 +9498,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15605",
@@ -9273,6 +9852,20 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
       ]
     },
@@ -9363,7 +9956,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "10123",
@@ -9590,7 +10189,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/93447"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15500",
@@ -9935,7 +10544,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15632",
@@ -10307,7 +10931,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15360",
@@ -10632,7 +11271,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15607",
@@ -10810,7 +11464,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15438",
@@ -10977,6 +11637,20 @@
           "classification": "opposed",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
       ]
     },
@@ -11369,6 +12043,20 @@
           "classification": "supportive",
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
         }
       ]
     },
@@ -11677,7 +12365,20 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "local_government_lead_not_named_choice",
+        "lead": {
+          "status": "local_government_lead_not_named_choice",
+          "sourceUrl": "https://blainemn.gov/567/City-Council",
+          "date": "2026-06-01",
+          "label": "Lawful gambling ordinance second reading",
+          "qualification": "No verified named vote; #1697 acquisition."
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15672",
@@ -11766,7 +12467,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/93500/race/34407/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15611",
@@ -12049,7 +12760,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15673",
@@ -12138,7 +12864,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15652",
@@ -12382,7 +13114,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15507",
@@ -12736,7 +13483,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/95345/race/34342/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15674",
@@ -12825,7 +13582,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/95760/race/34410/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15614",
@@ -13072,7 +13839,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15675",
@@ -13161,7 +13943,19 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "local_government_agenda_lead_only",
+        "lead": {
+          "status": "local_government_agenda_lead_only",
+          "sourceUrl": "https://d3n9y02raazwpg.cloudfront.net/corcoranmn/25fd52cb-b4f1-11f0-8df7-005056a89546-ce8207fb-14e8-4899-88b8-499318e7473b-1774486213.pdf#page=36",
+          "label": "Corcoran resolution 2026-24 raffle permit; meeting March 26, 2026 lead",
+          "qualification": "Agenda, not a verified named vote; #1697 to confirm."
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15505",
@@ -13367,7 +14161,68 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "statements": [
+          {
+            "topic": "charitable",
+            "proposal": "reduce charitable gambling taxes",
+            "classification": "supportive",
+            "sourceUrl": "https://kristyjanigoformn.com/priorities/",
+            "publishedDate": null,
+            "locator": "Veterans priorities; charitable gambling paragraph",
+            "summary": "Advocates reducing charitable gambling taxes for small local charities and veterans organizations.",
+            "archiveStatus": "existing_original_verified; new topic admission pending",
+            "sourceKind": "candidate campaign page",
+            "sourceProof": {
+              "receiptSha256": "531698ba8668ca03d9601c179bdde7ef7c05bc29508e2284e442d96001e03ba7",
+              "bodySha256": "e6c7b80ffb4a69f9a9749793ec6a4dbc5c94d4ad1c1789fbef86203e46da1bfb",
+              "bytes": 228270,
+              "observedAt": "2026-11-28T14:15:34.631Z",
+              "runId": "46153502912:1",
+              "validationReceiptSha256": "5df076a83db33b62df789e3c74bd46676570b8ecec889fa08f231f507527d33b",
+              "verification": "existing original hash and byte count matched in shared archive; reviewed new topic; admission pending"
+            }
+          },
+          {
+            "topic": "charitable",
+            "proposal": "charitable gambling tax reductions and capital improvements by veterans organizations",
+            "classification": "supportive",
+            "sourceUrl": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
+            "publishedDate": "2025-02-13",
+            "locator": "pp. 1–2, signed Kristy Janigo",
+            "summary": "Advocates tax reductions and permission to spend lawful gambling proceeds on building improvements for veterans organizations.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "sourceKind": "signed committee testimony",
+            "role": "Minnesota American Legion legislative chair",
+            "qualification": "Role-specific advocacy; not support for SF757 in its entirety."
+          },
+          {
+            "topic": "electronic_pulltabs",
+            "proposal": "restrictions on electronic pull-tabs and effects on charitable organizations",
+            "classification": "conditional",
+            "sourceUrl": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
+            "publishedDate": "2025-02-13",
+            "locator": "pp. 1–2, signed testimony",
+            "summary": "Raises concerns about effects of electronic pull-tab rules on charitable proceeds.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "sourceKind": "signed committee testimony",
+            "role": "Minnesota American Legion legislative chair",
+            "qualification": "Concern only; no specific amendment vote or broad legalization stance."
+          }
+        ],
+        "lead": {
+          "status": "local_government_lead_not_named_choice",
+          "sourceUrl": "https://www.maplegrovemn.gov/AgendaCenter/ViewFile/Item/8723?fileID=26939#page=4",
+          "date": "2025-09-02",
+          "label": "Resolution 25-123 off-site gambling permit; 5–0 aggregate only",
+          "qualification": "Consent motion excluded item; cannot infer Janigo's vote. #1697 owns acquisition."
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15634",
@@ -13711,7 +14566,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15676",
@@ -13800,7 +14670,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15677",
@@ -13889,7 +14765,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15466",
@@ -14077,7 +14959,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15678",
@@ -14166,7 +15063,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15650",
@@ -14469,7 +15372,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15679",
@@ -14558,7 +15476,14 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "dependency": "#1701 policy verification; education questionnaire not a gambling position",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15680",
@@ -14647,7 +15572,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15584",
@@ -14785,7 +15716,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15617",
@@ -15134,7 +16080,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15681",
@@ -15223,7 +16184,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/95524"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15682",
@@ -15312,7 +16283,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15398",
@@ -15770,7 +16747,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15618",
@@ -16110,7 +17093,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15619",
@@ -16463,7 +17461,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15655",
@@ -16763,7 +17776,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15441",
@@ -17164,7 +18192,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15630",
@@ -17459,7 +18502,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15633",
@@ -17754,7 +18803,17 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/96947/race/34357/election/1498"
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15518",
@@ -18054,7 +19113,18 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "questionnaire_no_answer_not_a_position",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/95353/race/34358/election/1498"
+        },
+        "dependency": "#1701 policy verification; education questionnaire not a gambling position",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15683",
@@ -18143,7 +19213,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15625",
@@ -18248,7 +19324,26 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "status": "attributed_policy_statement_found",
+        "method": "Published 2026 candidate questionnaire",
+        "statements": [
+          {
+            "topic": "sports",
+            "proposal": "sports betting legalization, unspecified mechanism",
+            "classification": "opposed",
+            "sourceUrl": "https://weststpaulreader.com/2026/09/25/2026-election-minnesota-house-district-52b/",
+            "publishedDate": "2026-09-25",
+            "locator": "Lightning Round Q4",
+            "summary": "Opposes legalization, citing public health concerns.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "sourceKind": "candidate questionnaire",
+            "quote": "No. From a public health perspective, I have deep concerns about sports betting."
+          }
+        ]
+      }
     },
     {
       "lrlId": "15549",
@@ -18376,7 +19471,26 @@
           "scope": "historical bill passage only",
           "status": "official_published_roll_reconciled_original_archive_pending"
         }
-      ]
+      ],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "status": "attributed_policy_statement_found",
+        "method": "Published 2026 candidate questionnaire",
+        "statements": [
+          {
+            "topic": "sports",
+            "proposal": "sports betting legalization, unspecified mechanism",
+            "classification": "opposed",
+            "sourceUrl": "https://weststpaulreader.com/2026/10/01/2026-election-minnesota-senate-district-52/",
+            "publishedDate": "2026-10-01",
+            "locator": "Lightning Round Q4",
+            "summary": "Explicitly answers no.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "sourceKind": "candidate questionnaire",
+            "quote": "No."
+          }
+        ]
+      }
     },
     {
       "lrlId": "15568",
@@ -18470,7 +19584,26 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "status": "attributed_policy_statement_found",
+        "method": "Published 2026 candidate questionnaire",
+        "statements": [
+          {
+            "topic": "sports",
+            "proposal": "sports betting legalization, unspecified mechanism",
+            "classification": "supportive",
+            "sourceUrl": "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-house-district-53a/",
+            "publishedDate": "2026-09-18",
+            "locator": "Lightning Round Q4",
+            "summary": "Explicitly answers yes.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "sourceKind": "candidate questionnaire",
+            "quote": "Yes"
+          }
+        ]
+      }
     },
     {
       "lrlId": "12282",
@@ -18676,7 +19809,36 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "statements": [
+          {
+            "topic": "sports",
+            "proposal": "sports betting legalization, unspecified mechanism",
+            "classification": "conditional",
+            "sourceUrl": "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-senate-district-53/",
+            "publishedDate": "2026-09-18",
+            "locator": "Lightning Round Q4; Paul Cumings",
+            "summary": "Expresses reservations and requires consumer and health protections before any approach proceeds.",
+            "archiveStatus": "existing_original_verified; new topic admission pending",
+            "sourceKind": "candidate questionnaire",
+            "quote": "Any approach moving forward must contain consumer and health protections.",
+            "sourceProof": {
+              "receiptSha256": "ddc5927a36521d871e2fbae503c7bad1f41643629d234261cd8cf5cfaaafb588",
+              "bodySha256": "c76824e44fd34ca4a3d4f66836c57aad7ec401154c19318497b8cfa666c8c27c",
+              "bytes": 162631,
+              "observedAt": "2026-11-27T04:44:46.529Z",
+              "runId": "45941461152:1",
+              "validationReceiptSha256": "65347f5d291606a31cb57485c4720d906f682a2124b129ab51f8245b203265a7",
+              "verification": "existing original hash and byte count matched in shared archive; reviewed new topic; admission pending"
+            }
+          }
+        ],
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15523",
@@ -18890,7 +20052,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15701",
@@ -18987,6 +20155,32 @@
         "identityUrl": "https://mdoe.state.mi.us/legislators/Legislator/LegislatorDetail/4313",
         "status": "agent_verified_reported_original_archive_pending_no_duplicate_acquisition",
         "summary": "Michigan House HB5147 2011-12-08 third reading passage roll 537, YEA, 107-1; lottery payout rules only; former Michigan House district 55 Republican."
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "other_agent_historical_vote_lead",
+        "lead": {
+          "status": "questionnaire_no_answer_not_a_position",
+          "sourceUrl": "https://ivoterguide.com/candidate/95439/race/34361/election/1498"
+        },
+        "governmentVoteHandoff": {
+          "status": "publisher_verified_by_1697; original retention pending",
+          "date": "2011-12-08",
+          "jurisdiction": "Michigan",
+          "historicalOffice": "Michigan House District 55",
+          "historicalParty": "R",
+          "identifier": "HB5147",
+          "roll": 537,
+          "choice": "yea",
+          "tally": "107–1",
+          "scope": "lottery payout sunset provision only; no sports or casino inference",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf",
+          "locator": "pp. 8–9",
+          "calendarUrl": "https://www.legislature.mi.gov/documents/2011-2012/Calendar/house/pdf/2011-HC-12-08-099.pdf",
+          "ownerIssue": 1697
+        },
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
       }
     },
     {
@@ -19193,7 +20387,14 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "dependency": "#1697 historical government voting",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15557",
@@ -19335,7 +20536,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15526",
@@ -19797,7 +21013,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15436",
@@ -20003,7 +21234,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15558",
@@ -20176,7 +21413,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15571",
@@ -20448,7 +21700,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15468",
@@ -20846,7 +22104,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15535",
@@ -21190,7 +22463,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15638",
@@ -21561,7 +22849,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15531",
@@ -21931,7 +23234,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15572",
@@ -22298,7 +23616,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15654",
@@ -22653,7 +23986,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15573",
@@ -22836,7 +24184,13 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15700",
@@ -22925,7 +24279,39 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [],
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "statements": [
+          {
+            "topic": "retail_sports",
+            "proposal": "sports betting solely at existing tribal casinos",
+            "classification": "conditional",
+            "sourceUrl": "https://weststpaulreader.com/2026/09/23/2026-election-minnesota-senate-district-65/",
+            "publishedDate": "2026-09-23",
+            "locator": "Lightning Round Q4; Robyn Gulley",
+            "summary": "Supports legalization only at existing tribal casinos; not a separate vote or statement about mobile implementation.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "sourceKind": "candidate questionnaire",
+            "quote": "Only at the existing tribal casinos."
+          },
+          {
+            "topic": "online_emerging",
+            "proposal": "Minnesota restrictions on prediction markets",
+            "classification": "supportive",
+            "sourceUrl": "https://weststpaulreader.com/2026/09/23/2026-election-minnesota-senate-district-65/",
+            "publishedDate": "2026-09-23",
+            "locator": "Lightning Round Q4; Robyn Gulley",
+            "summary": "Supports restrictions on prediction markets; no specific bill identified.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "sourceKind": "candidate questionnaire",
+            "quote": "I also support Minnesota’s restrictions on prediction markets."
+          }
+        ],
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+      }
     },
     {
       "lrlId": "15575",
@@ -23274,7 +24660,22 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     },
     {
       "lrlId": "15576",
@@ -23635,49 +25036,106 @@
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
       "districtGamblingInterests": "not_yet_reviewed",
-      "proposalSpecificHistoricalRollReview": []
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V17",
+          "proposalId": "2026-SF4474-online-sweepstakes-prohibition",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        },
+        {
+          "eventRef": "V16",
+          "proposalId": "2026-SF4511-amended-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_existing_exact_paper; original_archive_admission_and_exact_assembled_version_not_claimed"
+        }
+      ]
     }
   ],
   "historicalProposalReview": {
-    "scope": "Two fully reconciled published House roll calls, not admitted new production evidence or current 2027 positions",
+    "scope": "Six individually reconciled official published roll calls; four substantive proposals (two House passage, two Senate passage), two procedural motions excluded; historical direction not current 2027 position.",
     "normalization": "case, punctuation and whitespace only; no fuzzy name matching; projected identities use existing exact LRL joins",
-    "sourceVoteRowsMatched": 258,
-    "originalArchiveAdmission": "pending",
+    "sourceVoteRowsMatched": 467,
+    "originalArchiveAdmission": "not newly admitted; existing exact papers linked separately; actual retained original bytes not claimed for these vote records",
     "byCohort": {
       "all": {
         "2022-HF3545-breeder-fund-use": {
           "supportive": 38,
           "opposed": 16,
+          "conflicting": 0,
           "unknown": 147
         },
         "2022-HF778-house-passage": {
           "supportive": 30,
           "opposed": 24,
+          "conflicting": 0,
           "unknown": 147
+        },
+        "2026-SF4511-amended-passage": {
+          "supportive": 38,
+          "opposed": 7,
+          "conflicting": 0,
+          "unknown": 156
+        },
+        "2026-SF4474-online-sweepstakes-prohibition": {
+          "supportive": 42,
+          "opposed": 2,
+          "conflicting": 0,
+          "unknown": 157
         }
       },
       "incoming": {
         "2022-HF3545-breeder-fund-use": {
           "supportive": 0,
           "opposed": 1,
+          "conflicting": 0,
           "unknown": 50
         },
         "2022-HF778-house-passage": {
           "supportive": 0,
           "opposed": 1,
+          "conflicting": 0,
           "unknown": 50
+        },
+        "2026-SF4511-amended-passage": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 51
+        },
+        "2026-SF4474-online-sweepstakes-prohibition": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 51
         }
       },
       "returning": {
         "2022-HF3545-breeder-fund-use": {
           "supportive": 38,
           "opposed": 15,
+          "conflicting": 0,
           "unknown": 97
         },
         "2022-HF778-house-passage": {
           "supportive": 30,
           "opposed": 23,
+          "conflicting": 0,
           "unknown": 97
+        },
+        "2026-SF4511-amended-passage": {
+          "supportive": 38,
+          "opposed": 7,
+          "conflicting": 0,
+          "unknown": 105
+        },
+        "2026-SF4474-online-sweepstakes-prohibition": {
+          "supportive": 42,
+          "opposed": 2,
+          "conflicting": 0,
+          "unknown": 106
         }
       }
     },
@@ -23686,24 +25144,52 @@
         "2022-HF3545-breeder-fund-use": {
           "supportive": 35,
           "opposed": 10,
+          "conflicting": 0,
           "unknown": 89
         },
         "2022-HF778-house-passage": {
           "supportive": 26,
           "opposed": 19,
+          "conflicting": 0,
           "unknown": 89
+        },
+        "2026-SF4511-amended-passage": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 134
+        },
+        "2026-SF4474-online-sweepstakes-prohibition": {
+          "supportive": 0,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 134
         }
       },
       "senate": {
         "2022-HF3545-breeder-fund-use": {
           "supportive": 3,
           "opposed": 6,
+          "conflicting": 0,
           "unknown": 58
         },
         "2022-HF778-house-passage": {
           "supportive": 4,
           "opposed": 5,
+          "conflicting": 0,
           "unknown": 58
+        },
+        "2026-SF4511-amended-passage": {
+          "supportive": 38,
+          "opposed": 7,
+          "conflicting": 0,
+          "unknown": 22
+        },
+        "2026-SF4474-online-sweepstakes-prohibition": {
+          "supportive": 42,
+          "opposed": 2,
+          "conflicting": 0,
+          "unknown": 23
         }
       }
     },
@@ -23712,26 +25198,70 @@
         "2022-HF3545-breeder-fund-use": {
           "supportive": 29,
           "opposed": 1,
+          "conflicting": 0,
           "unknown": 86
         },
         "2022-HF778-house-passage": {
           "supportive": 28,
           "opposed": 1,
+          "conflicting": 0,
           "unknown": 87
+        },
+        "2026-SF4511-amended-passage": {
+          "supportive": 25,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 91
+        },
+        "2026-SF4474-online-sweepstakes-prohibition": {
+          "supportive": 25,
+          "opposed": 0,
+          "conflicting": 0,
+          "unknown": 91
         }
       },
       "R": {
         "2022-HF3545-breeder-fund-use": {
           "supportive": 9,
           "opposed": 15,
+          "conflicting": 0,
           "unknown": 61
         },
         "2022-HF778-house-passage": {
           "supportive": 2,
           "opposed": 23,
+          "conflicting": 0,
           "unknown": 60
+        },
+        "2026-SF4511-amended-passage": {
+          "supportive": 13,
+          "opposed": 7,
+          "conflicting": 0,
+          "unknown": 65
+        },
+        "2026-SF4474-online-sweepstakes-prohibition": {
+          "supportive": 17,
+          "opposed": 2,
+          "conflicting": 0,
+          "unknown": 66
         }
       }
     }
+  },
+  "incomingPublicSearchReview": {
+    "date": "2026-12-02",
+    "reviewed": 51,
+    "withAttributedStatements": 7,
+    "withOriginalVerifiedStatements": 3,
+    "withOtherAgentHistoricalVoteHandoff": 1,
+    "statementCount": 10,
+    "qualification": "Screening completed for each incoming roster identity, not exhaustive final review or production evidence admission. New findings and archive references only, existing source evidence remains canonical."
+  },
+  "coordination": {
+    "governmentVoting": "#1697; draft #1700",
+    "finance": "#1693; live acquisition and original-summary recovery",
+    "policy": "#1701; handoff comment 7349967402",
+    "readiness": "#1698",
+    "release": "#1685 and #732; no protected operation while concurrent finance sequence active"
   }
 }
