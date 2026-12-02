@@ -521,7 +521,24 @@
       "amendment_ref": null,
       "leadTopics": [
         "racing"
-      ]
+      ],
+      "proposalReview": {
+        "proposalId": "2022-HF3545-breeder-fund-use",
+        "label": "Passage of HF3545, horse racing breeder fund use",
+        "scope": "racing; specific breeder fund use only",
+        "versionUrl": "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/versions/0/",
+        "statusUrl": "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/",
+        "verification": "official_published_roll_full_name_and_choice_reconciliation",
+        "sourceRoll": {
+          "yea": 101,
+          "nay": 30,
+          "matched": 131,
+          "missing": 0,
+          "extra": 0
+        },
+        "archiveStatus": "source_document_hash_present_original_blob_not_proven",
+        "directionRule": "Yea supports passage of this proposal; nay opposes passage; not generalized racing expansion."
+      }
     },
     {
       "id": "V2",
@@ -542,7 +559,25 @@
       "leadTopics": [
         "sports",
         "tax_revenue_regulation"
-      ]
+      ],
+      "proposalReview": {
+        "proposalId": "2022-HF778-house-passage",
+        "label": "Passage of amended 2022 sports wagering legalization package",
+        "scope": "sports wagering package including tribal master licenses, mobile wagering, tribal compact negotiations, taxation, regulation and consumer protection provisions",
+        "versionUrl": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/versions/6/",
+        "statusUrl": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/",
+        "versionCaveat": "Sixth engrossment published after May 12 passage; use as subsequent engrossment, not proof of availability before roll call or independent amendment preference.",
+        "verification": "official_published_roll_full_name_and_choice_reconciliation",
+        "sourceRoll": {
+          "yea": 70,
+          "nay": 57,
+          "matched": 127,
+          "missing": 0,
+          "extra": 0
+        },
+        "archiveStatus": "source_document_hash_present_original_blob_not_proven",
+        "directionRule": "Yea supports passage of this package; nay opposes passage; individual positions on mobile vs retail, exclusivity, tax rates and protections remain unknown without separate evidence."
+      }
     },
     {
       "id": "V3",
@@ -623,7 +658,14 @@
       "amendment_ref": null,
       "leadTopics": [
         "racing"
-      ]
+      ],
+      "proposalReview": {
+        "verification": "official_bill_version_review_only",
+        "versionUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/2/",
+        "classification": "exclude from horse-racing-prohibition stance",
+        "reason": "April 27 2023 passage concerns earlier broad commerce omnibus; later 2024 title cannot be projected backwards.",
+        "individualRollVerified": false
+      }
     },
     {
       "id": "V7",
@@ -723,7 +765,13 @@
       "amendment_ref": null,
       "leadTopics": [
         "racing"
-      ]
+      ],
+      "proposalReview": {
+        "verification": "official_bill_version_review_only",
+        "versionUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/",
+        "classification": "candidate proposal: specific historical horse racing prohibition",
+        "individualRollVerified": false
+      }
     },
     {
       "id": "V12",
@@ -743,7 +791,13 @@
       "amendment_ref": null,
       "leadTopics": [
         "racing"
-      ]
+      ],
+      "proposalReview": {
+        "verification": "official_bill_status_review_only",
+        "statusUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/",
+        "classification": "motion to table; procedural evidence only",
+        "individualRollVerified": false
+      }
     },
     {
       "id": "V13",
@@ -829,7 +883,13 @@
       "leadTopics": [
         "charitable",
         "online_emerging"
-      ]
+      ],
+      "proposalReview": {
+        "verification": "official_bill_version_review_only",
+        "versionUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/versions/3/",
+        "classification": "candidate proposal: prediction market restrictions plus lawful gambling license eligibility; not separate charitable gambling position",
+        "individualRollVerified": false
+      }
     },
     {
       "id": "V17",
@@ -849,7 +909,13 @@
       "amendment_ref": null,
       "leadTopics": [
         "online_emerging"
-      ]
+      ],
+      "proposalReview": {
+        "verification": "official_bill_version_review_only",
+        "versionUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/versions/1/",
+        "classification": "candidate proposal: online sweepstakes games prohibition, not all online casinos",
+        "individualRollVerified": false
+      }
     },
     {
       "id": "V18",
@@ -994,7 +1060,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15631",
@@ -1082,7 +1164,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15485",
@@ -1234,7 +1317,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15629",
@@ -1322,7 +1406,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15458",
@@ -1423,7 +1508,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15395",
@@ -1568,7 +1669,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15623",
@@ -1661,7 +1778,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15656",
@@ -1749,7 +1867,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15577",
@@ -1897,7 +2016,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15657",
@@ -1985,7 +2105,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15591",
@@ -2078,7 +2199,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15703",
@@ -2166,7 +2288,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15592",
@@ -2259,7 +2382,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15658",
@@ -2347,7 +2471,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15593",
@@ -2440,7 +2565,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15594",
@@ -2533,7 +2659,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15435",
@@ -2634,7 +2761,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15651",
@@ -2735,7 +2878,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15540",
@@ -2836,7 +2980,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15648",
@@ -2924,7 +3084,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15579",
@@ -3068,7 +3229,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15636",
@@ -3167,7 +3329,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15595",
@@ -3281,7 +3444,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15537",
@@ -3429,7 +3593,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15428",
@@ -3530,7 +3695,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15596",
@@ -3623,7 +3804,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15541",
@@ -3814,7 +3996,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15659",
@@ -3902,7 +4100,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15597",
@@ -3995,7 +4194,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15580",
@@ -4132,7 +4332,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15660",
@@ -4220,7 +4421,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15534",
@@ -4321,7 +4523,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15445",
@@ -4469,7 +4687,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15301",
@@ -4570,7 +4789,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15347",
@@ -4671,7 +4906,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "10709",
@@ -4804,7 +5055,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15661",
@@ -4892,7 +5144,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15662",
@@ -4980,7 +5233,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15687",
@@ -5068,7 +5322,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15663",
@@ -5156,7 +5411,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15393",
@@ -5244,7 +5500,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15564",
@@ -5410,7 +5667,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15664",
@@ -5498,7 +5756,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15665",
@@ -5586,7 +5845,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15688",
@@ -5674,7 +5934,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15647",
@@ -5762,7 +6023,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15429",
@@ -5859,7 +6121,16 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15489",
@@ -6040,7 +6311,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15600",
@@ -6133,7 +6405,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15601",
@@ -6226,7 +6499,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15350",
@@ -6371,7 +6645,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15666",
@@ -6459,7 +6749,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15542",
@@ -6560,7 +6851,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15481",
@@ -6749,7 +7056,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15627",
@@ -6837,7 +7145,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15645",
@@ -6925,7 +7234,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15483",
@@ -7079,7 +7389,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15602",
@@ -7172,7 +7483,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15667",
@@ -7260,7 +7572,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15603",
@@ -7353,7 +7666,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15668",
@@ -7441,7 +7755,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15604",
@@ -7534,7 +7849,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15689",
@@ -7622,7 +7938,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15544",
@@ -7723,7 +8040,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15646",
@@ -7811,7 +8144,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15496",
@@ -7908,7 +8242,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15669",
@@ -7996,7 +8346,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15561",
@@ -8093,7 +8444,16 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15560",
@@ -8241,7 +8601,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15366",
@@ -8342,7 +8703,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "12268",
@@ -8443,7 +8820,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15702",
@@ -8531,7 +8924,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15605",
@@ -8624,7 +9018,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15606",
@@ -8717,7 +9112,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15545",
@@ -8862,7 +9258,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15670",
@@ -8950,7 +9362,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "10123",
@@ -9072,7 +9485,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15690",
@@ -9160,7 +9589,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15500",
@@ -9261,7 +9691,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15626",
@@ -9354,7 +9800,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15491",
@@ -9487,7 +9934,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15632",
@@ -9575,7 +10023,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15643",
@@ -9663,7 +10112,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15487",
@@ -9856,7 +10306,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15360",
@@ -9953,7 +10404,16 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15409",
@@ -10054,7 +10514,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15653",
@@ -10155,7 +10631,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15607",
@@ -10243,7 +10720,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15671",
@@ -10331,7 +10809,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15438",
@@ -10483,7 +10962,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15608",
@@ -10576,7 +11071,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15314",
@@ -10677,7 +11173,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15455",
@@ -10842,7 +11354,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15476",
@@ -10939,7 +11467,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15609",
@@ -11043,7 +11587,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15691",
@@ -11131,7 +11676,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15672",
@@ -11219,7 +11765,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15611",
@@ -11312,7 +11859,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15382",
@@ -11500,7 +12048,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15673",
@@ -11588,7 +12137,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15652",
@@ -11676,7 +12226,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15381",
@@ -11830,7 +12381,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15507",
@@ -11979,7 +12531,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15640",
@@ -12078,7 +12646,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15692",
@@ -12166,7 +12735,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15674",
@@ -12254,7 +12824,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15614",
@@ -12347,7 +12918,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15582",
@@ -12499,7 +13071,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15675",
@@ -12587,7 +13160,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15505",
@@ -12688,7 +13262,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15693",
@@ -12776,7 +13366,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15634",
@@ -12864,7 +13455,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15510",
@@ -12965,7 +13557,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15583",
@@ -13102,7 +13710,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15676",
@@ -13190,7 +13799,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15677",
@@ -13278,7 +13888,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15466",
@@ -13465,7 +14076,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15678",
@@ -13553,7 +14165,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15650",
@@ -13641,7 +14254,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "10403",
@@ -13854,7 +14468,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15679",
@@ -13942,7 +14557,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15680",
@@ -14030,7 +14646,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15584",
@@ -14167,7 +14784,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15617",
@@ -14260,7 +14878,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15512",
@@ -14361,7 +14980,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15585",
@@ -14498,7 +15133,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15681",
@@ -14586,7 +15222,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15682",
@@ -14674,7 +15311,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15398",
@@ -14775,7 +15413,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15396",
@@ -14887,7 +15541,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "12269",
@@ -14995,7 +15665,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15694",
@@ -15083,7 +15769,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15618",
@@ -15176,7 +15863,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15513",
@@ -15277,7 +15965,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15555",
@@ -15405,7 +16109,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15619",
@@ -15498,7 +16203,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15450",
@@ -15599,7 +16305,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "10772",
@@ -15740,7 +16462,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15655",
@@ -15828,7 +16551,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15621",
@@ -15932,7 +16656,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15620",
@@ -16037,7 +16762,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15441",
@@ -16138,7 +16864,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15622",
@@ -16231,7 +16973,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15556",
@@ -16420,7 +17163,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15630",
@@ -16508,7 +17252,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15515",
@@ -16609,7 +17354,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15695",
@@ -16697,7 +17458,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15633",
@@ -16785,7 +17547,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15517",
@@ -16886,7 +17649,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15696",
@@ -16974,7 +17753,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15518",
@@ -17075,7 +17855,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15567",
@@ -17168,7 +17964,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15697",
@@ -17256,7 +18053,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15683",
@@ -17344,7 +18142,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15625",
@@ -17448,7 +18247,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15549",
@@ -17560,7 +18360,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15568",
@@ -17653,7 +18469,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "12282",
@@ -17754,7 +18571,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15698",
@@ -17842,7 +18675,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15523",
@@ -17966,7 +18800,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15684",
@@ -18054,7 +18889,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15701",
@@ -18142,7 +18978,16 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [],
+      "crossAgentLead": {
+        "tracker": 1697,
+        "commentUrl": "https://github.com/killjoy00/votepredict/issues/1697#issuecomment-7349686469",
+        "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf",
+        "identityUrl": "https://mdoe.state.mi.us/legislators/Legislator/LegislatorDetail/4313",
+        "status": "agent_verified_reported_original_archive_pending_no_duplicate_acquisition",
+        "summary": "Michigan House HB5147 2011-12-08 third reading passage roll 537, YEA, 107-1; lottery payout rules only; former Michigan House district 55 Republican."
+      }
     },
     {
       "lrlId": "15563",
@@ -18243,7 +19088,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15524",
@@ -18331,7 +19192,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15557",
@@ -18472,7 +19334,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15526",
@@ -18573,7 +19436,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15527",
@@ -18692,7 +19571,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15473",
@@ -18901,7 +19796,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15436",
@@ -19002,7 +19898,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15685",
@@ -19090,7 +20002,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15558",
@@ -19262,7 +20175,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15571",
@@ -19355,7 +20269,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15642",
@@ -19443,7 +20358,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15699",
@@ -19531,7 +20447,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15468",
@@ -19632,7 +20549,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15551",
@@ -19733,7 +20666,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15317",
@@ -19896,7 +20845,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15535",
@@ -19997,7 +20947,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15528",
@@ -20098,7 +21064,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15649",
@@ -20207,7 +21189,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15638",
@@ -20295,7 +21278,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15529",
@@ -20396,7 +21380,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "10142",
@@ -20560,7 +21560,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15531",
@@ -20661,7 +21662,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "opposed",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15639",
@@ -20749,7 +21766,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15559",
@@ -20912,7 +21930,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15572",
@@ -21005,7 +22024,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15552",
@@ -21117,7 +22137,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15588",
@@ -21261,7 +22297,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15654",
@@ -21349,7 +22386,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15444",
@@ -21450,7 +22488,23 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15284",
@@ -21598,7 +22652,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15573",
@@ -21691,7 +22746,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15686",
@@ -21779,7 +22835,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15700",
@@ -21867,7 +22924,8 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15575",
@@ -21960,7 +23018,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15553",
@@ -22061,7 +23120,23 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        },
+        {
+          "eventRef": "V2",
+          "proposalId": "2022-HF778-house-passage",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15589",
@@ -22198,7 +23273,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15576",
@@ -22291,7 +23367,8 @@
       "preseasonFinanceSummaryReceiptCount": 0,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     },
     {
       "lrlId": "15533",
@@ -22388,7 +23465,16 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": [
+        {
+          "eventRef": "V1",
+          "proposalId": "2022-HF3545-breeder-fund-use",
+          "classification": "supportive",
+          "scope": "historical bill passage only",
+          "status": "official_published_roll_reconciled_original_archive_pending"
+        }
+      ]
     },
     {
       "lrlId": "15380",
@@ -22548,7 +23634,104 @@
       "preseasonFinanceSummaryReceiptCount": 1,
       "preseasonGamblingKeywordHits": 0,
       "exactLinkedFinanceNameKeywordLeads": 0,
-      "districtGamblingInterests": "not_yet_reviewed"
+      "districtGamblingInterests": "not_yet_reviewed",
+      "proposalSpecificHistoricalRollReview": []
     }
-  ]
+  ],
+  "historicalProposalReview": {
+    "scope": "Two fully reconciled published House roll calls, not admitted new production evidence or current 2027 positions",
+    "normalization": "case, punctuation and whitespace only; no fuzzy name matching; projected identities use existing exact LRL joins",
+    "sourceVoteRowsMatched": 258,
+    "originalArchiveAdmission": "pending",
+    "byCohort": {
+      "all": {
+        "2022-HF3545-breeder-fund-use": {
+          "supportive": 38,
+          "opposed": 16,
+          "unknown": 147
+        },
+        "2022-HF778-house-passage": {
+          "supportive": 30,
+          "opposed": 24,
+          "unknown": 147
+        }
+      },
+      "incoming": {
+        "2022-HF3545-breeder-fund-use": {
+          "supportive": 0,
+          "opposed": 1,
+          "unknown": 50
+        },
+        "2022-HF778-house-passage": {
+          "supportive": 0,
+          "opposed": 1,
+          "unknown": 50
+        }
+      },
+      "returning": {
+        "2022-HF3545-breeder-fund-use": {
+          "supportive": 38,
+          "opposed": 15,
+          "unknown": 97
+        },
+        "2022-HF778-house-passage": {
+          "supportive": 30,
+          "opposed": 23,
+          "unknown": 97
+        }
+      }
+    },
+    "byChamber": {
+      "house": {
+        "2022-HF3545-breeder-fund-use": {
+          "supportive": 35,
+          "opposed": 10,
+          "unknown": 89
+        },
+        "2022-HF778-house-passage": {
+          "supportive": 26,
+          "opposed": 19,
+          "unknown": 89
+        }
+      },
+      "senate": {
+        "2022-HF3545-breeder-fund-use": {
+          "supportive": 3,
+          "opposed": 6,
+          "unknown": 58
+        },
+        "2022-HF778-house-passage": {
+          "supportive": 4,
+          "opposed": 5,
+          "unknown": 58
+        }
+      }
+    },
+    "byParty": {
+      "DFL": {
+        "2022-HF3545-breeder-fund-use": {
+          "supportive": 29,
+          "opposed": 1,
+          "unknown": 86
+        },
+        "2022-HF778-house-passage": {
+          "supportive": 28,
+          "opposed": 1,
+          "unknown": 87
+        }
+      },
+      "R": {
+        "2022-HF3545-breeder-fund-use": {
+          "supportive": 9,
+          "opposed": 15,
+          "unknown": 61
+        },
+        "2022-HF778-house-passage": {
+          "supportive": 2,
+          "opposed": 23,
+          "unknown": 60
+        }
+      }
+    }
+  }
 }
