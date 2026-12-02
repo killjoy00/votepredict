@@ -234,7 +234,7 @@ export function verifyReviewedAliasReportHeader(firstPage:string,member:FinanceM
   const header=firstPage.replace(/\u0000/g,'').split(/Committee\s+Transaction\s+Summary/i)[0].slice(0,12000);
   if(!/Report\s+of\s+Receipts\s+and\s+Expenditures\s+for\s+Principal\s+Campaign\s+Committee/i.test(header))return false;
   const regs=[...header.matchAll(/Registration\s+Number\s*:?\s*(\d{3,8})\b/gi)].map(x=>x[1]);
-  const seats=[...header.matchAll(/\b(?:State\s+)?(House|Senate|Representative|Senator)\s+District\s*:?\s*0*([1-9]\d?)([AB]?)\b/gi)]
+  const seats=[...header.matchAll(/\b(?:State\s+)?(House(?:\s+of\s+Representatives)?|Senate|Representative|Senator)\s+District\s*:?\s*0*([1-9]\d?)([AB]?)\b/gi)]
     .map(x=>(/house|representative/i.test(x[1])?'house:':'senate:')+Number(x[2])+x[3].toUpperCase());
   if(!regs.length||regs.some(v=>v!==a.registrationNumber)||!seats.length||seats.some(v=>v!==a.seat))return false;
   const normal=(s:string)=>' '+s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.-]/g,'').replace(/[^a-z0-9]+/g,' ').trim()+' ';
@@ -287,6 +287,49 @@ export function reviewFinanceSummary(text:string,reference:CfbReportViewerRefere
 }
 
 
+/** #1693: two exact rejected report versions, independently retrieved in
+ *  keyless run 46909010717. No general repeat-attempt authorization. */
+export const FINANCE_HEADER_RETRY_EVENT_SHA='598345a1fe84159096ab58d61e176c80f5220d977aa07ff946dd74061e7e9f0a';
+export const FINANCE_HEADER_RETRY_RUN='46790871515:1';
+export const FINANCE_HEADER_RETRY_MARKER='VOTEPREDICT_2027_CFB_REVIEWED_HEADER_RETRY_20261202';
+const HEADER_RETRY_TARGETS=Object.freeze([
+  {lrlId:'15656',seat:'house:3B',registrationNumber:'19421',amendment:1,reportName:'2026 Pre-General Report - Amendment #1',registryNameKey:'aaron e schweiger',candidateName:'Schweiger, Aaron E',bodySha256:'856b8d368284cfe143c7cbaed739f30c3d61a6b63d36052833e51a4ba80588ac',bodyBytes:55464,boardReceivedOn:'2026-10-30'},
+  {lrlId:'15664',seat:'house:15A',registrationNumber:'19455',amendment:0,reportName:'2026 Pre-General Report',registryNameKey:'brad hennen',candidateName:'Hennen, Brad',bodySha256:'dc40286f6bc30fe7993ef5e1f6866619ead14081d966d35de2d195d3ff63ff73',bodyBytes:25495,boardReceivedOn:'2026-10-23'},
+] as const);
+export const FINANCE_HEADER_RETRY_IDS=Object.freeze(HEADER_RETRY_TARGETS.map(t=>t.lrlId));
+export function financeHeaderRetryTarget(id:string){return HEADER_RETRY_TARGETS.find(t=>t.lrlId===id);}
+export function financeHeaderRetryReference(id:string,ref:unknown){
+  const t=financeHeaderRetryTarget(id),r=ref as CfbReportViewerReference|undefined;
+  return !!t&&!!r&&r.filingYear===2026&&r.year==='26'&&r.type==='pcc'&&r.period==='E'&&r.se==='0'&&r.registrationNumber===t.registrationNumber&&r.amendment===t.amendment&&r.reportName===t.reportName;
+}
+export function financeHeaderRetryOriginal(id:string,header:string,receipt:{bodySha256:string;bodyBytes:number},boardReceivedOn:string){
+  const t=financeHeaderRetryTarget(id);
+  if(!t||receipt.bodySha256!==t.bodySha256||receipt.bodyBytes!==t.bodyBytes||boardReceivedOn!==t.boardReceivedOn)return false;
+  // Require the exact labeled candidate and office rows, rather than a name
+  // incidentally printed elsewhere; source bytes must also match the review.
+  const h=header.replace(/\u0000/g,'').split(/Committee\s+Transaction\s+Summary/i)[0].slice(0,12000);
+  const names=[...h.matchAll(/^\s*Candidate\s+Name\s*:\s*([^\r\n]+)$/gim)];
+  const seats=[...h.matchAll(/^\s*Office\s+and\s+District\s*:\s*([^\r\n]+)$/gim)];
+  return names.length===1&&cleanName(names[0][1])===cleanName(t.candidateName)&&seats.length===1&&seats[0][1].trim().replace(/\s+/g,' ')==='House of Representatives District '+t.seat.split(':')[1];
+}
+export function financeHeaderRetryReceipt(id:string){
+  const t=financeHeaderRetryTarget(id);if(!t)throw Error('finance_header_retry_target');
+  return {priorEventSha256:FINANCE_HEADER_RETRY_EVENT_SHA,priorRunId:FINANCE_HEADER_RETRY_RUN,diagnosticRunId:'46909010717:1',bodySha256:t.bodySha256,bodyBytes:t.bodyBytes};
+}
+function exactHeaderHold(event:{sha:string;value:unknown},id:string){
+  const v=event.value as any,t=financeHeaderRetryTarget(id);
+  if(!t||event.sha!==FINANCE_HEADER_RETRY_EVENT_SHA||v.runId!==FINANCE_HEADER_RETRY_RUN||v.day!=='2026-12-01')return false;
+  const matches=v.failures.filter((x:any)=>x.lrlId===id);
+  return matches.length===1&&matches[0].reason==='finance_reviewed_alias_report_header_hold'&&matches[0].cohort==='incoming'&&matches[0].seat===t.seat&&matches[0].registrationNumber===t.registrationNumber&&financeHeaderRetryReference(id,matches[0].reference);
+}
+function exactHeaderRetryReport(v:any){
+  const t=financeHeaderRetryTarget(v.lrlId),p=v.headerRetry;
+  return !!t&&v.cohort==='incoming'&&v.seat===t.seat&&v.registrationNumber===t.registrationNumber&&financeHeaderRetryReference(v.lrlId,v.reference)&&
+    p?.priorEventSha256===FINANCE_HEADER_RETRY_EVENT_SHA&&p?.priorRunId===FINANCE_HEADER_RETRY_RUN&&p?.diagnosticRunId==='46909010717:1'&&p?.bodySha256===t.bodySha256&&p?.bodyBytes===t.bodyBytes&&
+    v.sourceReceipt?.bodySha256===t.bodySha256&&v.sourceReceipt?.bodyBytes===t.bodyBytes&&v.summary?.boardReceivedOn===t.boardReceivedOn&&v.summary?.coverageEndOn==='2026-10-19'&&Number.isSafeInteger(v.summary?.totalReceiptsCents)&&
+    v.identityReview?.kind==='reviewed_exact_registry_alias'&&v.identityReview?.sourceEventSha256===FINANCE_ALIAS_EVENT_SHA&&v.identityReview?.sourceRunId===aliasRun&&v.identityReview?.registryNameKey===t.registryNameKey&&v.identityReview?.registrationNumber===t.registrationNumber&&v.identityReview?.originalReportHeaderIdentityVerified===true;
+}
+
 type PriorReport={sha:string;value:unknown;sourceVerified:boolean};
 type PriorEvent={sha:string;value:unknown};
 type FinanceHistoryMember={lrlId:string;seat:string;cohort:'incoming'|'returning'};
@@ -307,7 +350,8 @@ export function financeCollectionHistory(members:readonly FinanceHistoryMember[]
     if(!/^[a-f0-9]{64}$/.test(r.sha)||!v||v.session!=='2027-2028'||v.servingEligible!==false||v.canonicalWriteAllowed!==false||v.modelWeight!==0)throw Error('finance_history_provenance');
     verifiedHashes.push(r.sha);return v;
   };
-  const byRun=new Map<string,string[]>();
+  const byRun=new Map<string,string[]>(),reportById=new Map<string,any>();
+  const reviewedHeaderHolds=new Set<string>();
   for(const r of reports){
     const v=common(r),id=member(v);
     if(!r.sourceVerified||v.schemaVersion!=='2027-preseason-finance-report-review-v1'||v.rosterSha256!==FINANCE_ROSTER_SHA||
@@ -316,10 +360,12 @@ export function financeCollectionHistory(members:readonly FinanceHistoryMember[]
       v.summary?.registrationNumber!==v.registrationNumber||v.reference?.filingYear!==2026||
       !/^[a-f0-9]{64}$/.test(v.sourceReceipt?.bodySha256??'')||!Number.isSafeInteger(v.sourceReceipt?.bodyBytes)||
       v.sourceReceipt.bodyBytes<300||v.sourceReceipt.bodyBytes>FINANCE_LIMITS.maxPdfBytes)throw Error('finance_history_report');
+    if(v.headerRetry!==undefined&&!exactHeaderRetryReport(v))throw Error('finance_history_header_retry_report');
+    reportById.set(id,v);
     archived.add(id);byRun.set(v.runId,[...(byRun.get(v.runId)??[]),id]);
   }
   const add=(id:string)=>{if(attempted.has(id))throw Error('finance_history_duplicate_attempt');attempted.add(id);};
-  for(const r of events){
+  for(const r of [...events].sort((a,b)=>String((a.value as any)?.day??'').localeCompare(String((b.value as any)?.day??'')))){
     const v=common(r),d=day(v.day);
     if(v.schemaVersion!=='2027-preseason-finance-collection-v1'||v.state!=='committed'||!d||d>today||
       days.has(d)||!/^\d{1,20}:1$/.test(v.runId)||runIds.has(v.runId)||
@@ -339,8 +385,16 @@ export function financeCollectionHistory(members:readonly FinanceHistoryMember[]
     if(v.failures.some((x:any)=>typeof x.reason!=='string'||!x.reason)||v.inventory.referenceGaps.some((x:any)=>typeof x.reason!=='string'||!x.reason)||
       [...selectedIds,...holds].filter(id=>roster.get(id)?.cohort==='incoming').length>FINANCE_LIMITS.incoming||
       [...selectedIds,...holds].filter(id=>roster.get(id)?.cohort==='returning').length>FINANCE_LIMITS.returning)throw Error('finance_history_holds');
-    for(const id of [...selectedIds,...holds])add(id);
+    const retryIds:unknown=v.inventory.reviewedHeaderRetryIds??[];
+    if(!Array.isArray(retryIds)||new Set(retryIds).size!==retryIds.length||
+      retryIds.some(id=>typeof id!=='string'||!reviewedHeaderHolds.has(id)||!attempted.has(id)||!collected.includes(id)||!exactHeaderRetryReport(reportById.get(id))))throw Error('finance_history_header_retry_event');
+    for(const id of collected)if((reportById.get(id).headerRetry!==undefined)!==retryIds.includes(id))throw Error('finance_history_header_retry_binding');
+    for(const id of [...selectedIds,...holds]){
+      if(retryIds.includes(id)){reviewedHeaderHolds.delete(id);continue;}
+      add(id);
+      if(exactHeaderHold(r,id))reviewedHeaderHolds.add(id);
+    }
   }
   if([...byRun.keys()].some(id=>!runIds.has(id))||new Set(verifiedHashes).size!==verifiedHashes.length)throw Error('finance_history_unbound');
-  return {attempted,archived,days,committedBatches:events.length,aliasDiagnosticVerified:financeAliasDiagnosticVerified(events),fingerprint:createHash('sha256').update(verifiedHashes.sort().join('\n')).digest('hex')};
+  return {attempted,archived,days,headerRetryEligible:new Set([...reviewedHeaderHolds].filter(id=>!archived.has(id))),committedBatches:events.length,aliasDiagnosticVerified:financeAliasDiagnosticVerified(events),fingerprint:createHash('sha256').update(verifiedHashes.sort().join('\n')).digest('hex')};
 }
