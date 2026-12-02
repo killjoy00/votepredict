@@ -1,5 +1,7 @@
 /** Read-only research presentation. No acquisition, model or scheduler imports. */
 import {pool} from '@/lib/db';
+import {GAMBLING_POLICY_PINS} from '@/evidence/2027-gambling-policy-pins';
+import {previewRoster,PREVIEW_ARCHIVE_SQL,archiveParams,reviewPreviewArchive,type ArchiveRow,type PolicyItem} from '@/legislators/preseason-preview';
 import {loadGamblingDashboard,type GamblingBillRecord} from './intelligence';
 import {DIRECTORY_SQL,type DirectoryMembership} from '@/legislators/directory';
 import {classifyGamblingBill} from './policy';
@@ -167,6 +169,18 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
   const authors=focus?(await client.query<Author>(AUTHORS_SQL,[[focus.billId]])).rows:[];
   const memberRows=needMembers?(await client.query<DirectoryMembership>(DIRECTORY_SQL)).rows:[];
   const lrlIdentities=needMembers&&session==='2027-2028-projected'?(await client.query<{external_key:string;legislator_id:string}>(LRL_IDENTITIES_SQL)).rows:[];
+  // Use the exact same accepted, archived policy review as the legislator
+  // profile. No fixture-derived positions, raw-HTML interpretation or scoring.
+  const projectedPolicies:Record<string,PolicyItem[]>={};
+  if(needMembers&&session==='2027-2028-projected'){
+    const roster=previewRoster();
+    for(const pin of GAMBLING_POLICY_PINS){
+      const member=roster.find(m=>m.lrlId===pin.lrlId&&m.seat===pin.seat&&m.name===pin.memberName);
+      if(!member)continue;
+      const result=await client.query<ArchiveRow>(PREVIEW_ARCHIVE_SQL,archiveParams(member.lrlId));
+      projectedPolicies[member.lrlId]=reviewPreviewArchive(member,result.rows).policies.filter(p=>p.topic===pin.statement.topic&&p.source===pin.sourceUrl&&p.bodySha===pin.sourceBodySha256&&p.exactQuote===pin.statement.exactQuote);
+    }
+  }
   const voteCounts=needMembers?(await client.query<{membership_id:string;votes:number;yeas:number;nays:number;conflicts:number}>(MEMBER_VOTES_SQL,[allIds])).rows:[];
   const roles=needMembers?(await client.query<{membership_id:string;committees:string[]}>(ROLES_SQL)).rows:[];
   const voteBy=new Map(voteCounts.map(r=>[r.membership_id,r]));
@@ -185,6 +199,6 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
   const forecasts=(view==='forecasts'||view==='overview'||view==='sports')?(await client.query<Forecast>(FORECASTS_SQL,[ownerId])).rows.filter(f=>f.bill_id?allIds.includes(f.bill_id):Boolean(classifyGamblingBill(f.label??'')?.scope==='direct')):[];
   const finance=view==='finance'?financeLeads((await client.query<FinanceRow>(FINANCE_SQL)).rows):[];
   const exactFinance=view==='finance'?(await client.query<ExactFinance>(EXACT_FINANCE_SQL)).rows.filter(r=>gamingFinanceLead(r.counterparty)):[];
-  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared,lrlIdentities};
+  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared,lrlIdentities,projectedPolicies};
  }finally{try{await client.query('ROLLBACK');}finally{client.release();}}
 }
