@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {GAMBLING_POLICY_PINS,GAMBLING_POLICY_BATCH,GAMBLING_POLICY_METHOD,GAMBLING_POLICY_REVIEWED_ON,GAMBLING_POLICY_MARKER,gamblingPolicySelected,gamblingPolicyStatement} from '../src/evidence/2027-gambling-policy-pins.js';
-import {bindRetainedGamblingPolicy,gamblingPolicyPlan,verifyGamblingAnswer} from '../src/operations/2027-preseason-gambling-policy-review.js';
+import {bindRetainedGamblingPolicy,gamblingPolicyPlan,verifyGamblingAnswer,assertNoPriorGamblingAdmission} from '../src/operations/2027-preseason-gambling-policy-review.js';
 import {digest,POLICY_PRIOR_TYPE,POLICY_VALIDATION_TYPE} from '../src/operations/2027-preseason-exact-policy-review.js';
 import {PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE} from '../src/operations/2027-preseason-evidence-archive.js';
 import {previewRoster,reviewPreviewArchive,TYPES,ROSTER_SHA,type ArchiveRow} from '../src/legislators/preseason-preview.js';
@@ -77,4 +77,18 @@ test('profile uses the same pinned source and prior exact validation; never coun
   assert.equal(reviewPreviewArchive(member,[row]).policies.length,0);
   assert.equal(reviewPreviewArchive(member,[row,older,{...row,sha256:'b'.repeat(64)}]).policies.filter(v=>v.topic===p.statement.topic).length,0);
  }
+});
+
+test('repeat admission fails closed if any prior batch record exists or inventory is ambiguous',async()=>{
+ for(const rows of [[{n:1}],[{n:3}],[],[{n:0},{n:0}],[{n:'0'}]]){
+  const db={query:async()=>({rows})} as any;
+  await assert.rejects(assertNoPriorGamblingAdmission(db),/gambling_batch_already_present_or_unknown/);
+ }
+ const db={query:async(sql:string,params:string[])=>{
+  assert.match(sql,/SELECT count\(\*\)::int/);
+  assert.equal(params[0],TYPES.supplement);
+  assert.equal(params[1],GAMBLING_POLICY_BATCH);
+  return {rows:[{n:0}]};
+ }} as any;
+ await assert.doesNotReject(assertNoPriorGamblingAdmission(db));
 });
