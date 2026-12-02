@@ -1,0 +1,70 @@
+name: 2027 exact district original retention
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/2027-district-original-retention.yml'
+      - 'src/operations/2027-district-original-retention.ts'
+      - 'src/operations/2027-opening-election-source.ts'
+      - 'scripts/run-2027-district-original-retention.ts'
+      - 'tests/2027-district-original-retention.test.ts'
+      - 'docs/evaluation/2027-preseason-district-original-retention.md'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/2027-district-original-retention.yml'
+      - 'src/operations/2027-district-original-retention.ts'
+      - 'src/operations/2027-opening-election-source.ts'
+      - 'scripts/run-2027-district-original-retention.ts'
+      - 'tests/2027-district-original-retention.test.ts'
+      - 'docs/evaluation/2027-preseason-district-original-retention.md'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'killjoy00/votepredict'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: node --import tsx --test tests/2027-district-original-retention.test.ts tests/2027-preseason-district-context.test.ts
+      - run: node --import tsx scripts/run-2027-district-original-retention.ts --plan
+  archive:
+    needs: verify
+    if: >-
+      needs.verify.result == 'success' && github.repository == 'killjoy00/votepredict' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced != true && github.event.deleted != true &&
+      contains(github.event.head_commit.message, 'VOTEPREDICT_2027_DISTRICT_ORIGINAL_RETENTION_20261202')
+    concurrency:
+      group: votepredict-2027-preseason-archive
+      cancel-in-progress: false
+    environment: evidence-readonly-sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - name: Retain exact reviewed district exports under existing shared archive cap
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          VOTEPREDICT_NEON_PROJECT_ID: ${{ vars.VOTEPREDICT_NEON_PROJECT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DISTRICT_ORIGINAL_CI_VERIFIED: 'true'
+        run: node --import tsx scripts/run-2027-district-original-retention.ts --archive
