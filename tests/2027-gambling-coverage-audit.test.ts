@@ -305,6 +305,8 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Canterbury Park", "senate:54", "15701"],
     ["Grand Portage Lodge and Casino", "house:3A", "15623"],
     ["Grand Portage Lodge and Casino", "senate:3", "15577"],
+    ["Shooting Star Casino Hotel, Mahnomen", "house:2B", "15458"],
+    ["Shooting Star Casino Hotel, Mahnomen", "senate:2", "15395"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -760,3 +762,16 @@ test("December 3 completed bounded statement screen preserves undecided mobile r
  const links=raw.districtContextSourcePlan.municipalityDistrictReview.links.filter((l:any)=>l.venue==="Grand Portage Lodge and Casino");
  assert.equal(links.length,2); assert.ok(links.every((l:any)=>l.premisesSource===d.sourceUrl&&l.positionInferenceAllowed===false&&l.modelWeight===0));
  });
+
+
+test("Mahnomen facility context preserves source limitations and pending retention",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const links=raw.districtContextSourcePlan.municipalityDistrictReview.links.filter((l:any)=>l.venue==="Shooting Star Casino Hotel, Mahnomen");
+ assert.equal(links.length,2);
+ for(const l of links){
+  assert.match(l.premisesLocator,/page-image endpoint unavailable/);
+  assert.match(l.qualification,/Separate Bagley property excluded/);
+  assert.equal(l.positionInferenceAllowed,false); assert.equal(l.originalRetentionVerified,false);
+  for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.districtSource]) assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
+ }
+});
