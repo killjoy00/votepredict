@@ -1,8 +1,6 @@
 name: "#514 lobbying summary upper-bound salvage"
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
     inputs:
       write:

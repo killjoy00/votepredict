@@ -17,8 +17,6 @@ on:
         required: true
         default: "1"
         options: ["0", "1", "2"]
-  issue_comment:
-    types: [created]
   pull_request:
     paths:
       - .github/workflows/senate-media-public-wayback-proof-batch.yml
