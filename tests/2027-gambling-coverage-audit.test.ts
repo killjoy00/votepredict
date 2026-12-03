@@ -576,3 +576,27 @@ test("December 3 Mekeland HF733 and Davids gas-pump lottery observations preserv
   }
   assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
 });
+
+
+test("December 3 returning screens retain direct proposal context and reject attribution from referral or legislative summaries",()=>{
+  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+  const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+  const cases=[["15360","electronic_pulltabs",0,"opposed"],["15607","electronic_pulltabs",0,"opposed"],["15608","electronic_pulltabs",0,"supportive"],["15455","general_expansion",0,"opposed"],["15476","tribal_exclusivity",0,"opposed"],["15476","retail_sports",1,"supportive"],["15476","racing",2,"opposed"],["15476","electronic_pulltabs",3,"opposed"]] as const;
+  for(const [id,topic,index,choice] of cases){
+    const m=member(id),s=m.publicSearchReview.statements[index],c=m.issueEvidenceMatrix[topic];
+    assert.equal(s.topic,topic);
+    assert.equal(s.classification,choice);
+    assert.equal(s.archivePreflight.exactUrlSourceReceiptCount,0);
+    assert.equal(s.archivePreflight.exactUrlCanonicalSourceRows,0);
+    assert.ok(c.direct.some((r:IssueRef)=>r.type===(id==="15455"?"candidate_statement":"representative_statement")&&r.ref==="statement:"+index&&r.choice===choice&&r.retainedOriginal===false));
+    assert.equal(c.presentPosition,"unknown");
+    assert.equal(c.productionAdmission,"not_certified");
+  }
+  for(const id of ["15360","15607","15608","15455","15476"])assert.ok(!member(id).issueEvidenceMatrix.mobile_sports.direct.some((r:IssueRef)=>["candidate_statement","representative_statement"].includes(r.type)));
+  assert.equal(member("15455").publicSearchReview.statements[0].publishedDate,null);
+  assert.match(member("15455").publicSearchReview.statements[0].sourceUrl,/election\/1498$/);
+  for(const id of ["15487","15409","15653","15438","15314","15609","15611"])assert.ok(!member(id).publicSearchReview.statements);
+  assert.equal(raw.returningIndividualReview.committeeQuestionFollowup.classification,"procedural_only");
+  assert.equal(raw.returningIndividualReview.committeeQuestionFollowup.additionalQuestion.status,"exact_proposal_scope_hold");
+  assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
+});
