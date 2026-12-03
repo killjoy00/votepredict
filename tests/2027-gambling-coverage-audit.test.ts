@@ -725,3 +725,28 @@ test("December 3 Lee package, Champion risk concern and Dibble intended vote rem
  for(const id of ["15571","15642","15551","15535","15528","15649","15638","15529"])assert.ok(!member(id).publicSearchReview.statements);
  assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
 });
+
+
+test("December 3 completed bounded statement screen preserves undecided mobile response and prediction-market scope",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+ assert.equal(raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&m.publicSearchReview).length,150);
+ assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,0);
+ const u=member("15639");
+ assert.ok(!u.publicSearchReview.statements);
+ assert.equal(u.publicSearchReview.sourceLeads[0].kind,"attributed_answer_indeterminate_position");
+ assert.equal(u.publicSearchReview.sourceLeads[0].publishedDate,null);
+ assert.equal(u.issueEvidenceMatrix.mobile_sports.presentPosition,"unknown");
+ for(const id of ["15552","15284"]){
+  const m=member(id),s=m.publicSearchReview.statements[0],c=m.issueEvidenceMatrix.online_emerging;
+  assert.equal(s.topic,"online_emerging");assert.equal(s.classification,"supportive");
+  assert.match(s.proposal,/prediction.market/i);
+  assert.equal(s.archivePreflight.retainedOriginalCount,0);
+  assert.equal(c.presentPosition,"unknown");assert.equal(c.productionAdmission,"not_certified");
+  assert.ok(c.direct.some((r:IssueRef)=>r.type==="representative_statement"&&r.ref==="statement:0"&&r.choice==="supportive"&&r.retainedOriginal===false));
+  for(const t of ["sports","mobile_sports","retail_sports","tribal_exclusivity"])assert.ok(!m.issueEvidenceMatrix[t].direct.some((r:IssueRef)=>r.type==="representative_statement"));
+  assert.ok(raw.retentionFollowupInventory.rows.some((r:{urls:string[];references:string[]})=>r.urls.includes(s.sourceUrl)&&r.references.includes("statement:"+id+":0")));
+ }
+ assert.equal(member("15552").publicSearchReview.statements[0].archivePreflight.exactUrlCanonicalSourceRows,1);
+ assert.equal(member("15284").publicSearchReview.statements[0].archivePreflight.exactUrlCanonicalSourceRows,0);
+});
