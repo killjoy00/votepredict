@@ -1,10 +1,10 @@
 import {readFileSync} from 'node:fs';
 import {Pool} from 'pg';
-import {buildPreseasonTargets,fetchPreseasonTarget,retainPreseasonSourceInTransaction,PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE} from '../src/operations/2027-preseason-evidence-archive.js';
+import {buildPreseasonTargets,fetchPreseasonTarget,retainPreseasonSourceInTransaction,PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE,governmentArchiveTerminalEvent} from '../src/operations/2027-preseason-evidence-archive.js';
 import {assertExistingArchiveRun,assertArchiveConnection,withRestrictedArchiveTransaction,addRonnenbergTarget,ARCHIVE_OWNER,ARCHIVE_ROLE,ARCHIVE_PROJECT} from '../src/operations/2027-preseason-existing-neon-archive.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {storeBlob} from '../src/operations/2027-daily-collection.js';
-import {buildFullPreseasonInventory,buildPolicyCloseoutTargets,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
+import {buildFullPreseasonInventory,buildPolicyCloseoutTargets,assertPolicyCloseoutUnretained,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
 import {buildEducationTargets,fetchEducationPdf,EDUCATION_KIND} from '../src/operations/2027-preseason-education-questionnaires.js';
 import {parseHouseRecoveryManifest,selectGovernmentHouseBatch,fetchHouseOriginal,archiveGovernmentHouseBatch,GOVERNMENT_HOUSE_BATCHES,type HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery.js';
 import {buildGovernmentPdfTargets,selectGovernmentPdfTargets,assertGovernmentPdfCapture,fetchGovernmentPdf,GOVERNMENT_PDF_KIND,GOVERNMENT_PDF_BATCH} from '../src/operations/2027-preseason-government-pdfs.js';
@@ -29,7 +29,7 @@ async function assertCanonicalRecoveryBaseline(db:Pool,targets:HouseRecoveryDocu
   await client.query('ROLLBACK');
  }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
 }
-async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[number],day:string,runId:string){
+async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[number],day:string,runId:string,assertExactMain:()=>Promise<void>){
  const targets=governmentInventory[batch];
  const budget={started:Date.now()-(PRESEASON_LIMITS.runMs-180000),bytes:0,requests:0};
  const captured:Array<{target:HouseRecoveryDocument;data:Awaited<ReturnType<typeof fetchHouseOriginal>>}>=[];
@@ -46,7 +46,7 @@ async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[n
   // Owner read-only verification of already-canonical choices. All writes
   // remain in the pre-existing restricted archive transaction.
   await assertCanonicalRecoveryBaseline(db,targets);
-  const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,client=>archiveGovernmentHouseBatch(client,batch,targets,day,runId,captured,failures,budget));
+  const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{await assertExactMain();return archiveGovernmentHouseBatch(client,batch,targets,day,runId,captured,failures,budget);});
   console.log('PRESEASON_HOUSE_ORIGINAL_SUMMARY '+JSON.stringify(result.summary));
   for(const row of result.rows)console.log('PRESEASON_HOUSE_ORIGINAL_RECEIPT '+JSON.stringify(row));
   if(result.summary.failed)process.exitCode=1;
@@ -58,10 +58,13 @@ async function main(){
   const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!,'utf8')) as Record<string,unknown>;
   const {day,runId}=assertExistingArchiveRun(process.env,event,new Date());
   const governmentBatch=selectGovernmentHouseBatch(process.env.GITHUB_EVENT_NAME,event);
-  const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000),redirect:'error'});
-  if(!current.ok||(await current.json()).object?.sha!==process.env.GITHUB_SHA)throw Error('Reviewed archive revision is not current main');
+  const assertExactMain=async()=>{
+    const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000),redirect:'error'});
+    if(!current.ok||(await current.json()).object?.sha!==process.env.GITHUB_SHA)throw Error('Reviewed archive revision is not current main');
+  };
+  await assertExactMain();
   if(process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT)throw Error('Configured VotePredict project mismatch');
-  if(governmentBatch){await runGovernmentHouseArchive(governmentBatch,day,runId);return;}
+  if(governmentBatch){await runGovernmentHouseArchive(governmentBatch,day,runId,assertExactMain);return;}
   const batch=selectApprovedArchiveBatch(process.env.GITHUB_EVENT_NAME,event),targets=inventory[batch];
   if(batch==='policy-closeout-1'&&day<'2026-12-03')throw Error('Policy closeout next-day gate');
   if(batch===GOVERNMENT_PDF_BATCH&&day<'2026-12-04')throw Error('Government PDF next-day gate');
@@ -86,6 +89,14 @@ async function main(){
       const inventory=(await client.query<{url:string}>("SELECT DISTINCT convert_from(body,'UTF8')::jsonb->>'sourceUrl' AS url FROM evidence_content_blobs WHERE media_type=$1 LIMIT 1001",[PRESEASON_RECEIPT_TYPE])).rows;
       if(inventory.length>1000)throw Error('Archive receipt inventory exceeds bound');
       const prior=new Set(inventory.map(r=>r.url));
+      // The single-source closeout may need recovery from an absent push event.
+      // Recheck exact main and reject an already-retained original under the
+      // existing transaction lock; the shared daily limit above remains intact.
+      if(batch==='policy-closeout-1'){
+        assertPolicyCloseoutUnretained(targets,prior);
+        await assertExactMain();
+      }
+      if(batch===GOVERNMENT_PDF_BATCH)await assertExactMain();
       await storeBlob(client,Buffer.from(JSON.stringify({schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch,state:'started',auth:'existing-protected-neon-role-switch'})),PRESEASON_EVENT_TYPE,true);
       const rows:Array<{lrlId:string;seat:string;sourceUrl:string;state:string;bodySha256?:string;bodyBytes?:number;observedAt?:string;identityNameMentioned?:boolean;claimedPublicationAt?:string|null;receiptSha256?:string}>=[];
       for(const {target,data:{receipt,raw}} of captured){
@@ -97,7 +108,7 @@ async function main(){
       for(const failure of failures)rows.push(prior.has(failure.sourceUrl)?{...failure,state:'previously_archived'}:failure);
       const good=rows.filter(r=>r.state==='archived_review_required'),existing=rows.filter(r=>r.state==='previously_archived');
       const summary={batch,targets:targets.length,attempted:budget.requests,bytes:budget.bytes,rawBodiesRetained:good.length,membersObserved:new Set(good.map(r=>r.lrlId)).size,previouslyArchived:existing.length,failed:rows.length-good.length-existing.length,servingEvidenceCreated:0};
-      await storeBlob(client,Buffer.from(JSON.stringify({schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch,state:summary.failed?'partial_failure':'completed',summary})),PRESEASON_EVENT_TYPE,true);
+      await storeBlob(client,Buffer.from(JSON.stringify(batch===GOVERNMENT_PDF_BATCH?governmentArchiveTerminalEvent(runId,day,summary):{schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch,state:summary.failed?'partial_failure':'completed',summary})),PRESEASON_EVENT_TYPE,true);
       return {rows,summary};
     });
     // Only after commit; no credentials, raw text, or incidental contacts.

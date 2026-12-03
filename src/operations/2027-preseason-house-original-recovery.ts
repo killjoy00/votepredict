@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import type {PoolClient} from 'pg';
 import {normalizeMemberName,parseHouseVoteDetailHtml} from '@/sources/minnesota/house-votes';
-import {PRESEASON_LIMITS,type PreseasonBudget,PRESEASON_EVENT_TYPE} from './2027-preseason-evidence-archive';
+import {PRESEASON_LIMITS,type PreseasonBudget,PRESEASON_EVENT_TYPE,governmentArchiveTerminalEvent} from './2027-preseason-evidence-archive';
 import {storeBlob} from './2027-daily-collection';
 
 const ROSTER_SHA='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
@@ -145,6 +145,6 @@ export async function archiveGovernmentHouseBatch(client:Pick<PoolClient,'query'
  const retained=rows.filter(r=>r.state==='archived_existing_choices_verified');
  const previouslyArchived=rows.filter(r=>r.state==='previously_archived').length;
  const summary={batch,targets:targets.length,attempted:budget.requests,bytes:budget.bytes,rawBodiesRetained:retained.length,previouslyArchived,failed:rows.length-retained.length-previouslyArchived,verifiedExistingChoices:retained.reduce((n,r)=>n+(r.verifiedChoices??0),0),newVotesInserted:0,servingEvidenceCreated:0};
- await storeBlob(client,Buffer.from(JSON.stringify({schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch,state:summary.failed?'partial_failure':'completed',summary})),PRESEASON_EVENT_TYPE,true);
+ await storeBlob(client,Buffer.from(JSON.stringify(governmentArchiveTerminalEvent(runId,day,summary))),PRESEASON_EVENT_TYPE,true);
  return {rows,summary};
 }
