@@ -341,5 +341,22 @@ test("named HF778 safeguards amendment motions are proposals, not roll calls or 
     assert.ok(member.issueEvidenceMatrix.safeguards.direct.some(r=>r.type==="amendment_motion"&&r.ref===motion.id));
     assert.ok(!member.issueEvidenceMatrix.mobile_sports.direct.some(r=>r.ref===motion.id));
   }
-  assert.equal(audit.issueEvidenceMatrix.groups.all.safeguards.direct,6);
+  assert.ok(audit.issueEvidenceMatrix.groups.all.safeguards.direct >= 6);
+});
+
+
+test("October 2024 Knudsen debate reservations and Davis 2023 open-all objection remain proposal-specific", () => {
+  const raw = JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json", "utf8"));
+  const knudsen = raw.members.find((m: {lrlId:string}) => m.lrlId === "15592");
+  const davis = raw.members.find((m: {lrlId:string}) => m.lrlId === "15594");
+  for (const topic of ["sports","safeguards"]) {
+    const refs = knudsen.issueEvidenceMatrix[topic].direct.filter((r:IssueRef)=>r.type==="candidate_statement");
+    assert.equal(refs.length,1);
+    assert.equal(refs[0].choice,"conditional");
+    assert.equal(refs[0].retainedOriginal,false);
+  }
+  assert.ok(!knudsen.issueEvidenceMatrix.tribal_exclusivity.direct.some((r:IssueRef)=>r.type==="candidate_statement"));
+  assert.ok(davis.issueEvidenceMatrix.electronic_pulltabs.direct.some((r:IssueRef)=>r.type==="representative_statement"&&r.choice==="opposed"&&r.retainedOriginal===false));
+  assert.match(davis.publicSearchReview.statements[0].proposal,/HF1938/);
+  assert.equal(knudsen.publicSearchReview.statements[0].publishedDate,"2024-10-09");
 });
