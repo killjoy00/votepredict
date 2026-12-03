@@ -11,6 +11,11 @@ function parse(row:Blob,type:string,sha:string){
  if(row.media_type!==type||row.sha256!==sha||digest(row.body)!==sha)throw Error('gambling_blob_binding');
  return JSON.parse(row.body.toString('utf8'));
 }
+// Called only after acquiring the shared archive transaction lock. Any existing
+// row, even a partial or malformed prior batch, is a hold for independent readback.
+export function assertGamblingBatchUnadmitted(rows:readonly {n:unknown}[]){
+ if(rows.length!==1||rows[0].n!==0)throw Error('gambling_prior_batch_present_or_unverified');
+}
 export function gamblingPolicyPlan(){
  const roster=previewRoster();
  if(GAMBLING_POLICY_PINS.length!==3||new Set(GAMBLING_POLICY_PINS.map(p=>p.lrlId)).size!==3||
