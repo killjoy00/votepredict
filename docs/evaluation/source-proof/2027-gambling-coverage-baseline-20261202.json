@@ -10366,6 +10366,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name Minnesota gambling, sports betting and pull-tab searches; inspected relevant publisher pages and follow-up exact-name results.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Historical proposal-specific review only; no present position inferred. Original retention and admission pending; bounded search is not negative evidence.",
+        "notes": "Search produced SF5224 disorderly-house crime bill lead, not a gambling-policy statement; no stance inferred from incidental statutory mention."
       }
     },
     {
@@ -10916,6 +10923,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name Minnesota gambling, sports betting and pull-tab searches; inspected relevant publisher pages and follow-up exact-name results.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Historical proposal-specific review only; no present position inferred. Original retention and admission pending; bounded search is not negative evidence.",
+        "notes": "Search returned charitable bill sponsorship leads but no attributed statement; no inference from authorship."
       }
     },
     {
@@ -11318,6 +11332,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name Minnesota gambling, sports betting and pull-tab searches; inspected relevant publisher pages and follow-up exact-name results.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Historical proposal-specific review only; no present position inferred. Original retention and admission pending; bounded search is not negative evidence.",
+        "notes": "PBS Your Legislators 2022-02-18 https://www.pbs.org/video/will-mn-legalize-sports-betting/ names Rarick as panelist; accessible page does not contain attributable transcript. Preserve as audiovisual lead, not a position."
       }
     },
     {
@@ -11523,11 +11544,24 @@
           "productionAdmission": "not_certified"
         },
         "electronic_pulltabs": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:1",
+              "choice": "opposed",
+              "retainedOriginal": false
+            }
+          ],
           "package": [],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "casino_expansion": {
@@ -11638,6 +11672,54 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name Minnesota gambling, sports betting and pull-tab searches; inspected relevant publisher pages and follow-up exact-name results.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal-specific review only; no present position inferred. Original retention and admission pending; bounded search is not negative evidence.",
+        "statements": [
+          {
+            "topic": "electronic_pulltabs",
+            "proposal": "HF733 restoration of electronic pull-tab features",
+            "classification": "supportive",
+            "sourceUrl": "https://www.house.mn.gov/members/profile/news/15301/50178",
+            "publishedDate": "2025-02-21",
+            "locator": "Official member release, attributed quotation",
+            "summary": "Supports HF733 restoring original electronic pull-tab features, including open-all.",
+            "quote": "We just need to bring back what we had.",
+            "sourceKind": "official legislator publication",
+            "historicalOffice": "Minnesota House 12A, R, 2025-2026",
+            "qualification": "Specific historical electronic pull-tab proposal only; no current gambling, casino, mobile sports or licensing stance inferred.",
+            "archiveStatus": "Full publisher page reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "qualification": "Read-only URL check including known official House host aliases; original bytes not retained by this review."
+            }
+          },
+          {
+            "topic": "electronic_pulltabs",
+            "proposal": "HF1938 proposed open-all restriction",
+            "classification": "opposed",
+            "sourceUrl": "https://www.house.mn.gov/members/profile/news/15301/48476",
+            "publishedDate": "2023-04-19",
+            "locator": "Official member release, attributed quotation",
+            "summary": "Opposes proposed removal of open-all in the tax package.",
+            "quote": "should be kept in their present form",
+            "sourceKind": "official legislator publication",
+            "historicalOffice": "Minnesota House 12A, R, 2023-2024",
+            "qualification": "Specific historical electronic pull-tab proposal only; no current gambling, casino, mobile sports or licensing stance inferred.",
+            "archiveStatus": "Full publisher page reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "qualification": "Read-only URL check including known official House host aliases; original bytes not retained by this review."
+            }
+          }
+        ]
       }
     },
     {
@@ -11843,11 +11925,18 @@
           "productionAdmission": "not_certified"
         },
         "electronic_pulltabs": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "opposed",
+              "retainedOriginal": false
+            }
+          ],
           "package": [],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "casino_expansion": {
@@ -11936,6 +12025,34 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name Minnesota gambling, sports betting and pull-tab searches; inspected relevant publisher pages and follow-up exact-name results.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal-specific review only; no present position inferred. Original retention and admission pending; bounded search is not negative evidence.",
+        "statements": [
+          {
+            "topic": "electronic_pulltabs",
+            "proposal": "2023 proposed electronic pull-tab open-all restriction",
+            "classification": "opposed",
+            "sourceUrl": "https://www.house.mn.gov/members/profile/news/15347/48770",
+            "publishedDate": "2023-05-05",
+            "locator": "Legislative update, E-Pull Tab Changes Continue Debate",
+            "summary": "Opposes requiring manual activation of each ticket instead of open-all.",
+            "quote": "I will continue fighting for our charities to stop this change",
+            "sourceKind": "official legislator publication",
+            "historicalOffice": "Minnesota House 12B, R, 2023-2024",
+            "qualification": "Specific historical electronic pull-tab proposal only; no current gambling, casino, mobile sports or licensing stance inferred.",
+            "archiveStatus": "Full publisher page reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "qualification": "Read-only URL check including known official House host aliases; original bytes not retained by this review."
+            }
+          }
+        ]
       }
     },
     {
@@ -12254,6 +12371,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name Minnesota gambling, sports betting and pull-tab searches; inspected relevant publisher pages and follow-up exact-name results.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "Historical proposal-specific review only; no present position inferred. Original retention and admission pending; bounded search is not negative evidence.",
+        "notes": "Search yielded committee informational hearing agenda/minutes and membership lists; no attributed statement. Attendance/absence does not establish position."
       }
     },
     {
@@ -62683,7 +62807,7 @@
       "total": 201,
       "withReconciledSubstantiveRoll": 129,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 21,
+      "withAttributedPolicyStatement": 23,
       "withAnyOfTheseThree": 147,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 3
@@ -62701,7 +62825,7 @@
       "total": 150,
       "withReconciledSubstantiveRoll": 128,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 14,
+      "withAttributedPolicyStatement": 16,
       "withAnyOfTheseThree": 139,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 0
@@ -62710,7 +62834,7 @@
       "total": 134,
       "withReconciledSubstantiveRoll": 79,
       "withCorroboratedAuthorship": 43,
-      "withAttributedPolicyStatement": 15,
+      "withAttributedPolicyStatement": 17,
       "withAnyOfTheseThree": 93,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 1
@@ -62737,7 +62861,7 @@
       "total": 85,
       "withReconciledSubstantiveRoll": 56,
       "withCorroboratedAuthorship": 42,
-      "withAttributedPolicyStatement": 14,
+      "withAttributedPolicyStatement": 16,
       "withAnyOfTheseThree": 69,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 1
@@ -62749,7 +62873,7 @@
     "scope": "All 11 returning members without prior directional reviewed leads at start of this pass; remaining returning members with bill/roll coverage still require individual public statement review.",
     "specificCaution": "Unofficial Jan 22 2025 House journal HF28 introduction occurred before quorum ruling; do not count as valid legislative authorship absent later valid reintroduction.",
     "additionalStatementScreen": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "members": [
         "15395",
         "15458",
@@ -62774,12 +62898,18 @@
         "15428",
         "15596",
         "15541",
-        "15597"
+        "15597",
+        "15580",
+        "15534",
+        "15445",
+        "15301",
+        "15347",
+        "10709"
       ],
-      "newAttributedMembers": 11,
-      "newStatements": 15,
-      "explicitUnknowns": 13,
-      "remaining": 123,
+      "newAttributedMembers": 13,
+      "newStatements": 18,
+      "explicitUnknowns": 17,
+      "remaining": 117,
       "qualification": "Remaining is members without explicit publicSearchReview receipt; earlier 11-member search scope is separately reported, not double-counted as attributable evidence. No repeat searches of these exact query sets."
     },
     "proceduralSourceLead": {
@@ -62805,20 +62935,19 @@
     },
     "acquisitionFollowup": "Newly reviewed statement sources outside the existing 29-source queue require later bounded shared acquisition; PBS and Star Tribune exact-URL preflight zero receipts and canonical sources; publisher access and audiovisual corroboration where applicable pending. Preserve Dec 3 policy and government priority; no cap expansion or duplicate download.",
     "latestSourceReview": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "screened": [
-        "15595",
-        "15537",
-        "15428",
-        "15596",
-        "15541",
-        "15597"
+        "15580",
+        "15534",
+        "15445",
+        "15301",
+        "15347",
+        "10709"
       ],
-      "attributedMembers": 5,
-      "statements": 6,
-      "unknowns": 1,
-      "officialCommitteeLead": "https://www.lrl.mn.gov/minutes/comm?commid=26180-0&date=03%2F05%2F2024&year=2024",
-      "qualification": "Six statement records across five unique sources; zero exact URL receipt/canonical rows on fresh read-only preflight; archive retention pending. No current stance or finance inference."
+      "attributedMembers": 2,
+      "statements": 3,
+      "unknowns": 4,
+      "qualification": "Three full official House pages reviewed; zero source receipts/canonical URL matches including known House host aliases. No raw original retention or policy admission. Rarick panel lead remains unattributed. Prior audit head 27f8081556b708f8724f5cbd9d7c1f30ff498068 CI 47042261477 and protected archive keyless verification 47042261554 successful."
     }
   },
   "newPublisherRollReviews": {
@@ -63891,10 +64020,10 @@
           }
         },
         "electronic_pulltabs": {
-          "direct": 17,
+          "direct": 19,
           "packageOnly": 14,
           "leadOnly": 0,
-          "unknown": 170,
+          "unknown": 168,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 14,
@@ -63902,7 +64031,7 @@
             "candidate_statement": 0,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 5
+            "representative_statement": 7
           }
         },
         "casino_expansion": {
@@ -64287,10 +64416,10 @@
           }
         },
         "electronic_pulltabs": {
-          "direct": 16,
+          "direct": 18,
           "packageOnly": 14,
           "leadOnly": 0,
-          "unknown": 120,
+          "unknown": 118,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 14,
@@ -64298,7 +64427,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 5
+            "representative_statement": 7
           }
         },
         "casino_expansion": {
@@ -64485,10 +64614,10 @@
           }
         },
         "electronic_pulltabs": {
-          "direct": 13,
+          "direct": 15,
           "packageOnly": 12,
           "leadOnly": 0,
-          "unknown": 109,
+          "unknown": 107,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 13,
@@ -64496,7 +64625,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 5
+            "representative_statement": 7
           }
         },
         "casino_expansion": {
@@ -65079,10 +65208,10 @@
           }
         },
         "electronic_pulltabs": {
-          "direct": 15,
+          "direct": 17,
           "packageOnly": 5,
           "leadOnly": 0,
-          "unknown": 65,
+          "unknown": 63,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 5,
@@ -65090,7 +65219,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 5
+            "representative_statement": 7
           }
         },
         "casino_expansion": {
