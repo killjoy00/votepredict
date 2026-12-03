@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
-import {gamblingPolicySelected} from '../src/evidence/2027-gambling-policy-pins.js';
-import {gamblingPolicyPlan,bindRetainedGamblingPolicy} from '../src/operations/2027-preseason-gambling-policy-review.js';
+import {gamblingPolicySelected,GAMBLING_POLICY_BATCH} from '../src/evidence/2027-gambling-policy-pins.js';
+import {gamblingPolicyPlan,bindRetainedGamblingPolicy,assertGamblingBatchUnadmitted} from '../src/operations/2027-preseason-gambling-policy-review.js';
 import {POLICY_VALIDATION_TYPE} from '../src/operations/2027-preseason-exact-policy-review.js';
 import {Pool} from 'pg';
 import {educationPolicyManifest,bindEducationPolicy,educationCloseoutSelected,EDUCATION_CLOSEOUT_FILE} from '../src/operations/2027-preseason-education-policy-review.js';
@@ -28,8 +28,11 @@ async function main(){
  const gambling=gamblingPolicySelected(event.head_commit?.message??'')?gamblingPolicyPlan():null;
  const legacy=education||gambling?null:plan(selectedSupplementFile(event.head_commit?.message??''));
  stage='exact_main';
- const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+e.GITHUB_TOKEN,Accept:'application/vnd.github+json'},redirect:'error',signal:AbortSignal.timeout(15000)});
- if(!current.ok||(await current.json()).object?.sha!==e.GITHUB_SHA)throw Error('supplement_main');
+ const assertExactMain=async()=>{
+  const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+e.GITHUB_TOKEN,Accept:'application/vnd.github+json'},redirect:'error',signal:AbortSignal.timeout(15000)});
+  if(!current.ok||(await current.json()).object?.sha!==e.GITHUB_SHA)throw Error('supplement_main');
+ };
+ await assertExactMain();
  stage='connection';
  const target=await discoverExistingVotePredictNeonConnection({apiKey:e.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});assertArchiveConnection(target);
  const db=new Pool({host:target.host,port:target.port,database:target.database,user:target.role,password:target.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
@@ -50,6 +53,13 @@ async function main(){
     stage='commit';return {written,newExactObservations:added,newSourceDownloads:0,canonicalWrites:0,modelChanges:0};
    }
    if(gambling){
+    // Recovery of a missing push event must still pass the original exact-main,
+    // marker, environment, CI and transaction-lock gates. Recheck under the
+    // existing lock, and fail closed if any prior batch record already exists.
+    stage='gambling_locked_main_and_replay_guard';
+    await assertExactMain();
+    const existing=await client.query<{n:number}>("SELECT count(*)::int AS n FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'batch'=$2",[SUPPLEMENT_TYPE,GAMBLING_POLICY_BATCH]);
+    assertGamblingBatchUnadmitted(existing.rows);
     const loadExact=async(sha:string,type:string)=>{
       const rows=(await client.query<BlobRow>('SELECT sha256,media_type,body FROM evidence_content_blobs WHERE sha256=$1 AND media_type=$2 LIMIT 2',[sha,type])).rows;
       if(rows.length!==1)throw Error('gambling_missing_blob');
@@ -65,6 +75,8 @@ async function main(){
       records.push(bindRetainedGamblingPolicy(p,await loadExact(p.sourceReceiptSha256,PRESEASON_RECEIPT_TYPE),await loadExact(p.sourceBodySha256,'application/octet-stream'),prior,validationRows[0],events));
     }
     if(records.length!==3||records.some(r=>r.statements.length!==1))throw Error('gambling_batch_count');
+    stage='gambling_locked_preappend_main';
+    await assertExactMain();
     stage='gambling_append';
     for(const record of records)await storeBlob(client,Buffer.from(JSON.stringify(record)),SUPPLEMENT_TYPE,true);
     stage='commit';return {written:records.length,newExactObservations:records.length,newSourceDownloads:0,canonicalWrites:0,modelChanges:0};
