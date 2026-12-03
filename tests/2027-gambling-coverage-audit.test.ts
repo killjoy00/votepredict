@@ -460,3 +460,25 @@ test("December 3 hearing quotes and Harder context do not establish specific lic
   assert.equal(member("15564").publicSearchReview.sourceLeads[0].kind,"reported_amendment_offer");
   assert.equal(member("15489").publicSearchReview.sourceLeads[0].kind,"unverified_bill_authorship_lead");
 });
+
+
+test("December 3 Gruenhagen source reuse and Frentz historical conditional answer remain narrow",()=>{
+  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+  const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+  for(const [id,topic] of [["15350","safeguards"],["15481","sports"]] as const){
+    const m=member(id),s=m.publicSearchReview.statements[0];
+    assert.equal(s.topic,topic);
+    assert.equal(s.classification,"conditional");
+    assert.ok(m.issueEvidenceMatrix[topic].direct.some((r:IssueRef)=>r.type==="representative_statement"&&r.ref==="statement:0"&&r.choice==="conditional"&&r.retainedOriginal===false));
+    assert.equal(m.issueEvidenceMatrix[topic].presentPosition,"unknown");
+    for(const t of ["mobile_sports","retail_sports","tribal_exclusivity"])assert.ok(!m.issueEvidenceMatrix[t].direct.some((r:IssueRef)=>r.type==="representative_statement"));
+  }
+  const reuse=member("15350").publicSearchReview.statements[0].archivePreflight;
+  assert.equal(reuse.exactUrlCanonicalSourceRows,1);
+  assert.equal(reuse.retainedOriginalCount,0);
+  assert.match(reuse.canonicalContentSha256,/^[0-9a-f]{64}$/);
+  assert.match(member("15350").publicSearchReview.statements[0].historicalOffice,/House 18B/);
+  assert.match(member("15481").publicSearchReview.statements[0].historicalOffice,/Senate 19/);
+  assert.equal(member("15542").publicSearchReview.sourceLeads[0].kind,"publisher_extract_full_page_unavailable");
+  for(const id of ["15542","15627","15645","15483"])assert.ok(!member(id).publicSearchReview.statements);
+});
