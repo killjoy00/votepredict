@@ -1,8 +1,6 @@
 name: "Probe #514 CFB lobbyist Wayback proof"
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

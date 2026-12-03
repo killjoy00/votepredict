@@ -199,7 +199,7 @@ test('reviewed first attempt main-only owner comment or genuine push, never a PR
 });
 test('workflow has no Neon/private input, no source body upload, and script validates as JavaScript',()=>{
  const wf=readFileSync('.github/workflows/senate-864-cfb-2021-22-public-original-csv-v1.yml','utf8');
- assert.match(wf,/issue_comment:\n    types: \[created\]/);
+ assert.doesNotMatch(wf,/^  issue_comment:/m);
  assert.match(wf,/github\.event\.issue\.number == 864/);
  assert.match(wf,/github\.event\.comment\.user\.login == 'killjoy00'/);
  assert.match(wf,/github\.event\.comment\.author_association == 'OWNER'/);

@@ -1,8 +1,6 @@
 name: Revisor process-history direct backfill
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

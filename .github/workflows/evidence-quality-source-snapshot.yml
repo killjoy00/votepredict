@@ -1,8 +1,6 @@
 name: Evidence Quality v1 source snapshots
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
     inputs:
       limit:
