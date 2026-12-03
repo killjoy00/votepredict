@@ -482,3 +482,25 @@ test("December 3 Gruenhagen source reuse and Frentz historical conditional answe
   assert.equal(member("15542").publicSearchReview.sourceLeads[0].kind,"publisher_extract_full_page_unavailable");
   for(const id of ["15542","15627","15645","15483"])assert.ok(!member(id).publicSearchReview.statements);
 });
+
+
+test("December 3 racetrack retail and pull-tab restoration statements stay historical and do not imply mobile or tribal licensing",()=>{
+  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+  const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+  for(const [id,topic,index,choice] of [["15602","retail_sports",0,"supportive"],["15602","racing",1,"conditional"],["15604","electronic_pulltabs",0,"supportive"],["15544","electronic_pulltabs",0,"supportive"]] as const){
+    const m=member(id), s=m.publicSearchReview.statements[index], c=m.issueEvidenceMatrix[topic];
+    assert.equal(s.topic,topic);
+    assert.equal(s.classification,choice);
+    assert.equal(s.archivePreflight.exactUrlSourceReceiptCount,0);
+    assert.equal(s.archivePreflight.exactUrlCanonicalSourceRows,0);
+    assert.ok(c.direct.some((r:IssueRef)=>r.type==="representative_statement"&&r.ref==="statement:"+index&&r.choice===choice&&r.retainedOriginal===false));
+    assert.equal(c.presentPosition,"unknown");
+    assert.equal(c.productionAdmission,"not_certified");
+    for(const t of ["mobile_sports","tribal_exclusivity","casino_expansion"])assert.ok(!m.issueEvidenceMatrix[t].direct.some((r:IssueRef)=>r.type==="representative_statement"));
+  }
+  assert.match(member("15602").publicSearchReview.statements[0].qualification,/Exact bill version not established/);
+  assert.match(member("15544").publicSearchReview.statements[0].proposal,/HF733/);
+  assert.equal(member("15603").publicSearchReview.sourceLeads[0].kind,"nondirectional_agenda_comment");
+  for(const id of ["15603","15646","15561"])assert.ok(!member(id).publicSearchReview.statements);
+  for(const id of ["15646","15561"])assert.equal(member(id).publicSearchReview.sourceLeads[0].kind,"unanswered_questionnaire");
+});
