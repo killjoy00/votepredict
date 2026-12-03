@@ -307,6 +307,8 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Grand Portage Lodge and Casino", "senate:3", "15577"],
     ["Shooting Star Casino Hotel, Mahnomen", "house:2B", "15458"],
     ["Shooting Star Casino Hotel, Mahnomen", "senate:2", "15395"],
+    ["Prairie’s Edge Casino Resort", "house:15A", "15664"],
+    ["Prairie’s Edge Casino Resort", "senate:15", "15688"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -771,6 +773,20 @@ test("Mahnomen facility context preserves source limitations and pending retenti
  for(const l of links){
   assert.match(l.premisesLocator,/page-image endpoint unavailable/);
   assert.match(l.qualification,/Separate Bagley property excluded/);
+  assert.equal(l.positionInferenceAllowed,false); assert.equal(l.originalRetentionVerified,false);
+  for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.districtSource]) assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
+ }
+});
+
+
+test("Prairie’s Edge district context uses physical premises and dated whole-county boundaries",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const links=raw.districtContextSourcePlan.municipalityDistrictReview.links.filter((l:any)=>l.venue==="Prairie’s Edge Casino Resort");
+ assert.equal(links.length,2);
+ for(const l of links){
+  assert.match(l.premisesLocator,/table 2\.22/);
+  assert.match(l.districtLocator,/September 2026.*all Yellow Medicine County/);
+  assert.match(l.qualification,/not a parcel or point-in-polygon check/);
   assert.equal(l.positionInferenceAllowed,false); assert.equal(l.originalRetentionVerified,false);
   for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.districtSource]) assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
  }
