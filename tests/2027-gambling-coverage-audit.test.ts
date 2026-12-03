@@ -165,7 +165,7 @@ test("all projected members have explicit issue cells, exact references, and no 
         } else if (ref.type === "sponsorship") {
           assert.ok(member.proposalSpecificSponsorshipReview.some(r => r.ref === ref.ref));
           assert.equal(ref.choice, "listed_author");
-        } else if (ref.type === "candidate_statement" || ref.type === "representative_testimony") {
+        } else if (ref.type === "candidate_statement" || ref.type === "representative_testimony" || ref.type === "representative_statement") {
           assert.match(ref.ref, /^statement:[0-9]+$/);
           assert.ok(member.publicSearchReview?.statements?.[Number(ref.ref.split(":")[1])]);
         } else if (ref.type === "amendment_motion") {
