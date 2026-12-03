@@ -600,3 +600,30 @@ test("December 3 returning screens retain direct proposal context and reject att
   assert.equal(raw.returningIndividualReview.committeeQuestionFollowup.additionalQuestion.status,"exact_proposal_scope_hold");
   assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
 });
+
+
+test("retention census assigns each reviewed source a unique routing disposition without authorizing acquisition or admission",()=>{
+  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+  const q=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-original-source-queue-20261202.json","utf8"));
+  const inventory=raw.retentionFollowupInventory;
+  const rows=inventory.rows as Array<{key:string;urls:string[];references:string[];types:string[];admittedStatementRefs:unknown[];firstBatchIds:string[];governmentRefs:string[];exclusions:string[];disposition:string;preflight:{metadataRows:number;retainedMetadataBodies:number;receipts:number;validRetainedReceipts:number}}>;
+  assert.equal(rows.length,inventory.total);
+  assert.equal(new Set(rows.map(r=>r.key)).size,rows.length);
+  const counts:Record<string,number>={};
+  for(const r of rows){
+    counts[r.disposition]=(counts[r.disposition]??0)+1;
+    assert.ok(r.urls.length);
+    assert.equal(new Set(r.references).size,r.references.length);
+    assert.ok(r.preflight.validRetainedReceipts<=r.preflight.receipts);
+    assert.ok(r.preflight.retainedMetadataBodies<=r.preflight.metadataRows);
+    if(r.disposition==="admitted_original_reuse")assert.ok(r.admittedStatementRefs.length&&r.preflight.validRetainedReceipts>0);
+    if(r.disposition==="future_retention_review_required")assert.equal(r.preflight.validRetainedReceipts+r.preflight.retainedMetadataBodies,0);
+    if(r.disposition==="cross_agent_hold_reuse")assert.ok(r.governmentRefs.length||r.exclusions.some(reason=>reason.includes("#1697")||reason.includes("#1701")));
+  }
+  assert.deepEqual(counts,inventory.sourceCounts);
+  assert.deepEqual(rows.flatMap(r=>r.firstBatchIds).sort(),q.sources.map((s:{id:string})=>s.id).sort());
+  assert.equal(rows.flatMap(r=>r.admittedStatementRefs).length,3);
+  for(const r of rows.filter(r=>r.disposition==="existing_first_queue"))assert.ok(r.firstBatchIds.length);
+  assert.match(inventory.scope,/neither a new evidence store nor an executable queue/);
+  assert.match(inventory.aliasQualification,/not proof of equivalent content/);
+});
