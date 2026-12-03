@@ -25789,11 +25789,18 @@
           "productionAdmission": "not_certified"
         },
         "lottery": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "opposed",
+              "retainedOriginal": false
+            }
+          ],
           "package": [],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         }
       },
@@ -25829,6 +25836,36 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name/variant gambling, sports betting, pull-tab and official publisher searches; not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "statements": [
+          {
+            "topic": "lottery",
+            "proposal": "Availability of Minnesota lottery games at gas pumps",
+            "classification": "opposed",
+            "sourceUrl": "https://www.mprnews.org/story/2014/03/25/minnesota-lawmakers-want-to-ban-online-lottery-sales",
+            "publishedDate": "2014-03-25",
+            "locator": "Paragraphs explicitly identifying Rep. Greg Davids (R-Preston) and his underage-gaming/addiction concerns",
+            "summary": "Publisher reports that Davids favored rolling back lottery sales at gas pumps and quotes his concern about underage gambling and addiction.",
+            "quote": "you're going to have underage gaming",
+            "sourceKind": "publisher-reported statement with direct attributed quotation",
+            "historicalOffice": "Minnesota House 28B, R, 2013-2014",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?id=10123",
+            "qualification": "Historical lottery distribution channel only; exact bill and individual vote not established. No inference on online sweepstakes, current policy, or all lottery products.",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Primary read-only exact-path census across publisher host aliases found no matching canonical source or retained shared receipt; recheck URL and original hash before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -26329,6 +26366,12 @@
               "type": "reconciled_roll",
               "ref": "V20",
               "choice": "yea"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
             }
           ],
           "package": [],
@@ -26442,6 +26485,35 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name/variant gambling, sports betting, pull-tab and official publisher searches; not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "statements": [
+          {
+            "topic": "electronic_pulltabs",
+            "proposal": "2025 HF733: restore electronic pull-tab gaming features removed by the 2023 law",
+            "classification": "supportive",
+            "sourceUrl": "https://www.house.mn.gov/members/profile/news/15500/50177",
+            "publishedDate": "2025-02-21",
+            "locator": "Opening paragraph expressly identifies HF733 and Mekeland's support; closing quotation explains restoration rationale",
+            "summary": "Official member publication explicitly reports Mekeland's support for HF733 to restore the original electronic pull-tab features; he cites charity and business revenue impacts.",
+            "quote": "House Republicans are looking to correct this injustice",
+            "sourceKind": "official member-published legislative update with direct attributed quotation",
+            "historicalOffice": "Minnesota House 27A, R, 2025-2026",
+            "qualification": "Support for named HF733 restoration only; not a named roll-call choice or independent verification of financial impact claims. No implication for mobile/retail sports betting, tribal exclusivity, or casino expansion.",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Primary read-only exact-path census across publisher host aliases found no matching canonical source or retained shared receipt; recheck URL and original hash before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -26665,6 +26737,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name/variant gambling, sports betting, pull-tab and official publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Official profile and secondary bill listings surfaced; no additional attributable issue-specific statement found in this screen."
       }
     },
     {
@@ -27001,6 +27080,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name/variant gambling, sports betting, pull-tab and official publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Committee agenda and existing Senate roll evidence only; attendance or membership is not a statement."
       }
     },
     {
@@ -27291,6 +27377,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name/variant gambling, sports betting, pull-tab and official publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Secondary HF4090 authorship listing only; existing corroborated proposal sponsorships preserved; no new attributable statement."
       }
     },
     {
@@ -27541,6 +27634,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name/variant gambling, sports betting, pull-tab and official publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Commerce committee materials include unrelated named motions and a referral with an inconsistent bill identifier; no attributed gambling statement or named gambling vote added."
       }
     },
     {
@@ -65464,7 +65564,7 @@
       "total": 201,
       "withReconciledSubstantiveRoll": 130,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 31,
+      "withAttributedPolicyStatement": 33,
       "withAnyOfTheseThree": 147,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 3
@@ -65482,7 +65582,7 @@
       "total": 150,
       "withReconciledSubstantiveRoll": 129,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 24,
+      "withAttributedPolicyStatement": 26,
       "withAnyOfTheseThree": 139,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 0
@@ -65491,7 +65591,7 @@
       "total": 134,
       "withReconciledSubstantiveRoll": 80,
       "withCorroboratedAuthorship": 43,
-      "withAttributedPolicyStatement": 23,
+      "withAttributedPolicyStatement": 25,
       "withAnyOfTheseThree": 93,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 1
@@ -65518,7 +65618,7 @@
       "total": 85,
       "withReconciledSubstantiveRoll": 57,
       "withCorroboratedAuthorship": 42,
-      "withAttributedPolicyStatement": 23,
+      "withAttributedPolicyStatement": 25,
       "withAnyOfTheseThree": 69,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 1
@@ -65585,12 +65685,18 @@
         "12268",
         "15605",
         "15606",
-        "15545"
+        "15545",
+        "10123",
+        "15500",
+        "15626",
+        "15491",
+        "15632",
+        "15643"
       ],
-      "newAttributedMembers": 21,
-      "newStatements": 28,
-      "explicitUnknowns": 33,
-      "remaining": 93,
+      "newAttributedMembers": 23,
+      "newStatements": 30,
+      "explicitUnknowns": 37,
+      "remaining": 87,
       "qualification": "Remaining is members without explicit publicSearchReview receipt; earlier 11-member search scope is separately reported, not double-counted as attributable evidence. No repeat searches of these exact query sets."
     },
     "proceduralSourceLead": {
@@ -65618,17 +65724,17 @@
     "latestSourceReview": {
       "date": "2026-12-03",
       "screened": [
-        "15560",
-        "15366",
-        "12268",
-        "15605",
-        "15606",
-        "15545"
+        "10123",
+        "15500",
+        "15626",
+        "15491",
+        "15632",
+        "15643"
       ],
-      "attributedMembers": 0,
-      "statements": 0,
-      "unknowns": 6,
-      "qualification": "V20 separate gain: 128/128 existing canonical choices reconciled to exact journal question, original missing. Previous head b37c4469 green CI 47076505888 and archive verify 47076505987; independent readback 3/3 supplement original and links intact, zero advisory locks. No protected write."
+      "attributedMembers": 2,
+      "statements": 2,
+      "unknowns": 4,
+      "qualification": "Mekeland official member publication expressly names HF733; Davids MPR 2014 quote concerns gas-pump lottery availability, with historical House 28B identity confirmed by LRL. Both exact publisher paths absent from canonical/receipt inventory; retain in future bounded batch, not the locked 29-source queue. No protected write or production admission."
     }
   },
   "newPublisherRollReviews": {
@@ -66712,7 +66818,7 @@
             "candidate_statement": 0,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 10
+            "representative_statement": 11
           }
         },
         "casino_expansion": {
@@ -66792,10 +66898,10 @@
           }
         },
         "lottery": {
-          "direct": 0,
+          "direct": 1,
           "packageOnly": 0,
           "leadOnly": 1,
-          "unknown": 200,
+          "unknown": 199,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
@@ -66803,7 +66909,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 1,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         }
       },
@@ -67108,7 +67214,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 10
+            "representative_statement": 11
           }
         },
         "casino_expansion": {
@@ -67188,10 +67294,10 @@
           }
         },
         "lottery": {
-          "direct": 0,
+          "direct": 1,
           "packageOnly": 0,
           "leadOnly": 0,
-          "unknown": 150,
+          "unknown": 149,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
@@ -67199,7 +67305,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         }
       },
@@ -67306,7 +67412,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 10
+            "representative_statement": 11
           }
         },
         "casino_expansion": {
@@ -67386,10 +67492,10 @@
           }
         },
         "lottery": {
-          "direct": 0,
+          "direct": 1,
           "packageOnly": 0,
           "leadOnly": 0,
-          "unknown": 134,
+          "unknown": 133,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
@@ -67397,7 +67503,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         }
       },
@@ -67900,7 +68006,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 10
+            "representative_statement": 11
           }
         },
         "casino_expansion": {
@@ -67980,10 +68086,10 @@
           }
         },
         "lottery": {
-          "direct": 0,
+          "direct": 1,
           "packageOnly": 0,
           "leadOnly": 0,
-          "unknown": 85,
+          "unknown": 84,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
@@ -67991,7 +68097,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         }
       }
