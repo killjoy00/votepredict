@@ -678,3 +678,15 @@ test("SF1949 named amendment offers are historical proposals, not individual vot
   assert.ok(inv.find((x:any)=>x.urls.includes(rows[0].amendmentUrl)).firstBatchIds.includes("G16"));
   for(const r of rows.slice(1))assert.equal(inv.find((x:any)=>x.urls.includes(r.amendmentUrl)).disposition,"future_retention_review_required");
 });
+
+
+test("December 3 lottery and charitable raffle evidence remains proposal scoped",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+ const source=raw.sponsorshipSourceReviews.find((s:{id:string})=>s.id==="A62");
+ assert.equal(source.identifier,"HF51");assert.equal(source.session,"2015-2016");assert.deepEqual(source.issueTopics,["lottery"]);assert.equal(source.originalBodyRetentionVerified,false);
+ for(const [id,added] of [["10123","2015-01-08"],["12269","2015-01-12"]]){const row=member(id);const relationship=row.proposalSpecificSponsorshipReview.find((r:{ref:string})=>r.ref==="A62");assert.equal(relationship.authorAddedOn,added);assert.equal(relationship.classification,"supportive");assert.ok(row.issueEvidenceMatrix.lottery.direct.some((r:{type:string;ref:string;choice:string})=>r.type==="sponsorship"&&r.ref==="A62"&&r.choice==="listed_author"));for(const [topic,cell] of Object.entries(row.issueEvidenceMatrix) as [string,{direct:{ref:string}[];package:{ref:string}[]}][])if(topic!=="lottery")assert.ok(![...cell.direct,...cell.package].some(r=>r.ref==="A62"));}
+ for(const [id,topic] of [["15441","charitable"],["15584","charitable"],["15515","lottery"]]){const row=member(id);const s=row.publicSearchReview.statements[0];assert.equal(s.topic,topic);assert.equal(s.classification,"supportive");assert.equal(s.archivePreflight.retainedOriginalCount,0);assert.ok(raw.retentionFollowupInventory.rows.some((r:{urls:string[];references:string[]})=>r.urls.includes(s.sourceUrl)&&r.references.includes("statement:"+id+":0")));assert.ok(row.issueEvidenceMatrix[topic].direct.some((r:{type:string;ref:string})=>r.type==="representative_statement"&&r.ref==="statement:0"));}
+ assert.equal(member("15584").publicSearchReview.priorSearchReview.status,"no_additional_attributed_gambling_statement_found_in_this_screen");assert.equal(member("15441").publicSearchReview.statements[0].archivePreflight.exactUrlCanonicalSourceRows,1);
+ assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
+});

@@ -25588,6 +25588,15 @@
           "authorDateNote": "Initial author list, introduction action date",
           "identity": "Official own-chamber authors matched to historical House membership by exact LRL identity",
           "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A62",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2015-01-08",
+          "authorDateNote": "Introduction action; initial listed author",
+          "identity": "Official own-chamber author list matched historical 2015-2016 House 28B R membership and exact LRL identity.",
+          "status": "official_author_list_checked_original_retention_pending"
         }
       ],
       "issueEvidenceMatrix": {
@@ -25822,6 +25831,11 @@
               "ref": "statement:0",
               "choice": "opposed",
               "retainedOriginal": false
+            },
+            {
+              "type": "sponsorship",
+              "ref": "A62",
+              "choice": "listed_author"
             }
           ],
           "package": [],
@@ -40347,11 +40361,18 @@
           "productionAdmission": "not_certified"
         },
         "charitable": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
+            }
+          ],
           "package": [],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "electronic_pulltabs": {
@@ -40477,10 +40498,40 @@
       },
       "publicSearchReview": {
         "date": "2026-12-03",
-        "method": "Bounded individual exact-name gambling, sports betting, pull-tab and publisher searches; not exhaustive.",
-        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
-        "limitation": "No negative evidence inferred; not exhaustive.",
-        "notes": "Secondary transcript result describes a different senator's proposal; no attribution to Seeberger."
+        "method": "Bounded exact-name/topic search; complete publisher article reviewed and historical LRL identity matched.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal statement only; original retention and admission pending; no present position inferred.",
+        "priorSearchReview": {
+          "date": "2026-12-03",
+          "method": "Bounded individual exact-name gambling, sports betting, pull-tab and publisher searches; not exhaustive.",
+          "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+          "limitation": "No negative evidence inferred; not exhaustive.",
+          "notes": "Secondary transcript result describes a different senator's proposal; no attribution to Seeberger."
+        },
+        "statements": [
+          {
+            "topic": "charitable",
+            "proposal": "2026 meat raffle modernization of ticket and prize limits",
+            "classification": "supportive",
+            "sourceUrl": "https://www.cbsnews.com/minnesota/news/meat-raffle-modernization-act-minnesota-capitol/",
+            "publishedDate": "2026-05-14",
+            "locator": "Attributed Seeberger quote about modernization change",
+            "summary": "Supports proposed specific raffle modernization.",
+            "quote": "make this common sense change",
+            "sourceKind": "publisher-reported attributed statement",
+            "historicalOffice": "Minnesota Senate 41, DFL, 2025-2026",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15584",
+            "qualification": "Specific charitable meat raffle measure only; no broad expansion or pull-tab inference.",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Read-only source/receipt census including enumerated publisher hostname aliases and conservative case-insensitive path hold. Existing metadata is not retained original content. Recheck before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -42154,6 +42205,19 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Official 2017 HF111 article reports a question about campaign raffle circumvention, not support or opposition.",
+        "sourceLeads": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/SessionDaily/Story/12402",
+            "classification": "nondirectional_committee_question"
+          }
+        ]
       }
     },
     {
@@ -42503,6 +42567,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Secondary HF4437 authorship results; no additional attributable statement."
       }
     },
     {
@@ -42650,6 +42721,15 @@
           "authorAddedOn": "2022-03-03",
           "authorDateNote": null,
           "identity": "Existing exact member-linked archive lead corroborated by official author list",
+          "status": "official_author_list_checked_original_retention_pending"
+        },
+        {
+          "ref": "A62",
+          "classification": "supportive",
+          "scope": "historical sponsorship of named proposal only",
+          "authorAddedOn": "2015-01-12",
+          "authorDateNote": "Explicit author-added action",
+          "identity": "Official own-chamber author list matched historical 2015-2016 House 43B DFL membership and exact LRL identity.",
           "status": "official_author_list_checked_original_retention_pending"
         }
       ],
@@ -42803,11 +42883,17 @@
           "productionAdmission": "not_certified"
         },
         "lottery": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "A62",
+              "choice": "listed_author"
+            }
+          ],
           "package": [],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         }
       },
@@ -42868,6 +42954,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "2014 Star Tribune lottery excerpt has ambiguous context; full page unavailable. Confirmed 2015 HF51 authorship separately."
       }
     },
     {
@@ -43322,6 +43415,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Secondary roll-list results; no additional attributable statement."
       }
     },
     {
@@ -43665,7 +43765,14 @@
       },
       "amendmentMotionReferences": [
         "M2"
-      ]
+      ],
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Prior amendment motion remains separate; no additional attributable statement."
+      }
     },
     {
       "lrlId": "15555",
@@ -43993,6 +44100,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Committee procedure and source listings do not establish a policy statement."
       }
     },
     {
@@ -44260,6 +44374,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "No individual attribution in returned results."
       }
     },
     {
@@ -44645,6 +44766,19 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Official HF111 article reports a question about raffle participants' presence, not a policy position.",
+        "sourceLeads": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/SessionDaily/Story/12402",
+            "classification": "nondirectional_committee_question"
+          }
+        ]
       }
     },
     {
@@ -44995,6 +45129,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Committee lists and unrelated transcript material."
       }
     },
     {
@@ -45225,6 +45366,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Profile and unrelated results."
       }
     },
     {
@@ -45538,6 +45686,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Profile search did not establish individual attribution."
       }
     },
     {
@@ -45835,6 +45990,19 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "CBS Feb. 19, 2025 quote about promises to sovereign neighbors does not establish a standalone pull-tab position.",
+        "sourceLeads": [
+          {
+            "sourceUrl": "https://www.cbsnews.com/minnesota/news/minnesota-house-bill-remove-restrictions-e-pull-tabs/",
+            "classification": "nondirectional_context_not_standalone_electronic_pulltab_position"
+          }
+        ]
       }
     },
     {
@@ -46059,6 +46227,12 @@
               "type": "sponsorship",
               "ref": "A45",
               "choice": "listed_author"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
             }
           ],
           "package": [],
@@ -46194,6 +46368,36 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded exact-name/topic search; complete publisher article reviewed and historical LRL identity matched.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal statement only; original retention and admission pending; no present position inferred.",
+        "statements": [
+          {
+            "topic": "charitable",
+            "proposal": "2026 proposal to raise the meat raffle prize cap to $200 while retaining the $70 cash prize cap",
+            "classification": "supportive",
+            "sourceUrl": "https://www.house.mn.gov/members/Profile/News/15441/51844",
+            "publishedDate": "2026-03-20",
+            "locator": "Meat Raffle section",
+            "summary": "Expressly supports the charitable raffle change.",
+            "quote": "Proud to support a fun, uniquely Minnesotan tradition",
+            "sourceKind": "official member-published legislative update",
+            "historicalOffice": "Minnesota House 48A, R, 2025-2026",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15441",
+            "qualification": "Proposal described in update; relates to HF4090 subject, not identified engrossment, passage, or broad expansion.",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 1,
+              "retainedOriginalCount": 0,
+              "qualification": "Read-only source/receipt census including enumerated publisher hostname aliases and conservative case-insensitive path hold. Existing metadata is not retained original content. Recheck before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -46430,6 +46634,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Election and profile results."
       }
     },
     {
@@ -46933,6 +47144,19 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Feb. 18, 2022 caucus release excerpt suggests support for sports wagering; full publisher page unavailable, hold.",
+        "sourceLeads": [
+          {
+            "sourceUrl": "https://www.mnsenaterepublicans.com/senator-julia-coleman-co-authors-bill-to-fully-legalize-sports-betting-in-minnesota-bipartisan-support-expected-in-the-senate/",
+            "classification": "publisher_extract_full_page_unavailable"
+          }
+        ]
       }
     },
     {
@@ -47160,6 +47384,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Commerce committee lawful-gambling presentation did not establish individual attribution."
       }
     },
     {
@@ -47438,11 +47669,18 @@
           "productionAdmission": "not_certified"
         },
         "lottery": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
+            }
+          ],
           "package": [],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         }
       },
@@ -47509,6 +47747,36 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded exact-name/topic search; complete publisher article reviewed and historical LRL identity matched.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal statement only; original retention and admission pending; no present position inferred.",
+        "statements": [
+          {
+            "topic": "lottery",
+            "proposal": "2021 protection of identity privacy for lottery winners receiving prizes above $10,000",
+            "classification": "supportive",
+            "sourceUrl": "https://www.house.mn.gov/members/profile/news/15515/31924",
+            "publishedDate": "2021-05-06",
+            "locator": "Member update describing lottery winner privacy",
+            "summary": "Supports protecting lottery winners' identities.",
+            "quote": "this bill strives to protect Minnesotans from the harm that can sometimes accompany these financial windfalls",
+            "sourceKind": "official member-published legislative update",
+            "historicalOffice": "Minnesota House 48B, DFL, 2021-2022",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15515",
+            "qualification": "Privacy protection only, no lottery expansion, mobile wagering or addiction safeguard inference.",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Read-only source/receipt census including enumerated publisher hostname aliases and conservative case-insensitive path hold. Existing metadata is not retained original content. Recheck before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -47938,6 +48206,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Official profile results only."
       }
     },
     {
@@ -48324,6 +48599,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Figurative gambling references unrelated to policy."
       }
     },
     {
@@ -48904,6 +49186,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual name/topic search for gambling, sports betting, charitable gambling and lottery; coverage varies and is not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Bounded compound name/topic search returned committee results without individual policy text; broader search may yield evidence."
       }
     },
     {
@@ -65859,14 +66148,30 @@
       "originalBodyRetentionVerified": false,
       "officialOwnChamberAuthorCount": 2,
       "qualification": "Named author list and dated introduction/addition actions; historical sponsorship only, not a final vote or endorsement of every provision."
+    },
+    {
+      "id": "A62",
+      "session": "2015-2016",
+      "identifier": "HF51",
+      "introducedOn": "2015-01-08",
+      "proposal": "Suspend lottery ticket sales through a website or self-service device",
+      "issueTopics": [
+        "lottery"
+      ],
+      "sourceUrl": "https://www.revisor.mn.gov/bills/89/2015/0/HF/51/",
+      "sourceType": "official_revisor_bill_status_authors_list",
+      "reviewedOn": "2026-12-03",
+      "originalBodyRetentionVerified": false,
+      "officialOwnChamberAuthorCount": 3,
+      "qualification": "Official Revisor title, initial author and dated author-addition actions. Third author not in projected roster; no relationship added. Exact version PDF visual review unavailable; no specific clause or final passage claim."
     }
   ],
   "sponsorshipReviewSummary": {
-    "billStatusPagesReviewed": 61,
+    "billStatusPagesReviewed": 62,
     "all": {
       "members": 201,
       "withSponsorship": 72,
-      "memberBillPairs": 155,
+      "memberBillPairs": 157,
       "topics": {
         "charitable": 51,
         "tax_revenue_regulation": 63,
@@ -65876,7 +66181,8 @@
         "electronic_pulltabs": 13,
         "tribal_exclusivity": 5,
         "safeguards": 1,
-        "casino_expansion": 0
+        "casino_expansion": 0,
+        "lottery": 2
       }
     },
     "incoming": {
@@ -65892,13 +66198,14 @@
         "electronic_pulltabs": 0,
         "tribal_exclusivity": 0,
         "safeguards": 0,
-        "casino_expansion": 0
+        "casino_expansion": 0,
+        "lottery": 0
       }
     },
     "returning": {
       "members": 150,
       "withSponsorship": 72,
-      "memberBillPairs": 155,
+      "memberBillPairs": 157,
       "topics": {
         "charitable": 51,
         "tax_revenue_regulation": 63,
@@ -65908,13 +66215,14 @@
         "electronic_pulltabs": 13,
         "tribal_exclusivity": 5,
         "safeguards": 1,
-        "casino_expansion": 0
+        "casino_expansion": 0,
+        "lottery": 2
       }
     },
     "house": {
       "members": 134,
       "withSponsorship": 43,
-      "memberBillPairs": 75,
+      "memberBillPairs": 77,
       "topics": {
         "charitable": 30,
         "tax_revenue_regulation": 38,
@@ -65924,7 +66232,8 @@
         "electronic_pulltabs": 9,
         "tribal_exclusivity": 5,
         "safeguards": 1,
-        "casino_expansion": 0
+        "casino_expansion": 0,
+        "lottery": 2
       }
     },
     "senate": {
@@ -65940,13 +66249,14 @@
         "electronic_pulltabs": 4,
         "tribal_exclusivity": 0,
         "safeguards": 0,
-        "casino_expansion": 0
+        "casino_expansion": 0,
+        "lottery": 0
       }
     },
     "DFL": {
       "members": 116,
       "withSponsorship": 30,
-      "memberBillPairs": 58,
+      "memberBillPairs": 59,
       "topics": {
         "charitable": 12,
         "tax_revenue_regulation": 25,
@@ -65956,13 +66266,14 @@
         "electronic_pulltabs": 1,
         "tribal_exclusivity": 0,
         "safeguards": 1,
-        "casino_expansion": 0
+        "casino_expansion": 0,
+        "lottery": 1
       }
     },
     "R": {
       "members": 85,
       "withSponsorship": 42,
-      "memberBillPairs": 97,
+      "memberBillPairs": 98,
       "topics": {
         "charitable": 39,
         "tax_revenue_regulation": 38,
@@ -65972,7 +66283,8 @@
         "electronic_pulltabs": 12,
         "tribal_exclusivity": 5,
         "safeguards": 0,
-        "casino_expansion": 0
+        "casino_expansion": 0,
+        "lottery": 1
       }
     },
     "unmatchedExpectedAuthorRows": [],
@@ -66370,7 +66682,7 @@
       "total": 201,
       "withReconciledSubstantiveRoll": 130,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 41,
+      "withAttributedPolicyStatement": 44,
       "withAnyOfTheseThree": 147,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 3
@@ -66388,7 +66700,7 @@
       "total": 150,
       "withReconciledSubstantiveRoll": 129,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 34,
+      "withAttributedPolicyStatement": 37,
       "withAnyOfTheseThree": 139,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 0
@@ -66397,7 +66709,7 @@
       "total": 134,
       "withReconciledSubstantiveRoll": 80,
       "withCorroboratedAuthorship": 43,
-      "withAttributedPolicyStatement": 30,
+      "withAttributedPolicyStatement": 32,
       "withAnyOfTheseThree": 93,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 1
@@ -66406,7 +66718,7 @@
       "total": 67,
       "withReconciledSubstantiveRoll": 50,
       "withCorroboratedAuthorship": 29,
-      "withAttributedPolicyStatement": 11,
+      "withAttributedPolicyStatement": 12,
       "withAnyOfTheseThree": 54,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 2
@@ -66415,7 +66727,7 @@
       "total": 116,
       "withReconciledSubstantiveRoll": 73,
       "withCorroboratedAuthorship": 30,
-      "withAttributedPolicyStatement": 10,
+      "withAttributedPolicyStatement": 12,
       "withAnyOfTheseThree": 78,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 2
@@ -66424,7 +66736,7 @@
       "total": 85,
       "withReconciledSubstantiveRoll": 57,
       "withCorroboratedAuthorship": 42,
-      "withAttributedPolicyStatement": 31,
+      "withAttributedPolicyStatement": 32,
       "withAnyOfTheseThree": 69,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 1
@@ -66527,12 +66839,32 @@
         "15584",
         "15617",
         "15512",
-        "15585"
+        "15585",
+        "10772",
+        "12269",
+        "15396",
+        "15398",
+        "15450",
+        "15513",
+        "15517",
+        "15518",
+        "15555",
+        "15556",
+        "15618",
+        "15619",
+        "15620",
+        "15621",
+        "15622",
+        "15630",
+        "15633",
+        "15655",
+        "15441",
+        "15515"
       ],
-      "newAttributedMembers": 31,
-      "newStatements": 47,
-      "explicitUnknowns": 59,
-      "remaining": 57,
+      "newAttributedMembers": 34,
+      "newStatements": 50,
+      "explicitUnknowns": 76,
+      "remaining": 37,
       "qualification": "Remaining is members without explicit publicSearchReview receipt; earlier 11-member search scope is separately reported, not double-counted as attributable evidence. No repeat searches of these exact query sets."
     },
     "proceduralSourceLead": {
@@ -66560,29 +66892,36 @@
     "latestSourceReview": {
       "date": "2026-12-03",
       "screened": [
-        "15382",
-        "15652",
-        "15381",
-        "15507",
-        "15640",
-        "15614",
-        "15582",
-        "15505",
-        "15634",
-        "15510",
-        "15583",
-        "15466",
-        "15650",
-        "10403",
-        "15584",
-        "15617",
-        "15512",
-        "15585"
+        "10772",
+        "12269",
+        "15396",
+        "15398",
+        "15450",
+        "15513",
+        "15517",
+        "15518",
+        "15555",
+        "15556",
+        "15618",
+        "15619",
+        "15620",
+        "15621",
+        "15622",
+        "15630",
+        "15633",
+        "15655",
+        "15441",
+        "15515"
+      ],
+      "revisited": [
+        "15584"
       ],
       "attributedMembers": 3,
-      "statements": 9,
-      "unknowns": 15,
-      "qualification": "Housley, Stephenson, Marty statements source reviewed with historical LRL identity; mobile and retail kept separate; Marty's conditions not coded as unconditional opposition or support. Bahner's concerns/questions retained as nondirectional leads. New exact URL census and retention routing updated; no protected write. Prior head 84c63fd7 green CI 47125384990 and archive verification 47125385174."
+      "statements": 3,
+      "unknowns": 18,
+      "priorUnknownConverted": 1,
+      "sponsorships": 2,
+      "qualification": "Nash and Seeberger meat raffle modernization; Kotyza-Witthuhn lottery winner privacy; 2015 HF51 official author relationships. Questions and incomplete publisher access held. Nash canonical metadata has no original body or source receipt. No acquisition/admission."
     },
     "committeeQuestionFollowup": {
       "date": "2026-12-03",
@@ -67667,10 +68006,10 @@
           }
         },
         "charitable": {
-          "direct": 52,
+          "direct": 53,
           "packageOnly": 12,
           "leadOnly": 0,
-          "unknown": 137,
+          "unknown": 136,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 14,
@@ -67678,7 +68017,7 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0,
+            "representative_statement": 2,
             "amendment_motion": 1
           }
         },
@@ -67775,18 +68114,18 @@
           }
         },
         "lottery": {
-          "direct": 1,
+          "direct": 3,
           "packageOnly": 0,
           "leadOnly": 1,
-          "unknown": 199,
+          "unknown": 197,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
-            "sponsorship": 0,
+            "sponsorship": 2,
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 1,
-            "representative_statement": 1
+            "representative_statement": 2
           }
         }
       },
@@ -68069,10 +68408,10 @@
           }
         },
         "charitable": {
-          "direct": 51,
+          "direct": 52,
           "packageOnly": 12,
           "leadOnly": 0,
-          "unknown": 87,
+          "unknown": 86,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 14,
@@ -68080,7 +68419,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0,
+            "representative_statement": 2,
             "amendment_motion": 1
           }
         },
@@ -68177,18 +68516,18 @@
           }
         },
         "lottery": {
-          "direct": 1,
+          "direct": 3,
           "packageOnly": 0,
           "leadOnly": 0,
-          "unknown": 149,
+          "unknown": 147,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
-            "sponsorship": 0,
+            "sponsorship": 2,
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 1
+            "representative_statement": 2
           }
         }
       },
@@ -68281,7 +68620,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0,
+            "representative_statement": 1,
             "amendment_motion": 0
           }
         },
@@ -68378,18 +68717,18 @@
           }
         },
         "lottery": {
-          "direct": 1,
+          "direct": 3,
           "packageOnly": 0,
           "leadOnly": 0,
-          "unknown": 133,
+          "unknown": 131,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
-            "sponsorship": 0,
+            "sponsorship": 2,
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 1
+            "representative_statement": 2
           }
         }
       },
@@ -68471,10 +68810,10 @@
           }
         },
         "charitable": {
-          "direct": 17,
+          "direct": 18,
           "packageOnly": 5,
           "leadOnly": 0,
-          "unknown": 45,
+          "unknown": 44,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 1,
@@ -68482,7 +68821,7 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0,
+            "representative_statement": 1,
             "amendment_motion": 1
           }
         },
@@ -68672,10 +69011,10 @@
           }
         },
         "charitable": {
-          "direct": 18,
+          "direct": 19,
           "packageOnly": 4,
           "leadOnly": 0,
-          "unknown": 94,
+          "unknown": 93,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 9,
@@ -68683,7 +69022,7 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0,
+            "representative_statement": 1,
             "amendment_motion": 1
           }
         },
@@ -68780,18 +69119,18 @@
           }
         },
         "lottery": {
-          "direct": 0,
+          "direct": 2,
           "packageOnly": 0,
           "leadOnly": 1,
-          "unknown": 115,
+          "unknown": 113,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
-            "sponsorship": 0,
+            "sponsorship": 1,
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 1,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         }
       },
@@ -68884,7 +69223,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0,
+            "representative_statement": 1,
             "amendment_motion": 0
           }
         },
@@ -68988,7 +69327,7 @@
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
-            "sponsorship": 0,
+            "sponsorship": 1,
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
@@ -69403,12 +69742,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 112,
+      "future_retention_review_required": 116,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 149,
+    "total": 153,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -72960,6 +73299,98 @@
         ],
         "types": [
           "amendment_motion"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/89/2015/0/HF/51/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/89/2015/0/HF/51/"
+        ],
+        "references": [
+          "A62"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/Profile/News/15441/51844",
+        "urls": [
+          "https://www.house.mn.gov/members/Profile/News/15441/51844"
+        ],
+        "references": [
+          "statement:15441:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.cbsnews.com/minnesota/news/meat-raffle-modernization-act-minnesota-capitol/",
+        "urls": [
+          "https://www.cbsnews.com/minnesota/news/meat-raffle-modernization-act-minnesota-capitol/"
+        ],
+        "references": [
+          "statement:15584:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15515/31924",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15515/31924"
+        ],
+        "references": [
+          "statement:15515:0"
+        ],
+        "types": [
+          "attributed_statement"
         ],
         "admittedStatementRefs": [],
         "firstBatchIds": [],
