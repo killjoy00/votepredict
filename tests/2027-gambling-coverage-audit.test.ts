@@ -389,3 +389,27 @@ test("terminal gambling supplement readback is distinct from reviewed-only evide
     assert.ok(!m.issueEvidenceMatrix[topic].direct.some(r=>r.type==="representative_statement"));
   }
 });
+
+
+test("December 2 second returning batch preserves narrow historical safeguards and exclusivity attribution",()=>{
+  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+  const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+  const cases=[["15595","sports","supportive"],["15595","safeguards","supportive"],["15428","electronic_pulltabs","opposed"],["15596","electronic_pulltabs","supportive"],["15541","safeguards","supportive"],["15597","tribal_exclusivity","opposed"]];
+  for(const [id,topic,choice] of cases){
+    const m=member(id);
+    const refs=m.issueEvidenceMatrix[topic].direct.filter((r:IssueRef)=>r.type==="representative_statement"&&r.choice===choice);
+    assert.equal(refs.length,1);
+    assert.equal(refs[0].retainedOriginal,false);
+    const s=m.publicSearchReview.statements[Number(refs[0].ref.split(":")[1])];
+    assert.equal(s.topic,topic);
+    assert.equal(s.classification,choice);
+    assert.equal(s.archivePreflight.exactUrlSourceReceiptCount,0);
+    assert.equal(s.archivePreflight.exactUrlCanonicalSourceRows,0);
+    assert.equal(m.issueEvidenceMatrix[topic].presentPosition,"unknown");
+    for(const t of ["mobile_sports","retail_sports","casino_expansion"])assert.ok(!m.issueEvidenceMatrix[t].direct.some((r:IssueRef)=>r.type==="representative_statement"));
+  }
+  assert.equal(member("15537").publicSearchReview.status,"no_additional_attributed_gambling_statement_found_in_this_screen");
+  assert.ok(!member("15537").publicSearchReview.statements);
+  assert.match(member("15541").publicSearchReview.statements[0].proposal,/SF1949/);
+  assert.match(member("15428").publicSearchReview.statements[0].qualification,/not a verbatim personally spoken quote/);
+});
