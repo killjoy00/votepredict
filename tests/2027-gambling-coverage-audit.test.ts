@@ -303,6 +303,8 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Running Aces", "house:32A", "15476"],
     ["Running Aces", "senate:32", "15691"],
     ["Canterbury Park", "senate:54", "15701"],
+    ["Grand Portage Lodge and Casino", "house:3A", "15623"],
+    ["Grand Portage Lodge and Casino", "senate:3", "15577"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -750,3 +752,11 @@ test("December 3 completed bounded statement screen preserves undecided mobile r
  assert.equal(member("15552").publicSearchReview.statements[0].archivePreflight.exactUrlCanonicalSourceRows,1);
  assert.equal(member("15284").publicSearchReview.statements[0].archivePreflight.exactUrlCanonicalSourceRows,0);
 });
+
+ test("dated tribal casino inventory is context only and does not imply a complete active-site census",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const d=raw.districtContextSourcePlan.tribalCasinoInventory;
+ assert.equal(d.locations.length,19); assert.equal(new Set(d.locations).size,19); assert.equal(d.originalRetentionVerified,false);
+ const links=raw.districtContextSourcePlan.municipalityDistrictReview.links.filter((l:any)=>l.venue==="Grand Portage Lodge and Casino");
+ assert.equal(links.length,2); assert.ok(links.every((l:any)=>l.premisesSource===d.sourceUrl&&l.positionInferenceAllowed===false&&l.modelWeight===0));
+ });

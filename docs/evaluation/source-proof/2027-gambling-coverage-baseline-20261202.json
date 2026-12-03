@@ -4440,7 +4440,10 @@
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
         "notes": "Search returned member profile and general election/legislative records but no new attributable statement."
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-01-H"
+      ]
     },
     {
       "lrlId": "15656",
@@ -5013,7 +5016,10 @@
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
         "notes": "Search returned campaign homepage and legislative material without a new attributed gambling statement."
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-01-S"
+      ]
     },
     {
       "lrlId": "15657",
@@ -67165,6 +67171,22 @@
       {
         "url": "https://mn.gov/mrc/about-us/locations/",
         "description": "Official on-site Racing Commission office addresses corroborate physical venues; Running Aces address variant requires crosswalk"
+      },
+      {
+        "url": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+        "description": "March 2026 Minnesota House Research, American Indians, Indian Tribes, and State Government, printed pp.60 and 166; dated 19-location casino map and Grand Portage physical address; page images reviewed."
+      },
+      {
+        "url": "https://www.grandportage.com/",
+        "description": "Grand Portage casino operator confirms physical address and current operating hours; observed Dec 3."
+      },
+      {
+        "url": "https://pollfinder.sos.mn.gov/assets/maps/legislative/3A.pdf",
+        "description": "September 2026 SOS House 3A geometry-derived district description, all Cook County."
+      },
+      {
+        "url": "https://pollfinder.sos.mn.gov/assets/maps/senate/3.pdf",
+        "description": "September 2026 SOS Senate 3 geometry-derived district description, all Cook County."
       }
     ],
     "method": "Obtain authoritative current public facility and licensed-site extracts with dated addresses, use official 2022-plan House/Senate boundary geometries applicable to roster, spatially join once, inspect boundary and address exceptions, retain original files and joins in shared context archive. No inference from proximity, donation, tribal affiliation or venue to vote direction. Do not scrape LCC API in bulk.",
@@ -67297,14 +67319,60 @@
           "servingEligible": false,
           "canonicalWriteAllowed": false,
           "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-01-H",
+          "venue": "Grand Portage Lodge and Casino",
+          "seat": "house:3A",
+          "lrlId": "15623",
+          "municipality": "Grand Portage, Cook County",
+          "premises": "70 Casino Drive, Grand Portage, MN 55605",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "Printed pp.60 and 166 (PDF pp.62 and 168), page images reviewed; casino point in Cook County and physical street address",
+          "corroboratingPremisesSource": "https://www.grandportage.com/",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/3A.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS official district description explicitly includes all Cook County; page image reviewed",
+          "method": "Dated official premises inventory and county map plus entire county in official precinct-derived district description",
+          "qualification": "Not a parcel or point-in-polygon check; projected roster association, contextual only.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-01-S",
+          "venue": "Grand Portage Lodge and Casino",
+          "seat": "senate:3",
+          "lrlId": "15577",
+          "municipality": "Grand Portage, Cook County",
+          "premises": "70 Casino Drive, Grand Portage, MN 55605",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "Printed pp.60 and 166 (PDF pp.62 and 168), page images reviewed; casino point in Cook County and physical street address",
+          "corroboratingPremisesSource": "https://www.grandportage.com/",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/3.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS official district description explicitly includes all Cook County; page image reviewed",
+          "method": "Dated official premises inventory and county map plus entire county in official precinct-derived district description",
+          "qualification": "Not a parcel or point-in-polygon check; projected roster association, contextual only.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
         }
       ],
       "coverage": {
-        "distinctVenues": 2,
-        "distinctProjectedMembers": 3,
-        "houseDistrictLinks": 1,
-        "senateDistrictLinks": 2,
-        "remainingMembersWithoutVerifiedFacilityLink": 198
+        "distinctVenues": 3,
+        "distinctProjectedMembers": 5,
+        "houseDistrictLinks": 2,
+        "senateDistrictLinks": 3,
+        "remainingMembersWithoutVerifiedFacilityLink": 196
       },
       "holds": [
         {
@@ -67317,7 +67385,35 @@
           "reason": "Municipality spans both districts; 2025 LCC 54A map screenshot unavailable; no verified site precinct or geometry. Do not assign either House seat until precise precinct/parcel or polygon verification."
         }
       ],
-      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 198 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
+      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 196 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
+    },
+    "tribalCasinoInventory": {
+      "date": "2026-03",
+      "sourceUrl": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+      "locator": "Printed p.60 (PDF p.62), Map 3; page image reviewed",
+      "locations": [
+        "Seven Clans Warroad Casino",
+        "Grand Portage Lodge and Casino",
+        "Seven Clans Thief River Falls Casino",
+        "Seven Clans Red Lake Casino and Bingo",
+        "Fortune Bay Resort Casino",
+        "White Oak Casino",
+        "Shooting Star Casino, Bagley",
+        "Shooting Star Casino Hotel, Mahnomen",
+        "Cedar Lakes Casino & Hotel",
+        "Northern Lights Casino",
+        "Fond-du-Luth Casino",
+        "Black Bear Casino",
+        "Grand Casino Hinckley",
+        "Grand Casino Mille Lacs",
+        "Prairie’s Edge Casino Resort",
+        "Jackpot Junction Casino Hotel",
+        "Little Six Casino",
+        "Mystic Lake Casino Hotel",
+        "Treasure Island Resort and Casino"
+      ],
+      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Grand Portage separately corroborated; remaining 18 candidate locations not yet individually assigned from this inventory.",
+      "originalRetentionVerified": false
     }
   },
   "reviewedEvidenceCoverage": {
@@ -70407,12 +70503,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 129,
+      "future_retention_review_required": 133,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 166,
+    "total": 170,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -74361,6 +74457,110 @@
         "governmentRefs": [],
         "exclusions": [
           "Do not convert answer into stance; publication date uncertain; page image reviewed but shared original not retained."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+        "urls": [
+          "https://www.lrl.mn.gov/docs/2026/other/260720.pdf"
+        ],
+        "references": [
+          "district-inventory:2026-03",
+          "D-CASINO-01-H",
+          "D-CASINO-01-S"
+        ],
+        "types": [
+          "district_facility_inventory",
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; exact URL canonical metadata and preseason source-review receipt screen zero; other aliases/archives and source size still require validation before any guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.grandportage.com/",
+        "urls": [
+          "https://www.grandportage.com/"
+        ],
+        "references": [
+          "D-CASINO-01-H",
+          "D-CASINO-01-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; exact URL canonical metadata and preseason source-review receipt screen zero; other aliases/archives and source size still require validation before any guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/legislative/3A.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/legislative/3A.pdf"
+        ],
+        "references": [
+          "D-CASINO-01-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; exact URL canonical metadata and preseason source-review receipt screen zero; other aliases/archives and source size still require validation before any guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/senate/3.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/senate/3.pdf"
+        ],
+        "references": [
+          "D-CASINO-01-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; exact URL canonical metadata and preseason source-review receipt screen zero; other aliases/archives and source size still require validation before any guarded acquisition."
         ],
         "preflight": {
           "metadataRows": 0,
