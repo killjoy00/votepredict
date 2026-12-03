@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {financeReturningDiagnosticVerified,matchFinanceRosterWithReturningReview,verifyReviewedReturningReference,verifyReviewedReturningReportHeader,FINANCE_RETURNING_REVIEW_SHA,FINANCE_RETURNING_GAP_EVENT_SHA,FINANCE_RETURNING_GAP_RUN,type ReturningFinanceAliasProof,type FinanceMember,type FinanceRegistration} from '../src/evidence/2027-current-cfb-finance.js';
+import returningReview from '../docs/evaluation/source-proof/2027-cfb-returning-registration-review-20261202.json';
 import {financeRoster,parseFinanceRegistry,matchFinanceRoster,financeIdentityGapDiagnostics,financeAliasDiagnosticVerified,matchFinanceRosterWithReviewedAliases,verifyReviewedAliasReportHeader,FINANCE_ALIAS_EVENT_SHA,currentFinanceReference,selectCurrentFinanceReference,reviewFinanceSummary,selectFinancePilot,financeCollectionHistory,FINANCE_ROSTER_SHA,FINANCE_HEADER_RETRY_EVENT_SHA,FINANCE_HEADER_RETRY_RUN,FINANCE_HEADER_RETRY_IDS,financeHeaderRetryTarget,financeHeaderRetryReference,financeHeaderRetryOriginal,financeHeaderRetryReceipt} from '../src/evidence/2027-current-cfb-finance.js';
 const ref={filingYear:2026,reportName:'2026 Pre-General Report',year:'26',type:'pcc',period:'PG',se:'0',registrationNumber:'12345',amendment:0};
 test('registry requires exact projected full/election name, office and seat; ambiguity is held',()=>{
@@ -197,4 +200,53 @@ test('only both SHA-bound reviewed header holds may be retried once in the exist
  assert.throws(()=>financeCollectionHistory(members,[{...reports[0],value:{...reports[0].value,sourceReceipt:{...reports[0].value.sourceReceipt,bodySha256:'f'.repeat(64)}}},reports[1]],[oldEvent,newEvent],'2026-12-02'),/finance_history_header_retry_report/);
  assert.throws(()=>financeCollectionHistory(members,[{...reports[0],value:{...reports[0].value,headerRetry:undefined}},reports[1]],[oldEvent,newEvent],'2026-12-02'),/finance_history_header_retry_event/);
  assert.throws(()=>financeCollectionHistory(members,reports,[oldEvent,newEvent,{...newEvent,sha:'a'.repeat(64),value:{...newEvent.value,day:'2026-12-03',runId:'123457:1'}}],'2026-12-03'));
+});
+
+test('38 returning reviews are manifest and prior-gap-event bound, exact, and preserve the existing queue',()=>{
+ const rs=returningReview.records;
+ assert.equal(createHash('sha256').update(JSON.stringify(returningReview)).digest('hex'),FINANCE_RETURNING_REVIEW_SHA);
+ const ms:FinanceMember[]=rs.map(a=>({lrlId:a.lrlId,seat:a.seat,name:a.rosterName,electionName:a.electionName,cohort:'returning'}));
+ const regs:FinanceRegistration[]=rs.map(a=>({registrationNumber:a.registrationNumber,seat:a.seat,nameKey:a.registryNameKey,registeredOn:a.registeredOn,terminatedOn:null}));
+ const former:FinanceRegistration[]=[{registrationNumber:'18897',seat:'house:5B',nameKey:'michael wiener',registeredOn:'2022-01-01',terminatedOn:null},{registrationNumber:'18799',seat:'house:20B',nameKey:'steven e jacob',registeredOn:'2022-01-01',terminatedOn:null}];
+ const event={sha:FINANCE_RETURNING_GAP_EVENT_SHA,value:{schemaVersion:'2027-preseason-finance-collection-v1',session:'2027-2028',state:'committed',day:'2026-12-01',runId:FINANCE_RETURNING_GAP_RUN,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,summary:{mode:'--archive',verifiedReports:16,failures:2},inventory:{rosterSha256:FINANCE_ROSTER_SHA,registry:{bodySha256:'5931a541d19f6f6fa8fe93a472543f03d59d884509bd10b1fce17340cfe03c77'},matched:{incoming:51,returning:112},crosswalk:Array.from({length:163},(_,i)=>({lrlId:'other'+i,registrationNumber:'other'+i})),gaps:ms.map(m=>({lrlId:m.lrlId,seat:m.seat,cohort:m.cohort,reason:'no_exact_name_and_district'}))}}};
+ assert.equal(financeReturningDiagnosticVerified([event]),true);
+ assert.equal(financeReturningDiagnosticVerified([]),false);
+ assert.equal(financeReturningDiagnosticVerified([event,event]),false);
+ assert.equal(financeReturningDiagnosticVerified([{...event,sha:'f'.repeat(64)}]),false);
+ assert.equal(financeReturningDiagnosticVerified([{...event,value:{...event.value,inventory:{...event.value.inventory,gaps:event.value.inventory.gaps.slice(1)}}}]),false);
+ assert.equal(financeReturningDiagnosticVerified([{...event,value:{...event.value,inventory:{...event.value.inventory,crosswalk:[{lrlId:ms[0].lrlId},...event.value.inventory.crosswalk.slice(1)]}}}]),false);
+ assert.equal(matchFinanceRosterWithReturningReview(ms,[...regs,...former],true,false).matches.filter(x=>x.identityReview?.kind==='reviewed_returning_registry_alias').length,0);
+ const got=matchFinanceRosterWithReturningReview(ms,[...regs,...former],true,true);
+ assert.equal(got.matches.length,38);assert.equal(got.gaps.length,0);
+ const root='docs/evaluation/source-proof/';
+ const fullRoster=financeRoster(readFileSync(root+'2027-preseason-roster-20261126.json','utf8'),JSON.parse(readFileSync(root+'2027-incoming-evidence-pilot-20261126-part1.json','utf8')));
+ const fullReview=matchFinanceRosterWithReturningReview(fullRoster,[...regs,...former],true,true);
+ assert.equal(fullReview.matches.filter(x=>x.identityReview?.kind==='reviewed_returning_registry_alias').length,38);
+ assert.equal(new Set(fullReview.matches.map(x=>x.registration.registrationNumber)).size,fullReview.matches.length);
+ assert.equal(fullReview.gaps.some(g=>ms.some(m=>m.lrlId===g.lrlId)),false);
+ for(const x of got.matches){
+   const a=rs.find(a=>a.lrlId===x.member.lrlId)!;const p=x.identityReview as ReturningFinanceAliasProof;
+   assert.equal(p.kind,'reviewed_returning_registry_alias');
+   assert.equal(verifyReviewedReturningReference(x.member,p,a.reference),true);
+   assert.equal(verifyReviewedReturningReference(x.member,p,{...a.reference,amendment:a.reference.amendment+1}),false);
+   const [chamber,district]=a.seat.split(':');
+   const header=['Report of Receipts and Expenditures for Principal Campaign Committee','Candidate Name: '+a.independentEvidence.octoberBulk.candidateName,'Registration Number: '+a.registrationNumber,'Office and District: '+(chamber==='house'?'House of Representatives':'Senator')+' District '+district,'Committee Transaction Summary'].join('\n');
+   assert.equal(verifyReviewedReturningReportHeader(header,x.member,p),true,a.lrlId);
+   assert.equal(verifyReviewedReturningReportHeader(header.replace('Candidate Name: '+a.independentEvidence.octoberBulk.candidateName,'Candidate Name: Wrong Person\nCommittee Name: '+a.independentEvidence.octoberBulk.candidateName),x.member,p),false);
+   assert.equal(verifyReviewedReturningReportHeader(header.replace('Registration Number: '+a.registrationNumber,'Registration Number: 99999'),x.member,p),false);
+   assert.equal(verifyReviewedReturningReportHeader(header.replace(' District '+district,' District 99A'),x.member,p),false);
+   assert.equal(verifyReviewedReturningReportHeader(header.replace('Committee Transaction Summary','Registration Number: 99999\nCommittee Transaction Summary'),x.member,p),false);
+   assert.equal(verifyReviewedReturningReportHeader(header,x.member,{...p,manifestSha256:'a'.repeat(64)}),false);
+ }
+ function changed(index:number,patch:Partial<FinanceRegistration>){
+   const r=[...regs];r[index]={...r[index],...patch};return matchFinanceRosterWithReturningReview(ms,[...r,...former],true,true);
+ }
+ for(const patch of [{registrationNumber:'99999'},{seat:'house:1A'},{nameKey:'wrong name'},{registeredOn:'2024-01-25'},{terminatedOn:'2026-12-01'}])assert.equal(changed(0,patch).matches.length,37);
+ assert.equal(matchFinanceRosterWithReturningReview(ms,[...regs,...former,{...regs[0],registrationNumber:'99999'}],true,true).matches.length,37);
+ assert.equal(matchFinanceRosterWithReturningReview(ms,[...regs,...former,{...regs[0],seat:'house:2B',registrationNumber:'99999'}],true,true).matches.length,37);
+ assert.equal(matchFinanceRosterWithReturningReview(ms,[...regs,{...former[0],seat:'house:6B'},former[1]],true,true).matches.length,37);
+ const ordinary:typeof got.matches=Array.from({length:12},(_,i)=>({member:{lrlId:String(19000+i),seat:'house:1A',name:'Ordinary',electionName:'Ordinary',cohort:'returning' as const},registration:{registrationNumber:String(22000+i),seat:'house:1A',nameKey:'ordinary',registeredOn:'2026-01-01',terminatedOn:null}}));
+ const selected=selectFinancePilot([...got.matches,...ordinary]);
+ assert.deepEqual(selected.map(x=>x.member.lrlId),ordinary.map(x=>x.member.lrlId));
+ assert.equal(selectFinancePilot([...got.matches,...ordinary],new Set(ordinary.slice(0,4).map(x=>x.member.lrlId))).filter(x=>x.identityReview?.kind==='reviewed_returning_registry_alias').length,4);
 });
