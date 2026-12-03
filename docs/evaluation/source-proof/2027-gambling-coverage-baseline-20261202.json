@@ -1421,6 +1421,12 @@
               "type": "sponsorship",
               "ref": "A51",
               "choice": "listed_author"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
             }
           ],
           "package": [],
@@ -1542,6 +1548,35 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name official-publisher and broader Minnesota gambling, sports betting and pull-tab searches; inspect attributable results, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "statements": [
+          {
+            "topic": "electronic_pulltabs",
+            "proposal": "Restore prior electronic pull-tab features (member-described coauthored legislation; corroborating HF733 authorship A51)",
+            "classification": "supportive",
+            "sourceUrl": "https://www.house.mn.gov/members/profile/news/15538/50182",
+            "publishedDate": "2025-02-21",
+            "locator": "RESTORING ELECTRONIC PULL TABS, paragraph beginning Because of this",
+            "summary": "Advocates restoring the earlier electronic pull-tab format because of expected charitable revenue losses.",
+            "quote": "I am co-authoring legislation that would return electronic pull tabs to its original form.",
+            "sourceKind": "official member-published legislative update",
+            "historicalOffice": "Minnesota House 1A, R, 2025-2026",
+            "qualification": "Specific restoration of electronic pull-tabs; no inference about sports betting or unrestricted expansion.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "archivePreflight": {
+              "date": "2026-12-02",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Exact URL only; deduplicate aliases and hash before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -1768,6 +1803,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name official-publisher and broader Minnesota gambling, sports betting and pull-tab searches; inspect attributable results, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "notes": "Search located HF753 authorship already reviewed as A55; PBS interview result contains another speaker discussing gambling, not an attributable Gander position.",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search."
       }
     },
     {
@@ -2093,6 +2135,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name official-publisher and broader Minnesota gambling, sports betting and pull-tab searches; inspect attributable results, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "notes": "Official Senate committee/leadership and agenda hits only; no attributable gambling statement in this bounded screen.",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search."
       }
     },
     {
@@ -2319,6 +2368,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name official-publisher and broader Minnesota gambling, sports betting and pull-tab searches; inspect attributable results, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "notes": "Official member profile/releases and HF733 committee minutes. Recorded votes on tabling and referral are procedural; not a direct stance.",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search."
       }
     },
     {
@@ -2524,11 +2580,24 @@
           "productionAdmission": "not_certified"
         },
         "electronic_pulltabs": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:1",
+              "choice": "opposed",
+              "retainedOriginal": false
+            }
+          ],
           "package": [],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "casino_expansion": {
@@ -2607,6 +2676,56 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name official-publisher and broader Minnesota gambling, sports betting and pull-tab searches; inspect attributable results, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "statements": [
+          {
+            "topic": "electronic_pulltabs",
+            "proposal": "HF733 (2025-2026), removal of electronic gambling device/game restrictions",
+            "classification": "supportive",
+            "sourceUrl": "https://content.govdelivery.com/accounts/MNHOUSEGOP/bulletins/3d3629a",
+            "publishedDate": "2025-02-21",
+            "locator": "Legislative Update, charitable gambling paragraph",
+            "summary": "Expressly supports HF733 to remove electronic pull-tab restrictions; also discusses tax rates without endorsing a specified tax rate.",
+            "quote": "I am proud to support HF 733, which removes restrictions on e-pull tabs.",
+            "sourceKind": "official House GOP member-authored bulletin",
+            "historicalOffice": "Minnesota House 2B, R, 2025-2026",
+            "qualification": "Express support for HF733; not a general legalization preference.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "archivePreflight": {
+              "date": "2026-12-02",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Exact URL only; deduplicate aliases and hash before acquisition."
+            }
+          },
+          {
+            "topic": "electronic_pulltabs",
+            "proposal": "HF1938 (2023-2024) omnibus tax bill electronic pull-tab open-all restriction",
+            "classification": "opposed",
+            "sourceUrl": "https://house.leg.state.mn.us/members/profile/news/15458/48484",
+            "publishedDate": "2023-04-19",
+            "locator": "Rep. Bliss: House Democrat provision would deal major blow to charitable gaming",
+            "summary": "Opposes removal of open-all feature; calls for compensating tax relief if restrictions enacted.",
+            "quote": "To yank this out from under them is not right.",
+            "sourceKind": "official member-published legislative release",
+            "historicalOffice": "Minnesota House 2B, R, 2023-2024",
+            "qualification": "Opposition to this provision, not an inferred vote on whole omnibus or present position.",
+            "archiveStatus": "publisher_original_reviewed; original retention pending",
+            "archivePreflight": {
+              "date": "2026-12-02",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Exact URL only; deduplicate aliases and hash before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -2957,6 +3076,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name official-publisher and broader Minnesota gambling, sports betting and pull-tab searches; inspect attributable results, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "notes": "Official member/committee search yielded unrelated electronic-device and membership references; no attributable gambling statement in this bounded screen.",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search."
       }
     },
     {
@@ -62118,7 +62244,7 @@
       "total": 201,
       "withReconciledSubstantiveRoll": 129,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 10,
+      "withAttributedPolicyStatement": 12,
       "withAnyOfTheseThree": 147,
       "withVerifiedOriginalStatementAwaitingAdmission": 3
     },
@@ -62134,7 +62260,7 @@
       "total": 150,
       "withReconciledSubstantiveRoll": 128,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 3,
+      "withAttributedPolicyStatement": 5,
       "withAnyOfTheseThree": 139,
       "withVerifiedOriginalStatementAwaitingAdmission": 0
     },
@@ -62142,7 +62268,7 @@
       "total": 134,
       "withReconciledSubstantiveRoll": 79,
       "withCorroboratedAuthorship": 43,
-      "withAttributedPolicyStatement": 5,
+      "withAttributedPolicyStatement": 7,
       "withAnyOfTheseThree": 93,
       "withVerifiedOriginalStatementAwaitingAdmission": 1
     },
@@ -62166,7 +62292,7 @@
       "total": 85,
       "withReconciledSubstantiveRoll": 56,
       "withCorroboratedAuthorship": 42,
-      "withAttributedPolicyStatement": 4,
+      "withAttributedPolicyStatement": 6,
       "withAnyOfTheseThree": 69,
       "withVerifiedOriginalStatementAwaitingAdmission": 1
     }
@@ -62175,7 +62301,45 @@
     "date": "2026-12-02",
     "screenedThisPass": 11,
     "scope": "All 11 returning members without prior directional reviewed leads at start of this pass; remaining returning members with bill/roll coverage still require individual public statement review.",
-    "specificCaution": "Unofficial Jan 22 2025 House journal HF28 introduction occurred before quorum ruling; do not count as valid legislative authorship absent later valid reintroduction."
+    "specificCaution": "Unofficial Jan 22 2025 House journal HF28 introduction occurred before quorum ruling; do not count as valid legislative authorship absent later valid reintroduction.",
+    "additionalStatementScreen": {
+      "date": "2026-12-02",
+      "members": [
+        "15395",
+        "15458",
+        "15485",
+        "15538",
+        "15629",
+        "15631"
+      ],
+      "newAttributedMembers": 2,
+      "newStatements": 3,
+      "explicitUnknowns": 4,
+      "remaining": 141,
+      "qualification": "Remaining is members without explicit publicSearchReview receipt; earlier 11-member search scope is separately reported, not double-counted as attributable evidence. No repeat searches of these exact query sets."
+    },
+    "proceduralSourceLead": {
+      "sourceUrl": "https://www.house.mn.gov/Committees/minutes/94021/101098",
+      "date": "2025-02-19",
+      "bill": "HF733",
+      "motions": [
+        {
+          "motion": "table",
+          "yeas": 5,
+          "nays": 6,
+          "namedEntries": 11
+        },
+        {
+          "motion": "re-refer to Commerce Finance and Policy",
+          "yeas": 6,
+          "nays": 5,
+          "namedEntries": 10,
+          "qualification": "One nay unprinted; never infer identity or choice from prior motion or attendance."
+        }
+      ],
+      "qualification": "Procedural only, no policy classification; exact URL no retained source receipt or canonical source row on Dec 2 readback. Signed minutes and roll-call PDF links listed for eventual reconciliation; no acquisition today."
+    },
+    "acquisitionFollowup": "Three newly reviewed statement originals need shared acquisition after already bounded 29-source queue and existing reservations; no additional scheduled job, no direct write or expanded cap."
   },
   "newPublisherRollReviews": {
     "qualification": "New named amendment roll discoveries absent from existing canonical vote events; audit-only pending original retention and canonical admission. Separate from reconciled stored roll count. Support/opposition is to exact motion as offered, not constituent provisions. Excused is unknown.",
@@ -63167,7 +63331,8 @@
             "sponsorship": 24,
             "candidate_statement": 5,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "mobile_sports": {
@@ -63181,7 +63346,8 @@
             "sponsorship": 6,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "retail_sports": {
@@ -63195,7 +63361,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tribal_exclusivity": {
@@ -63209,7 +63376,8 @@
             "sponsorship": 5,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "racing": {
@@ -63223,7 +63391,8 @@
             "sponsorship": 17,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "charitable": {
@@ -63237,21 +63406,23 @@
             "sponsorship": 53,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "electronic_pulltabs": {
-          "direct": 13,
+          "direct": 14,
           "packageOnly": 14,
           "leadOnly": 0,
-          "unknown": 174,
+          "unknown": 173,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 14,
             "sponsorship": 13,
             "candidate_statement": 0,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 2
           }
         },
         "casino_expansion": {
@@ -63265,7 +63436,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "online_emerging": {
@@ -63279,7 +63451,8 @@
             "sponsorship": 11,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tax_revenue_regulation": {
@@ -63293,7 +63466,8 @@
             "sponsorship": 63,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "safeguards": {
@@ -63308,7 +63482,8 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 5
+            "amendment_motion": 5,
+            "representative_statement": 0
           }
         },
         "general_expansion": {
@@ -63322,7 +63497,8 @@
             "sponsorship": 0,
             "candidate_statement": 3,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "lottery": {
@@ -63336,7 +63512,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 1
+            "cross_agent_vote": 1,
+            "representative_statement": 0
           }
         }
       },
@@ -63352,7 +63529,8 @@
             "sponsorship": 0,
             "candidate_statement": 2,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "mobile_sports": {
@@ -63366,7 +63544,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "retail_sports": {
@@ -63380,7 +63559,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tribal_exclusivity": {
@@ -63394,7 +63574,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "racing": {
@@ -63408,7 +63589,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "charitable": {
@@ -63422,7 +63604,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "electronic_pulltabs": {
@@ -63436,7 +63619,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "casino_expansion": {
@@ -63450,7 +63634,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "online_emerging": {
@@ -63464,7 +63649,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tax_revenue_regulation": {
@@ -63478,7 +63664,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "safeguards": {
@@ -63493,7 +63680,8 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 0
+            "amendment_motion": 0,
+            "representative_statement": 0
           }
         },
         "general_expansion": {
@@ -63507,7 +63695,8 @@
             "sponsorship": 0,
             "candidate_statement": 3,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "lottery": {
@@ -63521,7 +63710,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 1
+            "cross_agent_vote": 1,
+            "representative_statement": 0
           }
         }
       },
@@ -63537,7 +63727,8 @@
             "sponsorship": 24,
             "candidate_statement": 3,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "mobile_sports": {
@@ -63551,7 +63742,8 @@
             "sponsorship": 6,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "retail_sports": {
@@ -63565,7 +63757,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tribal_exclusivity": {
@@ -63579,7 +63772,8 @@
             "sponsorship": 5,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "racing": {
@@ -63593,7 +63787,8 @@
             "sponsorship": 17,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "charitable": {
@@ -63607,21 +63802,23 @@
             "sponsorship": 53,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "electronic_pulltabs": {
-          "direct": 12,
+          "direct": 13,
           "packageOnly": 14,
           "leadOnly": 0,
-          "unknown": 124,
+          "unknown": 123,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 14,
             "sponsorship": 13,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 2
           }
         },
         "casino_expansion": {
@@ -63635,7 +63832,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "online_emerging": {
@@ -63649,7 +63847,8 @@
             "sponsorship": 11,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tax_revenue_regulation": {
@@ -63663,7 +63862,8 @@
             "sponsorship": 63,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "safeguards": {
@@ -63678,7 +63878,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 5
+            "amendment_motion": 5,
+            "representative_statement": 0
           }
         },
         "general_expansion": {
@@ -63692,7 +63893,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "lottery": {
@@ -63706,7 +63908,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         }
       },
@@ -63722,7 +63925,8 @@
             "sponsorship": 13,
             "candidate_statement": 2,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "mobile_sports": {
@@ -63736,7 +63940,8 @@
             "sponsorship": 1,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "retail_sports": {
@@ -63750,7 +63955,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tribal_exclusivity": {
@@ -63764,7 +63970,8 @@
             "sponsorship": 5,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "racing": {
@@ -63778,7 +63985,8 @@
             "sponsorship": 12,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "charitable": {
@@ -63792,21 +64000,23 @@
             "sponsorship": 32,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "electronic_pulltabs": {
-          "direct": 9,
+          "direct": 10,
           "packageOnly": 12,
           "leadOnly": 0,
-          "unknown": 113,
+          "unknown": 112,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 13,
             "sponsorship": 9,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 2
           }
         },
         "casino_expansion": {
@@ -63820,7 +64030,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "online_emerging": {
@@ -63834,7 +64045,8 @@
             "sponsorship": 6,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tax_revenue_regulation": {
@@ -63848,7 +64060,8 @@
             "sponsorship": 38,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "safeguards": {
@@ -63863,7 +64076,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 4
+            "amendment_motion": 4,
+            "representative_statement": 0
           }
         },
         "general_expansion": {
@@ -63877,7 +64091,8 @@
             "sponsorship": 0,
             "candidate_statement": 3,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "lottery": {
@@ -63891,7 +64106,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         }
       },
@@ -63907,7 +64123,8 @@
             "sponsorship": 11,
             "candidate_statement": 3,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "mobile_sports": {
@@ -63921,7 +64138,8 @@
             "sponsorship": 5,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "retail_sports": {
@@ -63935,7 +64153,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tribal_exclusivity": {
@@ -63949,7 +64168,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "racing": {
@@ -63963,7 +64183,8 @@
             "sponsorship": 5,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "charitable": {
@@ -63977,7 +64198,8 @@
             "sponsorship": 21,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "electronic_pulltabs": {
@@ -63991,7 +64213,8 @@
             "sponsorship": 4,
             "candidate_statement": 0,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "casino_expansion": {
@@ -64005,7 +64228,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "online_emerging": {
@@ -64019,7 +64243,8 @@
             "sponsorship": 5,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tax_revenue_regulation": {
@@ -64033,7 +64258,8 @@
             "sponsorship": 25,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "safeguards": {
@@ -64048,7 +64274,8 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 1
+            "amendment_motion": 1,
+            "representative_statement": 0
           }
         },
         "general_expansion": {
@@ -64062,7 +64289,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "lottery": {
@@ -64076,7 +64304,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 1
+            "cross_agent_vote": 1,
+            "representative_statement": 0
           }
         }
       },
@@ -64092,7 +64321,8 @@
             "sponsorship": 15,
             "candidate_statement": 5,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "mobile_sports": {
@@ -64106,7 +64336,8 @@
             "sponsorship": 5,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "retail_sports": {
@@ -64120,7 +64351,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tribal_exclusivity": {
@@ -64134,7 +64366,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "racing": {
@@ -64148,7 +64381,8 @@
             "sponsorship": 10,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "charitable": {
@@ -64162,7 +64396,8 @@
             "sponsorship": 12,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "electronic_pulltabs": {
@@ -64176,7 +64411,8 @@
             "sponsorship": 1,
             "candidate_statement": 0,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "casino_expansion": {
@@ -64190,7 +64426,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "online_emerging": {
@@ -64204,7 +64441,8 @@
             "sponsorship": 9,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tax_revenue_regulation": {
@@ -64218,7 +64456,8 @@
             "sponsorship": 25,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "safeguards": {
@@ -64233,7 +64472,8 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 3
+            "amendment_motion": 3,
+            "representative_statement": 0
           }
         },
         "general_expansion": {
@@ -64247,7 +64487,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "lottery": {
@@ -64261,7 +64502,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 1
+            "cross_agent_vote": 1,
+            "representative_statement": 0
           }
         }
       },
@@ -64277,7 +64519,8 @@
             "sponsorship": 9,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "mobile_sports": {
@@ -64291,7 +64534,8 @@
             "sponsorship": 1,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "retail_sports": {
@@ -64305,7 +64549,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tribal_exclusivity": {
@@ -64319,7 +64564,8 @@
             "sponsorship": 5,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "racing": {
@@ -64333,7 +64579,8 @@
             "sponsorship": 7,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "charitable": {
@@ -64347,21 +64594,23 @@
             "sponsorship": 41,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "electronic_pulltabs": {
-          "direct": 11,
+          "direct": 12,
           "packageOnly": 5,
           "leadOnly": 0,
-          "unknown": 69,
+          "unknown": 68,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 5,
             "sponsorship": 12,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 2
           }
         },
         "casino_expansion": {
@@ -64375,7 +64624,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "online_emerging": {
@@ -64389,7 +64639,8 @@
             "sponsorship": 2,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "tax_revenue_regulation": {
@@ -64403,7 +64654,8 @@
             "sponsorship": 38,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "safeguards": {
@@ -64418,7 +64670,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 2
+            "amendment_motion": 2,
+            "representative_statement": 0
           }
         },
         "general_expansion": {
@@ -64432,7 +64685,8 @@
             "sponsorship": 0,
             "candidate_statement": 3,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         },
         "lottery": {
@@ -64446,7 +64700,8 @@
             "sponsorship": 0,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "representative_statement": 0
           }
         }
       }
