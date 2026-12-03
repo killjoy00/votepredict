@@ -49,7 +49,11 @@ test("gambling audit does not encode procedural votes as substantive positions",
         event.amendment_ref === "A110" &&
         event.proposalReview?.verification === "official_published_roll_full_name_and_choice_reconciliation" &&
         event.proposalReview?.amendmentUrl === "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A110-Amendment.pdf";
-      assert.ok(event.is_passage || exactAmendment, roll.eventRef);
+      const exactPullTabAmendment = event.id === "V20" && event.vote_kind === "amendment" &&
+        event.amendment_ref === "Anderson P. E. journal pp. 7162–7163" &&
+        event.proposalReview?.verification === "official_published_roll_full_name_and_choice_reconciliation" &&
+        event.proposalReview?.amendmentUrl === "https://www.house.mn.gov/cco/journals/2023-24/J0427058.htm";
+      assert.ok(event.is_passage || exactAmendment || exactPullTabAmendment, roll.eventRef);
       assert.ok(["supportive", "opposed"].includes(roll.classification));
     }
   }
@@ -503,4 +507,45 @@ test("December 3 racetrack retail and pull-tab restoration statements stay histo
   assert.equal(member("15603").publicSearchReview.sourceLeads[0].kind,"nondirectional_agenda_comment");
   for(const id of ["15603","15646","15561"])assert.ok(!member(id).publicSearchReview.statements);
   for(const id of ["15646","15561"])assert.equal(member(id).publicSearchReview.sourceLeads[0].kind,"unanswered_questionnaire");
+});
+
+test("HF1938 exact tied pull-tab amendment reconciles existing canonical choices without duplicating or inferring current positions", () => {
+  const raw = JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json", "utf8"));
+  const event = raw.sourceEvents.find((e:{id:string})=>e.id==="V20");
+  assert.equal(event.canonicalVoteEventId,"7ab938a0-aad4-4c4c-9c4c-09d0a7d5563b");
+  assert.equal(event.canonicalMotionLabel,"CALENDAR FOR THE DAY");
+  assert.equal(event.is_passage,false);
+  assert.equal(event.passed,false);
+  assert.deepEqual(event.proposalReview.sourceRoll,{yea:64,nay:64,matched:128,missing:0,extra:0});
+  assert.equal(event.proposalReview.versionUrl,"https://www.revisor.mn.gov/bills/93/2023/0/HF/1938/versions/2/");
+  assert.match(event.proposalReview.archiveStatus,/no matching retained blob/);
+  const choices=event.proposalReview.choices as Array<{lrlId:string;sourceName:string;historicalName:string;historicalParty:string;historicalDistrict:string;choice:string}>;
+  assert.equal(choices.length,128);
+  assert.equal(new Set(choices.map(c=>c.lrlId)).size,128);
+  assert.equal(choices.filter(c=>c.choice==="yea").length,64);
+  assert.equal(choices.filter(c=>c.choice==="nay").length,64);
+  assert.equal(choices.find(c=>c.sourceName==="O'Neill")?.lrlId,"15409");
+  assert.equal(choices.find(c=>c.sourceName==="Spk. Hortman")?.choice,"nay");
+  let count=0;
+  for(const m of audit.members){
+    const choice=choices.find(c=>c.lrlId===m.lrlId);
+    const refs=m.issueEvidenceMatrix.electronic_pulltabs.direct.filter(r=>r.ref==="V20");
+    assert.equal(refs.length,choice?1:0);
+    if(choice){
+      count++;
+      assert.equal(refs[0].choice,choice.choice);
+      assert.ok(choice.historicalParty&&choice.historicalDistrict);
+    }
+    for(const [topic,cell] of Object.entries(m.issueEvidenceMatrix)){
+      assert.equal(cell.presentPosition,"unknown");
+      if(topic!=="electronic_pulltabs")assert.ok(![...cell.direct,...cell.package,...cell.leads].some(r=>r.ref==="V20"));
+    }
+  }
+  assert.equal(count,80);
+  for(const id of ["15560","15366","12268","15605","15606","15545"]){
+    const m=raw.members.find((x:{lrlId:string})=>x.lrlId===id);
+    assert.equal(m.publicSearchReview.status,"no_additional_attributed_gambling_statement_found_in_this_screen");
+    assert.ok(!m.publicSearchReview.statements);
+  }
+  assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
 });
