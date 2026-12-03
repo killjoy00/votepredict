@@ -17,7 +17,7 @@ const audit = JSON.parse(readFileSync(
     issueEvidenceMatrix: Record<string, { direct: IssueRef[]; package: IssueRef[]; leads: IssueRef[]; presentPosition: string; status: string; productionAdmission: string }>;
     proposalSpecificHistoricalRollReview?: Array<{ eventRef: string; classification: string }>;
     proposalSpecificSponsorshipReview: Array<{ ref: string; status: string }>;
-    publicSearchReview?: { statements?: Array<{ sourceProof?: { bodySha256?: string; admittedReviewSha256?: string } }> };
+    publicSearchReview?: { statements?: Array<{ topic: string; classification: string; sourceProof?: { bodySha256?: string; admittedReviewSha256?: string } }> };
   }>;
   financeContextReview: { registryIds:string[]; groups:Record<string,FinanceCoverage>; positionInferenceAllowed:boolean; modelWeight:number };
   issueEvidenceMatrix: { topics: string[]; rows: number; cells: number; groups: Record<string, Record<string, { direct: number; packageOnly: number; leadOnly: number; unknown: number; byEvidenceType: Record<string, number> }>> };
