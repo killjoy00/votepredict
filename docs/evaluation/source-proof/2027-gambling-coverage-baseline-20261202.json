@@ -15501,7 +15501,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-03-H"
+      ]
     },
     {
       "lrlId": "15665",
@@ -15948,7 +15951,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-03-S"
+      ]
     },
     {
       "lrlId": "15647",
@@ -67209,6 +67215,22 @@
       {
         "url": "https://pollfinder.sos.mn.gov/assets/maps/senate/2.pdf",
         "description": "September 2026 SOS district description, all Mahnomen County; page image reviewed."
+      },
+      {
+        "url": "https://umvrdc.org/wp-content/uploads/YMC-All-Hazard-Mitigation-Plan-2015-reduced.pdf",
+        "description": "Yellow Medicine County adopted 2015 hazard mitigation plan, ch.2 p.24 table 2.22; casino address, page image reviewed."
+      },
+      {
+        "url": "https://prairiesedgecasino.com/",
+        "description": "Current casino operator confirms physical premises and operation."
+      },
+      {
+        "url": "https://pollfinder.sos.mn.gov/assets/maps/legislative/15A.pdf",
+        "description": "September 2026 SOS House 15A precinct-derived description includes all Yellow Medicine County; page image reviewed."
+      },
+      {
+        "url": "https://pollfinder.sos.mn.gov/assets/maps/senate/15.pdf",
+        "description": "September 2026 SOS Senate 15 precinct-derived description includes all Yellow Medicine County; page image reviewed."
       }
     ],
     "method": "Obtain authoritative current public facility and licensed-site extracts with dated addresses, use official 2022-plan House/Senate boundary geometries applicable to roster, spatially join once, inspect boundary and address exceptions, retain original files and joins in shared context archive. No inference from proximity, donation, tribal affiliation or venue to vote direction. Do not scrape LCC API in bulk.",
@@ -67433,14 +67455,60 @@
           "lrlId": "15395",
           "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/2.pdf",
           "districtLocator": "PDF p.3, September 2026 SOS official district description explicitly includes all Mahnomen County; page image reviewed."
+        },
+        {
+          "id": "D-CASINO-03-H",
+          "venue": "Prairie’s Edge Casino Resort",
+          "municipality": "Granite Falls area, Yellow Medicine County",
+          "premises": "5616 Prairie’s Edge Lane, Granite Falls, MN 56241",
+          "premisesSource": "https://umvrdc.org/wp-content/uploads/YMC-All-Hazard-Mitigation-Plan-2015-reduced.pdf",
+          "premisesLocator": "Yellow Medicine County Multi-Jurisdictional All-Hazard Mitigation Plan adopted September 2015, chapter 2 p.24 (PDF p.42), table 2.22; page image reviewed, identifies casino physical address.",
+          "corroboratingPremisesSource": "https://prairiesedgecasino.com/",
+          "method": "County facility inventory corroborated by current operator physical address, then whole-county September 2026 official precinct-derived district description",
+          "qualification": "Historical county facility inventory corroborated by current operator; not a parcel or point-in-polygon check. Context only, not a stance or financial relationship.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0,
+          "seat": "house:15A",
+          "lrlId": "15664",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/15A.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS district description explicitly includes all Yellow Medicine County; page image reviewed."
+        },
+        {
+          "id": "D-CASINO-03-S",
+          "venue": "Prairie’s Edge Casino Resort",
+          "municipality": "Granite Falls area, Yellow Medicine County",
+          "premises": "5616 Prairie’s Edge Lane, Granite Falls, MN 56241",
+          "premisesSource": "https://umvrdc.org/wp-content/uploads/YMC-All-Hazard-Mitigation-Plan-2015-reduced.pdf",
+          "premisesLocator": "Yellow Medicine County Multi-Jurisdictional All-Hazard Mitigation Plan adopted September 2015, chapter 2 p.24 (PDF p.42), table 2.22; page image reviewed, identifies casino physical address.",
+          "corroboratingPremisesSource": "https://prairiesedgecasino.com/",
+          "method": "County facility inventory corroborated by current operator physical address, then whole-county September 2026 official precinct-derived district description",
+          "qualification": "Historical county facility inventory corroborated by current operator; not a parcel or point-in-polygon check. Context only, not a stance or financial relationship.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0,
+          "seat": "senate:15",
+          "lrlId": "15688",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/15.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS district description explicitly includes all Yellow Medicine County; page image reviewed."
         }
       ],
       "coverage": {
-        "distinctVenues": 4,
-        "distinctProjectedMembers": 7,
-        "houseDistrictLinks": 3,
-        "senateDistrictLinks": 4,
-        "remainingMembersWithoutVerifiedFacilityLink": 194
+        "distinctVenues": 5,
+        "distinctProjectedMembers": 9,
+        "houseDistrictLinks": 4,
+        "senateDistrictLinks": 5,
+        "remainingMembersWithoutVerifiedFacilityLink": 192
       },
       "holds": [
         {
@@ -67453,7 +67521,7 @@
           "reason": "Municipality spans both districts; 2025 LCC 54A map screenshot unavailable; no verified site precinct or geometry. Do not assign either House seat until precise precinct/parcel or polygon verification."
         }
       ],
-      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 194 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
+      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 192 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
     },
     "tribalCasinoInventory": {
       "date": "2026-03",
@@ -67480,7 +67548,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Grand Portage and Mahnomen separately corroborated; remaining 17 candidate locations not yet individually assigned from this inventory.",
+      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Grand Portage, Mahnomen and Prairie’s Edge separately corroborated; remaining 16 candidate locations not yet individually assigned from this inventory.",
       "originalRetentionVerified": false
     }
   },
@@ -70571,12 +70639,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 137,
+      "future_retention_review_required": 141,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 174,
+    "total": 178,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -74722,6 +74790,108 @@
         ],
         "references": [
           "D-CASINO-02-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL canonical metadata and bounded preseason source-review/district-original-review receipt candidate screen zero; aliases and source size still require validation before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://umvrdc.org/wp-content/uploads/YMC-All-Hazard-Mitigation-Plan-2015-reduced.pdf",
+        "urls": [
+          "https://umvrdc.org/wp-content/uploads/YMC-All-Hazard-Mitigation-Plan-2015-reduced.pdf"
+        ],
+        "references": [
+          "D-CASINO-03-H",
+          "D-CASINO-03-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL canonical metadata and bounded preseason source-review/district-original-review receipt candidate screen zero; aliases and source size still require validation before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://prairiesedgecasino.com/",
+        "urls": [
+          "https://prairiesedgecasino.com/"
+        ],
+        "references": [
+          "D-CASINO-03-H",
+          "D-CASINO-03-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL canonical metadata and bounded preseason source-review/district-original-review receipt candidate screen zero; aliases and source size still require validation before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/legislative/15A.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/legislative/15A.pdf"
+        ],
+        "references": [
+          "D-CASINO-03-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL canonical metadata and bounded preseason source-review/district-original-review receipt candidate screen zero; aliases and source size still require validation before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/senate/15.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/senate/15.pdf"
+        ],
+        "references": [
+          "D-CASINO-03-S"
         ],
         "types": [
           "district_context"
