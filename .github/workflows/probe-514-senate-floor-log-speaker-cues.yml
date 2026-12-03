@@ -1,8 +1,6 @@
 name: "Probe #514 Senate floor-log speaker cues"
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

@@ -1,8 +1,6 @@
 name: "#514 lobbying later-capture upper-bound probe"
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

@@ -1,8 +1,6 @@
 name: "#514 historical finance two-clock diagnostic"
 
 on:
-  issue_comment:
-    types: [created]
   workflow_dispatch:
 
 permissions:

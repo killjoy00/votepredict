@@ -1,8 +1,6 @@
 name: "#514 bounded CFB candidate-finance repair"
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
     inputs:
       batch:

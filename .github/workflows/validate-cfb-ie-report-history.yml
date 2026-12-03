@@ -1,8 +1,6 @@
 name: Validate historical CFB IE report proofs
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

@@ -119,7 +119,7 @@ test('requirePrimary pins the EXISTING Neon write primary rather than available 
 });
 
 test('one-shot workflow has secret isolation, owner-only comment, fresh full CI and no other triggers',()=>{
-  const yml=readFileSync('.github/workflows/senate-864-2026-protected-neon-13-reconciliation.yml','utf8');
+  const yml=readFileSync('research/workflows-archive/senate-864-2026-protected-neon-13-reconciliation.yml','utf8');
   assert.match(yml,/^  issue_comment:\n    types: \[created\]/m);
   assert.doesNotMatch(yml,/^  (?:push|pull_request|schedule|workflow_dispatch):/m);
   assert.match(yml,/github\.event\.comment\.user\.login == 'killjoy00'/);
