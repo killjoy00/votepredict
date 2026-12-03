@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {Pool} from 'pg';
 import {buildPreseasonTargets,fetchPreseasonTarget,retainPreseasonSourceInTransaction,PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE} from '../src/operations/2027-preseason-evidence-archive.js';
 import {assertExistingArchiveRun,assertArchiveConnection,withRestrictedArchiveTransaction,addRonnenbergTarget,ARCHIVE_OWNER,ARCHIVE_ROLE,ARCHIVE_PROJECT} from '../src/operations/2027-preseason-existing-neon-archive.js';
@@ -6,21 +7,50 @@ import {discoverExistingVotePredictNeonConnection} from '../src/operations/senat
 import {storeBlob} from '../src/operations/2027-daily-collection.js';
 import {buildFullPreseasonInventory,buildPolicyCloseoutTargets,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
 import {buildEducationTargets,fetchEducationPdf,EDUCATION_KIND} from '../src/operations/2027-preseason-education-questionnaires.js';
+import {parseGamblingOriginalQueue,selectGamblingOriginalBatch,assertGamblingOriginalDay,collectGamblingOriginalBatch,archiveGamblingOriginalBatch,GAMBLING_ORIGINAL_BATCH} from '../src/operations/2027-preseason-gambling-originals.js';
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
 const roster=read('2027-preseason-roster-20261126.json'),pilot=JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json'));
 const initial=addRonnenbergTarget(buildPreseasonTargets(roster,JSON.parse(read('2027-incoming-evidence-manual-leads-20261126.json')),JSON.parse(read('2027-incoming-evidence-depth-review-20261126.json')),pilot),roster,pilot);
 const inventory={...buildFullPreseasonInventory(roster,initial,pilot,JSON.parse(read('2027-incoming-evidence-pilot-20261126-part2.json'))),...buildEducationTargets(roster,pilot,JSON.parse(read('2027-education-questionnaire-leads-20261127.json'))),'policy-closeout-1':buildPolicyCloseoutTargets(roster,pilot)};
 if(new Set(Object.values(inventory).flat().map(t=>t.url)).size!==149)throw Error('Expanded source inventory mismatch');
+const gamblingTargets=parseGamblingOriginalQueue(read('2027-gambling-original-source-queue-20261202.json'),roster,read('2027-gambling-coverage-baseline-20261202.json'));
+async function assertCurrentArchiveMain(){
+ const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000),redirect:'error'});
+ if(!current.ok||(await current.json()).object?.sha!==process.env.GITHUB_SHA)throw Error('Reviewed archive revision is not current main');
+}
+async function runGamblingArchive(day:string,runId:string){
+ assertGamblingOriginalDay(day);
+ // The reviewer must freshly confirm no shared originals/active operations
+ // before marking main. No DB credentials are obtained during public capture.
+ const budget={started:Date.now()-(PRESEASON_LIMITS.runMs-180000),bytes:0,requests:0};
+ const pdfText=(raw:Buffer)=>execFileSync('pdftotext',['-layout','-','-'],{input:raw,encoding:'utf8',timeout:6000,maxBuffer:1000000,stdio:['pipe','pipe','ignore']});
+ const {captured,failures}=await collectGamblingOriginalBatch(gamblingTargets,budget,pdfText);
+ if(!captured.length)throw Error('No verified gambling source bodies captured');
+ await assertCurrentArchiveMain();
+ const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
+ assertArchiveConnection(neon);
+ const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
+ try{
+  const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
+   await assertCurrentArchiveMain();
+   return archiveGamblingOriginalBatch(client,gamblingTargets,captured,failures,budget,day,runId);
+  });
+  console.log('PRESEASON_GAMBLING_ORIGINAL_SUMMARY '+JSON.stringify(result.summary));
+  for(const row of result.rows)console.log('PRESEASON_GAMBLING_ORIGINAL_RECEIPT '+JSON.stringify(row));
+  if(result.summary.failed)process.exitCode=1;
+ }finally{await db.end();}
+}
 async function main(){
   if(process.argv.length!==3||!['--plan','--archive'].includes(process.argv[2]))throw Error('Invalid archive mode');
-  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),maxBytes:PRESEASON_LIMITS.maxBytes,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
+  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),gamblingOriginalRecovery:{batch:GAMBLING_ORIGINAL_BATCH,targets:gamblingTargets.length,earliestDay:'2026-12-05',semanticReviewRequired:true},maxBytes:PRESEASON_LIMITS.maxBytes,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
   const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!,'utf8')) as Record<string,unknown>;
   const {day,runId}=assertExistingArchiveRun(process.env,event,new Date());
+  const gamblingBatch=selectGamblingOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
+  await assertCurrentArchiveMain();
+  if(process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT)throw Error('Configured VotePredict project mismatch');
+  if(gamblingBatch){await runGamblingArchive(day,runId);return;}
   const batch=selectApprovedArchiveBatch(process.env.GITHUB_EVENT_NAME,event),targets=inventory[batch];
   if(batch==='policy-closeout-1'&&day<'2026-12-03')throw Error('Policy closeout next-day gate');
-  const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000),redirect:'error'});
-  if(!current.ok||(await current.json()).object?.sha!==process.env.GITHUB_SHA)throw Error('Reviewed archive revision is not current main');
-  if(process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT)throw Error('Configured VotePredict project mismatch');
   // Capture untrusted public sources before obtaining owner DB credentials. No
   // body or response text enters public logs. Three-minute acquisition window
   // leaves time to commit inside the five-minute receipt acceptance guard.
