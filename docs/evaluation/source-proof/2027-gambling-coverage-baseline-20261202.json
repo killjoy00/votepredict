@@ -8899,7 +8899,13 @@
           "productionAdmission": "not_certified"
         },
         "safeguards": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "amendment_motion",
+              "ref": "M5",
+              "choice": "moved_amendment"
+            }
+          ],
           "package": [
             {
               "type": "reconciled_roll",
@@ -8909,7 +8915,7 @@
           ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "package_context_only",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -8961,7 +8967,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "amendmentMotionReferences": [
+        "M5"
+      ]
     },
     {
       "lrlId": "15659",
@@ -31183,7 +31192,13 @@
           "productionAdmission": "not_certified"
         },
         "safeguards": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "amendment_motion",
+              "ref": "M1",
+              "choice": "moved_amendment"
+            }
+          ],
           "package": [
             {
               "type": "reconciled_roll",
@@ -31193,7 +31208,7 @@
           ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "package_context_only",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -31220,7 +31235,10 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "amendmentMotionReferences": [
+        "M1"
+      ]
     },
     {
       "lrlId": "15640",
@@ -33036,7 +33054,13 @@
           "productionAdmission": "not_certified"
         },
         "safeguards": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "amendment_motion",
+              "ref": "M3",
+              "choice": "moved_amendment"
+            }
+          ],
           "package": [
             {
               "type": "reconciled_roll",
@@ -33051,7 +33075,7 @@
           ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "package_context_only",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -33134,7 +33158,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "amendmentMotionReferences": [
+        "M3"
+      ]
     },
     {
       "lrlId": "15693",
@@ -39796,7 +39823,13 @@
           "productionAdmission": "not_certified"
         },
         "safeguards": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "amendment_motion",
+              "ref": "M2",
+              "choice": "moved_amendment"
+            }
+          ],
           "package": [
             {
               "type": "reconciled_roll",
@@ -39806,7 +39839,7 @@
           ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "package_context_only",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -39874,7 +39907,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "amendmentMotionReferences": [
+        "M2"
+      ]
     },
     {
       "lrlId": "15555",
@@ -50386,7 +50422,13 @@
           "productionAdmission": "not_certified"
         },
         "safeguards": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "amendment_motion",
+              "ref": "M4",
+              "choice": "moved_amendment"
+            }
+          ],
           "package": [
             {
               "type": "reconciled_roll",
@@ -50401,7 +50443,7 @@
           ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "package_context_only",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -50483,7 +50525,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "amendmentMotionReferences": [
+        "M4"
+      ]
     },
     {
       "lrlId": "15685",
@@ -63108,7 +63153,7 @@
     "rows": 201,
     "cells": 2613,
     "classificationRules": "Direct denotes evidence of a named proposal whose primary or specifically reviewed scope concerns the topic, not a generalized stance. Package denotes related text/context of a whole bill, not a standalone preference. Different proposals must never be collapsed into a single support/opposition classification. Roles and historical votes retain their exact source records. No current position, production admission, forecast eligibility, or lack of evidence inferred.",
-    "referenceSchema": "Roll references point to sourceEvents and member proposalSpecificHistoricalRollReview; new_publisher_roll references newPublisherRollReviews and exact LRL choice; sponsorship points to sponsorshipSourceReviews and exact member relationship; statement:index refers to the member's publicSearchReview.statements zero-based; cross_agent_vote points to member handoff records. Finance and district interests excluded.",
+    "referenceSchema": "Roll references point to sourceEvents and member proposalSpecificHistoricalRollReview; new_publisher_roll references newPublisherRollReviews and exact LRL choice; sponsorship points to sponsorshipSourceReviews and exact member relationship; statement:index refers to the member's publicSearchReview.statements zero-based; cross_agent_vote points to member handoff records. Finance and district interests excluded. Amendment_motion references amendmentMotionReviews and exact mover identity; named substantive proposal only, never roll-call choice.",
     "groups": {
       "all": {
         "sports": {
@@ -63252,8 +63297,8 @@
           }
         },
         "safeguards": {
-          "direct": 1,
-          "packageOnly": 62,
+          "direct": 6,
+          "packageOnly": 57,
           "leadOnly": 0,
           "unknown": 138,
           "byEvidenceType": {
@@ -63262,7 +63307,8 @@
             "sponsorship": 8,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "amendment_motion": 5
           }
         },
         "general_expansion": {
@@ -63446,7 +63492,8 @@
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "amendment_motion": 0
           }
         },
         "general_expansion": {
@@ -63620,8 +63667,8 @@
           }
         },
         "safeguards": {
-          "direct": 0,
-          "packageOnly": 61,
+          "direct": 5,
+          "packageOnly": 56,
           "leadOnly": 0,
           "unknown": 89,
           "byEvidenceType": {
@@ -63630,7 +63677,8 @@
             "sponsorship": 8,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "amendment_motion": 5
           }
         },
         "general_expansion": {
@@ -63804,8 +63852,8 @@
           }
         },
         "safeguards": {
-          "direct": 0,
-          "packageOnly": 51,
+          "direct": 4,
+          "packageOnly": 47,
           "leadOnly": 0,
           "unknown": 83,
           "byEvidenceType": {
@@ -63814,7 +63862,8 @@
             "sponsorship": 6,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "amendment_motion": 4
           }
         },
         "general_expansion": {
@@ -63988,8 +64037,8 @@
           }
         },
         "safeguards": {
-          "direct": 1,
-          "packageOnly": 11,
+          "direct": 2,
+          "packageOnly": 10,
           "leadOnly": 0,
           "unknown": 55,
           "byEvidenceType": {
@@ -63998,7 +64047,8 @@
             "sponsorship": 2,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "amendment_motion": 1
           }
         },
         "general_expansion": {
@@ -64172,8 +64222,8 @@
           }
         },
         "safeguards": {
-          "direct": 1,
-          "packageOnly": 31,
+          "direct": 4,
+          "packageOnly": 28,
           "leadOnly": 0,
           "unknown": 84,
           "byEvidenceType": {
@@ -64182,7 +64232,8 @@
             "sponsorship": 2,
             "candidate_statement": 1,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "amendment_motion": 3
           }
         },
         "general_expansion": {
@@ -64356,8 +64407,8 @@
           }
         },
         "safeguards": {
-          "direct": 0,
-          "packageOnly": 31,
+          "direct": 2,
+          "packageOnly": 29,
           "leadOnly": 0,
           "unknown": 54,
           "byEvidenceType": {
@@ -64366,7 +64417,8 @@
             "sponsorship": 6,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0
+            "cross_agent_vote": 0,
+            "amendment_motion": 2
           }
         },
         "general_expansion": {
@@ -64506,5 +64558,162 @@
     "nextAction": "Reuse exact 2026 retained report originals for bounded read-only schedule extraction, coordinate #1693. Resolve historical CFB organization identity and match exact transaction date, counterparty registration/name, receiving committee and amount against original. Never promote a keyword or receipt total to a relationship.",
     "positionInferenceAllowed": false,
     "modelWeight": 0
+  },
+  "amendmentMotionReviews": {
+    "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+    "reviewedOn": "2026-12-02",
+    "records": [
+      {
+        "id": "M1",
+        "lrlId": "15507",
+        "name": "Zack Stephenson",
+        "historicalDistrict": "36A",
+        "historicalParty": "DFL",
+        "sourceLocator": "House Journal p. 13096",
+        "proposal": "Three-hour waiting period after depositing mobile betting funds; self-exclusion time limits; tipboard definition and related changes.",
+        "outcome": "adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+        "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?id=15507",
+        "session": "2021-2022",
+        "date": "2022-05-12",
+        "chamber": "house",
+        "bill": "HF778",
+        "baseVersion": "fifth engrossment, as amended where applicable",
+        "baseVersionUrl": "https://www.revisor.mn.gov/bills/92/2022/0/HF/778/versions/5/",
+        "action": "named substantive amendment motion",
+        "classification": "supportive",
+        "scope": "support for own specified amendment only",
+        "issueTopics": [
+          "safeguards"
+        ],
+        "namedVoteVerified": false,
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "id": "M2",
+        "lrlId": "15513",
+        "name": "Patty Acomb",
+        "historicalDistrict": "44B",
+        "historicalParty": "DFL",
+        "sourceLocator": "House Journal p. 13096–13097",
+        "proposal": "Prohibition on mobile betting app/website push notifications, except potential account fraud notices.",
+        "outcome": "adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+        "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?id=15513",
+        "session": "2021-2022",
+        "date": "2022-05-12",
+        "chamber": "house",
+        "bill": "HF778",
+        "baseVersion": "fifth engrossment, as amended where applicable",
+        "baseVersionUrl": "https://www.revisor.mn.gov/bills/92/2022/0/HF/778/versions/5/",
+        "action": "named substantive amendment motion",
+        "classification": "supportive",
+        "scope": "support for own specified amendment only",
+        "issueTopics": [
+          "safeguards"
+        ],
+        "namedVoteVerified": false,
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "id": "M3",
+        "lrlId": "15505",
+        "name": "Kristin Bahner",
+        "historicalDistrict": "34B",
+        "historicalParty": "DFL",
+        "sourceLocator": "House Journal p. 13097–13098",
+        "proposal": "Advertising limits, wager frequency and waiting-period rules, problem-gambling monitoring, excessive-wager safeguards and periodic rule review.",
+        "outcome": "adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+        "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?id=15505",
+        "session": "2021-2022",
+        "date": "2022-05-12",
+        "chamber": "house",
+        "bill": "HF778",
+        "baseVersion": "fifth engrossment, as amended where applicable",
+        "baseVersionUrl": "https://www.revisor.mn.gov/bills/92/2022/0/HF/778/versions/5/",
+        "action": "named substantive amendment motion",
+        "classification": "supportive",
+        "scope": "support for own specified amendment only",
+        "issueTopics": [
+          "safeguards"
+        ],
+        "namedVoteVerified": false,
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "id": "M4",
+        "lrlId": "15436",
+        "name": "Jon Koznick",
+        "historicalDistrict": "58A",
+        "historicalParty": "R",
+        "sourceLocator": "House Journal p. 13098–13099",
+        "proposal": "Mobile betting advertising and marketing restrictions protecting under-21 and excluded persons, limiting locations and misleading claims.",
+        "outcome": "adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+        "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?id=15436",
+        "session": "2021-2022",
+        "date": "2022-05-12",
+        "chamber": "house",
+        "bill": "HF778",
+        "baseVersion": "fifth engrossment, as amended where applicable",
+        "baseVersionUrl": "https://www.revisor.mn.gov/bills/92/2022/0/HF/778/versions/5/",
+        "action": "named substantive amendment motion",
+        "classification": "supportive",
+        "scope": "support for own specified amendment only",
+        "issueTopics": [
+          "safeguards"
+        ],
+        "namedVoteVerified": false,
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "id": "M5",
+        "lrlId": "15541",
+        "name": "Jordan Rasmusson",
+        "historicalDistrict": "08A",
+        "historicalParty": "R",
+        "sourceLocator": "House Journal p. 13099–13100",
+        "proposal": "As amended by the mover, require in-person mobile-account transactions at casinos or other designated locations on Indian lands, including deposits and withdrawals.",
+        "outcome": "not_adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+        "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?id=15541",
+        "session": "2021-2022",
+        "date": "2022-05-12",
+        "chamber": "house",
+        "bill": "HF778",
+        "baseVersion": "fifth engrossment, as amended where applicable",
+        "baseVersionUrl": "https://www.revisor.mn.gov/bills/92/2022/0/HF/778/versions/5/",
+        "action": "named substantive amendment motion",
+        "classification": "supportive",
+        "scope": "support for own specified amendment only",
+        "issueTopics": [
+          "safeguards"
+        ],
+        "namedVoteVerified": false,
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      }
+    ],
+    "qualification": "Official 2022 House Journal pp13096–13100 identifies individual movers and the adopted/not-adopted motions. This is attribution of a substantive proposal, not an individual roll-call vote; no position on mobile legalization, tribal exclusivity generally or current preferences inferred. Hornstein and O’Driscoll motions excluded from the projected-member ledger because they are not on the pinned roster. Shared House original acquisition remains with #1697; no duplicate capture. Source publication reviewed, original bytes/receipts pending."
   }
 }

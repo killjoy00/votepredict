@@ -168,6 +168,16 @@ test("all projected members have explicit issue cells, exact references, and no 
         } else if (ref.type === "candidate_statement" || ref.type === "representative_testimony") {
           assert.match(ref.ref, /^statement:[0-9]+$/);
           assert.ok(member.publicSearchReview?.statements?.[Number(ref.ref.split(":")[1])]);
+        } else if (ref.type === "amendment_motion") {
+          const raw = JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json", "utf8"));
+          const motion = raw.amendmentMotionReviews.records.find((r: {id:string}) => r.id === ref.ref);
+          assert.ok(motion);
+          assert.equal(motion.lrlId, member.lrlId);
+          assert.equal(ref.choice, "moved_amendment");
+          assert.equal(topic, "safeguards");
+          assert.equal(motion.namedVoteVerified, false);
+          assert.equal(motion.servingEligible, false);
+          assert.equal(motion.modelWeight, 0);
         } else {
           assert.equal(ref.type, "cross_agent_vote");
           assert.equal(topic, "lottery");
@@ -310,4 +320,26 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
   assert.ok(context.holds.some(h => h.venue === "Canterbury Park" && h.chamber === "house" &&
     h.candidateDistricts.includes("54A") && h.candidateDistricts.includes("54B")));
   assert.ok(!links.some(l => l.venue === "Canterbury Park" && l.seat.startsWith("house:")));
+});
+
+test("named HF778 safeguards amendment motions are proposals, not roll calls or mobile legalization positions", () => {
+  const raw = JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json", "utf8"));
+  const motions = raw.amendmentMotionReviews.records as Array<{id:string;lrlId:string;outcome:string;classification:string;namedVoteVerified:boolean;originalRetentionVerified:boolean;productionAdmissionVerified:boolean;servingEligible:boolean;canonicalWriteAllowed:boolean;modelWeight:number}>;
+  assert.equal(motions.length, 5);
+  assert.equal(new Set(motions.map(m=>m.lrlId)).size, 5);
+  assert.equal(motions.filter(m=>m.outcome==="adopted").length, 4);
+  assert.equal(motions.find(m=>m.lrlId==="15541")?.outcome, "not_adopted");
+  for(const motion of motions) {
+    assert.equal(motion.classification,"supportive");
+    assert.equal(motion.namedVoteVerified,false);
+    assert.equal(motion.originalRetentionVerified,false);
+    assert.equal(motion.productionAdmissionVerified,false);
+    assert.equal(motion.servingEligible,false);
+    assert.equal(motion.canonicalWriteAllowed,false);
+    assert.equal(motion.modelWeight,0);
+    const member = audit.members.find(m=>m.lrlId===motion.lrlId)!;
+    assert.ok(member.issueEvidenceMatrix.safeguards.direct.some(r=>r.type==="amendment_motion"&&r.ref===motion.id));
+    assert.ok(!member.issueEvidenceMatrix.mobile_sports.direct.some(r=>r.ref===motion.id));
+  }
+  assert.equal(audit.issueEvidenceMatrix.groups.all.safeguards.direct,6);
 });
