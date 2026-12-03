@@ -16632,7 +16632,14 @@
           "productionAdmission": "not_certified"
         },
         "safeguards": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "conditional",
+              "retainedOriginal": false
+            }
+          ],
           "package": [
             {
               "type": "reconciled_roll",
@@ -16642,7 +16649,7 @@
           ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "package_context_only",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -16677,6 +16684,37 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling, sports betting, pull-tab and publisher search; not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "statements": [
+          {
+            "topic": "safeguards",
+            "proposal": "Gambling harm concerns during HF778 House passage debate",
+            "classification": "conditional",
+            "sourceUrl": "https://www.house.mn.gov/sessiondaily/Story/17445",
+            "publishedDate": "2022-05-12",
+            "locator": "Session Daily paragraph naming Rep. Glenn Gruenhagen immediately before Nolan West",
+            "summary": "Raised concerns about compulsive gambling during the sports betting debate; no particular safeguard endorsed.",
+            "quote": "Once you’re addicted, you lose the ability to make a decision",
+            "sourceKind": "official legislative news report quoting member",
+            "historicalOffice": "Minnesota House 18B, R, 2021-2022",
+            "qualification": "Harm concern only, not an inferred position on a particular safeguard, licensing model or current proposal; existing HF778 nay separate.",
+            "archiveStatus": "publisher original reviewed; canonical source already present, original body not found; reuse existing source identity",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 1,
+              "canonicalSourceId": "e2aa33cb-bd8b-4d52-b022-77ea22e734f1",
+              "canonicalContentSha256": "90049f2cbbbe62ccc722ef8965811c44f4c10f48b2dc2ee1daad8d15102f251b",
+              "retainedOriginalCount": 0,
+              "qualification": "Existing canonical official news row has one linked Stephenson item, not Gruenhagen; no duplicate source creation."
+            }
+          }
+        ]
       }
     },
     {
@@ -17199,6 +17237,22 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling, sports betting, pull-tab and publisher search; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "notes": "Publisher search extract identifies May 6 2021 remarks explaining electronic pull-tab restrictions, but full publisher page retrieval failed. Retain a lead only, not an admitted or direct policy statement.",
+        "sourceLeads": [
+          {
+            "kind": "publisher_extract_full_page_unavailable",
+            "sourceUrl": "https://www.keyc.com/2021/05/06/electronic-pull-tabs-see-potential-changes/?outputType=amp",
+            "publishedDate": "2021-05-06",
+            "historicalOffice": "Minnesota House 19B, DFL, 2021-2022",
+            "qualification": "Publisher search extract reports remarks on return to original 2012 design; full original inaccessible; no exact bill or position assigned. Exact URL prefix zero archive receipts and canonical rows."
+          }
+        ]
       }
     },
     {
@@ -17490,6 +17544,12 @@
               "type": "sponsorship",
               "ref": "A19",
               "choice": "listed_author"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "conditional",
+              "retainedOriginal": false
             }
           ],
           "package": [],
@@ -17721,6 +17781,34 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling, sports betting, pull-tab and publisher search; not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "statements": [
+          {
+            "topic": "sports",
+            "proposal": "Sports betting legalization discussion, February 3 2022 panel, no bill number identified",
+            "classification": "conditional",
+            "sourceUrl": "https://www.pbs.org/video/february-3-2022-zhcvqk/",
+            "publishedDate": "2022-02-04",
+            "locator": "Your Legislators episode titled February 3 2022; response immediately following moderator naming Senator Frentz on sports gambling",
+            "summary": "Could support a negotiated legalization agreement with stakeholder consensus; revenue should not be the primary focus.",
+            "quote": "I THINK I CAN SUPPORT IT, BUT NOT IF IT GETS JAMMED DOWN SOMEONE'S THROAT.",
+            "sourceKind": "published legislative panel transcript",
+            "historicalOffice": "Minnesota Senate 19, DFL, 2021-2022",
+            "qualification": "Episode date February 3, publisher date February 4. Conditional general support, no named bill, particular safeguard or mobile/retail licensing inference. Audiovisual corroboration pending.",
+            "archiveStatus": "publisher transcript reviewed; original retention pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "qualification": "Exact URL without trailing slash or with slash; verify content hash before shared acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -17961,6 +18049,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling, sports betting, pull-tab and publisher search; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "notes": "HF4273 and HF4090 authorship results already reviewed as A61 and A45; no new attributable statement."
       }
     },
     {
@@ -18172,6 +18267,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling, sports betting, pull-tab and publisher search; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "notes": "Exact-name gambling searches returned official LRL/profile and other legislative records; no attributable gambling statement."
       }
     },
     {
@@ -18564,6 +18666,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling, sports betting, pull-tab and publisher search; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "notes": "Exact-name gambling searches returned other speakers and already reviewed authorship leads; no new attributable statement."
       }
     },
     {
@@ -62981,7 +63090,7 @@
       "total": 201,
       "withReconciledSubstantiveRoll": 129,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 26,
+      "withAttributedPolicyStatement": 28,
       "withAnyOfTheseThree": 147,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 3
@@ -62999,7 +63108,7 @@
       "total": 150,
       "withReconciledSubstantiveRoll": 128,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 19,
+      "withAttributedPolicyStatement": 21,
       "withAnyOfTheseThree": 139,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 0
@@ -63017,7 +63126,7 @@
       "total": 67,
       "withReconciledSubstantiveRoll": 50,
       "withCorroboratedAuthorship": 29,
-      "withAttributedPolicyStatement": 6,
+      "withAttributedPolicyStatement": 8,
       "withAnyOfTheseThree": 54,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 2
@@ -63026,7 +63135,7 @@
       "total": 116,
       "withReconciledSubstantiveRoll": 73,
       "withCorroboratedAuthorship": 30,
-      "withAttributedPolicyStatement": 7,
+      "withAttributedPolicyStatement": 8,
       "withAnyOfTheseThree": 78,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 2
@@ -63035,7 +63144,7 @@
       "total": 85,
       "withReconciledSubstantiveRoll": 56,
       "withCorroboratedAuthorship": 42,
-      "withAttributedPolicyStatement": 19,
+      "withAttributedPolicyStatement": 20,
       "withAnyOfTheseThree": 69,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 1
@@ -63084,12 +63193,18 @@
         "15429",
         "15489",
         "15600",
-        "15601"
+        "15601",
+        "15350",
+        "15542",
+        "15481",
+        "15627",
+        "15645",
+        "15483"
       ],
-      "newAttributedMembers": 16,
-      "newStatements": 22,
-      "explicitUnknowns": 20,
-      "remaining": 111,
+      "newAttributedMembers": 18,
+      "newStatements": 24,
+      "explicitUnknowns": 24,
+      "remaining": 105,
       "qualification": "Remaining is members without explicit publicSearchReview receipt; earlier 11-member search scope is separately reported, not double-counted as attributable evidence. No repeat searches of these exact query sets."
     },
     "proceduralSourceLead": {
@@ -63117,17 +63232,17 @@
     "latestSourceReview": {
       "date": "2026-12-03",
       "screened": [
-        "15564",
-        "15647",
-        "15429",
-        "15489",
-        "15600",
-        "15601"
+        "15350",
+        "15542",
+        "15481",
+        "15627",
+        "15645",
+        "15483"
       ],
-      "attributedMembers": 3,
-      "statements": 4,
-      "unknowns": 3,
-      "qualification": "Baker and Gillman publisher-reported hearing quotes; Harder member update concerns without explicit vote commitment. Putnam amendment lead and Lang unverified lottery retailer bill lead separate. Zero exact URL receipt/canonical matches for all three reviewed sources; shared original retention pending. Prior audit head 5fdbc789f3305e777b588603586a6581305dfa6c green CI 47050205539 and keyless archive verification 47050205410. Fresh primary readback 3/3 original-backed reviews and zero advisory locks."
+      "attributedMembers": 2,
+      "statements": 2,
+      "unknowns": 4,
+      "qualification": "Gruenhagen official Session Daily source already canonical for Stephenson only; no retained blob found. Frentz PBS transcript requires audiovisual corroboration; Frederick publisher extract held, full page unavailable. Previous exact head bab6f11f green CI 47057967195 and archive verify 47057967214. Independent read-only primary readback three admitted reviews with original hash/bytes and receipt/prior/validation links; zero advisory locks."
     }
   },
   "newPublisherRollReviews": {
@@ -64121,7 +64236,7 @@
             "candidate_statement": 6,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 5
+            "representative_statement": 6
           }
         },
         "mobile_sports": {
@@ -64260,8 +64375,8 @@
           }
         },
         "safeguards": {
-          "direct": 10,
-          "packageOnly": 55,
+          "direct": 11,
+          "packageOnly": 54,
           "leadOnly": 0,
           "unknown": 136,
           "byEvidenceType": {
@@ -64272,7 +64387,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 5,
-            "representative_statement": 4
+            "representative_statement": 5
           }
         },
         "general_expansion": {
@@ -64517,7 +64632,7 @@
             "candidate_statement": 4,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 5
+            "representative_statement": 6
           }
         },
         "mobile_sports": {
@@ -64656,8 +64771,8 @@
           }
         },
         "safeguards": {
-          "direct": 9,
-          "packageOnly": 54,
+          "direct": 10,
+          "packageOnly": 53,
           "leadOnly": 0,
           "unknown": 87,
           "byEvidenceType": {
@@ -64668,7 +64783,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 5,
-            "representative_statement": 4
+            "representative_statement": 5
           }
         },
         "general_expansion": {
@@ -64913,7 +65028,7 @@
             "candidate_statement": 3,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         },
         "mobile_sports": {
@@ -65052,8 +65167,8 @@
           }
         },
         "safeguards": {
-          "direct": 2,
-          "packageOnly": 10,
+          "direct": 3,
+          "packageOnly": 9,
           "leadOnly": 0,
           "unknown": 55,
           "byEvidenceType": {
@@ -65064,7 +65179,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 1,
-            "representative_statement": 1
+            "representative_statement": 2
           }
         },
         "general_expansion": {
@@ -65111,7 +65226,7 @@
             "candidate_statement": 5,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 1
+            "representative_statement": 2
           }
         },
         "mobile_sports": {
@@ -65448,8 +65563,8 @@
           }
         },
         "safeguards": {
-          "direct": 5,
-          "packageOnly": 27,
+          "direct": 6,
+          "packageOnly": 26,
           "leadOnly": 0,
           "unknown": 53,
           "byEvidenceType": {
@@ -65460,7 +65575,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 2,
-            "representative_statement": 3
+            "representative_statement": 4
           }
         },
         "general_expansion": {
