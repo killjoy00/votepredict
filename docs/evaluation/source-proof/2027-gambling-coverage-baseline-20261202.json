@@ -70407,12 +70407,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 128,
+      "future_retention_review_required": 129,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 165,
+    "total": 166,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -74337,6 +74337,31 @@
         "firstBatchIds": [],
         "governmentRefs": [],
         "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://dfl.org/wp-content/uploads/2020/06/Candidate-Questionaire-Anquam-Mahamoud-62B.pdf",
+        "urls": [
+          "https://dfl.org/wp-content/uploads/2020/06/Candidate-Questionaire-Anquam-Mahamoud-62B.pdf"
+        ],
+        "references": [
+          "indeterminate-answer:15639:Q10"
+        ],
+        "types": [
+          "indeterminate_candidate_answer"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Do not convert answer into stance; publication date uncertain; page image reviewed but shared original not retained."
+        ],
         "preflight": {
           "metadataRows": 0,
           "retainedMetadataBodies": 0,
