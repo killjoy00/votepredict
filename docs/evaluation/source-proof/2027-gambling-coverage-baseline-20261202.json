@@ -55983,6 +55983,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Exact-name gambling/sports betting search returned unrelated material, no attributable statement."
       }
     },
     {
@@ -56209,6 +56216,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "HF4994 township lawful-gambling regulation authorship already in sponsorship review; no new attributable statement; secondary author list not an independent position."
       }
     },
     {
@@ -56567,6 +56581,12 @@
               "type": "reconciled_roll",
               "ref": "V2",
               "choice": "yea"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
             }
           ],
           "package": [],
@@ -56745,6 +56765,36 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal statements only; original retention and admission pending; no present position inferred.",
+        "statements": [
+          {
+            "topic": "sports",
+            "proposal": "May 2022 HF778 House sports wagering package",
+            "classification": "supportive",
+            "sourceUrl": "https://www.house.mn.gov/members/profile/news/15468/35717",
+            "publishedDate": "2022-05-13",
+            "locator": "Legalizing Sports Betting section, signed member update",
+            "summary": "Describes the House package approvingly as a responsible regulated approach with tribal retail and mobile provisions.",
+            "quote": "craft a responsible bill that protects Minnesotans",
+            "sourceKind": "official member-published legislative update",
+            "historicalOffice": "Minnesota House 59A, DFL, 2021-2022",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15468",
+            "qualification": "Collective description and positive rationale for the package, not separate support for every licensing or safeguard provision; exact engrossment not independently pinned here.",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Primary repeatable read-only exact URL path census across publisher aliases; recheck before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -57130,6 +57180,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "HF778 committee re-referral and HF2000 committee minutes are procedural/package context, not new attributable statements."
       }
     },
     {
@@ -57445,11 +57502,18 @@
           "productionAdmission": "not_certified"
         },
         "safeguards": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "conditional",
+              "retainedOriginal": false
+            }
+          ],
           "package": [],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -57501,6 +57565,36 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal statements only; original retention and admission pending; no present position inferred.",
+        "statements": [
+          {
+            "topic": "safeguards",
+            "proposal": "May 19 2022 Senate sports wagering debate",
+            "classification": "conditional",
+            "sourceUrl": "https://www.cbsnews.com/minnesota/news/sports-betting-bill-senate-floor-vote/",
+            "publishedDate": "2022-05-19",
+            "locator": "Named Champion quotation in committee debate coverage",
+            "summary": "Raises problem-gambling risk in economically disadvantaged neighborhoods.",
+            "quote": "highest risk of being problem gamblers",
+            "sourceKind": "publisher-reported attributed statement",
+            "historicalOffice": "Minnesota Senate 59, DFL, 2021-2022",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+            "qualification": "Concern only; not a named vote or commitment to a particular safeguard or legalization outcome.",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Primary repeatable read-only exact URL path census across publisher aliases; recheck before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -57833,6 +57927,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "2026 iVoterGuide candidate gambling-expansion question unanswered; no additional attributable statement."
       }
     },
     {
@@ -58169,6 +58270,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "2024 HF2000 Human Services Finance hearing chair; attendance and scheduling not an individual position. April 2026 metaphorical use of gambling excluded."
       }
     },
     {
@@ -58447,6 +58555,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "2026 iVoterGuide gambling-expansion question unanswered; secondary SF4139 re-referral report not standalone policy evidence."
       }
     },
     {
@@ -58658,6 +58773,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Official member profile and campaign site found, no attributable gambling statement in returned results."
       }
     },
     {
@@ -58951,6 +59073,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No negative evidence inferred; not exhaustive.",
+        "notes": "Reported HHR prohibition sponsorship and deadline-waiver hearing not additional personal statements; existing sponsorship remains distinct."
       }
     },
     {
@@ -59187,6 +59316,12 @@
               "type": "sponsorship",
               "ref": "A40",
               "choice": "listed_author"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "opposed",
+              "retainedOriginal": false
             }
           ],
           "package": [
@@ -59342,7 +59477,14 @@
           "productionAdmission": "not_certified"
         },
         "safeguards": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:1",
+              "choice": "supportive",
+              "retainedOriginal": false
+            }
+          ],
           "package": [
             {
               "type": "amendment_motion",
@@ -59359,7 +59501,7 @@
           ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "package_context_only",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -59426,6 +59568,58 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal statements only; original retention and admission pending; no present position inferred.",
+        "statements": [
+          {
+            "topic": "sports",
+            "proposal": "May 2023 SF1949 sports wagering proposal",
+            "classification": "opposed",
+            "sourceUrl": "https://tcbmag.com/hopes-dim-for-legalized-sports-betting-in-minnesota/",
+            "publishedDate": "2023-05-09",
+            "locator": "Named Dibble quotation following explanation of Senate proposal",
+            "summary": "Explicitly states intended no vote on the then-discussed sports betting bill.",
+            "quote": "I am absolutely an N-O vote",
+            "sourceKind": "publisher-reported attributed statement",
+            "historicalOffice": "Minnesota Senate 61, DFL, 2023-2024",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+            "qualification": "Stated intention, not an actual vote; no independent component position or exact engrossment established.",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Primary repeatable read-only exact URL path census across publisher aliases; recheck before acquisition."
+            }
+          },
+          {
+            "topic": "safeguards",
+            "proposal": "November 2024 joint public statement on sports betting harm",
+            "classification": "supportive",
+            "sourceUrl": "https://senatedfl.mn/senators-comment-on-study-linking-sports-gambling-to-violence-abuse/",
+            "publishedDate": "2024-11-18",
+            "locator": "Joint statement attributed to Marty, Maye Quade and Dibble",
+            "summary": "Calls for legislative hearings examining harms from sports bookmaking.",
+            "quote": "conduct thorough hearings on the harmful impacts of sports bookmaking",
+            "sourceKind": "official Senate caucus joint statement",
+            "historicalOffice": "Minnesota Senate 61, DFL, 2023-2024",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+            "qualification": "Joint statement, not a personally spoken quote or endorsement of a specific regulatory bill. No standalone mobile or tribal licensing position inferred.",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Primary repeatable read-only exact URL path census across publisher aliases; recheck before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -66926,7 +67120,7 @@
       "total": 201,
       "withReconciledSubstantiveRoll": 130,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 48,
+      "withAttributedPolicyStatement": 51,
       "withAnyOfTheseThree": 147,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 3
@@ -66944,7 +67138,7 @@
       "total": 150,
       "withReconciledSubstantiveRoll": 129,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 41,
+      "withAttributedPolicyStatement": 44,
       "withAnyOfTheseThree": 139,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 0
@@ -66953,7 +67147,7 @@
       "total": 134,
       "withReconciledSubstantiveRoll": 80,
       "withCorroboratedAuthorship": 43,
-      "withAttributedPolicyStatement": 35,
+      "withAttributedPolicyStatement": 36,
       "withAnyOfTheseThree": 93,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 1
@@ -66962,7 +67156,7 @@
       "total": 67,
       "withReconciledSubstantiveRoll": 50,
       "withCorroboratedAuthorship": 29,
-      "withAttributedPolicyStatement": 13,
+      "withAttributedPolicyStatement": 15,
       "withAnyOfTheseThree": 54,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 2
@@ -66971,7 +67165,7 @@
       "total": 116,
       "withReconciledSubstantiveRoll": 73,
       "withCorroboratedAuthorship": 30,
-      "withAttributedPolicyStatement": 15,
+      "withAttributedPolicyStatement": 18,
       "withAnyOfTheseThree": 78,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 2
@@ -67113,12 +67307,23 @@
         "15527",
         "15473",
         "15436",
-        "15558"
+        "15558",
+        "15571",
+        "15642",
+        "15468",
+        "15551",
+        "15317",
+        "15535",
+        "15528",
+        "15649",
+        "15638",
+        "15529",
+        "10142"
       ],
-      "newAttributedMembers": 38,
-      "newStatements": 56,
-      "explicitUnknowns": 82,
-      "remaining": 27,
+      "newAttributedMembers": 41,
+      "newStatements": 60,
+      "explicitUnknowns": 90,
+      "remaining": 16,
       "qualification": "Remaining is members without explicit publicSearchReview receipt; earlier 11-member search scope is separately reported, not double-counted as attributable evidence. No repeat searches of these exact query sets."
     },
     "proceduralSourceLead": {
@@ -68180,7 +68385,7 @@
             "candidate_statement": 6,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 11
+            "representative_statement": 13
           }
         },
         "mobile_sports": {
@@ -68322,10 +68527,10 @@
           }
         },
         "safeguards": {
-          "direct": 12,
-          "packageOnly": 56,
+          "direct": 14,
+          "packageOnly": 55,
           "leadOnly": 0,
-          "unknown": 133,
+          "unknown": 132,
           "byEvidenceType": {
             "reconciled_roll": 54,
             "new_publisher_roll": 8,
@@ -68334,7 +68539,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 7,
-            "representative_statement": 8
+            "representative_statement": 10
           }
         },
         "general_expansion": {
@@ -68582,7 +68787,7 @@
             "candidate_statement": 4,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 11
+            "representative_statement": 13
           }
         },
         "mobile_sports": {
@@ -68724,10 +68929,10 @@
           }
         },
         "safeguards": {
-          "direct": 11,
-          "packageOnly": 55,
+          "direct": 13,
+          "packageOnly": 54,
           "leadOnly": 0,
-          "unknown": 84,
+          "unknown": 83,
           "byEvidenceType": {
             "reconciled_roll": 53,
             "new_publisher_roll": 8,
@@ -68736,7 +68941,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 7,
-            "representative_statement": 8
+            "representative_statement": 10
           }
         },
         "general_expansion": {
@@ -68783,7 +68988,7 @@
             "candidate_statement": 3,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 7
+            "representative_statement": 8
           }
         },
         "mobile_sports": {
@@ -68984,7 +69189,7 @@
             "candidate_statement": 3,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 4
+            "representative_statement": 5
           }
         },
         "mobile_sports": {
@@ -69126,10 +69331,10 @@
           }
         },
         "safeguards": {
-          "direct": 4,
-          "packageOnly": 11,
+          "direct": 6,
+          "packageOnly": 10,
           "leadOnly": 0,
-          "unknown": 52,
+          "unknown": 51,
           "byEvidenceType": {
             "reconciled_roll": 9,
             "new_publisher_roll": 1,
@@ -69138,7 +69343,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 3,
-            "representative_statement": 3
+            "representative_statement": 5
           }
         },
         "general_expansion": {
@@ -69185,7 +69390,7 @@
             "candidate_statement": 5,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 6
+            "representative_statement": 8
           }
         },
         "mobile_sports": {
@@ -69327,10 +69532,10 @@
           }
         },
         "safeguards": {
-          "direct": 6,
-          "packageOnly": 30,
+          "direct": 8,
+          "packageOnly": 29,
           "leadOnly": 0,
-          "unknown": 80,
+          "unknown": 79,
           "byEvidenceType": {
             "reconciled_roll": 29,
             "new_publisher_roll": 4,
@@ -69339,7 +69544,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 5,
-            "representative_statement": 3
+            "representative_statement": 5
           }
         },
         "general_expansion": {
@@ -69981,12 +70186,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 122,
+      "future_retention_review_required": 126,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 159,
+    "total": 163,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -73765,6 +73970,98 @@
         ],
         "references": [
           "statement:15436:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15468/35717",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15468/35717"
+        ],
+        "references": [
+          "statement:15468:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.cbsnews.com/minnesota/news/sports-betting-bill-senate-floor-vote/",
+        "urls": [
+          "https://www.cbsnews.com/minnesota/news/sports-betting-bill-senate-floor-vote/"
+        ],
+        "references": [
+          "statement:15317:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://tcbmag.com/hopes-dim-for-legalized-sports-betting-in-minnesota/",
+        "urls": [
+          "https://tcbmag.com/hopes-dim-for-legalized-sports-betting-in-minnesota/"
+        ],
+        "references": [
+          "statement:10142:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://senatedfl.mn/senators-comment-on-study-linking-sports-gambling-to-violence-abuse/",
+        "urls": [
+          "https://senatedfl.mn/senators-comment-on-study-linking-sports-gambling-to-violence-abuse/"
+        ],
+        "references": [
+          "statement:10142:1"
         ],
         "types": [
           "attributed_statement"
