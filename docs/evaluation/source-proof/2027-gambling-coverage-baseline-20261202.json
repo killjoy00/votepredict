@@ -5161,14 +5161,14 @@
         "status": "attributed_policy_statement_found",
         "statements": [
           {
-            "topic": "casino_expansion",
+            "topic": "general_expansion",
             "proposal": "general gambling expansion (not a product-specific proposal)",
             "classification": "opposed",
             "sourceUrl": "https://ivoterguide.com/candidate/94149",
             "publishedDate": null,
             "locator": "Question: I support the expansion of gambling in my state.",
             "summary": "Candidate answered Strongly Disagree.",
-            "archiveStatus": "existing_original_verified; new topic admission pending",
+            "archiveStatus": "existing_original_verified; exact topic supplement independently read back",
             "sourceKind": "candidate questionnaire",
             "quote": "Strongly Disagree",
             "scope": "general gambling expansion only; do not infer a stance on specific products",
@@ -5179,7 +5179,8 @@
               "observedAt": "2026-11-27T04:44:34.825Z",
               "runId": "45941461152:1",
               "validationReceiptSha256": "8952f92bdbd8e0af6472e509cc19ead4dee009033ab6ca640d95a4b7b340f014",
-              "verification": "existing original hash and byte count matched in shared archive; reviewed new topic; admission pending"
+              "verification": "Original hash/byte count and receipt/prior review/validation present; exact topic supplement independently read back.",
+              "admittedReviewSha256": "b2dff211e2d6689de6c87cc25c9dd81d5ea20c042920322cf0b4a20c4c8eb985"
             }
           }
         ],
@@ -6040,6 +6041,12 @@
               "type": "reconciled_roll",
               "ref": "V2",
               "choice": "nay"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "conditional",
+              "retainedOriginal": false
             }
           ],
           "package": [],
@@ -6211,6 +6218,34 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name Minnesota sports betting, gambling, pull-tab and publisher searches; relevant results inspected, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "statements": [
+          {
+            "topic": "sports",
+            "proposal": "2019 Minnesota sports betting legalization discussion; no exact bill number in interview",
+            "classification": "conditional",
+            "sourceUrl": "https://www.startribune.com/minnesota-legislators-head-to-iowa-to-see-if-sports-betting-is-right-for-the-state/561168492",
+            "publishedDate": "2019-09-24",
+            "locator": "Star Tribune interview, paragraph following discussion of opponents of legal sports betting",
+            "summary": "Expresses concern about accessibility and risks to families. Publisher describes him as an opponent in 2019; his own quoted words establish concern, not categorical opposition to any future bill.",
+            "quote": "My concern is accessibility",
+            "sourceKind": "published direct legislator interview",
+            "historicalOffice": "Minnesota House 10A, R, 2019-2020",
+            "qualification": "No mobile/retail distinction or specific safeguard endorsed; historical concern only.",
+            "archiveStatus": "publisher original reviewed; original retention pending",
+            "archivePreflight": {
+              "date": "2026-12-02",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "qualification": "Exact URL only; verify aliases/hash before shared acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -6460,6 +6495,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name Minnesota sports betting, gambling, pull-tab and publisher searches; relevant results inspected, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "notes": "Exact-name general and Senate publisher searches returned profile/roster material, no attributable gambling statement."
       }
     },
     {
@@ -6593,6 +6635,12 @@
               "type": "reconciled_roll",
               "ref": "V2",
               "choice": "nay"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
             }
           ],
           "package": [],
@@ -6703,7 +6751,14 @@
           "productionAdmission": "not_certified"
         },
         "safeguards": {
-          "direct": [],
+          "direct": [
+            {
+              "type": "representative_statement",
+              "ref": "statement:1",
+              "choice": "conditional",
+              "retainedOriginal": false
+            }
+          ],
           "package": [
             {
               "type": "reconciled_roll",
@@ -6713,7 +6768,7 @@
           ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "package_context_only",
+          "status": "proposal_specific_source_reviewed",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -6767,6 +6822,54 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name Minnesota sports betting, gambling, pull-tab and publisher searches; relevant results inspected, not exhaustive.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "statements": [
+          {
+            "topic": "sports",
+            "proposal": "Minnesota sports betting legalization discussion in February 2024, no bill number identified",
+            "classification": "supportive",
+            "sourceUrl": "https://www.pbs.org/video/february-8-2024-kw7vfh/",
+            "publishedDate": "2024-02-08",
+            "locator": "Your Legislators season 44 episode 1, transcript answer after moderator calls on Representative Igo about sports betting",
+            "summary": "Advocates bipartisan legislation allowing sports betting with benefits for charities and safeguards; explicitly says he is not involved in work on the bill.",
+            "quote": "a good bill that allows sports betting in this state",
+            "sourceKind": "published legislative panel transcript",
+            "historicalOffice": "Minnesota House 7A, R, 2023-2024",
+            "qualification": "General legalization under a suitable bill; not support for a named bill, mobile or retail, or a licensing model; reconcile historical 2022 nay without assuming a present stance.",
+            "archiveStatus": "publisher transcript reviewed; original retention and audiovisual corroboration pending",
+            "archivePreflight": {
+              "date": "2026-12-02",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "qualification": "Exact URL only; verify aliases/hash before shared acquisition."
+            }
+          },
+          {
+            "topic": "safeguards",
+            "proposal": "Consumer protections in a possible bipartisan sports betting bill",
+            "classification": "conditional",
+            "sourceUrl": "https://www.pbs.org/video/february-8-2024-kw7vfh/",
+            "publishedDate": "2024-02-08",
+            "locator": "Same Igo answer, closing remarks before moderator calls on Senator Champion",
+            "summary": "Calls for appropriate protections and benefits for charities in any agreement; no specific protection rule stated.",
+            "quote": "make sure we have good protections in there for people",
+            "sourceKind": "published legislative panel transcript",
+            "historicalOffice": "Minnesota House 7A, R, 2023-2024",
+            "qualification": "Not a vote or endorsement of a specific safeguard provision.",
+            "archiveStatus": "publisher transcript reviewed; original retention and audiovisual corroboration pending",
+            "archivePreflight": {
+              "date": "2026-12-02",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "qualification": "Exact URL only; verify aliases/hash before shared acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -7033,6 +7136,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name Minnesota sports betting, gambling, pull-tab and publisher searches; relevant results inspected, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "notes": "Exact-name gambling and pull-tab searches returned profile material; existing charitable and tax authorship leads remain separate."
       }
     },
     {
@@ -7354,6 +7464,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name Minnesota sports betting, gambling, pull-tab and publisher searches; relevant results inspected, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "notes": "Exact-name general and Senate publisher searches returned bill/roster material, no attributable policy statement found."
       }
     },
     {
@@ -7613,6 +7730,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-02",
+        "method": "Individual bounded exact-name Minnesota sports betting, gambling, pull-tab and publisher searches; relevant results inspected, not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
+        "notes": "Exact-name search returned HF1842 authorship (already A02), no new attributable statement."
       }
     },
     {
@@ -33497,7 +33621,7 @@
             "publishedDate": null,
             "locator": "Veterans priorities; charitable gambling paragraph",
             "summary": "Advocates reducing charitable gambling taxes for small local charities and veterans organizations.",
-            "archiveStatus": "existing_original_verified; new topic admission pending",
+            "archiveStatus": "existing_original_verified; exact topic supplement independently read back",
             "sourceKind": "candidate campaign page",
             "sourceProof": {
               "receiptSha256": "531698ba8668ca03d9601c179bdde7ef7c05bc29508e2284e442d96001e03ba7",
@@ -33506,8 +33630,9 @@
               "observedAt": "2026-11-28T14:15:34.631Z",
               "runId": "46153502912:1",
               "validationReceiptSha256": "5df076a83db33b62df789e3c74bd46676570b8ecec889fa08f231f507527d33b",
-              "verification": "existing original hash and byte count matched in shared archive; reviewed new topic; admission pending",
-              "exactQuoteRecheckedAgainstOriginal": true
+              "verification": "Original hash/byte count and receipt/prior review/validation present; exact topic supplement independently read back.",
+              "exactQuoteRecheckedAgainstOriginal": true,
+              "admittedReviewSha256": "6806212cf6f85db2b72c1511721c48e28aeae13ae7407ae48df1b08cba0b64f3"
             },
             "quote": "small, local charities deserve meaningful tax cuts"
           },
@@ -47209,7 +47334,7 @@
             "publishedDate": "2026-09-18",
             "locator": "Lightning Round Q4; Paul Cumings",
             "summary": "Expresses reservations and requires consumer and health protections before any approach proceeds.",
-            "archiveStatus": "existing_original_verified; new topic admission pending",
+            "archiveStatus": "existing_original_verified; exact topic supplement independently read back",
             "sourceKind": "candidate questionnaire",
             "quote": "Any approach moving forward must contain consumer and health protections.",
             "sourceProof": {
@@ -47219,7 +47344,8 @@
               "observedAt": "2026-11-27T04:44:46.529Z",
               "runId": "45941461152:1",
               "validationReceiptSha256": "65347f5d291606a31cb57485c4720d906f682a2124b129ab51f8245b203265a7",
-              "verification": "existing original hash and byte count matched in shared archive; reviewed new topic; admission pending"
+              "verification": "Original hash/byte count and receipt/prior review/validation present; exact topic supplement independently read back.",
+              "admittedReviewSha256": "dac6177b6b6e9bb4a99eef50bebaf7ca6e537c1423c36b3c3e18f3af9e48e2fd"
             }
           }
         ],
@@ -62351,9 +62477,10 @@
       "total": 201,
       "withReconciledSubstantiveRoll": 129,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 14,
+      "withAttributedPolicyStatement": 16,
       "withAnyOfTheseThree": 147,
-      "withVerifiedOriginalStatementAwaitingAdmission": 3
+      "withVerifiedOriginalStatementAwaitingAdmission": 0,
+      "withAdmittedOriginalStatement": 3
     },
     "incoming": {
       "total": 51,
@@ -62361,23 +62488,26 @@
       "withCorroboratedAuthorship": 0,
       "withAttributedPolicyStatement": 7,
       "withAnyOfTheseThree": 8,
-      "withVerifiedOriginalStatementAwaitingAdmission": 3
+      "withVerifiedOriginalStatementAwaitingAdmission": 0,
+      "withAdmittedOriginalStatement": 3
     },
     "returning": {
       "total": 150,
       "withReconciledSubstantiveRoll": 128,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 7,
+      "withAttributedPolicyStatement": 9,
       "withAnyOfTheseThree": 139,
-      "withVerifiedOriginalStatementAwaitingAdmission": 0
+      "withVerifiedOriginalStatementAwaitingAdmission": 0,
+      "withAdmittedOriginalStatement": 0
     },
     "house": {
       "total": 134,
       "withReconciledSubstantiveRoll": 79,
       "withCorroboratedAuthorship": 43,
-      "withAttributedPolicyStatement": 9,
+      "withAttributedPolicyStatement": 11,
       "withAnyOfTheseThree": 93,
-      "withVerifiedOriginalStatementAwaitingAdmission": 1
+      "withVerifiedOriginalStatementAwaitingAdmission": 0,
+      "withAdmittedOriginalStatement": 1
     },
     "senate": {
       "total": 67,
@@ -62385,7 +62515,8 @@
       "withCorroboratedAuthorship": 29,
       "withAttributedPolicyStatement": 5,
       "withAnyOfTheseThree": 54,
-      "withVerifiedOriginalStatementAwaitingAdmission": 2
+      "withVerifiedOriginalStatementAwaitingAdmission": 0,
+      "withAdmittedOriginalStatement": 2
     },
     "DFL": {
       "total": 116,
@@ -62393,15 +62524,17 @@
       "withCorroboratedAuthorship": 30,
       "withAttributedPolicyStatement": 6,
       "withAnyOfTheseThree": 78,
-      "withVerifiedOriginalStatementAwaitingAdmission": 2
+      "withVerifiedOriginalStatementAwaitingAdmission": 0,
+      "withAdmittedOriginalStatement": 2
     },
     "R": {
       "total": 85,
       "withReconciledSubstantiveRoll": 56,
       "withCorroboratedAuthorship": 42,
-      "withAttributedPolicyStatement": 8,
+      "withAttributedPolicyStatement": 10,
       "withAnyOfTheseThree": 69,
-      "withVerifiedOriginalStatementAwaitingAdmission": 1
+      "withVerifiedOriginalStatementAwaitingAdmission": 0,
+      "withAdmittedOriginalStatement": 1
     }
   },
   "returningIndividualReview": {
@@ -62423,12 +62556,18 @@
         "15591",
         "15592",
         "15593",
-        "15594"
+        "15594",
+        "15435",
+        "15651",
+        "15540",
+        "15648",
+        "15579",
+        "15636"
       ],
-      "newAttributedMembers": 4,
-      "newStatements": 6,
-      "explicitUnknowns": 8,
-      "remaining": 135,
+      "newAttributedMembers": 6,
+      "newStatements": 9,
+      "explicitUnknowns": 12,
+      "remaining": 129,
       "qualification": "Remaining is members without explicit publicSearchReview receipt; earlier 11-member search scope is separately reported, not double-counted as attributable evidence. No repeat searches of these exact query sets."
     },
     "proceduralSourceLead": {
@@ -62452,7 +62591,7 @@
       ],
       "qualification": "Procedural only, no policy classification; exact URL no retained source receipt or canonical source row on Dec 2 readback. Signed minutes and roll-call PDF links listed for eventual reconciliation; no acquisition today."
     },
-    "acquisitionFollowup": "Three newly reviewed statement originals need shared acquisition after already bounded 29-source queue and existing reservations; no additional scheduled job, no direct write or expanded cap."
+    "acquisitionFollowup": "Newly reviewed statement sources outside the existing 29-source queue require later bounded shared acquisition; PBS and Star Tribune exact-URL preflight zero receipts and canonical sources; publisher access and audiovisual corroboration where applicable pending. Preserve Dec 3 policy and government priority; no cap expansion or duplicate download."
   },
   "newPublisherRollReviews": {
     "qualification": "New named amendment roll discoveries absent from existing canonical vote events; audit-only pending original retention and canonical admission. Separate from reconciled stored roll count. Support/opposition is to exact motion as offered, not constituent provisions. Excused is unknown.",
@@ -63445,7 +63584,7 @@
             "candidate_statement": 6,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 2
           }
         },
         "mobile_sports": {
@@ -63584,8 +63723,8 @@
           }
         },
         "safeguards": {
-          "direct": 7,
-          "packageOnly": 57,
+          "direct": 8,
+          "packageOnly": 56,
           "leadOnly": 0,
           "unknown": 137,
           "byEvidenceType": {
@@ -63596,7 +63735,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 5,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         },
         "general_expansion": {
@@ -63841,7 +63980,7 @@
             "candidate_statement": 4,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 2
           }
         },
         "mobile_sports": {
@@ -63980,8 +64119,8 @@
           }
         },
         "safeguards": {
-          "direct": 6,
-          "packageOnly": 56,
+          "direct": 7,
+          "packageOnly": 55,
           "leadOnly": 0,
           "unknown": 88,
           "byEvidenceType": {
@@ -63992,7 +64131,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 5,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         },
         "general_expansion": {
@@ -64039,7 +64178,7 @@
             "candidate_statement": 3,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 2
           }
         },
         "mobile_sports": {
@@ -64178,8 +64317,8 @@
           }
         },
         "safeguards": {
-          "direct": 5,
-          "packageOnly": 47,
+          "direct": 6,
+          "packageOnly": 46,
           "leadOnly": 0,
           "unknown": 82,
           "byEvidenceType": {
@@ -64190,7 +64329,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 4,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         },
         "general_expansion": {
@@ -64633,7 +64772,7 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 2
           }
         },
         "mobile_sports": {
@@ -64772,8 +64911,8 @@
           }
         },
         "safeguards": {
-          "direct": 3,
-          "packageOnly": 29,
+          "direct": 4,
+          "packageOnly": 28,
           "leadOnly": 0,
           "unknown": 53,
           "byEvidenceType": {
@@ -64784,7 +64923,7 @@
             "representative_testimony": 0,
             "cross_agent_vote": 0,
             "amendment_motion": 2,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         },
         "general_expansion": {
@@ -64852,7 +64991,27 @@
       "pushRun": 47019458276,
       "ciRun": 47019458257,
       "archiveVerifyRun": 47019458225,
-      "qualification": "Guarded retry merged after exact green CI, zero prior push runs, zero active workflows, zero batch rows/locks, nine intact hash pins; new push now visible. Main remains reserved; admission not yet verified."
+      "qualification": "Guarded retry merged after exact green CI, zero prior push runs, zero active workflows, zero batch rows/locks, nine intact hash pins; new push now visible. Main remains reserved; admission not yet verified.",
+      "terminalReadback": {
+        "date": "2026-12-02",
+        "main": "ad4747af31465a463846a4da2cb82600852db9f8",
+        "run": 47019458276,
+        "verifyJob": 143957200275,
+        "archiveJob": 143958320877,
+        "conclusion": "success",
+        "newExactReviews": 3,
+        "reviewHashes": {
+          "15658": "b2dff211e2d6689de6c87cc25c9dd81d5ea20c042920322cf0b4a20c4c8eb985",
+          "15693": "6806212cf6f85db2b72c1511721c48e28aeae13ae7407ae48df1b08cba0b64f3",
+          "15698": "dac6177b6b6e9bb4a99eef50bebaf7ca6e537c1423c36b3c3e18f3af9e48e2fd"
+        },
+        "originalHashesAndBytesVerified": 3,
+        "receiptPriorAndValidationPresent": 3,
+        "grantedAdvisoryLocks": 0,
+        "servingEligible": false,
+        "modelWeight": 0,
+        "qualification": "Independent primary read-only transaction confirmed all three exact review hashes, original hash and size, receipt/prior/validation presence, non-serving flags. No signed-in deployed UI verification; #732 remains manual-only. No repeat marker."
+      }
     }
   },
   "financeContextReview": {
