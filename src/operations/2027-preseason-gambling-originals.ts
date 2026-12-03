@@ -2,10 +2,32 @@ import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import type {PoolClient} from 'pg';
 import {storeBlob} from './2027-daily-collection';
+import {ARCHIVE_MARKER} from './2027-preseason-existing-neon-archive';
 import {assertPublicHost,canonicalPublicUrl,decodePublicTextBytes} from '@/evidence/public-http';
 import {PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE,type PreseasonBudget} from './2027-preseason-evidence-archive';
 
 export const GAMBLING_ORIGINAL_BATCH='gambling-original-1';
+export function selectGamblingOriginalBatch(eventName:string|undefined,event:Record<string,unknown>){
+ const selector='VOTEPREDICT_PRESEASON_BATCH=';
+ if(eventName==='workflow_dispatch'){
+  if((event.inputs as {archive_batch?:unknown}|undefined)?.archive_batch===GAMBLING_ORIGINAL_BATCH)throw Error('GAMBLING_ORIGINAL_MARKED_PUSH_REQUIRED');
+  return null;
+ }
+ if(eventName!=='push')return null;
+ const message=(event.head_commit as {message?:unknown}|undefined)?.message;
+ if(typeof message!=='string')return null;
+ const lines=message.split(/\r?\n/),selections=lines.filter(l=>l.startsWith(selector));
+ if(selections.length>1)throw Error('GAMBLING_ORIGINAL_AMBIGUOUS_BATCH');
+ const value=selections[0]?.slice(selector.length);
+ if(!value?.startsWith('gambling-original-'))return null;
+ if(value!==GAMBLING_ORIGINAL_BATCH||lines.filter(l=>l.includes(ARCHIVE_MARKER)).length!==1||!lines.includes(ARCHIVE_MARKER))
+  throw Error('GAMBLING_ORIGINAL_MARKED_PUSH_REQUIRED');
+ return GAMBLING_ORIGINAL_BATCH;
+}
+export function assertGamblingOriginalDay(day:string){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<'2026-12-05'||day>='2027-01-12')
+  throw Error('GAMBLING_ORIGINAL_DAY_GATE');
+}
 export const GAMBLING_ORIGINAL_TYPE='application/vnd.votepredict.2027-preseason-gambling-original-review+json';
 const ROSTER_SHA='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
 const HOSTS=new Set(['www.am1100theflag.com','ivoterguide.com','weststpaulreader.com','assets.mnsenate.gov','www.house.mn.gov','www.senate.mn','www.lrl.mn.gov','www.revisor.mn.gov']);
@@ -101,6 +123,19 @@ export async function fetchGamblingOriginal(target:Target,approved:readonly Targ
 // current-main/marker/CI gates and fresh coordination. Never a standalone job.
 type Captured={target:Target;data:Awaited<ReturnType<typeof fetchGamblingOriginal>>};
 type Failure={sourceUrl:string;state:string};
+export async function collectGamblingOriginalBatch(targets:readonly Target[],budget:PreseasonBudget,extractPdfText:(raw:Buffer)=>string,capture=fetchGamblingOriginal){
+ if(targets.length!==PRESEASON_LIMITS.sources||new Set(targets.map(t=>t.url)).size!==targets.length)
+  throw Error('GAMBLING_ORIGINAL_COLLECTION_SCOPE');
+ const captured:Captured[]=[],failures:Failure[]=[];
+ for(const target of targets){
+  try{captured.push({target,data:await capture(target,targets,budget,extractPdfText)});}
+  catch(e){
+   const message=e instanceof Error?e.message:'';
+   failures.push({sourceUrl:target.url,state:/^GAMBLING_ORIGINAL_[A-Z_]+$/.test(message)?message:/timeout|aborted/i.test(message)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED'});
+  }
+ }
+ return {captured,failures};
+}
 const otherReceiptTypes=[PRESEASON_RECEIPT_TYPE,GAMBLING_ORIGINAL_TYPE,'application/vnd.votepredict.2027-preseason-house-original-review+json'];
 export async function archiveGamblingOriginalBatch(client:Pick<PoolClient,'query'>,targets:readonly Target[],captured:Captured[],failures:Failure[],budget:PreseasonBudget,day:string,runId:string){
  if(targets.length!==PRESEASON_LIMITS.sources||new Set(targets.map(x=>x.url)).size!==targets.length||captured.length+failures.length!==targets.length||
@@ -121,8 +156,11 @@ export async function archiveGamblingOriginalBatch(client:Pick<PoolClient,'query
  }
  const starts=(await client.query<{count:number}>("SELECT count(*)::int AS count FROM evidence_content_blobs WHERE media_type=$1 AND accepted_at>=($2::date::timestamp AT TIME ZONE 'America/Chicago') AND accepted_at<(($2::date+1)::timestamp AT TIME ZONE 'America/Chicago') AND convert_from(body,'UTF8')::jsonb->>'state'='started'",[PRESEASON_EVENT_TYPE,day])).rows[0]?.count;
  if(starts!==0)throw Error('One preseason archive batch per day');
- const prior=(await client.query<{url:string;verified:boolean}>("SELECT j.value->>'sourceUrl' AS url, EXISTS(SELECT 1 FROM evidence_content_blobs b WHERE b.sha256=j.value->>'bodySha256' AND encode(sha256(b.body),'hex')=b.sha256 AND octet_length(b.body)::text=j.value->>'bodyBytes') AS verified FROM (SELECT sha256,convert_from(body,'UTF8')::jsonb AS value FROM evidence_content_blobs WHERE media_type=ANY($1::text[])) j WHERE j.value->>'sourceUrl'=ANY($2::text[]) LIMIT 1001",[otherReceiptTypes,targets.map(t=>t.url)])).rows;
- if(prior.length>1000||prior.some(r=>!r.verified))throw Error('GAMBLING_ORIGINAL_PRIOR_INVENTORY');
+ const prior=(await client.query<{url:string;bodySha256:string;bodyBytes:string;verified:boolean}>("SELECT j.value->>'sourceUrl' AS url,j.value->>'bodySha256' AS \"bodySha256\",j.value->>'bodyBytes' AS \"bodyBytes\", (j.receipt_valid AND EXISTS(SELECT 1 FROM evidence_content_blobs b WHERE b.sha256=j.value->>'bodySha256' AND encode(sha256(b.body),'hex')=b.sha256 AND octet_length(b.body)::text=j.value->>'bodyBytes')) AS verified FROM (SELECT encode(sha256(body),'hex')=sha256 AS receipt_valid,convert_from(body,'UTF8')::jsonb AS value FROM evidence_content_blobs WHERE media_type=ANY($1::text[])) j WHERE j.value->>'sourceUrl'=ANY($2::text[]) LIMIT 1001",[otherReceiptTypes,targets.map(t=>t.url)])).rows;
+ if(prior.length>1000||prior.some(r=>{
+  const t=targets.find(t=>t.url===r.url);
+  return !r.verified||!t||(t.expectedBodySha256!==undefined&&(r.bodySha256!==t.expectedBodySha256||r.bodyBytes!==String(t.expectedBodyBytes)));
+ }))throw Error('GAMBLING_ORIGINAL_PRIOR_INVENTORY');
  const existing=new Set(prior.map(r=>r.url));
  const actionable=captured.filter(x=>!existing.has(x.target.url));
  if(!actionable.length)throw Error('GAMBLING_ORIGINAL_NO_NEW_CAPTURE');
