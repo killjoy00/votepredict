@@ -549,3 +549,30 @@ test("HF1938 exact tied pull-tab amendment reconciles existing canonical choices
   }
   assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
 });
+
+
+test("December 3 Mekeland HF733 and Davids gas-pump lottery observations preserve historical scope",()=>{
+  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+  const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+  for(const [id,topic,classification,date] of [["15500","electronic_pulltabs","supportive","2025-02-21"],["10123","lottery","opposed","2014-03-25"]] as const){
+    const m=member(id),s=m.publicSearchReview.statements[0],c=m.issueEvidenceMatrix[topic];
+    assert.equal(s.topic,topic);
+    assert.equal(s.classification,classification);
+    assert.equal(s.publishedDate,date);
+    assert.equal(s.archivePreflight.exactUrlSourceReceiptCount,0);
+    assert.equal(s.archivePreflight.exactUrlCanonicalSourceRows,0);
+    assert.ok(c.direct.some((ref:IssueRef)=>ref.type==="representative_statement"&&ref.ref==="statement:0"&&ref.choice===classification&&ref.retainedOriginal===false));
+    assert.equal(c.presentPosition,"unknown");
+    assert.equal(c.productionAdmission,"not_certified");
+    for(const t of ["sports","mobile_sports","retail_sports","tribal_exclusivity","casino_expansion","online_emerging"])assert.ok(!m.issueEvidenceMatrix[t].direct.some((ref:IssueRef)=>ref.type==="representative_statement"));
+  }
+  assert.match(member("15500").publicSearchReview.statements[0].proposal,/HF733/);
+  assert.match(member("10123").publicSearchReview.statements[0].historicalOffice,/House 28B/);
+  assert.match(member("10123").publicSearchReview.statements[0].proposal,/gas pumps/);
+  for(const id of ["15626","15491","15632","15643"]){
+    const m=member(id);
+    assert.equal(m.publicSearchReview.status,"no_additional_attributed_gambling_statement_found_in_this_screen");
+    assert.ok(!m.publicSearchReview.statements);
+  }
+  assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
+});
