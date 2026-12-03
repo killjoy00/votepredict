@@ -60034,6 +60034,19 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "HF2000 and HF209 committee agenda/chair context only; existing committee roll review unchanged.",
+        "sourceLeads": [
+          {
+            "kind": "committee_agenda_not_directional",
+            "sourceUrl": "https://www.house.mn.gov/schedules/04302024"
+          }
+        ]
       }
     },
     {
@@ -60245,6 +60258,23 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "Candidate questionnaire Q10 explicitly leaves mobile wagering decision open, calls for consultation and notes possible revenue; undated original and no definite position. Do not infer opposition or support.",
+        "sourceLeads": [
+          {
+            "kind": "attributed_answer_indeterminate_position",
+            "sourceUrl": "https://dfl.org/wp-content/uploads/2020/06/Candidate-Questionaire-Anquam-Mahamoud-62B.pdf",
+            "publishedDate": null,
+            "locator": "PDF page 5, question 10, rendered page inspected",
+            "quote": "not on my top list of priorities right now",
+            "qualification": "Candidate answer expressly seeks more information and tribal consultation; potential tax revenue noted, no commitment to mobile legalization or exclusivity. URL directory is not publication date. Exact original not retained."
+          }
+        ]
       }
     },
     {
@@ -60599,6 +60629,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "SF4139 referral and SF757 advancement procedural records only; no new statement established."
       }
     },
     {
@@ -60882,6 +60919,20 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "Secondary HF4090 authorship lead, not an additional statement; exact official author action requires separate reconciliation.",
+        "sourceLeads": [
+          {
+            "kind": "unverified_bill_authorship_lead",
+            "sourceUrl": "https://publiuspapers.org/states/mn/members/samantha-sencer-mura-h63a/",
+            "qualification": "HF4090, exact official bill status not reviewed in this statement screen."
+          }
+        ]
       }
     },
     {
@@ -61142,6 +61193,12 @@
               "type": "sponsorship",
               "ref": "A23",
               "choice": "listed_author"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
             }
           ],
           "package": [],
@@ -61232,6 +61289,36 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name/topic search, publisher statement reviewed.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal statement only; retention and admission pending; no present position inferred.",
+        "statements": [
+          {
+            "topic": "online_emerging",
+            "proposal": "April 30 2026 SF4760 prediction-market gambling prohibition amendment",
+            "sourceUrl": "https://www.house.mn.gov/members/profile/news/15552/41539",
+            "publishedDate": "2026-04-30",
+            "locator": "Named member release on House adoption of prediction market amendment",
+            "summary": "Supports prohibiting hosting, operating and advertising prediction-market gambling in Minnesota.",
+            "quote": "The prediction market ban has now passed with bipartisan support",
+            "sourceKind": "official House member release",
+            "historicalOffice": "Minnesota House 63B, DFL, 2025-2026",
+            "qualification": "Support for the particular prediction-market prohibition, not support for online gambling generally; not a named vote or exact amendment-version certification.",
+            "classification": "supportive",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15552",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 1,
+              "retainedOriginalCount": 0,
+              "qualification": "Primary read-only source URL path and receipt census; metadata is not a retained body. Recheck before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -61562,6 +61649,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "SF4139 referral and finance hearing agenda context only; no new attributable statement."
       }
     },
     {
@@ -61773,6 +61867,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "Official member profile and bounded subject search yielded no additional attributed statement."
       }
     },
     {
@@ -62117,6 +62218,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "No additional attributable gambling statement in bounded exact-name search."
       }
     },
     {
@@ -62387,6 +62495,12 @@
               "type": "reconciled_roll",
               "ref": "V16",
               "choice": "yea"
+            },
+            {
+              "type": "representative_statement",
+              "ref": "statement:0",
+              "choice": "supportive",
+              "retainedOriginal": false
             }
           ],
           "package": [],
@@ -62497,6 +62611,36 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name/topic search, publisher statement reviewed.",
+        "status": "attributed_policy_statement_found",
+        "limitation": "Historical proposal statement only; retention and admission pending; no present position inferred.",
+        "statements": [
+          {
+            "topic": "online_emerging",
+            "proposal": "April 2026 Minnesota prediction-market prohibition",
+            "sourceUrl": "https://senatedfl.mn/statement-from-senate-majority-leader-erin-murphy-17/",
+            "publishedDate": "2026-04-22",
+            "locator": "Signed Senate Majority Leader statement, dated April 22/23 2026",
+            "summary": "Supports removing unregulated prediction-market products from the market during the session.",
+            "quote": "we look forward to taking these unregulated and pernicious products off the market this session",
+            "sourceKind": "official Senate caucus statement",
+            "historicalOffice": "Minnesota Senate 64, DFL, 2025-2026",
+            "qualification": "Specific prediction-market prohibition intent; exact bill or amendment not pinned; no standalone mobile sports wagering stance.",
+            "classification": "supportive",
+            "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15284",
+            "archiveStatus": "publisher original reviewed; original retention and admission pending",
+            "archivePreflight": {
+              "date": "2026-12-03",
+              "exactUrlSourceReceiptCount": 0,
+              "exactUrlCanonicalSourceRows": 0,
+              "retainedOriginalCount": 0,
+              "qualification": "Primary read-only source URL path and receipt census; metadata is not a retained body. Recheck before acquisition."
+            }
+          }
+        ]
       }
     },
     {
@@ -62757,6 +62901,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "Official member profile and bounded gambling search yielded no additional attributed statement."
       }
     },
     {
@@ -63507,6 +63658,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "Election omnibus vote summaries do not establish a separate betting position; no additional statement found."
       }
     },
     {
@@ -63857,6 +64015,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "No additional attributable gambling statement in bounded exact-name search."
       }
     },
     {
@@ -64158,6 +64323,19 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "Election-specific expansion questionnaire unanswered; SF4139 referral is procedural.",
+        "sourceLeads": [
+          {
+            "kind": "unanswered_questionnaire",
+            "sourceUrl": "https://ivoterguide.com/candidate/73703/race/34373/election/1498"
+          }
+        ]
       }
     },
     {
@@ -64442,6 +64620,13 @@
         "exact2026PreGeneralSummary": null,
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "No additional attributable gambling statement in bounded exact-name search."
       }
     },
     {
@@ -64733,6 +64918,13 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "No additional attributable gambling statement in bounded exact-name search."
       }
     },
     {
@@ -65159,6 +65351,19 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
+      },
+      "publicSearchReview": {
+        "date": "2026-12-03",
+        "method": "Bounded individual exact-name gambling and sports betting publisher searches; not exhaustive.",
+        "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
+        "limitation": "No additional directional statement established; no negative evidence inferred.",
+        "notes": "Election-specific expansion questionnaire unanswered; secondary roll summaries do not establish additional statements.",
+        "sourceLeads": [
+          {
+            "kind": "unanswered_questionnaire",
+            "sourceUrl": "https://ivoterguide.com/candidate/50475/race/34374/election/1498"
+          }
+        ]
       }
     }
   ],
@@ -67120,7 +67325,7 @@
       "total": 201,
       "withReconciledSubstantiveRoll": 130,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 51,
+      "withAttributedPolicyStatement": 53,
       "withAnyOfTheseThree": 147,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 3
@@ -67138,7 +67343,7 @@
       "total": 150,
       "withReconciledSubstantiveRoll": 129,
       "withCorroboratedAuthorship": 72,
-      "withAttributedPolicyStatement": 44,
+      "withAttributedPolicyStatement": 46,
       "withAnyOfTheseThree": 139,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 0
@@ -67147,7 +67352,7 @@
       "total": 134,
       "withReconciledSubstantiveRoll": 80,
       "withCorroboratedAuthorship": 43,
-      "withAttributedPolicyStatement": 36,
+      "withAttributedPolicyStatement": 37,
       "withAnyOfTheseThree": 93,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 1
@@ -67156,7 +67361,7 @@
       "total": 67,
       "withReconciledSubstantiveRoll": 50,
       "withCorroboratedAuthorship": 29,
-      "withAttributedPolicyStatement": 15,
+      "withAttributedPolicyStatement": 16,
       "withAnyOfTheseThree": 54,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 2
@@ -67165,7 +67370,7 @@
       "total": 116,
       "withReconciledSubstantiveRoll": 73,
       "withCorroboratedAuthorship": 30,
-      "withAttributedPolicyStatement": 18,
+      "withAttributedPolicyStatement": 20,
       "withAnyOfTheseThree": 78,
       "withVerifiedOriginalStatementAwaitingAdmission": 0,
       "withAdmittedOriginalStatement": 2
@@ -67318,13 +67523,29 @@
         "15649",
         "15638",
         "15529",
-        "10142"
+        "10142",
+        "15531",
+        "15639",
+        "15559",
+        "15572",
+        "15552",
+        "15588",
+        "15654",
+        "15444",
+        "15284",
+        "15573",
+        "15575",
+        "15553",
+        "15589",
+        "15576",
+        "15533",
+        "15380"
       ],
-      "newAttributedMembers": 41,
-      "newStatements": 60,
-      "explicitUnknowns": 90,
-      "remaining": 16,
-      "qualification": "Remaining is members without explicit publicSearchReview receipt; earlier 11-member search scope is separately reported, not double-counted as attributable evidence. No repeat searches of these exact query sets."
+      "newAttributedMembers": 43,
+      "newStatements": 62,
+      "explicitUnknowns": 104,
+      "remaining": 0,
+      "qualification": "Remaining is members without explicit publicSearchReview receipt; earlier 11-member search scope is separately reported, not double-counted as attributable evidence. No repeat searches of these exact query sets. All 150 returning members now have bounded individual statement-screen receipts, not exhaustive position verification."
     },
     "proceduralSourceLead": {
       "sourceUrl": "https://www.house.mn.gov/Committees/minutes/94021/101098",
@@ -68507,7 +68728,7 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 1
+            "representative_statement": 3
           }
         },
         "tax_revenue_regulation": {
@@ -68909,7 +69130,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 1
+            "representative_statement": 3
           }
         },
         "tax_revenue_regulation": {
@@ -69110,7 +69331,7 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 1
+            "representative_statement": 2
           }
         },
         "tax_revenue_regulation": {
@@ -69311,7 +69532,7 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 1
           }
         },
         "tax_revenue_regulation": {
@@ -69512,7 +69733,7 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 1
+            "representative_statement": 3
           }
         },
         "tax_revenue_regulation": {
@@ -70186,12 +70407,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 126,
+      "future_retention_review_required": 128,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 163,
+    "total": 165,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -74062,6 +74283,52 @@
         ],
         "references": [
           "statement:10142:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15552/41539",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15552/41539"
+        ],
+        "references": [
+          "statement:15552:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://senatedfl.mn/statement-from-senate-majority-leader-erin-murphy-17/",
+        "urls": [
+          "https://senatedfl.mn/statement-from-senate-majority-leader-erin-murphy-17/"
+        ],
+        "references": [
+          "statement:15284:0"
         ],
         "types": [
           "attributed_statement"
