@@ -413,3 +413,28 @@ test("December 2 second returning batch preserves narrow historical safeguards a
   assert.match(member("15541").publicSearchReview.statements[0].proposal,/SF1949/);
   assert.match(member("15428").publicSearchReview.statements[0].qualification,/not a verbatim personally spoken quote/);
 });
+
+
+test("December 3 official House statements distinguish restoration from restriction and preserve unanswered screens",()=>{
+  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+  const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+  for(const [id,index,choice,date] of [["15301",0,"supportive","2025-02-21"],["15301",1,"opposed","2023-04-19"],["15347",0,"opposed","2023-05-05"]] as const){
+    const m=member(id);
+    const s=m.publicSearchReview.statements[index];
+    const c=m.issueEvidenceMatrix.electronic_pulltabs;
+    assert.equal(s.publishedDate,date);
+    assert.equal(s.classification,choice);
+    assert.equal(s.archivePreflight.exactUrlSourceReceiptCount,0);
+    assert.equal(s.archivePreflight.exactUrlCanonicalSourceRows,0);
+    assert.ok(c.direct.some((ref:IssueRef)=>ref.type==="representative_statement"&&ref.ref==="statement:"+index&&ref.choice===choice&&ref.retainedOriginal===false));
+    assert.equal(c.presentPosition,"unknown");
+    for(const topic of ["sports","mobile_sports","retail_sports","casino_expansion","tribal_exclusivity"])assert.ok(!m.issueEvidenceMatrix[topic].direct.some((ref:IssueRef)=>ref.type==="representative_statement"));
+  }
+  for(const id of ["15580","15534","15445","10709"]){
+    const m=member(id);
+    assert.equal(m.publicSearchReview.status,"no_additional_attributed_gambling_statement_found_in_this_screen");
+    assert.ok(!m.publicSearchReview.statements);
+  }
+  assert.match(member("15445").publicSearchReview.notes,/panelist/);
+  assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
+});
