@@ -17,7 +17,7 @@ const audit = JSON.parse(readFileSync(
     issueEvidenceMatrix: Record<string, { direct: IssueRef[]; package: IssueRef[]; leads: IssueRef[]; presentPosition: string; status: string; productionAdmission: string }>;
     proposalSpecificHistoricalRollReview?: Array<{ eventRef: string; classification: string }>;
     proposalSpecificSponsorshipReview: Array<{ ref: string; status: string }>;
-    publicSearchReview?: { statements?: Array<{ sourceProof?: { bodySha256?: string } }> };
+    publicSearchReview?: { statements?: Array<{ sourceProof?: { bodySha256?: string; admittedReviewSha256?: string } }> };
   }>;
   financeContextReview: { registryIds:string[]; groups:Record<string,FinanceCoverage>; positionInferenceAllowed:boolean; modelWeight:number };
   issueEvidenceMatrix: { topics: string[]; rows: number; cells: number; groups: Record<string, Record<string, { direct: number; packageOnly: number; leadOnly: number; unknown: number; byEvidenceType: Record<string, number> }>> };
@@ -28,7 +28,7 @@ const audit = JSON.parse(readFileSync(
   sourceEvents: Array<{ id: string; is_passage: boolean; vote_kind: string; amendment_ref?: string; proposalReview?: { amendmentUrl?: string; verification?: string } }>;
   sponsorshipSourceReviews: Array<{ id: string; session: string; identifier: string; originalBodyRetentionVerified: boolean }>;
   sponsorshipReviewSummary: { billStatusPagesReviewed: number; all: { memberBillPairs: number; withSponsorship: number } };
-  reviewedEvidenceCoverage: { all: { withReconciledSubstantiveRoll: number; withCorroboratedAuthorship: number; withAttributedPolicyStatement: number; withAnyOfTheseThree: number; withVerifiedOriginalStatementAwaitingAdmission: number } };
+  reviewedEvidenceCoverage: { all: { withReconciledSubstantiveRoll: number; withCorroboratedAuthorship: number; withAttributedPolicyStatement: number; withAnyOfTheseThree: number; withVerifiedOriginalStatementAwaitingAdmission: number; withAdmittedOriginalStatement: number } };
 };
 
 test("gambling audit covers the projected roster once with 51 incoming members", () => {
@@ -89,7 +89,8 @@ test("gambling audit evidence coverage is a union rather than a sum of evidence 
     withCorroboratedAuthorship: members.filter(authorship).length,
     withAttributedPolicyStatement: members.filter(statement).length,
     withAnyOfTheseThree: members.filter(m => roll(m) || authorship(m) || statement(m)).length,
-    withVerifiedOriginalStatementAwaitingAdmission: members.filter(m => m.publicSearchReview?.statements?.some(s => s.sourceProof?.bodySha256)).length,
+    withVerifiedOriginalStatementAwaitingAdmission: members.filter(m => m.publicSearchReview?.statements?.some(s => s.sourceProof?.bodySha256 && !s.sourceProof?.admittedReviewSha256)).length,
+    withAdmittedOriginalStatement: members.filter(m => m.publicSearchReview?.statements?.some(s => s.sourceProof?.admittedReviewSha256)).length,
   });
 });
 
@@ -359,4 +360,32 @@ test("October 2024 Knudsen debate reservations and Davis 2023 open-all objection
   assert.ok(davis.issueEvidenceMatrix.electronic_pulltabs.direct.some((r:IssueRef)=>r.type==="representative_statement"&&r.choice==="opposed"&&r.retainedOriginal===false));
   assert.match(davis.publicSearchReview.statements[0].proposal,/HF1938/);
   assert.equal(knudsen.publicSearchReview.statements[0].publishedDate,"2024-10-09");
+});
+
+
+test("terminal gambling supplement readback is distinct from reviewed-only evidence",()=>{
+  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+  const t=raw.integrationCheckpoint.recovery.terminalReadback;
+  assert.equal(t.conclusion,"success");
+  assert.equal(t.newExactReviews,3);
+  assert.equal(t.grantedAdvisoryLocks,0);
+  assert.equal(t.servingEligible,false);
+  assert.equal(t.modelWeight,0);
+  assert.deepEqual(Object.keys(t.reviewHashes).sort(),["15658","15693","15698"]);
+  for(const [id,hash] of Object.entries(t.reviewHashes)){
+    assert.match(String(hash),/^[a-f0-9]{64}$/);
+    const member=audit.members.find(m=>m.lrlId===id)!;
+    const statement=member.publicSearchReview?.statements?.find(s=>s.sourceProof?.admittedReviewSha256===hash);
+    assert.ok(statement?.sourceProof?.bodySha256);
+  }
+  assert.equal(audit.reviewedEvidenceCoverage.all.withAdmittedOriginalStatement,3);
+  assert.equal(audit.reviewedEvidenceCoverage.all.withVerifiedOriginalStatementAwaitingAdmission,0);
+  const igo=audit.members.find(m=>m.lrlId==="15540")!;
+  const heintzeman=audit.members.find(m=>m.lrlId==="15435")!;
+  assert.ok(igo.issueEvidenceMatrix.sports.direct.some(r=>r.type==="representative_statement"&&r.choice==="supportive"&&r.retainedOriginal===false));
+  assert.ok(igo.issueEvidenceMatrix.safeguards.direct.some(r=>r.type==="representative_statement"&&r.choice==="conditional"));
+  assert.ok(heintzeman.issueEvidenceMatrix.sports.direct.some(r=>r.type==="representative_statement"&&r.choice==="conditional"));
+  for(const m of [igo,heintzeman])for(const topic of ["mobile_sports","retail_sports","tribal_exclusivity"]){
+    assert.ok(!m.issueEvidenceMatrix[topic].direct.some(r=>r.type==="representative_statement"));
+  }
 });
