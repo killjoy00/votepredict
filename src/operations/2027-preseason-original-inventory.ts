@@ -60,6 +60,11 @@ export function buildPolicyCloseoutTargets(rosterRaw:string,pilot:Pilot):Preseas
  if(roster.session!=='2027-2028'||roster.members.length!==201||sha!==pilot.summary.rosterSha256||people.length!==1||!pilot.targets.some(t=>t.lrlId==='15667'&&t.seat==='house:20B'&&t.name==='Sara Bertschinger')||canonicalPublicUrl(url)!==url)throw Error('Policy closeout identity');
  return [{...people[0],url,kind:'published_candidate_questionnaire',publisher:'Freedom Voter Guide (Alliance Defending Freedom)',rosterSha256:sha}];
 }
+// Additional replay protection for the one-target closeout, including a
+// delayed or duplicated marked push after the original was retained.
+export function assertPolicyCloseoutUnretained(targets:readonly PreseasonTarget[],prior:ReadonlySet<string>){
+ if(targets.length!==1||targets[0].lrlId!=='15667'||targets[0].seat!=='house:20B'||targets[0].url!=='https://freedomvoterguide.com/candidates/sara-bertschinger/'||targets[0].kind!=='published_candidate_questionnaire'||prior.has(targets[0].url))throw Error('Policy closeout target already retained or out of scope');
+}
 export function selectApprovedArchiveBatch(eventName:string|undefined,event:Record<string,unknown>):ArchiveBatch{
   let value:unknown;
   if(eventName==='workflow_dispatch')value=(event.inputs as {archive_batch?:unknown}|undefined)?.archive_batch??'initial';
