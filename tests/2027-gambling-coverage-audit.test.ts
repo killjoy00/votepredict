@@ -690,3 +690,18 @@ test("December 3 lottery and charitable raffle evidence remains proposal scoped"
  assert.equal(member("15584").publicSearchReview.priorSearchReview.status,"no_additional_attributed_gambling_statement_found_in_this_screen");assert.equal(member("15441").publicSearchReview.statements[0].archivePreflight.exactUrlCanonicalSourceRows,1);
  assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
 });
+
+test("December 3 loot-box, mobile opposition and underage advertising evidence remain scoped to exact historical statements",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+ for(const [id,topic,index,choice] of [["12282","online_emerging",0,"supportive"],["15523","sports",0,"conditional"],["15473","sports",0,"opposed"],["15473","mobile_sports",1,"opposed"],["15436","electronic_pulltabs",0,"opposed"],["15436","safeguards",1,"supportive"]] as const){
+  const m=member(id),s=m.publicSearchReview.statements[index],c=m.issueEvidenceMatrix[topic];
+  assert.equal(s.topic,topic);assert.equal(s.classification,choice);assert.equal(s.archivePreflight.retainedOriginalCount,0);assert.equal(c.presentPosition,"unknown");assert.equal(c.productionAdmission,"not_certified");
+  assert.ok(c.direct.some((r:IssueRef)=>r.type==="representative_statement"&&r.ref==="statement:"+index&&r.choice===choice&&r.retainedOriginal===false));
+  assert.ok(raw.retentionFollowupInventory.rows.some((r:{urls:string[];references:string[]})=>r.urls.includes(s.sourceUrl)&&r.references.includes("statement:"+id+":"+index)));
+ }
+ assert.match(member("12282").publicSearchReview.statements[0].historicalOffice,/House 52A/);assert.match(member("15436").publicSearchReview.statements[1].historicalOffice,/House 58A/);
+ assert.ok(!member("15473").issueEvidenceMatrix.retail_sports.direct.some((r:IssueRef)=>r.type==="representative_statement"));
+ for(const id of ["15567","15563","15557","15526","15527","15558"])assert.ok(!member(id).publicSearchReview.statements);
+ assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
+});
