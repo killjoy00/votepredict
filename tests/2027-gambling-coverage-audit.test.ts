@@ -627,3 +627,27 @@ test("retention census assigns each reviewed source a unique routing disposition
   assert.match(inventory.scope,/neither a new evidence store nor an executable queue/);
   assert.match(inventory.aliasQualification,/not proof of equivalent content/);
 });
+
+test("December 3 direct mobile and retail statements preserve conditional safeguards and historical identity",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const member=(id:string)=>raw.members.find((m:{lrlId:string})=>m.lrlId===id);
+ const cases=[["15382","sports",0,"supportive"],["15507","sports",0,"supportive"],["15507","mobile_sports",1,"supportive"],["15507","retail_sports",2,"supportive"],["15507","tribal_exclusivity",3,"supportive"],["15507","safeguards",4,"supportive"],["10403","sports",0,"conditional"],["10403","safeguards",1,"supportive"],["10403","mobile_sports",2,"conditional"]] as const;
+ for(const [id,topic,index,choice] of cases){
+  const m=member(id),s=m.publicSearchReview.statements[index],cell=m.issueEvidenceMatrix[topic];
+  assert.equal(s.topic,topic);
+  assert.equal(s.classification,choice);
+  assert.equal(s.archivePreflight.retainedOriginalCount,0);
+  assert.ok(cell.direct.some((ref:IssueRef)=>ref.type==="representative_statement"&&ref.ref==="statement:"+index&&ref.choice===choice&&ref.retainedOriginal===false));
+  assert.equal(cell.presentPosition,"unknown");
+  assert.equal(cell.productionAdmission,"not_certified");
+  assert.ok(raw.retentionFollowupInventory.rows.some((r:{urls:string[];references:string[]})=>r.urls.includes(s.sourceUrl)&&r.references.includes("statement:"+id+":"+index)));
+ }
+ assert.match(member("15382").publicSearchReview.statements[0].historicalOffice,/Senate 39/);
+ assert.match(member("15507").publicSearchReview.statements[1].historicalOffice,/House 36A/);
+ assert.match(member("15507").publicSearchReview.statements[3].historicalOffice,/House 35A/);
+ assert.ok(!member("10403").issueEvidenceMatrix.retail_sports.direct.some((r:IssueRef)=>r.type==="representative_statement"));
+ assert.ok(!member("15505").publicSearchReview.statements);
+ assert.equal(member("15505").publicSearchReview.sourceLeads[0].kind,"attributed_concern_not_directional");
+ assert.equal(member("15634").publicSearchReview.sourceLeads[0].kind,"unanswered_questionnaire");
+ assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
+});
