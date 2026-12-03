@@ -179,7 +179,8 @@ test("all projected members have explicit issue cells, exact references, and no 
           assert.ok(motion);
           assert.equal(motion.lrlId, member.lrlId);
           assert.equal(ref.choice, "moved_amendment");
-          assert.equal(topic, "safeguards");
+          assert.ok(motion.issueTopics.includes(topic) || (motion.packageTopics ?? []).includes(topic));
+          assert.equal(cell.direct.includes(ref), motion.issueTopics.includes(topic));
           assert.equal(motion.namedVoteVerified, false);
           assert.equal(motion.servingEligible, false);
           assert.equal(motion.modelWeight, 0);
@@ -329,7 +330,7 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
 
 test("named HF778 safeguards amendment motions are proposals, not roll calls or mobile legalization positions", () => {
   const raw = JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json", "utf8"));
-  const motions = raw.amendmentMotionReviews.records as Array<{id:string;lrlId:string;outcome:string;classification:string;namedVoteVerified:boolean;originalRetentionVerified:boolean;productionAdmissionVerified:boolean;servingEligible:boolean;canonicalWriteAllowed:boolean;modelWeight:number}>;
+  const motions = raw.amendmentMotionReviews.records.filter((r: {bill:string}) => r.bill === "HF778") as Array<{id:string;lrlId:string;outcome:string;classification:string;namedVoteVerified:boolean;originalRetentionVerified:boolean;productionAdmissionVerified:boolean;servingEligible:boolean;canonicalWriteAllowed:boolean;modelWeight:number}>;
   assert.equal(motions.length, 5);
   assert.equal(new Set(motions.map(m=>m.lrlId)).size, 5);
   assert.equal(motions.filter(m=>m.outcome==="adopted").length, 4);
@@ -650,4 +651,22 @@ test("December 3 direct mobile and retail statements preserve conditional safegu
  assert.equal(member("15505").publicSearchReview.sourceLeads[0].kind,"attributed_concern_not_directional");
  assert.equal(member("15634").publicSearchReview.sourceLeads[0].kind,"unanswered_questionnaire");
  assert.equal(raw.returningIndividualReview.additionalStatementScreen.remaining,raw.members.filter((m:{cohort:string;publicSearchReview?:unknown})=>m.cohort==="returning"&&!m.publicSearchReview).length);
+});
+
+
+test("SF1949 named amendment offers are historical proposals, not individual votes or component stances",()=>{
+  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+  const rows=raw.amendmentMotionReviews.records.filter((r:{bill:string})=>r.bill==="SF1949");
+  assert.deepEqual(rows.map((r:any)=>[r.id,r.lrlId,r.amendment,r.outcome]),[["M6","15564","A104","adopted"],["M7","10142","A108","not_adopted"],["M8","10142","A109","not_adopted"]]);
+  for(const r of rows){
+    assert.equal(r.namedVoteVerified,false);assert.equal(r.originalRetentionVerified,false);assert.equal(r.productionAdmissionVerified,false);assert.equal(r.servingEligible,false);assert.equal(r.modelWeight,0);
+    assert.ok(r.amendmentUrl.endsWith(r.amendment+"-Amendment.pdf"));
+    const m=raw.members.find((x:{lrlId:string})=>x.lrlId===r.lrlId);
+    for(const [topic,c] of Object.entries(m.issueEvidenceMatrix) as [string,any][]){assert.equal(c.direct.some((x:IssueRef)=>x.ref===r.id),topic==="tax_revenue_regulation");assert.equal(c.package.some((x:IssueRef)=>x.ref===r.id),r.packageTopics.includes(topic));assert.equal(c.presentPosition,"unknown");}
+    for(const u of [r.sourceUrl,r.amendmentUrl])assert.ok(raw.retentionFollowupInventory.rows.some((x:any)=>x.urls.includes(u)&&x.references.includes(r.id)));
+  }
+  const inv=raw.retentionFollowupInventory.rows;
+  assert.ok(inv.find((x:any)=>x.urls.includes(rows[0].sourceUrl)).firstBatchIds.includes("G14"));
+  assert.ok(inv.find((x:any)=>x.urls.includes(rows[0].amendmentUrl)).firstBatchIds.includes("G16"));
+  for(const r of rows.slice(1))assert.equal(inv.find((x:any)=>x.urls.includes(r.amendmentUrl)).disposition,"future_retention_review_required");
 });

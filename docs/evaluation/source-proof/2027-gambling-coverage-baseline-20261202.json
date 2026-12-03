@@ -15053,7 +15053,14 @@
               "choice": "yea"
             }
           ],
-          "package": [],
+          "package": [
+            {
+              "type": "amendment_motion",
+              "ref": "M6",
+              "choice": "moved_amendment",
+              "retainedOriginal": false
+            }
+          ],
           "leads": [],
           "presentPosition": "unknown",
           "status": "proposal_specific_source_reviewed",
@@ -15082,7 +15089,14 @@
               "choice": "listed_author"
             }
           ],
-          "package": [],
+          "package": [
+            {
+              "type": "amendment_motion",
+              "ref": "M6",
+              "choice": "moved_amendment",
+              "retainedOriginal": false
+            }
+          ],
           "leads": [],
           "presentPosition": "unknown",
           "status": "proposal_specific_source_reviewed",
@@ -15129,6 +15143,12 @@
               "type": "reconciled_roll",
               "ref": "V18",
               "choice": "nay"
+            },
+            {
+              "type": "amendment_motion",
+              "ref": "M6",
+              "choice": "moved_amendment",
+              "retainedOriginal": false
             }
           ],
           "package": [
@@ -15155,10 +15175,17 @@
         },
         "safeguards": {
           "direct": [],
-          "package": [],
+          "package": [
+            {
+              "type": "amendment_motion",
+              "ref": "M6",
+              "choice": "moved_amendment",
+              "retainedOriginal": false
+            }
+          ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "package_context_only",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -15229,14 +15256,14 @@
         "date": "2026-12-03",
         "method": "Individual bounded exact-name gambling, sports betting, racing, pull-tabs and official publisher searches; inspected attributable results, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
-        "notes": "Senator Klein's March 14 2024 caucus release identifies Putnam's SF1949 tax and revenue amendment (voice adoption), including charity, treatment and track allocations. This is a new attributed amendment proposal lead, not a Putnam quotation or individual vote; exact official amendment and minutes pending. Source: https://senatedfl.mn/senate-taxes-committee-advances-sports-betting-legislation-moves-to-finance/",
+        "notes": "Senator Klein's March 14 2024 caucus release identifies Putnam's SF1949 tax and revenue amendment (voice adoption), including charity, treatment and track allocations. This is a new attributed amendment proposal lead, not a Putnam quotation or individual vote; exact official amendment and minutes pending. Source: https://senatedfl.mn/senate-taxes-committee-advances-sports-betting-legislation-moves-to-finance/ Resolved Dec 3 against signed minutes and exact A104: see M6; no named choices.",
         "sourceLeads": [
           {
             "sourceUrl": "https://senatedfl.mn/senate-taxes-committee-advances-sports-betting-legislation-moves-to-finance/",
             "date": "2024-03-14",
             "bill": "SF1949",
             "kind": "reported_amendment_offer",
-            "qualification": "20% net revenue tax; allocated shares include charities 20%, treatment 10%, racetracks 5%; voice vote not individual recorded choice. Exact amendment text pending."
+            "qualification": "20% net revenue tax; allocated shares include charities 20%, treatment 10%, racetracks 5%; voice vote not individual recorded choice. Exact amendment text pending. Resolved by M6 exact publisher review; original retention pending."
           }
         ],
         "limitation": "Historical proposal-specific review only; no current position or negative evidence inferred. Original retention and admission pending."
@@ -58745,6 +58772,18 @@
               "type": "sponsorship",
               "ref": "A42",
               "choice": "listed_author"
+            },
+            {
+              "type": "amendment_motion",
+              "ref": "M7",
+              "choice": "moved_amendment",
+              "retainedOriginal": false
+            },
+            {
+              "type": "amendment_motion",
+              "ref": "M8",
+              "choice": "moved_amendment",
+              "retainedOriginal": false
             }
           ],
           "package": [
@@ -58771,10 +58810,23 @@
         },
         "safeguards": {
           "direct": [],
-          "package": [],
+          "package": [
+            {
+              "type": "amendment_motion",
+              "ref": "M7",
+              "choice": "moved_amendment",
+              "retainedOriginal": false
+            },
+            {
+              "type": "amendment_motion",
+              "ref": "M8",
+              "choice": "moved_amendment",
+              "retainedOriginal": false
+            }
+          ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "package_context_only",
           "productionAdmission": "not_certified"
         },
         "general_expansion": {
@@ -67610,7 +67662,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 2
+            "representative_statement": 2,
+            "amendment_motion": 1
           }
         },
         "charitable": {
@@ -67625,7 +67678,8 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 1
           }
         },
         "electronic_pulltabs": {
@@ -67685,14 +67739,15 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 2
           }
         },
         "safeguards": {
           "direct": 12,
-          "packageOnly": 54,
+          "packageOnly": 56,
           "leadOnly": 0,
-          "unknown": 135,
+          "unknown": 133,
           "byEvidenceType": {
             "reconciled_roll": 54,
             "new_publisher_roll": 8,
@@ -67700,7 +67755,7 @@
             "candidate_statement": 2,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 5,
+            "amendment_motion": 7,
             "representative_statement": 7
           }
         },
@@ -67808,7 +67863,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 0
           }
         },
         "charitable": {
@@ -67823,7 +67879,8 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 0
           }
         },
         "electronic_pulltabs": {
@@ -67883,7 +67940,8 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 0
           }
         },
         "safeguards": {
@@ -68006,7 +68064,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 2
+            "representative_statement": 2,
+            "amendment_motion": 1
           }
         },
         "charitable": {
@@ -68021,7 +68080,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 1
           }
         },
         "electronic_pulltabs": {
@@ -68081,14 +68141,15 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 2
           }
         },
         "safeguards": {
           "direct": 11,
-          "packageOnly": 53,
+          "packageOnly": 55,
           "leadOnly": 0,
-          "unknown": 86,
+          "unknown": 84,
           "byEvidenceType": {
             "reconciled_roll": 53,
             "new_publisher_roll": 8,
@@ -68096,7 +68157,7 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 5,
+            "amendment_motion": 7,
             "representative_statement": 7
           }
         },
@@ -68204,7 +68265,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 2
+            "representative_statement": 2,
+            "amendment_motion": 0
           }
         },
         "charitable": {
@@ -68219,7 +68281,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 0
           }
         },
         "electronic_pulltabs": {
@@ -68279,7 +68342,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 0
           }
         },
         "safeguards": {
@@ -68402,7 +68466,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 1
           }
         },
         "charitable": {
@@ -68417,7 +68482,8 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 1
           }
         },
         "electronic_pulltabs": {
@@ -68477,14 +68543,15 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 2
           }
         },
         "safeguards": {
           "direct": 4,
-          "packageOnly": 9,
+          "packageOnly": 11,
           "leadOnly": 0,
-          "unknown": 54,
+          "unknown": 52,
           "byEvidenceType": {
             "reconciled_roll": 9,
             "new_publisher_roll": 1,
@@ -68492,7 +68559,7 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 1,
+            "amendment_motion": 3,
             "representative_statement": 3
           }
         },
@@ -68600,7 +68667,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 1
           }
         },
         "charitable": {
@@ -68615,7 +68683,8 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 1
           }
         },
         "electronic_pulltabs": {
@@ -68675,14 +68744,15 @@
             "candidate_statement": 1,
             "representative_testimony": 1,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 2
           }
         },
         "safeguards": {
           "direct": 6,
-          "packageOnly": 28,
+          "packageOnly": 30,
           "leadOnly": 0,
-          "unknown": 82,
+          "unknown": 80,
           "byEvidenceType": {
             "reconciled_roll": 29,
             "new_publisher_roll": 4,
@@ -68690,7 +68760,7 @@
             "candidate_statement": 1,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "amendment_motion": 3,
+            "amendment_motion": 5,
             "representative_statement": 3
           }
         },
@@ -68798,7 +68868,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 2
+            "representative_statement": 2,
+            "amendment_motion": 0
           }
         },
         "charitable": {
@@ -68813,7 +68884,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 0
           }
         },
         "electronic_pulltabs": {
@@ -68873,7 +68945,8 @@
             "candidate_statement": 0,
             "representative_testimony": 0,
             "cross_agent_vote": 0,
-            "representative_statement": 0
+            "representative_statement": 0,
+            "amendment_motion": 0
           }
         },
         "safeguards": {
@@ -69215,9 +69288,113 @@
         "servingEligible": false,
         "canonicalWriteAllowed": false,
         "modelWeight": 0
+      },
+      {
+        "id": "M6",
+        "lrlId": "15564",
+        "name": "Aric Putnam",
+        "historicalDistrict": "14",
+        "amendment": "A104",
+        "outcome": "adopted",
+        "sourceLocator": "Signed Senate Taxes Committee minutes March 14, 2024 p. 1; A104 pp. 5–6",
+        "proposal": "20% net-revenue tax; allocations include 5% racing grants, 15% tourism, 10% problem-gambling funding, 20% lawful-gambling tax relief, 5% youth sports, 45% general fund.",
+        "packageTopics": [
+          "racing",
+          "charitable",
+          "safeguards"
+        ],
+        "historicalParty": "DFL",
+        "sourceUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf",
+        "amendmentUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A104-Amendment.pdf",
+        "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15564",
+        "session": "2023-2024",
+        "date": "2024-03-14",
+        "chamber": "senate",
+        "bill": "SF1949",
+        "baseVersion": "Committee amendments; precise assembled version not verified; overlapping A104/A108/A109 text",
+        "action": "named substantive amendment motion",
+        "classification": "supportive",
+        "scope": "Support for own exact offered multi-provision amendment only; no individually recorded vote or standalone component position; no inference about current preference.",
+        "issueTopics": [
+          "tax_revenue_regulation"
+        ],
+        "namedVoteVerified": false,
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "id": "M7",
+        "lrlId": "10142",
+        "name": "Scott Dibble",
+        "historicalDistrict": "61",
+        "amendment": "A108",
+        "outcome": "not_adopted",
+        "sourceLocator": "Signed Senate Taxes Committee minutes March 14, 2024 p. 1; A108 pp. 1–3",
+        "proposal": "Competitive platform bidding, minimum 40% net-revenue tax rate, location/exclusion/safety and marketing controls, distinct from operator licensing.",
+        "packageTopics": [
+          "safeguards"
+        ],
+        "historicalParty": "DFL",
+        "sourceUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf",
+        "amendmentUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A108-Amendment.pdf",
+        "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+        "session": "2023-2024",
+        "date": "2024-03-14",
+        "chamber": "senate",
+        "bill": "SF1949",
+        "baseVersion": "Committee amendments; precise assembled version not verified; overlapping A104/A108/A109 text",
+        "action": "named substantive amendment motion",
+        "classification": "supportive",
+        "scope": "Support for own exact offered multi-provision amendment only; no individually recorded vote or standalone component position; no inference about current preference.",
+        "issueTopics": [
+          "tax_revenue_regulation"
+        ],
+        "namedVoteVerified": false,
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "id": "M8",
+        "lrlId": "10142",
+        "name": "Scott Dibble",
+        "historicalDistrict": "61",
+        "amendment": "A109",
+        "outcome": "not_adopted",
+        "sourceLocator": "Signed Senate Taxes Committee minutes March 14, 2024 p. 1; A109 pp. 1–3",
+        "proposal": "Alternative revenue allocations including 25% for school addiction/mental-health grants and amateur-sport grants with integrity/prevention provisions.",
+        "packageTopics": [
+          "safeguards"
+        ],
+        "historicalParty": "DFL",
+        "sourceUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf",
+        "amendmentUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A109-Amendment.pdf",
+        "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+        "session": "2023-2024",
+        "date": "2024-03-14",
+        "chamber": "senate",
+        "bill": "SF1949",
+        "baseVersion": "Committee amendments; precise assembled version not verified; overlapping A104/A108/A109 text",
+        "action": "named substantive amendment motion",
+        "classification": "supportive",
+        "scope": "Support for own exact offered multi-provision amendment only; no individually recorded vote or standalone component position; no inference about current preference.",
+        "issueTopics": [
+          "tax_revenue_regulation"
+        ],
+        "namedVoteVerified": false,
+        "originalRetentionVerified": false,
+        "productionAdmissionVerified": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
       }
     ],
-    "qualification": "Official 2022 House Journal pp13096–13100 identifies individual movers and the adopted/not-adopted motions. This is attribution of a substantive proposal, not an individual roll-call vote; no position on mobile legalization, tribal exclusivity generally or current preferences inferred. Hornstein and O’Driscoll motions excluded from the projected-member ledger because they are not on the pinned roster. Shared House original acquisition remains with #1697; no duplicate capture. Source publication reviewed, original bytes/receipts pending."
+    "qualification": "Official 2022 House Journal pp13096–13100 identifies individual movers and the adopted/not-adopted motions. This is attribution of a substantive proposal, not an individual roll-call vote; no position on mobile legalization, tribal exclusivity generally or current preferences inferred. Hornstein and O’Driscoll motions excluded from the projected-member ledger because they are not on the pinned roster. Shared House original acquisition remains with #1697; no duplicate capture. Source publication reviewed, original bytes/receipts pending. March 14, 2024 signed Senate Taxes Committee minutes and amendment page images identify Putnam A104 (adopted), Dibble A108 and A109 (not adopted). No named roll, no assembled version claim, no current or individual component position. Original retention pending; G14/G16 reused, A108/A109 future review only."
   },
   "retentionFollowupInventory": {
     "date": "2026-12-03",
@@ -69226,12 +69403,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 110,
+      "future_retention_review_required": 112,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 147,
+    "total": 149,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -70563,10 +70740,14 @@
           "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf"
         ],
         "references": [
-          "V18"
+          "V18",
+          "M6",
+          "M7",
+          "M8"
         ],
         "types": [
-          "reconciled_roll_source"
+          "reconciled_roll_source",
+          "amendment_motion"
         ],
         "admittedStatementRefs": [],
         "firstBatchIds": [
@@ -70588,10 +70769,12 @@
           "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A104-Amendment.pdf"
         ],
         "references": [
-          "V18"
+          "V18",
+          "M6"
         ],
         "types": [
-          "proposal_version_document"
+          "proposal_version_document",
+          "amendment_motion"
         ],
         "admittedStatementRefs": [],
         "firstBatchIds": [
@@ -72731,6 +72914,52 @@
         ],
         "types": [
           "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A108-Amendment.pdf",
+        "urls": [
+          "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A108-Amendment.pdf"
+        ],
+        "references": [
+          "M7"
+        ],
+        "types": [
+          "amendment_motion"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A109-Amendment.pdf",
+        "urls": [
+          "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A109-Amendment.pdf"
+        ],
+        "references": [
+          "M8"
+        ],
+        "types": [
+          "amendment_motion"
         ],
         "admittedStatementRefs": [],
         "firstBatchIds": [],
