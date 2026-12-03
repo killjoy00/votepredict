@@ -201,7 +201,15 @@ test("all projected members have explicit issue cells, exact references, and no 
   // A sports package is context, not a standalone mobile, tribal, or safeguard vote.
   for (const m of audit.members) {
     const mobile = m.issueEvidenceMatrix.mobile_sports;
-    assert.equal(mobile.direct.length, 0);
+    for (const ref of mobile.direct) {
+      // Direct, individually attributed mobile-policy evidence may be discovered.
+      // Package passage and procedure must never become an isolated mobile choice.
+      assert.ok(["representative_statement", "candidate_statement", "representative_testimony"].includes(ref.type));
+      const statement = m.publicSearchReview?.statements?.[Number(ref.ref.split(":")[1])];
+      assert.ok(statement);
+      assert.equal(statement.topic, "mobile_sports");
+      assert.equal(ref.choice, statement.classification);
+    }
     assert.ok(!mobile.package.some(r => r.ref === "V15" || r.ref === "V19"));
   }
   const cumings = audit.members.find(m => m.lrlId === "15698")!;
