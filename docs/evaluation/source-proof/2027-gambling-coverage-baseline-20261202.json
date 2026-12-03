@@ -68778,5 +68778,3391 @@
       }
     ],
     "qualification": "Official 2022 House Journal pp13096–13100 identifies individual movers and the adopted/not-adopted motions. This is attribution of a substantive proposal, not an individual roll-call vote; no position on mobile legalization, tribal exclusivity generally or current preferences inferred. Hornstein and O’Driscoll motions excluded from the projected-member ledger because they are not on the pinned roster. Shared House original acquisition remains with #1697; no duplicate capture. Source publication reviewed, original bytes/receipts pending."
+  },
+  "retentionFollowupInventory": {
+    "date": "2026-12-03",
+    "scope": "Deduplicated acquisition/reuse audit for all reviewed attributable statement sources, official corroborated authorship lists, reviewed proposal roll/version sources and amendment motions. Source routing only; neither a new evidence store nor an executable queue. First 29-source queue remains unchanged. No original acquisition, vote admission, or model weight change.",
+    "aliasQualification": "Known official House/Senate publisher hostname variants grouped by identical case-sensitive path/query, checked against all enumerated exact URLs. Alias grouping is a duplicate-prevention hold, not proof of equivalent content. Require exact original hash and semantic source binding before reuse.",
+    "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
+    "sourceCounts": {
+      "existing_first_queue": 29,
+      "future_retention_review_required": 104,
+      "cross_agent_hold_reuse": 4,
+      "admitted_original_reuse": 3,
+      "source_limit_hold": 1
+    },
+    "total": 141,
+    "rows": [
+      {
+        "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
+        "urls": [
+          "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf"
+        ],
+        "references": [
+          "statement:15693:1",
+          "statement:15693:2"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G07"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://content.govdelivery.com/accounts/MNHOUSEGOP/bulletins/3d3629a",
+        "urls": [
+          "https://content.govdelivery.com/accounts/MNHOUSEGOP/bulletins/3d3629a"
+        ],
+        "references": [
+          "statement:15458:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://ivoterguide.com/candidate/46045/race/34338/election/1498",
+        "urls": [
+          "https://ivoterguide.com/candidate/46045/race/34338/election/1498"
+        ],
+        "references": [
+          "statement:15455:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://ivoterguide.com/candidate/93739/race/34461/election/1498",
+        "urls": [
+          "https://ivoterguide.com/candidate/93739/race/34461/election/1498"
+        ],
+        "references": [
+          "statement:15667:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "#1701 owns Bertschinger original, no duplicate acquisition"
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "cross_agent_hold_reuse"
+      },
+      {
+        "key": "https://ivoterguide.com/candidate/94145/race/34384/election/1498",
+        "urls": [
+          "https://ivoterguide.com/candidate/94145/race/34384/election/1498"
+        ],
+        "references": [
+          "statement:15659:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G02"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://ivoterguide.com/candidate/94149",
+        "urls": [
+          "https://ivoterguide.com/candidate/94149"
+        ],
+        "references": [
+          "statement:15658:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [
+          {
+            "ref": "statement:15658:0",
+            "bodySha256": "ba6735366070e877c4c73143f97fe32015bd9bac1ac7c4d9cd636dfe1eb63ee8",
+            "reviewSha256": "b2dff211e2d6689de6c87cc25c9dd81d5ea20c042920322cf0b4a20c4c8eb985"
+          }
+        ],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 1,
+          "validRetainedReceipts": 1
+        },
+        "disposition": "admitted_original_reuse"
+      },
+      {
+        "key": "https://kristyjanigoformn.com/priorities/",
+        "urls": [
+          "https://kristyjanigoformn.com/priorities/"
+        ],
+        "references": [
+          "statement:15693:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [
+          {
+            "ref": "statement:15693:0",
+            "bodySha256": "e6c7b80ffb4a69f9a9749793ec6a4dbc5c94d4ad1c1789fbef86203e46da1bfb",
+            "reviewSha256": "6806212cf6f85db2b72c1511721c48e28aeae13ae7407ae48df1b08cba0b64f3"
+          }
+        ],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 1,
+          "validRetainedReceipts": 1
+        },
+        "disposition": "admitted_original_reuse"
+      },
+      {
+        "key": "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-house-district-53a/",
+        "urls": [
+          "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-house-district-53a/"
+        ],
+        "references": [
+          "statement:15568:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G06"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-senate-district-53/",
+        "urls": [
+          "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-senate-district-53/"
+        ],
+        "references": [
+          "statement:15698:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [
+          {
+            "ref": "statement:15698:0",
+            "bodySha256": "c76824e44fd34ca4a3d4f66836c57aad7ec401154c19318497b8cfa666c8c27c",
+            "reviewSha256": "dac6177b6b6e9bb4a99eef50bebaf7ca6e537c1423c36b3c3e18f3af9e48e2fd"
+          }
+        ],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 1,
+          "validRetainedReceipts": 1
+        },
+        "disposition": "admitted_original_reuse"
+      },
+      {
+        "key": "https://weststpaulreader.com/2026/09/23/2026-election-minnesota-senate-district-65/",
+        "urls": [
+          "https://weststpaulreader.com/2026/09/23/2026-election-minnesota-senate-district-65/"
+        ],
+        "references": [
+          "statement:15700:0",
+          "statement:15700:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G03"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://weststpaulreader.com/2026/09/25/2026-election-minnesota-house-district-52b/",
+        "urls": [
+          "https://weststpaulreader.com/2026/09/25/2026-election-minnesota-house-district-52b/"
+        ],
+        "references": [
+          "statement:15625:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G04"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://weststpaulreader.com/2026/10/01/2026-election-minnesota-senate-district-52/",
+        "urls": [
+          "https://weststpaulreader.com/2026/10/01/2026-election-minnesota-senate-district-52/"
+        ],
+        "references": [
+          "statement:15549:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G05"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.am1100theflag.com/news/minnesota-senate-candidate-austin-peterson-focuses-on-affordability-economic-development-and-political-balance-in-district-4-race/",
+        "urls": [
+          "https://www.am1100theflag.com/news/minnesota-senate-candidate-austin-peterson-focuses-on-affordability-economic-development-and-political-balance-in-district-4-race/"
+        ],
+        "references": [
+          "statement:15703:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G01"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.cbsnews.com/minnesota/news/changes-to-minnesotas-highly-anticipated-sports-gambling-bill-would-prohibit-in-game-bets/",
+        "urls": [
+          "https://www.cbsnews.com/minnesota/news/changes-to-minnesotas-highly-anticipated-sports-gambling-bill-would-prohibit-in-game-bets/"
+        ],
+        "references": [
+          "statement:15541:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+        "urls": [
+          "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm"
+        ],
+        "references": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5"
+        ],
+        "types": [
+          "amendment_motion"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [
+          "coordination:#1697 shared May 12 journal"
+        ],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "cross_agent_hold_reuse"
+      },
+      {
+        "key": "https://www.house.mn.gov/cco/journals/2023-24/J0427058.htm",
+        "urls": [
+          "https://www.house.mn.gov/cco/journals/2023-24/J0427058.htm"
+        ],
+        "references": [
+          "V20"
+        ],
+        "types": [
+          "reconciled_roll_source",
+          "canonical_source_reference",
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/cco/journals/2023-24/J0517117.htm",
+        "urls": [
+          "https://www.house.mn.gov/cco/journals/2023-24/J0517117.htm"
+        ],
+        "references": [
+          "V3"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G10"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/cco/journals/2023-24/J0518118.htm",
+        "urls": [
+          "https://www.house.mn.gov/cco/journals/2023-24/J0518118.htm"
+        ],
+        "references": [
+          "V3"
+        ],
+        "types": [
+          "reconciled_roll_source"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G09"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/comm/docs/_CD6IscbgkWOeh5ypRWXkQ.pdf",
+        "urls": [
+          "https://www.house.mn.gov/comm/docs/_CD6IscbgkWOeh5ypRWXkQ.pdf"
+        ],
+        "references": [
+          "HF2000-2024-03-21-A21"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G21"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/comm/docs/3awxKaF-qk2xwN8NYPWpYw.pdf",
+        "urls": [
+          "https://www.house.mn.gov/comm/docs/3awxKaF-qk2xwN8NYPWpYw.pdf"
+        ],
+        "references": [
+          "HF2000-2024-04-30-A28"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G22"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/comm/docs/HAr0KS176EWNRpmPuxKM4w.pdf",
+        "urls": [
+          "https://www.house.mn.gov/comm/docs/HAr0KS176EWNRpmPuxKM4w.pdf"
+        ],
+        "references": [
+          "HF2000-2024-04-30-A33"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G24"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/comm/docs/ijeKCeXaSU_25gzk3PA-uw.pdf",
+        "urls": [
+          "https://www.house.mn.gov/comm/docs/ijeKCeXaSU_25gzk3PA-uw.pdf"
+        ],
+        "references": [
+          "HF2000-2024-04-30-A31"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G23"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/comm/docs/Y9HpehdoO0q-GHYkDKqIzw.pdf",
+        "urls": [
+          "https://www.house.mn.gov/comm/docs/Y9HpehdoO0q-GHYkDKqIzw.pdf"
+        ],
+        "references": [
+          "HF2000-2024-04-30-A28",
+          "HF2000-2024-04-30-A31",
+          "HF2000-2024-04-30-A33"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G25"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/comm/docs/ZxjEtt9PkkiD9D97pyMAiA.pdf",
+        "urls": [
+          "https://www.house.mn.gov/comm/docs/ZxjEtt9PkkiD9D97pyMAiA.pdf"
+        ],
+        "references": [
+          "statement:15693:3"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G08"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/committees/minutes/93022/100769",
+        "urls": [
+          "https://www.house.mn.gov/committees/minutes/93022/100769"
+        ],
+        "references": [
+          "HF2000-2024-03-21-A21"
+        ],
+        "types": [
+          "publisher_roll"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G19"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/Committees/minutes/93024/100928",
+        "urls": [
+          "https://www.house.mn.gov/Committees/minutes/93024/100928"
+        ],
+        "references": [
+          "HF2000-2024-04-30-A28",
+          "HF2000-2024-04-30-A31",
+          "HF2000-2024-04-30-A33"
+        ],
+        "types": [
+          "publisher_roll"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G20"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15301/48476",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15301/48476"
+        ],
+        "references": [
+          "statement:15301:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15301/50178",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15301/50178"
+        ],
+        "references": [
+          "statement:15301:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15347/48770",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15347/48770"
+        ],
+        "references": [
+          "statement:15347:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15360/48483",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15360/48483"
+        ],
+        "references": [
+          "statement:15360:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15428/48713",
+        "urls": [
+          "https://house.mn.gov/members/profile/news/15428/48713"
+        ],
+        "references": [
+          "statement:15428:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15458/48484",
+        "urls": [
+          "https://house.leg.state.mn.us/members/profile/news/15458/48484"
+        ],
+        "references": [
+          "statement:15458:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15476/48254",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15476/48254"
+        ],
+        "references": [
+          "statement:15476:0",
+          "statement:15476:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15476/48522",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15476/48522"
+        ],
+        "references": [
+          "statement:15476:3"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15476/49407",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15476/49407"
+        ],
+        "references": [
+          "statement:15476:2"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15500/50177",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15500/50177"
+        ],
+        "references": [
+          "statement:15500:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15538/50182",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15538/50182"
+        ],
+        "references": [
+          "statement:15538:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15594/48485",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15594/48485"
+        ],
+        "references": [
+          "statement:15594:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15596/50185",
+        "urls": [
+          "https://house.leg.state.mn.us/members/profile/news/15596/50185"
+        ],
+        "references": [
+          "statement:15596:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15601/50192",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15601/50192"
+        ],
+        "references": [
+          "statement:15601:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15602/49395",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15602/49395"
+        ],
+        "references": [
+          "statement:15602:0",
+          "statement:15602:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15604/50170",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15604/50170"
+        ],
+        "references": [
+          "statement:15604:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15607/48479",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15607/48479"
+        ],
+        "references": [
+          "statement:15607:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/members/profile/news/15608/50183",
+        "urls": [
+          "https://www.house.mn.gov/members/profile/news/15608/50183"
+        ],
+        "references": [
+          "statement:15608:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/sessiondaily/Story/17445",
+        "urls": [
+          "https://www.house.mn.gov/sessiondaily/Story/17445"
+        ],
+        "references": [
+          "statement:15350:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/sessiondaily/Story/18495",
+        "urls": [
+          "https://www.house.mn.gov/sessiondaily/Story/18495"
+        ],
+        "references": [
+          "statement:15544:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778",
+        "urls": [
+          "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778"
+        ],
+        "references": [
+          "V2"
+        ],
+        "types": [
+          "reconciled_roll_source",
+          "canonical_source_reference"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [
+          "house_canonical:15496"
+        ],
+        "exclusions": [
+          "#1697 owns House original recovery, no duplicate acquisition"
+        ],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "cross_agent_hold_reuse"
+      },
+      {
+        "key": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3545",
+        "urls": [
+          "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3545"
+        ],
+        "references": [
+          "V1"
+        ],
+        "types": [
+          "reconciled_roll_source",
+          "canonical_source_reference"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [
+          "house_canonical:15496"
+        ],
+        "exclusions": [
+          "#1697 owns House original recovery, no duplicate acquisition"
+        ],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "cross_agent_hold_reuse"
+      },
+      {
+        "key": "https://www.house.mn.gov/Votes/Details?SessionKey=300&BillNumber=SF2219",
+        "urls": [
+          "https://www.house.mn.gov/Votes/Details?SessionKey=300&BillNumber=SF2219"
+        ],
+        "references": [
+          "V3"
+        ],
+        "types": [
+          "canonical_source_reference"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf",
+        "urls": [
+          "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf"
+        ],
+        "references": [
+          "V18"
+        ],
+        "types": [
+          "reconciled_roll_source"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G14"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A104-Amendment.pdf",
+        "urls": [
+          "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A104-Amendment.pdf"
+        ],
+        "references": [
+          "V18"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G16"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A110-Amendment.pdf",
+        "urls": [
+          "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A110-Amendment.pdf"
+        ],
+        "references": [
+          "V18"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G15"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250213/finstlocalgov_20250213_Minutes.pdf",
+        "urls": [
+          "https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250213/finstlocalgov_20250213_Minutes.pdf"
+        ],
+        "references": [
+          "V19"
+        ],
+        "types": [
+          "reconciled_roll_source"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G18"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.mprnews.org/story/2014/03/25/minnesota-lawmakers-want-to-ban-online-lottery-sales",
+        "urls": [
+          "https://www.mprnews.org/story/2014/03/25/minnesota-lawmakers-want-to-ban-online-lottery-sales"
+        ],
+        "references": [
+          "statement:10123:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.northernnewsnow.com/2025/03/14/minnesota-lawmakers-push-legalize-sports-gambling-with-new-bill/",
+        "urls": [
+          "https://www.northernnewsnow.com/2025/03/14/minnesota-lawmakers-push-legalize-sports-gambling-with-new-bill/"
+        ],
+        "references": [
+          "statement:15595:0",
+          "statement:15595:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.pbs.org/video/february-3-2022-zhcvqk/",
+        "urls": [
+          "https://www.pbs.org/video/february-3-2022-zhcvqk/"
+        ],
+        "references": [
+          "statement:15481:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.pbs.org/video/february-8-2024-kw7vfh/",
+        "urls": [
+          "https://www.pbs.org/video/february-8-2024-kw7vfh/"
+        ],
+        "references": [
+          "statement:15540:0",
+          "statement:15540:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.pbs.org/video/minnesota-house-district-5a-debate-brian-hobson-vs-rep-krista-knudsen-d0wpdn/",
+        "urls": [
+          "https://www.pbs.org/video/minnesota-house-district-5a-debate-brian-hobson-vs-rep-krista-knudsen-d0wpdn/"
+        ],
+        "references": [
+          "statement:15592:0",
+          "statement:15592:1"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/"
+        ],
+        "references": [
+          "A39",
+          "V2"
+        ],
+        "types": [
+          "sponsorship_author_list",
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/versions/6/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/versions/6/"
+        ],
+        "references": [
+          "V2"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G29"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/SF/1863/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/SF/1863/"
+        ],
+        "references": [
+          "A06"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/SF/2069/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/SF/2069/"
+        ],
+        "references": [
+          "A44"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/SF/2324/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/SF/2324/"
+        ],
+        "references": [
+          "A37"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/SF/368/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/SF/368/"
+        ],
+        "references": [
+          "A22"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/SF/410/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/SF/410/"
+        ],
+        "references": [
+          "A33"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/SF/458/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/SF/458/"
+        ],
+        "references": [
+          "A10"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/SF/574/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/SF/574/"
+        ],
+        "references": [
+          "A34"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/SF/63/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/SF/63/"
+        ],
+        "references": [
+          "A35"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2021/0/SF/746/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2021/0/SF/746/"
+        ],
+        "references": [
+          "A26"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/"
+        ],
+        "references": [
+          "V1"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/versions/0/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/versions/0/"
+        ],
+        "references": [
+          "V1",
+          "V4"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G28"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2022/0/HF/778/versions/5/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2022/0/HF/778/versions/5/"
+        ],
+        "references": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2022/0/SF/2862/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2022/0/SF/2862/"
+        ],
+        "references": [
+          "A25"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/92/2022/0/SF/2950/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/92/2022/0/SF/2950/"
+        ],
+        "references": [
+          "A32"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/HF/1938/versions/2/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/HF/1938/versions/2/"
+        ],
+        "references": [
+          "V20"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/2/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/2/"
+        ],
+        "references": [
+          "HF2000-2024-03-21-A21"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G26"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/3/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/3/"
+        ],
+        "references": [
+          "HF2000-2024-04-30-A28",
+          "HF2000-2024-04-30-A31",
+          "HF2000-2024-04-30-A33"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G27"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/1869/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/1869/"
+        ],
+        "references": [
+          "A11"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/187/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/187/"
+        ],
+        "references": [
+          "A38"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/1949/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/1949/"
+        ],
+        "references": [
+          "A14"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/1949/versions/5/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/1949/versions/5/"
+        ],
+        "references": [
+          "V18"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G17"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/"
+        ],
+        "references": [
+          "V12"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/2/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/2/"
+        ],
+        "references": [
+          "V6"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/"
+        ],
+        "references": [
+          "V3",
+          "V11"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2425/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/2425/"
+        ],
+        "references": [
+          "A20"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2815/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/2815/"
+        ],
+        "references": [
+          "A42"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2932/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/2932/"
+        ],
+        "references": [
+          "A30"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2023/0/SF/3101/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2023/0/SF/3101/"
+        ],
+        "references": [
+          "A27"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2024/0/SF/3803/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2024/0/SF/3803/"
+        ],
+        "references": [
+          "A41"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2024/0/SF/4100/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2024/0/SF/4100/"
+        ],
+        "references": [
+          "A01"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2024/0/SF/5006/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2024/0/SF/5006/"
+        ],
+        "references": [
+          "A07"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2024/0/SF/5330/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2024/0/SF/5330/"
+        ],
+        "references": [
+          "A03"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/93/2024/0/SF/5354/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/93/2024/0/SF/5354/"
+        ],
+        "references": [
+          "A43"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/169/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/169/"
+        ],
+        "references": [
+          "A59"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/172/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/172/"
+        ],
+        "references": [
+          "A57"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/"
+        ],
+        "references": [
+          "A02"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2780/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/2780/"
+        ],
+        "references": [
+          "A60"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2926/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/2926/"
+        ],
+        "references": [
+          "A50"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/3337/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/3337/"
+        ],
+        "references": [
+          "A46"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/49/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/49/"
+        ],
+        "references": [
+          "A56"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/733/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/733/"
+        ],
+        "references": [
+          "A51"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/753/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/753/"
+        ],
+        "references": [
+          "A55"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/HF/797/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/HF/797/"
+        ],
+        "references": [
+          "A58"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1124/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/1124/"
+        ],
+        "references": [
+          "A36"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1956/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/1956/"
+        ],
+        "references": [
+          "A31"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2263/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/2263/"
+        ],
+        "references": [
+          "A29"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2692/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/2692/"
+        ],
+        "references": [
+          "A28"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2728/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/2728/"
+        ],
+        "references": [
+          "A08"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2947/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/2947/"
+        ],
+        "references": [
+          "A09"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3152/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/3152/"
+        ],
+        "references": [
+          "A15"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3323/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/3323/"
+        ],
+        "references": [
+          "A12"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3414/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/3414/"
+        ],
+        "references": [
+          "A16"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/410/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/410/"
+        ],
+        "references": [
+          "A52"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/"
+        ],
+        "references": [
+          "A19"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2025/0/SF/978/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2025/0/SF/978/"
+        ],
+        "references": [
+          "A40"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4090/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/HF/4090/"
+        ],
+        "references": [
+          "A45"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4204/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/HF/4204/"
+        ],
+        "references": [
+          "A48"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4273/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/HF/4273/"
+        ],
+        "references": [
+          "A61"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4353/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/HF/4353/"
+        ],
+        "references": [
+          "A53"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/"
+        ],
+        "references": [
+          "A24"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/"
+        ],
+        "references": [
+          "A23"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4983/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/HF/4983/"
+        ],
+        "references": [
+          "A49"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4994/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/HF/4994/"
+        ],
+        "references": [
+          "A54"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4139/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/SF/4139/"
+        ],
+        "references": [
+          "A17"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4436/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/SF/4436/"
+        ],
+        "references": [
+          "A13"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/"
+        ],
+        "references": [
+          "A04"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/versions/1/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/versions/1/"
+        ],
+        "references": [
+          "V17"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/"
+        ],
+        "references": [
+          "A05"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/versions/3/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/versions/3/"
+        ],
+        "references": [
+          "V16"
+        ],
+        "types": [
+          "proposal_version_document"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4515/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/SF/4515/"
+        ],
+        "references": [
+          "A47"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/SF/5045/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/SF/5045/"
+        ],
+        "references": [
+          "A18"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.revisor.mn.gov/bills/94/2026/0/SF/5192/",
+        "urls": [
+          "https://www.revisor.mn.gov/bills/94/2026/0/SF/5192/"
+        ],
+        "references": [
+          "A21"
+        ],
+        "types": [
+          "sponsorship_author_list"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.senate.mn/journals/2021-2022/20220503101.pdf",
+        "urls": [
+          "https://www.mnsenate.gov/journals/2021-2022/20220503101.pdf",
+          "https://www.senate.mn/journals/2021-2022/20220503101.pdf"
+        ],
+        "references": [
+          "V4"
+        ],
+        "types": [
+          "reconciled_roll_source",
+          "canonical_source_reference"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G11"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.senate.mn/journals/2023-2024/20230427058.pdf",
+        "urls": [
+          "https://www.senate.mn/journals/2023-2024/20230427058.pdf"
+        ],
+        "references": [
+          "V6"
+        ],
+        "types": [
+          "proposal_version_review"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.senate.mn/journals/2023-2024/20240519119.pdf",
+        "urls": [
+          "https://www.senate.mn/journals/2023-2024/20240519119.pdf"
+        ],
+        "references": [
+          "V11",
+          "V12"
+        ],
+        "types": [
+          "proposal_version_review"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "28283947 bytes exceeds existing 2 MiB per-document cap; do not truncate or bypass; alternative official source or separate reviewed bounded existing historical recovery required"
+        ],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "source_limit_hold"
+      },
+      {
+        "key": "https://www.senate.mn/journals/2025-2026/20260323051.pdf",
+        "urls": [
+          "https://www.senate.mn/journals/2025-2026/20260323051.pdf"
+        ],
+        "references": [
+          "V15"
+        ],
+        "types": [
+          "reconciled_roll_source"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G12"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.senate.mn/journals/2025-2026/20260430067.pdf",
+        "urls": [
+          "https://www.mnsenate.gov/journals/2025-2026/20260430067.pdf",
+          "https://www.senate.mn/journals/2025-2026/20260430067.pdf"
+        ],
+        "references": [
+          "V16",
+          "V17"
+        ],
+        "types": [
+          "reconciled_roll_source",
+          "canonical_source_reference"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [
+          "G13"
+        ],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 2,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "existing_first_queue"
+      },
+      {
+        "key": "https://www.senate.mn/schedule/hearing_minutes.html?always_show_minutes=Y&hearing_id=18516&ls=93&type=minutes",
+        "urls": [
+          "https://www.senate.mn/schedule/hearing_minutes.html?always_show_minutes=Y&hearing_id=18516&ls=93&type=minutes"
+        ],
+        "references": [
+          "V18"
+        ],
+        "types": [
+          "canonical_source_reference"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 1,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.startribune.com/legalized-sports-betting-advances-at-capitol-amid-concerns/600345424",
+        "urls": [
+          "https://www.startribune.com/legalized-sports-betting-advances-at-capitol-amid-concerns/600345424"
+        ],
+        "references": [
+          "statement:15429:0",
+          "statement:15429:1",
+          "statement:15600:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.startribune.com/minnesota-is-overplaying-tribal-rights-on-cannabis-sports-betting/601230182",
+        "urls": [
+          "https://www.startribune.com/minnesota-is-overplaying-tribal-rights-on-cannabis-sports-betting/601230182"
+        ],
+        "references": [
+          "statement:15597:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.startribune.com/minnesota-legislators-head-to-iowa-to-see-if-sports-betting-is-right-for-the-state/561168492",
+        "urls": [
+          "https://www.startribune.com/minnesota-legislators-head-to-iowa-to-see-if-sports-betting-is-right-for-the-state/561168492"
+        ],
+        "references": [
+          "statement:15435:0"
+        ],
+        "types": [
+          "attributed_statement"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      }
+    ]
   }
 }
