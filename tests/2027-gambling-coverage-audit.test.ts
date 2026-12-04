@@ -309,6 +309,9 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Shooting Star Casino Hotel, Mahnomen", "senate:2", "15395"],
     ["Prairie’s Edge Casino Resort", "house:15A", "15664"],
     ["Prairie’s Edge Casino Resort", "senate:15", "15688"],
+    ["Grand Casino Hinckley", "senate:11", "15445"],
+    ["Seven Clans Warroad Casino", "house:1A", "15538"],
+    ["Seven Clans Warroad Casino", "senate:1", "15485"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -806,4 +809,12 @@ test("Hinckley facility context preserves the current House geometry hold",()=>{
  assert.ok(raw.members.find((m:any)=>m.lrlId===l.lrlId).districtContextReferences.includes(l.id));
  assert.ok(!raw.members.find((m:any)=>m.lrlId==="15534").districtContextReferences?.includes(l.id));
  for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.districtSource])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
+});
+
+
+test("Warroad facility is contextual only with county-wide district evidence",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const links=raw.districtContextSourcePlan.municipalityDistrictReview.links.filter((l:any)=>l.venue==="Seven Clans Warroad Casino");
+ assert.deepEqual(links.map((l:any)=>[l.seat,l.lrlId]),[["house:1A","15538"],["senate:1","15485"]]);
+ for(const l of links){assert.match(l.districtLocator,/September 2026.*all Roseau County/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.districtSource])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
 });
