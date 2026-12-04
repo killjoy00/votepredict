@@ -331,6 +331,8 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Mystic Lake Casino Hotel", "house:54B", "15684"],
     ["Mystic Lake Casino Hotel", "senate:54", "15701"],
     ["Little Six Casino", "senate:54", "15701"],
+    ["Grand Casino Mille Lacs", "house:10A", "15659"],
+    ["Grand Casino Mille Lacs", "senate:10", "15580"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -906,7 +908,7 @@ test("December 3 finance reuse and Northern Lights district evidence are context
  assert.deepEqual(links.map((l:any)=>[l.seat,l.lrlId]),[["house:2B","15458"],["senate:2","15395"]]);
  for(const l of links){assert.match(l.additionalPremisesLocator,/resolution 38-22/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...l.complementaryDistrictSources])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
  assert.match(links[0].districtLocator,/April 2025/);assert.match(links[0].districtLocator,/February 3 2026/);
- for(const venue of ["Cedar Lakes Casino & Hotel","Grand Casino Mille Lacs"]){assert.equal(ctx.holds.filter((h:any)=>h.venue===venue).length,2);assert.ok(!ctx.links.some((l:any)=>l.venue===venue));}
+ for(const venue of ["Cedar Lakes Casino & Hotel"]){assert.equal(ctx.holds.filter((h:any)=>h.venue===venue).length,2);assert.ok(!ctx.links.some((l:any)=>l.venue===venue));}
 });
 
 
@@ -945,4 +947,14 @@ test("December 4 Scott County casino context separates municipality and parcel h
  assert.ok(ctx.holds.some((h:any)=>h.venue==="Little Six Casino"&&h.chamber==="house"&&h.candidateDistricts.includes("54A")&&h.candidateDistricts.includes("54B")));
  assert.ok(!links.some((l:any)=>l.venue==="Little Six Casino"&&l.seat.startsWith("house:")));
  for(const l of links){assert.match(l.districtLocator,/September 2026/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
+});
+
+
+test("December 4 Mille Lacs frontage context resolves both township holds without directional evidence",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const ctx=raw.districtContextSourcePlan.municipalityDistrictReview;
+ const links=ctx.links.filter((l:any)=>l.venue==="Grand Casino Mille Lacs");
+ assert.equal(links.length,2);
+ assert.equal(ctx.holds.filter((h:any)=>h.venue==="Grand Casino Mille Lacs").length,0);
+ for(const l of links){assert.match(l.additionalPremisesLocator,/Kathio Township/);assert.match(l.districtLocator,/September 2026/);assert.ok(ctx.resolvedHolds.some((h:any)=>h.resolvedContextReference===l.id));assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...l.complementaryDistrictSources])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
 });
