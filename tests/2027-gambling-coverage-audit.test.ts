@@ -328,6 +328,9 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Fond-du-Luth Casino", "senate:8", "15537"],
     ["White Oak Casino", "house:2B", "15458"],
     ["White Oak Casino", "senate:2", "15395"],
+    ["Mystic Lake Casino Hotel", "house:54B", "15684"],
+    ["Mystic Lake Casino Hotel", "senate:54", "15701"],
+    ["Little Six Casino", "senate:54", "15701"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -931,4 +934,15 @@ test("Fortune Bay candidate facility links remain held pending authoritative sit
  assert.deepEqual(held.map((h:any)=>[h.chamber,h.candidateDistricts[0],h.candidateLrlId]),[["house","3A","15623"],["senate","3","15577"]]);
  assert.ok(!ctx.links.some((l:any)=>l.venue==="Fortune Bay Resort Casino"));
  for(const h of held){assert.match(h.reason,/not necessarily civil township/);assert.match(h.reason,/April 2025/);assert.equal(h.positionInferenceAllowed,false);assert.equal(h.originalRetentionVerified,false);assert.equal(h.productionAdmissionVerified,false);assert.equal(h.modelWeight,0);}
+});
+
+
+test("December 4 Scott County casino context separates municipality and parcel holds",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const ctx=raw.districtContextSourcePlan.municipalityDistrictReview;
+ const links=ctx.links.filter((l:any)=>/^D-CASINO-1[45]-/.test(l.id));
+ assert.equal(links.length,3);
+ assert.ok(ctx.holds.some((h:any)=>h.venue==="Little Six Casino"&&h.chamber==="house"&&h.candidateDistricts.includes("54A")&&h.candidateDistricts.includes("54B")));
+ assert.ok(!links.some((l:any)=>l.venue==="Little Six Casino"&&l.seat.startsWith("house:")));
+ for(const l of links){assert.match(l.districtLocator,/September 2026/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
 });
