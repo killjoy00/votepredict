@@ -52161,7 +52161,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-14-H"
+      ]
     },
     {
       "lrlId": "15701",
@@ -52485,7 +52488,9 @@
         "modelWeight": 0
       },
       "districtContextReferences": [
-        "D-RACE-02-S"
+        "D-RACE-02-S",
+        "D-CASINO-14-S",
+        "D-CASINO-15-S"
       ]
     },
     {
@@ -68220,14 +68225,89 @@
           "servingEligible": false,
           "canonicalWriteAllowed": false,
           "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-14-H",
+          "venue": "Mystic Lake Casino Hotel",
+          "municipality": "Prior Lake, Scott County (municipal context, not parcel proof)",
+          "premises": "2400 Mystic Lake Blvd., Prior Lake, MN 55372",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "Previously reviewed March 2026 House Research printed p.60 Map 3 lists Mystic Lake Casino Hotel.",
+          "corroboratingPremisesSource": "https://mysticlake.com/landing/mystic-lake-casino-property-map",
+          "additionalPremisesSource": "https://www.priorlakemn.gov/164/About-Prior-Lake",
+          "additionalPremisesLocator": "Current city About Prior Lake page identifies Mystic Lake Casino within its community; operator property page supplies exact public facility address. City page's inconsistent district-number field is not relied on.",
+          "method": "Official municipality identification and operator premises corroborate whole-municipality precinct-derived SOS district descriptions.",
+          "qualification": "Municipal-context association, not a surveyed parcel or computed point-in-polygon. City page contains inconsistent legislative district label; authoritative September 2026 SOS descriptions control. No stance or financial relationship inferred.",
+          "observedOn": "2026-12-04",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0,
+          "seat": "house:54B",
+          "lrlId": "15684",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/54B.pdf",
+          "districtLocator": "September 2026 SOS House 54B PDF p.2 includes all Prior Lake; description image inspected."
+        },
+        {
+          "id": "D-CASINO-14-S",
+          "venue": "Mystic Lake Casino Hotel",
+          "municipality": "Prior Lake, Scott County (municipal context, not parcel proof)",
+          "premises": "2400 Mystic Lake Blvd., Prior Lake, MN 55372",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "Previously reviewed March 2026 House Research printed p.60 Map 3 lists Mystic Lake Casino Hotel.",
+          "corroboratingPremisesSource": "https://mysticlake.com/landing/mystic-lake-casino-property-map",
+          "additionalPremisesSource": "https://www.priorlakemn.gov/164/About-Prior-Lake",
+          "additionalPremisesLocator": "Current city About Prior Lake page identifies Mystic Lake Casino within its community; operator property page supplies exact public facility address. City page's inconsistent district-number field is not relied on.",
+          "method": "Official municipality identification and operator premises corroborate whole-municipality precinct-derived SOS district descriptions.",
+          "qualification": "Municipal-context association, not a surveyed parcel or computed point-in-polygon. City page contains inconsistent legislative district label; authoritative September 2026 SOS descriptions control. No stance or financial relationship inferred.",
+          "observedOn": "2026-12-04",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0,
+          "seat": "senate:54",
+          "lrlId": "15701",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/54.pdf",
+          "districtLocator": "September 2026 SOS Senate 54 PDF p.2 includes all Prior Lake and Shakopee; description image inspected."
+        },
+        {
+          "id": "D-CASINO-15-S",
+          "venue": "Little Six Casino",
+          "seat": "senate:54",
+          "lrlId": "15701",
+          "municipality": "Prior Lake/Shakopee area, Scott County",
+          "premises": "Little Six Casino, adjacent to Mystic Lake Casino Hotel",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "Previously reviewed March 2026 House Research printed p.60 Map 3 lists Little Six Casino separately.",
+          "corroboratingPremisesSource": "https://shakopeedakota.org/enterprise/little-six-casino/",
+          "additionalPremisesSource": "https://shakopeedakota.org/mystic-lake-little-six-casinos-receive-award-responsible-alcohol-training-program/",
+          "additionalPremisesLocator": "Tribal operator current enterprise page locates Little Six adjacent to Mystic Lake; dated 2017 tribal press release explicitly places both casinos in Prior Lake.",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/54.pdf",
+          "districtLocator": "September 2026 SOS Senate 54 PDF p.2 includes all Prior Lake and Shakopee; description image inspected.",
+          "method": "Official operator geographic descriptions with whole-municipality precinct-derived SOS district description.",
+          "qualification": "Senate context only; House 54A/54B exact site hold remains because Shakopee is split and postal/adjacency descriptions do not certify civil parcel location. No surveyed parcel, computed spatial join, stance or financial relationship inferred.",
+          "observedOn": "2026-12-04",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
         }
       ],
       "coverage": {
-        "distinctVenues": 15,
-        "distinctProjectedMembers": 17,
-        "houseDistrictLinks": 13,
-        "senateDistrictLinks": 15,
-        "remainingMembersWithoutVerifiedFacilityLink": 184
+        "distinctVenues": 17,
+        "distinctProjectedMembers": 18,
+        "houseDistrictLinks": 14,
+        "senateDistrictLinks": 17,
+        "remainingMembersWithoutVerifiedFacilityLink": 183
       },
       "holds": [
         {
@@ -68439,9 +68519,30 @@
           "originalRetentionVerified": false,
           "productionAdmissionVerified": false,
           "modelWeight": 0
+        },
+        {
+          "venue": "Little Six Casino",
+          "chamber": "house",
+          "candidateDistricts": [
+            "54A",
+            "54B"
+          ],
+          "reason": "Tribal operator establishes adjacency and Prior Lake description, not a precise civil parcel; SOS House 54B includes all Prior Lake but Shakopee split. November 2025 operator booklet map and address search-indexed but original PDF endpoint unavailable; do not repeat failed endpoint. Require authoritative site-to-precinct geometry.",
+          "sourceUrl": "https://pollfinder.sos.mn.gov/assets/maps/legislative/54B.pdf",
+          "reviewedSources": [
+            "https://shakopeedakota.org/enterprise/little-six-casino/",
+            "https://shakopeedakota.org/mystic-lake-little-six-casinos-receive-award-responsible-alcohol-training-program/",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/54B.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/54.pdf"
+          ],
+          "observedOn": "2026-12-04",
+          "positionInferenceAllowed": false,
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "modelWeight": 0
         }
       ],
-      "qualification": "Bounded public-source contextual review, not political evidence. 184 members without a reviewed link are not negative findings. Comprehensive site inventory and parcel join remain outstanding; no original retention.",
+      "qualification": "Bounded public-source contextual review, not political evidence. 183 members without a reviewed link are not negative findings. Comprehensive site inventory and parcel join remain outstanding; no original retention.",
       "resolvedHolds": [
         {
           "venue": "Grand Casino Hinckley",
@@ -68482,7 +68583,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Thirteen listed casino locations have at least one corroborated district context link, including White Oak. Hinckley House municipal association resolved Dec 4; Red Lake House remains held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Six inventory sites still lack a confirmed district link. No original retention or stance inference. Fortune Bay now also has explicit two-chamber candidate holds; exact official site geometry not certified.",
+      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Fifteen listed locations now have at least one corroborated district context link, including Mystic Lake and Little Six. Hinckley House municipal association resolved Dec 4; Red Lake and Little Six House remain held; Cedar Lakes, Grand Casino Mille Lacs, Treasure Island and Fortune Bay have explicit two-chamber candidate holds. Four inventory sites still lack a confirmed district link. No original retention or stance inference.",
       "originalRetentionVerified": false
     }
   },
@@ -71604,12 +71705,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 176,
+      "future_retention_review_required": 182,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 213,
+    "total": 219,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -75592,7 +75693,10 @@
           "D-CASINO-12-H",
           "D-CASINO-12-S",
           "D-CASINO-13-H",
-          "D-CASINO-13-S"
+          "D-CASINO-13-S",
+          "D-CASINO-14-H",
+          "D-CASINO-14-S",
+          "D-CASINO-15-S"
         ],
         "types": [
           "district_facility_inventory",
@@ -76790,6 +76894,159 @@
         "governmentRefs": [],
         "exclusions": [
           "Dec 4 primary repeatable-read read-only exact URL canonical metadata and four bounded preseason receipt media types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://mysticlake.com/landing/mystic-lake-casino-property-map",
+        "urls": [
+          "https://mysticlake.com/landing/mystic-lake-casino-property-map"
+        ],
+        "references": [
+          "D-CASINO-14-H",
+          "D-CASINO-14-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL metadata, retained body joins and four bounded preseason receipt types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.priorlakemn.gov/164/About-Prior-Lake",
+        "urls": [
+          "https://www.priorlakemn.gov/164/About-Prior-Lake"
+        ],
+        "references": [
+          "D-CASINO-14-H",
+          "D-CASINO-14-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL metadata, retained body joins and four bounded preseason receipt types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/legislative/54B.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/legislative/54B.pdf"
+        ],
+        "references": [
+          "D-CASINO-14-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL metadata, retained body joins and four bounded preseason receipt types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/senate/54.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/senate/54.pdf"
+        ],
+        "references": [
+          "D-CASINO-14-S",
+          "D-CASINO-15-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL metadata, retained body joins and four bounded preseason receipt types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://shakopeedakota.org/enterprise/little-six-casino/",
+        "urls": [
+          "https://shakopeedakota.org/enterprise/little-six-casino/"
+        ],
+        "references": [
+          "D-CASINO-15-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL metadata, retained body joins and four bounded preseason receipt types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://shakopeedakota.org/mystic-lake-little-six-casinos-receive-award-responsible-alcohol-training-program/",
+        "urls": [
+          "https://shakopeedakota.org/mystic-lake-little-six-casinos-receive-award-responsible-alcohol-training-program/"
+        ],
+        "references": [
+          "D-CASINO-15-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL metadata, retained body joins and four bounded preseason receipt types returned zero; aliases and size require preflight before guarded acquisition."
         ],
         "preflight": {
           "metadataRows": 0,
