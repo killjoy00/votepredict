@@ -4191,7 +4191,8 @@
       },
       "districtContextReferences": [
         "D-CASINO-02-S",
-        "D-CASINO-08-S"
+        "D-CASINO-08-S",
+        "D-CASINO-09-S"
       ]
     },
     {
@@ -67300,6 +67301,14 @@
       {
         "url": "https://pollfinder.sos.mn.gov/assets/maps/legislative/11A.pdf",
         "description": "September 2026 SOS official House 11A description includes all Carlton County; page image reviewed."
+      },
+      {
+        "url": "https://www.sevenclanscasino.com/casino/red-lake/",
+        "description": "Current operator corroborates Red Lake physical premises and reservation location."
+      },
+      {
+        "url": "https://mn.gov/indian-affairs/tribal-nations-in-minnesota/miskwaagamiiwi-zaagaiganing-red-lake-nation.jsp",
+        "description": "Minnesota Indian Affairs Council identifies the Red Lake casino in Red Lake on the reservation and the main reservation in Beltrami and Clearwater Counties."
       }
     ],
     "method": "Obtain authoritative current public facility and licensed-site extracts with dated addresses, use official 2022-plan House/Senate boundary geometries applicable to roster, spatially join once, inspect boundary and address exceptions, retain original files and joins in shared context archive. No inference from proximity, donation, tribal affiliation or venue to vote direction. Do not scrape LCC API in bulk.",
@@ -67789,13 +67798,38 @@
           "servingEligible": false,
           "canonicalWriteAllowed": false,
           "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-09-S",
+          "venue": "Seven Clans Red Lake Casino and Bingo",
+          "municipality": "Red Lake reservation community, northern Minnesota",
+          "premises": "10200 Highway 89, Red Lake, MN 56671",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "March 2026 House Research printed pp.60 and 178 (PDF pp.62 and 180), map point 4 and exact premises address; page images reviewed.",
+          "corroboratingPremisesSource": "https://www.sevenclanscasino.com/casino/red-lake/",
+          "additionalPremisesSource": "https://mn.gov/indian-affairs/tribal-nations-in-minnesota/miskwaagamiiwi-zaagaiganing-red-lake-nation.jsp",
+          "additionalPremisesLocator": "Minnesota Indian Affairs Council Red Lake Nation page: identifies the Red Lake casino in Red Lake on the reservation and describes the main reservation as in Beltrami and Clearwater Counties.",
+          "method": "Dated official facility inventory, current operator physical site and state tribal-community location corroboration; both main reservation counties wholly within the current official Senate district description.",
+          "qualification": "Not a parcel or point-in-polygon check; House precinct remains unverified. Context only, no stance or financial relationship.",
+          "seat": "senate:2",
+          "lrlId": "15395",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/2.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS district description explicitly includes all Beltrami and Clearwater Counties; page image reviewed.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
         }
       ],
       "coverage": {
-        "distinctVenues": 10,
+        "distinctVenues": 11,
         "distinctProjectedMembers": 13,
         "houseDistrictLinks": 8,
-        "senateDistrictLinks": 10,
+        "senateDistrictLinks": 11,
         "remainingMembersWithoutVerifiedFacilityLink": 188
       },
       "holds": [
@@ -67816,6 +67850,15 @@
           ],
           "reason": "SOS 11B retrieved map dated April 2025; LCC January 2026 PDF text retrieved but page screenshot unavailable; September 2026 statewide map text and rendered May 2024 map disagree. Do not assign until current exact site precinct or geometry confirmed.",
           "sourceUrl": "https://gis.lcc.mn.gov/pdf/leg2022/house/11B.pdf"
+        },
+        {
+          "venue": "Seven Clans Red Lake Casino and Bingo",
+          "chamber": "house",
+          "candidateDistricts": [
+            "2A"
+          ],
+          "reason": "September 2026 SOS House 2A lists Red Lake Agency, Little Rock, Redby and Ponemah precincts, but no official source reviewed establishes the casino parcel's precise precinct. Do not infer from postal address, tribal affiliation or Senate coverage.",
+          "sourceUrl": "https://pollfinder.sos.mn.gov/assets/maps/legislative/2A.pdf"
         }
       ],
       "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 188 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
@@ -67845,7 +67888,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Eight candidate casino locations have separately corroborated district context (Grand Portage, Mahnomen, Prairie’s Edge, Hinckley, Warroad, Thief River Falls, Black Bear and Bagley); Hinckley House remains held. Remaining eleven candidate locations require individual district research.",
+      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Nine candidate casino locations have separately corroborated district context (Grand Portage, Mahnomen, Prairie’s Edge, Hinckley, Warroad, Thief River Falls, Black Bear, Bagley and Red Lake); Hinckley and Red Lake House remain held. Remaining ten candidate locations require individual district research.",
       "originalRetentionVerified": false
     }
   },
@@ -70936,12 +70979,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 154,
+      "future_retention_review_required": 156,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 191,
+    "total": 193,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -74915,7 +74958,8 @@
           "D-CASINO-07-H",
           "D-CASINO-07-S",
           "D-CASINO-08-H",
-          "D-CASINO-08-S"
+          "D-CASINO-08-S",
+          "D-CASINO-09-S"
         ],
         "types": [
           "district_facility_inventory",
@@ -75096,7 +75140,8 @@
         ],
         "references": [
           "D-CASINO-02-S",
-          "D-CASINO-08-S"
+          "D-CASINO-08-S",
+          "D-CASINO-09-S"
         ],
         "types": [
           "district_context"
@@ -75543,6 +75588,56 @@
         "governmentRefs": [],
         "exclusions": [
           "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source-review/district-original-review/gambling-original-review/house-original-review receipt screen returned zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.sevenclanscasino.com/casino/red-lake/",
+        "urls": [
+          "https://www.sevenclanscasino.com/casino/red-lake/"
+        ],
+        "references": [
+          "D-CASINO-09-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source/district/gambling/House-original-review receipt candidate checks zero. Recheck aliases and source size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://mn.gov/indian-affairs/tribal-nations-in-minnesota/miskwaagamiiwi-zaagaiganing-red-lake-nation.jsp",
+        "urls": [
+          "https://mn.gov/indian-affairs/tribal-nations-in-minnesota/miskwaagamiiwi-zaagaiganing-red-lake-nation.jsp"
+        ],
+        "references": [
+          "D-CASINO-09-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source/district/gambling/House-original-review receipt candidate checks zero. Recheck aliases and source size before guarded acquisition."
         ],
         "preflight": {
           "metadataRows": 0,

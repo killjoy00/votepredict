@@ -318,6 +318,7 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Black Bear Casino", "senate:11", "15445"],
     ["Shooting Star Casino, Bagley", "house:2B", "15458"],
     ["Shooting Star Casino, Bagley", "senate:2", "15395"],
+    ["Seven Clans Red Lake Casino and Bingo", "senate:2", "15395"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -842,4 +843,17 @@ test("December 3 Thief River Falls, Black Bear and Bagley district context prese
  assert.equal(bagley.length,2);assert.ok(bagley.every((l:any)=>l.premisesLocator.includes("Falk Township")&&l.premisesLocator.includes("06.004.0300")));
  assert.match(bagley.find((l:any)=>l.seat==="house:2B").districtLocator,/Falk Township/);
  assert.match(bagley.find((l:any)=>l.seat==="senate:2").districtLocator,/all Clearwater County/);
+});
+
+
+test("December 3 Red Lake casino context is Senate-only pending exact House precinct",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const ctx=raw.districtContextSourcePlan.municipalityDistrictReview;
+ const links=ctx.links.filter((l:any)=>l.venue==="Seven Clans Red Lake Casino and Bingo");
+ assert.equal(links.length,1);
+ const l=links[0];assert.equal(l.seat,"senate:2");assert.equal(l.lrlId,"15395");
+ assert.match(l.districtLocator,/all Beltrami and Clearwater Counties/);
+ assert.ok(ctx.holds.some((h:any)=>h.venue===l.venue&&h.chamber==="house"));
+ for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
+ assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);
 });
