@@ -910,3 +910,12 @@ test("Fond-du-Luth street-block precinct review ties both seats to context only"
  assert.deepEqual(links.map((l:any)=>[l.seat,l.lrlId]),[["house:8A","15636"],["senate:8","15537"]]);
  for(const l of links){assert.match(l.districtLocator,/September 2026.*P-17/);assert.match(l.premisesLocator,/Second Avenue East/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...l.complementaryDistrictSources])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
 });
+
+test("December 4 White Oak context uses official Morse Township map and exact precinct corroboration",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const links=raw.districtContextSourcePlan.municipalityDistrictReview.links.filter((l:any)=>l.venue==="White Oak Casino");
+ assert.deepEqual(links.map((l:any)=>[l.id,l.seat,l.lrlId]),[["D-CASINO-13-H","house:2B","15458"],["D-CASINO-13-S","senate:2","15395"]]);
+ for(const l of links){assert.match(l.premisesLocator,/2024 Township of Morse/);assert.match(l.districtLocator,/Morse Township/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...l.complementaryDistrictSources])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
+ assert.match(links[0].districtLocator,/April 2025.*September 2026/);
+ assert.match(links[1].districtLocator,/September 2026/);
+});

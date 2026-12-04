@@ -3831,7 +3831,8 @@
       "districtContextReferences": [
         "D-CASINO-02-H",
         "D-CASINO-08-H",
-        "D-CASINO-11-H"
+        "D-CASINO-11-H",
+        "D-CASINO-13-H"
       ]
     },
     {
@@ -4194,7 +4195,8 @@
         "D-CASINO-02-S",
         "D-CASINO-08-S",
         "D-CASINO-09-S",
-        "D-CASINO-11-S"
+        "D-CASINO-11-S",
+        "D-CASINO-13-S"
       ]
     },
     {
@@ -68111,13 +68113,69 @@
           "servingEligible": false,
           "canonicalWriteAllowed": false,
           "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-13-H",
+          "venue": "White Oak Casino",
+          "seat": "house:2B",
+          "lrlId": "15458",
+          "municipality": "Morse Township, Itasca County",
+          "premises": "45830 US Highway 2, Deer River, MN 56636",
+          "premisesSource": "https://www.dot.state.mn.us/maps/gdma/data/maps/township/itasca/morse.pdf",
+          "premisesLocator": "MnDOT/FHWA 2024 Township of Morse map, PDF p.1, numbered White Oak Casino locations 7/8 on US 2 south of Deer River municipal boundary; image inspected.",
+          "corroboratingPremisesSource": "https://whiteoakcasino.com/contact-us/",
+          "additionalPremisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "additionalPremisesLocator": "Previously reviewed March 2026 House Research printed p.60 Map 3 identifies White Oak Casino in its 19-site inventory.",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/2B.pdf",
+          "districtLocator": "SOS PDF p.4 includes all Morse Township, Itasca County. Description image reviewed; rendered cover April 2025 conflicts with text metadata September 2026. November 3 2026 MORSE TWP P-1 results, updated November 4, independently corroborate 2B.",
+          "complementaryDistrictSources": [
+            "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=31&ersElectionId=201&selectprecincts=2726825"
+          ],
+          "method": "Official named facility on township road map corroborated by current operator address, whole-township precinct-derived district descriptions and 2026 precinct return.",
+          "qualification": "Street-map identification, not surveyed parcel or computed point-in-polygon. Election results explicitly unofficial; used solely to corroborate district mapping. Context only, no stance or financial relationship.",
+          "observedOn": "2026-12-04",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-13-S",
+          "venue": "White Oak Casino",
+          "seat": "senate:2",
+          "lrlId": "15395",
+          "municipality": "Morse Township, Itasca County",
+          "premises": "45830 US Highway 2, Deer River, MN 56636",
+          "premisesSource": "https://www.dot.state.mn.us/maps/gdma/data/maps/township/itasca/morse.pdf",
+          "premisesLocator": "MnDOT/FHWA 2024 Township of Morse map, PDF p.1, numbered White Oak Casino locations 7/8 on US 2 south of Deer River municipal boundary; image inspected.",
+          "corroboratingPremisesSource": "https://whiteoakcasino.com/contact-us/",
+          "additionalPremisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "additionalPremisesLocator": "Previously reviewed March 2026 House Research printed p.60 Map 3 identifies White Oak Casino in its 19-site inventory.",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/2.pdf",
+          "districtLocator": "SOS September 2026 precinct-derived district description PDF p.3 expressly includes all Morse Township, Itasca County; image reviewed. November 3 2026 MORSE TWP P-1 results independently corroborate Senate 2.",
+          "complementaryDistrictSources": [
+            "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=31&ersElectionId=201&selectprecincts=2726825"
+          ],
+          "method": "Official named facility on township road map corroborated by current operator address, whole-township precinct-derived district descriptions and 2026 precinct return.",
+          "qualification": "Street-map identification, not surveyed parcel or computed point-in-polygon. Election results explicitly unofficial; used solely to corroborate district mapping. Context only, no stance or financial relationship.",
+          "observedOn": "2026-12-04",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
         }
       ],
       "coverage": {
-        "distinctVenues": 14,
+        "distinctVenues": 15,
         "distinctProjectedMembers": 16,
-        "houseDistrictLinks": 11,
-        "senateDistrictLinks": 14,
+        "houseDistrictLinks": 12,
+        "senateDistrictLinks": 15,
         "remainingMembersWithoutVerifiedFacilityLink": 185
       },
       "holds": [
@@ -68289,7 +68347,7 @@
           "modelWeight": 0
         }
       ],
-      "qualification": "Bounded public-source contextual review, not political evidence. 187 members without a reviewed link are not negative findings. Comprehensive site inventory and parcel join remain outstanding; no original retention."
+      "qualification": "Bounded public-source contextual review, not political evidence. 185 members without a reviewed link are not negative findings. Comprehensive site inventory and parcel join remain outstanding; no original retention."
     },
     "tribalCasinoInventory": {
       "date": "2026-03",
@@ -68316,7 +68374,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Twelve candidate casino locations have at least one corroborated district context link, including Fond-du-Luth. Hinckley and Red Lake House remain held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Seven inventory sites still lack a confirmed district link. No original retention or stance inference.",
+      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Thirteen listed casino locations have at least one corroborated district context link, including White Oak. Hinckley and Red Lake House remain held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Six inventory sites still lack a confirmed district link. No original retention or stance inference.",
       "originalRetentionVerified": false
     }
   },
@@ -71438,12 +71496,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 168,
+      "future_retention_review_required": 171,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 205,
+    "total": 208,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -75424,7 +75482,9 @@
           "D-CASINO-11-H",
           "D-CASINO-11-S",
           "D-CASINO-12-H",
-          "D-CASINO-12-S"
+          "D-CASINO-12-S",
+          "D-CASINO-13-H",
+          "D-CASINO-13-S"
         ],
         "types": [
           "district_facility_inventory",
@@ -75580,7 +75640,8 @@
         "references": [
           "D-CASINO-02-H",
           "D-CASINO-08-H",
-          "D-CASINO-11-H"
+          "D-CASINO-11-H",
+          "D-CASINO-13-H"
         ],
         "types": [
           "district_context"
@@ -75608,7 +75669,8 @@
           "D-CASINO-02-S",
           "D-CASINO-08-S",
           "D-CASINO-09-S",
-          "D-CASINO-11-S"
+          "D-CASINO-11-S",
+          "D-CASINO-13-S"
         ],
         "types": [
           "district_context"
@@ -76417,6 +76479,84 @@
         "governmentRefs": [],
         "exclusions": [
           "Dec 4 exact URL source_documents metadata and bounded four preseason receipt media types screened zero on primary read-only rollback; alias/size preflight remains required before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.dot.state.mn.us/maps/gdma/data/maps/township/itasca/morse.pdf",
+        "urls": [
+          "https://www.dot.state.mn.us/maps/gdma/data/maps/township/itasca/morse.pdf"
+        ],
+        "references": [
+          "D-CASINO-13-H",
+          "D-CASINO-13-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL canonical metadata and four bounded preseason receipt media types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://whiteoakcasino.com/contact-us/",
+        "urls": [
+          "https://whiteoakcasino.com/contact-us/"
+        ],
+        "references": [
+          "D-CASINO-13-H",
+          "D-CASINO-13-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL canonical metadata and four bounded preseason receipt media types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=31&ersElectionId=201&selectprecincts=2726825",
+        "urls": [
+          "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=31&ersElectionId=201&selectprecincts=2726825"
+        ],
+        "references": [
+          "D-CASINO-13-H",
+          "D-CASINO-13-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL canonical metadata and four bounded preseason receipt media types returned zero; aliases and size require preflight before guarded acquisition."
         ],
         "preflight": {
           "metadataRows": 0,
