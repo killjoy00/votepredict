@@ -309,6 +309,7 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Shooting Star Casino Hotel, Mahnomen", "senate:2", "15395"],
     ["Prairie’s Edge Casino Resort", "house:15A", "15664"],
     ["Prairie’s Edge Casino Resort", "senate:15", "15688"],
+    ["Grand Casino Hinckley", "house:11B", "15534"],
     ["Grand Casino Hinckley", "senate:11", "15445"],
     ["Seven Clans Warroad Casino", "house:1A", "15538"],
     ["Seven Clans Warroad Casino", "senate:1", "15485"],
@@ -811,19 +812,19 @@ test("Prairie’s Edge district context uses physical premises and dated whole-c
 });
 
 
-test("Hinckley facility context preserves the current House geometry hold",()=>{
+test("Hinckley House municipal evidence resolves the map-edition hold without claiming parcel proof",()=>{
  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
  const v=raw.districtContextSourcePlan.municipalityDistrictReview;
  const links=v.links.filter((l:any)=>l.venue==="Grand Casino Hinckley");
- assert.equal(links.length,1);
- const l=links[0];
- assert.equal(l.seat,"senate:11");assert.equal(l.lrlId,"15445");
- assert.match(l.districtLocator,/September 2026.*all Pine County/);
- assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);
- assert.ok(v.holds.some((h:any)=>h.venue===l.venue&&h.chamber==="house"&&h.candidateDistricts.includes("11B")));
+ assert.deepEqual(links.map((l:any)=>[l.seat,l.lrlId]),[["house:11B","15534"],["senate:11","15445"]]);
+ const [h,s]=links;
+ assert.match(h.premisesLocator,/Hinckley municipal/);assert.match(h.districtLocator,/HINCKLEY single municipal precinct/);
+ assert.match(h.qualification,/not a surveyed parcel/);assert.match(s.districtLocator,/September 2026.*all Pine County/);
+ assert.ok(!v.holds.some((x:any)=>x.venue===h.venue&&x.chamber==="house"));
+ assert.ok(v.resolvedHolds.some((x:any)=>x.resolvedContextReference===h.id));
+ for(const l of links){assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);
  assert.ok(raw.members.find((m:any)=>m.lrlId===l.lrlId).districtContextReferences.includes(l.id));
- assert.ok(!raw.members.find((m:any)=>m.lrlId==="15534").districtContextReferences?.includes(l.id));
- for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.districtSource])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
+ for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.districtSource,...(l.additionalPremisesSource?[l.additionalPremisesSource]:[]),...(l.complementaryDistrictSources??[])])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
 });
 
 

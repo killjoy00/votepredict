@@ -12242,7 +12242,10 @@
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "Historical proposal-specific review only; no present position inferred. Original retention and admission pending; bounded search is not negative evidence.",
         "notes": "Search returned charitable bill sponsorship leads but no attributed statement; no inference from authorship."
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-04-H"
+      ]
     },
     {
       "lrlId": "15445",
@@ -67431,6 +67434,26 @@
       {
         "url": "https://www.casscountymn.gov/DocumentCenter/View/3345/2026-Commissioner-Districts?bidId=",
         "description": "February 3 2026 Cass County congressional/legislative/commissioner boundary map explicitly puts Shingobee Township in House 2B/Senate 2; image reviewed."
+      },
+      {
+        "url": "https://www.dot.state.mn.us/tribaltraining/mille-lacs.html",
+        "description": "Dec 4 Hinckley contextual facility/municipal precinct crosswalk; exact URL archive preflight zero; no original retained."
+      },
+      {
+        "url": "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=58&ersElectionId=201&selectprecincts=2727823",
+        "description": "Dec 4 Hinckley contextual facility/municipal precinct crosswalk; exact URL archive preflight zero; no original retained."
+      },
+      {
+        "url": "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=58&ersElectionId=201&selectprecincts=2727806",
+        "description": "Dec 4 Hinckley contextual facility/municipal precinct crosswalk; exact URL archive preflight zero; no original retained."
+      },
+      {
+        "url": "https://www2.census.gov/geo/pvs/bas/bas24maps/st27_mn/incplace/p2729294_hinckley/BAS24P12700029294.pdf",
+        "description": "Dec 4 Hinckley contextual facility/municipal precinct crosswalk; exact URL archive preflight zero; no original retained."
+      },
+      {
+        "url": "https://downloads.regulations.gov/EPA-R05-OAR-2021-0372-0002/content.pdf",
+        "description": "Dec 4 Hinckley contextual facility/municipal precinct crosswalk; exact URL archive preflight zero; no original retained."
       }
     ],
     "method": "Obtain authoritative current public facility and licensed-site extracts with dated addresses, use official 2022-plan House/Senate boundary geometries applicable to roster, spatially join once, inspect boundary and address exceptions, retain original files and joins in shared context archive. No inference from proximity, donation, tribal affiliation or venue to vote direction. Do not scrape LCC API in bulk.",
@@ -67701,6 +67724,34 @@
           "lrlId": "15688",
           "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/15.pdf",
           "districtLocator": "PDF p.2, September 2026 SOS district description explicitly includes all Yellow Medicine County; page image reviewed."
+        },
+        {
+          "id": "D-CASINO-04-H",
+          "venue": "Grand Casino Hinckley",
+          "seat": "house:11B",
+          "lrlId": "15534",
+          "municipality": "Hinckley, Pine County",
+          "premises": "777 Lady Luck Drive, Hinckley, MN 55037",
+          "premisesSource": "https://www.dot.state.mn.us/tribaltraining/mille-lacs.html",
+          "premisesLocator": "MnDOT Tribal-State Relations Training, Mille Lacs Band of Ojibwe, Communities: explicitly lists Grand Casino Hinckley under Hinckley municipal (publisher spelling Hinckely); accessed Dec 4, 2026. Not merely a postal address.",
+          "corroboratingPremisesSource": "https://downloads.regulations.gov/EPA-R05-OAR-2021-0372-0002/content.pdf",
+          "additionalPremisesSource": "https://www2.census.gov/geo/pvs/bas/bas24maps/st27_mn/incplace/p2729294_hinckley/BAS24P12700029294.pdf",
+          "additionalPremisesLocator": "EPA 2021 Title V renewal statement of basis, p.1, same street address and location south of Highway 48 and east of I-35 (publisher text reviewed, page-image unavailable). Census governmental unit reference map (2023), p.1 image reviewed, shows municipal boundary and Lady Luck Drive/casino-area trust lands; no parcel centroid asserted.",
+          "districtSource": "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=58&ersElectionId=201&selectprecincts=2727823",
+          "districtLocator": "SOS Nov 3 2026 HINCKLEY single municipal precinct election return, updated Nov 13, lists House District 11B and Senate District 11; BARRY TWP adjacent precinct independently returns the same districts (Nov 5 update). Unofficial-results label retained.",
+          "complementaryDistrictSources": [
+            "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=58&ersElectionId=201&selectprecincts=2727806"
+          ],
+          "method": "State agency expressly identifies municipal facility; federal premises and municipal boundary map corroboration; current official precinct return establishes municipal legislative districts.",
+          "qualification": "Contextual municipal-to-district association, not a surveyed parcel or computed point-in-polygon. Prior House map edition hold resolved for this association by independent municipality-specific evidence, not by treating inconsistent map editions as current. No stance or financial inference. Full parcel join remains outstanding.",
+          "observedOn": "2026-12-04",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
         },
         {
           "id": "D-CASINO-04-S",
@@ -68173,10 +68224,10 @@
       ],
       "coverage": {
         "distinctVenues": 15,
-        "distinctProjectedMembers": 16,
-        "houseDistrictLinks": 12,
+        "distinctProjectedMembers": 17,
+        "houseDistrictLinks": 13,
         "senateDistrictLinks": 15,
-        "remainingMembersWithoutVerifiedFacilityLink": 185
+        "remainingMembersWithoutVerifiedFacilityLink": 184
       },
       "holds": [
         {
@@ -68187,15 +68238,6 @@
             "54B"
           ],
           "reason": "Municipality spans both districts; 2025 LCC 54A map screenshot unavailable; no verified site precinct or geometry. Do not assign either House seat until precise precinct/parcel or polygon verification."
-        },
-        {
-          "venue": "Grand Casino Hinckley",
-          "chamber": "house",
-          "candidateDistricts": [
-            "11B"
-          ],
-          "reason": "SOS 11B retrieved map dated April 2025; LCC January 2026 PDF text retrieved but page screenshot unavailable; September 2026 statewide map text and rendered May 2024 map disagree. Do not assign until current exact site precinct or geometry confirmed.",
-          "sourceUrl": "https://gis.lcc.mn.gov/pdf/leg2022/house/11B.pdf"
         },
         {
           "venue": "Seven Clans Red Lake Casino and Bingo",
@@ -68399,7 +68441,21 @@
           "modelWeight": 0
         }
       ],
-      "qualification": "Bounded public-source contextual review, not political evidence. 185 members without a reviewed link are not negative findings. Comprehensive site inventory and parcel join remain outstanding; no original retention."
+      "qualification": "Bounded public-source contextual review, not political evidence. 184 members without a reviewed link are not negative findings. Comprehensive site inventory and parcel join remain outstanding; no original retention.",
+      "resolvedHolds": [
+        {
+          "venue": "Grand Casino Hinckley",
+          "chamber": "house",
+          "candidateDistricts": [
+            "11B"
+          ],
+          "reason": "SOS 11B retrieved map dated April 2025; LCC January 2026 PDF text retrieved but page screenshot unavailable; September 2026 statewide map text and rendered May 2024 map disagree. Do not assign until current exact site precinct or geometry confirmed.",
+          "sourceUrl": "https://gis.lcc.mn.gov/pdf/leg2022/house/11B.pdf",
+          "resolvedOn": "2026-12-04",
+          "resolution": "Municipal-level association established by independent state agency explicit municipal listing and current official precinct return; not parcel verification.",
+          "resolvedContextReference": "D-CASINO-04-H"
+        }
+      ]
     },
     "tribalCasinoInventory": {
       "date": "2026-03",
@@ -68426,7 +68482,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Thirteen listed casino locations have at least one corroborated district context link, including White Oak. Hinckley and Red Lake House remain held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Six inventory sites still lack a confirmed district link. No original retention or stance inference. Fortune Bay now also has explicit two-chamber candidate holds; exact official site geometry not certified.",
+      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Thirteen listed casino locations have at least one corroborated district context link, including White Oak. Hinckley House municipal association resolved Dec 4; Red Lake House remains held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Six inventory sites still lack a confirmed district link. No original retention or stance inference. Fortune Bay now also has explicit two-chamber candidate holds; exact official site geometry not certified.",
       "originalRetentionVerified": false
     }
   },
@@ -71548,12 +71604,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 171,
+      "future_retention_review_required": 176,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 208,
+    "total": 213,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -76600,6 +76656,131 @@
         "references": [
           "D-CASINO-13-H",
           "D-CASINO-13-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL canonical metadata and four bounded preseason receipt media types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.dot.state.mn.us/tribaltraining/mille-lacs.html",
+        "urls": [
+          "https://www.dot.state.mn.us/tribaltraining/mille-lacs.html"
+        ],
+        "references": [
+          "D-CASINO-04-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL canonical metadata and four bounded preseason receipt media types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=58&ersElectionId=201&selectprecincts=2727823",
+        "urls": [
+          "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=58&ersElectionId=201&selectprecincts=2727823"
+        ],
+        "references": [
+          "D-CASINO-04-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL canonical metadata and four bounded preseason receipt media types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=58&ersElectionId=201&selectprecincts=2727806",
+        "urls": [
+          "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=58&ersElectionId=201&selectprecincts=2727806"
+        ],
+        "references": [
+          "D-CASINO-04-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL canonical metadata and four bounded preseason receipt media types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www2.census.gov/geo/pvs/bas/bas24maps/st27_mn/incplace/p2729294_hinckley/BAS24P12700029294.pdf",
+        "urls": [
+          "https://www2.census.gov/geo/pvs/bas/bas24maps/st27_mn/incplace/p2729294_hinckley/BAS24P12700029294.pdf"
+        ],
+        "references": [
+          "D-CASINO-04-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 primary repeatable-read read-only exact URL canonical metadata and four bounded preseason receipt media types returned zero; aliases and size require preflight before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://downloads.regulations.gov/EPA-R05-OAR-2021-0372-0002/content.pdf",
+        "urls": [
+          "https://downloads.regulations.gov/EPA-R05-OAR-2021-0372-0002/content.pdf"
+        ],
+        "references": [
+          "D-CASINO-04-H"
         ],
         "types": [
           "district_context"
