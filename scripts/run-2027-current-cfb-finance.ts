@@ -30,7 +30,7 @@ async function bounded(url:string,limit:number,init:RequestInit={}){
   };
   let final=url,r=await send(url);
   if([301,302,303,307,308].includes(r.status)){
-    const location=r.headers.get('location');await r.body?.cancel();
+    const location=r.headers.get('location');await r.body?.cancel().catch(()=>{});
     if(!location)throw Error('finance_redirect_missing_location');
     const next=new URL(location,url);
     // The public legacy app has an official same-origin canonical route.
@@ -41,12 +41,14 @@ async function bounded(url:string,limit:number,init:RequestInit={}){
       throw Error('finance_redirect_scope_hold');
     final=next.toString();r=await send(final);
   }
-  if(r.status!==200){await r.body?.cancel();throw Error('finance_http_'+r.status);}
-  if(r.url!==final){await r.body?.cancel();throw Error('finance_source_url_mismatch');}
+  if(r.status!==200){await r.body?.cancel().catch(()=>{});throw Error('finance_http_'+r.status);}
+  if(r.url!==final){await r.body?.cancel().catch(()=>{});throw Error('finance_source_url_mismatch');}
   const max=Math.min(limit,FINANCE_LIMITS.maxBytes-bytes);
-  if(!r.body||Number(r.headers.get('content-length')??0)>max){await r.body?.cancel();throw Error('finance_source_size_limit');}
+  if(!r.body||Number(r.headers.get('content-length')??0)>max){await r.body?.cancel().catch(()=>{});throw Error('finance_source_size_limit');}
   const chunks:Uint8Array[]=[];let size=0;const reader=r.body.getReader();
-  try{for(;;){const p=await reader.read();if(p.done)break;size+=p.value.byteLength;bytes+=p.value.byteLength;if(size>max){await reader.cancel();throw Error('finance_source_size_limit');}chunks.push(p.value);}}finally{reader.releaseLock();}
+  try{for(;;){const p=await reader.read();if(p.done)break;size+=p.value.byteLength;bytes+=p.value.byteLength;if(size>max){await reader.cancel().catch(()=>{});throw Error('finance_source_size_limit');}chunks.push(p.value);}}
+  catch(e){if(e instanceof Error&&e.message==='finance_source_size_limit')throw e;throw Error(/abort|timeout/i.test(e instanceof Error?e.message:'')?'finance_source_timeout':'finance_source_transport');}
+  finally{reader.releaseLock();}
   const raw=Buffer.concat(chunks);const observedAt=new Date().toISOString();
   return {raw,receipt:{url,finalUrl:final,observedAt,bodySha256:hash(raw),bodyBytes:raw.length},headers:r.headers};
 }
@@ -65,8 +67,8 @@ async function readHistory(client:PoolClient,today:string){
   return financeCollectionHistory(members,reviews.map(r=>({...decode(r),sourceVerified:r.source_verified})),events.map(decode),today);
 }
 // A later acquisition must never overtake an incomplete prior V2 recovery.
- // Hashes and PDF identity have already been checked by readHistory; require
- // the exact V2 review and lineage and all financial summary proof flags here.
+// Hashes and PDF identity have already been checked by readHistory; require
+// the exact V2 review and lineage and all financial summary proof flags here.
 async function assertPriorFinanceRecoveries(client:PoolClient,expected:number){
   const rows=(await client.query<{review_sha:string;review:any;validation_sha:string|null;validation:any;validation_verified:boolean;lineage_type:string|null;lineage:any;lineage_verified:boolean}>(`
     WITH r AS (SELECT sha256,convert_from(body,'UTF8')::jsonb j FROM evidence_content_blobs WHERE media_type=$1 LIMIT 202),
