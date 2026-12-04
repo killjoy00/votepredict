@@ -95,3 +95,11 @@ test('isolated keyless capture loop visits only the 29 approved URLs and records
  assert.deepEqual(result.failures,[{sourceUrl:targets[0].url,state:'GAMBLING_ORIGINAL_HTTP_OR_URL'},{sourceUrl:targets[1].url,state:'SOURCE_UNAVAILABLE_OR_UNVERIFIED'}]);
  await assert.rejects(collectGamblingOriginalBatch(targets.slice(1),budget,()=>'',mock),/COLLECTION_SCOPE/);
 });
+
+test('isolated gambling runner preserves the policy closeout duplicate and exact-main checks inside the locked transaction',()=>{
+ const runner=readFileSync('scripts/run-2027-preseason-existing-neon-archive.ts','utf8');
+ assert.match(runner,/import \{[^\n]*assertPolicyCloseoutUnretained[^\n]*\} from '\.\.\/src\/operations\/2027-preseason-original-inventory\.js'/);
+ const lockedPolicy=runner.slice(runner.indexOf('const prior=new Set(inventory.map(r=>r.url));'));
+ assert.match(lockedPolicy,/if\(batch==='policy-closeout-1'\)\{\s*assertPolicyCloseoutUnretained\(targets,prior\);\s*await assert(?:CurrentArchiveMain|ExactMain)\(\);\s*\}/);
+ assert.ok(lockedPolicy.indexOf('assertPolicyCloseoutUnretained(targets,prior);')<lockedPolicy.indexOf('await storeBlob(client,'));
+});
