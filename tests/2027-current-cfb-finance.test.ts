@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {financeReturningDiagnosticVerified,matchFinanceRosterWithReturningReview,verifyReviewedReturningReference,verifyReviewedReturningReportHeader,FINANCE_RETURNING_REVIEW_SHA,FINANCE_RETURNING_GAP_EVENT_SHA,FINANCE_RETURNING_GAP_RUN,type ReturningFinanceAliasProof,type FinanceMember,type FinanceRegistration} from '../src/evidence/2027-current-cfb-finance.js';
 import returningReview from '../docs/evaluation/source-proof/2027-cfb-returning-registration-review-20261202.json';
 import {financeRoster,parseFinanceRegistry,matchFinanceRoster,financeIdentityGapDiagnostics,financeAliasDiagnosticVerified,matchFinanceRosterWithReviewedAliases,verifyReviewedAliasReportHeader,FINANCE_ALIAS_EVENT_SHA,currentFinanceReference,selectCurrentFinanceReference,reviewFinanceSummary,selectFinancePilot,financeCollectionHistory,FINANCE_ROSTER_SHA,FINANCE_HEADER_RETRY_EVENT_SHA,FINANCE_HEADER_RETRY_RUN,FINANCE_HEADER_RETRY_IDS,financeHeaderRetryTarget,financeHeaderRetryReference,financeHeaderRetryOriginal,financeHeaderRetryReceipt} from '../src/evidence/2027-current-cfb-finance.js';
+import {financeBatchLimits,FINANCE_RETURNING_POLICY,FINANCE_RETURNING_LIMITS,financeSourceMustStop} from '../src/evidence/2027-current-cfb-finance.js';
 const ref={filingYear:2026,reportName:'2026 Pre-General Report',year:'26',type:'pcc',period:'PG',se:'0',registrationNumber:'12345',amendment:0};
 test('registry requires exact projected full/election name, office and seat; ambiguity is held',()=>{
   const cols=['RegisteredEntityID','CandidateFullName','OfficeSoughtFullName','District','RegistrationDate','TerminationDate'];
@@ -249,4 +250,34 @@ test('38 returning reviews are manifest and prior-gap-event bound, exact, and pr
  const selected=selectFinancePilot([...got.matches,...ordinary]);
  assert.deepEqual(selected.map(x=>x.member.lrlId),ordinary.map(x=>x.member.lrlId));
  assert.equal(selectFinancePilot([...got.matches,...ordinary],new Set(ordinary.slice(0,4).map(x=>x.member.lrlId))).filter(x=>x.identityReview?.kind==='reviewed_returning_registry_alias').length,4);
+});
+
+
+test('owner-approved returning-only expansion preserves historical caps and permits exactly three same-day batches',()=>{
+ const members=Array.from({length:80},(_,i)=>({lrlId:String(i+1),seat:'house:'+String(Math.floor(i/2)+1)+(i%2?'B':'A'),cohort:'returning' as const}));
+ const common={session:'2027-2028',servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
+ const event=(run:number,start:number,count:number,policy:unknown=FINANCE_RETURNING_POLICY,date='2026-12-04')=>({
+   sha:run.toString(16).padStart(64,'0'),value:{...common,schemaVersion:'2027-preseason-finance-collection-v1',state:'committed',day:date,runId:run+':1',
+   inventory:{rosterSha256:FINANCE_ROSTER_SHA,referenceGaps:[],...(policy===null?{}:{limitPolicy:policy})},
+   summary:{mode:'--archive',canonicalWrites:0,modelChanges:0,selected:{incoming:0,returning:count},verifiedReports:0,failures:count},
+   failures:members.slice(start,start+count).map(m=>({...m,registrationNumber:'12345',reason:'fixture_hold'}))}});
+ const first=event(101,0,24),second=event(102,24,24),third=event(103,48,24),fourth=event(104,72,1);
+ const h=financeCollectionHistory(members,[],[third,first,second],'2026-12-04');
+ assert.equal(h.dayCounts.get('2026-12-04'),3);assert.equal(h.attempted.size,72);
+ assert.throws(()=>financeCollectionHistory(members,[],[first,second,third,fourth],'2026-12-04'),/finance_history_event/);
+ assert.throws(()=>financeCollectionHistory(members,[],[event(101,0,25)],'2026-12-04'),/finance_history_event_counts/);
+ assert.throws(()=>financeCollectionHistory(members,[],[event(101,0,24,null)],'2026-12-04'),/finance_history_event_counts/);
+ assert.throws(()=>financeCollectionHistory(members,[],[event(101,0,1,FINANCE_RETURNING_POLICY,'2026-12-03')],'2026-12-04'),/finance_history_limit_policy/);
+ assert.throws(()=>financeCollectionHistory(members,[],[event(101,0,1,'unknown')],'2026-12-04'),/finance_history_limit_policy/);
+ const legacy=event(100,0,12,null);
+ assert.equal(financeCollectionHistory(members,[],[legacy,event(101,12,24),event(102,36,24)],'2026-12-04').dayCounts.get('2026-12-04'),3);
+ assert.throws(()=>financeCollectionHistory(members,[],[legacy,event(101,12,12,null)],'2026-12-04'),/finance_history_event/);
+ assert.throws(()=>financeCollectionHistory(members,[],[first,event(102,0,1)],'2026-12-04'),/finance_history_duplicate_attempt/);
+ assert.equal(financeBatchLimits(undefined,'2026-12-03').returning,12);
+ assert.equal(financeBatchLimits(FINANCE_RETURNING_POLICY,'2026-12-04').batchesPerDay,3);
+ const candidates=[...members.map(member=>({member:{...member,name:'Example',electionName:'Example'}})),{member:{lrlId:'900',seat:'senate:1',name:'Incoming',electionName:'Incoming',cohort:'incoming' as const}}];
+ assert.equal(selectFinancePilot(candidates,new Set(),FINANCE_RETURNING_LIMITS).length,24);
+ assert.ok(selectFinancePilot(candidates,new Set(),FINANCE_RETURNING_LIMITS).every(x=>x.member.cohort==='returning'));
+ for(const reason of ['finance_http_429','finance_http_503','finance_http_403','finance_source_timeout','finance_source_transport','finance_budget_exhausted'])assert.equal(financeSourceMustStop(reason),true);
+ assert.equal(financeSourceMustStop('finance_reviewed_returning_reference_changed'),false);
 });
