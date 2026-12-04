@@ -323,6 +323,8 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Jackpot Junction Casino Hotel", "senate:15", "15688"],
     ["Northern Lights Casino", "house:2B", "15458"],
     ["Northern Lights Casino", "senate:2", "15395"],
+    ["Fond-du-Luth Casino", "house:8A", "15636"],
+    ["Fond-du-Luth Casino", "senate:8", "15537"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -899,4 +901,12 @@ test("December 3 finance reuse and Northern Lights district evidence are context
  for(const l of links){assert.match(l.additionalPremisesLocator,/resolution 38-22/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...l.complementaryDistrictSources])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
  assert.match(links[0].districtLocator,/April 2025/);assert.match(links[0].districtLocator,/February 3 2026/);
  for(const venue of ["Cedar Lakes Casino & Hotel","Grand Casino Mille Lacs"]){assert.equal(ctx.holds.filter((h:any)=>h.venue===venue).length,2);assert.ok(!ctx.links.some((l:any)=>l.venue===venue));}
+});
+
+
+test("Fond-du-Luth street-block precinct review ties both seats to context only",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const links=raw.districtContextSourcePlan.municipalityDistrictReview.links.filter((l:any)=>l.venue==="Fond-du-Luth Casino");
+ assert.deepEqual(links.map((l:any)=>[l.seat,l.lrlId]),[["house:8A","15636"],["senate:8","15537"]]);
+ for(const l of links){assert.match(l.districtLocator,/September 2026.*P-17/);assert.match(l.premisesLocator,/Second Avenue East/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...l.complementaryDistrictSources])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
 });

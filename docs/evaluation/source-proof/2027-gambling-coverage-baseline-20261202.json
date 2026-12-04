@@ -8960,7 +8960,10 @@
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
         "notes": "Exact-name search returned HF1842 authorship (already A02), no new attributable statement."
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-12-H"
+      ]
     },
     {
       "lrlId": "15595",
@@ -9651,7 +9654,10 @@
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search.",
         "notes": "Exact-name sports betting, gambling and lottery searches yielded unrelated legislative records; no attributable gambling statement found."
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-12-S"
+      ]
     },
     {
       "lrlId": "15428",
@@ -68047,14 +68053,72 @@
           "complementaryDistrictSources": [
             "https://www.casscountymn.gov/DocumentCenter/View/3345/2026-Commissioner-Districts?bidId="
           ]
+        },
+        {
+          "id": "D-CASINO-12-H",
+          "venue": "Fond-du-Luth Casino",
+          "seat": "house:8A",
+          "lrlId": "15636",
+          "municipality": "Duluth P-17, St. Louis County",
+          "premises": "129 East Superior Street, Duluth, MN 55802",
+          "premisesSource": "https://duluthmn.gov/media/5697/commercial-historic-district-comprehsive-information.pdf",
+          "premisesLocator": "National Register of Historic Places continuation sheet, section 7 p.23 (PDF p.54), entry 36, identifies 125–131 East Superior Street at Second Avenue East; image reviewed.",
+          "corroboratingPremisesSource": "https://www.fondduluthcasino.com/contactus.html",
+          "additionalPremisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "additionalPremisesLocator": "March 2026 House Research 19-site inventory, previously reviewed printed p.60 map 3; distinct from Black Bear.",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/8A.pdf",
+          "districtLocator": "September 2026 SOS cover and p.2 district description expressly list Duluth P-17; both page images reviewed. November 3, 2026 precinct election results, updated November 13, corroborate House 8A and Senate 8.",
+          "complementaryDistrictSources": [
+            "https://duluthmn.gov/media/13658/precinct17.pdf",
+            "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=69&ersElectionId=201&selectprecincts=2728320"
+          ],
+          "method": "Exact historic building corner and current operator address, visually located on official city P-17 street-level map in the block between First and Second Avenue East north of East Superior Street, then joined to SOS precinct-derived legislative descriptions and 2026 precinct results.",
+          "qualification": "Street-block map review, not a surveyed parcel or computed point-in-polygon. Election results page labels results unofficial; used only to corroborate precinct-to-district assignment. No political position or financial relationship inferred.",
+          "observedOn": "2026-12-04",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-12-S",
+          "venue": "Fond-du-Luth Casino",
+          "seat": "senate:8",
+          "lrlId": "15537",
+          "municipality": "Duluth P-17, St. Louis County",
+          "premises": "129 East Superior Street, Duluth, MN 55802",
+          "premisesSource": "https://duluthmn.gov/media/5697/commercial-historic-district-comprehsive-information.pdf",
+          "premisesLocator": "National Register of Historic Places continuation sheet, section 7 p.23 (PDF p.54), entry 36, identifies 125–131 East Superior Street at Second Avenue East; image reviewed.",
+          "corroboratingPremisesSource": "https://www.fondduluthcasino.com/contactus.html",
+          "additionalPremisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "additionalPremisesLocator": "March 2026 House Research 19-site inventory, previously reviewed printed p.60 map 3; distinct from Black Bear.",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/8.pdf",
+          "districtLocator": "September 2026 SOS cover and p.2 district description expressly list Duluth P-17; both page images reviewed. November 3, 2026 precinct election results, updated November 13, corroborate House 8A and Senate 8.",
+          "complementaryDistrictSources": [
+            "https://duluthmn.gov/media/13658/precinct17.pdf",
+            "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=69&ersElectionId=201&selectprecincts=2728320"
+          ],
+          "method": "Exact historic building corner and current operator address, visually located on official city P-17 street-level map in the block between First and Second Avenue East north of East Superior Street, then joined to SOS precinct-derived legislative descriptions and 2026 precinct results.",
+          "qualification": "Street-block map review, not a surveyed parcel or computed point-in-polygon. Election results page labels results unofficial; used only to corroborate precinct-to-district assignment. No political position or financial relationship inferred.",
+          "observedOn": "2026-12-04",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
         }
       ],
       "coverage": {
-        "distinctVenues": 13,
-        "distinctProjectedMembers": 14,
-        "houseDistrictLinks": 10,
-        "senateDistrictLinks": 13,
-        "remainingMembersWithoutVerifiedFacilityLink": 187
+        "distinctVenues": 14,
+        "distinctProjectedMembers": 16,
+        "houseDistrictLinks": 11,
+        "senateDistrictLinks": 14,
+        "remainingMembersWithoutVerifiedFacilityLink": 185
       },
       "holds": [
         {
@@ -68252,7 +68316,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Eleven candidate casino locations have at least one corroborated district context link, including Northern Lights. Hinckley and Red Lake House remain held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Eight inventory sites still lack a confirmed district link. No original retention or stance inference.",
+      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Twelve candidate casino locations have at least one corroborated district context link, including Fond-du-Luth. Hinckley and Red Lake House remain held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Seven inventory sites still lack a confirmed district link. No original retention or stance inference.",
       "originalRetentionVerified": false
     }
   },
@@ -71374,12 +71438,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 162,
+      "future_retention_review_required": 168,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 199,
+    "total": 205,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -75358,7 +75422,9 @@
           "D-CASINO-10-H",
           "D-CASINO-10-S",
           "D-CASINO-11-H",
-          "D-CASINO-11-S"
+          "D-CASINO-11-S",
+          "D-CASINO-12-H",
+          "D-CASINO-12-S"
         ],
         "types": [
           "district_facility_inventory",
@@ -76197,6 +76263,160 @@
         "governmentRefs": [],
         "exclusions": [
           "Dec 3 exact URL primary repeatable-read read-only metadata and bounded four preseason receipt media types zero. Context only; recheck aliases and source size before acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://duluthmn.gov/media/5697/commercial-historic-district-comprehsive-information.pdf",
+        "urls": [
+          "https://duluthmn.gov/media/5697/commercial-historic-district-comprehsive-information.pdf"
+        ],
+        "references": [
+          "D-CASINO-12-H",
+          "D-CASINO-12-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 exact URL source_documents metadata and bounded four preseason receipt media types screened zero on primary read-only rollback; alias/size preflight remains required before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.fondduluthcasino.com/contactus.html",
+        "urls": [
+          "https://www.fondduluthcasino.com/contactus.html"
+        ],
+        "references": [
+          "D-CASINO-12-H",
+          "D-CASINO-12-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 exact URL source_documents metadata and bounded four preseason receipt media types screened zero on primary read-only rollback; alias/size preflight remains required before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/legislative/8A.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/legislative/8A.pdf"
+        ],
+        "references": [
+          "D-CASINO-12-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 exact URL source_documents metadata and bounded four preseason receipt media types screened zero on primary read-only rollback; alias/size preflight remains required before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://duluthmn.gov/media/13658/precinct17.pdf",
+        "urls": [
+          "https://duluthmn.gov/media/13658/precinct17.pdf"
+        ],
+        "references": [
+          "D-CASINO-12-H",
+          "D-CASINO-12-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 exact URL source_documents metadata and bounded four preseason receipt media types screened zero on primary read-only rollback; alias/size preflight remains required before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=69&ersElectionId=201&selectprecincts=2728320",
+        "urls": [
+          "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=69&ersElectionId=201&selectprecincts=2728320"
+        ],
+        "references": [
+          "D-CASINO-12-H",
+          "D-CASINO-12-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 exact URL source_documents metadata and bounded four preseason receipt media types screened zero on primary read-only rollback; alias/size preflight remains required before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/senate/8.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/senate/8.pdf"
+        ],
+        "references": [
+          "D-CASINO-12-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 4 exact URL source_documents metadata and bounded four preseason receipt media types screened zero on primary read-only rollback; alias/size preflight remains required before guarded acquisition."
         ],
         "preflight": {
           "metadataRows": 0,
