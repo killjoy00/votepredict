@@ -325,6 +325,8 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Northern Lights Casino", "senate:2", "15395"],
     ["Fond-du-Luth Casino", "house:8A", "15636"],
     ["Fond-du-Luth Casino", "senate:8", "15537"],
+    ["White Oak Casino", "house:2B", "15458"],
+    ["White Oak Casino", "senate:2", "15395"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -918,4 +920,14 @@ test("December 4 White Oak context uses official Morse Township map and exact pr
  for(const l of links){assert.match(l.premisesLocator,/2024 Township of Morse/);assert.match(l.districtLocator,/Morse Township/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...l.complementaryDistrictSources])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
  assert.match(links[0].districtLocator,/April 2025.*September 2026/);
  assert.match(links[1].districtLocator,/September 2026/);
+});
+
+
+test("Fortune Bay candidate facility links remain held pending authoritative site geometry",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const ctx=raw.districtContextSourcePlan.municipalityDistrictReview;
+ const held=ctx.holds.filter((h:any)=>h.venue==="Fortune Bay Resort Casino");
+ assert.deepEqual(held.map((h:any)=>[h.chamber,h.candidateDistricts[0],h.candidateLrlId]),[["house","3A","15623"],["senate","3","15577"]]);
+ assert.ok(!ctx.links.some((l:any)=>l.venue==="Fortune Bay Resort Casino"));
+ for(const h of held){assert.match(h.reason,/not necessarily civil township/);assert.match(h.reason,/April 2025/);assert.equal(h.positionInferenceAllowed,false);assert.equal(h.originalRetentionVerified,false);assert.equal(h.productionAdmissionVerified,false);assert.equal(h.modelWeight,0);}
 });

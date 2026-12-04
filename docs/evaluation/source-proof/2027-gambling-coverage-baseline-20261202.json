@@ -68345,6 +68345,58 @@
           "originalRetentionVerified": false,
           "productionAdmissionVerified": false,
           "modelWeight": 0
+        },
+        {
+          "venue": "Fortune Bay Resort Casino",
+          "chamber": "house",
+          "candidateDistricts": [
+            "3A"
+          ],
+          "candidateLrlId": "15623",
+          "reason": "Operator confirms 1430 Bois Forte Rd, Tower; 2026 House Research inventory identifies the venue. Tribal 2010 comprehensive plan p.4 locates it on the Lake Vermilion reservation; 2021 county wildfire plan PDF p.79 lists it in Greenwood VFD service area, not necessarily civil township. Ely chamber directory explicitly labels Greenwood Township at exact street address, but this is secondary corroboration. SOS House 3A September 2026 and Senate 3 precinct-derived descriptions PDF p.3 list all Greenwood Township; images reviewed (Senate rendered cover April 2025 despite September 2026 extracted metadata). Nov 3 2026 Greenwood precinct results, updated Nov 24, corroborate both seats; unofficial label retained. County and tribal plan image endpoints and MnDOT township map retrieval unavailable. Do not promote until authoritative site-to-precinct or parcel corroboration; no inference from postal address, VFD coverage or neighboring jurisdiction. No original retention established.",
+          "sourceUrl": "https://www.fortunebay.com/index.php/contact",
+          "reviewedSources": [
+            "https://www.fortunebay.com/index.php/contact",
+            "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+            "https://www.stlouiscountymn.gov/Portals/0/Library/SLC%20CWPP%202021.pdf?ver=SfG4HZSM8_Z02nAdyK6usQ%3D%3D",
+            "https://boisforte.com/wp-content/uploads/2020/09/BF_Comprehensive_Plan-2010.pdf",
+            "https://ely.org/directory/fortune-bay-resort/",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/3A.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/3.pdf",
+            "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=69&ersElectionId=201&selectprecincts=2728358",
+            "https://www.dot.minnesota.gov/maps/gdma/data/maps/township/saintlouis/greenwood.pdf"
+          ],
+          "observedOn": "2026-12-04",
+          "positionInferenceAllowed": false,
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "modelWeight": 0
+        },
+        {
+          "venue": "Fortune Bay Resort Casino",
+          "chamber": "senate",
+          "candidateDistricts": [
+            "3"
+          ],
+          "candidateLrlId": "15577",
+          "reason": "Operator confirms 1430 Bois Forte Rd, Tower; 2026 House Research inventory identifies the venue. Tribal 2010 comprehensive plan p.4 locates it on the Lake Vermilion reservation; 2021 county wildfire plan PDF p.79 lists it in Greenwood VFD service area, not necessarily civil township. Ely chamber directory explicitly labels Greenwood Township at exact street address, but this is secondary corroboration. SOS House 3A September 2026 and Senate 3 precinct-derived descriptions PDF p.3 list all Greenwood Township; images reviewed (Senate rendered cover April 2025 despite September 2026 extracted metadata). Nov 3 2026 Greenwood precinct results, updated Nov 24, corroborate both seats; unofficial label retained. County and tribal plan image endpoints and MnDOT township map retrieval unavailable. Do not promote until authoritative site-to-precinct or parcel corroboration; no inference from postal address, VFD coverage or neighboring jurisdiction. No original retention established.",
+          "sourceUrl": "https://www.fortunebay.com/index.php/contact",
+          "reviewedSources": [
+            "https://www.fortunebay.com/index.php/contact",
+            "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+            "https://www.stlouiscountymn.gov/Portals/0/Library/SLC%20CWPP%202021.pdf?ver=SfG4HZSM8_Z02nAdyK6usQ%3D%3D",
+            "https://boisforte.com/wp-content/uploads/2020/09/BF_Comprehensive_Plan-2010.pdf",
+            "https://ely.org/directory/fortune-bay-resort/",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/3A.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/3.pdf",
+            "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=69&ersElectionId=201&selectprecincts=2728358",
+            "https://www.dot.minnesota.gov/maps/gdma/data/maps/township/saintlouis/greenwood.pdf"
+          ],
+          "observedOn": "2026-12-04",
+          "positionInferenceAllowed": false,
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "modelWeight": 0
         }
       ],
       "qualification": "Bounded public-source contextual review, not political evidence. 185 members without a reviewed link are not negative findings. Comprehensive site inventory and parcel join remain outstanding; no original retention."
@@ -68374,7 +68426,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Thirteen listed casino locations have at least one corroborated district context link, including White Oak. Hinckley and Red Lake House remain held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Six inventory sites still lack a confirmed district link. No original retention or stance inference.",
+      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Thirteen listed casino locations have at least one corroborated district context link, including White Oak. Hinckley and Red Lake House remain held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Six inventory sites still lack a confirmed district link. No original retention or stance inference. Fortune Bay now also has explicit two-chamber candidate holds; exact official site geometry not certified.",
       "originalRetentionVerified": false
     }
   },
