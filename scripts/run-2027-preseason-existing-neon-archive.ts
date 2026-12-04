@@ -5,7 +5,7 @@ import {buildPreseasonTargets,fetchPreseasonTarget,retainPreseasonSourceInTransa
 import {assertExistingArchiveRun,assertArchiveConnection,withRestrictedArchiveTransaction,addRonnenbergTarget,ARCHIVE_OWNER,ARCHIVE_ROLE,ARCHIVE_PROJECT} from '../src/operations/2027-preseason-existing-neon-archive.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {storeBlob} from '../src/operations/2027-daily-collection.js';
-import {buildFullPreseasonInventory,buildPolicyCloseoutTargets,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
+import {buildFullPreseasonInventory,buildPolicyCloseoutTargets,assertPolicyCloseoutUnretained,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
 import {buildEducationTargets,fetchEducationPdf,EDUCATION_KIND} from '../src/operations/2027-preseason-education-questionnaires.js';
 import {parseGamblingOriginalQueue,selectGamblingOriginalBatch,assertGamblingOriginalDay,collectGamblingOriginalBatch,archiveGamblingOriginalBatch,GAMBLING_ORIGINAL_BATCH} from '../src/operations/2027-preseason-gambling-originals.js';
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
@@ -72,6 +72,13 @@ async function main(){
       const inventory=(await client.query<{url:string}>("SELECT DISTINCT convert_from(body,'UTF8')::jsonb->>'sourceUrl' AS url FROM evidence_content_blobs WHERE media_type=$1 LIMIT 1001",[PRESEASON_RECEIPT_TYPE])).rows;
       if(inventory.length>1000)throw Error('Archive receipt inventory exceeds bound');
       const prior=new Set(inventory.map(r=>r.url));
+      // The single-source closeout may need recovery from an absent push event.
+      // Recheck exact main and reject an already-retained original under the
+      // existing transaction lock; the shared daily limit above remains intact.
+      if(batch==='policy-closeout-1'){
+        assertPolicyCloseoutUnretained(targets,prior);
+        await assertCurrentArchiveMain();
+      }
       await storeBlob(client,Buffer.from(JSON.stringify({schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch,state:'started',auth:'existing-protected-neon-role-switch'})),PRESEASON_EVENT_TYPE,true);
       const rows:Array<{lrlId:string;seat:string;sourceUrl:string;state:string;bodySha256?:string;bodyBytes?:number;observedAt?:string;identityNameMentioned?:boolean;claimedPublicationAt?:string|null;receiptSha256?:string}>=[];
       for(const {target,data:{receipt,raw}} of captured){
