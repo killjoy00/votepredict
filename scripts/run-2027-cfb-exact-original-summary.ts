@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {Pool} from 'pg';
-import {FINANCE_ROSTER_SHA,FINANCE_RECEIPT_TYPE,FINANCE_EVENT_TYPE,FINANCE_LIMITS,FINANCE_HEADER_RETRY_EVENT_SHA,FINANCE_HEADER_RETRY_RUN,financeHeaderRetryOriginal,verifyReviewedAliasReportHeader,verifyReviewedReturningReportHeader,verifyReviewedReturningReference,FINANCE_RETURNING_GAP_EVENT_SHA,type FinanceIdentityReview,financeCollectionHistory,reviewFinanceSummary,financeRoster} from '../src/evidence/2027-current-cfb-finance.js';
+import {FINANCE_ROSTER_SHA,FINANCE_RECEIPT_TYPE,FINANCE_EVENT_TYPE,FINANCE_LIMITS,FINANCE_HEADER_RETRY_EVENT_SHA,FINANCE_HEADER_RETRY_RUN,financeHeaderRetryOriginal,verifyReviewedAliasReportHeader,verifyReviewedReturningReportHeader,verifyReviewedReturningReference,FINANCE_RETURNING_GAP_EVENT_SHA,type FinanceIdentityReview,financeCollectionHistory,financeBatchLimits,reviewFinanceSummary,financeRoster} from '../src/evidence/2027-current-cfb-finance.js';
 import {FINANCE_DETAIL_TYPE,FINANCE_DETAIL_V2_TYPE,selectFinanceRecoveryMode,recoverFinanceSummary,recoverFinanceSummaryV2,diagnoseFinanceLayout} from '../src/evidence/2027-cfb-exact-original-summary.js';
 import type {CfbReportViewerReference} from '../src/evidence/cfb-report-pdf-proof.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
@@ -39,11 +39,13 @@ async function main(){
       const rows=(await client.query<{review_sha:string;review_body:Buffer;pdf_body:Buffer;pdf_sha:string}>("WITH r AS (SELECT sha256,body,convert_from(body,'UTF8')::jsonb AS j FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2) SELECT r.sha256 AS review_sha,r.body AS review_body,b.body AS pdf_body,b.sha256 AS pdf_sha FROM r JOIN evidence_content_blobs b ON b.sha256=r.j->'sourceReceipt'->>'bodySha256' WHERE b.media_type='application/pdf' ORDER BY r.j->>'lrlId' LIMIT 25",[FINANCE_RECEIPT_TYPE,sourceRun])).rows;
       if((expansionMode?rows.length<1||rows.length>MAX_REPORTS:rows.length!==MAX_REPORTS)||rows.reduce((n,r)=>n+r.pdf_body.length,0)>MAX_TOTAL)throw Error('Finance detail source inventory mismatch');
       let expansionEventSha:string|null=null;
+      let cohortLimits:{incoming:number;returning:number}=FINANCE_LIMITS;
       if(expansionMode){
         recoveryStage='expansion_ledger_binding';
         const events=(await client.query<{sha256:string;body:Buffer}>("SELECT sha256,body FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 LIMIT 2",[FINANCE_EVENT_TYPE,sourceRun])).rows;
         if(events.length!==1||hash(events[0].body)!==events[0].sha256)throw Error('Finance expansion collection event missing or invalid');
         const ledger=JSON.parse(events[0].body.toString('utf8'));
+        cohortLimits=financeBatchLimits(ledger.inventory?.limitPolicy,ledger.day);
         const receipts=rows.map(row=>{
           const value=JSON.parse(row.review_body.toString('utf8'));
           if(hash(row.review_body)!==row.review_sha)throw Error('Finance expansion review digest mismatch');
@@ -136,7 +138,7 @@ async function main(){
         }finally{if(dir)rmSync(dir,{recursive:true,force:true});}
       }
       recoveryStage='cohort_check';
-      if(expansionMode?incoming>FINANCE_LIMITS.incoming||returning>FINANCE_LIMITS.returning||incoming+returning!==rows.length:incoming!==12||returning!==12)throw Error('Finance review cohort mismatch');
+      if(expansionMode?incoming>cohortLimits.incoming||returning>cohortLimits.returning||incoming+returning!==rows.length:incoming!==12||returning!==12)throw Error('Finance review cohort mismatch');
       if(layoutMode)return {mode:'layout_diagnostic',reports:summaries.length,incoming,returning,layoutShapes:[...layoutShapes].map(([shape,count])=>({shape:JSON.parse(shape),count})),newSourceDownloads:0,validationWrites:0,canonicalWrites:0,modelChanges:0};
       recoveryStage='additional_field_check';
       const diagnosticShapes=summaries.reduce((a,x)=>{const k=JSON.stringify(x.diagnostics);a[k]=(a[k]??0)+1;return a;},{} as Record<string,number>);
