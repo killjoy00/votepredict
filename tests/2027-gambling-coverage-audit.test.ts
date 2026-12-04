@@ -857,3 +857,17 @@ test("December 3 Red Lake casino context is Senate-only pending exact House prec
  for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
  assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);
 });
+
+
+test("December 3 Jackpot Junction uses county corroboration and dates the complementary geometry",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const links=raw.districtContextSourcePlan.municipalityDistrictReview.links.filter((l:any)=>l.venue==="Jackpot Junction Casino Hotel");
+ assert.deepEqual(links.map((l:any)=>[l.seat,l.lrlId]),[["house:15B","15665"],["senate:15","15688"]]);
+ for(const l of links){
+  assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);assert.equal(l.servingEligible,false);
+  assert.ok(raw.members.find((m:any)=>m.lrlId===l.lrlId).districtContextReferences.includes(l.id));
+  for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...(l.complementaryDistrictSources??[])])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
+ }
+ assert.match(links[0].districtLocator,/April 2025.*September 2026.*House 15A excludes Redwood County/);
+ assert.match(links[1].districtLocator,/September 2026.*all Redwood County/);
+});

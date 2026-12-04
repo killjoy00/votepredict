@@ -15744,7 +15744,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-10-H"
+      ]
     },
     {
       "lrlId": "15688",
@@ -15971,7 +15974,8 @@
         "modelWeight": 0
       },
       "districtContextReferences": [
-        "D-CASINO-03-S"
+        "D-CASINO-03-S",
+        "D-CASINO-10-S"
       ]
     },
     {
@@ -67823,14 +67827,68 @@
           "servingEligible": false,
           "canonicalWriteAllowed": false,
           "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-10-H",
+          "venue": "Jackpot Junction Casino Hotel",
+          "municipality": "Lower Sioux Indian Community, Redwood County",
+          "premises": "39375 County Highway 24, Morton, MN 56270",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "March 2026 House Research printed p.171 (PDF p.173), exact physical premises; reservation inset and page image reviewed.",
+          "corroboratingPremisesSource": "https://jackpotjunction.com/about-us",
+          "additionalPremisesSource": "https://redwoodcounty-mn.gov/about-redwood-county/",
+          "additionalPremisesLocator": "Current operator identifies community in Redwood County south of Morton and lists facility address; county official page identifies Jackpot Junction and county-wide House 15B / Senate 15.",
+          "method": "Dated official premises inventory, operator and county corroboration; precinct-derived official district descriptions, including September 2026 Senate 15 and complementary House 15A.",
+          "qualification": "County-level geographic corroboration, not a parcel or point-in-polygon check. No stance, financial relationship or model inference.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0,
+          "seat": "house:15B",
+          "lrlId": "15665",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/15B.pdf",
+          "districtLocator": "PDF p.2 April 2025 SOS lists all Redwood County; corroborated by current county page, September 2026 Senate 15 includes entire Redwood County and September 2026 House 15A excludes Redwood County. All three district description page images reviewed; 15B direct PDF is older, not relabeled as September 2026.",
+          "complementaryDistrictSources": [
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/15.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/15A.pdf"
+          ]
+        },
+        {
+          "id": "D-CASINO-10-S",
+          "venue": "Jackpot Junction Casino Hotel",
+          "municipality": "Lower Sioux Indian Community, Redwood County",
+          "premises": "39375 County Highway 24, Morton, MN 56270",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "March 2026 House Research printed p.171 (PDF p.173), exact physical premises; reservation inset and page image reviewed.",
+          "corroboratingPremisesSource": "https://jackpotjunction.com/about-us",
+          "additionalPremisesSource": "https://redwoodcounty-mn.gov/about-redwood-county/",
+          "additionalPremisesLocator": "Current operator identifies community in Redwood County south of Morton and lists facility address; county official page identifies Jackpot Junction and county-wide House 15B / Senate 15.",
+          "method": "Dated official premises inventory, operator and county corroboration; precinct-derived official district descriptions, including September 2026 Senate 15 and complementary House 15A.",
+          "qualification": "County-level geographic corroboration, not a parcel or point-in-polygon check. No stance, financial relationship or model inference.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0,
+          "seat": "senate:15",
+          "lrlId": "15688",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/15.pdf",
+          "districtLocator": "PDF p.2 September 2026 SOS explicitly includes all Redwood County; page image reviewed."
         }
       ],
       "coverage": {
-        "distinctVenues": 11,
-        "distinctProjectedMembers": 13,
-        "houseDistrictLinks": 8,
-        "senateDistrictLinks": 11,
-        "remainingMembersWithoutVerifiedFacilityLink": 188
+        "distinctVenues": 12,
+        "distinctProjectedMembers": 14,
+        "houseDistrictLinks": 9,
+        "senateDistrictLinks": 12,
+        "remainingMembersWithoutVerifiedFacilityLink": 187
       },
       "holds": [
         {
@@ -67861,7 +67919,7 @@
           "sourceUrl": "https://pollfinder.sos.mn.gov/assets/maps/legislative/2A.pdf"
         }
       ],
-      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 188 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
+      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 187 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
     },
     "tribalCasinoInventory": {
       "date": "2026-03",
@@ -67888,7 +67946,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Nine candidate casino locations have separately corroborated district context (Grand Portage, Mahnomen, Prairie’s Edge, Hinckley, Warroad, Thief River Falls, Black Bear, Bagley and Red Lake); Hinckley and Red Lake House remain held. Remaining ten candidate locations require individual district research.",
+      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Ten candidate casino locations have separately corroborated district context (Grand Portage, Mahnomen, Prairie’s Edge, Hinckley, Warroad, Thief River Falls, Black Bear, Bagley, Red Lake and Jackpot Junction); Hinckley and Red Lake House remain held. Remaining nine candidate locations require individual district research.",
       "originalRetentionVerified": false
     }
   },
@@ -70979,12 +71037,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 156,
+      "future_retention_review_required": 159,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 193,
+    "total": 196,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -74959,7 +75017,9 @@
           "D-CASINO-07-S",
           "D-CASINO-08-H",
           "D-CASINO-08-S",
-          "D-CASINO-09-S"
+          "D-CASINO-09-S",
+          "D-CASINO-10-H",
+          "D-CASINO-10-S"
         ],
         "types": [
           "district_facility_inventory",
@@ -75218,7 +75278,8 @@
           "https://pollfinder.sos.mn.gov/assets/maps/legislative/15A.pdf"
         ],
         "references": [
-          "D-CASINO-03-H"
+          "D-CASINO-03-H",
+          "D-CASINO-10-H"
         ],
         "types": [
           "district_context"
@@ -75243,7 +75304,9 @@
           "https://pollfinder.sos.mn.gov/assets/maps/senate/15.pdf"
         ],
         "references": [
-          "D-CASINO-03-S"
+          "D-CASINO-03-S",
+          "D-CASINO-10-H",
+          "D-CASINO-10-S"
         ],
         "types": [
           "district_context"
@@ -75638,6 +75701,83 @@
         "governmentRefs": [],
         "exclusions": [
           "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source/district/gambling/House-original-review receipt candidate checks zero. Recheck aliases and source size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://jackpotjunction.com/about-us",
+        "urls": [
+          "https://jackpotjunction.com/about-us"
+        ],
+        "references": [
+          "D-CASINO-10-H",
+          "D-CASINO-10-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL canonical metadata and bounded preseason receipt candidate screen zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://redwoodcounty-mn.gov/about-redwood-county/",
+        "urls": [
+          "https://redwoodcounty-mn.gov/about-redwood-county/"
+        ],
+        "references": [
+          "D-CASINO-10-H",
+          "D-CASINO-10-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL canonical metadata and bounded preseason receipt candidate screen zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/legislative/15B.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/legislative/15B.pdf"
+        ],
+        "references": [
+          "D-CASINO-10-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL canonical metadata and bounded preseason receipt candidate screen zero. Recheck aliases, current source and size before guarded acquisition."
         ],
         "preflight": {
           "metadataRows": 0,
