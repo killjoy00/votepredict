@@ -282,7 +282,7 @@ test("finance remains separate from policy direction; exact original summary is 
   }
   assert.equal(c.groups.all.withHistoricalOrganizationLeads,86);
   assert.equal(c.groups.all.distinctStoredMemberTransactionRows,269);
-  assert.equal(c.groups.all.withExact2026ReportAndV2Summary,123);
+  assert.equal(c.groups.all.withExact2026ReportAndV2Summary,135);
   assert.equal(c.groups.incoming.withExact2026ReportAndV2Summary,51);
 });
 
@@ -321,6 +321,8 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Seven Clans Red Lake Casino and Bingo", "senate:2", "15395"],
     ["Jackpot Junction Casino Hotel", "house:15B", "15665"],
     ["Jackpot Junction Casino Hotel", "senate:15", "15688"],
+    ["Northern Lights Casino", "house:2B", "15458"],
+    ["Northern Lights Casino", "senate:2", "15395"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -882,4 +884,19 @@ test("Treasure Island candidate links remain held pending exact current site geo
  assert.deepEqual(holds.map((h:any)=>[h.chamber,h.candidateDistricts,h.candidateLrlId]),[["house",["20A"],"15602"],["senate",["20"],"15603"]]);
  for(const h of holds){assert.match(h.reason,/rendered map says April 2025/);assert.equal(h.positionInferenceAllowed,false);assert.equal(h.originalRetentionVerified,false);assert.equal(h.productionAdmissionVerified,false);assert.equal(h.modelWeight,0);assert.ok(h.reviewedSources.includes("https://www.dot.state.mn.us/maps/gdma/data/maps/tribal/prairie_island.pdf"));}
  assert.ok(!ctx.links.some((l:any)=>l.venue==="Treasure Island Resort and Casino"));
+});
+
+test("December 3 finance reuse and Northern Lights district evidence are context only",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const f=raw.financeContextReview;
+ assert.equal(f.latestAggregateReuse.previousVerifiedMembers,123);
+ assert.equal(f.latestAggregateReuse.additionalDirectLineageMembers,12);
+ assert.equal(f.groups.returning.withExact2026ReportAndV2Summary,84);
+ for(const id of f.latestAggregateReuse.lrlIds){const m=raw.members.find((m:any)=>m.lrlId===id);assert.equal(m.cohort,"returning");assert.match(m.financeContextReview.exact2026PreGeneralSummary.verification,/aggregate only; schedule not reviewed/);assert.equal(m.financeContextReview.positionInferenceAllowed,false);}
+ const ctx=raw.districtContextSourcePlan.municipalityDistrictReview;
+ const links=ctx.links.filter((l:any)=>l.venue==="Northern Lights Casino");
+ assert.deepEqual(links.map((l:any)=>[l.seat,l.lrlId]),[["house:2B","15458"],["senate:2","15395"]]);
+ for(const l of links){assert.match(l.additionalPremisesLocator,/resolution 38-22/);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...l.complementaryDistrictSources])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
+ assert.match(links[0].districtLocator,/April 2025/);assert.match(links[0].districtLocator,/February 3 2026/);
+ for(const venue of ["Cedar Lakes Casino & Hotel","Grand Casino Mille Lacs"]){assert.equal(ctx.holds.filter((h:any)=>h.venue===venue).length,2);assert.ok(!ctx.links.some((l:any)=>l.venue===venue));}
 });

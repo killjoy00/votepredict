@@ -3830,7 +3830,8 @@
       },
       "districtContextReferences": [
         "D-CASINO-02-H",
-        "D-CASINO-08-H"
+        "D-CASINO-08-H",
+        "D-CASINO-11-H"
       ]
     },
     {
@@ -4192,7 +4193,8 @@
       "districtContextReferences": [
         "D-CASINO-02-S",
         "D-CASINO-08-S",
-        "D-CASINO-09-S"
+        "D-CASINO-09-S",
+        "D-CASINO-11-S"
       ]
     },
     {
@@ -5639,7 +5641,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18787",
+          "reviewSha256": "6cb66559e5a9ea0dd9eed3bf534a72bd7450d3040644bee6ea1ceb1b2fd95492",
+          "validationSha256": "e290a610f9e966eb0954900218aa2e85a809f3b4e1b9d01019d712ba1208ca91",
+          "originalSha256": "98b6930bcc0c26af9189098e8da1afb0bafc160f871bdcb62997de6da631e805",
+          "bytes": 31187,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18787&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -7062,7 +7072,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18822",
+          "reviewSha256": "8e28800adc724aaa2551bcd5ea8bad6f25709dab994160c7d0023619d656d1ca",
+          "validationSha256": "cbd449c8e319d7b13f0d9b3d0a6f4642122a53c317a4a5b8418be25b43151d3b",
+          "originalSha256": "f9374e6ff801c5571fa43299295540ce58d0f2a998a7dfc5c0b25c9ee048d873",
+          "bytes": 24111,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18822&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -10220,7 +10238,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18818",
+          "reviewSha256": "c1bd8814f5b0018da4b182018f414cb53325d06dadf87a6f75bc6ece8e5928b3",
+          "validationSha256": "d0b6cddd65f1b3c56fb33f9ccf752a2df68ee96273e3a481252303a38c40063a",
+          "originalSha256": "1a1d93db62479f8ec6f6c5373e17d4bc2178d43f1e5222c63d26e9ac04373228",
+          "bytes": 26642,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18818&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -11304,7 +11330,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18786",
+          "reviewSha256": "7b89f9695b0ff2aa52844b447cd75d23e7c38c7986029b8bf1e1c44038cf187b",
+          "validationSha256": "ff7de01e503529551fab939baf55c7442230be4243b05013709ec5f2e619e006",
+          "originalSha256": "647332a354ad4ecfc8a509e756edefea9d6b01774f7a42adac6aa1d616fd4a1a",
+          "bytes": 33280,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18786&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -17284,7 +17318,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18908",
+          "reviewSha256": "8dadcafee220e41def207dd9dfc39781b9e27cd66409f55ef3831b4d7e761b4a",
+          "validationSha256": "66520b9b60bec94fe21c01dc8cee773608fce43538cfda580484a4127c04ffa5",
+          "originalSha256": "0fdadfe08d7e3603cffd128422fa49c353983b2367af2b59ca1e8e35858b547e",
+          "bytes": 29121,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18908&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -17655,7 +17697,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18891",
+          "reviewSha256": "f2acb2dacf59bfdc15ea9ef1b02b5c06c7961a02eda6a1d33e5a758a33f1dc74",
+          "validationSha256": "da6211a73896df7f0e5b7a1fcd0e94e5e38c7ba6a02cceca60826a8ca785a322",
+          "originalSha256": "c67f84754f8f30d3f6792e97796b19467137fb6431b3314f7d3e46f7aef805ef",
+          "bytes": 28849,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18891&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -24822,7 +24872,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18833",
+          "reviewSha256": "e8e3ee7951290d2fcb3466fca9f516ee2843b4b7a4e055069443f7cdfd7781f8",
+          "validationSha256": "aed264fcad8940e55cbd70b8a404540497da75f80f83b886e0eb062b8818bcd8",
+          "originalSha256": "070089d616f0d744487f2116e8c81081b622a5c8232d6b39e4641a51a2734d41",
+          "bytes": 31889,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18833&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -29399,7 +29457,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18797",
+          "reviewSha256": "716dbce5ce7e2db83310b9f377b0e6323e11bc4a12b5561e599d3039ac109783",
+          "validationSha256": "69685e5a1bd10b536c438113267004bcfa345d3210edcf0c0a849b030046b175",
+          "originalSha256": "207e6ec260f2b7dd9727bcaf9e574be00481b1c297f6626bd8213ac1ef48f3d8",
+          "bytes": 21133,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18797&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -30357,7 +30423,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18773",
+          "reviewSha256": "5075940cfd7732ecbd5f0c8654859802c85de4292121b11bdb6364cbefb73349",
+          "validationSha256": "52fc9636f7ea3a8e7d455df254e7aa501355bb1c316ea47a09e23f341b6ac65b",
+          "originalSha256": "35b4016582f852b18dc50e09c6eaef85481c385b1a0d88020557f633aa23d162",
+          "bytes": 28696,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18773&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -41442,7 +41516,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18021",
+          "reviewSha256": "a3d714c6c3f69270802208753461f1134ea747d289b4934c49c41458d567d6b7",
+          "validationSha256": "648e6c66bdd1dfb896cdbbe04e96445c1ec3a345f0e51fc133916346f06a5e55",
+          "originalSha256": "b53900772442ff31dbada05996e02637e8c6e634a9568eea1fb000c0766053f8",
+          "bytes": 41911,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18021&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -61686,7 +61768,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18730",
+          "reviewSha256": "ef08391c1b793ffb52943dca3e42548189d9ecc65a7f5e4739b2ac55bd1406b0",
+          "validationSha256": "a1f5c6fefb2ec58f71821fadf824ad7d120d7de1d823321a6af6cf3b7a111140",
+          "originalSha256": "94cd84611ab6cdacb0812ca73c859e538ee4cefb85af11b329311a1367f4ce23",
+          "bytes": 27226,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18730&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -64360,7 +64450,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18766",
+          "reviewSha256": "05a9173b3265225aefc6b41ed5fa91eb35b1997ac874010a00637df46b1a5323",
+          "validationSha256": "6122939c472626ac4b41355fd5e1b41b518ae13bd699359b1218face6acb3784",
+          "originalSha256": "ce183832a81e4a7e1c1f23987e0a5eaed92ee8619ab7ff8401ae44fe25588678",
+          "bytes": 34462,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18766&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -67313,6 +67411,18 @@
       {
         "url": "https://mn.gov/indian-affairs/tribal-nations-in-minnesota/miskwaagamiiwi-zaagaiganing-red-lake-nation.jsp",
         "description": "Minnesota Indian Affairs Council identifies the Red Lake casino in Red Lake on the reservation and the main reservation in Beltrami and Clearwater Counties."
+      },
+      {
+        "url": "https://northernlightscasino.com/event-center/contact-us/",
+        "description": "Current operator contact page corroborates exact Northern Lights Casino physical address."
+      },
+      {
+        "url": "https://www.casscountymn.gov/AgendaCenter/ViewFile/Minutes/_07052022-224",
+        "description": "July 5 2022 Cass County resolution 38-22 (PDF p.3, image reviewed) identifies the exact Northern Lights premises in Shingobee Township."
+      },
+      {
+        "url": "https://www.casscountymn.gov/DocumentCenter/View/3345/2026-Commissioner-Districts?bidId=",
+        "description": "February 3 2026 Cass County congressional/legislative/commissioner boundary map explicitly puts Shingobee Township in House 2B/Senate 2; image reviewed."
       }
     ],
     "method": "Obtain authoritative current public facility and licensed-site extracts with dated addresses, use official 2022-plan House/Senate boundary geometries applicable to roster, spatially join once, inspect boundary and address exceptions, retain original files and joins in shared context archive. No inference from proximity, donation, tribal affiliation or venue to vote direction. Do not scrape LCC API in bulk.",
@@ -67881,13 +67991,69 @@
           "lrlId": "15688",
           "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/15.pdf",
           "districtLocator": "PDF p.2 September 2026 SOS explicitly includes all Redwood County; page image reviewed."
+        },
+        {
+          "id": "D-CASINO-11-H",
+          "venue": "Northern Lights Casino",
+          "municipality": "Shingobee Township, Cass County",
+          "premises": "6800 Y Frontage Road NW, Walker, MN 56484",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "March 2026 House Research printed pp.60 and 168 (PDF pp.62 and 170), map point 10 and physical address; page images reviewed.",
+          "corroboratingPremisesSource": "https://northernlightscasino.com/event-center/contact-us/",
+          "additionalPremisesSource": "https://www.casscountymn.gov/AgendaCenter/ViewFile/Minutes/_07052022-224",
+          "additionalPremisesLocator": "Cass County Board July 5 2022 adopted resolution 38-22, PDF p.3, specifically places Northern Lights Casino Event Center at 6800 YY Frontage Rd NW in Shingobee Township. Image reviewed. No member vote inferred.",
+          "method": "Exact county resolution premises and township, current operator and House Research address; official whole-township district descriptions corroborated by the dated county legislative map.",
+          "qualification": "Not a parcel or point-in-polygon check. House PDF edition conflict explicitly recorded and corroborated by February 2026 county map. County permit was for a specific charitable event, not a projected legislator position. Context only.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0,
+          "seat": "house:2B",
+          "lrlId": "15458",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/2B.pdf",
+          "districtLocator": "SOS description PDF p.3 lists all Shingobee Township. Search text metadata says September 2026, but rendered cover says April 2025; February 3 2026 Cass County map explicitly corroborates House 2B for Shingobee Township.",
+          "complementaryDistrictSources": [
+            "https://www.casscountymn.gov/DocumentCenter/View/3345/2026-Commissioner-Districts?bidId="
+          ]
+        },
+        {
+          "id": "D-CASINO-11-S",
+          "venue": "Northern Lights Casino",
+          "municipality": "Shingobee Township, Cass County",
+          "premises": "6800 Y Frontage Road NW, Walker, MN 56484",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "March 2026 House Research printed pp.60 and 168 (PDF pp.62 and 170), map point 10 and physical address; page images reviewed.",
+          "corroboratingPremisesSource": "https://northernlightscasino.com/event-center/contact-us/",
+          "additionalPremisesSource": "https://www.casscountymn.gov/AgendaCenter/ViewFile/Minutes/_07052022-224",
+          "additionalPremisesLocator": "Cass County Board July 5 2022 adopted resolution 38-22, PDF p.3, specifically places Northern Lights Casino Event Center at 6800 YY Frontage Rd NW in Shingobee Township. Image reviewed. No member vote inferred.",
+          "method": "Exact county resolution premises and township, current operator and House Research address; official whole-township district descriptions corroborated by the dated county legislative map.",
+          "qualification": "Not a parcel or point-in-polygon check. House PDF edition conflict explicitly recorded and corroborated by February 2026 county map. County permit was for a specific charitable event, not a projected legislator position. Context only.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0,
+          "seat": "senate:2",
+          "lrlId": "15395",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/2.pdf",
+          "districtLocator": "PDF pp.1–2, September 2026 cover and precinct-derived description expressly include Shingobee Township; county map February 3 2026 independently corroborates.",
+          "complementaryDistrictSources": [
+            "https://www.casscountymn.gov/DocumentCenter/View/3345/2026-Commissioner-Districts?bidId="
+          ]
         }
       ],
       "coverage": {
-        "distinctVenues": 12,
+        "distinctVenues": 13,
         "distinctProjectedMembers": 14,
-        "houseDistrictLinks": 9,
-        "senateDistrictLinks": 12,
+        "houseDistrictLinks": 10,
+        "senateDistrictLinks": 13,
         "remainingMembersWithoutVerifiedFacilityLink": 187
       },
       "holds": [
@@ -67965,9 +68131,101 @@
           "originalRetentionVerified": false,
           "productionAdmissionVerified": false,
           "modelWeight": 0
+        },
+        {
+          "venue": "Cedar Lakes Casino & Hotel",
+          "chamber": "house",
+          "candidateDistricts": [
+            "2B"
+          ],
+          "candidateLrlId": "15458",
+          "reason": "March 2026 House Research printed pp.60 and 168, current operator and January 6 2026 Cass County board packet p.17 identify 6268 Upper Cass Frontage Rd NW. February 2026 Cass County map and SOS descriptions include Cass Lake and Pike Bay Township in 2B/2. Exact site civil township/precinct or parcel geometry is not established by postal address or meeting location; keep both candidate links held.",
+          "sourceUrl": "https://cedarlakescasino.com/contact-us/",
+          "reviewedSources": [
+            "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+            "https://cedarlakescasino.com/contact-us/",
+            "https://www.casscountymn.gov/AgendaCenter/ViewFile/Item/7969?fileID=15528",
+            "https://www.casscountymn.gov/DocumentCenter/View/3345/2026-Commissioner-Districts?bidId=",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/2B.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/2.pdf"
+          ],
+          "observedOn": "2026-12-03",
+          "positionInferenceAllowed": false,
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "modelWeight": 0
+        },
+        {
+          "venue": "Cedar Lakes Casino & Hotel",
+          "chamber": "senate",
+          "candidateDistricts": [
+            "2"
+          ],
+          "candidateLrlId": "15395",
+          "reason": "March 2026 House Research printed pp.60 and 168, current operator and January 6 2026 Cass County board packet p.17 identify 6268 Upper Cass Frontage Rd NW. February 2026 Cass County map and SOS descriptions include Cass Lake and Pike Bay Township in 2B/2. Exact site civil township/precinct or parcel geometry is not established by postal address or meeting location; keep both candidate links held.",
+          "sourceUrl": "https://cedarlakescasino.com/contact-us/",
+          "reviewedSources": [
+            "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+            "https://cedarlakescasino.com/contact-us/",
+            "https://www.casscountymn.gov/AgendaCenter/ViewFile/Item/7969?fileID=15528",
+            "https://www.casscountymn.gov/DocumentCenter/View/3345/2026-Commissioner-Districts?bidId=",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/2B.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/2.pdf"
+          ],
+          "observedOn": "2026-12-03",
+          "positionInferenceAllowed": false,
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "modelWeight": 0
+        },
+        {
+          "venue": "Grand Casino Mille Lacs",
+          "chamber": "house",
+          "candidateDistricts": [
+            "10A"
+          ],
+          "candidateLrlId": "15659",
+          "reason": "March 2026 House Research printed pp.60 and 173 and EPA 2019 permit (text reviewed; PDF image endpoint unavailable) establish 777 Grand Avenue, Mille Lacs County. State Archaeologist March 2004 report printed p.16 documents a 2003 proposed laundry development at Grand Casino in Kathio Township, not an independently verified current main casino parcel. Current official 10A/10 descriptions list Kathio Township; exact main facility township/precinct remains to be corroborated. Do not infer from Onamia postal address.",
+          "sourceUrl": "https://downloads.regulations.gov/EPA-R05-OAR-2019-0427-0009/content.pdf",
+          "reviewedSources": [
+            "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+            "https://downloads.regulations.gov/EPA-R05-OAR-2019-0427-0009/content.pdf",
+            "https://mn.gov/admin/assets/2003abstracts_tcm36-187179.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/10A.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/10.pdf",
+            "https://millelacs.com/locations/places-to-stay/grand-casino-mille-lacs"
+          ],
+          "observedOn": "2026-12-03",
+          "positionInferenceAllowed": false,
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "modelWeight": 0
+        },
+        {
+          "venue": "Grand Casino Mille Lacs",
+          "chamber": "senate",
+          "candidateDistricts": [
+            "10"
+          ],
+          "candidateLrlId": "15580",
+          "reason": "March 2026 House Research printed pp.60 and 173 and EPA 2019 permit (text reviewed; PDF image endpoint unavailable) establish 777 Grand Avenue, Mille Lacs County. State Archaeologist March 2004 report printed p.16 documents a 2003 proposed laundry development at Grand Casino in Kathio Township, not an independently verified current main casino parcel. Current official 10A/10 descriptions list Kathio Township; exact main facility township/precinct remains to be corroborated. Do not infer from Onamia postal address.",
+          "sourceUrl": "https://downloads.regulations.gov/EPA-R05-OAR-2019-0427-0009/content.pdf",
+          "reviewedSources": [
+            "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+            "https://downloads.regulations.gov/EPA-R05-OAR-2019-0427-0009/content.pdf",
+            "https://mn.gov/admin/assets/2003abstracts_tcm36-187179.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/10A.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/10.pdf",
+            "https://millelacs.com/locations/places-to-stay/grand-casino-mille-lacs"
+          ],
+          "observedOn": "2026-12-03",
+          "positionInferenceAllowed": false,
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "modelWeight": 0
         }
       ],
-      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 187 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
+      "qualification": "Bounded public-source contextual review, not political evidence. 187 members without a reviewed link are not negative findings. Comprehensive site inventory and parcel join remain outstanding; no original retention."
     },
     "tribalCasinoInventory": {
       "date": "2026-03",
@@ -67994,7 +68252,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Ten candidate casino locations have separately corroborated district context (Grand Portage, Mahnomen, Prairie’s Edge, Hinckley, Warroad, Thief River Falls, Black Bear, Bagley, Red Lake and Jackpot Junction); Hinckley and Red Lake House remain held. Remaining nine candidate locations require individual district research.",
+      "qualification": "Dated 19-location publisher inventory, not complete active-site census. Eleven candidate casino locations have at least one corroborated district context link, including Northern Lights. Hinckley and Red Lake House remain held; Cedar Lakes, Grand Casino Mille Lacs and Treasure Island have explicit two-chamber candidate holds. Eight inventory sites still lack a confirmed district link. No original retention or stance inference.",
       "originalRetentionVerified": false
     }
   },
@@ -70762,7 +71020,7 @@
         "organizationMemberPairs": 152,
         "distinctStoredMemberTransactionRows": 269,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 123
+        "withExact2026ReportAndV2Summary": 135
       },
       "incoming": {
         "total": 51,
@@ -70778,7 +71036,7 @@
         "organizationMemberPairs": 152,
         "distinctStoredMemberTransactionRows": 269,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 72
+        "withExact2026ReportAndV2Summary": 84
       },
       "house": {
         "total": 134,
@@ -70786,7 +71044,7 @@
         "organizationMemberPairs": 88,
         "distinctStoredMemberTransactionRows": 165,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 70
+        "withExact2026ReportAndV2Summary": 79
       },
       "senate": {
         "total": 67,
@@ -70794,7 +71052,7 @@
         "organizationMemberPairs": 64,
         "distinctStoredMemberTransactionRows": 104,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 53
+        "withExact2026ReportAndV2Summary": 56
       },
       "DFL": {
         "total": 116,
@@ -70802,7 +71060,7 @@
         "organizationMemberPairs": 103,
         "distinctStoredMemberTransactionRows": 181,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 78
+        "withExact2026ReportAndV2Summary": 82
       },
       "R": {
         "total": 85,
@@ -70810,12 +71068,43 @@
         "organizationMemberPairs": 49,
         "distinctStoredMemberTransactionRows": 88,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 45
+        "withExact2026ReportAndV2Summary": 53
       }
     },
     "nextAction": "Reuse exact 2026 retained report originals for bounded read-only schedule extraction, coordinate #1693. Resolve historical CFB organization identity and match exact transaction date, counterparty registration/name, receiving committee and amount against original. Never promote a keyword or receipt total to a relationship.",
     "positionInferenceAllowed": false,
-    "modelWeight": 0
+    "modelWeight": 0,
+    "latestAggregateReuse": {
+      "date": "2026-12-03",
+      "sourceIssue": 1693,
+      "previousVerifiedMembers": 123,
+      "additionalDirectLineageMembers": 12,
+      "currentReferencedMembers": 135,
+      "sourceCollectionRuns": [
+        "47232021190:1"
+      ],
+      "validationRuns": [
+        "47247716513:1"
+      ],
+      "collectionEventHashes": [
+        "325482db14148cd8c85aefb37e9091ef6af8fe2da962c50dc96e1853b61871f4"
+      ],
+      "lrlIds": [
+        "15585",
+        "15588",
+        "15589",
+        "15591",
+        "15594",
+        "15596",
+        "15597",
+        "15600",
+        "15601",
+        "15606",
+        "15607",
+        "15608"
+      ],
+      "qualification": "Independent primary repeatable-read read-only rollback: exact roster, registration, report reference, committed event and selected crosswalk, PDF/review/V2/event SHA-256, PDF signature and length, diagnostics and non-serving flags matched for 12 new direct-lineage pairs. Earlier 123 exact pairs preserved, not represented as newly independently replayed in this delta. Transaction schedules and counterparties unreviewed. No inference of finance reservation release or gambling-related contributions."
+    }
   },
   "amendmentMotionReviews": {
     "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
@@ -71085,12 +71374,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 159,
+      "future_retention_review_required": 162,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 196,
+    "total": 199,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -75067,7 +75356,9 @@
           "D-CASINO-08-S",
           "D-CASINO-09-S",
           "D-CASINO-10-H",
-          "D-CASINO-10-S"
+          "D-CASINO-10-S",
+          "D-CASINO-11-H",
+          "D-CASINO-11-S"
         ],
         "types": [
           "district_facility_inventory",
@@ -75222,7 +75513,8 @@
         ],
         "references": [
           "D-CASINO-02-H",
-          "D-CASINO-08-H"
+          "D-CASINO-08-H",
+          "D-CASINO-11-H"
         ],
         "types": [
           "district_context"
@@ -75249,7 +75541,8 @@
         "references": [
           "D-CASINO-02-S",
           "D-CASINO-08-S",
-          "D-CASINO-09-S"
+          "D-CASINO-09-S",
+          "D-CASINO-11-S"
         ],
         "types": [
           "district_context"
@@ -75826,6 +76119,84 @@
         "governmentRefs": [],
         "exclusions": [
           "Context only; Dec 3 exact URL canonical metadata and bounded preseason receipt candidate screen zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://northernlightscasino.com/event-center/contact-us/",
+        "urls": [
+          "https://northernlightscasino.com/event-center/contact-us/"
+        ],
+        "references": [
+          "D-CASINO-11-H",
+          "D-CASINO-11-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 3 exact URL primary repeatable-read read-only metadata and bounded four preseason receipt media types zero. Context only; recheck aliases and source size before acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.casscountymn.gov/AgendaCenter/ViewFile/Minutes/_07052022-224",
+        "urls": [
+          "https://www.casscountymn.gov/AgendaCenter/ViewFile/Minutes/_07052022-224"
+        ],
+        "references": [
+          "D-CASINO-11-H",
+          "D-CASINO-11-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 3 exact URL primary repeatable-read read-only metadata and bounded four preseason receipt media types zero. Context only; recheck aliases and source size before acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.casscountymn.gov/DocumentCenter/View/3345/2026-Commissioner-Districts?bidId=",
+        "urls": [
+          "https://www.casscountymn.gov/DocumentCenter/View/3345/2026-Commissioner-Districts?bidId="
+        ],
+        "references": [
+          "D-CASINO-11-H",
+          "D-CASINO-11-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Dec 3 exact URL primary repeatable-read read-only metadata and bounded four preseason receipt media types zero. Context only; recheck aliases and source size before acquisition."
         ],
         "preflight": {
           "metadataRows": 0,
