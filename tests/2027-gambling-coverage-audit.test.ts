@@ -319,6 +319,8 @@ test("reviewed racetrack context binds only exact projected seats and cannot bec
     ["Shooting Star Casino, Bagley", "house:2B", "15458"],
     ["Shooting Star Casino, Bagley", "senate:2", "15395"],
     ["Seven Clans Red Lake Casino and Bingo", "senate:2", "15395"],
+    ["Jackpot Junction Casino Hotel", "house:15B", "15665"],
+    ["Jackpot Junction Casino Hotel", "senate:15", "15688"],
   ]);
   for (const l of links) {
     assert.equal(new URL(l.premisesSource).protocol, "https:");
@@ -870,4 +872,14 @@ test("December 3 Jackpot Junction uses county corroboration and dates the comple
  }
  assert.match(links[0].districtLocator,/April 2025.*September 2026.*House 15A excludes Redwood County/);
  assert.match(links[1].districtLocator,/September 2026.*all Redwood County/);
+});
+
+
+test("Treasure Island candidate links remain held pending exact current site geometry",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const ctx=raw.districtContextSourcePlan.municipalityDistrictReview;
+ const holds=ctx.holds.filter((h:any)=>h.venue==="Treasure Island Resort and Casino");
+ assert.deepEqual(holds.map((h:any)=>[h.chamber,h.candidateDistricts,h.candidateLrlId]),[["house",["20A"],"15602"],["senate",["20"],"15603"]]);
+ for(const h of holds){assert.match(h.reason,/rendered map says April 2025/);assert.equal(h.positionInferenceAllowed,false);assert.equal(h.originalRetentionVerified,false);assert.equal(h.productionAdmissionVerified,false);assert.equal(h.modelWeight,0);assert.ok(h.reviewedSources.includes("https://www.dot.state.mn.us/maps/gdma/data/maps/tribal/prairie_island.pdf"));}
+ assert.ok(!ctx.links.some((l:any)=>l.venue==="Treasure Island Resort and Casino"));
 });

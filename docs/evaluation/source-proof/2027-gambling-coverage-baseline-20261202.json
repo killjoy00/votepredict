@@ -67917,6 +67917,54 @@
           ],
           "reason": "September 2026 SOS House 2A lists Red Lake Agency, Little Rock, Redby and Ponemah precincts, but no official source reviewed establishes the casino parcel's precise precinct. Do not infer from postal address, tribal affiliation or Senate coverage.",
           "sourceUrl": "https://pollfinder.sos.mn.gov/assets/maps/legislative/2A.pdf"
+        },
+        {
+          "venue": "Treasure Island Resort and Casino",
+          "chamber": "house",
+          "candidateDistricts": [
+            "20A"
+          ],
+          "candidateLrlId": "15602",
+          "reason": "2026 House Research printed p.176 (PDF p.178) establishes 5734 Sturgeon Lake Road; 2024 MnDOT tribal map depicts the casino in the Prairie Island/Red Wing area; EPA lists Red Wing and the 2026 election returns corroborate House 20A/Senate 20 for Welch Township and Red Wing precincts. The postal Welch address is not a township assignment. The 20A PDF retrieved text says September 2026 but rendered map says April 2025, and Senate 20 PDF is April 2025. Exact current site-to-precinct/geometry check remains unverified. Do not promote to a confirmed facility link or a stance; no original retention established.",
+          "sourceUrl": "https://www.dot.state.mn.us/maps/gdma/data/maps/tribal/prairie_island.pdf",
+          "reviewedSources": [
+            "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+            "https://www.dot.state.mn.us/maps/gdma/data/maps/tribal/prairie_island.pdf",
+            "https://www.epa.gov/caa-permitting/air-permits-issued-region-5-sources-tribal-lands",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/20A.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/20.pdf",
+            "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=25&ersElectionId=201&selectprecincts=2726274",
+            "https://electionresults.sos.mn.gov/Results/Index?OfficeInElectionId=38599&QuestionId=0&ersElectionId=201&scenario=ResultsByPrecinctCrosstab"
+          ],
+          "observedOn": "2026-12-03",
+          "positionInferenceAllowed": false,
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "modelWeight": 0
+        },
+        {
+          "venue": "Treasure Island Resort and Casino",
+          "chamber": "senate",
+          "candidateDistricts": [
+            "20"
+          ],
+          "candidateLrlId": "15603",
+          "reason": "2026 House Research printed p.176 (PDF p.178) establishes 5734 Sturgeon Lake Road; 2024 MnDOT tribal map depicts the casino in the Prairie Island/Red Wing area; EPA lists Red Wing and the 2026 election returns corroborate House 20A/Senate 20 for Welch Township and Red Wing precincts. The postal Welch address is not a township assignment. The 20A PDF retrieved text says September 2026 but rendered map says April 2025, and Senate 20 PDF is April 2025. Exact current site-to-precinct/geometry check remains unverified. Do not promote to a confirmed facility link or a stance; no original retention established.",
+          "sourceUrl": "https://www.dot.state.mn.us/maps/gdma/data/maps/tribal/prairie_island.pdf",
+          "reviewedSources": [
+            "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+            "https://www.dot.state.mn.us/maps/gdma/data/maps/tribal/prairie_island.pdf",
+            "https://www.epa.gov/caa-permitting/air-permits-issued-region-5-sources-tribal-lands",
+            "https://pollfinder.sos.mn.gov/assets/maps/legislative/20A.pdf",
+            "https://pollfinder.sos.mn.gov/assets/maps/senate/20.pdf",
+            "https://electionresults.sos.mn.gov/Results/Index?Scenario=Precincts&countyid=25&ersElectionId=201&selectprecincts=2726274",
+            "https://electionresults.sos.mn.gov/Results/Index?OfficeInElectionId=38599&QuestionId=0&ersElectionId=201&scenario=ResultsByPrecinctCrosstab"
+          ],
+          "observedOn": "2026-12-03",
+          "positionInferenceAllowed": false,
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "modelWeight": 0
         }
       ],
       "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 187 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
