@@ -2660,7 +2660,8 @@
         ]
       },
       "districtContextReferences": [
-        "D-CASINO-05-H"
+        "D-CASINO-05-H",
+        "D-CASINO-06-H"
       ]
     },
     {
@@ -3228,7 +3229,8 @@
         "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search."
       },
       "districtContextReferences": [
-        "D-CASINO-05-S"
+        "D-CASINO-05-S",
+        "D-CASINO-06-S"
       ]
     },
     {
@@ -3827,7 +3829,8 @@
         ]
       },
       "districtContextReferences": [
-        "D-CASINO-02-H"
+        "D-CASINO-02-H",
+        "D-CASINO-08-H"
       ]
     },
     {
@@ -4187,7 +4190,8 @@
         "limitation": "No current position inferred; original retention and admission pending; no negative evidence inferred from search."
       },
       "districtContextReferences": [
-        "D-CASINO-02-S"
+        "D-CASINO-02-S",
+        "D-CASINO-08-S"
       ]
     },
     {
@@ -11840,7 +11844,10 @@
         },
         "positionInferenceAllowed": false,
         "modelWeight": 0
-      }
+      },
+      "districtContextReferences": [
+        "D-CASINO-07-H"
+      ]
     },
     {
       "lrlId": "15534",
@@ -12603,7 +12610,8 @@
         "notes": "PBS Your Legislators 2022-02-18 https://www.pbs.org/video/will-mn-legalize-sports-betting/ names Rarick as panelist; accessible page does not contain attributable transcript. Preserve as audiovisual lead, not a position."
       },
       "districtContextReferences": [
-        "D-CASINO-04-S"
+        "D-CASINO-04-S",
+        "D-CASINO-07-S"
       ]
     },
     {
@@ -67264,6 +67272,34 @@
       {
         "url": "https://pollfinder.sos.mn.gov/assets/maps/senate/1.pdf",
         "description": "September 2026 SOS official precinct-derived district description includes all Roseau County; page image reviewed."
+      },
+      {
+        "url": "https://www.sevenclanscasino.com/casino/thief-river-falls/",
+        "description": "Current Seven Clans operator site confirms Thief River Falls physical address."
+      },
+      {
+        "url": "https://co.pennington.mn.us/images/County_Board_docs_-_June_11th_2024.pdf",
+        "description": "Pennington County June 11 2024 board packet p.6 includes May 28 draft minutes naming Red Lake Gaming / Seven Clans Casino permit; context only, no recorded individual vote."
+      },
+      {
+        "url": "https://www.bia.gov/sites/default/files/dup/inline-files/508_compliant_2022.11.17_white_earth_buschelle_trust_acquisition_combined_final_asia_11.17.22_letter_to_tribe.pdf",
+        "description": "November 17 2022 DOI Buschelle Site decision pp.1,2,8 identifies casino parcel, Clearwater County and Falk Township. Page images reviewed."
+      },
+      {
+        "url": "https://www.starcasino.com/bagley/",
+        "description": "Current Shooting Star operator confirms separate Bagley physical premises."
+      },
+      {
+        "url": "https://www.blackbearcasinoresort.com/contactus.html",
+        "description": "Current Black Bear operator contact identifies physical address."
+      },
+      {
+        "url": "https://www.cityofcarlton.com/resources/area-businesses-and-resources/",
+        "description": "City of Carlton business directory independently identifies Black Bear casino physical address."
+      },
+      {
+        "url": "https://pollfinder.sos.mn.gov/assets/maps/legislative/11A.pdf",
+        "description": "September 2026 SOS official House 11A description includes all Carlton County; page image reviewed."
       }
     ],
     "method": "Obtain authoritative current public facility and licensed-site extracts with dated addresses, use official 2022-plan House/Senate boundary geometries applicable to roster, spatially join once, inspect boundary and address exceptions, retain original files and joins in shared context archive. No inference from proximity, donation, tribal affiliation or venue to vote direction. Do not scrape LCC API in bulk.",
@@ -67603,14 +67639,164 @@
           "servingEligible": false,
           "canonicalWriteAllowed": false,
           "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-06-H",
+          "venue": "Seven Clans Thief River Falls Casino",
+          "municipality": "Thief River Falls area, Pennington County",
+          "premises": "20595 Center Street East, Thief River Falls, MN 56701",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "March 2026 House Research printed pp.60 and 178 (PDF pp.62 and 180); map point 3 and physical address, both page images reviewed.",
+          "corroboratingPremisesSource": "https://www.sevenclanscasino.com/casino/thief-river-falls/",
+          "additionalPremisesSource": "https://co.pennington.mn.us/images/County_Board_docs_-_June_11th_2024.pdf",
+          "additionalPremisesLocator": "June 11 2024 Pennington County board packet PDF p.6, May 28 draft minutes recording a Red Lake Gaming / Seven Clans Casino fireworks permit; image reviewed, corroboration only, not proof of a named vote or specific parcel.",
+          "method": "Official dated casino map and physical address, operator confirmation, county contextual corroboration and whole-county district descriptions. House 1A and Senate 1 both include Pennington and neighboring Marshall County.",
+          "qualification": "Not a parcel or point-in-polygon check; county packet is draft and not a named policy vote. Context only, no stance or financial relationship.",
+          "seat": "house:1A",
+          "lrlId": "15538",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/1A.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS district description explicitly includes all Pennington and Marshall Counties; page image reviewed.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-06-S",
+          "venue": "Seven Clans Thief River Falls Casino",
+          "municipality": "Thief River Falls area, Pennington County",
+          "premises": "20595 Center Street East, Thief River Falls, MN 56701",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "March 2026 House Research printed pp.60 and 178 (PDF pp.62 and 180); map point 3 and physical address, both page images reviewed.",
+          "corroboratingPremisesSource": "https://www.sevenclanscasino.com/casino/thief-river-falls/",
+          "additionalPremisesSource": "https://co.pennington.mn.us/images/County_Board_docs_-_June_11th_2024.pdf",
+          "additionalPremisesLocator": "June 11 2024 Pennington County board packet PDF p.6, May 28 draft minutes recording a Red Lake Gaming / Seven Clans Casino fireworks permit; image reviewed, corroboration only, not proof of a named vote or specific parcel.",
+          "method": "Official dated casino map and physical address, operator confirmation, county contextual corroboration and whole-county district descriptions. House 1A and Senate 1 both include Pennington and neighboring Marshall County.",
+          "qualification": "Not a parcel or point-in-polygon check; county packet is draft and not a named policy vote. Context only, no stance or financial relationship.",
+          "seat": "senate:1",
+          "lrlId": "15485",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/1.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS district description explicitly includes all Pennington and Marshall Counties; page image reviewed.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-07-H",
+          "venue": "Black Bear Casino",
+          "municipality": "Carlton area, Carlton County",
+          "premises": "1785 Highway 210, Carlton, MN 55718",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "March 2026 House Research printed pp.60 and 163 (PDF pp.62 and 165), map point 12 and physical address; page images reviewed.",
+          "corroboratingPremisesSource": "https://www.blackbearcasinoresort.com/contactus.html",
+          "additionalPremisesSource": "https://www.cityofcarlton.com/resources/area-businesses-and-resources/",
+          "additionalPremisesLocator": "City of Carlton area business directory lists the casino at 1785 Hwy 210; corroborates physical site, not municipal incorporation boundary.",
+          "method": "Official dated casino inventory and location map corroborated by operator contact and municipal business directory; current whole-county official district descriptions.",
+          "qualification": "Not a parcel or point-in-polygon check. Distinct from Fond-du-Luth Casino; context only, no stance or financial relationship.",
+          "seat": "house:11A",
+          "lrlId": "15660",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/11A.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS district description explicitly includes all Carlton County; page image reviewed.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-07-S",
+          "venue": "Black Bear Casino",
+          "municipality": "Carlton area, Carlton County",
+          "premises": "1785 Highway 210, Carlton, MN 55718",
+          "premisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "premisesLocator": "March 2026 House Research printed pp.60 and 163 (PDF pp.62 and 165), map point 12 and physical address; page images reviewed.",
+          "corroboratingPremisesSource": "https://www.blackbearcasinoresort.com/contactus.html",
+          "additionalPremisesSource": "https://www.cityofcarlton.com/resources/area-businesses-and-resources/",
+          "additionalPremisesLocator": "City of Carlton area business directory lists the casino at 1785 Hwy 210; corroborates physical site, not municipal incorporation boundary.",
+          "method": "Official dated casino inventory and location map corroborated by operator contact and municipal business directory; current whole-county official district descriptions.",
+          "qualification": "Not a parcel or point-in-polygon check. Distinct from Fond-du-Luth Casino; context only, no stance or financial relationship.",
+          "seat": "senate:11",
+          "lrlId": "15445",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/11.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS district description explicitly includes all Carlton County; page image reviewed.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-08-H",
+          "venue": "Shooting Star Casino, Bagley",
+          "municipality": "Falk Township, Clearwater County",
+          "premises": "13325 340th Street, Bagley, MN 56621",
+          "premisesSource": "https://www.bia.gov/sites/default/files/dup/inline-files/508_compliant_2022.11.17_white_earth_buschelle_trust_acquisition_combined_final_asia_11.17.22_letter_to_tribe.pdf",
+          "premisesLocator": "US Department of the Interior decision dated November 17 2022, pp.1,2,8; page images reviewed. Buschelle Site in Clearwater County, casino on northern portion, tax parcel 06.004.0300, Falk Township tax allocation and jurisdiction identified.",
+          "corroboratingPremisesSource": "https://www.starcasino.com/bagley/",
+          "additionalPremisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "additionalPremisesLocator": "March 2026 House Research printed pp.60 and 185 (PDF pp.62 and 187), map point 7 and precise Bagley property street address; page images reviewed.",
+          "method": "Federal physical-site and township identification, current operator and House Research location corroboration; current official whole-township House and whole-county Senate descriptions.",
+          "qualification": "Historical federal decision is location evidence, not proof of present trust status or a parcel GIS join. Separate Mahnomen property; context only, no stance or financial relationship.",
+          "seat": "house:2B",
+          "lrlId": "15458",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/legislative/2B.pdf",
+          "districtLocator": "PDF p.3, September 2026 SOS district description explicitly lists Falk Township in Clearwater County; page image reviewed.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
+        },
+        {
+          "id": "D-CASINO-08-S",
+          "venue": "Shooting Star Casino, Bagley",
+          "municipality": "Falk Township, Clearwater County",
+          "premises": "13325 340th Street, Bagley, MN 56621",
+          "premisesSource": "https://www.bia.gov/sites/default/files/dup/inline-files/508_compliant_2022.11.17_white_earth_buschelle_trust_acquisition_combined_final_asia_11.17.22_letter_to_tribe.pdf",
+          "premisesLocator": "US Department of the Interior decision dated November 17 2022, pp.1,2,8; page images reviewed. Buschelle Site in Clearwater County, casino on northern portion, tax parcel 06.004.0300, Falk Township tax allocation and jurisdiction identified.",
+          "corroboratingPremisesSource": "https://www.starcasino.com/bagley/",
+          "additionalPremisesSource": "https://www.lrl.mn.gov/docs/2026/other/260720.pdf",
+          "additionalPremisesLocator": "March 2026 House Research printed pp.60 and 185 (PDF pp.62 and 187), map point 7 and precise Bagley property street address; page images reviewed.",
+          "method": "Federal physical-site and township identification, current operator and House Research location corroboration; current official whole-township House and whole-county Senate descriptions.",
+          "qualification": "Historical federal decision is location evidence, not proof of present trust status or a parcel GIS join. Separate Mahnomen property; context only, no stance or financial relationship.",
+          "seat": "senate:2",
+          "lrlId": "15395",
+          "districtSource": "https://pollfinder.sos.mn.gov/assets/maps/senate/2.pdf",
+          "districtLocator": "PDF p.2, September 2026 SOS district description explicitly includes all Clearwater County; page image reviewed.",
+          "observedOn": "2026-12-03",
+          "sourceReviewStatus": "official_publisher_location_and_district_description_reviewed",
+          "originalRetentionVerified": false,
+          "productionAdmissionVerified": false,
+          "positionInferenceAllowed": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0
         }
       ],
       "coverage": {
-        "distinctVenues": 7,
-        "distinctProjectedMembers": 12,
-        "houseDistrictLinks": 5,
-        "senateDistrictLinks": 7,
-        "remainingMembersWithoutVerifiedFacilityLink": 189
+        "distinctVenues": 10,
+        "distinctProjectedMembers": 13,
+        "houseDistrictLinks": 8,
+        "senateDistrictLinks": 10,
+        "remainingMembersWithoutVerifiedFacilityLink": 188
       },
       "holds": [
         {
@@ -67632,7 +67818,7 @@
           "sourceUrl": "https://gis.lcc.mn.gov/pdf/leg2022/house/11B.pdf"
         }
       ],
-      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 189 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
+      "qualification": "This is a bounded public-source contextual review, separate from political evidence. No position, financial relationship, employment, current office, or model inference. The 188 other members are not negative findings; comprehensive gaming facility/licensed premises and bulk geographic review remain outstanding. Original bytes and hash-backed archive receipts not obtained."
     },
     "tribalCasinoInventory": {
       "date": "2026-03",
@@ -67659,7 +67845,7 @@
         "Mystic Lake Casino Hotel",
         "Treasure Island Resort and Casino"
       ],
-      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Grand Portage, Mahnomen, Prairie’s Edge, Hinckley and Warroad separately corroborated; remaining 14 candidate locations not yet individually assigned from this inventory.",
+      "qualification": "Dated publisher inventory, not proof of every active site or Class II-only venue, not a complete licensed-premises census. Current operator verification and individual physical addresses required; no district inference from postal city or tribal headquarters. Eight candidate casino locations have separately corroborated district context (Grand Portage, Mahnomen, Prairie’s Edge, Hinckley, Warroad, Thief River Falls, Black Bear and Bagley); Hinckley House remains held. Remaining eleven candidate locations require individual district research.",
       "originalRetentionVerified": false
     }
   },
@@ -70750,12 +70936,12 @@
     "governmentHead": "191f2ac508d04f1c2eeca77f7698bd97b136b282",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 147,
+      "future_retention_review_required": 154,
       "cross_agent_hold_reuse": 4,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 184,
+    "total": 191,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -74723,7 +74909,13 @@
           "D-CASINO-01-H",
           "D-CASINO-01-S",
           "D-CASINO-05-H",
-          "D-CASINO-05-S"
+          "D-CASINO-05-S",
+          "D-CASINO-06-H",
+          "D-CASINO-06-S",
+          "D-CASINO-07-H",
+          "D-CASINO-07-S",
+          "D-CASINO-08-H",
+          "D-CASINO-08-S"
         ],
         "types": [
           "district_facility_inventory",
@@ -74877,7 +75069,8 @@
           "https://pollfinder.sos.mn.gov/assets/maps/legislative/2B.pdf"
         ],
         "references": [
-          "D-CASINO-02-H"
+          "D-CASINO-02-H",
+          "D-CASINO-08-H"
         ],
         "types": [
           "district_context"
@@ -74902,7 +75095,8 @@
           "https://pollfinder.sos.mn.gov/assets/maps/senate/2.pdf"
         ],
         "references": [
-          "D-CASINO-02-S"
+          "D-CASINO-02-S",
+          "D-CASINO-08-S"
         ],
         "types": [
           "district_context"
@@ -75079,7 +75273,8 @@
           "https://pollfinder.sos.mn.gov/assets/maps/senate/11.pdf"
         ],
         "references": [
-          "D-CASINO-04-S"
+          "D-CASINO-04-S",
+          "D-CASINO-07-S"
         ],
         "types": [
           "district_context"
@@ -75130,7 +75325,8 @@
           "https://pollfinder.sos.mn.gov/assets/maps/legislative/1A.pdf"
         ],
         "references": [
-          "D-CASINO-05-H"
+          "D-CASINO-05-H",
+          "D-CASINO-06-H"
         ],
         "types": [
           "district_context"
@@ -75155,7 +75351,8 @@
           "https://pollfinder.sos.mn.gov/assets/maps/senate/1.pdf"
         ],
         "references": [
-          "D-CASINO-05-S"
+          "D-CASINO-05-S",
+          "D-CASINO-06-S"
         ],
         "types": [
           "district_context"
@@ -75165,6 +75362,187 @@
         "governmentRefs": [],
         "exclusions": [
           "Context only; Dec 3 exact URL canonical metadata and bounded preseason source-review/district-original-review/gambling-original-review/house-original-review receipt candidate screen zero; aliases and source size require validation before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.sevenclanscasino.com/casino/thief-river-falls/",
+        "urls": [
+          "https://www.sevenclanscasino.com/casino/thief-river-falls/"
+        ],
+        "references": [
+          "D-CASINO-06-H",
+          "D-CASINO-06-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source-review/district-original-review/gambling-original-review/house-original-review receipt screen returned zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://co.pennington.mn.us/images/County_Board_docs_-_June_11th_2024.pdf",
+        "urls": [
+          "https://co.pennington.mn.us/images/County_Board_docs_-_June_11th_2024.pdf"
+        ],
+        "references": [
+          "D-CASINO-06-H",
+          "D-CASINO-06-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source-review/district-original-review/gambling-original-review/house-original-review receipt screen returned zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.blackbearcasinoresort.com/contactus.html",
+        "urls": [
+          "https://www.blackbearcasinoresort.com/contactus.html"
+        ],
+        "references": [
+          "D-CASINO-07-H",
+          "D-CASINO-07-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source-review/district-original-review/gambling-original-review/house-original-review receipt screen returned zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.cityofcarlton.com/resources/area-businesses-and-resources/",
+        "urls": [
+          "https://www.cityofcarlton.com/resources/area-businesses-and-resources/"
+        ],
+        "references": [
+          "D-CASINO-07-H",
+          "D-CASINO-07-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source-review/district-original-review/gambling-original-review/house-original-review receipt screen returned zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://pollfinder.sos.mn.gov/assets/maps/legislative/11A.pdf",
+        "urls": [
+          "https://pollfinder.sos.mn.gov/assets/maps/legislative/11A.pdf"
+        ],
+        "references": [
+          "D-CASINO-07-H"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source-review/district-original-review/gambling-original-review/house-original-review receipt screen returned zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.bia.gov/sites/default/files/dup/inline-files/508_compliant_2022.11.17_white_earth_buschelle_trust_acquisition_combined_final_asia_11.17.22_letter_to_tribe.pdf",
+        "urls": [
+          "https://www.bia.gov/sites/default/files/dup/inline-files/508_compliant_2022.11.17_white_earth_buschelle_trust_acquisition_combined_final_asia_11.17.22_letter_to_tribe.pdf"
+        ],
+        "references": [
+          "D-CASINO-08-H",
+          "D-CASINO-08-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source-review/district-original-review/gambling-original-review/house-original-review receipt screen returned zero. Recheck aliases, current source and size before guarded acquisition."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "future_retention_review_required"
+      },
+      {
+        "key": "https://www.starcasino.com/bagley/",
+        "urls": [
+          "https://www.starcasino.com/bagley/"
+        ],
+        "references": [
+          "D-CASINO-08-H",
+          "D-CASINO-08-S"
+        ],
+        "types": [
+          "district_context"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [],
+        "exclusions": [
+          "Context only; Dec 3 exact URL primary read-only canonical metadata and bounded preseason source-review/district-original-review/gambling-original-review/house-original-review receipt screen returned zero. Recheck aliases, current source and size before guarded acquisition."
         ],
         "preflight": {
           "metadataRows": 0,
