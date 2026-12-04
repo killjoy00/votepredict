@@ -791,3 +791,19 @@ test("Prairie’s Edge district context uses physical premises and dated whole-c
   for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.districtSource]) assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
  }
 });
+
+
+test("Hinckley facility context preserves the current House geometry hold",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const v=raw.districtContextSourcePlan.municipalityDistrictReview;
+ const links=v.links.filter((l:any)=>l.venue==="Grand Casino Hinckley");
+ assert.equal(links.length,1);
+ const l=links[0];
+ assert.equal(l.seat,"senate:11");assert.equal(l.lrlId,"15445");
+ assert.match(l.districtLocator,/September 2026.*all Pine County/);
+ assert.equal(l.positionInferenceAllowed,false);assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.modelWeight,0);
+ assert.ok(v.holds.some((h:any)=>h.venue===l.venue&&h.chamber==="house"&&h.candidateDistricts.includes("11B")));
+ assert.ok(raw.members.find((m:any)=>m.lrlId===l.lrlId).districtContextReferences.includes(l.id));
+ assert.ok(!raw.members.find((m:any)=>m.lrlId==="15534").districtContextReferences?.includes(l.id));
+ for(const url of [l.premisesSource,l.corroboratingPremisesSource,l.districtSource])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(url)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));
+});
