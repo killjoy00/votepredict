@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'docs/evaluation/source-proof/2027-education-questionnaire-leads-20261127.json'
+      - 'docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -13,6 +16,9 @@ on:
     paths:
       - 'docs/evaluation/2027-preseason-archive-batch-requests.md'
       - 'docs/evaluation/source-proof/2027-education-questionnaire-leads-20261127.json'
+      - 'docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -30,7 +36,7 @@ on:
         type: choice
         required: true
         default: initial
-        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2, policy-closeout-1]
+        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2, policy-closeout-1, government-house-1, government-house-2, government-house-3, government-house-4, government-house-5, government-house-6, government-house-7, government-document-1]
 permissions:
   contents: read
   actions: read
