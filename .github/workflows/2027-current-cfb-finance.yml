@@ -98,3 +98,67 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           FINANCE_CI_VERIFIED: 'true'
         run: node --import tsx scripts/run-2027-current-cfb-finance.ts --archive
+
+
+  returning-held-header-diagnostic:
+    if: github.repository == 'killjoy00/votepredict' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ops/1693-returning-header-diagnostic' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Inspect the two held returning report headers, public source only
+        shell: bash
+        run: |
+          node --import tsx --input-type=module <<'NODE'
+          import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+          import { tmpdir } from 'node:os';
+          import { join } from 'node:path';
+          import { execFileSync } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          import { reviewFinanceSummary, verifyReviewedReturningReportHeader, FINANCE_RETURNING_REVIEW_SHA, FINANCE_RETURNING_GAP_EVENT_SHA, FINANCE_RETURNING_GAP_RUN } from './src/evidence/2027-current-cfb-finance.ts';
+          import { cfbReportViewerUrl } from './src/evidence/cfb-current-report-acquisition.ts';
+          const manifest=JSON.parse(readFileSync('docs/evaluation/source-proof/2027-cfb-returning-registration-review-20261202.json','utf8'));
+          const targets=[{id:'15366',reg:'17093',seat:'house:24A'},{id:'15428',reg:'17735',seat:'house:9A'}];
+          const sha=b=>createHash('sha256').update(b).digest('hex');
+          // Print only bounded shapes of known identity fields, no addresses, contact details, or transaction data.
+          const allowed=new Set('report of receipts and expenditures for principal campaign committee candidate name registration number office sought state minnesota mn house senate representative representatives senator district legislative election duane r quam ii jr jeff w backer 17093 17735 24a 9a 09a 24 9 09 a b'.split(' '));
+          const safeShape=s=>s.split(/(\s+|[^a-zA-Z0-9]+)/).map(w=>/^[a-zA-Z0-9]+$/.test(w)?allowed.has(w.toLowerCase())?w:'[other]':/^\s+$/.test(w)?w.length>2?' | ':' ':w.replace(/[^,:()/-]/g,'')).join('').trim();
+          let failed=0;
+          for(const t of targets){
+            const a=manifest.records.find(r=>r.lrlId===t.id&&r.registrationNumber===t.reg&&r.seat===t.seat);
+            if(!a||a.reference.period!=='E'||a.reference.amendment!==0||a.reference.year!=='26'||a.reference.type!=='pcc'||a.reference.se!=='0'||a.reference.registrationNumber!==t.reg||a.reference.reportName!=='2026 Pre-General Report')throw Error('exact reviewed target/reference missing');
+            const reference=a.reference,url=cfbReportViewerUrl(reference);
+            let dir;
+            try{
+              const r=await fetch(url,{redirect:'error',headers:{accept:'application/pdf',referer:'https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/'+t.reg+'/2026/','user-agent':'VotePredict/2.0 bounded current candidate finance archive'},signal:AbortSignal.timeout(20000)});
+              if(r.status!==200||r.url!==url||!r.body||Number(r.headers.get('content-length')??0)>4194304)throw Error('source response held');
+              const reader=r.body.getReader();let bytes=0;const chunks=[];
+              try{for(;;){const x=await reader.read();if(x.done)break;bytes+=x.value.byteLength;if(bytes>4194304){await reader.cancel();throw Error('source size held');}chunks.push(x.value);}}finally{reader.releaseLock();}
+              const raw=Buffer.concat(chunks);if(raw.length<300||raw.subarray(0,5).toString('ascii')!=='%PDF-')throw Error('not PDF');
+              dir=mkdtempSync(join(tmpdir(),'vp-returning-held-header-'));const file=join(dir,'source.pdf');writeFileSync(file,raw,{mode:0o600});
+              const layout=execFileSync('pdftotext',['-f','1','-l','1','-layout',file,'-'],{encoding:'utf8',timeout:5000,maxBuffer:200000,stdio:['ignore','pipe','ignore']});
+              const content=execFileSync('pdftotext',['-f','1','-l','6','-layout','-nopgbrk',file,'-'],{encoding:'utf8',timeout:12000,maxBuffer:1500000,stdio:['ignore','pipe','ignore']});
+              const header=layout.replace(/\u0000/g,'').split(/\f|Committee\s+Transaction\s+Summary/i)[0].slice(0,12000);
+              const member={lrlId:a.lrlId,seat:a.seat,name:a.rosterName,electionName:a.electionName,cohort:'returning'};
+              const proof={kind:'reviewed_returning_registry_alias',sourceEventSha256:FINANCE_RETURNING_GAP_EVENT_SHA,sourceRunId:FINANCE_RETURNING_GAP_RUN,manifestSha256:FINANCE_RETURNING_REVIEW_SHA,diagnosticRunId:manifest.diagnostic.runId+':1',registryNameKey:a.registryNameKey,registrationNumber:a.registrationNumber,rosterName:a.rosterName,electionName:a.electionName,referenceReceiptSha256:a.referenceReceipt.bodySha256,sourceReviewLimit:'metadata_corroboration_original_identity_document_pending'};
+              const summary=reviewFinanceSummary(content,reference,new Date().toISOString());
+              const names=[...header.matchAll(/^[ \t]*Candidate[ \t]+Name[ \t]*:[ \t]*([^\r\n]+)$/gim)].map(x=>safeShape(x[1]));
+              const offices=[...header.matchAll(/^[ \t]*Office[ \t]+and[ \t]+District[ \t]*:[ \t]*([^\r\n]+)$/gim)].map(x=>safeShape(x[1]));
+              const regs=[...header.matchAll(/\bRegistration\s+Number\s*:\s*(\d{3,8})\b/gi)].map(x=>x[1]===t.reg?x[1]:'[other]');
+              const shape=header.split(/\r?\n/).filter(l=>/^\s*(?:Candidate\s+Name|Office\s+and\s+District)\s*:/i.test(l)||/\bRegistration\s+Number\s*:/i.test(l)).slice(0,12).map(safeShape);
+              console.log('CFB_RETURNING_HELD_HEADER_DIAGNOSTIC '+JSON.stringify({lrlId:t.id,reference,url,sha256:sha(raw),bytes:raw.length,observedAt:new Date().toISOString(),names,offices,registrations:regs,headerShape:shape,heading:/Report\s+of\s+Receipts\s+and\s+Expenditures\s+for\s+Principal\s+Campaign\s+Committee/i.test(header),legacyPass:verifyReviewedReturningReportHeader(layout,member,proof),summaryIdentityVerified:true,coverageEndOn:summary.coverageEndOn,boardReceivedOn:summary.boardReceivedOn,receiptVerified:summary.totalReceiptsCents!==null}));
+            }catch{failed++;console.log('CFB_RETURNING_HELD_HEADER_DIAGNOSTIC_HOLD '+JSON.stringify({lrlId:t.id,sourceOrParserHold:true}));}
+            finally{if(dir)rmSync(dir,{recursive:true,force:true});}
+          }
+          if(failed)process.exitCode=1;
+          NODE
