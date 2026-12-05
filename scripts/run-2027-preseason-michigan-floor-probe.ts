@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {PRESEASON_LIMITS} from '../src/operations/2027-preseason-evidence-archive.js';
 import {buildGovernmentPdfTargets,selectGovernmentPdfTargets,assertGovernmentPdfCapture,fetchGovernmentPdf} from '../src/operations/2027-preseason-government-pdfs.js';
-import {parseMichiganFloorRolls,type MichiganJournalScope} from '../src/operations/2027-preseason-michigan-floor-rolls.js';
+import {parseMichiganFloorRolls,correctMichiganPrintedFirstPage,type MichiganJournalScope} from '../src/operations/2027-preseason-michigan-floor-rolls.js';
 type Indexed=MichiganJournalScope&{candidateUrl:string;urlStatus:string;keylessSha256?:string;keylessBytes?:number};
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
 async function main(){
@@ -26,7 +26,8 @@ async function main(){
    dir=mkdtempSync(join(tmpdir(),'votepredict-michigan-floor-'));
    const file=join(dir,'original.pdf');writeFileSync(file,captured.raw,{mode:0o600});
    const layout=execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8',timeout:10000,maxBuffer:4000000,stdio:['ignore','pipe','ignore']});
-   const result=parseMichiganFloorRolls(layout,scope);
+   const corrected=correctMichiganPrintedFirstPage(scope,target.url,captured.receipt.bodySha256,captured.receipt.bodyBytes);
+   const result=parseMichiganFloorRolls(layout,corrected);
    parsed++;markers+=result.rollMarkers;candidates+=result.namedChoiceCandidates;held+=result.holds.length;unlisted+=result.noNamedChoice;
    // Only numeric locators, candidate choice/tallies, exact body/context
    // hashes and narrow bill hints. No source text, third-party names or PDF.

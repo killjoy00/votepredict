@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseMichiganFloorRolls} from '../src/operations/2027-preseason-michigan-floor-rolls.js';
+import {parseMichiganFloorRolls,correctMichiganPrintedFirstPage} from '../src/operations/2027-preseason-michigan-floor-rolls.js';
 const scope={year:2012,number:17,date:'2012-02-21',printedFirstPage:219};
 const others=Array.from({length:105},(_,i)=>'Member'+String.fromCharCode(65+Math.floor(i/26),65+i%26));
 const roster=['Olson',...others];
@@ -41,4 +41,15 @@ test('reject mismatched journal identity or page numbering; absence of roll mark
  assert.equal(parseMichiganFloorRolls(bad,scope).holds[0].reason,'ROLL_PAGE_HEADER');
  const empty=parseMichiganFloorRolls(cover+'\f'+page2+'Motion prevailed.',scope);
  assert.equal(empty.rollMarkers,0);assert.equal(empty.namedChoiceCandidates,0);
+});
+
+test('December 13 page correction is restricted to the exact journal URL, hash, date and size',()=>{
+ const s={year:2012,number:82,date:'2012-12-13',printedFirstPage:2712};
+ const u='https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-13-082.pdf',h='06ad9614321801aa7e6079c34e0729263c14d415a6b15001cca1dae8c49eb39e';
+ assert.equal(correctMichiganPrintedFirstPage(s,u,h,322947).printedFirstPage,2715);
+ for(const [url,hash,bytes] of [[u+'?x',h,322947],[u,'a'.repeat(64),322947],[u,h,322948]] as const)assert.equal(correctMichiganPrintedFirstPage(s,url,hash,bytes).printedFirstPage,2712);
+ assert.equal(correctMichiganPrintedFirstPage({...s,number:81},u,h,322947).printedFirstPage,2712);
+ const real=fixture(roster.slice(0,75),roster.slice(75)).replaceAll('February 21, 2012','December 13, 2012').replaceAll('No. 17','No. 82').replace('220 JOURNAL','2716 JOURNAL').replace('HOUSE 221','HOUSE 2717');
+ assert.equal(parseMichiganFloorRolls(real,s).holds[0].reason,'ROLL_PAGE_HEADER');
+ assert.equal(parseMichiganFloorRolls(real,correctMichiganPrintedFirstPage(s,u,h,322947)).records[0].firstPrintedPage,2716);
 });

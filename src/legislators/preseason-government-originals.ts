@@ -3,6 +3,7 @@ import {isDeepStrictEqual} from 'node:util';
 import house from '../../docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json';
 import pdfs from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json';
 import pdfProbe from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json';
+import olson from '../../docs/evaluation/source-proof/2027-olson-reviewed-floor-rolls-20261205.json';
 import {ROSTER_SHA,type ProjectedMember} from './preseason-preview';
 import type {HouseRecoveryDocument} from '../operations/2027-preseason-house-original-recovery';
 const HOUSE_TYPE='application/vnd.votepredict.2027-preseason-house-original-review+json';
@@ -84,5 +85,18 @@ export function reviewGovernmentOriginals(member:ProjectedMember,rows:Government
    local.set(url,{sourceUrl:url,publisher:d.publisher,pages:d.pages,purpose:d.purpose,bodySha:r.bodySha256,receiptSha:row.receipt_sha});
   }else held++;
  }
- return {choices:[...accepted.values()].flat().sort((a,b)=>b.date.localeCompare(a.date)||a.key.localeCompare(b.key)),documents:[...local.values()],houseDocuments:accepted.size,held:held+duplicates.size};
+ // A keyless reviewed question is not an admitted vote. Require the exact
+ // retained source body, review receipt and terminal archive proof above.
+ if(olson.schemaVersion!=='2027-olson-reviewed-floor-rolls-v1'||olson.ownerIssue!==1697||olson.lrlId!=='15701'||
+    olson.historicalOffice!=='Michigan House'||olson.historicalParty!=='R'||olson.historicalDistrict!=='55'||
+    olson.reviewed.length!==42||new Set(olson.reviewed.map(v=>v.date+':'+v.roll)).size!==42||
+    olson.servingEligible||olson.canonicalWriteAllowed||olson.modelWeight!==0)throw Error('Pinned Olson review scope');
+ const michiganChoices=member.lrlId==='15701'?olson.reviewed.flatMap(v=>{
+   const d=local.get(v.sourceUrl),pin=pdfProbe.results.find(r=>r.sourceUrl===v.sourceUrl&&r.lrlId==='15701'&&r.state==='publisher_pdf_context_located');
+   if(!d||!pin||d.bodySha!==v.bodySha256||pin.bodySha256!==v.bodySha256||pin.bodyBytes!==v.bodyBytes||
+      !sha(v.questionContextSha256)||!/^201[12]-\d{2}-\d{2}$/.test(v.date)||!/^([HS]B)\d+$/.test(v.bill)||v.choice!=='yea'||
+      !Number.isSafeInteger(v.roll)||v.roll<1||v.yeas<1||v.nays<0||v.yeas+v.nays>110||v.lastPdfPage<v.firstPdfPage||v.lastPrintedPage<v.firstPrintedPage)return [];
+   return [{...v,key:'mi-house:'+v.date+':'+v.roll,receiptSha:d.receiptSha}];
+ }).sort((a,b)=>b.date.localeCompare(a.date)||b.roll-a.roll):[];
+ return {choices:[...accepted.values()].flat().sort((a,b)=>b.date.localeCompare(a.date)||a.key.localeCompare(b.key)),michiganChoices,documents:[...local.values()],houseDocuments:accepted.size,held:held+duplicates.size};
 }

@@ -1,6 +1,16 @@
 import {createHash} from 'node:crypto';
 
 export type MichiganJournalScope={year:number;number:number;date:string;printedFirstPage:number};
+// Annual index says 2712, but the journal prints 2716 on PDF page 2
+// and 2781 on page 67. Only the exact independently fingerprinted
+// journal qualifies. All per-page header and list checks remain in force.
+export function correctMichiganPrintedFirstPage(scope:MichiganJournalScope,sourceUrl:string,bodySha256:string,bodyBytes:number):MichiganJournalScope{
+ if(scope.year===2012&&scope.number===82&&scope.date==='2012-12-13'&&scope.printedFirstPage===2712&&
+ sourceUrl==='https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-13-082.pdf'&&
+ bodySha256==='06ad9614321801aa7e6079c34e0729263c14d415a6b15001cca1dae8c49eb39e'&&bodyBytes===322947)
+  return {...scope,printedFirstPage:2715};
+ return scope;
+}
 type Line={text:string;page:number;pageHeader:boolean};
 type Choice='yea'|'nay'|'no_named_choice';
 type HeldRoll={roll:number;pdfPage:number;reason:string};
