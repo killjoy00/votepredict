@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {previewRoster,isIncoming,ROSTER_SHA} from '../legislators/preseason-preview.js';
 
 // Browser pre-review only. These expectations do NOT establish retained
 // originals, publication dates, exact question text, or permission to admit.
@@ -6,7 +7,7 @@ import {createHash} from 'node:crypto';
 // original, pin each reviewed question digest, and apply the protected
 // archive/receipt/ledger and semantic deduplication gates before admission.
 const EXPECTED=[
- ['Life','1','fetal_heartbeat_life_protection','support','Supports legal protection for unborn children after a heartbeat is detectable.'],
+ ['Life','1','fetal_heartbeat_life_protection','support','Supports protecting the right to life of an unborn child with a beating heart.'],
  ['Life','2','abortion_provider_public_funding','oppose','Opposes taxpayer funding of organizations providing abortions.'],
  ['Life','3','physician_assisted_suicide','oppose','Opposes voluntary physician-assisted suicide for terminally ill patients.'],
  ['First Amendment','4','professional_licensing_belief_protection','support','Supports prohibiting belief-based denial of professional licenses and certifications.'],
@@ -20,7 +21,7 @@ const EXPECTED=[
  ['Education','11','school_health_parental_disclosure','support','Supports requiring schools to disclose children’s health information and treatment to parents.'],
  ['Education','12','school_curriculum_access_and_opt_out','support','Supports parental curriculum access and the ability to opt children out of specified lessons or activities.'],
  ['Health and Welfare','13','medical_worker_conscience_protection','support','Supports employment protection for health workers declining procedures or treatments on conscience grounds.'],
- ['Health and Welfare','14','female_sex_separated_facilities','support','Supports restricting female-designated sex-separated facilities to females.'],
+ ['Health and Welfare','14','female_sex_separated_facilities','support','Supports excluding males who identify as female from female-designated sex-separated spaces.'],
  ['Health and Welfare','15','pregnancy_center_government_protection','support','Supports protecting pregnancy centers against government targeting or penalties.'],
 ] as const;
 
@@ -31,8 +32,8 @@ export type ExtractedResponseTable={
 };
 export const normalizedQuestionDigest=(text:string)=>createHash('sha256').update(text.normalize('NFC').replace(/\s+/gu,' ').trim()).digest('hex');
 
-// Fail closed on changes to the browser-reviewed matrix. This is a pure
-// structural/semantic precheck, not an extractor or an admission function.
+// Fail closed on changes to the browser-reviewed matrix. This function is a pure
+// structural/semantic check; production binding is separate.
 // A later manifest must pin the digests from actual retained HTML, not a
 // browser transcription or fixture. No fabricated archive pins are supplied.
 export function verifyFreedomResponseMatrix(tables:readonly ExtractedResponseTable[],reviewedQuestionDigests:Readonly<Record<string,string>>){
@@ -124,8 +125,11 @@ export function extractFreedomTables(original:Buffer):ExtractedResponseTable[]{
  }
  // Identity independently verified from the archived source, not just a URL.
  const names=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/gi)].map(m=>cellText(m[1]));
- const prefix=cellText(html.split(/<table\b/i)[0]);
- if(names.filter(n=>n===FREEDOM_CLOSEOUT.memberName).length!==1||!/\bDistrict:\s*20B\b/i.test(prefix)||!/\bState House or Assembly\b/i.test(prefix)||!prefix.includes('https://bertschingerforhouse.com/'))throw Error('freedom_html_identity');
+ const prefix=html.split(/<table\b/i)[0];
+ const district=[...prefix.matchAll(/<h6>\s*<b>District:&nbsp;?<\/b>\s*<\/h6>\s*<h6>\s*([^<]+?)\s*<\/h6>/gi)];
+ const office=[...prefix.matchAll(/<h6>\s*<b>Office:&nbsp;?<\/b>\s*<\/h6>\s*<h6>\s*([^<]+?)\s*<\/h6>/gi)];
+ const campaign=[...prefix.matchAll(/<h6>\s*https:\/\/bertschingerforhouse\.com\/\s*<\/h6>/gi)];
+ if(names.length!==1||names[0]!==FREEDOM_CLOSEOUT.memberName||district.length!==1||cellText(district[0][1])!=='20B'||office.length!==1||cellText(office[0][1])!=='State House or Assembly'||campaign.length!==1)throw Error('freedom_html_identity');
  if(tables.length!==5)throw Error('freedom_html_table_count');
  return tables;
 }
@@ -138,7 +142,7 @@ export function bindFreedomPolicy(p:ReviewPins,receipt:ArchivedBlob,original:Arc
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(p.observedAt));
  if(day<'2026-12-03'||day>='2027-01-12'||p.reviewedOn<day)throw Error('freedom_archive_dates');
  const s=checkedJson(receipt,f.receiptType,p.sourceReceiptSha256);
- if(!flags(s)||!identity(s)||s.schemaVersion!=='2027-preseason-source-review-v1'||s.sourceUrl!==f.sourceUrl||s.sourceKind!==f.sourceKind||s.publisher!==f.publisher||s.runId!==p.sourceRunId||s.observedAt!==p.observedAt||s.bodySha256!==p.sourceBodySha256||s.bodyBytes!==p.sourceBodyBytes||s.identityNameMentioned!==true||s.rawBodyRetained!==true)throw Error('freedom_archive_receipt');
+ if(!flags(s)||!identity(s)||s.schemaVersion!=='2027-preseason-source-review-v1'||s.sourceUrl!==f.sourceUrl||s.sourceKind!==f.sourceKind||s.publisher!==f.publisher||s.runId!==p.sourceRunId||s.observedAt!==p.observedAt||s.bodySha256!==p.sourceBodySha256||s.bodyBytes!==p.sourceBodyBytes||s.identityNameMentioned!==true||s.rawBodyRetained!==true||s.claimedPublicationAt!==null)throw Error('freedom_archive_receipt');
  if(original.media_type!=='application/octet-stream'||original.sha256!==p.sourceBodySha256||!Buffer.isBuffer(original.body)||original.body.length!==p.sourceBodyBytes||digest(original.body)!==p.sourceBodySha256)throw Error('freedom_archive_original');
  if(events.length!==2||p.startSha256===p.completionSha256)throw Error('freedom_archive_event_inventory');
  const startRow=events.find(x=>x.sha256===p.startSha256),endRow=events.find(x=>x.sha256===p.completionSha256);
@@ -154,4 +158,47 @@ export function bindFreedomPolicy(p:ReviewPins,receipt:ArchivedBlob,original:Arc
  const statements=verifyFreedomResponseMatrix(extractFreedomTables(original.body),p.questionDigests);
  if(statements.some(s=>old.statements.some((x:any)=>x.topic===s.topic)))throw Error('freedom_archive_duplicate_topic');
  return {schemaVersion:'2027-preseason-archived-policy-review-v1',session:'2027-2028',batch:p.reviewedOn+'-incoming-freedom-questionnaire-closeout',rosterSha256:f.rosterSha256,rosterStatus:'projected_not_activation_verified',lrlId:f.lrlId,seat:f.seat,memberName:f.memberName,sourceUrl:f.sourceUrl,sourceKind:f.sourceKind,publisher:f.publisher,observedAt:p.observedAt,reviewedOn:p.reviewedOn,sourceReceiptSha256:p.sourceReceiptSha256,sourceBodySha256:p.sourceBodySha256,sourceBodyBytes:p.sourceBodyBytes,sourceRunId:p.sourceRunId,sourceClaimedDate:null,priorObservationReviewSha256s:[...p.priorObservationReviewSha256s],sourceStartSha256:p.startSha256,sourceCompletionSha256:p.completionSha256,reviewOutcome:'candidate_attributed_positions_reviewed',observedThrough:'manual_semantic_review_and_exact_html_response_matrix_verification',statements:statements.map(s=>({...s,independentEvidenceProved:false})),exactRawBodyMatchingReviewProved:true,rawBodyRetained:true,availableBeforeObservationProved:false,reviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
+}
+
+export const FREEDOM_POLICY_MARKER='VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT_FREEDOM_20261205';
+export const FREEDOM_POLICY_BATCH='2026-12-05-incoming-freedom-questionnaire-closeout';
+// Exact primary retained original, receipt, ledger and normalized question text
+// reviewed on Dec 5; raw HTML and incidental contact data stay in the archive.
+const REVIEWED_PIN:ReviewPins={
+ sourceReceiptSha256:'49c063b8558b4448c34bfa7b1f43bb8fabb0f6fcaf0865729fbdd83deced0d20',
+ sourceBodySha256:'26e81969294439f722713ca99a3baf701870c3e1629683d13c0d471e9e95307b',
+ sourceBodyBytes:66318,sourceRunId:'47533308896:1',observedAt:'2026-12-05T14:59:04.988Z',reviewedOn:'2026-12-05',
+ startSha256:'98cedfa6a7dea052e6d5fbbcdccb1996168bbd14daaabfffddd1a1edafa9d671',
+ completionSha256:'0c2cb2f4ff38b069d31f682e6cd754248698396aa067bf5d8255724ba7f544a0',
+ priorObservationReviewSha256s:[FREEDOM_CLOSEOUT.priorSha],
+ questionDigests:{
+ '1':'761ff003ba3f57ed8917308dbc492965d006c20029643a44f7a1b13d62621a26',
+ '2':'d68ce4c8493b30973e9c28252793d92cce45b8d4aa5dc3cdebc20e89bf0de2bd',
+ '3':'805400d354ac25146bb69364a3d8c19a2baac2276d7790bfa063a5d2fc0c1353',
+ '4':'f685bdba1681fc1e83011864364cd2ec4a10474556d2c8376412f3fdafabf672',
+ '5':'4325be817513da055da8dc305a9896a9313308c8e59aeffd1164485788787bec',
+ '6':'10c91f0a60fea7fc5a6590dcfb6376b9d1f09127a6da059c14cec35f4279540b',
+ '7':'8cbda87a0bd8f3da12be6a7b3a18b39e4c2b64377c771bc201fefe35bd6e9a40',
+ '8(a)':'37547467335599bb53f844b3517d4ac98177010ed56708b8ca6ae1723aac81c9',
+ '8(b)':'8690dbdea50b4b4dc4cc94c57dd1b4ddb0af6c8977713f5556fcc18a844d6368',
+ '9':'f6952c0c4af1cde54f4d58e1fc59e7dfa32c276434651c96a1b4b869c28eaa6e',
+ '10':'590dc8d3f6384d2441a0d69f8aa5126b1484bfd04168836bae8cc5fe161ce013',
+ '11':'5c61d155d3a73479619e1e876ac78c479d0a4e356efb12889c2e2c768ca285ff',
+ '12':'6da8298c40a3517e15540e5ebcaf99e4b302433d594f8d85936258ea5b362817',
+ '13':'2964555c6a090e06e1a758400c0386392f2255e70c5de4d8c2967dbad8a8a660',
+ '14':'44eb47b50e1c28f0826de960a04cac3be4afd08b23534524d000fb3e04af71ea',
+ '15':'5539f125a190084815e37633a7d8a4493fbdd2b3297e701fd06af7b1da922349'
+ }};
+export function freedomPolicySelected(message:string){
+ const markers=message.split(/\r?\n/).filter(x=>x.includes('VOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT'));
+ return markers.length===1&&markers[0]===FREEDOM_POLICY_MARKER;
+}
+export function freedomPolicyPlan(){
+ const p=REVIEWED_PIN,f=FREEDOM_CLOSEOUT;
+ const members=previewRoster().filter(m=>isIncoming(m)&&m.lrlId===f.lrlId&&m.seat===f.seat&&m.name===f.memberName);
+ if(ROSTER_SHA!==f.rosterSha256||members.length!==1||Object.keys(p.questionDigests).length!==16||EXPECTED.some(r=>!sha(p.questionDigests[r[1]]))||new Set(Object.values(p.questionDigests)).size!==16)throw Error('freedom_review_plan_scope');
+ return p;
+}
+export function assertFreedomUnadmitted(rows:readonly {n:unknown}[]){
+ if(rows.length!==1||rows[0].n!==0)throw Error('freedom_prior_validation_or_supplement_present');
 }

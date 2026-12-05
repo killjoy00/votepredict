@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {normalizedQuestionDigest,verifyFreedomResponseMatrix,extractFreedomTables,bindFreedomPolicy,type ExtractedResponseTable} from '../src/operations/2027-preseason-freedom-questionnaire-review.js';
+import {createHash} from 'node:crypto';
+import {previewRoster,reviewPreviewArchive,TYPES} from '../src/legislators/preseason-preview.js';
+import {normalizedQuestionDigest,verifyFreedomResponseMatrix,extractFreedomTables,bindFreedomPolicy,FREEDOM_CLOSEOUT,FREEDOM_POLICY_MARKER,freedomPolicySelected,freedomPolicyPlan,assertFreedomUnadmitted,type ExtractedResponseTable} from '../src/operations/2027-preseason-freedom-questionnaire-review.js';
 
 // Synthetic table only: no production/source digest or claim of real HTML.
 const groups=[
@@ -50,7 +52,7 @@ test('rejects wrong section order and extra sections',()=>{
 
 function htmlFixture(){
  const {tables,pins}=fixture();
- const html='<h1>Sara Bertschinger</h1><p>District: <b>20B</b></p><p>State House or Assembly</p><p>https://bertschingerforhouse.com/</p>'+tables.map(t=>'<table><thead><tr>'+[t.section,...t.columns].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><td><b>'+r.questionId+'.</b> '+r.questionText+'</td>'+r.responseCells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('');
+ const html='<h1>Sara Bertschinger</h1><h6><b>District:&nbsp</b></h6><h6>20B</h6><h6><b>Office:&nbsp</b></h6><h6>State House or Assembly</h6><h6>https://bertschingerforhouse.com/</h6>'+tables.map(t=>'<table><thead><tr>'+[t.section,...t.columns].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><td><b>'+r.questionId+'.</b> '+r.questionText+'</td>'+r.responseCells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('');
  return {html,pins};
 }
 test('bounded HTML extractor verifies standard table structure and identity',()=>{
@@ -72,4 +74,55 @@ test('retained HTML mark or question mutation fails the reviewed matrix',()=>{
 test('binding fails before admission if real source and prior pins are absent',()=>{
  const empty={sha256:'',media_type:'',body:Buffer.alloc(0)};
  assert.throws(()=>bindFreedomPolicy({sourceReceiptSha256:'',sourceBodySha256:'',sourceBodyBytes:0,sourceRunId:'',observedAt:'',reviewedOn:'',startSha256:'',completionSha256:'',priorObservationReviewSha256s:[],questionDigests:{}},empty,empty,[],[]),/freedom_archive_pins/);
+});
+
+const hash=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
+const blob=(media_type:string,value:unknown)=>{const body=Buffer.isBuffer(value)?value:Buffer.from(JSON.stringify(value));return {media_type,body,sha256:hash(body)};};
+// Existing browser-only review receipt, exactly hash-verified; the HTML,
+// acquisition metadata and questions in the fixture below are synthetic.
+const oldPrior=blob(FREEDOM_CLOSEOUT.priorType,Buffer.from("{\"schemaVersion\":\"2027-preseason-browser-policy-review-v1\",\"session\":\"2027-2028\",\"batch\":\"2026-11-26-incoming-policy-review-v1\",\"rosterSha256\":\"3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd\",\"rosterStatus\":\"projected_not_activation_verified\",\"lrlId\":\"15667\",\"seat\":\"house:20B\",\"memberName\":\"Sara Bertschinger\",\"sourceUrl\":\"https://ballotpedia.org/Sara_Bertschinger\",\"publisher\":\"Ballotpedia\",\"sourceKind\":\"published_candidate_questionnaire\",\"sourceClaimedDate\":null,\"reviewedOn\":\"2026-11-26\",\"sourceLocator\":\"Candidate Connection 2026, key messages\",\"observedThrough\":\"browser_rendered_public_source\",\"separateProbeRunId\":\"45919777117\",\"separateProbeState\":\"SOURCE_HTTP_202\",\"exactRawBodyMatchingBrowserReviewProved\":false,\"rawBodyRetained\":false,\"availableBeforeObservationProved\":false,\"statements\":[{\"topic\":\"government_oversight\",\"direction\":\"support\",\"paraphrase\":\"Advocates accountability and transparency in state government.\",\"representation\":\"reviewer_paraphrase_of_candidate_position\",\"billId\":null,\"voteChoice\":null},{\"topic\":\"taxation_regulation\",\"direction\":\"support_reduction\",\"paraphrase\":\"Argues that taxes and regulation are excessive and advocates easing them for businesses.\",\"representation\":\"reviewer_paraphrase_of_candidate_position\",\"billId\":null,\"voteChoice\":null}],\"reviewRequired\":true,\"servingEligible\":false,\"canonicalWriteAllowed\":false,\"modelWeight\":0}"));
+function boundFixture(){
+ const f=FREEDOM_CLOSEOUT,{html,pins}=htmlFixture(),original=blob('application/octet-stream',Buffer.from(html));
+ const runId='12345:1',observedAt='2026-12-05T14:59:04.988Z';
+ const receiptValue={schemaVersion:'2027-preseason-source-review-v1',session:'2027-2028',rosterSha256:f.rosterSha256,lrlId:f.lrlId,seat:f.seat,sourceUrl:f.sourceUrl,sourceKind:f.sourceKind,publisher:f.publisher,runId,observedAt,bodySha256:original.sha256,bodyBytes:original.body.length,claimedPublicationAt:null,identityNameMentioned:true,rawBodyRetained:true,reviewRequired:true,modelWeight:0,servingEligible:false,canonicalWriteAllowed:false};
+ const receipt=blob(f.receiptType,receiptValue);
+ const common={schemaVersion:'2027-preseason-archive-event-v1',runId,day:'2026-12-05',batch:'policy-closeout-1'};
+ const start=blob(f.eventType,{...common,state:'started',auth:'existing-protected-neon-role-switch'});
+ const end=blob(f.eventType,{...common,state:'completed',summary:{batch:common.batch,targets:1,attempted:1,bytes:original.body.length,rawBodiesRetained:1,membersObserved:1,previouslyArchived:0,failed:0,servingEvidenceCreated:0}});
+ const pin={sourceReceiptSha256:receipt.sha256,sourceBodySha256:original.sha256,sourceBodyBytes:original.body.length,sourceRunId:runId,observedAt,reviewedOn:'2026-12-05',startSha256:start.sha256,completionSha256:end.sha256,priorObservationReviewSha256s:[f.priorSha],questionDigests:pins};
+ return {pin,receipt,receiptValue,original,events:[start,end],prior:[oldPrior]};
+}
+test('exact bound original produces 16 non-serving directional observations and profile accepts them',()=>{
+ const {pin,receipt,receiptValue,original,events,prior}=boundFixture();
+ assert.equal(oldPrior.sha256,FREEDOM_CLOSEOUT.priorSha);
+ const record=bindFreedomPolicy(pin,receipt,original,events,prior);
+ assert.equal(record.statements.length,16);
+ assert.equal(record.statements.filter(s=>s.direction==='oppose').length,2);
+ assert.equal(record.sourceClaimedDate,null);
+ assert.equal(record.modelWeight,0);assert.equal(record.servingEligible,false);assert.equal(record.canonicalWriteAllowed,false);
+ const member=previewRoster().find(m=>m.lrlId===FREEDOM_CLOSEOUT.lrlId)!;
+ const row={sha256:hash(Buffer.from(JSON.stringify(record))),media_type:TYPES.supplement,value:record,original_present:true,receipt_value:receiptValue,prior_value:null};
+ const result=reviewPreviewArchive(member,[row]);
+ assert.equal(result.held,0);assert.equal(result.policies.length,16);
+ assert.ok(result.policies.every(p=>p.sourceKind==='published_candidate_questionnaire'&&!p.nonDirectional&&p.exactQuote===undefined));
+ assert.equal(reviewPreviewArchive(member,[{...row,original_present:false}]).policies.length,0);
+ assert.equal(reviewPreviewArchive(member,[{...row,receipt_value:{...receiptValue,identityNameMentioned:false}}]).policies.length,0);
+});
+test('rejects original tamper, receipt mismatch, incomplete ledger, changed prior and replay',()=>{
+ const {pin,receipt,original,events,prior}=boundFixture();
+ assert.throws(()=>bindFreedomPolicy(pin,receipt,{...original,body:Buffer.from('wrong')},events,prior),/freedom_archive_original/);
+ assert.throws(()=>bindFreedomPolicy(pin,{...receipt,body:Buffer.from('{}')},original,events,prior),/freedom_archive_metadata_digest/);
+ assert.throws(()=>bindFreedomPolicy(pin,receipt,original,events.slice(0,1),prior),/freedom_archive_event_inventory/);
+ assert.throws(()=>bindFreedomPolicy(pin,receipt,original,[events[0],{...events[1],body:Buffer.from('{}')}],prior),/freedom_archive_metadata_digest/);
+ assert.throws(()=>bindFreedomPolicy(pin,receipt,original,events,[]),/freedom_archive_prior_inventory/);
+ assert.throws(()=>bindFreedomPolicy(pin,receipt,original,events,[...prior,...prior]),/freedom_archive_prior_inventory/);
+ assert.doesNotThrow(()=>assertFreedomUnadmitted([{n:0}]));
+ for(const rows of [[],[{n:1}],[{n:'0'}],[{n:0},{n:0}]])assert.throws(()=>assertFreedomUnadmitted(rows),/freedom_prior_validation_or_supplement_present/);
+});
+test('only exact single reviewed activation marker and pinned production manifest',()=>{
+ assert.equal(freedomPolicySelected('Reviewed closeout\n'+FREEDOM_POLICY_MARKER),true);
+ assert.equal(freedomPolicySelected(FREEDOM_POLICY_MARKER+'\n'+FREEDOM_POLICY_MARKER),false);
+ assert.equal(freedomPolicySelected('prefix '+FREEDOM_POLICY_MARKER),false);
+ assert.equal(freedomPolicySelected(FREEDOM_POLICY_MARKER+'\nVOTEPREDICT_2027_PRESEASON_POLICY_SUPPLEMENT_EDUCATION_20261202'),false);
+ const pin=freedomPolicyPlan();assert.equal(pin.sourceBodyBytes,66318);assert.equal(Object.keys(pin.questionDigests).length,16);assert.equal(pin.sourceRunId,'47533308896:1');
 });

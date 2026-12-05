@@ -3,6 +3,19 @@ import {parseCfbCurrentReportGrid,cfbReportViewerUrl} from './cfb-current-report
 import type {CfbReportViewerReference} from './cfb-report-pdf-proof';
 import returningReview from '../../docs/evaluation/source-proof/2027-cfb-returning-registration-review-20261202.json';
 export const FINANCE_LIMITS=Object.freeze({incoming:12,returning:12,requests:80,maxGridBytes:2*1024*1024,maxPdfBytes:4*1024*1024,maxBytes:48*1024*1024,runMs:240000});
+// Keep the original pilot limits immutable; only the explicitly versioned,
+ // returning-only expansion after incoming coverage is complete uses the new policy.
+export const FINANCE_RETURNING_POLICY='2026-12-04-returning-24x3-v1';
+export const FINANCE_RETURNING_POLICY_START='2026-12-04';
+export const FINANCE_RETURNING_LIMITS=Object.freeze({incoming:0,returning:24,batchesPerDay:3});
+export function financeBatchLimits(policy:unknown,eventDay:string){
+  if(policy===undefined)return {...FINANCE_LIMITS,batchesPerDay:1};
+  if(policy!==FINANCE_RETURNING_POLICY||eventDay<FINANCE_RETURNING_POLICY_START)throw Error('finance_history_limit_policy');
+  return FINANCE_RETURNING_LIMITS;
+}
+export function financeSourceMustStop(reason:string){
+  return /^finance_http_\d+$/.test(reason)||['finance_source_transport','finance_source_timeout','finance_budget_exhausted','finance_source_size_limit','finance_source_url_mismatch','finance_redirect_scope_hold','finance_redirect_missing_location'].includes(reason);
+}
 export const FINANCE_ROSTER_SHA='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
 export const FINANCE_RECEIPT_TYPE='application/vnd.votepredict.2027-preseason-finance-report-review+json';
 export const FINANCE_EVENT_TYPE='application/vnd.votepredict.2027-preseason-finance-collection+json';
@@ -390,11 +403,11 @@ export function selectCurrentFinanceReference(references:readonly CfbReportViewe
   if(!Number.isInteger(selected[0].amendment)||selected[0].amendment<0||selected[0].amendment>100||!/^[-a-zA-Z0-9]{1,12}$/.test(selected[0].period)||!/^[-a-zA-Z0-9]{1,12}$/.test(selected[0].se))return {reference:null,reason:'invalid_reference'};
   return {reference:selected[0],reason:null};
 }
-export function selectFinancePilot<T extends {member:FinanceMember;identityReview?:FinanceIdentityReview}>(rows:readonly T[],prior:ReadonlySet<string>=new Set()){
+export function selectFinancePilot<T extends {member:FinanceMember;identityReview?:FinanceIdentityReview}>(rows:readonly T[],prior:ReadonlySet<string>=new Set(),limits:{incoming:number;returning:number}=FINANCE_LIMITS){
   // Drain the existing exact-match returning queue first. Keep the prior
   // deterministic numeric ordering inside each class and all cohort caps.
   const fresh=rows.filter(r=>!prior.has(r.member.lrlId)).sort((a,b)=>Number(a.identityReview?.kind==='reviewed_returning_registry_alias')-Number(b.identityReview?.kind==='reviewed_returning_registry_alias')||Number(a.member.lrlId)-Number(b.member.lrlId));
-  return [...fresh.filter(r=>r.member.cohort==='incoming').slice(0,FINANCE_LIMITS.incoming),...fresh.filter(r=>r.member.cohort==='returning').slice(0,FINANCE_LIMITS.returning)];
+  return [...fresh.filter(r=>r.member.cohort==='incoming').slice(0,limits.incoming),...fresh.filter(r=>r.member.cohort==='returning').slice(0,limits.returning)];
 }
 function reportDate(s:string){
   let m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s.trim());if(m)return day(m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'));
@@ -432,13 +445,44 @@ const HEADER_RETRY_TARGETS=Object.freeze([
 ] as const);
 export const FINANCE_HEADER_RETRY_IDS=Object.freeze(HEADER_RETRY_TARGETS.map(t=>t.lrlId));
 export function financeHeaderRetryTarget(id:string){return HEADER_RETRY_TARGETS.find(t=>t.lrlId===id);}
+// Exact returning-only reconciliation, bound to the two December 4 holds and
+// the official originals retrieved by the keyless diagnostic 47475191433:1.
+export const FINANCE_RETURNING_HEADER_RETRY_EVENT_SHA='993a28e33cf7e7ec0a2b0ea8056b6fac694373ee7c1c7401b4a20419766e6bf2';
+export const FINANCE_RETURNING_HEADER_RETRY_RUN='47425177163:1';
+export const FINANCE_RETURNING_HEADER_RETRY_MARKER='VOTEPREDICT_2027_CFB_REVIEWED_RETURNING_HEADER_RETRY_20261204';
+const RETURNING_HEADER_RETRY_TARGETS=Object.freeze([
+  {lrlId:'15366',seat:'house:24A',registrationNumber:'17093',amendment:0,reportName:'2026 Pre-General Report',registryNameKey:'quam duane r jr',candidateName:'Quam,Duane R',bodySha256:'6bd3b5f6aeea8cd97821b568471f2225df264660a435ae7e241e6dd09e67e845',bodyBytes:22487,boardReceivedOn:'2026-10-21'},
+  {lrlId:'15428',seat:'house:9A',registrationNumber:'17735',amendment:0,reportName:'2026 Pre-General Report',registryNameKey:'backer jeff w jr',candidateName:'Backer,Jeff W',bodySha256:'b9899cc1d8c67c43f02b7b9f02162b072d025356bd6fd57e925974e2fb5ca44f',bodyBytes:31186,boardReceivedOn:'2026-10-26'},
+] as const);
+export const FINANCE_RETURNING_HEADER_RETRY_IDS=Object.freeze(RETURNING_HEADER_RETRY_TARGETS.map(t=>t.lrlId));
+export function financeReturningHeaderRetryTarget(id:string){return RETURNING_HEADER_RETRY_TARGETS.find(t=>t.lrlId===id);}
+export function financeAnyHeaderRetryTarget(id:string){return financeHeaderRetryTarget(id)??financeReturningHeaderRetryTarget(id);}
+export function financeHeaderRetryGroup(ids:unknown){
+  const same=(expected:readonly string[])=>Array.isArray(ids)&&ids.length===expected.length&&new Set(ids).size===expected.length&&expected.every(id=>ids.includes(id));
+  if(same(FINANCE_HEADER_RETRY_IDS))return {cohort:'incoming' as const,priorEventSha256:FINANCE_HEADER_RETRY_EVENT_SHA,priorRunId:FINANCE_HEADER_RETRY_RUN,diagnosticRunId:'46909010717:1',priorDay:'2026-12-01'};
+  if(same(FINANCE_RETURNING_HEADER_RETRY_IDS))return {cohort:'returning' as const,priorEventSha256:FINANCE_RETURNING_HEADER_RETRY_EVENT_SHA,priorRunId:FINANCE_RETURNING_HEADER_RETRY_RUN,diagnosticRunId:'47475191433:1',priorDay:'2026-12-04'};
+  return undefined;
+}
+function headerRetryGroupForId(id:string){
+  return financeHeaderRetryTarget(id)?financeHeaderRetryGroup(FINANCE_HEADER_RETRY_IDS):financeReturningHeaderRetryTarget(id)?financeHeaderRetryGroup(FINANCE_RETURNING_HEADER_RETRY_IDS):undefined;
+}
 export function financeHeaderRetryReference(id:string,ref:unknown){
-  const t=financeHeaderRetryTarget(id),r=ref as CfbReportViewerReference|undefined;
+  const t=financeAnyHeaderRetryTarget(id),r=ref as CfbReportViewerReference|undefined;
   return !!t&&!!r&&r.filingYear===2026&&r.year==='26'&&r.type==='pcc'&&r.period==='E'&&r.se==='0'&&r.registrationNumber===t.registrationNumber&&r.amendment===t.amendment&&r.reportName===t.reportName;
 }
 export function financeHeaderRetryOriginal(id:string,header:string,receipt:{bodySha256:string;bodyBytes:number},boardReceivedOn:string){
-  const t=financeHeaderRetryTarget(id);
+  const t=financeAnyHeaderRetryTarget(id);
   if(!t||receipt.bodySha256!==t.bodySha256||receipt.bodyBytes!==t.bodyBytes||boardReceivedOn!==t.boardReceivedOn)return false;
+  if(financeReturningHeaderRetryTarget(id)){
+    const h=header.replace(/\u0000/g,'').split(/\f|Committee\s+Transaction\s+Summary/i)[0].slice(0,12000);
+    const names=[...h.matchAll(/^[ \t]*Candidate[ \t]+Name[ \t]*:[ \t]*([^\r\n]+)$/gim)];
+    const offices=[...h.matchAll(/^[ \t]*Office[ \t]+and[ \t]+District[ \t]*:[ \t]*([^\r\n]+)$/gim)];
+    const regs=[...h.matchAll(/\bRegistration\s+Number\s*:\s*(\d{3,8})\b/gi)];
+    return /Report\s+of\s+Receipts\s+and\s+Expenditures\s+for\s+Principal\s+Campaign\s+Committee/i.test(h)&&
+      names.length===1&&cleanName(names[0][1])===cleanName(t.candidateName)&&offices.length===1&&
+      offices[0][1].trim().replace(/\s+/g,' ')==='House of Representatives District '+t.seat.split(':')[1]&&
+      regs.length>0&&regs.every(x=>x[1]===t.registrationNumber);
+  }
   // Require the exact labeled candidate and office rows, rather than a name
   // incidentally printed elsewhere; source bytes must also match the review.
   const h=header.replace(/\u0000/g,'').split(/Committee\s+Transaction\s+Summary/i)[0].slice(0,12000);
@@ -447,21 +491,22 @@ export function financeHeaderRetryOriginal(id:string,header:string,receipt:{body
   return names.length===1&&cleanName(names[0][1])===cleanName(t.candidateName)&&seats.length===1&&seats[0][1].trim().replace(/\s+/g,' ')==='House of Representatives District '+t.seat.split(':')[1];
 }
 export function financeHeaderRetryReceipt(id:string){
-  const t=financeHeaderRetryTarget(id);if(!t)throw Error('finance_header_retry_target');
-  return {priorEventSha256:FINANCE_HEADER_RETRY_EVENT_SHA,priorRunId:FINANCE_HEADER_RETRY_RUN,diagnosticRunId:'46909010717:1',bodySha256:t.bodySha256,bodyBytes:t.bodyBytes};
+  const t=financeAnyHeaderRetryTarget(id),g=headerRetryGroupForId(id);if(!t||!g)throw Error('finance_header_retry_target');
+  return {priorEventSha256:g.priorEventSha256,priorRunId:g.priorRunId,diagnosticRunId:g.diagnosticRunId,bodySha256:t.bodySha256,bodyBytes:t.bodyBytes};
 }
 function exactHeaderHold(event:{sha:string;value:unknown},id:string){
-  const v=event.value as any,t=financeHeaderRetryTarget(id);
-  if(!t||event.sha!==FINANCE_HEADER_RETRY_EVENT_SHA||v.runId!==FINANCE_HEADER_RETRY_RUN||v.day!=='2026-12-01')return false;
+  const v=event.value as any,t=financeAnyHeaderRetryTarget(id),g=headerRetryGroupForId(id);
+  if(!t||!g||event.sha!==g.priorEventSha256||v.runId!==g.priorRunId||v.day!==g.priorDay)return false;
   const matches=v.failures.filter((x:any)=>x.lrlId===id);
-  return matches.length===1&&matches[0].reason==='finance_reviewed_alias_report_header_hold'&&matches[0].cohort==='incoming'&&matches[0].seat===t.seat&&matches[0].registrationNumber===t.registrationNumber&&financeHeaderRetryReference(id,matches[0].reference);
+  return matches.length===1&&matches[0].reason==='finance_reviewed_alias_report_header_hold'&&matches[0].cohort===g.cohort&&matches[0].seat===t.seat&&matches[0].registrationNumber===t.registrationNumber&&financeHeaderRetryReference(id,matches[0].reference);
 }
 function exactHeaderRetryReport(v:any){
-  const t=financeHeaderRetryTarget(v.lrlId),p=v.headerRetry;
-  return !!t&&v.cohort==='incoming'&&v.seat===t.seat&&v.registrationNumber===t.registrationNumber&&financeHeaderRetryReference(v.lrlId,v.reference)&&
-    p?.priorEventSha256===FINANCE_HEADER_RETRY_EVENT_SHA&&p?.priorRunId===FINANCE_HEADER_RETRY_RUN&&p?.diagnosticRunId==='46909010717:1'&&p?.bodySha256===t.bodySha256&&p?.bodyBytes===t.bodyBytes&&
+  const t=financeAnyHeaderRetryTarget(v.lrlId),p=v.headerRetry,g=headerRetryGroupForId(v.lrlId);
+  return !!t&&!!g&&v.cohort===g.cohort&&v.seat===t.seat&&v.registrationNumber===t.registrationNumber&&financeHeaderRetryReference(v.lrlId,v.reference)&&
+    p?.priorEventSha256===g.priorEventSha256&&p?.priorRunId===g.priorRunId&&p?.diagnosticRunId===g.diagnosticRunId&&p?.bodySha256===t.bodySha256&&p?.bodyBytes===t.bodyBytes&&
     v.sourceReceipt?.bodySha256===t.bodySha256&&v.sourceReceipt?.bodyBytes===t.bodyBytes&&v.summary?.boardReceivedOn===t.boardReceivedOn&&v.summary?.coverageEndOn==='2026-10-19'&&Number.isSafeInteger(v.summary?.totalReceiptsCents)&&
-    v.identityReview?.kind==='reviewed_exact_registry_alias'&&v.identityReview?.sourceEventSha256===FINANCE_ALIAS_EVENT_SHA&&v.identityReview?.sourceRunId===aliasRun&&v.identityReview?.registryNameKey===t.registryNameKey&&v.identityReview?.registrationNumber===t.registrationNumber&&v.identityReview?.originalReportHeaderIdentityVerified===true;
+    (g.cohort==='returning'?exactReviewedReturningReceipt(v)&&v.identityReview?.registryNameKey===t.registryNameKey:
+    v.identityReview?.kind==='reviewed_exact_registry_alias'&&v.identityReview?.sourceEventSha256===FINANCE_ALIAS_EVENT_SHA&&v.identityReview?.sourceRunId===aliasRun&&v.identityReview?.registryNameKey===t.registryNameKey&&v.identityReview?.registrationNumber===t.registrationNumber&&v.identityReview?.originalReportHeaderIdentityVerified===true);
 }
 
 type PriorReport={sha:string;value:unknown;sourceVerified:boolean};
@@ -474,6 +519,7 @@ export function financeCollectionHistory(members:readonly FinanceHistoryMember[]
   const roster=new Map(members.map(m=>[m.lrlId,m]));
   const attempted=new Set<string>(),archived=new Set<string>(),days=new Set<string>(),runIds=new Set<string>();
   const verifiedHashes:string[]=[];
+  const dayCounts=new Map<string,number>();
   const member=(v:any)=>{
     const m=roster.get(v?.lrlId);
     if(!m||m.seat!==v.seat||m.cohort!==v.cohort||!/^\d{3,8}$/.test(v.registrationNumber??''))throw Error('finance_history_identity');
@@ -502,29 +548,35 @@ export function financeCollectionHistory(members:readonly FinanceHistoryMember[]
     archived.add(id);byRun.set(v.runId,[...(byRun.get(v.runId)??[]),id]);
   }
   const add=(id:string)=>{if(attempted.has(id))throw Error('finance_history_duplicate_attempt');attempted.add(id);};
-  for(const r of [...events].sort((a,b)=>String((a.value as any)?.day??'').localeCompare(String((b.value as any)?.day??'')))){
+  for(const r of [...events].sort((a,b)=>String((a.value as any)?.day??'').localeCompare(String((b.value as any)?.day??''))||String((a.value as any)?.runId??'').split(':')[0].padStart(20,'0').localeCompare(String((b.value as any)?.runId??'').split(':')[0].padStart(20,'0')))){
     const v=common(r),d=day(v.day);
     if(v.schemaVersion!=='2027-preseason-finance-collection-v1'||v.state!=='committed'||!d||d>today||
-      days.has(d)||!/^\d{1,20}:1$/.test(v.runId)||runIds.has(v.runId)||
+      !/^\d{1,20}:1$/.test(v.runId)||runIds.has(v.runId)||
       v.inventory?.rosterSha256!==FINANCE_ROSTER_SHA||v.summary?.mode!=='--archive'||
       v.summary?.canonicalWrites!==0||v.summary?.modelChanges!==0||
       !Array.isArray(v.failures)||!Array.isArray(v.inventory?.referenceGaps))throw Error('finance_history_event');
+    const limits=financeBatchLimits(v.inventory.limitPolicy,d);
+    const count=dayCounts.get(d)??0;
+    if(count>=limits.batchesPerDay)throw Error('finance_history_event');
+    dayCounts.set(d,count+1);
     days.add(d);runIds.add(v.runId);
     const collected=byRun.get(v.runId)??[];
     const counts=v.summary.selected;
     if(v.summary.verifiedReports!==collected.length||v.summary.failures!==v.failures.length||
       !Number.isInteger(counts?.incoming)||!Number.isInteger(counts?.returning)||
-      counts.incoming<0||counts.incoming>FINANCE_LIMITS.incoming||counts.returning<0||counts.returning>FINANCE_LIMITS.returning||
+      counts.incoming<0||counts.incoming>limits.incoming||counts.returning<0||counts.returning>limits.returning||
       counts.incoming+counts.returning!==collected.length+v.failures.length)throw Error('finance_history_event_counts');
     const selectedIds=[...collected,...v.failures.map(member)];
     if(selectedIds.filter(id=>roster.get(id)?.cohort==='incoming').length!==counts.incoming)throw Error('finance_history_cohort');
     const holds=v.inventory.referenceGaps.map(member) as string[];
     if(v.failures.some((x:any)=>typeof x.reason!=='string'||!x.reason)||v.inventory.referenceGaps.some((x:any)=>typeof x.reason!=='string'||!x.reason)||
-      [...selectedIds,...holds].filter(id=>roster.get(id)?.cohort==='incoming').length>FINANCE_LIMITS.incoming||
-      [...selectedIds,...holds].filter(id=>roster.get(id)?.cohort==='returning').length>FINANCE_LIMITS.returning)throw Error('finance_history_holds');
+      [...selectedIds,...holds].filter(id=>roster.get(id)?.cohort==='incoming').length>limits.incoming||
+      [...selectedIds,...holds].filter(id=>roster.get(id)?.cohort==='returning').length>limits.returning)throw Error('finance_history_holds');
     const retryIds:unknown=v.inventory.reviewedHeaderRetryIds??[];
+    const retryGroup=financeHeaderRetryGroup(retryIds);
     if(!Array.isArray(retryIds)||new Set(retryIds).size!==retryIds.length||
-      (retryIds.length!==0&&(retryIds.length!==FINANCE_HEADER_RETRY_IDS.length||FINANCE_HEADER_RETRY_IDS.some(id=>!retryIds.includes(id))))||
+      (retryIds.length!==0&&!retryGroup)||
+      (retryGroup?.cohort==='returning'&&v.inventory.limitPolicy!==FINANCE_RETURNING_POLICY)||
       retryIds.some(id=>typeof id!=='string'||!reviewedHeaderHolds.has(id)||!attempted.has(id)||!collected.includes(id)||!exactHeaderRetryReport(reportById.get(id))))throw Error('finance_history_header_retry_event');
     for(const id of collected)if((reportById.get(id).headerRetry!==undefined)!==retryIds.includes(id))throw Error('finance_history_header_retry_binding');
     for(const id of [...selectedIds,...holds]){
@@ -534,5 +586,5 @@ export function financeCollectionHistory(members:readonly FinanceHistoryMember[]
     }
   }
   if([...byRun.keys()].some(id=>!runIds.has(id))||new Set(verifiedHashes).size!==verifiedHashes.length)throw Error('finance_history_unbound');
-  return {attempted,archived,days,headerRetryEligible:new Set([...reviewedHeaderHolds].filter(id=>!archived.has(id))),committedBatches:events.length,aliasDiagnosticVerified:financeAliasDiagnosticVerified(events),returningDiagnosticVerified:financeReturningDiagnosticVerified(events),fingerprint:createHash('sha256').update(verifiedHashes.sort().join('\n')).digest('hex')};
+  return {attempted,archived,days,dayCounts,headerRetryEligible:new Set([...reviewedHeaderHolds].filter(id=>!archived.has(id))),committedBatches:events.length,aliasDiagnosticVerified:financeAliasDiagnosticVerified(events),returningDiagnosticVerified:financeReturningDiagnosticVerified(events),fingerprint:createHash('sha256').update(verifiedHashes.sort().join('\n')).digest('hex')};
 }
