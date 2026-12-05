@@ -60,3 +60,98 @@ export function verifyFreedomResponseMatrix(tables:readonly ExtractedResponseTab
  if(result.length!==16||new Set(result.map(x=>x.topic)).size!==16)throw Error('freedom_matrix_count');
  return result;
 }
+
+export const FREEDOM_CLOSEOUT={
+ lrlId:'15667',seat:'house:20B',memberName:'Sara Bertschinger',
+ sourceUrl:'https://freedomvoterguide.com/candidates/sara-bertschinger/',
+ sourceKind:'published_candidate_questionnaire',publisher:'Freedom Voter Guide (Alliance Defending Freedom)',
+ rosterSha256:'3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd',
+ receiptType:'application/vnd.votepredict.2027-preseason-source-review+json',
+ eventType:'application/vnd.votepredict.2027-preseason-archive-event+json',
+ priorType:'application/vnd.votepredict.2027-preseason-browser-policy-review+json',
+ priorSha:'65eb824c4aed11f4f52af7da2ba5b33c0e6ceaf7d8931517710c5c0e420a526f'
+} as const;
+type ArchivedBlob={sha256:string;media_type:string;body:Buffer};
+type ReviewPins={sourceReceiptSha256:string;sourceBodySha256:string;sourceBodyBytes:number;sourceRunId:string;observedAt:string;reviewedOn:string;startSha256:string;completionSha256:string;priorObservationReviewSha256s:readonly string[];questionDigests:Readonly<Record<string,string>>};
+const digest=(body:Buffer)=>createHash('sha256').update(body).digest('hex');
+const sha=(v:unknown)=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+const safeDate=(v:unknown)=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+const flags=(v:any)=>v.session==='2027-2028'&&v.rosterSha256===FREEDOM_CLOSEOUT.rosterSha256&&v.reviewRequired===true&&v.servingEligible===false&&v.canonicalWriteAllowed===false&&v.modelWeight===0;
+const identity=(v:any)=>v.lrlId===FREEDOM_CLOSEOUT.lrlId&&v.seat===FREEDOM_CLOSEOUT.seat;
+function checkedJson(row:ArchivedBlob,expectedType:string,expectedSha:string){
+ if(!sha(expectedSha)||row.sha256!==expectedSha||row.media_type!==expectedType||!Buffer.isBuffer(row.body)||row.body.length<2||row.body.length>2*1024*1024||digest(row.body)!==expectedSha)throw Error('freedom_archive_metadata_digest');
+ const v=JSON.parse(row.body.toString('utf8'));
+ if(!v||typeof v!=='object'||Array.isArray(v))throw Error('freedom_archive_metadata_shape');
+ return v;
+}
+function visibleMarkup(html:string){
+ return html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|svg|noscript|template|iframe)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
+}
+function cellText(html:string){
+ return html.replace(/<[^>]+>/g,' ').replace(/&(?:nbsp|amp|quot|apos|lt|gt);|&#(?:x[0-9a-f]+|\d+);/gi,match=>{
+  const named:Record<string,string>={'&nbsp;':' ','&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>'};
+  if(Object.hasOwn(named,match.toLowerCase()))return named[match.toLowerCase()];
+  const n=match[2].toLowerCase()==='x'?parseInt(match.slice(3,-1),16):parseInt(match.slice(2,-1),10);
+  if(!Number.isInteger(n)||n<=0||n>0x10ffff||n>=0xd800&&n<=0xdfff)throw Error('freedom_html_entity');
+  return String.fromCodePoint(n);
+ }).normalize('NFC').replace(/\s+/gu,' ').trim();
+}
+function assertSimpleTableMarkup(html:string){
+ // Never infer a response from a spanning/hidden cell or a scripted control.
+ // This limited extractor must be checked against the retained publisher DOM;
+ // nonstandard layout is an explicit hold, not a reason to guess columns.
+ if(/\b(?:rowspan|colspan|hidden|aria-hidden|style)\s*=|\s(?:hidden|inert)(?=[\s>])|<(?:input|select|button|table)\b/i.test(html))throw Error('freedom_html_ambiguous_table');
+}
+export function extractFreedomTables(original:Buffer):ExtractedResponseTable[]{
+ if(!Buffer.isBuffer(original)||original.length<1||original.length>2*1024*1024)throw Error('freedom_html_size');
+ const html=visibleMarkup(new TextDecoder('utf-8',{fatal:true}).decode(original));
+ const sectionNames=new Set<string>(EXPECTED.map(r=>r[0]));
+ const tables:ExtractedResponseTable[]=[];
+ for(const m of html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table\s*>/gi)){
+  const inner=m[1],rows=[...inner.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr\s*>/gi)];
+  if(!rows.length)continue;
+  const cells=(row:string)=>[...row.matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)].map(c=>cellText(c[2]));
+  const headers=cells(rows[0][1]);
+  if(!sectionNames.has(headers[0]))continue;
+  assertSimpleTableMarkup(inner);
+  if(headers.length!==4)throw Error('freedom_html_header');
+  const responseRows=rows.slice(1).map(row=>{
+   const c=cells(row[1]),q=c[0]?.match(/^(\d+(?:\([ab]\))?)\.\s*(.+)$/u);
+   if(c.length!==4||!q)throw Error('freedom_html_row');
+   return {questionId:q[1],questionText:q[2],responseCells:c.slice(1)};
+  });
+  tables.push({section:headers[0],columns:headers.slice(1),rows:responseRows});
+ }
+ // Identity independently verified from the archived source, not just a URL.
+ const names=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/gi)].map(m=>cellText(m[1]));
+ const prefix=cellText(html.split(/<table\b/i)[0]);
+ if(names.filter(n=>n===FREEDOM_CLOSEOUT.memberName).length!==1||!/\bDistrict:\s*20B\b/i.test(prefix)||!/\bState House or Assembly\b/i.test(prefix)||!prefix.includes('https://bertschingerforhouse.com/'))throw Error('freedom_html_identity');
+ if(tables.length!==5)throw Error('freedom_html_table_count');
+ return tables;
+}
+// No network, DB writes, marker or permission changes. Only a fully bound
+// manifest from actual retained HTML can produce a candidate admission record.
+// Admission still requires the existing protected transaction/CI workflow.
+export function bindFreedomPolicy(p:ReviewPins,receipt:ArchivedBlob,original:ArchivedBlob,events:readonly ArchivedBlob[],prior:readonly ArchivedBlob[]){
+ const f=FREEDOM_CLOSEOUT;
+ if(!sha(p.sourceBodySha256)||!Number.isSafeInteger(p.sourceBodyBytes)||p.sourceBodyBytes<1||p.sourceBodyBytes>2*1024*1024||!safeDate(p.observedAt)||!/^\d{4}-\d{2}-\d{2}$/.test(p.reviewedOn)||!safeDate(p.reviewedOn)||!/^\d{1,20}:1$/.test(p.sourceRunId))throw Error('freedom_archive_pins');
+ const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(p.observedAt));
+ if(day<'2026-12-03'||day>='2027-01-12'||p.reviewedOn<day)throw Error('freedom_archive_dates');
+ const s=checkedJson(receipt,f.receiptType,p.sourceReceiptSha256);
+ if(!flags(s)||!identity(s)||s.schemaVersion!=='2027-preseason-source-review-v1'||s.sourceUrl!==f.sourceUrl||s.sourceKind!==f.sourceKind||s.publisher!==f.publisher||s.runId!==p.sourceRunId||s.observedAt!==p.observedAt||s.bodySha256!==p.sourceBodySha256||s.bodyBytes!==p.sourceBodyBytes||s.identityNameMentioned!==true||s.rawBodyRetained!==true)throw Error('freedom_archive_receipt');
+ if(original.media_type!=='application/octet-stream'||original.sha256!==p.sourceBodySha256||!Buffer.isBuffer(original.body)||original.body.length!==p.sourceBodyBytes||digest(original.body)!==p.sourceBodySha256)throw Error('freedom_archive_original');
+ if(events.length!==2||p.startSha256===p.completionSha256)throw Error('freedom_archive_event_inventory');
+ const startRow=events.find(x=>x.sha256===p.startSha256),endRow=events.find(x=>x.sha256===p.completionSha256);
+ if(!startRow||!endRow)throw Error('freedom_archive_event_inventory');
+ const start=checkedJson(startRow,f.eventType,p.startSha256),end=checkedJson(endRow,f.eventType,p.completionSha256);
+ const q=end.summary;
+ if(![start,end].every(e=>e.schemaVersion==='2027-preseason-archive-event-v1'&&e.runId===p.sourceRunId&&e.batch==='policy-closeout-1'&&e.day===day)||start.state!=='started'||start.auth!=='existing-protected-neon-role-switch'||end.state!=='completed'||!q||q.batch!=='policy-closeout-1'||q.targets!==1||q.attempted!==1||q.bytes!==p.sourceBodyBytes||q.rawBodiesRetained!==1||q.membersObserved!==1||q.previouslyArchived!==0||q.failed!==0||q.servingEvidenceCreated!==0)throw Error('freedom_archive_event_binding');
+ // No new source can replace or silently duplicate previously reviewed topics.
+ // Current pinned prior inventory is one browser review; changes require review.
+ if(prior.length!==1||p.priorObservationReviewSha256s.length!==1||p.priorObservationReviewSha256s[0]!==f.priorSha)throw Error('freedom_archive_prior_inventory');
+ const old=checkedJson(prior[0],f.priorType,f.priorSha);
+ if(!flags(old)||!identity(old)||old.schemaVersion!=='2027-preseason-browser-policy-review-v1'||old.memberName!==f.memberName||old.rosterStatus!=='projected_not_activation_verified'||old.sourceUrl===f.sourceUrl||!Array.isArray(old.statements)||old.statements.length!==2||old.statements.map((x:any)=>x.topic).sort().join('|')!=='government_oversight|taxation_regulation')throw Error('freedom_archive_prior_binding');
+ const statements=verifyFreedomResponseMatrix(extractFreedomTables(original.body),p.questionDigests);
+ if(statements.some(s=>old.statements.some((x:any)=>x.topic===s.topic)))throw Error('freedom_archive_duplicate_topic');
+ return {schemaVersion:'2027-preseason-archived-policy-review-v1',session:'2027-2028',batch:p.reviewedOn+'-incoming-freedom-questionnaire-closeout',rosterSha256:f.rosterSha256,rosterStatus:'projected_not_activation_verified',lrlId:f.lrlId,seat:f.seat,memberName:f.memberName,sourceUrl:f.sourceUrl,sourceKind:f.sourceKind,publisher:f.publisher,observedAt:p.observedAt,reviewedOn:p.reviewedOn,sourceReceiptSha256:p.sourceReceiptSha256,sourceBodySha256:p.sourceBodySha256,sourceBodyBytes:p.sourceBodyBytes,sourceRunId:p.sourceRunId,sourceClaimedDate:null,priorObservationReviewSha256s:[...p.priorObservationReviewSha256s],sourceStartSha256:p.startSha256,sourceCompletionSha256:p.completionSha256,reviewOutcome:'candidate_attributed_positions_reviewed',observedThrough:'manual_semantic_review_and_exact_html_response_matrix_verification',statements:statements.map(s=>({...s,independentEvidenceProved:false})),exactRawBodyMatchingReviewProved:true,rawBodyRetained:true,availableBeforeObservationProved:false,reviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
+}

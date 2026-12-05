@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {normalizedQuestionDigest,verifyFreedomResponseMatrix,type ExtractedResponseTable} from '../src/operations/2027-preseason-freedom-questionnaire-review.js';
+import {normalizedQuestionDigest,verifyFreedomResponseMatrix,extractFreedomTables,bindFreedomPolicy,type ExtractedResponseTable} from '../src/operations/2027-preseason-freedom-questionnaire-review.js';
 
 // Synthetic table only: no production/source digest or claim of real HTML.
 const groups=[
@@ -46,4 +46,30 @@ test('rejects wrong section order and extra sections',()=>{
  const {tables,pins}=fixture();
  assert.throws(()=>verifyFreedomResponseMatrix([...tables].reverse(),pins),/columns_or_scope/);
  assert.throws(()=>verifyFreedomResponseMatrix([...tables,tables[0]] as ExtractedResponseTable[],pins),/matrix_scope/);
+});
+
+function htmlFixture(){
+ const {tables,pins}=fixture();
+ const html='<h1>Sara Bertschinger</h1><p>District: <b>20B</b></p><p>State House or Assembly</p><p>https://bertschingerforhouse.com/</p>'+tables.map(t=>'<table><thead><tr>'+[t.section,...t.columns].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><td><b>'+r.questionId+'.</b> '+r.questionText+'</td>'+r.responseCells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('');
+ return {html,pins};
+}
+test('bounded HTML extractor verifies standard table structure and identity',()=>{
+ const {html,pins}=htmlFixture();
+ assert.equal(verifyFreedomResponseMatrix(extractFreedomTables(Buffer.from(html)),pins).length,16);
+});
+test('HTML extractor rejects wrong member, district, office, hidden/spanning cells and bad layout',()=>{
+ const {html}=htmlFixture();
+ for(const bad of [html.replace('Sara Bertschinger','Another Candidate'),html.replace('20B','20A'),html.replace('State House or Assembly','State Senate'),html.replace('<td>','<td hidden>'),html.replace('<td>','<td colspan="2">'),html.replaceAll('<table>','<div>').replaceAll('</table>','</div>')]){
+  assert.throws(()=>extractFreedomTables(Buffer.from(bad)),/freedom_html_/);
+ }
+});
+test('retained HTML mark or question mutation fails the reviewed matrix',()=>{
+ const {html,pins}=htmlFixture();
+ const swapped=html.replace('<td>X</td><td></td><td></td>','<td></td><td>X</td><td></td>');
+ assert.throws(()=>verifyFreedomResponseMatrix(extractFreedomTables(Buffer.from(swapped)),pins),/freedom_matrix_direction/);
+ assert.throws(()=>verifyFreedomResponseMatrix(extractFreedomTables(Buffer.from(html.replace('Synthetic question 1','Changed question 1'))),pins),/freedom_matrix_question/);
+});
+test('binding fails before admission if real source and prior pins are absent',()=>{
+ const empty={sha256:'',media_type:'',body:Buffer.alloc(0)};
+ assert.throws(()=>bindFreedomPolicy({sourceReceiptSha256:'',sourceBodySha256:'',sourceBodyBytes:0,sourceRunId:'',observedAt:'',reviewedOn:'',startSha256:'',completionSha256:'',priorObservationReviewSha256s:[],questionDigests:{}},empty,empty,[],[]),/freedom_archive_pins/);
 });
