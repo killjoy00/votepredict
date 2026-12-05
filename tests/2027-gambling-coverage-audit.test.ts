@@ -1013,3 +1013,24 @@ test("December 5 final finance archive coverage and HF3 package-only historical 
  assert.equal(raw.dec5GovernmentPackageReuse.groups.incoming.withPriorReviewedPoliticalEvidenceOrNewPackageHandoff,10);
  assert.equal(raw.retentionFollowupInventory.sourceCounts.existing_first_queue,29);
 });
+
+test("December 5 policy closeout does not substitute a different publisher or a specific gambling product",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const q=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-original-source-queue-20261202.json","utf8"));
+ for(const id of ["15659","15667"]){
+  const m=raw.members.find((z:any)=>z.lrlId===id),s=m.publicSearchReview.statements[0];
+  assert.equal(s.topic,"general_expansion");assert.equal(m.issueEvidenceMatrix.general_expansion.direct[0].retainedOriginal,false);
+  for(const topic of ["casino_expansion","mobile_sports","retail_sports","tribal_exclusivity"])assert.ok(!m.issueEvidenceMatrix[topic].direct.some((z:any)=>z.ref==="statement:0"));
+ }
+ const m=raw.members.find((z:any)=>z.lrlId==="15667"),p=m.publicSearchReview.policyCloseoutReuse,s=m.publicSearchReview.statements[0];
+ assert.equal(p.ownerIssue,1701);assert.equal(p.reviewedPolicyStatements,16);assert.equal(p.gamblingStatements,0);
+ assert.equal(p.originalBytes,66318);assert.equal(p.originalRetentionVerified,true);assert.equal(p.sourceReceiptVerified,true);assert.equal(p.policyReviewVerified,true);assert.equal(p.gamblingAdmissionVerified,false);
+ assert.equal(p.servingEligible,false);assert.equal(p.canonicalWriteAllowed,false);assert.equal(p.modelWeight,0);
+ assert.equal(p.sourceUrl,"https://freedomvoterguide.com/candidates/sara-bertschinger/");assert.notEqual(p.sourceUrl,s.sourceUrl);
+ for(const k of ["originalSha256","receiptSha256","startSha256","completionSha256","policyReviewSha256"])assert.match(p[k],/^[a-f0-9]{64}$/);
+ const route=raw.retentionFollowupInventory.rows.find((z:any)=>z.urls.includes(s.sourceUrl));
+ assert.equal(route.disposition,"future_retention_review_required");assert.deepEqual(route.firstBatchIds,[]);assert.deepEqual(route.admittedStatementRefs,[]);
+ assert.equal(route.preflight.metadataRows,0);assert.equal(route.preflight.receipts,0);
+ assert.ok(q.excluded.some((z:any)=>z.url===s.sourceUrl));assert.ok(!q.sources.some((z:any)=>z.url===s.sourceUrl||z.url===p.sourceUrl));
+ assert.equal(q.sources.length,29);assert.equal(raw.reviewedEvidenceCoverage.all.withAdmittedOriginalStatement,3);
+});

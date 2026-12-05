@@ -10951,7 +10951,7 @@
         "status": "attributed_policy_statement_found",
         "statements": [
           {
-            "topic": "casino_expansion",
+            "topic": "general_expansion",
             "proposal": "general gambling expansion (not a product-specific proposal)",
             "classification": "opposed",
             "sourceUrl": "https://ivoterguide.com/candidate/94145/race/34384/election/1498",
@@ -20700,7 +20700,7 @@
         "status": "attributed_policy_statement_found",
         "statements": [
           {
-            "topic": "casino_expansion",
+            "topic": "general_expansion",
             "proposal": "general gambling expansion (not a product-specific proposal)",
             "classification": "opposed",
             "sourceUrl": "https://ivoterguide.com/candidate/93739/race/34461/election/1498",
@@ -20710,10 +20710,33 @@
             "archiveStatus": "publisher_original_reviewed; original retention pending",
             "quote": "Strongly Disagree",
             "sourceKind": "candidate questionnaire",
-            "qualification": "General expansion only; exact original acquisition coordinated with #1701."
+            "qualification": "General expansion only. The separately retained Freedom Voter Guide questionnaire has no gambling response and cannot corroborate this iVoterGuide answer. Original still unretained; future #1696 bounded retention review required, outside the immutable first batch."
           }
         ],
-        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending.",
+        "policyCloseoutReuse": {
+          "date": "2026-12-05",
+          "ownerIssue": 1701,
+          "sourceUrl": "https://freedomvoterguide.com/candidates/sara-bertschinger/",
+          "sourceRun": "47533308896:1",
+          "admissionRun": "47545664506:1",
+          "originalSha256": "26e81969294439f722713ca99a3baf701870c3e1629683d13c0d471e9e95307b",
+          "originalBytes": 66318,
+          "receiptSha256": "49c063b8558b4448c34bfa7b1f43bb8fabb0f6fcaf0865729fbdd83deced0d20",
+          "startSha256": "98cedfa6a7dea052e6d5fbbcdccb1996168bbd14daaabfffddd1a1edafa9d671",
+          "completionSha256": "0c2cb2f4ff38b069d31f682e6cd754248698396aa067bf5d8255724ba7f544a0",
+          "policyReviewSha256": "6a2cd0ae64786b816eca71e521c277d7d0c2902bef6f5ca5f761c859035f974b",
+          "reviewedPolicyStatements": 16,
+          "gamblingStatements": 0,
+          "originalRetentionVerified": true,
+          "sourceReceiptVerified": true,
+          "policyReviewVerified": true,
+          "gamblingAdmissionVerified": false,
+          "servingEligible": false,
+          "canonicalWriteAllowed": false,
+          "modelWeight": 0,
+          "qualification": "Independent primary repeatable-read read-only rollback verified five body digests, receipt identity/URL/size, successful archive event and review references, and all 16 admitted topic identifiers; none is a gambling topic. iVoterGuide is a distinct publisher and exact URL with zero matching source-document/receipt rows in bounded preflight. Do not re-acquire the Freedom Voter Guide original or infer a gambling position."
+        }
       },
       "proposalSpecificSponsorshipReview": [],
       "issueEvidenceMatrix": {
@@ -66719,9 +66742,9 @@
   "coordination": {
     "governmentVoting": "#1697 exact owner ledger 105babb2b596dc0343360504a1f32df6aa21f1dc; Dec 5 HF3 package handoff 7439682717 reconciled; historical original acquisition remains agent-owned.",
     "finance": "#1693 closed 201/201; final exact original/V2 pair readback reconciled Dec 5. Finance acquisition complete; gambling transaction-level review remains separate.",
-    "policy": "#1701 claims next serialized protected slot via #1725 per 7439669921; no competing main/protected operation until explicit terminal release.",
+    "policy": "#1701 closed 51/51; Bertschinger Freedom Voter Guide original and 16 policy responses independently reconciled, no gambling response; distinct iVoterGuide source remains an unretained future #1696 target.",
     "readiness": "#1698",
-    "release": "#1693 finance reservation released; #1701 next protected slot claimed; #1697 follows coordinated release. #732 Vercel pause remains; no uncoordinated merge/deploy."
+    "release": "#1693 and #1701 closed; #1701 explicitly released serialized main/protected slot to #1697 (1697 comment 7442713598); Dec 5 shared acquisition consumed by policy 47533308896:1. No gambling protected activation or main merge before #1697 terminal release and fresh exact-main/daily preflight; #732 Vercel pause unchanged."
   },
   "sponsorshipSourceReviews": [
     {
@@ -72712,8 +72735,8 @@
     "governmentHead": "105babb2b596dc0343360504a1f32df6aa21f1dc",
     "sourceCounts": {
       "existing_first_queue": 29,
-      "future_retention_review_required": 187,
-      "cross_agent_hold_reuse": 11,
+      "future_retention_review_required": 188,
+      "cross_agent_hold_reuse": 10,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
@@ -72806,7 +72829,7 @@
         "firstBatchIds": [],
         "governmentRefs": [],
         "exclusions": [
-          "#1701 owns Bertschinger original, no duplicate acquisition"
+          "Historical first-batch exclusion: #1701 owned Bertschinger policy acquisition; #1701 closed using a distinct publisher, not this iVoterGuide URL. Keep out of first 29; requires separately reviewed future #1696 retention authorization and fresh deduplication."
         ],
         "preflight": {
           "metadataRows": 0,
@@ -72814,7 +72837,7 @@
           "receipts": 0,
           "validRetainedReceipts": 0
         },
-        "disposition": "cross_agent_hold_reuse"
+        "disposition": "future_retention_review_required"
       },
       {
         "key": "https://ivoterguide.com/candidate/94145/race/34384/election/1498",
