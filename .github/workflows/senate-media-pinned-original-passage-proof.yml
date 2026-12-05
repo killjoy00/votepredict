@@ -5,8 +5,6 @@ name: Senate media pinned original HTML passage evidence
 # visible text only, emit bool metadata; NEVER archive/store raw HTML.
 on:
   workflow_dispatch:
-  issue_comment:
-    types: [created]
   pull_request:
     paths:
       - .github/workflows/senate-media-pinned-original-passage-proof.yml

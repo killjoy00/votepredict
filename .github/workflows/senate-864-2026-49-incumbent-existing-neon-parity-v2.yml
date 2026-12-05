@@ -18,8 +18,6 @@ on:
       - tests/senate-864-2026-49-incumbent-protected-source-parity-ci.test.ts
       - docs/evaluation/senate-864-2026-49-current-source-protected-parity.md
       - .github/workflows/senate-864-2026-49-incumbent-existing-neon-parity.yml
-  issue_comment:
-    types: [created]
 permissions:
   contents: read
 concurrency:

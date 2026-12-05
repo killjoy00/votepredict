@@ -1,8 +1,6 @@
 name: Senate 2021 minute acquisition manifest
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:
