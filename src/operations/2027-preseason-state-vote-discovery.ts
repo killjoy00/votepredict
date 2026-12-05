@@ -27,7 +27,7 @@ function validMichigan(j:IndexedMichigan){
  if(j.urlStatus==='official_index_date_number_filename_candidate'&&j.candidateUrl!==exact)throw Error('DISCOVERY_MI_URL');
  return exact;
 }
-export function buildStateDiscoveryShards(miRaw:string,mnRaw:string){
+export function buildStateDiscoveryShards(miRaw:string,mnRaw:string):Array<{id:string;targets:StateDiscoveryTarget[]}>{
  const mi=JSON.parse(miRaw) as {ownerIssue:number;lrlId:string;journals:IndexedMichigan[]};
  const mn=JSON.parse(mnRaw) as {ownerIssue:number;rosterSha256:string;sessions:Array<{key:string;label:string;members:string[];documents:IndexedMinnesota[]}>};
  if(mi.ownerIssue!==1697||mi.lrlId!=='15701'||mi.journals.length!==188||new Set(mi.journals.map(j=>j.year+':'+j.number)).size!==188||
