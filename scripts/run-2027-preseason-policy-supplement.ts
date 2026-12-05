@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {freedomPolicySelected,freedomPolicyPlan,bindFreedomPolicy,assertFreedomUnadmitted,FREEDOM_CLOSEOUT,FREEDOM_POLICY_BATCH} from '../src/operations/2027-preseason-freedom-questionnaire-review.js';
 import {gamblingPolicySelected,GAMBLING_POLICY_BATCH} from '../src/evidence/2027-gambling-policy-pins.js';
 import {gamblingPolicyPlan,bindRetainedGamblingPolicy,assertGamblingBatchUnadmitted} from '../src/operations/2027-preseason-gambling-policy-review.js';
 import {POLICY_VALIDATION_TYPE} from '../src/operations/2027-preseason-exact-policy-review.js';
@@ -16,7 +17,7 @@ const plan=(file:{filename:string;batch:string})=>{const result=supplementManife
 let stage='approval';
 async function main(){
  if(process.argv.length!==3)throw Error('supplement_mode');
- if(process.argv[2]==='--plan'){const gambling=gamblingPolicyPlan();console.log(JSON.stringify({batch:'2026-12-02-gambling-retained-policy',records:gambling.length,observations:gambling.length,newSourceDownloads:0}));const education=educationPolicyManifest(read(EDUCATION_CLOSEOUT_FILE));console.log(JSON.stringify({filename:EDUCATION_CLOSEOUT_FILE,records:education.records.length,observations:education.records.reduce((n,r)=>n+r.statements.length,0),newSourceDownloads:0}));for(const file of supplementFiles()){const {m,observations}=plan(file);console.log(JSON.stringify({filename:file.filename,records:m.records.length,observations,newSourceDownloads:0}));}for(const filename of ['2027-pilot-2-homepage-dispositions-20261128.json','2027-pilot-3-homepage-dispositions-20261129.json']){const dispositions=validateHomepageDispositions(read(filename),rosterRaw,pilot);console.log(JSON.stringify({filename,repositoryOnlyDispositions:dispositions.records.length}));}return;}
+ if(process.argv[2]==='--plan'){const freedom=freedomPolicyPlan();console.log(JSON.stringify({batch:FREEDOM_POLICY_BATCH,records:1,observations:Object.keys(freedom.questionDigests).length,newSourceDownloads:0}));const gambling=gamblingPolicyPlan();console.log(JSON.stringify({batch:'2026-12-02-gambling-retained-policy',records:gambling.length,observations:gambling.length,newSourceDownloads:0}));const education=educationPolicyManifest(read(EDUCATION_CLOSEOUT_FILE));console.log(JSON.stringify({filename:EDUCATION_CLOSEOUT_FILE,records:education.records.length,observations:education.records.reduce((n,r)=>n+r.statements.length,0),newSourceDownloads:0}));for(const file of supplementFiles()){const {m,observations}=plan(file);console.log(JSON.stringify({filename:file.filename,records:m.records.length,observations,newSourceDownloads:0}));}for(const filename of ['2027-pilot-2-homepage-dispositions-20261128.json','2027-pilot-3-homepage-dispositions-20261129.json']){const dispositions=validateHomepageDispositions(read(filename),rosterRaw,pilot);console.log(JSON.stringify({filename,repositoryOnlyDispositions:dispositions.records.length}));}return;}
  if(process.argv[2]!=='--archive')throw Error('supplement_mode');
  const e=process.env,event=JSON.parse(readFileSync(e.GITHUB_EVENT_PATH!,'utf8'));
  if(e.VERCEL||e.GITHUB_REPOSITORY!=='killjoy00/votepredict'||event.repository?.full_name!==e.GITHUB_REPOSITORY||event.repository?.default_branch!=='main'||
@@ -26,7 +27,8 @@ async function main(){
  event.forced===true||event.deleted===true)throw Error('supplement_approval');
  const education=educationCloseoutSelected(event.head_commit?.message??'')?educationPolicyManifest(read(EDUCATION_CLOSEOUT_FILE)):null;
  const gambling=gamblingPolicySelected(event.head_commit?.message??'')?gamblingPolicyPlan():null;
- const legacy=education||gambling?null:plan(selectedSupplementFile(event.head_commit?.message??''));
+ const freedom=freedomPolicySelected(event.head_commit?.message??'')?freedomPolicyPlan():null;
+ const legacy=education||gambling||freedom?null:plan(selectedSupplementFile(event.head_commit?.message??''));
  stage='exact_main';
  const assertExactMain=async()=>{
   const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+e.GITHUB_TOKEN,Accept:'application/vnd.github+json'},redirect:'error',signal:AbortSignal.timeout(15000)});
@@ -38,6 +40,26 @@ async function main(){
  const db=new Pool({host:target.host,port:target.port,database:target.database,user:target.role,password:target.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
  try{
   const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
+   if(freedom){
+    stage='freedom_locked_main_and_replay_guard';
+    await assertExactMain();
+    const f=FREEDOM_CLOSEOUT,p=freedom;
+    // Any existing exact validation or supplement for this one member requires
+    // independent review instead of creating a duplicate or overwriting history.
+    const existing=await client.query<{n:number}>("SELECT count(*)::int AS n FROM evidence_content_blobs WHERE media_type=ANY($1::text[]) AND convert_from(body,'UTF8')::jsonb->>'lrlId'=$2",[[SUPPLEMENT_TYPE,POLICY_VALIDATION_TYPE],f.lrlId]);
+    assertFreedomUnadmitted(existing.rows);
+    const receipts=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'sourceUrl'=$2 ORDER BY sha256 LIMIT 2",[PRESEASON_RECEIPT_TYPE,f.sourceUrl])).rows;
+    const originals=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE sha256=$1 AND media_type='application/octet-stream' AND octet_length(body)=$2 LIMIT 2",[p.sourceBodySha256,p.sourceBodyBytes])).rows;
+    const events=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 ORDER BY sha256 LIMIT 3",[PRESEASON_EVENT_TYPE,p.sourceRunId])).rows;
+    const prior=(await client.query<BlobRow>("SELECT sha256,media_type,body FROM evidence_content_blobs WHERE media_type=ANY($1::text[]) AND convert_from(body,'UTF8')::jsonb->>'lrlId'=$2 ORDER BY sha256 LIMIT 41",[PRIOR_TYPES,f.lrlId])).rows;
+    if(receipts.length!==1||originals.length!==1)throw Error('freedom_source_inventory');
+    stage='freedom_exact_source_binding';
+    const record=bindFreedomPolicy(p,receipts[0],originals[0],events,prior);
+    if(record.batch!==FREEDOM_POLICY_BATCH||record.statements.length!==16)throw Error('freedom_review_count');
+    stage='freedom_locked_preappend_main';await assertExactMain();
+    stage='freedom_append';await storeBlob(client,Buffer.from(JSON.stringify(record)),SUPPLEMENT_TYPE,true);
+    stage='commit';return {written:1,newExactObservations:16,newSourceDownloads:0,canonicalWrites:0,modelChanges:0};
+   }
    if(education){
     let written=0,added=0;
     for(const r of education.records){

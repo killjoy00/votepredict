@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {Pool} from 'pg';
-import {FINANCE_ROSTER_SHA,FINANCE_RECEIPT_TYPE,FINANCE_EVENT_TYPE,FINANCE_LIMITS,FINANCE_HEADER_RETRY_EVENT_SHA,FINANCE_HEADER_RETRY_RUN,financeHeaderRetryOriginal,verifyReviewedAliasReportHeader,verifyReviewedReturningReportHeader,verifyReviewedReturningReference,FINANCE_RETURNING_GAP_EVENT_SHA,type FinanceIdentityReview,financeCollectionHistory,financeBatchLimits,reviewFinanceSummary,financeRoster} from '../src/evidence/2027-current-cfb-finance.js';
+import {FINANCE_ROSTER_SHA,FINANCE_RECEIPT_TYPE,FINANCE_EVENT_TYPE,FINANCE_LIMITS,financeHeaderRetryGroup,financeHeaderRetryOriginal,verifyReviewedAliasReportHeader,verifyReviewedReturningReportHeader,verifyReviewedReturningReference,FINANCE_RETURNING_GAP_EVENT_SHA,type FinanceIdentityReview,financeCollectionHistory,financeBatchLimits,reviewFinanceSummary,financeRoster} from '../src/evidence/2027-current-cfb-finance.js';
 import {FINANCE_DETAIL_TYPE,FINANCE_DETAIL_V2_TYPE,selectFinanceRecoveryMode,recoverFinanceSummary,recoverFinanceSummaryV2,diagnoseFinanceLayout} from '../src/evidence/2027-cfb-exact-original-summary.js';
 import type {CfbReportViewerReference} from '../src/evidence/cfb-report-pdf-proof.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
@@ -40,6 +40,7 @@ async function main(){
       if((expansionMode?rows.length<1||rows.length>MAX_REPORTS:rows.length!==MAX_REPORTS)||rows.reduce((n,r)=>n+r.pdf_body.length,0)>MAX_TOTAL)throw Error('Finance detail source inventory mismatch');
       let expansionEventSha:string|null=null;
       let cohortLimits:{incoming:number;returning:number}=FINANCE_LIMITS;
+      let retryGroup:ReturnType<typeof financeHeaderRetryGroup>;
       if(expansionMode){
         recoveryStage='expansion_ledger_binding';
         const events=(await client.query<{sha256:string;body:Buffer}>("SELECT sha256,body FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 LIMIT 2",[FINANCE_EVENT_TYPE,sourceRun])).rows;
@@ -57,10 +58,13 @@ async function main(){
         const historyEvents=[{sha:events[0].sha256,value:ledger}];
         let priorReceipts:typeof receipts=[];
         if(ledger.inventory?.reviewedHeaderRetryIds!==undefined){
-          const prior=(await client.query<{sha256:string;body:Buffer}>("SELECT sha256,body FROM evidence_content_blobs WHERE media_type=$1 AND sha256=$2 LIMIT 2",[FINANCE_EVENT_TYPE,FINANCE_HEADER_RETRY_EVENT_SHA])).rows;
-          if(prior.length!==1||hash(prior[0].body)!==FINANCE_HEADER_RETRY_EVENT_SHA)throw Error('Finance header retry prior event missing');
+          const group=financeHeaderRetryGroup(ledger.inventory.reviewedHeaderRetryIds);
+          if(!group)throw Error('Finance header retry group invalid');
+          retryGroup=group;
+          const prior=(await client.query<{sha256:string;body:Buffer}>("SELECT sha256,body FROM evidence_content_blobs WHERE media_type=$1 AND sha256=$2 LIMIT 2",[FINANCE_EVENT_TYPE,group.priorEventSha256])).rows;
+          if(prior.length!==1||hash(prior[0].body)!==group.priorEventSha256)throw Error('Finance header retry prior event missing');
           historyEvents.push({sha:prior[0].sha256,value:JSON.parse(prior[0].body.toString('utf8'))});
-          const originalReviews=(await client.query<{sha:string;body:Buffer;source_verified:boolean}>("WITH r AS (SELECT sha256,body,convert_from(body,'UTF8')::jsonb j FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 LIMIT 25) SELECT r.sha256 AS sha,r.body,COALESCE(p.media_type='application/pdf' AND octet_length(p.body)=(r.j->'sourceReceipt'->>'bodyBytes')::int AND encode(sha256(p.body),'hex')=p.sha256,false) AS source_verified FROM r LEFT JOIN evidence_content_blobs p ON p.sha256=r.j->'sourceReceipt'->>'bodySha256'",[FINANCE_RECEIPT_TYPE,FINANCE_HEADER_RETRY_RUN])).rows;
+          const originalReviews=(await client.query<{sha:string;body:Buffer;source_verified:boolean}>("WITH r AS (SELECT sha256,body,convert_from(body,'UTF8')::jsonb j FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'runId'=$2 LIMIT 25) SELECT r.sha256 AS sha,r.body,COALESCE(p.media_type='application/pdf' AND octet_length(p.body)=(r.j->'sourceReceipt'->>'bodyBytes')::int AND encode(sha256(p.body),'hex')=p.sha256,false) AS source_verified FROM r LEFT JOIN evidence_content_blobs p ON p.sha256=r.j->'sourceReceipt'->>'bodySha256'",[FINANCE_RECEIPT_TYPE,group.priorRunId])).rows;
           priorReceipts=originalReviews.map(r=>{if(hash(r.body)!==r.sha)throw Error('Finance header retry prior review digest mismatch');return {sha:r.sha,value:JSON.parse(r.body.toString('utf8')),sourceVerified:r.source_verified};});
         }
         const history=financeCollectionHistory(roster,[...priorReceipts,...receipts],historyEvents,day);
@@ -106,9 +110,15 @@ async function main(){
           recoveryStage='prior_receipt_reproduction';
           const recheck=reviewFinanceSummary(text.replace(/\f/g,'\n'),r.reference,p.observedAt);
           if(recheck.totalReceiptsCents!==r.summary.totalReceiptsCents||recheck.boardReceivedOn!==r.summary.boardReceivedOn||recheck.coverageEndOn!==r.summary.coverageEndOn||recheck.reportUrl!==r.summary.reportUrl)throw Error('Finance prior summary reproduction failed');
-          if(r.headerRetry!==undefined&&(!r.identityReview||r.identityReview.kind!=='reviewed_exact_registry_alias'||!verifyReviewedAliasReportHeader(text.split('\f')[0],member,r.identityReview)||!financeHeaderRetryOriginal(r.lrlId,text.split('\f')[0],p,recheck.boardReceivedOn)))throw Error('Finance exact header retry reproduction failed');
+          if(r.headerRetry!==undefined){
+            const group=retryGroup;
+            if(!group||group.cohort!==member.cohort||!r.identityReview||
+              !financeHeaderRetryOriginal(r.lrlId,text.split('\f')[0],p,recheck.boardReceivedOn)||
+              (group.cohort==='incoming'&&(r.identityReview.kind!=='reviewed_exact_registry_alias'||!verifyReviewedAliasReportHeader(text.split('\f')[0],member,r.identityReview)))||
+              (group.cohort==='returning'&&(r.identityReview.kind!=='reviewed_returning_registry_alias'||!verifyReviewedReturningReference(member,r.identityReview,r.reference))))throw Error('Finance exact header retry reproduction failed');
+          }
           if(r.identityReview?.kind==='reviewed_returning_registry_alias'){
-            if(!verifyReviewedReturningReference(member,r.identityReview,r.reference)||!verifyReviewedReturningReportHeader(text.split('\f')[0],member,r.identityReview))throw Error('Finance exact returning header reproduction failed');
+            if(!verifyReviewedReturningReference(member,r.identityReview,r.reference)||(r.headerRetry===undefined&&!verifyReviewedReturningReportHeader(text.split('\f')[0],member,r.identityReview)))throw Error('Finance exact returning header reproduction failed');
             const prior=(await client.query<{sha256:string;body:Buffer}>("SELECT sha256,body FROM evidence_content_blobs WHERE media_type=$1 AND sha256=$2 LIMIT 2",[FINANCE_EVENT_TYPE,FINANCE_RETURNING_GAP_EVENT_SHA])).rows;
             if(prior.length!==1||hash(prior[0].body)!==FINANCE_RETURNING_GAP_EVENT_SHA)throw Error('Finance returning original gap event missing');
           }
