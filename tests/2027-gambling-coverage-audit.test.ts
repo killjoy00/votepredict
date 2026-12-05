@@ -186,12 +186,19 @@ test("all projected members have explicit issue cells, exact references, and no 
           assert.equal(motion.modelWeight, 0);
         } else {
           assert.equal(ref.type, "cross_agent_vote");
-          assert.equal(topic, "lottery");
-          assert.equal(member.lrlId, "15701");
-          assert.ok(cell.leads.includes(ref) || cell.direct.includes(ref));
-          if (cell.direct.includes(ref)) {
-            assert.match(ref.ref, /^additionalGovernmentVoteLeads:[024]$/);
-            assert.equal(ref.choice,"yea");
+          if (member.lrlId === "15701") {
+            assert.equal(topic, "lottery");
+            assert.ok(cell.leads.includes(ref) || cell.direct.includes(ref));
+            if (cell.direct.includes(ref)) {
+              assert.match(ref.ref, /^additionalGovernmentVoteLeads:[024]$/);
+              assert.equal(ref.choice,"yea");
+              assert.equal(ref.retainedOriginal,false);
+            }
+          } else {
+            assert.ok(["15524","15496"].includes(member.lrlId));
+            assert.ok(["charitable","tax_revenue_regulation"].includes(topic));
+            assert.ok(cell.package.includes(ref));
+            assert.match(ref.ref,/^governmentVotePackageHandoffs:[01]$/);
             assert.equal(ref.retainedOriginal,false);
           }
         }
@@ -287,7 +294,7 @@ test("finance remains separate from policy direction; exact original summary is 
   }
   assert.equal(c.groups.all.withHistoricalOrganizationLeads,86);
   assert.equal(c.groups.all.distinctStoredMemberTransactionRows,269);
-  assert.equal(c.groups.all.withExact2026ReportAndV2Summary,181);
+  assert.equal(c.groups.all.withExact2026ReportAndV2Summary,201);
   assert.equal(c.groups.incoming.withExact2026ReportAndV2Summary,51);
 });
 
@@ -968,7 +975,7 @@ test("December 4 exact finance archive reuse and Michigan historical-agent lotte
  const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
  const f=raw.financeContextReview, q=f.dec4AggregateReuse;
  assert.equal(q.previousVerifiedMembers,135);assert.equal(q.additionalDirectLineageMembers,46);assert.equal(q.currentReferencedMembers,181);
- assert.equal(new Set(q.lrlIds).size,46);assert.equal(f.groups.returning.withExact2026ReportAndV2Summary,130);assert.equal(f.groups.incoming.withExact2026ReportAndV2Summary,51);
+ assert.equal(new Set(q.lrlIds).size,46);assert.equal(f.dec4AggregateReuse.currentReferencedMembers,181);assert.equal(f.groups.incoming.withExact2026ReportAndV2Summary,51);
  assert.deepEqual(q.nonEPeriodReferences.map((r:any)=>[r.lrlId,r.period,r.reportName]),[["15654","K","2026 Pre-General Report"],["15655","H","2026 Pre-General Report"]]);
  for(const id of q.lrlIds){const m=raw.members.find((m:any)=>m.lrlId===id);assert.equal(m.cohort,"returning");assert.match(m.financeContextReview.exact2026PreGeneralSummary.verification,/aggregate only; schedule not reviewed/);assert.equal(m.financeContextReview.positionInferenceAllowed,false);}
  const m=raw.members.find((m:any)=>m.lrlId==="15701"),c=m.issueEvidenceMatrix.lottery,v=m.publicSearchReview.additionalGovernmentVoteLeads;
@@ -980,5 +987,29 @@ test("December 4 exact finance archive reuse and Michigan historical-agent lotte
  assert.equal(raw.crossAgentReviewedCoverage.groups.all.withAnySourceReviewedPoliticalEvidence,148);
  assert.equal(raw.crossAgentReviewedCoverage.groups.incoming.withAnySourceReviewedPoliticalEvidence,9);
  assert.equal(raw.reviewedEvidenceCoverage.all.withAnyOfTheseThree,147);
+ assert.equal(raw.retentionFollowupInventory.sourceCounts.existing_first_queue,29);
+});
+
+test("December 5 final finance archive coverage and HF3 package-only historical choices",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const f=raw.financeContextReview,q=f.dec5AggregateReuse;
+ assert.equal(q.previousVerifiedMembers,181);assert.equal(q.additionalDirectLineageMembers,20);assert.equal(q.currentReferencedMembers,201);
+ assert.equal(new Set(q.lrlIds).size,20);assert.equal(f.groups.returning.withExact2026ReportAndV2Summary,150);assert.equal(f.groups.incoming.withExact2026ReportAndV2Summary,51);
+ assert.equal(raw.members.filter((m:any)=>m.financeContextReview.exact2026PreGeneralSummary!==null).length,201);
+ for(const id of q.lrlIds){const m=raw.members.find((z:any)=>z.lrlId===id);assert.equal(m.cohort,"returning");assert.match(m.financeContextReview.exact2026PreGeneralSummary.verification,/aggregate only; schedule not reviewed/);assert.equal(m.financeContextReview.positionInferenceAllowed,false);}
+ for(const [id,choices] of [["15524",["nay","yea"]],["15496",["yea","nay"]]] as const){
+  const m=raw.members.find((z:any)=>z.lrlId===id),v=m.publicSearchReview.governmentVotePackageHandoffs;
+  assert.deepEqual(v.map((z:any)=>z.choice),choices);assert.deepEqual(v.map((z:any)=>z.outcome),["amendment_failed","bill_failed"]);assert.equal(v[1].tally,"75–57");assert.match(v[1].requiredThreshold,/three-fifths/);
+  for(const z of v){assert.equal(z.ownerIssue,1697);assert.equal(z.ownerLedger.commit,"105babb2b596dc0343360504a1f32df6aa21f1dc");assert.equal(z.classificationOfIndividualGamblingProvision,"unknown");assert.equal(z.originalRetentionVerified,false);assert.equal(z.productionAdmissionVerified,false);assert.equal(z.servingEligible,false);assert.equal(z.modelWeight,0);}
+  for(const [topic,c] of Object.entries(m.issueEvidenceMatrix) as [string,any][]){
+   assert.ok(!c.direct.some((z:any)=>z.ref.startsWith("governmentVotePackageHandoffs:")));
+   assert.equal(c.package.filter((z:any)=>z.ref.startsWith("governmentVotePackageHandoffs:")).length,["charitable","tax_revenue_regulation"].includes(topic)?2:0);
+   assert.equal(c.presentPosition,"unknown");
+  }
+  for(let j=0;j<2;j++)for(const u of [v[j].sourceUrl,v[j].corroboratingUrl])assert.ok(raw.retentionFollowupInventory.rows.some((z:any)=>z.urls.includes(u)&&z.disposition==="cross_agent_hold_reuse"&&z.references.includes("cross_agent_vote:"+id+":governmentVotePackageHandoffs:"+j)));
+ }
+ assert.equal(raw.dec5GovernmentPackageReuse.groups.all.withPriorReviewedPoliticalEvidence,148);
+ assert.equal(raw.dec5GovernmentPackageReuse.groups.all.withPriorReviewedPoliticalEvidenceOrNewPackageHandoff,149);
+ assert.equal(raw.dec5GovernmentPackageReuse.groups.incoming.withPriorReviewedPoliticalEvidenceOrNewPackageHandoff,10);
  assert.equal(raw.retentionFollowupInventory.sourceCounts.existing_first_queue,29);
 });

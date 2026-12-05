@@ -2885,7 +2885,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "19052",
+          "reviewSha256": "f887ea53b717307827d5df5ea625e3e269b9742d2c66532ec11cdb75388ed17e",
+          "validationSha256": "e4adfeda12fe5fc5e7dd21026fdae9f7318d24b514cd4bfd9b42d5de37d72edf",
+          "originalSha256": "64ad011e7989ca3df26bd8224d2fcd5ae425931cab2a8fc2bb4c7822836a4418",
+          "bytes": 25165,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=19052&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -3454,7 +3462,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "19043",
+          "reviewSha256": "6c01a2df8cced709e023f9d427a71d2d88e12678c7d0e051610b5d5d6b34b968",
+          "validationSha256": "e7d3d36a0995d4ea609f656f0dd6e15d63cd58cbec14cd7309450212556b508b",
+          "originalSha256": "087908c8ecb336fa6da4c51bcb352d408edbbddf4af3c5ff94d2f76c23fdf2df",
+          "bytes": 35843,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=19043&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -4451,7 +4467,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18918",
+          "reviewSha256": "b8e77d21b68b039295dc939416b66a9f93f0bc89c682f7100927f73f5e294553",
+          "validationSha256": "5b6d43accbb75c0cb89ff739d6f5c14c4a4853093d22bc9d3f733d0f1f21e9c1",
+          "originalSha256": "0d9a433f49ef0e0cb72143225a547ff725bdeec8365bc8355d0d5c496d11d0ad",
+          "bytes": 29374,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18918&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -6192,7 +6216,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18785",
+          "reviewSha256": "0bd1682cd207d60c176b3453e9095b044d8aa73ccf8e29677cd20c971ca89e59",
+          "validationSha256": "c74defb37fdbf5d639d0c71db23b9ec2dd04d4947e4bd8801ba061727fd1303b",
+          "originalSha256": "1ab0714b63f2552c83b33b0e98edd3fc2ada9baa71ce249d1da343199578ccab",
+          "bytes": 30823,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18785&amend=1",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -6787,7 +6819,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "19413",
+          "reviewSha256": "d441982b0fe8b74881189d7613d723afff0fe47f8279396652851bdacd6dc84c",
+          "validationSha256": "69b6d5c51dee79fbada67338fcba5a17e59c221a026333d6713fa1166650b435",
+          "originalSha256": "ece33b9ed743743580995fc49787aeda209d04a785f0271d6cbbe93bcd77f083",
+          "bytes": 26681,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=19413&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -9284,7 +9324,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18886",
+          "reviewSha256": "4513da0a7c47ed11499ed9a7b44d950e7f3e11ba3135dce3b9bfab1be6984816",
+          "validationSha256": "3f9332f673f1f865b88b9eaed00c32c6f2f501390919ca5c7c0221ee57e739a1",
+          "originalSha256": "d993cafc3b603c8ce9af6b7584c63998c6505addddf4bb68cb6c0dafb64a50e8",
+          "bytes": 38538,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18886&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -10000,7 +10048,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "17735",
+          "reviewSha256": "28a80cdf8873ba68f26faaa0a863bf588ed984e8d05be7a725851098b82cd1eb",
+          "validationSha256": "7367518c5360e7faec3450769ed547dfac98dcc4d83b3267589c2827851ac5ae",
+          "originalSha256": "b9899cc1d8c67c43f02b7b9f02162b072d025356bd6fd57e925974e2fb5ca44f",
+          "bytes": 31186,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=17735&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -11686,7 +11742,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18778",
+          "reviewSha256": "78632ce8cf0f84cf6cfc6ec3d1674d1f8065a79765b67b4ab43f890d36f1e2a7",
+          "validationSha256": "f5f0717debeccd6f3986b84b21359fd23adf64cb7841c9c5bad1d2e2d2eedeed",
+          "originalSha256": "568f36dcdc86c09906a65816ce5dce57627367d9ba0e101915801fe9e1703031",
+          "bytes": 29147,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18778&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -19776,7 +19840,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "19096",
+          "reviewSha256": "e5370f1c89d699263181d13996d8fa762e4f7a884c3afa7e150b0c0f6b89191e",
+          "validationSha256": "077e0716fcc072e6ff7fb7ab217b4263bc4e61e600f441accb910ba65f41f050",
+          "originalSha256": "7fc9ea259a1e834585cb2e5d6317b0878e9f4003778921765223753ee5f90dfa",
+          "bytes": 24967,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=19096&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -20473,7 +20545,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18760",
+          "reviewSha256": "8952781b2da56ab7a84007159f09ddc0a24b97eecd463ee88a896784427ddcf6",
+          "validationSha256": "c3bbdb2f1a3e3df037aefb53c1c419bbe8bfec639371ae608d38888d26596107",
+          "originalSha256": "30e5a9db1b3b75254fcb6501b72e5255d0cbb5d5f554ac867ab158d120d31b4e",
+          "bytes": 27948,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18760&amend=1",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -20997,7 +21077,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "19366",
+          "reviewSha256": "41b9f5f470ae382b9127613461bc82795596ac3df186a33fa2b62242055930f0",
+          "validationSha256": "fcfa0a640d1a770a3163eb7f1e6263073fdd0bfecf432b6750901225bd604edb",
+          "originalSha256": "ed6cf77e2a9c0476c7924a2a9339c37481bde1244283f20b2bc2cc12f15034ad",
+          "bytes": 28962,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=19366&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -21477,7 +21565,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18826",
+          "reviewSha256": "bfd92d70217dbe609158e554a7caf4d24a94488e4871f089d7a3dbb7b7b9535e",
+          "validationSha256": "47a5c4e294fe8b296beccdef9223ccfed9033112e42528174dbe992c315fe42e",
+          "originalSha256": "3ff7cd1a4f730c0a4c1a0bde199f7a9070456127dea74254bd5828a05055ce15",
+          "bytes": 25228,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18826&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -22112,7 +22208,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18497",
+          "reviewSha256": "a0204a84d8b679111122aa7fc805db39c97873039957443491b6125158022d47",
+          "validationSha256": "f0eb198550a041089c742e2020d1b064c69ee393a547c769444634350b2db72d",
+          "originalSha256": "4573b4248b9c034edee30bccad03ee098fbf963609149baa6a58c056a29431ae",
+          "bytes": 29092,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18497&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -22351,7 +22455,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "19039",
+          "reviewSha256": "b6411e8295b9278276fb1ef640a22e8369fc75b2a1d8c7d9eee8c4f0ed065cb3",
+          "validationSha256": "d4cae3e31fe8ce01f6ba8f1bf29a14d542f1a191c1f61e7f778ef9ad907de267",
+          "originalSha256": "f0734bac0f3ef0049bde6457957b05c8ef6767f87566c972ec1566ebe9a5390f",
+          "bytes": 24643,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=19039&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -22487,7 +22599,75 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "dependency": "#1697 historical records; two reconciled historical House votes already referenced above",
-        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending. Dec 5 exact owner-ledger HF3 multi-topic amendment and failed omnibus passage handoffs are historical package context only; individual gambling provisions remain unknown.",
+        "governmentVotePackageHandoffs": [
+          {
+            "questionId": "2020-2SS-HF3-Davids-to-Davids",
+            "question": "HF3 first engrossment as amended, Davids amendment to Davids amendment",
+            "scope": "Multi-topic tax amendment containing retroactive Section 179 expensing, tax penalty exception, lawful gambling combined net receipts rate reductions 9→7.5%, 18→15.5%, 27→23.5%, 36→31.5%, and sports-themed tipboard gross-receipt tax exemption. Parent amendment subsequently withdrawn.",
+            "locator": "Official journal printed pp.335–336 / PDF pp.155–156 amendment; printed p.337 / PDF p.157 named roll",
+            "tally": "58–75",
+            "outcome": "amendment_failed",
+            "requiredThreshold": "ordinary motion; parent amendment subsequently withdrawn",
+            "date": "2020-07-20",
+            "jurisdiction": "Minnesota",
+            "sessionKey": 253,
+            "historicalOffice": "Minnesota House 23B",
+            "historicalParty": "R",
+            "choice": "yea",
+            "classificationOfEntireQuestion": "supportive",
+            "classificationOfIndividualGamblingProvision": "unknown",
+            "ownerIssue": 1697,
+            "sourceHandoffComment": 7439682717,
+            "ownerLedger": {
+              "commit": "105babb2b596dc0343360504a1f32df6aa21f1dc",
+              "path": "docs/evaluation/2027-incoming-government-vote-inventory.md",
+              "blobSha": "00a0b35fcb8c203ac97ce1d1e7fa9e536d0002b3",
+              "section": "December 5 — 2020 Second Special Session floor-journal review (Cantrell and Munson)"
+            },
+            "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.pdf",
+            "corroboratingUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+            "sourceReview": "cross_agent_publisher_text_and_image_reviewed_original_retention_pending",
+            "originalRetentionVerified": false,
+            "productionAdmissionVerified": false,
+            "servingEligible": false,
+            "canonicalWriteAllowed": false,
+            "modelWeight": 0
+          },
+          {
+            "questionId": "2020-2SS-HF3-final-passage",
+            "question": "HF3 final passage as amended",
+            "scope": "Multi-topic omnibus COVID economic stimulus, capital investment, state bonds, property and other taxes including lawful gambling taxes. No independent vote on individual provisions.",
+            "locator": "Official journal printed pp.337–338 / PDF pp.157–158 named roll and failed disposition",
+            "tally": "75–57",
+            "outcome": "bill_failed",
+            "requiredThreshold": "three-fifths required; majority insufficient",
+            "date": "2020-07-20",
+            "jurisdiction": "Minnesota",
+            "sessionKey": 253,
+            "historicalOffice": "Minnesota House 23B",
+            "historicalParty": "R",
+            "choice": "nay",
+            "classificationOfEntireQuestion": "opposed",
+            "classificationOfIndividualGamblingProvision": "unknown",
+            "ownerIssue": 1697,
+            "sourceHandoffComment": 7439682717,
+            "ownerLedger": {
+              "commit": "105babb2b596dc0343360504a1f32df6aa21f1dc",
+              "path": "docs/evaluation/2027-incoming-government-vote-inventory.md",
+              "blobSha": "00a0b35fcb8c203ac97ce1d1e7fa9e536d0002b3",
+              "section": "December 5 — 2020 Second Special Session floor-journal review (Cantrell and Munson)"
+            },
+            "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.pdf",
+            "corroboratingUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+            "sourceReview": "cross_agent_publisher_text_and_image_reviewed_original_retention_pending",
+            "originalRetentionVerified": false,
+            "productionAdmissionVerified": false,
+            "servingEligible": false,
+            "canonicalWriteAllowed": false,
+            "modelWeight": 0
+          }
+        ]
       },
       "proposalSpecificSponsorshipReview": [],
       "issueEvidenceMatrix": {
@@ -22557,10 +22737,25 @@
         },
         "charitable": {
           "direct": [],
-          "package": [],
+          "package": [
+            {
+              "type": "cross_agent_vote",
+              "ref": "governmentVotePackageHandoffs:0",
+              "choice": "yea",
+              "review": "cross_agent_publisher_text_and_image_reviewed_package_only",
+              "retainedOriginal": false
+            },
+            {
+              "type": "cross_agent_vote",
+              "ref": "governmentVotePackageHandoffs:1",
+              "choice": "nay",
+              "review": "cross_agent_publisher_text_and_image_reviewed_package_only",
+              "retainedOriginal": false
+            }
+          ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "package_context_only",
           "productionAdmission": "not_certified"
         },
         "electronic_pulltabs": {
@@ -22594,6 +22789,20 @@
               "type": "reconciled_roll",
               "ref": "V2",
               "choice": "nay"
+            },
+            {
+              "type": "cross_agent_vote",
+              "ref": "governmentVotePackageHandoffs:0",
+              "choice": "yea",
+              "review": "cross_agent_publisher_text_and_image_reviewed_package_only",
+              "retainedOriginal": false
+            },
+            {
+              "type": "cross_agent_vote",
+              "ref": "governmentVotePackageHandoffs:1",
+              "choice": "nay",
+              "review": "cross_agent_publisher_text_and_image_reviewed_package_only",
+              "retainedOriginal": false
             }
           ],
           "leads": [],
@@ -23813,7 +24022,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "17093",
+          "reviewSha256": "f9f9037ede497452858295fef3b0dfffdeffef9d03af4c3e8dfb3ff21850fe3a",
+          "validationSha256": "a07adf6c6abb148d1db9356b9004df2bc810ee5f3699cabc0a32ea42725cde35",
+          "originalSha256": "6bd3b5f6aeea8cd97821b568471f2225df264660a435ae7e241e6dd09e67e845",
+          "bytes": 22487,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=17093&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -24641,7 +24858,15 @@
             ]
           }
         ],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18519",
+          "reviewSha256": "647adce70a90fd5da3bef74be23edb4eba69650e118d6963306855304d6e9ae6",
+          "validationSha256": "930c3436c58534d6731f041eb84651a42301740347ad132c1d8d15c12c414d02",
+          "originalSha256": "4e3c20b1b39b5e1f2c455d5c4ba28e471c0a74fe306b7f49a103c1c99a420029",
+          "bytes": 29303,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18519&amend=2",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -27883,7 +28108,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18005",
+          "reviewSha256": "28fd967290915f141606eab5d5150943219a81428633f03c66c5f488c873cf5e",
+          "validationSha256": "a00984de50b5822531272135d29e9e9b608e11438c33d42603f47f78b939cfcf",
+          "originalSha256": "419cb8551626043a76b577521ede2e2ea765e997f7a81c88cc69af5d3b6e11e9",
+          "bytes": 30275,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18005&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -37521,7 +37754,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "19040",
+          "reviewSha256": "8f408f975f7d0b20cab25a2d441d8e40154c393a42e8454d9bb1e4d2ecfb41d1",
+          "validationSha256": "57afeda14cc556bc8dd6976e8fae07d7aad2f746a9ca3ddc2d703276d9c1996c",
+          "originalSha256": "f84f05e687ad4672adc9293caaba3c0f4be1dfd341f7f3fb413eb125950684d7",
+          "bytes": 42296,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=19040&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -47042,7 +47283,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18794",
+          "reviewSha256": "6a9eac39c0d5eaad04e1e429a18d4de5c63ed40e07466cd7fdd9e8550ecf12db",
+          "validationSha256": "47506e5f38458565fa57052e4fac88e0383b72418f47d375012d7fb1a104b1de",
+          "originalSha256": "75fde9eb54c633ff75e5687866b9bb30d5bf3869c1cf3f3fb987b9a9923b67e6",
+          "bytes": 40924,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18794&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -53316,7 +53565,75 @@
         "method": "Individual exact-name MN searches for sports betting, gambling, casino and pull-tabs; relevant result inspection, not exhaustive.",
         "status": "no_additional_attributed_gambling_statement_found_in_this_screen",
         "dependency": "#1697 historical government voting",
-        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending."
+        "limitation": "Absence of found evidence is not a position; all issues remain unknown without attributable proposal-specific proof. Other agent historical and finance reconciliation pending. Dec 5 exact owner-ledger HF3 multi-topic amendment and failed omnibus passage handoffs are historical package context only; individual gambling provisions remain unknown.",
+        "governmentVotePackageHandoffs": [
+          {
+            "questionId": "2020-2SS-HF3-Davids-to-Davids",
+            "question": "HF3 first engrossment as amended, Davids amendment to Davids amendment",
+            "scope": "Multi-topic tax amendment containing retroactive Section 179 expensing, tax penalty exception, lawful gambling combined net receipts rate reductions 9→7.5%, 18→15.5%, 27→23.5%, 36→31.5%, and sports-themed tipboard gross-receipt tax exemption. Parent amendment subsequently withdrawn.",
+            "locator": "Official journal printed pp.335–336 / PDF pp.155–156 amendment; printed p.337 / PDF p.157 named roll",
+            "tally": "58–75",
+            "outcome": "amendment_failed",
+            "requiredThreshold": "ordinary motion; parent amendment subsequently withdrawn",
+            "date": "2020-07-20",
+            "jurisdiction": "Minnesota",
+            "sessionKey": 253,
+            "historicalOffice": "Minnesota House 56A",
+            "historicalParty": "DFL",
+            "choice": "nay",
+            "classificationOfEntireQuestion": "opposed",
+            "classificationOfIndividualGamblingProvision": "unknown",
+            "ownerIssue": 1697,
+            "sourceHandoffComment": 7439682717,
+            "ownerLedger": {
+              "commit": "105babb2b596dc0343360504a1f32df6aa21f1dc",
+              "path": "docs/evaluation/2027-incoming-government-vote-inventory.md",
+              "blobSha": "00a0b35fcb8c203ac97ce1d1e7fa9e536d0002b3",
+              "section": "December 5 — 2020 Second Special Session floor-journal review (Cantrell and Munson)"
+            },
+            "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.pdf",
+            "corroboratingUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+            "sourceReview": "cross_agent_publisher_text_and_image_reviewed_original_retention_pending",
+            "originalRetentionVerified": false,
+            "productionAdmissionVerified": false,
+            "servingEligible": false,
+            "canonicalWriteAllowed": false,
+            "modelWeight": 0
+          },
+          {
+            "questionId": "2020-2SS-HF3-final-passage",
+            "question": "HF3 final passage as amended",
+            "scope": "Multi-topic omnibus COVID economic stimulus, capital investment, state bonds, property and other taxes including lawful gambling taxes. No independent vote on individual provisions.",
+            "locator": "Official journal printed pp.337–338 / PDF pp.157–158 named roll and failed disposition",
+            "tally": "75–57",
+            "outcome": "bill_failed",
+            "requiredThreshold": "three-fifths required; majority insufficient",
+            "date": "2020-07-20",
+            "jurisdiction": "Minnesota",
+            "sessionKey": 253,
+            "historicalOffice": "Minnesota House 56A",
+            "historicalParty": "DFL",
+            "choice": "yea",
+            "classificationOfEntireQuestion": "supportive",
+            "classificationOfIndividualGamblingProvision": "unknown",
+            "ownerIssue": 1697,
+            "sourceHandoffComment": 7439682717,
+            "ownerLedger": {
+              "commit": "105babb2b596dc0343360504a1f32df6aa21f1dc",
+              "path": "docs/evaluation/2027-incoming-government-vote-inventory.md",
+              "blobSha": "00a0b35fcb8c203ac97ce1d1e7fa9e536d0002b3",
+              "section": "December 5 — 2020 Second Special Session floor-journal review (Cantrell and Munson)"
+            },
+            "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.pdf",
+            "corroboratingUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+            "sourceReview": "cross_agent_publisher_text_and_image_reviewed_original_retention_pending",
+            "originalRetentionVerified": false,
+            "productionAdmissionVerified": false,
+            "servingEligible": false,
+            "canonicalWriteAllowed": false,
+            "modelWeight": 0
+          }
+        ]
       },
       "proposalSpecificSponsorshipReview": [],
       "issueEvidenceMatrix": {
@@ -53362,10 +53679,25 @@
         },
         "charitable": {
           "direct": [],
-          "package": [],
+          "package": [
+            {
+              "type": "cross_agent_vote",
+              "ref": "governmentVotePackageHandoffs:0",
+              "choice": "nay",
+              "review": "cross_agent_publisher_text_and_image_reviewed_package_only",
+              "retainedOriginal": false
+            },
+            {
+              "type": "cross_agent_vote",
+              "ref": "governmentVotePackageHandoffs:1",
+              "choice": "yea",
+              "review": "cross_agent_publisher_text_and_image_reviewed_package_only",
+              "retainedOriginal": false
+            }
+          ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "package_context_only",
           "productionAdmission": "not_certified"
         },
         "electronic_pulltabs": {
@@ -53394,10 +53726,25 @@
         },
         "tax_revenue_regulation": {
           "direct": [],
-          "package": [],
+          "package": [
+            {
+              "type": "cross_agent_vote",
+              "ref": "governmentVotePackageHandoffs:0",
+              "choice": "nay",
+              "review": "cross_agent_publisher_text_and_image_reviewed_package_only",
+              "retainedOriginal": false
+            },
+            {
+              "type": "cross_agent_vote",
+              "ref": "governmentVotePackageHandoffs:1",
+              "choice": "yea",
+              "review": "cross_agent_publisher_text_and_image_reviewed_package_only",
+              "retainedOriginal": false
+            }
+          ],
           "leads": [],
           "presentPosition": "unknown",
-          "status": "unknown_no_reviewed_issue_evidence",
+          "status": "package_context_only",
           "productionAdmission": "not_certified"
         },
         "safeguards": {
@@ -65240,7 +65587,15 @@
         "status": "no_matching_organization_lead_in_bounded_screen",
         "scope": "Exact stored CFB political committee/fund registration screen; not a complete gambling finance screen or independently verified transaction history.",
         "organizationLeads": [],
-        "exact2026PreGeneralSummary": null,
+        "exact2026PreGeneralSummary": {
+          "registration": "18701",
+          "reviewSha256": "6082ae60a6f630d0b88c9b01997f0fd5cee5ad29fafc42b0516bb3c74145b2bf",
+          "validationSha256": "335aaa814863fc33e1059658948702ccab35247896155479d26ac1254bf627e0",
+          "originalSha256": "d2d3df14262dd72c6d5afe92be20ad07aa6883d34c6bd3a61bfb28793b250fcf",
+          "bytes": 24200,
+          "reportUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=26&type=pcc&period=E&se=0&regnum=18701&amend=0",
+          "verification": "original PDF, review, V2 summary and committed collection event hashes matched; aggregate only; schedule not reviewed"
+        },
         "positionInferenceAllowed": false,
         "modelWeight": 0
       },
@@ -66362,11 +66717,11 @@
     "qualification": "Screening completed for each incoming roster identity, not exhaustive final review or production evidence admission. New findings and archive references only, existing source evidence remains canonical."
   },
   "coordination": {
-    "governmentVoting": "#1697; exact #1700 ledger 4de6eb9809e254e6999e7390cf10ff85ed862e85; Dec 4 handoff 7424654692 reconciled; preserve government source ownership.",
-    "finance": "#1693 finance-first owner instruction 7418377759; Dec 4 46 additional exact-original/V2 references reused. No new finance acquisition or reservation release inferred.",
-    "policy": "#1701; PR #1702 active shared supplement changes; same-source follow-on coordination comment 7350212933; Bertschinger earliest Dec 3",
+    "governmentVoting": "#1697 exact owner ledger 105babb2b596dc0343360504a1f32df6aa21f1dc; Dec 5 HF3 package handoff 7439682717 reconciled; historical original acquisition remains agent-owned.",
+    "finance": "#1693 closed 201/201; final exact original/V2 pair readback reconciled Dec 5. Finance acquisition complete; gambling transaction-level review remains separate.",
+    "policy": "#1701 claims next serialized protected slot via #1725 per 7439669921; no competing main/protected operation until explicit terminal release.",
     "readiness": "#1698",
-    "release": "#1685 and #732; no protected operation while concurrent finance sequence active"
+    "release": "#1693 finance reservation released; #1701 next protected slot claimed; #1697 follows coordinated release. #732 Vercel pause remains; no uncoordinated merge/deploy."
   },
   "sponsorshipSourceReviews": [
     {
@@ -70472,16 +70827,16 @@
         },
         "charitable": {
           "direct": 53,
-          "packageOnly": 12,
+          "packageOnly": 14,
           "leadOnly": 0,
-          "unknown": 136,
+          "unknown": 134,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 14,
             "sponsorship": 53,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 2,
             "representative_statement": 2,
             "amendment_motion": 1
           }
@@ -70533,16 +70888,16 @@
         },
         "tax_revenue_regulation": {
           "direct": 27,
-          "packageOnly": 92,
+          "packageOnly": 93,
           "leadOnly": 0,
-          "unknown": 82,
+          "unknown": 81,
           "byEvidenceType": {
             "reconciled_roll": 93,
             "new_publisher_roll": 20,
             "sponsorship": 63,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 2,
             "representative_statement": 0,
             "amendment_motion": 2
           }
@@ -70673,16 +71028,16 @@
         },
         "charitable": {
           "direct": 1,
-          "packageOnly": 0,
+          "packageOnly": 2,
           "leadOnly": 0,
-          "unknown": 50,
+          "unknown": 48,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 0,
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 2,
             "representative_statement": 0,
             "amendment_motion": 0
           }
@@ -70734,16 +71089,16 @@
         },
         "tax_revenue_regulation": {
           "direct": 1,
-          "packageOnly": 1,
+          "packageOnly": 2,
           "leadOnly": 0,
-          "unknown": 49,
+          "unknown": 48,
           "byEvidenceType": {
             "reconciled_roll": 1,
             "new_publisher_roll": 0,
             "sponsorship": 0,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 2,
             "representative_statement": 0,
             "amendment_motion": 0
           }
@@ -71075,16 +71430,16 @@
         },
         "charitable": {
           "direct": 35,
-          "packageOnly": 7,
+          "packageOnly": 8,
           "leadOnly": 0,
-          "unknown": 92,
+          "unknown": 91,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 13,
             "sponsorship": 32,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 1,
             "representative_statement": 1,
             "amendment_motion": 0
           }
@@ -71136,16 +71491,16 @@
         },
         "tax_revenue_regulation": {
           "direct": 18,
-          "packageOnly": 51,
+          "packageOnly": 52,
           "leadOnly": 0,
-          "unknown": 65,
+          "unknown": 64,
           "byEvidenceType": {
             "reconciled_roll": 45,
             "new_publisher_roll": 18,
             "sponsorship": 38,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 1,
             "representative_statement": 0,
             "amendment_motion": 0
           }
@@ -71276,16 +71631,16 @@
         },
         "charitable": {
           "direct": 18,
-          "packageOnly": 5,
+          "packageOnly": 6,
           "leadOnly": 0,
-          "unknown": 44,
+          "unknown": 43,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 1,
             "sponsorship": 21,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 1,
             "representative_statement": 1,
             "amendment_motion": 1
           }
@@ -71346,7 +71701,7 @@
             "sponsorship": 25,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 1,
             "representative_statement": 0,
             "amendment_motion": 2
           }
@@ -71477,16 +71832,16 @@
         },
         "charitable": {
           "direct": 19,
-          "packageOnly": 4,
+          "packageOnly": 5,
           "leadOnly": 0,
-          "unknown": 93,
+          "unknown": 92,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 9,
             "sponsorship": 12,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 1,
             "representative_statement": 1,
             "amendment_motion": 1
           }
@@ -71538,16 +71893,16 @@
         },
         "tax_revenue_regulation": {
           "direct": 16,
-          "packageOnly": 46,
+          "packageOnly": 47,
           "leadOnly": 0,
-          "unknown": 54,
+          "unknown": 53,
           "byEvidenceType": {
             "reconciled_roll": 53,
             "new_publisher_roll": 13,
             "sponsorship": 25,
             "candidate_statement": 1,
             "representative_testimony": 1,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 1,
             "representative_statement": 0,
             "amendment_motion": 2
           }
@@ -71678,16 +72033,16 @@
         },
         "charitable": {
           "direct": 34,
-          "packageOnly": 8,
+          "packageOnly": 9,
           "leadOnly": 0,
-          "unknown": 43,
+          "unknown": 42,
           "byEvidenceType": {
             "reconciled_roll": 0,
             "new_publisher_roll": 5,
             "sponsorship": 41,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 1,
             "representative_statement": 1,
             "amendment_motion": 0
           }
@@ -71748,7 +72103,7 @@
             "sponsorship": 38,
             "candidate_statement": 0,
             "representative_testimony": 0,
-            "cross_agent_vote": 0,
+            "cross_agent_vote": 1,
             "representative_statement": 0,
             "amendment_motion": 0
           }
@@ -71884,7 +72239,7 @@
         "organizationMemberPairs": 152,
         "distinctStoredMemberTransactionRows": 269,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 181
+        "withExact2026ReportAndV2Summary": 201
       },
       "incoming": {
         "total": 51,
@@ -71900,7 +72255,7 @@
         "organizationMemberPairs": 152,
         "distinctStoredMemberTransactionRows": 269,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 130
+        "withExact2026ReportAndV2Summary": 150
       },
       "house": {
         "total": 134,
@@ -71908,7 +72263,7 @@
         "organizationMemberPairs": 88,
         "distinctStoredMemberTransactionRows": 165,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 117
+        "withExact2026ReportAndV2Summary": 134
       },
       "senate": {
         "total": 67,
@@ -71916,7 +72271,7 @@
         "organizationMemberPairs": 64,
         "distinctStoredMemberTransactionRows": 104,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 64
+        "withExact2026ReportAndV2Summary": 67
       },
       "DFL": {
         "total": 116,
@@ -71924,7 +72279,7 @@
         "organizationMemberPairs": 103,
         "distinctStoredMemberTransactionRows": 181,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 111
+        "withExact2026ReportAndV2Summary": 116
       },
       "R": {
         "total": 85,
@@ -71932,7 +72287,7 @@
         "organizationMemberPairs": 49,
         "distinctStoredMemberTransactionRows": 88,
         "exactOriginalVerifiedHistoricalTransactionRows": 0,
-        "withExact2026ReportAndV2Summary": 70
+        "withExact2026ReportAndV2Summary": 85
       }
     },
     "nextAction": "Reuse exact 2026 retained report originals for bounded read-only schedule extraction, coordinate #1693. Resolve historical CFB organization identity and match exact transaction date, counterparty registration/name, receiving committee and amount against original. Never promote a keyword or receipt total to a relationship.",
@@ -72048,6 +72403,45 @@
         }
       ],
       "qualification": "Independent primary repeatable-read read-only rollback: exact roster, registration, filing reference, committed event crosswalk, PDF/review/V2/event SHA-256, PDF signature and length, diagnostic flags and non-serving flags matched for 46 new direct-lineage pairs. The two non-E periods H/K are matched by exact 2026 Pre-General Report name and exact committed crosswalk, consistent with the existing collector's report-label selection; no assumption that E is universal, no independent original report-list bytes claimed. Earlier 135 references preserved. Transaction schedules and counterparties unreviewed. No reservation release inferred."
+    },
+    "dec5AggregateReuse": {
+      "date": "2026-12-05",
+      "sourceIssue": 1693,
+      "previousVerifiedMembers": 181,
+      "additionalDirectLineageMembers": 20,
+      "currentReferencedMembers": 201,
+      "sourceCollectionRuns": [
+        "47486351848:1"
+      ],
+      "validationRuns": [
+        "47506737569:1"
+      ],
+      "collectionEventHashes": [
+        "7a9705d4a6404a6ad74b392f5557214fc0ac7009bc9a6d9bd7f63e12d1ac4318"
+      ],
+      "lrlIds": [
+        "15366",
+        "15428",
+        "15544",
+        "15576",
+        "15580",
+        "15592",
+        "15593",
+        "15595",
+        "15602",
+        "15603",
+        "15604",
+        "15605",
+        "15622",
+        "15623",
+        "15629",
+        "15631",
+        "15634",
+        "15643",
+        "15645",
+        "15646"
+      ],
+      "qualification": "Independent primary repeatable-read read-only rollback: 20 additional direct-lineage pairs match exact roster, registration, filing reference, committed event crosswalk, original/review/V2/event SHA-256, PDF signature and length, diagnostic and non-serving flags. Earlier 181 references preserved; finance #1693 closed. Aggregate summary coverage does not verify any itemized gambling transaction or current position."
     }
   },
   "amendmentMotionReviews": {
@@ -72315,15 +72709,15 @@
     "date": "2026-12-03",
     "scope": "Deduplicated acquisition/reuse audit for all reviewed attributable statement sources, official corroborated authorship lists, reviewed proposal roll/version sources and amendment motions. Source routing only; neither a new evidence store nor an executable queue. First 29-source queue remains unchanged. No original acquisition, vote admission, or model weight change.",
     "aliasQualification": "Known official House/Senate publisher hostname variants grouped by identical case-sensitive path/query, checked against all enumerated exact URLs. Alias grouping is a duplicate-prevention hold, not proof of equivalent content. Require exact original hash and semantic source binding before reuse.",
-    "governmentHead": "4de6eb9809e254e6999e7390cf10ff85ed862e85",
+    "governmentHead": "105babb2b596dc0343360504a1f32df6aa21f1dc",
     "sourceCounts": {
       "existing_first_queue": 29,
       "future_retention_review_required": 187,
-      "cross_agent_hold_reuse": 9,
+      "cross_agent_hold_reuse": 11,
       "admitted_original_reuse": 3,
       "source_limit_hold": 1
     },
-    "total": 229,
+    "total": 231,
     "rows": [
       {
         "key": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
@@ -77936,6 +78330,66 @@
           "validRetainedReceipts": 0
         },
         "disposition": "cross_agent_hold_reuse"
+      },
+      {
+        "key": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.pdf",
+        "urls": [
+          "https://www.house.mn.gov/cco/journals/2019-20/J0720003.pdf"
+        ],
+        "references": [
+          "cross_agent_vote:15524:governmentVotePackageHandoffs:0",
+          "cross_agent_vote:15524:governmentVotePackageHandoffs:1",
+          "cross_agent_vote:15496:governmentVotePackageHandoffs:0",
+          "cross_agent_vote:15496:governmentVotePackageHandoffs:1"
+        ],
+        "types": [
+          "cross_agent_government_vote"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [
+          "#1697:105babb2b596dc0343360504a1f32df6aa21f1dc:2020-07-20:HF3"
+        ],
+        "exclusions": [
+          "Government-voting agent owns historical original acquisition; no duplicate gambling acquisition. Both recorded questions are multi-topic, not individual provision votes."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "cross_agent_hold_reuse"
+      },
+      {
+        "key": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+        "urls": [
+          "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003"
+        ],
+        "references": [
+          "cross_agent_vote:15524:governmentVotePackageHandoffs:0",
+          "cross_agent_vote:15524:governmentVotePackageHandoffs:1",
+          "cross_agent_vote:15496:governmentVotePackageHandoffs:0",
+          "cross_agent_vote:15496:governmentVotePackageHandoffs:1"
+        ],
+        "types": [
+          "cross_agent_government_vote"
+        ],
+        "admittedStatementRefs": [],
+        "firstBatchIds": [],
+        "governmentRefs": [
+          "#1697:105babb2b596dc0343360504a1f32df6aa21f1dc:2020-07-20:HF3"
+        ],
+        "exclusions": [
+          "Government-voting agent owns historical original acquisition; no duplicate gambling acquisition. Both recorded questions are multi-topic, not individual provision votes."
+        ],
+        "preflight": {
+          "metadataRows": 0,
+          "retainedMetadataBodies": 0,
+          "receipts": 0,
+          "validRetainedReceipts": 0
+        },
+        "disposition": "cross_agent_hold_reuse"
       }
     ]
   },
@@ -77984,6 +78438,60 @@
         "total": 85,
         "withCrossAgentSourceReviewedChoice": 0,
         "withAnySourceReviewedPoliticalEvidence": 69
+      }
+    }
+  },
+  "dec5GovernmentPackageReuse": {
+    "date": "2026-12-05",
+    "ownerIssue": 1697,
+    "ownerLedgerHead": "105babb2b596dc0343360504a1f32df6aa21f1dc",
+    "distinctQuestions": 2,
+    "namedChoices": 4,
+    "members": 2,
+    "newMembersWithPackageContext": 1,
+    "qualification": "All four choices source-reviewed by government agent, original retention pending. Exact choice on the entire multi-topic question only, not a directional classification of gambling provisions. Original scoped-evidence union remains 148; broader union including these specifically reviewed package-only handoffs is 149.",
+    "groups": {
+      "all": {
+        "total": 201,
+        "withNewPackageHandoff": 2,
+        "withPriorReviewedPoliticalEvidence": 148,
+        "withPriorReviewedPoliticalEvidenceOrNewPackageHandoff": 149
+      },
+      "incoming": {
+        "total": 51,
+        "withNewPackageHandoff": 2,
+        "withPriorReviewedPoliticalEvidence": 9,
+        "withPriorReviewedPoliticalEvidenceOrNewPackageHandoff": 10
+      },
+      "returning": {
+        "total": 150,
+        "withNewPackageHandoff": 0,
+        "withPriorReviewedPoliticalEvidence": 139,
+        "withPriorReviewedPoliticalEvidenceOrNewPackageHandoff": 139
+      },
+      "house": {
+        "total": 134,
+        "withNewPackageHandoff": 1,
+        "withPriorReviewedPoliticalEvidence": 93,
+        "withPriorReviewedPoliticalEvidenceOrNewPackageHandoff": 94
+      },
+      "senate": {
+        "total": 67,
+        "withNewPackageHandoff": 1,
+        "withPriorReviewedPoliticalEvidence": 55,
+        "withPriorReviewedPoliticalEvidenceOrNewPackageHandoff": 55
+      },
+      "DFL": {
+        "total": 116,
+        "withNewPackageHandoff": 1,
+        "withPriorReviewedPoliticalEvidence": 79,
+        "withPriorReviewedPoliticalEvidenceOrNewPackageHandoff": 80
+      },
+      "R": {
+        "total": 85,
+        "withNewPackageHandoff": 1,
+        "withPriorReviewedPoliticalEvidence": 69,
+        "withPriorReviewedPoliticalEvidenceOrNewPackageHandoff": 69
       }
     }
   }
