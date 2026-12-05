@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {Pool,type PoolClient} from 'pg';
-import {financeRoster,parseFinanceRegistry,currentFinanceReference,selectFinancePilot,reviewFinanceSummary,FINANCE_LIMITS,FINANCE_ROSTER_SHA,FINANCE_RECEIPT_TYPE,FINANCE_EVENT_TYPE,FINANCE_MARKER,FINANCE_EXPANSION_MARKER,FINANCE_HEADER_RETRY_MARKER,FINANCE_HEADER_RETRY_IDS,financeHeaderRetryTarget,financeHeaderRetryReference,financeHeaderRetryOriginal,financeHeaderRetryReceipt,financeCollectionHistory,financeBatchLimits,FINANCE_RETURNING_POLICY,FINANCE_RETURNING_POLICY_START,financeSourceMustStop} from '../src/evidence/2027-current-cfb-finance.js';
+import {financeRoster,parseFinanceRegistry,currentFinanceReference,selectFinancePilot,reviewFinanceSummary,FINANCE_LIMITS,FINANCE_ROSTER_SHA,FINANCE_RECEIPT_TYPE,FINANCE_EVENT_TYPE,FINANCE_MARKER,FINANCE_EXPANSION_MARKER,FINANCE_HEADER_RETRY_MARKER,FINANCE_HEADER_RETRY_IDS,FINANCE_RETURNING_HEADER_RETRY_IDS,FINANCE_RETURNING_HEADER_RETRY_MARKER,financeAnyHeaderRetryTarget,financeHeaderRetryReference,financeHeaderRetryOriginal,financeHeaderRetryReceipt,financeCollectionHistory,financeBatchLimits,FINANCE_RETURNING_POLICY,FINANCE_RETURNING_POLICY_START,financeSourceMustStop} from '../src/evidence/2027-current-cfb-finance.js';
 import {cfbReportViewerUrl} from '../src/evidence/cfb-current-report-acquisition.js';
 import {cfbCandidateReportsTabForm,parseCfbCandidateReportsTabResponse} from '../src/evidence/cfb-candidate-report-history.js';
 import {selectCurrentFinanceReference,financeIdentityGapDiagnostics,matchFinanceRosterWithReturningReview,verifyReviewedAliasReportHeader,verifyReviewedReturningReportHeader,verifyReviewedReturningReference,type FinanceIdentityReview,type FinanceMember,type FinanceRegistration} from '../src/evidence/2027-current-cfb-finance.js';
@@ -117,7 +117,8 @@ async function main(){
   if(env.VERCEL||env.GITHUB_REPOSITORY!=='killjoy00/votepredict'||event.repository?.full_name!==env.GITHUB_REPOSITORY||event.repository.default_branch!=='main'||env.GITHUB_RUN_ATTEMPT!=='1'||!/^\d{1,20}$/.test(env.GITHUB_RUN_ID??''))throw Error('Finance runner scope rejected');
   const markedPilot=!!event.head_commit?.message?.includes(FINANCE_MARKER),markedExpansion=!!event.head_commit?.message?.includes(FINANCE_EXPANSION_MARKER);
   const markedHeaderRetry=!!event.head_commit?.message?.includes(FINANCE_HEADER_RETRY_MARKER);
-  if(markedHeaderRetry&&(!markedExpansion||mode!=='--archive'))throw Error('finance_header_retry_approval_gate');
+  const markedReturningHeaderRetry=!!event.head_commit?.message?.includes(FINANCE_RETURNING_HEADER_RETRY_MARKER);
+  if((markedHeaderRetry||markedReturningHeaderRetry)&&(!markedExpansion||mode!=='--archive'||markedHeaderRetry&&markedReturningHeaderRetry))throw Error('finance_header_retry_approval_gate');
   const day=chicagoDay();
   if(mode==='--probe'){
     if(env.GITHUB_EVENT_NAME!=='pull_request'||env.GITHUB_HEAD_REF!=='feat/2027-current-cfb-finance-pilot'||event.pull_request?.head?.repo?.full_name!==env.GITHUB_REPOSITORY)throw Error('Finance PR scope rejected');
@@ -150,9 +151,11 @@ async function main(){
     console.log('CFB_FINANCE_ARCHIVE_PREFLIGHT '+JSON.stringify({day,committedBatches:history.committedBatches,archived:history.archived.size,held:history.attempted.size-history.archived.size,fingerprint:history.fingerprint}));
   }
   const retryIds=new Set<string>();
-  if(markedHeaderRetry){
-    if(!history?.aliasDiagnosticVerified||history.headerRetryEligible.size!==FINANCE_HEADER_RETRY_IDS.length||FINANCE_HEADER_RETRY_IDS.some(id=>!history!.headerRetryEligible.has(id)))throw Error('finance_header_retry_precondition');
-    for(const id of FINANCE_HEADER_RETRY_IDS)retryIds.add(id);
+  if(markedHeaderRetry||markedReturningHeaderRetry){
+    const ids=markedReturningHeaderRetry?FINANCE_RETURNING_HEADER_RETRY_IDS:FINANCE_HEADER_RETRY_IDS;
+    if(!history||!(markedReturningHeaderRetry?history.returningDiagnosticVerified&&limitPolicy===FINANCE_RETURNING_POLICY:history.aliasDiagnosticVerified)||
+      ids.some(id=>!history!.headerRetryEligible.has(id)))throw Error('finance_header_retry_precondition');
+    for(const id of ids)retryIds.add(id);
   }
   const prior=new Set(history?.attempted??[]);
   for(const id of retryIds)prior.delete(id);
@@ -177,9 +180,10 @@ async function main(){
   let gridUsable=false;let usedCandidateTabs=false;
   const candidates:Target[]=[];
   for(const id of retryIds){
-    const target=financeHeaderRetryTarget(id)!;
+    const target=financeAnyHeaderRetryTarget(id)!;
     const match=crosswalk.matches.find(x=>x.member.lrlId===id);
-    if(!match||match.member.cohort!=='incoming'||match.member.seat!==target.seat||match.registration.registrationNumber!==target.registrationNumber||match.identityReview?.registryNameKey!==target.registryNameKey)throw Error('finance_header_retry_registry_hold');
+    if(!match||match.member.cohort!==(markedReturningHeaderRetry?'returning':'incoming')||match.member.seat!==target.seat||match.registration.registrationNumber!==target.registrationNumber||match.identityReview?.registryNameKey!==target.registryNameKey||
+      match.identityReview?.kind!==(markedReturningHeaderRetry?'reviewed_returning_registry_alias':'reviewed_exact_registry_alias'))throw Error('finance_header_retry_registry_hold');
   }
   const unattempted=crosswalk.matches.filter(x=>!prior.has(x.member.lrlId));
   if(!unattempted.length)throw Error('finance_no_unattempted_exact_matches');
@@ -241,7 +245,9 @@ async function main(){
       const summary=reviewFinanceSummary(text,reference,d.receipt.observedAt);
       if(identityReview){
         const header=execFileSync('pdftotext',['-f','1','-l','1','-layout',file,'-'],{encoding:'utf8',timeout:5000,maxBuffer:200000,stdio:['ignore','pipe','ignore']});
-        const verified=identityReview.kind==='reviewed_returning_registry_alias'?verifyReviewedReturningReportHeader(header,member,identityReview):verifyReviewedAliasReportHeader(header,member,identityReview);
+        const verified=identityReview.kind==='reviewed_returning_registry_alias'?
+          (markedReturningHeaderRetry&&retryIds.has(member.lrlId)?verifyReviewedReturningReference(member,identityReview,reference)&&financeHeaderRetryOriginal(member.lrlId,header,d.receipt,summary.boardReceivedOn):verifyReviewedReturningReportHeader(header,member,identityReview)):
+          verifyReviewedAliasReportHeader(header,member,identityReview);
         if(!verified)throw Error('finance_reviewed_alias_report_header_hold');
         if(retryIds.has(member.lrlId)&&(!financeHeaderRetryOriginal(member.lrlId,header,d.receipt,summary.boardReceivedOn)||summary.totalReceiptsCents===null))throw Error('finance_header_retry_original_changed');
       }
