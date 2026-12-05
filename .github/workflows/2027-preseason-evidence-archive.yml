@@ -75,11 +75,34 @@ jobs:
       - run: npm run db:migrate
       - run: npm run check
       - run: node --import tsx scripts/run-2027-preseason-existing-neon-archive.ts --plan
-      - name: Keyless pinned Michigan journal floor-list diagnostic (draft branch only)
-        if: github.event_name == 'pull_request' && github.head_ref == 'evidence/1697-michigan-floor-extraction'
-        run: |
-          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
-          node --import tsx scripts/run-2027-preseason-michigan-floor-probe.ts
+  state-discovery:
+    # Keyless read-only discovery, never part of a protected archive activation.
+    # Fixed, disjoint reviewed index tranches; no production credentials.
+    needs: verify
+    if: github.repository == 'killjoy00/votepredict' && github.event_name == 'pull_request' && github.head_ref == 'evidence/1697-michigan-floor-extraction' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [mi-1, mi-2, mi-3, mi-4, mi-5, mi-6, mi-7, mn-1, mn-2, mn-3, mn-4, mn-5, mn-6, mn-7, mn-8, mn-9, mn-10, mn-11, mn-12, mn-13, mn-14, mn-15, mn-16, mn-17, mn-18, mn-19, mn-20, mn-21, mn-22, mn-23, mn-24, mn-25, mn-26, mn-27, mn-28, mn-29]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - if: startsWith(matrix.shard, 'mi-')
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Fingerprint and review one disjoint public index tranche
+        env:
+          DISCOVERY_SHARD: ${{ matrix.shard }}
+        run: node --import tsx scripts/run-2027-preseason-state-vote-discovery.ts "$DISCOVERY_SHARD"
   archive:
     needs: verify
     if: >-
