@@ -188,7 +188,12 @@ test("all projected members have explicit issue cells, exact references, and no 
           assert.equal(ref.type, "cross_agent_vote");
           assert.equal(topic, "lottery");
           assert.equal(member.lrlId, "15701");
-          assert.ok(cell.leads.includes(ref));
+          assert.ok(cell.leads.includes(ref) || cell.direct.includes(ref));
+          if (cell.direct.includes(ref)) {
+            assert.match(ref.ref, /^additionalGovernmentVoteLeads:[024]$/);
+            assert.equal(ref.choice,"yea");
+            assert.equal(ref.retainedOriginal,false);
+          }
         }
       }
     }
@@ -216,8 +221,8 @@ test("all projected members have explicit issue cells, exact references, and no 
   assert.equal(cumings.issueEvidenceMatrix.sports.direct[0].choice, "conditional");
   assert.equal(cumings.issueEvidenceMatrix.safeguards.direct[0].choice, "conditional");
   const olson = audit.members.find(m => m.lrlId === "15701")!;
-  assert.equal(olson.issueEvidenceMatrix.lottery.direct.length, 0);
-  assert.equal(olson.issueEvidenceMatrix.lottery.leads.length, 5);
+  assert.equal(olson.issueEvidenceMatrix.lottery.direct.length, 3);
+  assert.equal(olson.issueEvidenceMatrix.lottery.leads.length, 3);
 });
 
 test("issue coverage reconciles by cohort, chamber, party, and evidence type", () => {
@@ -282,7 +287,7 @@ test("finance remains separate from policy direction; exact original summary is 
   }
   assert.equal(c.groups.all.withHistoricalOrganizationLeads,86);
   assert.equal(c.groups.all.distinctStoredMemberTransactionRows,269);
-  assert.equal(c.groups.all.withExact2026ReportAndV2Summary,135);
+  assert.equal(c.groups.all.withExact2026ReportAndV2Summary,181);
   assert.equal(c.groups.incoming.withExact2026ReportAndV2Summary,51);
 });
 
@@ -901,7 +906,7 @@ test("December 3 finance reuse and Northern Lights district evidence are context
  const f=raw.financeContextReview;
  assert.equal(f.latestAggregateReuse.previousVerifiedMembers,123);
  assert.equal(f.latestAggregateReuse.additionalDirectLineageMembers,12);
- assert.equal(f.groups.returning.withExact2026ReportAndV2Summary,84);
+ assert.equal(f.latestAggregateReuse.currentReferencedMembers,135);
  for(const id of f.latestAggregateReuse.lrlIds){const m=raw.members.find((m:any)=>m.lrlId===id);assert.equal(m.cohort,"returning");assert.match(m.financeContextReview.exact2026PreGeneralSummary.verification,/aggregate only; schedule not reviewed/);assert.equal(m.financeContextReview.positionInferenceAllowed,false);}
  const ctx=raw.districtContextSourcePlan.municipalityDistrictReview;
  const links=ctx.links.filter((l:any)=>l.venue==="Northern Lights Casino");
@@ -957,4 +962,23 @@ test("December 4 Mille Lacs frontage context resolves both township holds withou
  assert.equal(links.length,2);
  assert.equal(ctx.holds.filter((h:any)=>h.venue==="Grand Casino Mille Lacs").length,0);
  for(const l of links){assert.match(l.additionalPremisesLocator,/Kathio Township/);assert.match(l.districtLocator,/September 2026/);assert.ok(ctx.resolvedHolds.some((h:any)=>h.resolvedContextReference===l.id));assert.equal(l.originalRetentionVerified,false);assert.equal(l.productionAdmissionVerified,false);assert.equal(l.positionInferenceAllowed,false);assert.equal(l.modelWeight,0);for(const u of [l.premisesSource,l.corroboratingPremisesSource,l.additionalPremisesSource,l.districtSource,...l.complementaryDistrictSources])assert.ok(raw.retentionFollowupInventory.rows.some((r:any)=>r.urls.includes(u)&&r.references.includes(l.id)&&r.disposition==="future_retention_review_required"));}
+});
+
+test("December 4 exact finance archive reuse and Michigan historical-agent lottery handoff preserve source ownership and scope",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const f=raw.financeContextReview, q=f.dec4AggregateReuse;
+ assert.equal(q.previousVerifiedMembers,135);assert.equal(q.additionalDirectLineageMembers,46);assert.equal(q.currentReferencedMembers,181);
+ assert.equal(new Set(q.lrlIds).size,46);assert.equal(f.groups.returning.withExact2026ReportAndV2Summary,130);assert.equal(f.groups.incoming.withExact2026ReportAndV2Summary,51);
+ assert.deepEqual(q.nonEPeriodReferences.map((r:any)=>[r.lrlId,r.period,r.reportName]),[["15654","K","2026 Pre-General Report"],["15655","H","2026 Pre-General Report"]]);
+ for(const id of q.lrlIds){const m=raw.members.find((m:any)=>m.lrlId===id);assert.equal(m.cohort,"returning");assert.match(m.financeContextReview.exact2026PreGeneralSummary.verification,/aggregate only; schedule not reviewed/);assert.equal(m.financeContextReview.positionInferenceAllowed,false);}
+ const m=raw.members.find((m:any)=>m.lrlId==="15701"),c=m.issueEvidenceMatrix.lottery,v=m.publicSearchReview.additionalGovernmentVoteLeads;
+ assert.deepEqual(c.direct.map((r:any)=>[v[Number(r.ref.split(":")[1])].identifier,v[Number(r.ref.split(":")[1])].roll,r.choice]),[["HB5032",66,"yea"],["SB601",501,"yea"],["HB5033",67,"yea"]]);
+ for(const r of c.direct){const vote=v[Number(r.ref.split(":")[1])];assert.equal(vote.ownerIssue,1697);assert.equal(vote.ownerLedger.commit,"4de6eb9809e254e6999e7390cf10ff85ed862e85");assert.equal(vote.originalRetentionVerified,false);assert.equal(vote.productionAdmissionVerified,false);assert.equal(vote.servingEligible,false);assert.equal(vote.modelWeight,0);assert.ok(raw.retentionFollowupInventory.rows.some((s:any)=>s.urls.includes(vote.sourceUrl)&&s.disposition==="cross_agent_hold_reuse"&&s.references.includes("cross_agent_vote:15701:"+r.ref)));}
+ for(const idx of [1,3]){assert.equal(v[idx].choice,"unknown");assert.equal(v[idx].status,"aggregate_only_named_choice_unverified_hold");}
+ assert.equal(c.presentPosition,"unknown");assert.equal(c.productionAdmission,"not_certified");
+ for(const [topic,cell] of Object.entries(m.issueEvidenceMatrix) as [string,any][])if(topic!=="lottery")assert.ok(!cell.direct.some((r:any)=>r.type==="cross_agent_vote"));
+ assert.equal(raw.crossAgentReviewedCoverage.groups.all.withAnySourceReviewedPoliticalEvidence,148);
+ assert.equal(raw.crossAgentReviewedCoverage.groups.incoming.withAnySourceReviewedPoliticalEvidence,9);
+ assert.equal(raw.reviewedEvidenceCoverage.all.withAnyOfTheseThree,147);
+ assert.equal(raw.retentionFollowupInventory.sourceCounts.existing_first_queue,29);
 });
