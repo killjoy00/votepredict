@@ -1,0 +1,6497 @@
+{
+ "schemaVersion": "2027-state-vote-discovery-minnesota-v1",
+ "ownerIssue": 1697,
+ "sourceHead": "8791a56fcd21b446d75b24d9cf4de88e2cf7a02e",
+ "workflowRunId": "47573315938",
+ "scope": "Disjoint official indexed additional Minnesota House vote pages; candidate choices only, not retained original or semantic admission.",
+ "totals": {
+  "targets": 203,
+  "attempted": 203,
+  "bytes": 18744280,
+  "parsed": 142,
+  "candidates": 103,
+  "markers": 272,
+  "rollHolds": 0,
+  "sourceHolds": 61
+ },
+ "rawBodiesRetained": 0,
+ "newVotesInserted": 0,
+ "servingEligible": false,
+ "canonicalWriteAllowed": false,
+ "modelWeight": 0,
+ "shards": [
+  {
+   "shard": "mn-15",
+   "jobId": 145841766285,
+   "summary": {
+    "shard": "mn-15",
+    "targets": 29,
+    "attempted": 29,
+    "bytes": 2676982,
+    "parsed": 25,
+    "candidates": 1,
+    "markers": 47,
+    "rollHolds": 0,
+    "sourceHolds": 4,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+   },
+   "records": [
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0827",
+      "normalizedBill": "HF827",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0827"
+     },
+     "bodySha256": "ed9db66e565144698b5c2862ac588f3e64cc339b021b0a05aedcbeb1b56c0789",
+     "bodyBytes": 87409,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0837",
+      "normalizedBill": "HF837",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0837"
+     },
+     "bodySha256": "a461b5f351c4d7804cce1d2dd299237b9a54d0110fd4f3dc9735f23e6cee65b7",
+     "bodyBytes": 87457,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0848",
+      "normalizedBill": "HF848",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0848"
+     },
+     "bodySha256": "5dc8a36b16a95aa6461675c74a2edb1eaef5165aa3b1ac9b16a54610ea8d4970",
+     "bodyBytes": 87550,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0859",
+      "normalizedBill": "HF859",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0859"
+     },
+     "bodySha256": "036db5744b2195e76109d392148f450dbbb04d63219c3912e4262e6fdf5e2957",
+     "bodyBytes": 87452,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0861",
+      "normalizedBill": "HF861",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0861"
+     },
+     "bodySha256": "eb1fcfe3c4454ed28487ec1e9d5219227e9c7f29c6eb7e97998394fc32760d57",
+     "bodyBytes": 116771,
+     "parsedEvents": 6,
+     "records": [],
+     "outOfTerm": 6,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0888",
+      "normalizedBill": "HF888",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0888"
+     },
+     "bodySha256": "ee4d7e2d75528b65168e0667f4c83c70b372096ab61d28ae7dcd1940ae28d382",
+     "bodyBytes": 128989,
+     "parsedEvents": 8,
+     "records": [],
+     "outOfTerm": 8,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0890",
+      "normalizedBill": "HF890",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0890"
+     },
+     "bodySha256": "ae5f1fba85dcb7a08def044cc56bea5fe0f934a4ec2d6e24d0ab5f1d506fa582",
+     "bodyBytes": 110975,
+     "parsedEvents": 5,
+     "records": [],
+     "outOfTerm": 5,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0952",
+      "normalizedBill": "HF952",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0952"
+     },
+     "bodySha256": "e54b8c84f95042997503175a10557f79911da0189fef4b986b0bad45b4c2a328",
+     "bodyBytes": 87410,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0959",
+      "normalizedBill": "HF959",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0959"
+     },
+     "bodySha256": "874f4d9b7ba23c934680b7b8441ef07155e546191dc463ee7f4ba92946659b5e",
+     "bodyBytes": 93337,
+     "parsedEvents": 2,
+     "records": [],
+     "outOfTerm": 2,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0985",
+      "normalizedBill": "HF985",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0985"
+     },
+     "bodySha256": "ca3c2ea413c2e260cead5de7aad51cb2dea2e3101e1a953547148849da185253",
+     "bodyBytes": 99364,
+     "parsedEvents": 3,
+     "records": [],
+     "outOfTerm": 3,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0997",
+      "normalizedBill": "HF997",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0997"
+     },
+     "bodySha256": "02641807980aa044e02644e0d14fccf6b55ff71c24fc16bad7d31dd8cc1ec9d5",
+     "bodyBytes": 87451,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1001",
+      "normalizedBill": "HF1001",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1001"
+     },
+     "bodySha256": "3a583bd299c033fd20e8b4b53c5a8ff1407aa39e79f996989009cae73ffea42d",
+     "bodyBytes": 87310,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1065",
+      "normalizedBill": "HF1065",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1065"
+     },
+     "bodySha256": "d4ed62f94b6fc47031053a791a11b1e696bed2b5683d438e342227e63b4789ae",
+     "bodyBytes": 87517,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1118",
+      "normalizedBill": "HF1118",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1118"
+     },
+     "bodySha256": "c2d42334646f7d7b8bd875e3e8c475350d8481125bb784b4c80930fff001f231",
+     "bodyBytes": 87456,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1186",
+      "normalizedBill": "HF1186",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1186"
+     },
+     "bodySha256": "8b8aef35df2646d4e86ae289e11051850bb79e7338fb186d06e01bd8ad71eff1",
+     "bodyBytes": 87457,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1226",
+      "normalizedBill": "HF1226",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1226"
+     },
+     "bodySha256": "4aa391df11b9a35223f67a152fc961d830479e1ff0daadf78ec3fe35c98229d7",
+     "bodyBytes": 87437,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1227",
+      "normalizedBill": "HF1227",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1227"
+     },
+     "bodySha256": "62d33d3ddeef87f5847888f5d4f213d5af5887f0e9279711629d62bf34b6ea2e",
+     "bodyBytes": 87508,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1242",
+      "normalizedBill": "HF1242",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1242"
+     },
+     "bodySha256": "3f323502f7035937fb5c6c2cccee7806e546449b9f4cee4e6a37347552bb5503",
+     "bodyBytes": 93426,
+     "parsedEvents": 2,
+     "records": [],
+     "outOfTerm": 2,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1294",
+      "normalizedBill": "HF1294",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1294"
+     },
+     "bodySha256": "4c53b0a394fb0763066480d655bdf65b87b20ab4f13574647ede9bbf5d669c78",
+     "bodyBytes": 87415,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1397",
+      "normalizedBill": "HF1397",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1397"
+     },
+     "bodySha256": "007793fb45d50f3ec68b4eb0ba0bfa2ee7abac9e4b0c4a6a02b86f01a1017ecb",
+     "bodyBytes": 87441,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1415",
+      "normalizedBill": "HF1415",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1415"
+     },
+     "bodySha256": "3be43b97a2c7264ef1f4277bee2fbfc90b5693ab782b2973c991c4653229f53b",
+     "bodyBytes": 87277,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF1415:2018-04-24:9047:1",
+       "bill": "HF1415",
+       "date": "2018-04-24",
+       "journalPage": "9047",
+       "choice": "nay",
+       "yeas": 48,
+       "nays": 74,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1418",
+      "normalizedBill": "HF1418",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1418"
+     },
+     "bodySha256": "8e6d550574e37f3145ce2ab67088af4bf22ab40e0197f790b61e8eab551ed836",
+     "bodyBytes": 87352,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1443",
+      "normalizedBill": "HF1443",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1443"
+     },
+     "bodySha256": "cc8de32928ba944022745a8b5f3fce85c45edbb8f244a2a7250955227acf7920",
+     "bodyBytes": 99208,
+     "parsedEvents": 3,
+     "records": [],
+     "outOfTerm": 3,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1477",
+      "normalizedBill": "HF1477",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1477"
+     },
+     "bodySha256": "58318b66c2e84764c7bcedbc2e1376726643e5934bbc8910ca367950c6c02b6c",
+     "bodyBytes": 87433,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1478",
+      "normalizedBill": "HF1478",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1478"
+     },
+     "bodySha256": "23f74e2ad748fb12427fce090ce17988a72ecdbed7cd4051da5ff70dcaeb3651",
+     "bodyBytes": 87439,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ],
+   "holds": [
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF0947",
+      "normalizedBill": "HF947",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF0947"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1180",
+      "normalizedBill": "HF1180",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1180"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1243",
+      "normalizedBill": "HF1243",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1243"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-15",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1481",
+      "normalizedBill": "HF1481",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1481"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ]
+  },
+  {
+   "shard": "mn-16",
+   "jobId": 145841767468,
+   "summary": {
+    "shard": "mn-16",
+    "targets": 29,
+    "attempted": 29,
+    "bytes": 2680386,
+    "parsed": 26,
+    "candidates": 23,
+    "markers": 47,
+    "rollHolds": 0,
+    "sourceHolds": 3,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+   },
+   "records": [
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1538",
+      "normalizedBill": "HF1538",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1538"
+     },
+     "bodySha256": "25f8833e59f1feea0df6b37e3ed981d8cd6d8972854b1dcb81c4a9e637ecd603",
+     "bodyBytes": 93338,
+     "parsedEvents": 2,
+     "records": [],
+     "outOfTerm": 2,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1542",
+      "normalizedBill": "HF1542",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1542"
+     },
+     "bodySha256": "9ad77c0211bc82e0b39bc9d92b1b1e078967b803d19171152e7c2f4e796253e7",
+     "bodyBytes": 99305,
+     "parsedEvents": 3,
+     "records": [],
+     "outOfTerm": 3,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1545",
+      "normalizedBill": "HF1545",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1545"
+     },
+     "bodySha256": "b214ebfa338c56216460563c261bc6950b9efd538ef6918da046939657017919",
+     "bodyBytes": 99215,
+     "parsedEvents": 3,
+     "records": [],
+     "outOfTerm": 3,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1702",
+      "normalizedBill": "HF1702",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1702"
+     },
+     "bodySha256": "69a649541c8b30c662efd5e0255f2110980baa8575a715dc9e8d3e9336620254",
+     "bodyBytes": 93228,
+     "parsedEvents": 2,
+     "records": [],
+     "outOfTerm": 2,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1712",
+      "normalizedBill": "HF1712",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1712"
+     },
+     "bodySha256": "10cc427e9f12af1209dcaa99c6abf12468e8a672cbb098102705db1ff81cef35",
+     "bodyBytes": 87453,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1717",
+      "normalizedBill": "HF1717",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1717"
+     },
+     "bodySha256": "79e79aa57306dbe05c0c5c3b25c7fa2ea767c311c1ce5ec9a13dfb797ba72a3a",
+     "bodyBytes": 105249,
+     "parsedEvents": 4,
+     "records": [],
+     "outOfTerm": 4,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1725",
+      "normalizedBill": "HF1725",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1725"
+     },
+     "bodySha256": "bad5f8cb9024b44db76f12c070a7b61f3114240a06addf5d79b76377938b5a06",
+     "bodyBytes": 93119,
+     "parsedEvents": 2,
+     "records": [],
+     "outOfTerm": 2,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1732",
+      "normalizedBill": "HF1732",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1732"
+     },
+     "bodySha256": "5385cc18a758a97d09a77c086cf06fa49b40e875cded0a7b92acf8e44fe40084",
+     "bodyBytes": 93426,
+     "parsedEvents": 2,
+     "records": [],
+     "outOfTerm": 2,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1876",
+      "normalizedBill": "HF1876",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1876"
+     },
+     "bodySha256": "f699d24a832c00aa705b8eb68e4084775fe161e5537987f8647b4d9b77de6657",
+     "bodyBytes": 87340,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF1876:2018-05-02:9974:1",
+       "bill": "HF1876",
+       "date": "2018-05-02",
+       "journalPage": "9974",
+       "choice": "yea",
+       "yeas": 122,
+       "nays": 3,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF1975",
+      "normalizedBill": "HF1975",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1975"
+     },
+     "bodySha256": "00803d226d144038dd201a65cb84362d402fac6dc650bc9f1e8a20ad8c408ef0",
+     "bodyBytes": 93184,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF1975:2018-03-19:7554:1",
+       "bill": "HF1975",
+       "date": "2018-03-19",
+       "journalPage": "7554",
+       "choice": "yea",
+       "yeas": 125,
+       "nays": 1,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF1975:2018-05-02:9978:2",
+       "bill": "HF1975",
+       "date": "2018-05-02",
+       "journalPage": "9978",
+       "choice": "yea",
+       "yeas": 122,
+       "nays": 3,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "1701bc67a8aa36ae45182e86eb5ccae8a91f7b2ab91bad82d8a091c36d04b16a",
+       "motionLength": 60,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2174",
+      "normalizedBill": "HF2174",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2174"
+     },
+     "bodySha256": "baef08683ca5bba87a3d91055a954cf49075be098946be10aea12468c2dd9593",
+     "bodyBytes": 93233,
+     "parsedEvents": 2,
+     "records": [],
+     "outOfTerm": 2,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2287",
+      "normalizedBill": "HF2287",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2287"
+     },
+     "bodySha256": "a1155f3eee39b215103ff9d38279d7a1b87b47ebeb2001ca54ad54dc45ac053a",
+     "bodyBytes": 87414,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2363",
+      "normalizedBill": "HF2363",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2363"
+     },
+     "bodySha256": "e14bf9f88a76ad64481cd7be7bc3ef6caa90a14b6c15f446eb4a2b9b6b2a9a5f",
+     "bodyBytes": 87265,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2363:2018-03-29:8025:1",
+       "bill": "HF2363",
+       "date": "2018-03-29",
+       "journalPage": "8025",
+       "choice": "nay",
+       "yeas": 101,
+       "nays": 19,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2391",
+      "normalizedBill": "HF2391",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2391"
+     },
+     "bodySha256": "2a838e96a3483558b1c70aa696a1148f407e549938f5ea170ee625b2064d6051",
+     "bodyBytes": 87307,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2391:2018-04-24:9046:1",
+       "bill": "HF2391",
+       "date": "2018-04-24",
+       "journalPage": "9046",
+       "choice": "yea",
+       "yeas": 123,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2621",
+      "normalizedBill": "HF2621",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2621"
+     },
+     "bodySha256": "3cd2c38716417d8720029e28ed502f70622cacf221384ce79e6624d7e71de8c0",
+     "bodyBytes": 87424,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2630",
+      "normalizedBill": "HF2630",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2630"
+     },
+     "bodySha256": "58873d2ec2304e98d00ff87a5db90b365eb1b284a13022def8d2688d7ca2b3de",
+     "bodyBytes": 87519,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2636",
+      "normalizedBill": "HF2636",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2636"
+     },
+     "bodySha256": "d4e5fe2b4925164a0f1e7851be45de8530fae44f0625b3261f80e0581ac9c87d",
+     "bodyBytes": 87349,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2636:2018-03-19:7554:1",
+       "bill": "HF2636",
+       "date": "2018-03-19",
+       "journalPage": "7554",
+       "choice": "nay",
+       "yeas": 115,
+       "nays": 10,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2743",
+      "normalizedBill": "HF2743",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2743"
+     },
+     "bodySha256": "90aff56c6f0c6e8b85f65f9fa199129338c42b67bfd86919cd2562c23dcd0477",
+     "bodyBytes": 87385,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2743:2018-04-25:9263:1",
+       "bill": "HF2743",
+       "date": "2018-04-25",
+       "journalPage": "9263",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "98ccf6002c7ff0aa1860d7623f9316b728f46969d05a53c8c427b8581cd5c935",
+       "motionLength": 40,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2764",
+      "normalizedBill": "HF2764",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2764"
+     },
+     "bodySha256": "fc5a40d603d68f0b26d6bf959493de9602b42aa64d040409ab82ea80a0205f4d",
+     "bodyBytes": 87426,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2764:2018-03-12:7351:1",
+       "bill": "HF2764",
+       "date": "2018-03-12",
+       "journalPage": "7351",
+       "choice": "yea",
+       "yeas": 130,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2802",
+      "normalizedBill": "HF2802",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2802"
+     },
+     "bodySha256": "d700dd31fc6477a4e26b22944c077f81afd932dc9827d72c594da39815f62264",
+     "bodyBytes": 93171,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2802:2018-05-08:10329:1",
+       "bill": "HF2802",
+       "date": "2018-05-08",
+       "journalPage": "10329",
+       "choice": "yea",
+       "yeas": 84,
+       "nays": 42,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2802:2018-05-08:10330:2",
+       "bill": "HF2802",
+       "date": "2018-05-08",
+       "journalPage": "10330",
+       "choice": "yea",
+       "yeas": 83,
+       "nays": 44,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "98ccf6002c7ff0aa1860d7623f9316b728f46969d05a53c8c427b8581cd5c935",
+       "motionLength": 40,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2847",
+      "normalizedBill": "HF2847",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2847"
+     },
+     "bodySha256": "2df0b3821f75b4d972ffa57fc25176c3df622c1587418839fb620c990eb5c68d",
+     "bodyBytes": 87362,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2847:2018-05-08:10326:1",
+       "bill": "HF2847",
+       "date": "2018-05-08",
+       "journalPage": "10326",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2856",
+      "normalizedBill": "HF2856",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2856"
+     },
+     "bodySha256": "ee9f42733dcebd582f628de02a5756271de31b3bdae39a4dc12ae991aad14073",
+     "bodyBytes": 110476,
+     "parsedEvents": 5,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2856:2018-05-01:9954:1",
+       "bill": "HF2856",
+       "date": "2018-05-01",
+       "journalPage": "9954",
+       "choice": "nay",
+       "yeas": 49,
+       "nays": 75,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2856:2018-05-01:9956:2",
+       "bill": "HF2856",
+       "date": "2018-05-01",
+       "journalPage": "9956",
+       "choice": "yea",
+       "yeas": 121,
+       "nays": 4,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2856:2018-05-01:9957:3",
+       "bill": "HF2856",
+       "date": "2018-05-01",
+       "journalPage": "9957",
+       "choice": "yea",
+       "yeas": 71,
+       "nays": 54,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "b993ac46c8c5bb173729dd65d0d69da1f5b5d8eed5d9c7ffa4c17013af71898e",
+       "motionLength": 141,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2856:2018-05-01:9958:4",
+       "bill": "HF2856",
+       "date": "2018-05-01",
+       "journalPage": "9958",
+       "choice": "nay",
+       "yeas": 50,
+       "nays": 76,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2856:2018-05-01:9959:5",
+       "bill": "HF2856",
+       "date": "2018-05-01",
+       "journalPage": "9959",
+       "choice": "yea",
+       "yeas": 92,
+       "nays": 35,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "98ccf6002c7ff0aa1860d7623f9316b728f46969d05a53c8c427b8581cd5c935",
+       "motionLength": 40,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 5,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2887",
+      "normalizedBill": "HF2887",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2887"
+     },
+     "bodySha256": "19ca6574a463ca9ebbebc53380f08863d50e58193eb933c75f45f13fa6c36fde",
+     "bodyBytes": 98935,
+     "parsedEvents": 3,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2887:2018-04-12:8120:1",
+       "bill": "HF2887",
+       "date": "2018-04-12",
+       "journalPage": "8120",
+       "choice": "nay",
+       "yeas": 50,
+       "nays": 76,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "motion",
+       "motionSha256": "f7ba1c478e58de50adc1ef215e852c3be545df613002067e830520356a5745f6",
+       "motionLength": 49,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2887:2018-04-16:8130:2",
+       "bill": "HF2887",
+       "date": "2018-04-16",
+       "journalPage": "8130",
+       "choice": "nay",
+       "yeas": 48,
+       "nays": 77,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "motion",
+       "motionSha256": "210026345d5a2107bb9178dcd343715de73175c2c8ab47f8d3621f9b533d7c67",
+       "motionLength": 47,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2887:2018-04-16:8131:3",
+       "bill": "HF2887",
+       "date": "2018-04-16",
+       "journalPage": "8131",
+       "choice": "yea",
+       "yeas": 69,
+       "nays": 56,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 3,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2933",
+      "normalizedBill": "HF2933",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2933"
+     },
+     "bodySha256": "3b3f94a8d240d0530c181f2b31a697afaf4c58552795aaa8768ce5ba8afa9901",
+     "bodyBytes": 93365,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2933:2018-02-22:7078:1",
+       "bill": "HF2933",
+       "date": "2018-02-22",
+       "journalPage": "7078",
+       "choice": "yea",
+       "yeas": 128,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "motion",
+       "motionSha256": "cf3457b7c2b01cf3a6c8e39a366da71d35e2fcbb99630b13c9dacd486ac266ae",
+       "motionLength": 67,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2933:2018-02-22:7083:2",
+       "bill": "HF2933",
+       "date": "2018-02-22",
+       "journalPage": "7083",
+       "choice": "yea",
+       "yeas": 111,
+       "nays": 17,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "5c02f9d1d556fb442a4b47bc1e313b8ea1ff79785c99f3660f67d4906e24eb12",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2940",
+      "normalizedBill": "HF2940",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2940"
+     },
+     "bodySha256": "efc1d232d1fdfb9db24b1390dd4e59de9ceafc735e14cb50d2af4af2532d38e6",
+     "bodyBytes": 87227,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2940:2018-05-08:10325:1",
+       "bill": "HF2940",
+       "date": "2018-05-08",
+       "journalPage": "10325",
+       "choice": "yea",
+       "yeas": 77,
+       "nays": 41,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2945",
+      "normalizedBill": "HF2945",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2945"
+     },
+     "bodySha256": "09697ec2be91e12f9e8e9659330f8e841b0f9ecfcb63c2f628e55091e5fbf66b",
+     "bodyBytes": 87387,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2945:2018-05-07:10268:1",
+       "bill": "HF2945",
+       "date": "2018-05-07",
+       "journalPage": "10268",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "98ccf6002c7ff0aa1860d7623f9316b728f46969d05a53c8c427b8581cd5c935",
+       "motionLength": 40,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ],
+   "holds": [
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2746",
+      "normalizedBill": "HF2746",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2746"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2835",
+      "normalizedBill": "HF2835",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2835"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-16",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2899",
+      "normalizedBill": "HF2899",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2899"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ]
+  },
+  {
+   "shard": "mn-17",
+   "jobId": 145841767540,
+   "summary": {
+    "shard": "mn-17",
+    "targets": 29,
+    "attempted": 29,
+    "bytes": 2683833,
+    "parsed": 19,
+    "candidates": 34,
+    "markers": 34,
+    "rollHolds": 0,
+    "sourceHolds": 10,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+   },
+   "records": [
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF2982",
+      "normalizedBill": "HF2982",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2982"
+     },
+     "bodySha256": "dfe97dabd557c62d7eb4d641465a1ab985a12a82f3651dfb9a7ec21e1d9e51b3",
+     "bodyBytes": 87369,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF2982:2018-03-26:7896:1",
+       "bill": "HF2982",
+       "date": "2018-03-26",
+       "journalPage": "7896",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3015",
+      "normalizedBill": "HF3015",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3015"
+     },
+     "bodySha256": "b764eaa1ab1b4a0538eb5e04536305d948d25d1974120d6b6320c013bc2e63e5",
+     "bodyBytes": 87363,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3015:2018-05-07:10268:1",
+       "bill": "HF3015",
+       "date": "2018-05-07",
+       "journalPage": "10268",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3030",
+      "normalizedBill": "HF3030",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3030"
+     },
+     "bodySha256": "81e80f525a147300ce881321cf4d67f3e2f074913a682ce22c4e10be8a45d77b",
+     "bodyBytes": 87275,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3030:2018-03-29:8029:1",
+       "bill": "HF3030",
+       "date": "2018-03-29",
+       "journalPage": "8029",
+       "choice": "nay",
+       "yeas": 48,
+       "nays": 69,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "motion",
+       "motionSha256": "bf1b79a1c83b98f163a2ba10d2c1f9f4c2645082af84b3eb88f4e65c289ed555",
+       "motionLength": 60,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3089",
+      "normalizedBill": "HF3089",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3089"
+     },
+     "bodySha256": "325fa36730ff9af7474e803d3711d905f19369e45901adb0a447f89861c4c59f",
+     "bodyBytes": 87362,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3089:2018-05-08:10326:1",
+       "bill": "HF3089",
+       "date": "2018-05-08",
+       "journalPage": "10326",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3095",
+      "normalizedBill": "HF3095",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3095"
+     },
+     "bodySha256": "d1a94d6e1684b491c4c66a0e8276aad2ad5e4a8904197b0c706d8bebb52b0f1c",
+     "bodyBytes": 93165,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3095:2018-04-12:8115:1",
+       "bill": "HF3095",
+       "date": "2018-04-12",
+       "journalPage": "8115",
+       "choice": "nay",
+       "yeas": 50,
+       "nays": 77,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3095:2018-04-12:8116:2",
+       "bill": "HF3095",
+       "date": "2018-04-12",
+       "journalPage": "8116",
+       "choice": "yea",
+       "yeas": 108,
+       "nays": 18,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3138",
+      "normalizedBill": "HF3138",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3138"
+     },
+     "bodySha256": "9ff7671f8f5f168947a77235d667cf5a53fecfc8bfe0e43ebbcede38112552ee",
+     "bodyBytes": 145665,
+     "parsedEvents": 11,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-04-26:9597:1",
+       "bill": "HF3138",
+       "date": "2018-04-26",
+       "journalPage": "9597",
+       "choice": "yea",
+       "yeas": 76,
+       "nays": 46,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "motion",
+       "motionSha256": "2a88912ad4096d9bbaad8cfbdc31c86b9f92afc4e654eb6324450f074126c119",
+       "motionLength": 229,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9919:2",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9919",
+       "choice": "yea",
+       "yeas": 77,
+       "nays": 51,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "amendment",
+       "motionSha256": "a5e91785889359ba4d9b64b8daad84c1650d3a98a04eedfd22df23f54582170b",
+       "motionLength": 52,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9919:3",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9919",
+       "choice": "yea",
+       "yeas": 113,
+       "nays": 15,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "amendment",
+       "motionSha256": "b3356af4d62bac740beb35eac672a0cafaf90b23bbe0599e57e7ba08be32a62a",
+       "motionLength": 41,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9926:4",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9926",
+       "choice": "yea",
+       "yeas": 119,
+       "nays": 8,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "amendment",
+       "motionSha256": "9a8c829c76d7852abd560db00992365a2dd48fbb5fd7500da1cf66ae629d5494",
+       "motionLength": 42,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9929:5",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9929",
+       "choice": "nay",
+       "yeas": 49,
+       "nays": 77,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "amendment",
+       "motionSha256": "f58f7a98c45ccd43cc508f4debaa9d668b5eda29362968cb6286568847d81850",
+       "motionLength": 49,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9930:6",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9930",
+       "choice": "nay",
+       "yeas": 51,
+       "nays": 76,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9931:7",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9931",
+       "choice": "yea",
+       "yeas": 77,
+       "nays": 50,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "6a2cd97fb70d01b020216e68ef1c570555aab8694d54a96f64b02942a5900491",
+       "motionLength": 205,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9935:8",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9935",
+       "choice": "yea",
+       "yeas": 78,
+       "nays": 48,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "amendment",
+       "motionSha256": "58df5dcb31ec3d01e0fb0743eea0163022fffec85abd77cae3c06f943f47ac87",
+       "motionLength": 54,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9936:9",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9936",
+       "choice": "nay",
+       "yeas": 0,
+       "nays": 123,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "amendment",
+       "motionSha256": "9a8c829c76d7852abd560db00992365a2dd48fbb5fd7500da1cf66ae629d5494",
+       "motionLength": 42,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9951:10",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9951",
+       "choice": "yea",
+       "yeas": 77,
+       "nays": 47,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3138:2018-05-01:9953:11",
+       "bill": "HF3138",
+       "date": "2018-05-01",
+       "journalPage": "9953",
+       "choice": "nay",
+       "yeas": 82,
+       "nays": 43,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "98ccf6002c7ff0aa1860d7623f9316b728f46969d05a53c8c427b8581cd5c935",
+       "motionLength": 40,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 11,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3157",
+      "normalizedBill": "HF3157",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3157"
+     },
+     "bodySha256": "4826a1cd395f3f6850438dbdad369dc6f158b2c52fe0fd7b23e4e4d9107ada07",
+     "bodyBytes": 93181,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3157:2018-03-26:7898:1",
+       "bill": "HF3157",
+       "date": "2018-03-26",
+       "journalPage": "7898",
+       "choice": "yea",
+       "yeas": 125,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3157:2018-04-25:9262:2",
+       "bill": "HF3157",
+       "date": "2018-04-25",
+       "journalPage": "9262",
+       "choice": "yea",
+       "yeas": 125,
+       "nays": 1,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "1701bc67a8aa36ae45182e86eb5ccae8a91f7b2ab91bad82d8a091c36d04b16a",
+       "motionLength": 60,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3158",
+      "normalizedBill": "HF3158",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3158"
+     },
+     "bodySha256": "77c146d44cde6c8ff9cbc36f617906dbdd81851a087fc5284ed205521f4d3df8",
+     "bodyBytes": 87367,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3158:2018-03-19:7555:1",
+       "bill": "HF3158",
+       "date": "2018-03-19",
+       "journalPage": "7555",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3196",
+      "normalizedBill": "HF3196",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3196"
+     },
+     "bodySha256": "941afaa860548d8a1be00b163a355c9a96eb80647e3c2ecab1b9be74b1d26498",
+     "bodyBytes": 87363,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3196:2018-05-07:10265:1",
+       "bill": "HF3196",
+       "date": "2018-05-07",
+       "journalPage": "10265",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3199",
+      "normalizedBill": "HF3199",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3199"
+     },
+     "bodySha256": "17149d885ef9842c7fa4903033046b80b2ea10850d9a50c8ae580f4449beaebd",
+     "bodyBytes": 87256,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3199:2018-05-09:10342:1",
+       "bill": "HF3199",
+       "date": "2018-05-09",
+       "journalPage": "10342",
+       "choice": "yea",
+       "yeas": 120,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3210",
+      "normalizedBill": "HF3210",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3210"
+     },
+     "bodySha256": "c90af582ff2ce61fbf06069308cadedd09e01b92c6b209b0ef5f4577941b3fed",
+     "bodyBytes": 87361,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3210:2018-04-25:9265:1",
+       "bill": "HF3210",
+       "date": "2018-04-25",
+       "journalPage": "9265",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3225",
+      "normalizedBill": "HF3225",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3225"
+     },
+     "bodySha256": "ba92d1e1b52271cf7d02e8889c4ab05eee6ea20c08f924641005a37b8d7fdc07",
+     "bodyBytes": 87368,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3225:2018-04-25:9264:1",
+       "bill": "HF3225",
+       "date": "2018-04-25",
+       "journalPage": "9264",
+       "choice": "yea",
+       "yeas": 122,
+       "nays": 3,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "98ccf6002c7ff0aa1860d7623f9316b728f46969d05a53c8c427b8581cd5c935",
+       "motionLength": 40,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3272",
+      "normalizedBill": "HF3272",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3272"
+     },
+     "bodySha256": "cac6fe5ec9aabaa54877414824d6983e1bd294864ef7786960cae08dd7e17249",
+     "bodyBytes": 87486,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3272:2018-03-01:7190:1",
+       "bill": "HF3272",
+       "date": "2018-03-01",
+       "journalPage": "7190",
+       "choice": "nay",
+       "yeas": 55,
+       "nays": 74,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "motion",
+       "motionSha256": "281198e87ef8692e290329b8c06b72406fe93d937b6f4abc45e5afb51a94b149",
+       "motionLength": 64,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3280",
+      "normalizedBill": "HF3280",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3280"
+     },
+     "bodySha256": "462891fc88b1c945fac1a3f41696ae18f887d1d1cc4a2132ea1d5f6f92193168",
+     "bodyBytes": 98890,
+     "parsedEvents": 3,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3280:2018-04-23:8905:1",
+       "bill": "HF3280",
+       "date": "2018-04-23",
+       "journalPage": "8905",
+       "choice": "nay",
+       "yeas": 51,
+       "nays": 72,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3280:2018-04-23:8906:2",
+       "bill": "HF3280",
+       "date": "2018-04-23",
+       "journalPage": "8906",
+       "choice": "yea",
+       "yeas": 78,
+       "nays": 45,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3280:2018-05-07:10261:3",
+       "bill": "HF3280",
+       "date": "2018-05-07",
+       "journalPage": "10261",
+       "choice": "yea",
+       "yeas": 79,
+       "nays": 48,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "888f1125d0bf8b9a293eea7d6bdb703856d9f920e0c499d17119e4b38a086bf0",
+       "motionLength": 63,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 3,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3295",
+      "normalizedBill": "HF3295",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3295"
+     },
+     "bodySha256": "b0fef6a3680fb3c287779c9775d34b93770e3e752d3984949eb1de67ff93763e",
+     "bodyBytes": 93185,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3295:2018-04-16:8132:1",
+       "bill": "HF3295",
+       "date": "2018-04-16",
+       "journalPage": "8132",
+       "choice": "yea",
+       "yeas": 125,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3295:2018-05-07:10260:2",
+       "bill": "HF3295",
+       "date": "2018-05-07",
+       "journalPage": "10260",
+       "choice": "yea",
+       "yeas": 127,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "1701bc67a8aa36ae45182e86eb5ccae8a91f7b2ab91bad82d8a091c36d04b16a",
+       "motionLength": 60,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3328",
+      "normalizedBill": "HF3328",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3328"
+     },
+     "bodySha256": "37a58af7eb64f50fc10f085a4973a71dbde13a604673691d806ea1fb81f8b697",
+     "bodyBytes": 87429,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3328:2018-03-15:7468:1",
+       "bill": "HF3328",
+       "date": "2018-03-15",
+       "journalPage": "7468",
+       "choice": "yea",
+       "yeas": 76,
+       "nays": 50,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "motion",
+       "motionSha256": "1fe29294b6e3de3564819ea8e0f649583d8486a61f9a463cc380e56bf2b12632",
+       "motionLength": 59,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3389",
+      "normalizedBill": "HF3389",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3389"
+     },
+     "bodySha256": "1b34c2d3aae6f348e528ef8e735211bf24512d19bf29cdee5fd2bb7441270873",
+     "bodyBytes": 87307,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3389:2018-04-23:8902:1",
+       "bill": "HF3389",
+       "date": "2018-04-23",
+       "journalPage": "8902",
+       "choice": "yea",
+       "yeas": 123,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3418",
+      "normalizedBill": "HF3418",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3418"
+     },
+     "bodySha256": "8d01cb1a3002cff506cd46f9ec29b57fe40e901a53da25e3fb495ce303e6441e",
+     "bodyBytes": 87348,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3418:2018-03-26:7897:1",
+       "bill": "HF3418",
+       "date": "2018-03-26",
+       "journalPage": "7897",
+       "choice": "yea",
+       "yeas": 122,
+       "nays": 3,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3479",
+      "normalizedBill": "HF3479",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3479"
+     },
+     "bodySha256": "6a90ebbbf7827273196e58accd226a25c962c4a421369ce090ee35dee5f0cac6",
+     "bodyBytes": 87439,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3479:2018-03-15:7469:1",
+       "bill": "HF3479",
+       "date": "2018-03-15",
+       "journalPage": "7469",
+       "choice": "yea",
+       "yeas": 84,
+       "nays": 43,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "motion",
+       "motionSha256": "0823d3719de1d436a2eb9d3b89528122968b1b35ce1f0b542a237aa2eb3ea4d6",
+       "motionLength": 59,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ],
+   "holds": [
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3202",
+      "normalizedBill": "HF3202",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3202"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3221",
+      "normalizedBill": "HF3221",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3221"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3232",
+      "normalizedBill": "HF3232",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3232"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3249",
+      "normalizedBill": "HF3249",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3249"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3265",
+      "normalizedBill": "HF3265",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3265"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3380",
+      "normalizedBill": "HF3380",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3380"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3421",
+      "normalizedBill": "HF3421",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3421"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3422",
+      "normalizedBill": "HF3422",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3422"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3423",
+      "normalizedBill": "HF3423",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3423"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-17",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3463",
+      "normalizedBill": "HF3463",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3463"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ]
+  },
+  {
+   "shard": "mn-18",
+   "jobId": 145841767512,
+   "summary": {
+    "shard": "mn-18",
+    "targets": 29,
+    "attempted": 29,
+    "bytes": 2712141,
+    "parsed": 12,
+    "candidates": 18,
+    "markers": 23,
+    "rollHolds": 0,
+    "sourceHolds": 17,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+   },
+   "records": [
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3551",
+      "normalizedBill": "HF3551",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3551"
+     },
+     "bodySha256": "9463a2f6331084e0a1a6d83b447b100b1104b2e86c3b0fc4eb6f4bd48a9297f8",
+     "bodyBytes": 87326,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3551:2018-04-19:8463:1",
+       "bill": "HF3551",
+       "date": "2018-04-19",
+       "journalPage": "8463",
+       "choice": "yea",
+       "yeas": 124,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3552",
+      "normalizedBill": "HF3552",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3552"
+     },
+     "bodySha256": "e6d0a33fda088b32e0a0790cee78d5c42809efade6c2dac6c8b837d8c3002f27",
+     "bodyBytes": 87320,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3552:2018-04-24:9048:1",
+       "bill": "HF3552",
+       "date": "2018-04-24",
+       "journalPage": "9048",
+       "choice": "yea",
+       "yeas": 124,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3622",
+      "normalizedBill": "HF3622",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3622"
+     },
+     "bodySha256": "361e11e9148ea461554721da4e5a2f6c520ba54086c8e218f656e0490fedb15a",
+     "bodyBytes": 93102,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3622:2018-03-29:8024:1",
+       "bill": "HF3622",
+       "date": "2018-03-29",
+       "journalPage": "8024",
+       "choice": "yea",
+       "yeas": 121,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3622:2018-05-02:9980:2",
+       "bill": "HF3622",
+       "date": "2018-05-02",
+       "journalPage": "9980",
+       "choice": "yea",
+       "yeas": 125,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "1701bc67a8aa36ae45182e86eb5ccae8a91f7b2ab91bad82d8a091c36d04b16a",
+       "motionLength": 60,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3689",
+      "normalizedBill": "HF3689",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3689"
+     },
+     "bodySha256": "9af82691d3c75d0c9de4c1788df1d286e4eeefe762c4d92ef02a6255b2417791",
+     "bodyBytes": 87344,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3689:2018-05-07:10265:1",
+       "bill": "HF3689",
+       "date": "2018-05-07",
+       "journalPage": "10265",
+       "choice": "yea",
+       "yeas": 125,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3755",
+      "normalizedBill": "HF3755",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3755"
+     },
+     "bodySha256": "e42bc8daa87495d86e342e54a429859daca89f40db0dbc3794b297df4a13ee4a",
+     "bodyBytes": 93232,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3755:2018-04-12:8113:1",
+       "bill": "HF3755",
+       "date": "2018-04-12",
+       "journalPage": "8113",
+       "choice": "yea",
+       "yeas": 127,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3755:2018-05-01:9961:2",
+       "bill": "HF3755",
+       "date": "2018-05-01",
+       "journalPage": "9961",
+       "choice": "yea",
+       "yeas": 127,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "1701bc67a8aa36ae45182e86eb5ccae8a91f7b2ab91bad82d8a091c36d04b16a",
+       "motionLength": 60,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3819",
+      "normalizedBill": "HF3819",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3819"
+     },
+     "bodySha256": "f915b7d0bbea1ff35cd2162c0eb17975550802534e66dfa95eb37f95c67c7b6b",
+     "bodyBytes": 87263,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3819:2018-05-08:10324:1",
+       "bill": "HF3819",
+       "date": "2018-05-08",
+       "journalPage": "10324",
+       "choice": "yea",
+       "yeas": 119,
+       "nays": 1,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3833",
+      "normalizedBill": "HF3833",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3833"
+     },
+     "bodySha256": "e4464bfea6d295b82c0b38c00500db9463765533989892c355ec73cb66437bf1",
+     "bodyBytes": 87312,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3833:2018-04-23:8904:1",
+       "bill": "HF3833",
+       "date": "2018-04-23",
+       "journalPage": "8904",
+       "choice": "nay",
+       "yeas": 114,
+       "nays": 8,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "98ccf6002c7ff0aa1860d7623f9316b728f46969d05a53c8c427b8581cd5c935",
+       "motionLength": 40,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3841",
+      "normalizedBill": "HF3841",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3841"
+     },
+     "bodySha256": "505e1a7f30f7986aa0c0a234eeea7b4d6f21baee41939309ae9644753fdb502f",
+     "bodyBytes": 87337,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF3841:2018-04-16:8131:1",
+       "bill": "HF3841",
+       "date": "2018-04-16",
+       "journalPage": "8131",
+       "choice": "yea",
+       "yeas": 124,
+       "nays": 1,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF4157",
+      "normalizedBill": "HF4157",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4157"
+     },
+     "bodySha256": "a9565c43a8fcd66a7be704de091e63d081cd18c00b6c18fec07b091fad55f2e3",
+     "bodyBytes": 87347,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF4157:2018-05-02:9976:1",
+       "bill": "HF4157",
+       "date": "2018-05-02",
+       "journalPage": "9976",
+       "choice": "yea",
+       "yeas": 125,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF4167",
+      "normalizedBill": "HF4167",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4167"
+     },
+     "bodySha256": "9b1ccc18dabec40770f49ba67d70d11b4f1ab842d95002cd602cd3bc12a827a1",
+     "bodyBytes": 93228,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF4167:2018-04-30:9906:1",
+       "bill": "HF4167",
+       "date": "2018-04-30",
+       "journalPage": "9906",
+       "choice": "nay",
+       "yeas": 45,
+       "nays": 83,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF4167:2018-04-30:9906:2",
+       "bill": "HF4167",
+       "date": "2018-04-30",
+       "journalPage": "9906",
+       "choice": "yea",
+       "yeas": 128,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF4328",
+      "normalizedBill": "HF4328",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4328"
+     },
+     "bodySha256": "3cd1da40641b3dd83203fe82848081863d79248ed993160b83b77918d36ce90f",
+     "bodyBytes": 110559,
+     "parsedEvents": 5,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF4328:2018-04-26:9634:1",
+       "bill": "HF4328",
+       "date": "2018-04-26",
+       "journalPage": "9634",
+       "choice": "yea",
+       "yeas": 76,
+       "nays": 50,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "amendment",
+       "motionSha256": "32279fa9bddd2fe3e6ecf64eee758714d45240904c8e7f82c6af9074ea960174",
+       "motionLength": 53,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF4328:2018-04-26:9639:2",
+       "bill": "HF4328",
+       "date": "2018-04-26",
+       "journalPage": "9639",
+       "choice": "yea",
+       "yeas": 74,
+       "nays": 53,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "amendment",
+       "motionSha256": "f730b15f69921b361384cf6324c0118dc838cb5c746c2bf7cbdb5359a5401c49",
+       "motionLength": 57,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF4328:2018-04-26:9643:3",
+       "bill": "HF4328",
+       "date": "2018-04-26",
+       "journalPage": "9643",
+       "choice": "nay",
+       "yeas": 44,
+       "nays": 80,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF4328:2018-04-26:9644:4",
+       "bill": "HF4328",
+       "date": "2018-04-26",
+       "journalPage": "9644",
+       "choice": "nay",
+       "yeas": 0,
+       "nays": 125,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "amendment",
+       "motionSha256": "e79045250a43202ab790ff28b3e0181a2074ea4db37c02bba18973f814d44d69",
+       "motionLength": 48,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:HF4328:2018-04-26:9647:5",
+       "bill": "HF4328",
+       "date": "2018-04-26",
+       "journalPage": "9647",
+       "choice": "nay",
+       "yeas": 94,
+       "nays": 29,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "98ccf6002c7ff0aa1860d7623f9316b728f46969d05a53c8c427b8581cd5c935",
+       "motionLength": 40,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 5,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0001",
+      "normalizedBill": "SF1",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0001"
+     },
+     "bodySha256": "e12eb8d067c459bb973603510b884ab6f226f17f44dc15c23355831d3e8b769b",
+     "bodyBytes": 110657,
+     "parsedEvents": 5,
+     "records": [],
+     "outOfTerm": 5,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ],
+   "holds": [
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3548",
+      "normalizedBill": "HF3548",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3548"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3610",
+      "normalizedBill": "HF3610",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3610"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3611",
+      "normalizedBill": "HF3611",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3611"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3660",
+      "normalizedBill": "HF3660",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3660"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3666",
+      "normalizedBill": "HF3666",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3666"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3674",
+      "normalizedBill": "HF3674",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3674"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3759",
+      "normalizedBill": "HF3759",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3759"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3763",
+      "normalizedBill": "HF3763",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3763"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3799",
+      "normalizedBill": "HF3799",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3799"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3873",
+      "normalizedBill": "HF3873",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3873"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF3972",
+      "normalizedBill": "HF3972",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3972"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF4003",
+      "normalizedBill": "HF4003",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4003"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF4133",
+      "normalizedBill": "HF4133",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4133"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF4385",
+      "normalizedBill": "HF4385",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4385"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF4404",
+      "normalizedBill": "HF4404",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4404"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF4425",
+      "normalizedBill": "HF4425",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4425"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-18",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "HF4437",
+      "normalizedBill": "HF4437",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4437"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ]
+  },
+  {
+   "shard": "mn-19",
+   "jobId": 145841767532,
+   "summary": {
+    "shard": "mn-19",
+    "targets": 29,
+    "attempted": 29,
+    "bytes": 2789606,
+    "parsed": 26,
+    "candidates": 1,
+    "markers": 68,
+    "rollHolds": 0,
+    "sourceHolds": 3,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+   },
+   "records": [
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0151",
+      "normalizedBill": "SF151",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0151"
+     },
+     "bodySha256": "abc88d6aca498f7f72c07cf2d3371d9063dda785531b74a184e96a4b2ed37c1f",
+     "bodyBytes": 87400,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0216",
+      "normalizedBill": "SF216",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0216"
+     },
+     "bodySha256": "48d061e0c742869433204552b47894ecd69e3920b5989702a4ffc1d4d6b8d157",
+     "bodyBytes": 87412,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0218",
+      "normalizedBill": "SF218",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0218"
+     },
+     "bodySha256": "91c052a73116ae6d182075e55df5e6f31c3b58845d7b3984f4edc271fd0b60f1",
+     "bodyBytes": 87442,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0341",
+      "normalizedBill": "SF341",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0341"
+     },
+     "bodySha256": "82081ab21eb16f82889bd4d3d38ba9172bf31b80f7fe949f0dd11d9a35948d0b",
+     "bodyBytes": 87451,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0359",
+      "normalizedBill": "SF359",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0359"
+     },
+     "bodySha256": "971a24538c6a1c4c486edc7852ef8f5a69a015c3ca19026153df9bda46476d90",
+     "bodyBytes": 87456,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0444",
+      "normalizedBill": "SF444",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0444"
+     },
+     "bodySha256": "1ce659d861331fb0c4d9039f56163eb285fe82cbe588a9a4eaea66351c1ea074",
+     "bodyBytes": 99308,
+     "parsedEvents": 3,
+     "records": [],
+     "outOfTerm": 3,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0482",
+      "normalizedBill": "SF482",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0482"
+     },
+     "bodySha256": "6ecfd40fa78f5cb6db3adbe56d6064cb5f47a267a6e681201b7268d204757a60",
+     "bodyBytes": 87385,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0514",
+      "normalizedBill": "SF514",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0514"
+     },
+     "bodySha256": "b1dfa957d4689ec3ac440750cc4eafe5ec1632f479ff2eac6df0ab1e36f2dc72",
+     "bodyBytes": 93380,
+     "parsedEvents": 2,
+     "records": [],
+     "outOfTerm": 2,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0527",
+      "normalizedBill": "SF527",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0527"
+     },
+     "bodySha256": "6fb76e8592b309b0702f26d0a441b68ed02f8bc9bdcb6a7a31a28cadcd9100c4",
+     "bodyBytes": 87385,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0550",
+      "normalizedBill": "SF550",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0550"
+     },
+     "bodySha256": "a73a348091d4c7e57148398df845e6478fbfad840df5d8694e52896742905a2d",
+     "bodyBytes": 152606,
+     "parsedEvents": 12,
+     "records": [],
+     "outOfTerm": 12,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0562",
+      "normalizedBill": "SF562",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0562"
+     },
+     "bodySha256": "2ef9d14f0a045999aa2a7ce534c8c6774f961dafbaafd83fccca0360fabba7b3",
+     "bodyBytes": 87449,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0605",
+      "normalizedBill": "SF605",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0605"
+     },
+     "bodySha256": "cc03ac2512623241cd201fd567115d74fd722869584cd4dd2cb5c14ca94c7096",
+     "bodyBytes": 140655,
+     "parsedEvents": 10,
+     "records": [],
+     "outOfTerm": 10,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0614",
+      "normalizedBill": "SF614",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0614"
+     },
+     "bodySha256": "5a08c1dc802c5d78f65ab4b58fde0df070dace80e0258bd3b6075aa7292a9cf8",
+     "bodyBytes": 87377,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF614:2018-05-10:10364:1",
+       "bill": "SF614",
+       "date": "2018-05-10",
+       "journalPage": "10364",
+       "choice": "nay",
+       "yeas": 123,
+       "nays": 4,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0662",
+      "normalizedBill": "SF662",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0662"
+     },
+     "bodySha256": "a955fde5377e720182c4e385eeec9ae1d68dc507250ee49c3f126bfbce0e4d44",
+     "bodyBytes": 87433,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0780",
+      "normalizedBill": "SF780",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0780"
+     },
+     "bodySha256": "9b479f384f76bdef8d391e25ae74135def41dc7049e7b229c1212bd156b321d2",
+     "bodyBytes": 99329,
+     "parsedEvents": 3,
+     "records": [],
+     "outOfTerm": 3,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0800",
+      "normalizedBill": "SF800",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0800"
+     },
+     "bodySha256": "08d8ec25702f8370db1d698b7ba90dd38850c8b19571f86e87fb923941789697",
+     "bodyBytes": 111066,
+     "parsedEvents": 5,
+     "records": [],
+     "outOfTerm": 5,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0803",
+      "normalizedBill": "SF803",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0803"
+     },
+     "bodySha256": "d02155512e27b952a784711f34700a255a16c6a5fba637a14176d02c6299e1b6",
+     "bodyBytes": 134740,
+     "parsedEvents": 9,
+     "records": [],
+     "outOfTerm": 9,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0844",
+      "normalizedBill": "SF844",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0844"
+     },
+     "bodySha256": "d4b9ed623f55d29cbe8c892c1499edd1b5020cd7b439884bcf9d6e8ff8af953c",
+     "bodyBytes": 99044,
+     "parsedEvents": 3,
+     "records": [],
+     "outOfTerm": 3,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0870",
+      "normalizedBill": "SF870",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0870"
+     },
+     "bodySha256": "b46cc74f6057340b24208f9795a8099169e2a285b464f4041b4015e4cc61cc0d",
+     "bodyBytes": 87468,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0879",
+      "normalizedBill": "SF879",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0879"
+     },
+     "bodySha256": "b5cf43f21442cbc0a872973c258d7bb7002c7457f2d8300d58fc380000c662a5",
+     "bodyBytes": 87350,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0943",
+      "normalizedBill": "SF943",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0943"
+     },
+     "bodySha256": "f6354d0b534bc755a486a4ac401cdeeaa16edca6e246307cec389ab4057f4614",
+     "bodyBytes": 99278,
+     "parsedEvents": 3,
+     "records": [],
+     "outOfTerm": 3,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0997",
+      "normalizedBill": "SF997",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0997"
+     },
+     "bodySha256": "b485a1e4b4ce59d659048efb4893072f94c716e5df0f5f4085fd1776d7c22eb5",
+     "bodyBytes": 87436,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1020",
+      "normalizedBill": "SF1020",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1020"
+     },
+     "bodySha256": "261c170376a0c7c8d74088ea4d82cdc37e3b4278eb0c80d8de132687b821b167",
+     "bodyBytes": 87456,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1113",
+      "normalizedBill": "SF1113",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1113"
+     },
+     "bodySha256": "0eeb51ce0bf872c01c7526ce911ef0e46623099396059b2a86d0af7d40d7b6ba",
+     "bodyBytes": 93330,
+     "parsedEvents": 2,
+     "records": [],
+     "outOfTerm": 2,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1124",
+      "normalizedBill": "SF1124",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1124"
+     },
+     "bodySha256": "d742a05373d2f404a1c9c2bf79cf6552803c96c7273b72fd3e561aa3a909c520",
+     "bodyBytes": 87486,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1135",
+      "normalizedBill": "SF1135",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1135"
+     },
+     "bodySha256": "8574abfbb7ff3c1abc4aa5c5fb8d773e63f66dcdd136b168ee3fb2f24a0376fc",
+     "bodyBytes": 87466,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ],
+   "holds": [
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0327",
+      "normalizedBill": "SF327",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0327"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0799",
+      "normalizedBill": "SF799",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0799"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-19",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF0893",
+      "normalizedBill": "SF893",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF0893"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ]
+  },
+  {
+   "shard": "mn-20",
+   "jobId": 145841767572,
+   "summary": {
+    "shard": "mn-20",
+    "targets": 29,
+    "attempted": 29,
+    "bytes": 2622098,
+    "parsed": 22,
+    "candidates": 9,
+    "markers": 35,
+    "rollHolds": 0,
+    "sourceHolds": 7,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+   },
+   "records": [
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1353",
+      "normalizedBill": "SF1353",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1353"
+     },
+     "bodySha256": "07ae4c34bc9291a835ff29506355c7b98a59bb6dfc7358bcec4ce191b8281821",
+     "bodyBytes": 87401,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1354",
+      "normalizedBill": "SF1354",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1354"
+     },
+     "bodySha256": "8961a2054e365f318b3835ace55a9832c53406d84a2a817a81e448d2910a3188",
+     "bodyBytes": 87481,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1399",
+      "normalizedBill": "SF1399",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1399"
+     },
+     "bodySha256": "af042c287f1fb86726178341c863685c05fbf1e60965a91ddec61f6ef53cb044",
+     "bodyBytes": 87295,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1456",
+      "normalizedBill": "SF1456",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1456"
+     },
+     "bodySha256": "b0a079b735bd5d28e0e101e109c00252b237acc87c186b4d2acb9bdd14d5c528",
+     "bodyBytes": 99142,
+     "parsedEvents": 3,
+     "records": [],
+     "outOfTerm": 3,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1457",
+      "normalizedBill": "SF1457",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1457"
+     },
+     "bodySha256": "b95ce245496acceb5e37e3db0da212ce35f9b3994dec24b9e5d20e949da4175b",
+     "bodyBytes": 87380,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1549",
+      "normalizedBill": "SF1549",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1549"
+     },
+     "bodySha256": "47e61afc58147ddd3216312ef6b208d4885436927493c8595f79f0744d691978",
+     "bodyBytes": 87352,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1564",
+      "normalizedBill": "SF1564",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1564"
+     },
+     "bodySha256": "184052683f490070c922a1b2004a7938b939850258adf715f5870693a32f22bf",
+     "bodyBytes": 87415,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1616",
+      "normalizedBill": "SF1616",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1616"
+     },
+     "bodySha256": "824f7961ddb3ecaa0a2e68e58a817b8a72eec2282928f7ad0264cbb6a9490af0",
+     "bodyBytes": 87432,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1654",
+      "normalizedBill": "SF1654",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1654"
+     },
+     "bodySha256": "edd75cebb182c9f9fc0a491a5d3b521fb2652c2239f6ef5912da049e89cb8c31",
+     "bodyBytes": 87499,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1694",
+      "normalizedBill": "SF1694",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1694"
+     },
+     "bodySha256": "3e6e675d7bcca0d9eb57761191b5f8417e3516d50fbdf6c37101f73426093f19",
+     "bodyBytes": 87365,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF1694:2018-05-10:10397:1",
+       "bill": "SF1694",
+       "date": "2018-05-10",
+       "journalPage": "10397",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1844",
+      "normalizedBill": "SF1844",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1844"
+     },
+     "bodySha256": "40747981e59596e4299564acb908097a415483a7452c3f9b7b88eeb7cc57b75e",
+     "bodyBytes": 87413,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF1937",
+      "normalizedBill": "SF1937",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1937"
+     },
+     "bodySha256": "ac015d9d4bda8e3322808a96c7438e907fc7cd787ef0aa5676d17ddf3b1bc403",
+     "bodyBytes": 128866,
+     "parsedEvents": 8,
+     "records": [],
+     "outOfTerm": 8,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2008",
+      "normalizedBill": "SF2008",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2008"
+     },
+     "bodySha256": "fb9bb436167efe84d0bc5cdac9765fc6c8175071213542b10790ec7bfb2a1577",
+     "bodyBytes": 87437,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2214",
+      "normalizedBill": "SF2214",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2214"
+     },
+     "bodySha256": "c8c76c40201de8ee4b953a5f2783ebc5cd8b9b70709efcb8ff7c8ac2587de345",
+     "bodyBytes": 105079,
+     "parsedEvents": 4,
+     "records": [],
+     "outOfTerm": 4,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2384",
+      "normalizedBill": "SF2384",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2384"
+     },
+     "bodySha256": "58a08c4aed39a3777c27d7d9e1d75c495970811d063a3974f4ea3f0b0ba109bd",
+     "bodyBytes": 87517,
+     "parsedEvents": 1,
+     "records": [],
+     "outOfTerm": 1,
+     "unlisted": 0,
+     "namedChoiceCandidates": 0,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2484",
+      "normalizedBill": "SF2484",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2484"
+     },
+     "bodySha256": "74faf5e487e3e773969403a2eeb899001fa5c89d20b1b717b93276b358e88c69",
+     "bodyBytes": 87361,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2484:2018-04-26:9615:1",
+       "bill": "SF2484",
+       "date": "2018-04-26",
+       "journalPage": "9615",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2554",
+      "normalizedBill": "SF2554",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2554"
+     },
+     "bodySha256": "c0afa8389ec81ec5bce63ad975d62b78e8194f18dd4f9ffa4aabe61ba4e4088a",
+     "bodyBytes": 87384,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2554:2018-05-10:10396:1",
+       "bill": "SF2554",
+       "date": "2018-05-10",
+       "journalPage": "10396",
+       "choice": "yea",
+       "yeas": 127,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2629",
+      "normalizedBill": "SF2629",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2629"
+     },
+     "bodySha256": "822e639aad47751172bfe2435fddf36477c868d92eda0f0f6a40bbe1b3fd326b",
+     "bodyBytes": 87363,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2629:2018-05-07:10263:1",
+       "bill": "SF2629",
+       "date": "2018-05-07",
+       "journalPage": "10263",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2692",
+      "normalizedBill": "SF2692",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2692"
+     },
+     "bodySha256": "488543341871fc536dfdabaf1fa5af1c58a68025160689a05077be421947e838",
+     "bodyBytes": 87258,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2692:2018-05-09:10342:1",
+       "bill": "SF2692",
+       "date": "2018-05-09",
+       "journalPage": "10342",
+       "choice": "yea",
+       "yeas": 120,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2762",
+      "normalizedBill": "SF2762",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2762"
+     },
+     "bodySha256": "7d289ac6e6a908db38ae21a449b157d2b9a59a33ad3b19b3db41ca553c5378ff",
+     "bodyBytes": 87320,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2762:2018-05-10:10361:1",
+       "bill": "SF2762",
+       "date": "2018-05-10",
+       "journalPage": "10361",
+       "choice": "yea",
+       "yeas": 123,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2777",
+      "normalizedBill": "SF2777",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2777"
+     },
+     "bodySha256": "a946cc5f03148b2f3dab2d248b4e4940650551ccc3d4352da0bccc13b67812c2",
+     "bodyBytes": 87326,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2777:2018-05-02:9972:1",
+       "bill": "SF2777",
+       "date": "2018-05-02",
+       "journalPage": "9972",
+       "choice": "yea",
+       "yeas": 124,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2849",
+      "normalizedBill": "SF2849",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2849"
+     },
+     "bodySha256": "09ada304182e6be4817138f1a038bbb1cc2c31069fd41f3d74d7b227d40d861e",
+     "bodyBytes": 93177,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2849:2018-05-10:10363:1",
+       "bill": "SF2849",
+       "date": "2018-05-10",
+       "journalPage": "10363",
+       "choice": "nay",
+       "yeas": 48,
+       "nays": 79,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2849:2018-05-10:10363:2",
+       "bill": "SF2849",
+       "date": "2018-05-10",
+       "journalPage": "10363",
+       "choice": "yea",
+       "yeas": 79,
+       "nays": 48,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ],
+   "holds": [
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2578",
+      "normalizedBill": "SF2578",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2578"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2620",
+      "normalizedBill": "SF2620",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2620"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2675",
+      "normalizedBill": "SF2675",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2675"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2683",
+      "normalizedBill": "SF2683",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2683"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2685",
+      "normalizedBill": "SF2685",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2685"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2809",
+      "normalizedBill": "SF2809",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2809"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-20",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2863",
+      "normalizedBill": "SF2863",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2863"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ]
+  },
+  {
+   "shard": "mn-21",
+   "jobId": 145841767552,
+   "summary": {
+    "shard": "mn-21",
+    "targets": 29,
+    "attempted": 29,
+    "bytes": 2579234,
+    "parsed": 12,
+    "candidates": 17,
+    "markers": 18,
+    "rollHolds": 0,
+    "sourceHolds": 17,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+   },
+   "records": [
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2865",
+      "normalizedBill": "SF2865",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2865"
+     },
+     "bodySha256": "1be018967acaf646e479e1f75ce8bc342313e32441aa593db86dc9975068c5c4",
+     "bodyBytes": 87358,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2865:2018-05-07:10269:1",
+       "bill": "SF2865",
+       "date": "2018-05-07",
+       "journalPage": "10269",
+       "choice": "nay",
+       "yeas": 123,
+       "nays": 3,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2921",
+      "normalizedBill": "SF2921",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2921"
+     },
+     "bodySha256": "93195340b8d5fbc912a6ad08aebe03a2ab7c66a576dc0e75972c67a588a79bec",
+     "bodyBytes": 87361,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF2921:2018-05-08:10327:1",
+       "bill": "SF2921",
+       "date": "2018-05-08",
+       "journalPage": "10327",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3004",
+      "normalizedBill": "SF3004",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3004"
+     },
+     "bodySha256": "938807f6512dec5c2484733af7967fc96e8bc9658d0b9eea30b0fd65e3effd6e",
+     "bodyBytes": 87274,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3004:2018-05-09:10343:1",
+       "bill": "SF3004",
+       "date": "2018-05-09",
+       "journalPage": "10343",
+       "choice": "yea",
+       "yeas": 121,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3066",
+      "normalizedBill": "SF3066",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3066"
+     },
+     "bodySha256": "27a71ff9bdb6700131ab2b8d4534f84fdb0271e5a4aa0b7707c0ced72f173afb",
+     "bodyBytes": 87377,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3066:2018-05-07:10262:1",
+       "bill": "SF3066",
+       "date": "2018-05-07",
+       "journalPage": "10262",
+       "choice": "yea",
+       "yeas": 127,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3133",
+      "normalizedBill": "SF3133",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3133"
+     },
+     "bodySha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+     "bodyBytes": 116589,
+     "parsedEvents": 6,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3133:2018-03-19:7539:1",
+       "bill": "SF3133",
+       "date": "2018-03-19",
+       "journalPage": "7539",
+       "choice": "yea",
+       "yeas": 126,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "motion",
+       "motionSha256": "233d3e9a6905ce9fcdae577a7066e48f892e3d87084f7944aecd0d98aaf20d69",
+       "motionLength": 68,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3133:2018-03-19:7543:2",
+       "bill": "SF3133",
+       "date": "2018-03-19",
+       "journalPage": "7543",
+       "choice": "yea",
+       "yeas": 81,
+       "nays": 46,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "a89d015fe21fd00ecc60a049c4d724c1cde0773155cd105a7e87aae738cb3ecb",
+       "motionLength": 29,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3133:2018-03-19:7547:3",
+       "bill": "SF3133",
+       "date": "2018-03-19",
+       "journalPage": "7547",
+       "choice": "nay",
+       "yeas": 8,
+       "nays": 117,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "a89d015fe21fd00ecc60a049c4d724c1cde0773155cd105a7e87aae738cb3ecb",
+       "motionLength": 29,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3133:2018-03-19:7552:4",
+       "bill": "SF3133",
+       "date": "2018-03-19",
+       "journalPage": "7552",
+       "choice": "nay",
+       "yeas": 45,
+       "nays": 80,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "a89d015fe21fd00ecc60a049c4d724c1cde0773155cd105a7e87aae738cb3ecb",
+       "motionLength": 29,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3133:2018-03-19:7553:5",
+       "bill": "SF3133",
+       "date": "2018-03-19",
+       "journalPage": "7553",
+       "choice": "yea",
+       "yeas": 98,
+       "nays": 27,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "93cb160f0141a4e468095d59fd1613ec562d164e5b9a56c4c45bf6a5b9b6fe62",
+       "motionLength": 49,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 1,
+     "namedChoiceCandidates": 5,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3154",
+      "normalizedBill": "SF3154",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3154"
+     },
+     "bodySha256": "e695ee4d696c3e7d20e7046bc7d8a5cfd9e097ffe2a11d0a0386b51cb99c661b",
+     "bodyBytes": 87382,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3154:2018-03-26:7895:1",
+       "bill": "SF3154",
+       "date": "2018-03-26",
+       "journalPage": "7895",
+       "choice": "nay",
+       "yeas": 93,
+       "nays": 33,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "9ec57ea0fd9564c2f0a445224839ac8b3b0104496b4490e327fa622df620ac5d",
+       "motionLength": 37,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3182",
+      "normalizedBill": "SF3182",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3182"
+     },
+     "bodySha256": "cc848c0e3814324a72e5162266eeb6e5f3e45cb3a71b6df03fea1694611f2da5",
+     "bodyBytes": 87068,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3182:2018-05-08:10323:1",
+       "bill": "SF3182",
+       "date": "2018-05-08",
+       "journalPage": "10323",
+       "choice": "yea",
+       "yeas": 102,
+       "nays": 7,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3262",
+      "normalizedBill": "SF3262",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3262"
+     },
+     "bodySha256": "b376d097b1c1d38b3398e6d667bffbe33475952eaa83da492cba3855097acdcf",
+     "bodyBytes": 87292,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3262:2018-05-09:10344:1",
+       "bill": "SF3262",
+       "date": "2018-05-09",
+       "journalPage": "10344",
+       "choice": "yea",
+       "yeas": 122,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3306",
+      "normalizedBill": "SF3306",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3306"
+     },
+     "bodySha256": "449f43695012527c794dc1dce11235ebdb90c2f022a8228a8d81de908a54feb7",
+     "bodyBytes": 93027,
+     "parsedEvents": 2,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3306:2018-05-02:9969:1",
+       "bill": "SF3306",
+       "date": "2018-05-02",
+       "journalPage": "9969",
+       "choice": "nay",
+       "yeas": 44,
+       "nays": 78,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "other",
+       "motionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+       "motionLength": 20,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      },
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3306:2018-05-02:9970:2",
+       "bill": "SF3306",
+       "date": "2018-05-02",
+       "journalPage": "9970",
+       "choice": "yea",
+       "yeas": 123,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 2,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3466",
+      "normalizedBill": "SF3466",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3466"
+     },
+     "bodySha256": "7802468c86a0ca4182fcedb5b5de59432b3dd02e539274a7e3df8e3a6bfcd501",
+     "bodyBytes": 87327,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3466:2018-05-02:9973:1",
+       "bill": "SF3466",
+       "date": "2018-05-02",
+       "journalPage": "9973",
+       "choice": "yea",
+       "yeas": 119,
+       "nays": 5,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3525",
+      "normalizedBill": "SF3525",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3525"
+     },
+     "bodySha256": "460b945dbdfae207919c64656bec0c4749df7f6c2444d3e6c4f30ae091e4ffb2",
+     "bodyBytes": 87325,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3525:2018-05-02:9972:1",
+       "bill": "SF3525",
+       "date": "2018-05-02",
+       "journalPage": "9972",
+       "choice": "yea",
+       "yeas": 124,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3596",
+      "normalizedBill": "SF3596",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3596"
+     },
+     "bodySha256": "d63b890381a01020d388a4932153fba47dd8db8de9cb25e98edc7d71d4aaabd5",
+     "bodyBytes": 87284,
+     "parsedEvents": 1,
+     "records": [
+      {
+       "lrlId": "15496",
+       "eventKey": "246:SF3596:2018-05-08:10323:1",
+       "bill": "SF3596",
+       "date": "2018-05-08",
+       "journalPage": "10323",
+       "choice": "yea",
+       "yeas": 121,
+       "nays": 0,
+       "historicalDistrict": "23B",
+       "historicalParty": "R",
+       "voteKindHint": "passage",
+       "motionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+       "motionLength": 28,
+       "amendmentHint": null,
+       "questionAndOutcomeReviewRequired": true,
+       "originalRetained": false,
+       "servingEligible": false
+      }
+     ],
+     "outOfTerm": 0,
+     "unlisted": 0,
+     "namedChoiceCandidates": 1,
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ],
+   "holds": [
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2869",
+      "normalizedBill": "SF2869",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2869"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF2991",
+      "normalizedBill": "SF2991",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF2991"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3000",
+      "normalizedBill": "SF3000",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3000"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3062",
+      "normalizedBill": "SF3062",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3062"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3102",
+      "normalizedBill": "SF3102",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3102"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3143",
+      "normalizedBill": "SF3143",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3143"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3168",
+      "normalizedBill": "SF3168",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3168"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3245",
+      "normalizedBill": "SF3245",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3245"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3297",
+      "normalizedBill": "SF3297",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3297"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3310",
+      "normalizedBill": "SF3310",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3310"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3326",
+      "normalizedBill": "SF3326",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3326"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3367",
+      "normalizedBill": "SF3367",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3367"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3461",
+      "normalizedBill": "SF3461",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3461"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3463",
+      "normalizedBill": "SF3463",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3463"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3480",
+      "normalizedBill": "SF3480",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3480"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3569",
+      "normalizedBill": "SF3569",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3569"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    },
+    {
+     "shard": "mn-21",
+     "target": {
+      "kind": "mn",
+      "key": "246",
+      "label": "2017 - 2018 Regular Session",
+      "members": [
+       "15496"
+      ],
+      "bill": "SF3638",
+      "normalizedBill": "SF3638",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3638"
+     },
+     "state": "DISCOVERY_MN_EVENT_SCOPE",
+     "rawBodyRetained": false,
+     "admittedChoices": 0
+    }
+   ]
+  }
+ ]
+}
