@@ -193,7 +193,14 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                 <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Official roll call ↗</a> · {v.exactByteMatch?'Original matches earlier checksum':'Publisher response changed; named choice replay matched'}</p>
                 <p className={preview.note}>Original SHA-256: <code>{v.bodySha}</code> · Receipt SHA-256: <code>{v.receiptSha}</code></p>
               </details>)}
-              <h3>Other retained government documents awaiting individual decision review</h3>
+              {member.lrlId==='15701'?<><h3>Reviewed Michigan House votes</h3>
+              <p>{recovered.michiganChoices.length} individual floor choices with reviewed questions and exact retained originals. Historical district 55 · Republican · 2011–12.</p>
+              {recovered.michiganChoices.map(v=><details className={preview.record} key={v.key}><summary><strong>{v.bill} · Yes</strong> · {v.date}</summary>
+                <p>{v.question} · {v.topic}</p><p>Roll {v.roll} · Printed tally {v.yeas} Yes / {v.nays} No · {v.outcome} · Journal {v.journalNumber}, pages {v.firstPrintedPage}–{v.lastPrintedPage}</p>
+                <p><a href={v.sourceUrl+'#page='+v.firstPdfPage} target="_blank" rel="noreferrer">Official named roll call ↗</a></p>
+                <p className={preview.note}>Exact retained original SHA-256: <code>{v.bodySha256}</code> · Receipt SHA-256: <code>{v.receiptSha}</code>. Question and topic are reviewed paraphrases; not a vote on every provision or a current position. No forecasting use.</p>
+              </details>)}</>:null}
+              <h3>Retained government source documents</h3>
               {!recovered.documents.length?<p>No retained reviewed-source originals available for this category.</p>:recovered.documents.map(d=><details className={preview.record} key={d.sourceUrl}><summary><strong>{d.publisher}</strong> · Pages {d.pages.join('–')}</summary>
                 <p><a href={d.sourceUrl} target="_blank" rel="noreferrer">Official source ↗</a> · {label(d.purpose)}. Source acquisition only; no individual choice or complete service claim is inferred.</p>
                 <p className={preview.note}>Original SHA-256: <code>{d.bodySha}</code> · Receipt SHA-256: <code>{d.receiptSha}</code></p>
