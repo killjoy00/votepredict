@@ -1,0 +1,947 @@
+{
+  "schemaVersion": "2027-minnesota-excluded-resolution-discovery-v1",
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-06",
+  "sourceHead": "1f5ec9fa8f97ee8f29085de8d37718ad69fb5251",
+  "diagnosticHead": "b1ecf25ac65bd00b40e4bc95a62e6c910ae7f05a",
+  "runId": 47715729897,
+  "jobId": 146291402687,
+  "scope": "Nine previously excluded HC/HR publisher-native resolution index rows; explicit named rosters and source fingerprints, not journal semantic verification or admission.",
+  "counts": {
+    "targets": 9,
+    "completed": 9,
+    "indexHolds": 0,
+    "detailHolds": 0,
+    "named": 16,
+    "unlisted": 1,
+    "panelHolds": 0,
+    "requests": 18,
+    "bytes": 885232,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0,
+    "nativeIdentifiers": 9,
+    "panels": 10,
+    "distinctNamedCandidates": 16,
+    "locatedNamedCandidates": 14,
+    "missingLocatorNamedCandidates": 2,
+    "priorBillCandidateLowerBound": 3042,
+    "updatedCandidateLowerBound": 3058
+  },
+  "perMember": {
+    "15496": 9,
+    "15524": 7
+  },
+  "sources": [
+    {
+      "session": "249",
+      "members": [
+        "15496",
+        "15524"
+      ],
+      "indexPin": {
+        "sourceUrl": "https://www.house.mn.gov/Votes/GetVoteSummary",
+        "bodySha256": "47dc1d8641826a465d80ff169d0c97181feed7fbf22df78ea8a9c29cea110dc8",
+        "bodyBytes": 45744,
+        "requestBodySha256": "c039f973c93df0fb8d97bb553e93f36edd6d6bdbe85fde408983c9fe581a9615",
+        "id": "HC0010"
+      },
+      "nativeId": "HC0010",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HC0010",
+      "bodySha256": "aae37f1e28c0037de69342dd5fb16470fcc79d7ca0ddb1aaa9b8fa791ecec8f7",
+      "bodyBytes": 87448,
+      "panels": [
+        {
+          "eventKey": "249:HC10:2020-04-28:7292:1",
+          "bill": "HC10",
+          "date": "2020-04-28",
+          "journalPage": "7292",
+          "ordinal": 1,
+          "yeas": 59,
+          "nays": 73,
+          "publisherDescription": "Lucero motion - MOTION TO SUSPEND RULES",
+          "publisherAmendment": "",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": "yea",
+              "status": "located_named_candidate"
+            },
+            {
+              "lrlId": "15524",
+              "memberName": "Hunter Cantrell",
+              "historicalDistrict": "56A",
+              "historicalParty": "DFL",
+              "choice": "nay",
+              "status": "located_named_candidate"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        }
+      ],
+      "holds": [],
+      "totalPanels": 1,
+      "rawBodyRetained": false,
+      "servingEligible": false
+    },
+    {
+      "session": "252",
+      "members": [
+        "15496",
+        "15524"
+      ],
+      "indexPin": {
+        "sourceUrl": "https://www.house.mn.gov/Votes/GetVoteSummary",
+        "bodySha256": "dccdee2f881b143966d714bbeaa4f9673a8b1382d5fb8dc7085ec2f0301a6824",
+        "bodyBytes": 4350,
+        "requestBodySha256": "694a998a99309d1b0c6d7b4b9401544ef66400a11efe11dd840b20dda63b5456",
+        "id": "HC0002"
+      },
+      "nativeId": "HC0002",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HC0002",
+      "bodySha256": "c07d2af43894cc14a20fc69a206d9ee02512a516b56c459ec2586c5d67ab3bff",
+      "bodyBytes": 87474,
+      "panels": [
+        {
+          "eventKey": "252:HC2:2020-06-12:30:1",
+          "bill": "HC2",
+          "date": "2020-06-12",
+          "journalPage": "30",
+          "ordinal": 1,
+          "yeas": 61,
+          "nays": 73,
+          "publisherDescription": "H. C. R. No. 2 Daudt Motion to Adopt",
+          "publisherAmendment": "",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": "yea",
+              "status": "located_named_candidate"
+            },
+            {
+              "lrlId": "15524",
+              "memberName": "Hunter Cantrell",
+              "historicalDistrict": "56A",
+              "historicalParty": "DFL",
+              "choice": "nay",
+              "status": "located_named_candidate"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        }
+      ],
+      "holds": [],
+      "totalPanels": 1,
+      "rawBodyRetained": false,
+      "servingEligible": false
+    },
+    {
+      "session": "253",
+      "members": [
+        "15496",
+        "15524"
+      ],
+      "indexPin": {
+        "sourceUrl": "https://www.house.mn.gov/Votes/GetVoteSummary",
+        "bodySha256": "616139652a0050c39bf5ad1e68f6a05c6efdef89d9c46461cac27a48a8f47ed9",
+        "bodyBytes": 1367,
+        "requestBodySha256": "19ac97c5a4380076eba4f4fb494d8538b3b3dc77174f1843360a5c6d790342d8",
+        "id": "HR0001"
+      },
+      "nativeId": "HR0001",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HR0001",
+      "bodySha256": "009af423be69e58823d11133f125c1ffcda211cea2454f00dc568721b69251c3",
+      "bodyBytes": 87329,
+      "panels": [
+        {
+          "eventKey": "253:HR1:2020-07-20:187:1",
+          "bill": "HR1",
+          "date": "2020-07-20",
+          "journalPage": "187",
+          "ordinal": 1,
+          "yeas": 82,
+          "nays": 40,
+          "publisherDescription": "MOTIONS AND RESOLUTIONS H. R. No. 1 Richardson Motion to Adopt",
+          "publisherAmendment": "",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": "nay",
+              "status": "located_named_candidate"
+            },
+            {
+              "lrlId": "15524",
+              "memberName": "Hunter Cantrell",
+              "historicalDistrict": "56A",
+              "historicalParty": "DFL",
+              "choice": "yea",
+              "status": "located_named_candidate"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        }
+      ],
+      "holds": [],
+      "totalPanels": 1,
+      "rawBodyRetained": false,
+      "servingEligible": false
+    },
+    {
+      "session": "254",
+      "members": [
+        "15496",
+        "15524"
+      ],
+      "indexPin": {
+        "sourceUrl": "https://www.house.mn.gov/Votes/GetVoteSummary",
+        "bodySha256": "9445bcd7bdcfe2a201272098db300b62c08435138bc68fe99e702a675b17dc41",
+        "bodyBytes": 979,
+        "requestBodySha256": "b3cfea8b57cfeef44e38fc9c48f4a329dbf1a770ce1af185d9769b14a82964ab",
+        "id": "HC0001"
+      },
+      "nativeId": "HC0001",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=254&BillNumber=HC0001",
+      "bodySha256": "53b75ce7229d88972893a91655b8923910cb4bbf7e2cc65ae2c1cf23282c7abd",
+      "bodyBytes": 87500,
+      "panels": [
+        {
+          "eventKey": "254:HC1:2020-08-12:15:1",
+          "bill": "HC1",
+          "date": "2020-08-12",
+          "journalPage": "15",
+          "ordinal": 1,
+          "yeas": 61,
+          "nays": 71,
+          "publisherDescription": "MOTIONS AND RESOLUTIONS H.R. No. 1 Neu Motion to Suspend the Rules",
+          "publisherAmendment": "",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": "yea",
+              "status": "located_named_candidate"
+            },
+            {
+              "lrlId": "15524",
+              "memberName": "Hunter Cantrell",
+              "historicalDistrict": "56A",
+              "historicalParty": "DFL",
+              "choice": "nay",
+              "status": "located_named_candidate"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        }
+      ],
+      "holds": [],
+      "totalPanels": 1,
+      "rawBodyRetained": false,
+      "servingEligible": false
+    },
+    {
+      "session": "255",
+      "members": [
+        "15496",
+        "15524"
+      ],
+      "indexPin": {
+        "sourceUrl": "https://www.house.mn.gov/Votes/GetVoteSummary",
+        "bodySha256": "82614f5af81846b3818c1e067a2f26c0eebd2fb367818e2bc8ae2c1cb0f6b511",
+        "bodyBytes": 199,
+        "requestBodySha256": "0ff7d12348978ee050646e0c8eebe87c7d58ae266d1c394a01cea1919aa4caa3",
+        "id": "HC0001"
+      },
+      "nativeId": "HC0001",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=255&BillNumber=HC0001",
+      "bodySha256": "9eac07edc490d2b617c9e1dcccbdbef3d96a8bc872afe6a04867060cba29942a",
+      "bodyBytes": 87470,
+      "panels": [
+        {
+          "eventKey": "255:HC1:2020-09-11:no-journal:1",
+          "bill": "HC1",
+          "date": "2020-09-11",
+          "journalPage": null,
+          "ordinal": 1,
+          "yeas": 64,
+          "nays": 67,
+          "publisherDescription": "12:00 NOON FRIDAY Neu Motion to Suspend HCR1 SEPTEMBER 11, 2020",
+          "publisherAmendment": "",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": "yea",
+              "status": "named_candidate_missing_locator"
+            },
+            {
+              "lrlId": "15524",
+              "memberName": "Hunter Cantrell",
+              "historicalDistrict": "56A",
+              "historicalParty": "DFL",
+              "choice": "nay",
+              "status": "named_candidate_missing_locator"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        }
+      ],
+      "holds": [],
+      "totalPanels": 1,
+      "rawBodyRetained": false,
+      "servingEligible": false
+    },
+    {
+      "session": "256",
+      "members": [
+        "15496",
+        "15524"
+      ],
+      "indexPin": {
+        "sourceUrl": "https://www.house.mn.gov/Votes/GetVoteSummary",
+        "bodySha256": "87aeb3074afcc916ac76062496e7356e86ad300d51dfa00bec8a7349cc0e24d4",
+        "bodyBytes": 1315,
+        "requestBodySha256": "60dfd94073dd339d26e2a733ff81af17d61987ce647380b707e52d49a051d5e6",
+        "id": "HC0001"
+      },
+      "nativeId": "HC0001",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=256&BillNumber=HC0001",
+      "bodySha256": "3b90b95733e7578e8930b645d59442c07aa1d6f46dfe8fd492a2b4a8d3216c14",
+      "bodyBytes": 87506,
+      "panels": [
+        {
+          "eventKey": "256:HC1:2020-10-12:13:1",
+          "bill": "HC1",
+          "date": "2020-10-12",
+          "journalPage": "13",
+          "ordinal": 1,
+          "yeas": 64,
+          "nays": 69,
+          "publisherDescription": "MOTIONS AND RESOLUTIONS Motion to Suspend Rules HCR1 Neu Motion",
+          "publisherAmendment": "",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": "yea",
+              "status": "located_named_candidate"
+            },
+            {
+              "lrlId": "15524",
+              "memberName": "Hunter Cantrell",
+              "historicalDistrict": "56A",
+              "historicalParty": "DFL",
+              "choice": "nay",
+              "status": "located_named_candidate"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        }
+      ],
+      "holds": [],
+      "totalPanels": 1,
+      "rawBodyRetained": false,
+      "servingEligible": false
+    },
+    {
+      "session": "259",
+      "members": [
+        "15496",
+        "15524"
+      ],
+      "indexPin": {
+        "sourceUrl": "https://www.house.mn.gov/Votes/GetVoteSummary",
+        "bodySha256": "0c9fbde61a920bf9366036fec9a652d6aa3c8f042b476f43331548ee9adc3a28",
+        "bodyBytes": 1275,
+        "requestBodySha256": "2e62b119e36ecb9693e6217341f31db91347ef09f4966e061fb9711a1b35eba0",
+        "id": "HC0001"
+      },
+      "nativeId": "HC0001",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=259&BillNumber=HC0001",
+      "bodySha256": "2dd740d0fcdbd91883460e27918547143011b997b4d3abffe8d2213424b806d5",
+      "bodyBytes": 87393,
+      "panels": [
+        {
+          "eventKey": "259:HC1:2020-12-14:23:1",
+          "bill": "HC1",
+          "date": "2020-12-14",
+          "journalPage": "23",
+          "ordinal": 1,
+          "yeas": 62,
+          "nays": 63,
+          "publisherDescription": "MOTIONS AND RESOLUTIONS H. C. R. 1 Neu motion - Suspension of Rule",
+          "publisherAmendment": "",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": "yea",
+              "status": "located_named_candidate"
+            },
+            {
+              "lrlId": "15524",
+              "memberName": "Hunter Cantrell",
+              "historicalDistrict": "56A",
+              "historicalParty": "DFL",
+              "choice": "nay",
+              "status": "located_named_candidate"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        }
+      ],
+      "holds": [],
+      "totalPanels": 1,
+      "rawBodyRetained": false,
+      "servingEligible": false
+    },
+    {
+      "session": "257",
+      "members": [
+        "15496"
+      ],
+      "indexPin": {
+        "sourceUrl": "https://www.house.mn.gov/Votes/GetVoteSummary",
+        "bodySha256": "a4f7aa6fe3a970be3158ec11d8c548a3f51fb460b1d35e4fc2593996019229de",
+        "bodyBytes": 34652,
+        "requestBodySha256": "a40bd6513e86973db765d3f17b838b49275aa23528b89872def0e6a170a2e2a5",
+        "id": "HR0001"
+      },
+      "nativeId": "HR0001",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HR0001",
+      "bodySha256": "7ea49942bc6adf538f663682a05caa411fec116d1dbc2b1f5f85285845f32c15",
+      "bodyBytes": 93156,
+      "panels": [
+        {
+          "eventKey": "257:HR1:2021-01-25:204:1",
+          "bill": "HR1",
+          "date": "2021-01-25",
+          "journalPage": "204",
+          "ordinal": 1,
+          "yeas": 64,
+          "nays": 68,
+          "publisherDescription": "H.R. NO. 1 MOTIONS AND RESOLUTIONS Oral Amendment",
+          "publisherAmendment": "Neu Brindley",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": "yea",
+              "status": "located_named_candidate"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        },
+        {
+          "eventKey": "257:HR1:2021-01-25:204:2",
+          "bill": "HR1",
+          "date": "2021-01-25",
+          "journalPage": "204",
+          "ordinal": 2,
+          "yeas": 111,
+          "nays": 8,
+          "publisherDescription": "H.R. NO. 1 MOTIONS AND RESOLUTIONS Adoption",
+          "publisherAmendment": "",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": null,
+              "status": "not_named_no_choice_inferred"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        }
+      ],
+      "holds": [],
+      "totalPanels": 2,
+      "rawBodyRetained": false,
+      "servingEligible": false
+    },
+    {
+      "session": "299",
+      "members": [
+        "15496"
+      ],
+      "indexPin": {
+        "sourceUrl": "https://www.house.mn.gov/Votes/GetVoteSummary",
+        "bodySha256": "64e1a65f0ac4172d283bb7141c6c989000b0263fa1e4c38c4f1b87d1d0bda0d3",
+        "bodyBytes": 2582,
+        "requestBodySha256": "a9e41deb5c19e08d2b4ecf3f253c951435b872a2da0a3e4dd55c23f59e49fd68",
+        "id": "HC0001"
+      },
+      "nativeId": "HC0001",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HC0001",
+      "bodySha256": "73bf6be2306a430544525ff6ebd2fd6083767a20dd446771435ebecdd19755ae",
+      "bodyBytes": 87493,
+      "panels": [
+        {
+          "eventKey": "299:HC1:2021-06-14:11:1",
+          "bill": "HC1",
+          "date": "2021-06-14",
+          "journalPage": "11",
+          "ordinal": 1,
+          "yeas": 64,
+          "nays": 68,
+          "publisherDescription": "H.C.R. NO. 1 MOTIONS AND RESOLUTIONS Daudt motion Suspension of Rules",
+          "publisherAmendment": "",
+          "dispositions": [
+            {
+              "lrlId": "15496",
+              "memberName": "Jeremy Munson",
+              "historicalDistrict": "23B",
+              "historicalParty": "R",
+              "choice": "yea",
+              "status": "located_named_candidate"
+            }
+          ],
+          "semanticReviewRequired": true,
+          "servingEligible": false
+        }
+      ],
+      "holds": [],
+      "totalPanels": 1,
+      "rawBodyRetained": false,
+      "servingEligible": false
+    }
+  ],
+  "records": [
+    {
+      "session": "249",
+      "nativeId": "HC0010",
+      "eventKey": "249:HC10:2020-04-28:7292:1",
+      "bill": "HC10",
+      "date": "2020-04-28",
+      "journalPage": "7292",
+      "yeas": 59,
+      "nays": 73,
+      "publisherDescription": "Lucero motion - MOTION TO SUSPEND RULES",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HC0010",
+      "bodySha256": "aae37f1e28c0037de69342dd5fb16470fcc79d7ca0ddb1aaa9b8fa791ecec8f7",
+      "bodyBytes": 87448,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "249",
+      "nativeId": "HC0010",
+      "eventKey": "249:HC10:2020-04-28:7292:1",
+      "bill": "HC10",
+      "date": "2020-04-28",
+      "journalPage": "7292",
+      "yeas": 59,
+      "nays": 73,
+      "publisherDescription": "Lucero motion - MOTION TO SUSPEND RULES",
+      "publisherAmendment": "",
+      "lrlId": "15524",
+      "memberName": "Hunter Cantrell",
+      "historicalDistrict": "56A",
+      "historicalParty": "DFL",
+      "choice": "nay",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HC0010",
+      "bodySha256": "aae37f1e28c0037de69342dd5fb16470fcc79d7ca0ddb1aaa9b8fa791ecec8f7",
+      "bodyBytes": 87448,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "252",
+      "nativeId": "HC0002",
+      "eventKey": "252:HC2:2020-06-12:30:1",
+      "bill": "HC2",
+      "date": "2020-06-12",
+      "journalPage": "30",
+      "yeas": 61,
+      "nays": 73,
+      "publisherDescription": "H. C. R. No. 2 Daudt Motion to Adopt",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HC0002",
+      "bodySha256": "c07d2af43894cc14a20fc69a206d9ee02512a516b56c459ec2586c5d67ab3bff",
+      "bodyBytes": 87474,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "252",
+      "nativeId": "HC0002",
+      "eventKey": "252:HC2:2020-06-12:30:1",
+      "bill": "HC2",
+      "date": "2020-06-12",
+      "journalPage": "30",
+      "yeas": 61,
+      "nays": 73,
+      "publisherDescription": "H. C. R. No. 2 Daudt Motion to Adopt",
+      "publisherAmendment": "",
+      "lrlId": "15524",
+      "memberName": "Hunter Cantrell",
+      "historicalDistrict": "56A",
+      "historicalParty": "DFL",
+      "choice": "nay",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HC0002",
+      "bodySha256": "c07d2af43894cc14a20fc69a206d9ee02512a516b56c459ec2586c5d67ab3bff",
+      "bodyBytes": 87474,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "253",
+      "nativeId": "HR0001",
+      "eventKey": "253:HR1:2020-07-20:187:1",
+      "bill": "HR1",
+      "date": "2020-07-20",
+      "journalPage": "187",
+      "yeas": 82,
+      "nays": 40,
+      "publisherDescription": "MOTIONS AND RESOLUTIONS H. R. No. 1 Richardson Motion to Adopt",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "nay",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HR0001",
+      "bodySha256": "009af423be69e58823d11133f125c1ffcda211cea2454f00dc568721b69251c3",
+      "bodyBytes": 87329,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "253",
+      "nativeId": "HR0001",
+      "eventKey": "253:HR1:2020-07-20:187:1",
+      "bill": "HR1",
+      "date": "2020-07-20",
+      "journalPage": "187",
+      "yeas": 82,
+      "nays": 40,
+      "publisherDescription": "MOTIONS AND RESOLUTIONS H. R. No. 1 Richardson Motion to Adopt",
+      "publisherAmendment": "",
+      "lrlId": "15524",
+      "memberName": "Hunter Cantrell",
+      "historicalDistrict": "56A",
+      "historicalParty": "DFL",
+      "choice": "yea",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HR0001",
+      "bodySha256": "009af423be69e58823d11133f125c1ffcda211cea2454f00dc568721b69251c3",
+      "bodyBytes": 87329,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "254",
+      "nativeId": "HC0001",
+      "eventKey": "254:HC1:2020-08-12:15:1",
+      "bill": "HC1",
+      "date": "2020-08-12",
+      "journalPage": "15",
+      "yeas": 61,
+      "nays": 71,
+      "publisherDescription": "MOTIONS AND RESOLUTIONS H.R. No. 1 Neu Motion to Suspend the Rules",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=254&BillNumber=HC0001",
+      "bodySha256": "53b75ce7229d88972893a91655b8923910cb4bbf7e2cc65ae2c1cf23282c7abd",
+      "bodyBytes": 87500,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "254",
+      "nativeId": "HC0001",
+      "eventKey": "254:HC1:2020-08-12:15:1",
+      "bill": "HC1",
+      "date": "2020-08-12",
+      "journalPage": "15",
+      "yeas": 61,
+      "nays": 71,
+      "publisherDescription": "MOTIONS AND RESOLUTIONS H.R. No. 1 Neu Motion to Suspend the Rules",
+      "publisherAmendment": "",
+      "lrlId": "15524",
+      "memberName": "Hunter Cantrell",
+      "historicalDistrict": "56A",
+      "historicalParty": "DFL",
+      "choice": "nay",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=254&BillNumber=HC0001",
+      "bodySha256": "53b75ce7229d88972893a91655b8923910cb4bbf7e2cc65ae2c1cf23282c7abd",
+      "bodyBytes": 87500,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "255",
+      "nativeId": "HC0001",
+      "eventKey": "255:HC1:2020-09-11:no-journal:1",
+      "bill": "HC1",
+      "date": "2020-09-11",
+      "journalPage": null,
+      "yeas": 64,
+      "nays": 67,
+      "publisherDescription": "12:00 NOON FRIDAY Neu Motion to Suspend HCR1 SEPTEMBER 11, 2020",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "named_candidate_missing_locator",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=255&BillNumber=HC0001",
+      "bodySha256": "9eac07edc490d2b617c9e1dcccbdbef3d96a8bc872afe6a04867060cba29942a",
+      "bodyBytes": 87470,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "255",
+      "nativeId": "HC0001",
+      "eventKey": "255:HC1:2020-09-11:no-journal:1",
+      "bill": "HC1",
+      "date": "2020-09-11",
+      "journalPage": null,
+      "yeas": 64,
+      "nays": 67,
+      "publisherDescription": "12:00 NOON FRIDAY Neu Motion to Suspend HCR1 SEPTEMBER 11, 2020",
+      "publisherAmendment": "",
+      "lrlId": "15524",
+      "memberName": "Hunter Cantrell",
+      "historicalDistrict": "56A",
+      "historicalParty": "DFL",
+      "choice": "nay",
+      "status": "named_candidate_missing_locator",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=255&BillNumber=HC0001",
+      "bodySha256": "9eac07edc490d2b617c9e1dcccbdbef3d96a8bc872afe6a04867060cba29942a",
+      "bodyBytes": 87470,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "256",
+      "nativeId": "HC0001",
+      "eventKey": "256:HC1:2020-10-12:13:1",
+      "bill": "HC1",
+      "date": "2020-10-12",
+      "journalPage": "13",
+      "yeas": 64,
+      "nays": 69,
+      "publisherDescription": "MOTIONS AND RESOLUTIONS Motion to Suspend Rules HCR1 Neu Motion",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=256&BillNumber=HC0001",
+      "bodySha256": "3b90b95733e7578e8930b645d59442c07aa1d6f46dfe8fd492a2b4a8d3216c14",
+      "bodyBytes": 87506,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "256",
+      "nativeId": "HC0001",
+      "eventKey": "256:HC1:2020-10-12:13:1",
+      "bill": "HC1",
+      "date": "2020-10-12",
+      "journalPage": "13",
+      "yeas": 64,
+      "nays": 69,
+      "publisherDescription": "MOTIONS AND RESOLUTIONS Motion to Suspend Rules HCR1 Neu Motion",
+      "publisherAmendment": "",
+      "lrlId": "15524",
+      "memberName": "Hunter Cantrell",
+      "historicalDistrict": "56A",
+      "historicalParty": "DFL",
+      "choice": "nay",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=256&BillNumber=HC0001",
+      "bodySha256": "3b90b95733e7578e8930b645d59442c07aa1d6f46dfe8fd492a2b4a8d3216c14",
+      "bodyBytes": 87506,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "259",
+      "nativeId": "HC0001",
+      "eventKey": "259:HC1:2020-12-14:23:1",
+      "bill": "HC1",
+      "date": "2020-12-14",
+      "journalPage": "23",
+      "yeas": 62,
+      "nays": 63,
+      "publisherDescription": "MOTIONS AND RESOLUTIONS H. C. R. 1 Neu motion - Suspension of Rule",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=259&BillNumber=HC0001",
+      "bodySha256": "2dd740d0fcdbd91883460e27918547143011b997b4d3abffe8d2213424b806d5",
+      "bodyBytes": 87393,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "259",
+      "nativeId": "HC0001",
+      "eventKey": "259:HC1:2020-12-14:23:1",
+      "bill": "HC1",
+      "date": "2020-12-14",
+      "journalPage": "23",
+      "yeas": 62,
+      "nays": 63,
+      "publisherDescription": "MOTIONS AND RESOLUTIONS H. C. R. 1 Neu motion - Suspension of Rule",
+      "publisherAmendment": "",
+      "lrlId": "15524",
+      "memberName": "Hunter Cantrell",
+      "historicalDistrict": "56A",
+      "historicalParty": "DFL",
+      "choice": "nay",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=259&BillNumber=HC0001",
+      "bodySha256": "2dd740d0fcdbd91883460e27918547143011b997b4d3abffe8d2213424b806d5",
+      "bodyBytes": 87393,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "257",
+      "nativeId": "HR0001",
+      "eventKey": "257:HR1:2021-01-25:204:1",
+      "bill": "HR1",
+      "date": "2021-01-25",
+      "journalPage": "204",
+      "yeas": 64,
+      "nays": 68,
+      "publisherDescription": "H.R. NO. 1 MOTIONS AND RESOLUTIONS Oral Amendment",
+      "publisherAmendment": "Neu Brindley",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HR0001",
+      "bodySha256": "7ea49942bc6adf538f663682a05caa411fec116d1dbc2b1f5f85285845f32c15",
+      "bodyBytes": 93156,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    },
+    {
+      "session": "299",
+      "nativeId": "HC0001",
+      "eventKey": "299:HC1:2021-06-14:11:1",
+      "bill": "HC1",
+      "date": "2021-06-14",
+      "journalPage": "11",
+      "yeas": 64,
+      "nays": 68,
+      "publisherDescription": "H.C.R. NO. 1 MOTIONS AND RESOLUTIONS Daudt motion Suspension of Rules",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "located_named_candidate",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HC0001",
+      "bodySha256": "73bf6be2306a430544525ff6ebd2fd6083767a20dd446771435ebecdd19755ae",
+      "bodyBytes": 87493,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": []
+    }
+  ],
+  "holds": [],
+  "limitations": [
+    "All nine original session-summary digests match the frozen 2026-12-03 summary responses. Resolution detail pages are newly fingerprinted, not retained originals.",
+    "Native HC/HR identifiers are preserved even when publisher's motion heading says H.R. or H.C.R.; journal crosscheck required for exact resolution identity, question and disposition.",
+    "16 distinct candidate rows against the 3042 prior bill-source inventory; all require semantic verification. Two missing page locators, one panel with no named Munson choice; do not infer absence/abstention."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
