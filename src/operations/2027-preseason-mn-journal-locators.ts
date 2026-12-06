@@ -42,9 +42,12 @@ function readNames(blocks:Block[],from:number,n:number){
  for(let i=from;i<from+n;i++){const b=blocks[i];if(!b||!namePattern.test(b.s))return null;out.push(b.s);}
  return new Set(out.map(x=>x.toLowerCase())).size===n?out:null;
 }
-export function crossmatchJournalPassages(html:string,target:JournalTarget,holds:readonly LocatorHold[]){
+function validateScope(target:JournalTarget,holds:readonly LocatorHold[]){
  if(!journalTargets.some(x=>x.date===target.date&&x.day===target.day&&x.url===target.url)||holds.some(h=>h.date!==target.date||h.lrlId!=='15496'||!h.eventKey.includes(':no-journal:')||!/^([HS]F)\d+$/.test(h.bill)||!['yea','nay'].includes(h.choice)||!/^[a-f0-9]{64}$/.test(h.motionSha256)))throw Error('JOURNAL_TARGET_SCOPE');
  if(new Set(holds.map(h=>h.eventKey)).size!==holds.length)throw Error('JOURNAL_TARGET_DUPLICATE');
+}
+export function crossmatchJournalPassages(html:string,target:JournalTarget,holds:readonly LocatorHold[]){
+ validateScope(target,holds);
  const dateLabel=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(target.date));
  const headerPrefix='Journal of the House - '+target.day+' Day - '+dateLabel+' - Top of Page ';
  const blocks:Block[]=[];let page=0,headers=0;
@@ -57,12 +60,48 @@ export function crossmatchJournalPassages(html:string,target:JournalTarget,holds
   if(page)blocks.push({s,page});
  }
  if(!headers)throw Error('JOURNAL_PAGE_IDENTITY');
+ return crossmatchBlocks(blocks,headers,target,holds,target.url);
+}
+// Exact publisher PDF alternatives for three oversized HTMLs and one
+// HTML identity hold. Retain the distinct URL/body fingerprint and verify
+// all printed pages before matching a named roll. No increase in byte caps.
+const pdfAlternates:Readonly<Record<string,{first:number;pages:number;url:string}>>=Object.freeze({
+ '2018-05-15':{first:10517,pages:198,url:host+'2017-18/J0515097.pdf'},
+ '2018-05-19':{first:10821,pages:716,url:host+'2017-18/J0519101.pdf'},
+ '2018-05-20':{first:11537,pages:304,url:host+'2017-18/J0520102.pdf'},
+ '2021-06-26':{first:513,pages:42,url:host+'2021-22/J0626012.pdf'}
+});
+export function journalPdfAlternate(target:JournalTarget){return pdfAlternates[target.date]?.url;}
+export function crossmatchJournalPdfPassages(layout:string,target:JournalTarget,holds:readonly LocatorHold[]){
+ validateScope(target,holds);
+ const alternate=pdfAlternates[target.date];
+ if(!alternate||!layout.length||layout.length>4000000)throw Error('JOURNAL_PDF_SCOPE');
+ const pages=layout.replace(/\r\n/g,'\n').split('\f');while(pages.length&&!pages.at(-1)!.trim())pages.pop();
+ if(pages.length!==alternate.pages)throw Error('JOURNAL_PDF_PAGE_COUNT');
+ const dateLabel=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(target.date));
+ const blocks:Block[]=[];
+ for(let i=0;i<pages.length;i++){
+  const n=alternate.first+i,lines=pages[i].split('\n');
+  const expected=i%2===0?target.day+' DAY] '+dateLabel+' '+n:n+' '+(target.date==='2021-06-26'?'SPECIAL SESSION':'JOURNAL OF THE HOUSE')+' ['+target.day+' DAY';
+  const hdr=lines.findIndex(x=>fold(x).toUpperCase()===expected.toUpperCase());
+  if(hdr<0||lines.slice(0,hdr).some(x=>x.trim()))throw Error('JOURNAL_PDF_PAGE_IDENTITY');
+  for(const paragraph of lines.slice(hdr+1).join('\n').split(/\n\s*\n/)){
+   const rows=paragraph.split('\n').filter(x=>x.trim()).map(x=>x.trim().split(/ {2,}|\t+/).map(fold).filter(Boolean));
+   if(!rows.length)continue;
+   const cells=rows.flat();
+   if(cells.every(s=>namePattern.test(s)))for(const s of cells)blocks.push({s,page:n});
+   else blocks.push({s:fold(paragraph),page:n});
+  }
+ }
+ return crossmatchBlocks(blocks,pages.length,target,holds,alternate.url);
+}
+function crossmatchBlocks(blocks:Block[],headers:number,target:JournalTarget,holds:readonly LocatorHold[],sourceUrl:string){
  const stages={count:0,title:0,reading:0,affirmative:0,yesList:0,noList:0,disjoint:0,named:0,outcome:0};
  const candidates:Array<{bill:string;yeas:number;nays:number;choice:'yea'|'nay';question:string;outcome:string;firstPrintedPage:number;lastPrintedPage:number;journalContextSha256:string;namedListSha256:string;questionTextSha256:string}>=[];
  for(let i=2;i<blocks.length;i++){
   const match=countPattern.exec(blocks[i].s);if(!match)continue;stages.count++;
   const title=/^([HS])\.\s*F\.\s*No\.\s*(\d{1,5}),\s*A bill for an act\b/i.exec(blocks[i-2].s);
-  const read=/^The bill was (?:read for the third time(?:, as amended by (the Senate|Conference),)? and )?placed upon its (final passage|repassage)\.$/i.exec(blocks[i-1].s);
+  const read=/^The bill was (?:read for the third time(?:, as amended(?: by (the Senate|Conference))?,)? and )?placed upon its (final passage|repassage)\.$/i.exec(blocks[i-1].s);
   if(!title)continue;stages.title++;
   if(!read||((match[1].toLowerCase()==='repassage')!==(read[2].toLowerCase()==='repassage')))continue;stages.reading++;
   const yeas=Number(match[2]),nays=Number(match[3]);if(yeas+nays<1||yeas+nays>134||!affirmative.test(blocks[i+1]?.s??''))continue;stages.affirmative++;
@@ -88,21 +127,31 @@ export function crossmatchJournalPassages(html:string,target:JournalTarget,holds
   const same=holds.filter(x=>x.bill===h.bill&&x.yeas===h.yeas&&x.nays===h.nays);
   const matching=candidates.filter(c=>c.bill===h.bill&&c.yeas===h.yeas&&c.nays===h.nays);
   if(same.length!==1||matching.length!==1||matching[0].choice!==h.choice)return [];
-  return [{eventKey:h.eventKey,lrlId:h.lrlId,date:h.date,detailMotionSha256:h.motionSha256,journalUrl:target.url,...matching[0],reviewRequired:true,originalRetained:false,servingEligible:false}];
+  return [{eventKey:h.eventKey,lrlId:h.lrlId,date:h.date,detailMotionSha256:h.motionSha256,journalUrl:sourceUrl,...matching[0],reviewRequired:true,originalRetained:false,servingEligible:false}];
  });
  return {pageHeaders:headers,stages,passageCandidates:candidates.length,matches,remaining:holds.filter(h=>!matches.some(m=>m.eventKey===h.eventKey)).map(h=>h.eventKey),rawBodyRetained:false,newVotesInserted:0};
 }
-export async function fetchJournal(target:JournalTarget,budget:PreseasonBudget){
+async function fetchJournalBody(target:JournalTarget,budget:PreseasonBudget,format:'html'|'pdf'){
  if(!journalTargets.some(x=>x.date===target.date&&x.day===target.day&&x.url===target.url))throw Error('JOURNAL_TARGET_SCOPE');
  if(budget.requests>=PRESEASON_LIMITS.sources||budget.bytes>=PRESEASON_LIMITS.maxBytes||Date.now()-budget.started>=PRESEASON_LIMITS.runMs)throw Error('JOURNAL_BUDGET');
- const url=new URL(target.url);await assertPublicHost(url);budget.requests++;
- const response=await fetch(url,{redirect:'error',credentials:'omit',cache:'no-store',headers:{accept:'text/html','user-agent':'VotePredict/2.0 bounded historical journal crossmatch'},signal:AbortSignal.timeout(Math.max(1,Math.min(PRESEASON_LIMITS.timeoutMs,PRESEASON_LIMITS.runMs-(Date.now()-budget.started))))});
+ const sourceUrl=format==='html'?target.url:journalPdfAlternate(target);
+ if(!sourceUrl)throw Error('JOURNAL_PDF_SCOPE');
+ const url=new URL(sourceUrl);await assertPublicHost(url);budget.requests++;
+ const mime=format==='html'?'text/html':'application/pdf';
+ const response=await fetch(url,{redirect:'error',credentials:'omit',cache:'no-store',headers:{accept:mime,'user-agent':'VotePredict/2.0 bounded historical journal crossmatch'},signal:AbortSignal.timeout(Math.max(1,Math.min(PRESEASON_LIMITS.timeoutMs,PRESEASON_LIMITS.runMs-(Date.now()-budget.started))))});
  const ct=response.headers.get('content-type')??'';
- if(response.status!==200||response.url!==target.url||ct.split(';')[0].trim().toLowerCase()!=='text/html'||!response.body){await response.body?.cancel();throw Error('JOURNAL_HTTP_MIME_URL');}
+ if(response.status!==200||response.url!==sourceUrl||ct.split(';')[0].trim().toLowerCase()!==mime||!response.body){await response.body?.cancel();throw Error('JOURNAL_HTTP_MIME_URL');}
  const limit=Math.min(PRESEASON_LIMITS.maxPageBytes,PRESEASON_LIMITS.maxBytes-budget.bytes);
  if(Number(response.headers.get('content-length')??0)>limit){await response.body.cancel();throw Error('JOURNAL_SIZE');}
  const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0;
  try{for(;;){const p=await reader.read();if(p.done)break;size+=p.value.byteLength;budget.bytes+=p.value.byteLength;if(size>limit){await reader.cancel();throw Error('JOURNAL_SIZE');}chunks.push(p.value);}}finally{reader.releaseLock();}
- const raw=Buffer.concat(chunks);if(raw.length<300)throw Error('JOURNAL_BODY');
- return {html:decodeJournalHtml(raw,ct),bodySha256:sha(raw),bodyBytes:raw.length};
+ const raw=Buffer.concat(chunks);if(raw.length<300||(format==='pdf'&&raw.subarray(0,5).toString('ascii')!=='%PDF-'))throw Error('JOURNAL_BODY');
+ return {raw,ct,sourceUrl,bodySha256:sha(raw),bodyBytes:raw.length};
+}
+export async function fetchJournal(target:JournalTarget,budget:PreseasonBudget){
+ const {raw,ct,...metadata}=await fetchJournalBody(target,budget,'html');
+ return {html:decodeJournalHtml(raw,ct),...metadata};
+}
+export async function fetchJournalPdf(target:JournalTarget,budget:PreseasonBudget){
+ return fetchJournalBody(target,budget,'pdf');
 }
