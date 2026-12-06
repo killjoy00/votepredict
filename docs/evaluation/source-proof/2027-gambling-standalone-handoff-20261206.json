@@ -162,8 +162,8 @@
       },
       "returning": {
         "n": 150,
-        "proposal_specific_evidence": 42,
-        "package_context_only": 53,
+        "proposal_specific_evidence": 47,
+        "package_context_only": 48,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 55,
         "withSportsSharedReference": 76,
@@ -559,7 +559,7 @@
       "existingOriginalSha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
       "existingOriginalBytes": 28283947,
       "disposition": "hold_named_choice_reconciliation_and_original_body",
-      "details": "May 19 2024 SF2219 Senate passage as amended 36–25 (journal p.18001 in official bill status); tabling motion 24–36 failed, procedural only. Official third engrossment establishes HHR/unauthorized racing expansion scope; named roll journal inaccessible; 37 projected stored V11 leads remain held. Do not promote aggregate counts to individual positions or duplicate original acquisition. Official bill status/aggregate question checks did not recover the named list; retry of large publisher journal and index link failed. Keep all 37 members held. The official Senate bill log records the 10:48 tabling motion 24–36 failed and 10:52 passage 36–25 passed. LegiScan erroneously describes 24–36 failed as the passage vote as well; its named list cannot establish the true passage choices. Keep the 37 named leads on hold. Fourth pass: alternate official journal index/link and mnsenate.gov journal mirror did not yield a readable named roll; existing fingerprint/hold unchanged, no reacquisition initiated.",
+      "details": "May 19 2024 SF2219 Senate passage as amended 36–25 (journal p.18001 in official bill status); tabling motion 24–36 failed, procedural only. Official third engrossment establishes HHR/unauthorized racing expansion scope; named roll journal inaccessible; 37 projected stored V11 leads remain held. Do not promote aggregate counts to individual positions or duplicate original acquisition. Official bill status/aggregate question checks did not recover the named list; retry of large publisher journal and index link failed. Keep all 37 members held. The official Senate bill log records the 10:48 tabling motion 24–36 failed and 10:52 passage 36–25 passed. LegiScan erroneously describes 24–36 failed as the passage vote as well; its named list cannot establish the true passage choices. Keep the 37 named leads on hold. Fourth pass: alternate official journal index/link and mnsenate.gov journal mirror did not yield a readable named roll; existing fingerprint/hold unchanged, no reacquisition initiated. Fifth pass: direct mnsenate.gov mirror and exact printed-page index searches unavailable; request operator extract named final and tabling rolls from already fingerprinted 28 MB original rather than duplicate acquisition.",
       "version": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/",
       "statusUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/",
       "sources": [
@@ -671,8 +671,8 @@
     {
       "id": "SF229-2015-package",
       "family": "lottery",
-      "disposition": "house_package_publisher_review_complete_senate_named_roll_and_receipt_pending",
-      "details": "House passage May 14 2015 122–6; third engrossment and official journal amendment proceedings/final named roll visually reviewed, official electronic roll agrees. 21 projected returning members exact historical identity matched; all yea, package only, no constituent policy inference. Smith amendment failed without named roll. Senate named roll not recovered; exact-original retention and alias preflight pending.",
+      "disposition": "publisher_named_roll_reconciled_original_receipt_pending",
+      "details": "House passage May 14 2015 122–6; third engrossment and official journal amendment proceedings/final named roll visually reviewed, official electronic roll agrees. 21 projected returning members exact historical identity matched; all yea, package only, no constituent policy inference. Smith amendment failed without named roll. Senate named roll not recovered; exact-original retention and alias preflight pending. Both chamber named passage rolls and both substantive Senate amendments plus distinct tabling motion reviewed and historical identity joined. Senate passage 56–8, Clausen amendment 26–36, Pappas amendment 20–44, Nelson table 8–55. Package and procedure separate. Original receipt/alias preflight pending.",
       "sources": [
         {
           "url": "https://www.house.mn.gov/cco/journals/2015-16/J0514061.pdf#page=8",
@@ -693,6 +693,10 @@
         {
           "url": "https://www.house.mn.gov/hinfo/leginfo/14mem_elect.pdf",
           "locator": "2015 House member roster, pp. 1–2, page images reviewed."
+        },
+        {
+          "url": "https://www.mnsenate.gov/journals/2015-2016/20150507056.pdf",
+          "locator": "Printed pp.3401–3404 / PDF pp.7–10; images reviewed."
         }
       ]
     },
@@ -763,8 +767,8 @@
     {
       "id": "SF634-2015-senate-and-original",
       "family": "charitable",
-      "disposition": "house_publisher_review_complete_senate_named_roll_and_receipt_pending",
-      "details": "House 130–0 roll mapped to 23 projected returning members. Senate May 7 passage aggregate 58–0; official named roll not recovered. Do not infer Senate individual choices. Exact original retention/alias receipt preflight pending.",
+      "disposition": "publisher_named_roll_reconciled_original_receipt_pending",
+      "details": "House 130–0 roll mapped to 23 projected returning members. Senate May 7 passage aggregate 58–0; official named roll not recovered. Do not infer Senate individual choices. Exact original retention/alias receipt preflight pending. Both chamber named rolls reviewed: Senate passage 58–0 after adopted Scalze amendment (no separate named roll), House 130–0. Identity joins complete within pinned roster. Original receipt/alias preflight pending.",
       "sources": [
         {
           "url": "https://www.house.mn.gov/cco/journals/2015-16/J0514061.pdf#page=25",
@@ -785,6 +789,10 @@
         {
           "url": "https://www.house.mn.gov/hinfo/leginfo/14mem_elect.pdf",
           "locator": "2015 House member roster, pp. 1–2, page images reviewed."
+        },
+        {
+          "url": "https://www.mnsenate.gov/journals/2015-2016/20150507056.pdf",
+          "locator": "Printed pp.3401–3404 / PDF pp.7–10; images reviewed."
         }
       ]
     }
@@ -4329,6 +4337,13 @@
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
             }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            }
           ]
         },
         "electronic_pulltabs": {
@@ -4353,7 +4368,19 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ]
         },
         "tax_revenue_regulation": {
           "status": "package_context_only",
@@ -4362,6 +4389,11 @@
               "type": "reconciled_roll",
               "ref": "V16",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown"
@@ -4381,6 +4413,23 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Clausen-amendment",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ]
@@ -10119,9 +10168,21 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "electronic_pulltabs": {
           "status": "proposal_specific_evidence",
@@ -10157,10 +10218,22 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ]
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
@@ -10181,6 +10254,11 @@
               "type": "sponsorship",
               "ref": "A35",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -10195,7 +10273,14 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -10212,6 +10297,23 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Clausen-amendment",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ]
@@ -10366,9 +10468,21 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "electronic_pulltabs": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -10392,10 +10506,22 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ]
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
@@ -10406,9 +10532,21 @@
               "type": "sponsorship",
               "ref": "A38",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "proposal_specific_evidence",
@@ -10432,6 +10570,23 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Clausen-amendment",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ]
@@ -11740,6 +11895,18 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -11775,10 +11942,22 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ]
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
@@ -11789,6 +11968,11 @@
               "type": "sponsorship",
               "ref": "A05",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -11803,7 +11987,14 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -11827,6 +12018,23 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Clausen-amendment",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ]
@@ -13427,6 +13635,18 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "nay"
             }
           ]
         },
@@ -13452,18 +13672,42 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "yea"
+            }
+          ]
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
               "ref": "V16",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -13481,6 +13725,23 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Clausen-amendment",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "yea"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "nay"
             }
           ]
         }
@@ -16959,6 +17220,11 @@
               "type": "sponsorship",
               "ref": "A42",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown",
@@ -16992,7 +17258,19 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ]
         },
         "tax_revenue_regulation": {
           "status": "proposal_specific_evidence",
@@ -17007,6 +17285,11 @@
             {
               "type": "reconciled_roll",
               "ref": "V16",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ],
@@ -17034,6 +17317,18 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ]
@@ -17499,6 +17794,11 @@
               "type": "sponsorship",
               "ref": "A42",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown",
@@ -17506,6 +17806,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
               "choice": "yea"
             }
           ]
@@ -17542,7 +17847,19 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "yea"
+            }
+          ]
         },
         "tax_revenue_regulation": {
           "status": "proposal_specific_evidence",
@@ -17551,12 +17868,22 @@
               "type": "sponsorship",
               "ref": "A42",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
             }
           ],
           "package": [
             {
               "type": "reconciled_roll",
               "ref": "V16",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ],
@@ -17628,6 +17955,23 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Clausen-amendment",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "yea"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ]
@@ -19286,9 +19630,21 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "electronic_pulltabs": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -19312,14 +19668,31 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ]
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
               "ref": "V16",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ],
@@ -19330,7 +19703,14 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -19347,6 +19727,23 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Clausen-amendment",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-Pappas-amendment",
+              "choice": "nay"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
             }
           ]
@@ -19504,9 +19901,82 @@
       "fullCIExecuted": false,
       "originalRetentionVerified": false,
       "productionAdmission": false
+    },
+    "fifthPass": {
+      "newQuestions": 5,
+      "publishedNamedChoices": 311,
+      "projectedChoices": 36,
+      "projectedByQuestion": [
+        {
+          "id": "standalone-2015-SF634-senate-passage",
+          "count": 6
+        },
+        {
+          "id": "standalone-2015-SF229-senate-passage",
+          "count": 8
+        },
+        {
+          "id": "standalone-2015-SF229-Clausen-amendment",
+          "count": 7
+        },
+        {
+          "id": "standalone-2015-SF229-Nelson-table",
+          "count": 7
+        },
+        {
+          "id": "standalone-2015-SF229-Pappas-amendment",
+          "count": 8
+        }
+      ],
+      "uniqueMembers": 8,
+      "coverageDeltaReturning": {
+        "tribal_exclusivity": {
+          "direct": 0,
+          "package": 0
+        },
+        "racing": {
+          "direct": 0,
+          "package": 0
+        },
+        "charitable": {
+          "direct": 0,
+          "package": 0
+        },
+        "electronic_pulltabs": {
+          "direct": 0,
+          "package": 0
+        },
+        "casino_expansion": {
+          "direct": 0,
+          "package": 0
+        },
+        "online_emerging": {
+          "direct": 0,
+          "package": 0
+        },
+        "tax_revenue_regulation": {
+          "direct": 5,
+          "package": -5
+        },
+        "safeguards": {
+          "direct": 0,
+          "package": 0
+        },
+        "general_expansion": {
+          "direct": 0,
+          "package": 0
+        },
+        "lottery": {
+          "direct": 0,
+          "package": 0
+        }
+      },
+      "allCurrentPositionsUnknown": true,
+      "originalRetentionVerified": false,
+      "fullCIExecuted": false
     }
   },
-  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference.",
+  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records.",
   "newQuestionEvidence": [
     {
       "id": "standalone-2026-SF4515-passage",
@@ -22894,6 +23364,1292 @@
         "Peppin",
         "Smith"
       ]
+    },
+    {
+      "id": "standalone-2015-SF634-senate-passage",
+      "session": "2015-2016",
+      "chamber": "senate",
+      "bill": "SF634",
+      "date": "2015-05-07",
+      "version": "Second engrossment, May 7 2015, after adopted Scalze raffle amendment",
+      "exactQuestion": "Passage of the bill as amended",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "passed",
+      "scope": "Whole lawful gambling regulatory bill, including annual raffle combined ticket amendment; no separate clause stance.",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "packageTopics": [],
+      "classification": "exact_bill_passage",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2015-2016/20150507056.pdf",
+          "locator": "Printed p.3401 / PDF p.7; adopted Scalze amendment and named final roll, image reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/634/versions/2/",
+          "locator": "Official bill version referenced by previous House review; floor amendments preserved separately in journal."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/634/?body=Senate",
+          "locator": "Official May 7 action history and passage tally."
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+          "locator": "2015–16 full-name/chamber/district service list, exact historical names."
+        }
+      ],
+      "tally": {
+        "yea": 58,
+        "nay": 0
+      },
+      "namedYeaList": [
+        "Anderson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Dahle",
+        "Dahms",
+        "Dibble",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hawj",
+        "Hayden",
+        "Hoffman",
+        "Housley",
+        "Ingebrigtsen",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Koenen",
+        "Latz",
+        "Limmer",
+        "Lourey",
+        "Marty",
+        "Metzen",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pappas",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Reinert",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Senjem",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Weber",
+        "Wiger",
+        "Wiklund"
+      ],
+      "namedNayList": [],
+      "choices": [
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:66",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Anderson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Dahle",
+        "Dahms",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hayden",
+        "Ingebrigtsen",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Koenen",
+        "Limmer",
+        "Lourey",
+        "Metzen",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pappas",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Reinert",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Senjem",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Weber",
+        "Wiger",
+        "Wiklund"
+      ],
+      "sourceReview": "Official Senate journal page images and extracted text independently compared; exact tally enumerated. Source retention and alias/receipt preflight pending; no production admission.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2015-SF229-senate-passage",
+      "session": "2015-2016",
+      "chamber": "senate",
+      "bill": "SF229",
+      "date": "2015-05-07",
+      "version": "Third engrossment Feb 26 2015; both floor amendments failed May 7",
+      "exactQuestion": "Passage of the bill",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "passed",
+      "scope": "Combined lawful gambling and lottery restrictions. Package only, no individual clause or iCasino stance. Nonvoters excused; no inferred choices.",
+      "topics": [],
+      "packageTopics": [
+        "charitable",
+        "lottery",
+        "tax_revenue_regulation",
+        "online_emerging"
+      ],
+      "classification": "package",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2015-2016/20150507056.pdf",
+          "locator": "Printed p.3404 / PDF p.10, exact final roll and excusal; image reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/229/versions/3/",
+          "locator": "Official bill version referenced by previous House review; floor amendments preserved separately in journal."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/229/?body=senate",
+          "locator": "Official May 7 action history and passage tally."
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+          "locator": "2015–16 full-name/chamber/district service list, exact historical names."
+        }
+      ],
+      "tally": {
+        "yea": 56,
+        "nay": 8
+      },
+      "namedYeaList": [
+        "Anderson",
+        "Bakk",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Champion",
+        "Clausen",
+        "Cohen",
+        "Dahle",
+        "Dahms",
+        "Dibble",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hawj",
+        "Hayden",
+        "Hoffman",
+        "Housley",
+        "Ingebrigtsen",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Koenen",
+        "Limmer",
+        "Lourey",
+        "Marty",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Reinert",
+        "Rest",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Senjem",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Torres Ray",
+        "Weber",
+        "Westrom",
+        "Wiklund"
+      ],
+      "namedNayList": [
+        "Bonoff",
+        "Fischbach",
+        "Latz",
+        "Metzen",
+        "Pappas",
+        "Rosen",
+        "Tomassoni",
+        "Wiger"
+      ],
+      "choices": [
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "printedName": "Champion",
+          "seatAtAction": "senate:59",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_passage_only_no_constituent_position",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_passage_only_no_constituent_position",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_passage_only_no_constituent_position",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_passage_only_no_constituent_position",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_passage_only_no_constituent_position",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "package_passage_only_no_constituent_position",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:66",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_passage_only_no_constituent_position",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "senate:12",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_passage_only_no_constituent_position",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Anderson",
+        "Bakk",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Cohen",
+        "Dahle",
+        "Dahms",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hayden",
+        "Ingebrigtsen",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Koenen",
+        "Limmer",
+        "Lourey",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Reinert",
+        "Rest",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Senjem",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Torres Ray",
+        "Weber",
+        "Wiklund",
+        "Bonoff",
+        "Fischbach",
+        "Metzen",
+        "Pappas",
+        "Rosen",
+        "Tomassoni",
+        "Wiger"
+      ],
+      "sourceReview": "Official Senate journal page images and extracted text independently compared; exact tally enumerated. Source retention and alias/receipt preflight pending; no production admission.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2015-SF229-Clausen-amendment",
+      "session": "2015-2016",
+      "chamber": "senate",
+      "bill": "SF229",
+      "date": "2015-05-07",
+      "version": "Third engrossment; Clausen floor amendment on May 7, page 13 lines 27/34",
+      "exactQuestion": "Adoption of the Clausen amendment",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "failed",
+      "scope": "Reimburse businesses' reasonable expenses to remove or replace lottery-ticket equipment at or adjacent to retail petroleum dispensers; reimbursement for pre-enactment expenses also covered. Amendment failed. No inference on overall lottery sales or gambling expansion.",
+      "topics": [
+        "lottery"
+      ],
+      "packageTopics": [],
+      "classification": "exact_amendment",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2015-2016/20150507056.pdf",
+          "locator": "Printed pp.3401–3402 / PDF pp.7–8; motion, exact text and named roll, images reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/229/versions/3/",
+          "locator": "Official bill version referenced by previous House review; floor amendments preserved separately in journal."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/229/?body=senate",
+          "locator": "Official May 7 action history and passage tally."
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+          "locator": "2015–16 full-name/chamber/district service list, exact historical names."
+        }
+      ],
+      "tally": {
+        "yea": 26,
+        "nay": 36
+      },
+      "namedYeaList": [
+        "Bonoff",
+        "Clausen",
+        "Dahms",
+        "Eaton",
+        "Fischbach",
+        "Gazelka",
+        "Hawj",
+        "Ingebrigtsen",
+        "Kiffmeyer",
+        "Latz",
+        "Limmer",
+        "Metzen",
+        "Nelson",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pappas",
+        "Pederson, J.",
+        "Pratt",
+        "Rosen",
+        "Senjem",
+        "Sieben",
+        "Sparks",
+        "Weber",
+        "Westrom",
+        "Wiger"
+      ],
+      "namedNayList": [
+        "Anderson",
+        "Bakk",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Cohen",
+        "Dahle",
+        "Dibble",
+        "Dziedzic",
+        "Eken",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hayden",
+        "Hoffman",
+        "Housley",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Koenen",
+        "Lourey",
+        "Marty",
+        "Newman",
+        "Petersen, B.",
+        "Reinert",
+        "Rest",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Skoe",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Wiklund"
+      ],
+      "choices": [
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:66",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "senate:12",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Bonoff",
+        "Clausen",
+        "Dahms",
+        "Eaton",
+        "Fischbach",
+        "Gazelka",
+        "Ingebrigtsen",
+        "Kiffmeyer",
+        "Limmer",
+        "Metzen",
+        "Nelson",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pappas",
+        "Pederson, J.",
+        "Pratt",
+        "Rosen",
+        "Senjem",
+        "Sieben",
+        "Sparks",
+        "Weber",
+        "Wiger",
+        "Anderson",
+        "Bakk",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Cohen",
+        "Dahle",
+        "Dziedzic",
+        "Eken",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hayden",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Koenen",
+        "Lourey",
+        "Newman",
+        "Petersen, B.",
+        "Reinert",
+        "Rest",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Skoe",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Wiklund"
+      ],
+      "sourceReview": "Official Senate journal page images and extracted text independently compared; exact tally enumerated. Source retention and alias/receipt preflight pending; no production admission.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2015-SF229-Nelson-table",
+      "session": "2015-2016",
+      "chamber": "senate",
+      "bill": "SF229",
+      "date": "2015-05-07",
+      "version": "Third engrossment; Nelson tabling motion while Pappas amendment pending",
+      "exactQuestion": "Adoption of Nelson motion to lay SF229 on the table",
+      "evidenceType": "procedural_roll",
+      "outcome": "failed",
+      "scope": "Tabling motion failed; procedure only. No direction inferred from this roll.",
+      "topics": [],
+      "packageTopics": [],
+      "classification": "procedure",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2015-2016/20150507056.pdf",
+          "locator": "Printed p.3403 / PDF p.9; motion and roll, image reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/229/versions/3/",
+          "locator": "Official bill version referenced by previous House review; floor amendments preserved separately in journal."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/229/?body=senate",
+          "locator": "Official May 7 action history and passage tally."
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+          "locator": "2015–16 full-name/chamber/district service list, exact historical names."
+        }
+      ],
+      "tally": {
+        "yea": 8,
+        "nay": 55
+      },
+      "namedYeaList": [
+        "Bonoff",
+        "Fischbach",
+        "Latz",
+        "Nelson",
+        "Pappas",
+        "Rosen",
+        "Weber",
+        "Wiger"
+      ],
+      "namedNayList": [
+        "Anderson",
+        "Bakk",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Cohen",
+        "Dahle",
+        "Dahms",
+        "Dibble",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hawj",
+        "Hayden",
+        "Hoffman",
+        "Housley",
+        "Ingebrigtsen",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Koenen",
+        "Limmer",
+        "Lourey",
+        "Marty",
+        "Metzen",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Reinert",
+        "Rest",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Senjem",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Westrom",
+        "Wiklund"
+      ],
+      "choices": [
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "procedure_only_no_policy_inference",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "procedure_only_no_policy_inference",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "procedure_only_no_policy_inference",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "procedure_only_no_policy_inference",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "procedure_only_no_policy_inference",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:66",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "procedure_only_no_policy_inference",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "senate:12",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "procedure_only_no_policy_inference",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Bonoff",
+        "Fischbach",
+        "Nelson",
+        "Pappas",
+        "Rosen",
+        "Weber",
+        "Wiger",
+        "Anderson",
+        "Bakk",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Cohen",
+        "Dahle",
+        "Dahms",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hayden",
+        "Ingebrigtsen",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Koenen",
+        "Limmer",
+        "Lourey",
+        "Metzen",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Reinert",
+        "Rest",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Senjem",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Wiklund"
+      ],
+      "sourceReview": "Official Senate journal page images and extracted text independently compared; exact tally enumerated. Source retention and alias/receipt preflight pending; no production admission.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2015-SF229-Pappas-amendment",
+      "session": "2015-2016",
+      "chamber": "senate",
+      "bill": "SF229",
+      "date": "2015-05-07",
+      "version": "Third engrossment; Pappas floor amendment replacing sections 25–26",
+      "exactQuestion": "Adoption of the Pappas amendment",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "failed",
+      "scope": "Combined State Lottery game restrictions and delayed suspension until Aug 1 2018 of pump/ATM and online instant-win tickets; retains exceptions. Amendment failed. Lottery-specific whole amendment choice; do not infer separate position on online casino authorization or sports policy.",
+      "topics": [
+        "lottery"
+      ],
+      "packageTopics": [
+        "online_emerging"
+      ],
+      "classification": "exact_amendment",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2015-2016/20150507056.pdf",
+          "locator": "Printed pp.3402–3404 / PDF pp.8–10; amendment text and full named roll, images reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/229/versions/3/",
+          "locator": "Official bill version referenced by previous House review; floor amendments preserved separately in journal."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/229/?body=senate",
+          "locator": "Official May 7 action history and passage tally."
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+          "locator": "2015–16 full-name/chamber/district service list, exact historical names."
+        }
+      ],
+      "tally": {
+        "yea": 20,
+        "nay": 44
+      },
+      "namedYeaList": [
+        "Bonoff",
+        "Carlson",
+        "Clausen",
+        "Dibble",
+        "Eaton",
+        "Fischbach",
+        "Kent",
+        "Latz",
+        "Lourey",
+        "Metzen",
+        "Nelson",
+        "Pappas",
+        "Reinert",
+        "Rosen",
+        "Sieben",
+        "Sparks",
+        "Tomassoni",
+        "Torres Ray",
+        "Weber",
+        "Wiger"
+      ],
+      "namedNayList": [
+        "Anderson",
+        "Bakk",
+        "Brown",
+        "Chamberlain",
+        "Champion",
+        "Cohen",
+        "Dahle",
+        "Dahms",
+        "Dziedzic",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hawj",
+        "Hayden",
+        "Hoffman",
+        "Housley",
+        "Ingebrigtsen",
+        "Jensen",
+        "Johnson",
+        "Kiffmeyer",
+        "Koenen",
+        "Limmer",
+        "Marty",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Rest",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Senjem",
+        "Skoe",
+        "Stumpf",
+        "Thompson",
+        "Westrom",
+        "Wiklund"
+      ],
+      "choices": [
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "printedName": "Champion",
+          "seatAtAction": "senate:59",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:66",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "senate:12",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_question_only",
+          "identityBasis": "Full-name historical Senate identity and district from LRL 89th-session member list; joined to existing stable LRL ID, not current district. Unprinted choice not inferred."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Bonoff",
+        "Carlson",
+        "Clausen",
+        "Eaton",
+        "Fischbach",
+        "Kent",
+        "Lourey",
+        "Metzen",
+        "Nelson",
+        "Pappas",
+        "Reinert",
+        "Rosen",
+        "Sieben",
+        "Sparks",
+        "Tomassoni",
+        "Torres Ray",
+        "Weber",
+        "Wiger",
+        "Anderson",
+        "Bakk",
+        "Brown",
+        "Chamberlain",
+        "Cohen",
+        "Dahle",
+        "Dahms",
+        "Dziedzic",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Hayden",
+        "Ingebrigtsen",
+        "Jensen",
+        "Johnson",
+        "Kiffmeyer",
+        "Koenen",
+        "Limmer",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Rest",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Senjem",
+        "Skoe",
+        "Stumpf",
+        "Thompson",
+        "Wiklund"
+      ],
+      "sourceReview": "Official Senate journal page images and extracted text independently compared; exact tally enumerated. Source retention and alias/receipt preflight pending; no production admission.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
     }
   ],
   "crossAgentReuse": {
@@ -22977,6 +24733,13 @@
           "SB109 roll 429",
           "HB5009 roll 145"
         ]
+      },
+      "latestFollowup": {
+        "source": "https://github.com/killjoy00/votepredict/issues/1696#issuecomment-7466758077",
+        "additionalSource": "https://github.com/killjoy00/votepredict/issues/1696#issuecomment-7465958776",
+        "lrlId": "15701",
+        "disposition": "Reuse Olson owner closeout references for SB1077 (raffle eligibility), HB5546 (horse racing), SB109 (casino ATM cash benefits) and HB5009 roll 145 procedural appeal; do not duplicate or count as admitted standalone direct evidence before owner receipt verification.",
+        "archiveQueue": "https://github.com/killjoy00/votepredict/blob/olson-source-verification-1697-20261206/docs/evaluation/source-proof/2027-olson-profile-integration-index-20261206.json"
       }
     }
   }
