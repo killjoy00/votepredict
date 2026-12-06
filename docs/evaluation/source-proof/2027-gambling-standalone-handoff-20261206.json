@@ -43,9 +43,9 @@
       "returning": {
         "n": 150,
         "proposal_specific_evidence": 0,
-        "package_context_only": 0,
+        "package_context_only": 16,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 150,
+        "reviewed_unknown_in_bounded_screen": 134,
         "withSportsSharedReference": 56,
         "withUnresolvedLead": 0
       }
@@ -123,9 +123,9 @@
       "returning": {
         "n": 150,
         "proposal_specific_evidence": 0,
-        "package_context_only": 0,
+        "package_context_only": 16,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 150,
+        "reviewed_unknown_in_bounded_screen": 134,
         "withSportsSharedReference": 0,
         "withUnresolvedLead": 0
       }
@@ -203,9 +203,9 @@
       "returning": {
         "n": 150,
         "proposal_specific_evidence": 1,
-        "package_context_only": 0,
+        "package_context_only": 3,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 149,
+        "reviewed_unknown_in_bounded_screen": 146,
         "withSportsSharedReference": 0,
         "withUnresolvedLead": 0
       }
@@ -637,7 +637,7 @@
     {
       "id": "tribal-standalone",
       "family": "tribal_exclusivity",
-      "details": "All existing references in this topic are sports-exclusive licensing proposals or package context. No separate tribal gaming position established by this bounded pass. A52 Cohasset casino author review has no projected member-linked sponsorship row; no inference.",
+      "details": "All existing references in this topic are sports-exclusive licensing proposals or package context. No separate tribal gaming position established by this bounded pass. A52 Cohasset casino author review has no projected member-linked sponsorship row; no inference. Sixth pass: HF2795 2012 amended passage/repassage includes tribal simulcast agreements, but this is not an independent tribal exclusivity or casino authorization question. Add as exact-bill package context only; 16 matched returning identities across chambers.",
       "disposition": "reviewed_unknown_all_roster_standalone"
     },
     {
@@ -731,12 +731,16 @@
     {
       "id": "SF2391-2012-racino-substitute",
       "family": "casino_expansion",
-      "disposition": "hold_exact_package_scope_and_historical_identity",
-      "details": "Senate journal May 8 2012 contains racino-related package/substitute text and a 26–40 roll. Printed pp.7309 (article 5) and 7318 reviewed in page images. Complete amendment/base scope and historical member identity reconciliation not completed; no standalone policy choice inferred.",
+      "disposition": "named_package_question_reconciled_original_receipt_pending",
+      "details": "Exact question is Jungbauer delete-everything amendment to first adopted Rosen amendment, NOT final passage or standalone racino vote. Official journal printed pp.7225,7309,7318 reviewed in page images. Failed 26–40, matched 3 returning senators (Dibble, Marty, Latz all nay) by individual LRL 87th-session records. Package context only, no constituent direction. Full lengthy substitute not visually inspected page by page. Original retention/alias preflight pending.",
       "sources": [
         {
           "url": "https://www.mnsenate.gov/journals/2011-2012/20120508117.pdf",
-          "locator": "Printed pp.7309 and 7318"
+          "locator": "Printed pp.7225,7309,7318 / PDF pp.73,157,166; page images reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/SF/2391/",
+          "locator": "Distinct bill passage and amendment history."
         }
       ]
     },
@@ -793,6 +797,30 @@
         {
           "url": "https://www.mnsenate.gov/journals/2015-2016/20150507056.pdf",
           "locator": "Printed pp.3401–3404 / PDF pp.7–10; images reviewed."
+        }
+      ]
+    },
+    {
+      "id": "HF2795-SF1754-2012-original-receipts",
+      "family": "racing_charitable",
+      "disposition": "publisher_named_questions_reconciled_original_receipt_pending",
+      "details": "Five HF2795/SF1754 chamber questions reconciled. Deduplicate shared April 24 House journal; separate April 30 House journal and March 29/April 28 Senate journals. House initial medication-only vote is contextual, not expansion. House April 30 HTML journal rather than separate electronic repassage roll (not shown by chamber voting system), full PDF not inspected. Sixteenth matched historical identity set is based on individual LRL terms; unassigned printed names retained.",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/cco/journals/2011-12/J0424108.htm",
+          "locator": "Printed pp.9030–9032"
+        },
+        {
+          "url": "https://www.house.mn.gov/cco/journals/2011-12/J0430113.htm",
+          "locator": "Printed p.9349"
+        },
+        {
+          "url": "https://www.mnsenate.gov/journals/2011-2012/20120428112.pdf",
+          "locator": "Printed pp.6706–6707"
+        },
+        {
+          "url": "https://www.mnsenate.gov/journals/2011-2012/20120329096.pdf",
+          "locator": "Printed pp.5293–5294"
         }
       ]
     }
@@ -4039,7 +4067,7 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -4047,7 +4075,14 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -4061,9 +4096,21 @@
               "type": "reconciled_roll",
               "ref": "V3",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -4072,6 +4119,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -4105,8 +4157,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "online_emerging": {
           "status": "package_context_only",
@@ -4140,6 +4199,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
             }
           ]
@@ -4186,7 +4255,7 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -4194,7 +4263,14 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -4208,9 +4284,21 @@
               "type": "reconciled_roll",
               "ref": "V3",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -4219,6 +4307,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ]
@@ -4240,8 +4333,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "online_emerging": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -4261,6 +4361,18 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
             }
           ]
@@ -4300,8 +4412,15 @@
       "publicScreenStatus": "no_additional_attributed_gambling_statement_found_in_this_screen",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -4309,6 +4428,11 @@
             {
               "type": "reconciled_roll",
               "ref": "V4",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
             }
           ],
@@ -4326,6 +4450,13 @@
               "choice": "yea",
               "qualification": "named choice not independently source reconciled; V12 procedure only"
             }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
           ]
         },
         "charitable": {
@@ -4335,6 +4466,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -4351,8 +4487,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "online_emerging": {
           "status": "proposal_specific_evidence",
@@ -4393,6 +4536,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
             }
           ],
@@ -5477,7 +5630,7 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -5485,7 +5638,14 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -5493,6 +5653,11 @@
             {
               "type": "reconciled_roll",
               "ref": "V1",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "nay"
             }
           ],
@@ -5510,6 +5675,13 @@
               "choice": "nay",
               "qualification": "named choice not independently source reconciled; V12 procedure only"
             }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
           ]
         },
         "charitable": {
@@ -5524,6 +5696,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -5540,8 +5717,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
+            }
+          ]
         },
         "online_emerging": {
           "status": "proposal_specific_evidence",
@@ -5578,6 +5762,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
             }
           ],
           "sportsShared": [
@@ -7129,7 +7323,7 @@
       "publicScreenStatus": "no_additional_attributed_gambling_statement_found_in_this_screen",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -7137,7 +7331,14 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -7151,9 +7352,21 @@
               "type": "reconciled_roll",
               "ref": "V3",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -7162,6 +7375,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -7185,8 +7403,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "online_emerging": {
           "status": "package_context_only",
@@ -7220,6 +7445,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
             }
           ]
@@ -7266,7 +7501,7 @@
       "publicScreenStatus": "no_additional_attributed_gambling_statement_found_in_this_screen",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -7274,7 +7509,14 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -7288,9 +7530,21 @@
               "type": "reconciled_roll",
               "ref": "V3",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -7299,6 +7553,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -7322,8 +7581,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
+            }
+          ]
         },
         "online_emerging": {
           "status": "package_context_only",
@@ -7358,6 +7624,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
             }
           ]
         },
@@ -7800,7 +8076,7 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -7808,7 +8084,14 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -7827,6 +8110,11 @@
               "type": "new_publisher_roll",
               "ref": "HF2000-2024-04-30-A33",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -7836,7 +8124,14 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -7849,6 +8144,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -7890,8 +8190,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "online_emerging": {
           "status": "proposal_specific_evidence",
@@ -7956,6 +8263,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
             }
           ],
@@ -8722,7 +9039,7 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -8730,7 +9047,14 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -8739,9 +9063,21 @@
               "type": "reconciled_roll",
               "ref": "V3",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -8750,6 +9086,11 @@
               "type": "sponsorship",
               "ref": "A45",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
+              "choice": "yea"
             }
           ],
           "package": [
@@ -8778,8 +9119,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "online_emerging": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -8792,6 +9140,16 @@
               "type": "sponsorship",
               "ref": "A45",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -9424,7 +9782,7 @@
       "publicScreenStatus": "no_additional_attributed_gambling_statement_found_in_this_screen",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -9432,7 +9790,14 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -9446,9 +9811,21 @@
               "type": "reconciled_roll",
               "ref": "V3",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -9461,6 +9838,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -9485,8 +9867,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
+            }
+          ]
         },
         "online_emerging": {
           "status": "package_context_only",
@@ -9511,6 +9900,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
             }
           ],
           "sportsShared": [
@@ -11859,8 +12258,15 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "nay"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -11869,6 +12275,11 @@
               "type": "reconciled_roll",
               "ref": "V4",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "nay"
             }
           ],
           "presentPosition": "unknown",
@@ -11885,6 +12296,13 @@
               "choice": "nay",
               "qualification": "named choice not independently source reconciled; V12 procedure only"
             }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
+            }
           ]
         },
         "charitable": {
@@ -11899,6 +12317,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-senate-passage",
               "choice": "yea"
             }
           ],
@@ -11915,8 +12338,20 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
+            }
+          ]
         },
         "online_emerging": {
           "status": "proposal_specific_evidence",
@@ -11973,6 +12408,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
             }
           ],
           "sportsShared": [
@@ -12008,8 +12453,15 @@
           "presentPosition": "unknown"
         },
         "general_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
+            }
+          ]
         },
         "lottery": {
           "status": "proposal_specific_evidence",
@@ -12912,7 +13364,7 @@
       "publicScreenStatus": "no_additional_attributed_gambling_statement_found_in_this_screen",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -12920,7 +13372,14 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -12934,9 +13393,21 @@
               "type": "reconciled_roll",
               "ref": "V3",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -12945,6 +13416,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -12968,8 +13444,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "online_emerging": {
           "status": "package_context_only",
@@ -13003,6 +13486,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
             }
           ]
@@ -13599,8 +14092,15 @@
       "publicScreenStatus": "no_additional_attributed_gambling_statement_found_in_this_screen",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -13608,6 +14108,11 @@
             {
               "type": "reconciled_roll",
               "ref": "V4",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
               "choice": "yea"
             }
           ],
@@ -13625,6 +14130,13 @@
               "choice": "yea",
               "qualification": "named choice not independently source reconciled; V12 procedure only"
             }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
+            }
           ]
         },
         "charitable": {
@@ -13639,6 +14151,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-senate-passage",
               "choice": "yea"
             }
           ],
@@ -13655,8 +14172,20 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
+            }
+          ]
         },
         "online_emerging": {
           "status": "proposal_specific_evidence",
@@ -13698,6 +14227,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
             }
           ],
           "presentPosition": "unknown",
@@ -13714,8 +14253,15 @@
           "presentPosition": "unknown"
         },
         "general_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
+            }
+          ]
         },
         "lottery": {
           "status": "proposal_specific_evidence",
@@ -15289,7 +15835,7 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "package_context_only",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -15297,7 +15843,14 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -15311,9 +15864,21 @@
               "type": "reconciled_roll",
               "ref": "V3",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -15322,6 +15887,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -15345,8 +15915,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "online_emerging": {
           "status": "proposal_specific_evidence",
@@ -15392,6 +15969,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
             }
           ]
@@ -17185,8 +17772,15 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -17195,6 +17789,11 @@
               "type": "reconciled_roll",
               "ref": "V4",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
             }
           ],
           "presentPosition": "unknown",
@@ -17210,6 +17809,13 @@
               "ref": "V12",
               "choice": "nay",
               "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
             }
           ]
         },
@@ -17233,6 +17839,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -17241,8 +17852,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
+            }
+          ]
         },
         "online_emerging": {
           "status": "proposal_specific_evidence",
@@ -17291,6 +17909,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "nay"
             }
           ],
           "presentPosition": "unknown"
@@ -17759,8 +18387,15 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "nay"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -17769,6 +18404,11 @@
               "type": "reconciled_roll",
               "ref": "V4",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "nay"
             }
           ],
           "presentPosition": "unknown",
@@ -17784,6 +18424,13 @@
               "ref": "V11",
               "choice": "yea",
               "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
             }
           ]
         },
@@ -17812,6 +18459,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -17820,8 +18472,20 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
+            }
+          ]
         },
         "online_emerging": {
           "status": "proposal_specific_evidence",
@@ -17885,6 +18549,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-senate-amended-passage",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
             }
           ],
           "sportsShared": [
@@ -17945,8 +18619,15 @@
           ]
         },
         "general_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+              "choice": "nay"
+            }
+          ]
         },
         "lottery": {
           "status": "proposal_specific_evidence",
@@ -18838,8 +19519,15 @@
       "publicScreenStatus": "attributed_policy_statement_found",
       "cells": {
         "tribal_exclusivity": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "racing": {
           "status": "proposal_specific_evidence",
@@ -18853,6 +19541,11 @@
               "type": "sponsorship",
               "ref": "A43",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown",
@@ -18869,6 +19562,13 @@
               "choice": "yea",
               "qualification": "named choice not independently source reconciled; V12 procedure only"
             }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            }
           ]
         },
         "charitable": {
@@ -18883,6 +19583,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
             }
           ],
@@ -18899,8 +19604,15 @@
           "presentPosition": "unknown"
         },
         "casino_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            }
+          ]
         },
         "online_emerging": {
           "status": "proposal_specific_evidence",
@@ -18941,6 +19653,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
             }
           ],
@@ -19974,9 +20696,87 @@
       "allCurrentPositionsUnknown": true,
       "originalRetentionVerified": false,
       "fullCIExecuted": false
+    },
+    "sixthPass": {
+      "newQuestions": 6,
+      "publishedNamedChoices": 586,
+      "projectedChoices": 48,
+      "projectedByQuestion": [
+        {
+          "id": "standalone-2012-HF2795-house-initial",
+          "count": 13
+        },
+        {
+          "id": "standalone-2012-HF2795-senate-amended-passage",
+          "count": 3
+        },
+        {
+          "id": "standalone-2012-HF2795-house-repassage",
+          "count": 13
+        },
+        {
+          "id": "standalone-2012-SF1754-house-passage",
+          "count": 13
+        },
+        {
+          "id": "standalone-2012-SF1754-senate-passage",
+          "count": 3
+        },
+        {
+          "id": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+          "count": 3
+        }
+      ],
+      "uniqueMembers": 16,
+      "coverageDeltaReturning": {
+        "tribal_exclusivity": {
+          "direct": 0,
+          "package": 16
+        },
+        "racing": {
+          "direct": 0,
+          "package": 0
+        },
+        "charitable": {
+          "direct": 0,
+          "package": 0
+        },
+        "electronic_pulltabs": {
+          "direct": 0,
+          "package": 0
+        },
+        "casino_expansion": {
+          "direct": 0,
+          "package": 16
+        },
+        "online_emerging": {
+          "direct": 0,
+          "package": 0
+        },
+        "tax_revenue_regulation": {
+          "direct": 0,
+          "package": 0
+        },
+        "safeguards": {
+          "direct": 0,
+          "package": 0
+        },
+        "general_expansion": {
+          "direct": 0,
+          "package": 3
+        },
+        "lottery": {
+          "direct": 0,
+          "package": 0
+        }
+      },
+      "allCurrentPositionsUnknown": true,
+      "originalRetentionVerified": false,
+      "fullCIExecuted": false,
+      "sourceScreen": "Targeted publisher searches for standalone compact/casino/online authorization and safeguards returned existing sports packages, historical proposals already screened, and SF1753 companion HF1935 (Albright, not projected); no new independent iCasino authorization or standalone safeguards claim."
     }
   },
-  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records.",
+  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission.",
   "newQuestionEvidence": [
     {
       "id": "standalone-2026-SF4515-passage",
@@ -24645,6 +25445,2013 @@
         "Wiklund"
       ],
       "sourceReview": "Official Senate journal page images and extracted text independently compared; exact tally enumerated. Source retention and alias/receipt preflight pending; no production admission.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2012-HF2795-house-initial",
+      "session": "2011-2012",
+      "chamber": "house",
+      "bill": "HF2795",
+      "date": "2012-04-24",
+      "version": "As introduced, March 12 2012; before Senate Robling amendment",
+      "exactQuestion": "Passage of the bill",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "passed",
+      "scope": "Horse medication thresholds delegated to Racing Commission; racing regulatory context only. This version did not contain card-club expansion or tribal simulcasting; not a vote on wagering authorization.",
+      "topics": [],
+      "packageTopics": [
+        "racing",
+        "tax_revenue_regulation"
+      ],
+      "classification": "package",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/cco/journals/2011-12/J0424108.htm",
+          "locator": "Printed pp.9031–9032, separate HF2795 final passage named roll."
+        },
+        {
+          "url": "https://www.house.mn.gov/votes/Details?BillNumber=HF2795&SessionKey=235",
+          "locator": "April 24 electronic roll confirms 131–0 named choices."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/HF/2795/versions/0/",
+          "locator": "Introduced version sec.1, lines 1.7–1.20."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/HF/2795/",
+          "locator": "April 24 House passage, 131–0. Senate amendment followed April 28."
+        }
+      ],
+      "tally": {
+        "yea": 131,
+        "nay": 0
+      },
+      "namedYeaList": [
+        "Abeler",
+        "Allen",
+        "Anderson, B.",
+        "Anderson, D.",
+        "Anderson, P.",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Banaian",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Benson, M.",
+        "Bills",
+        "Brynaert",
+        "Buesgens",
+        "Carlson",
+        "Champion",
+        "Cornish",
+        "Crawford",
+        "Daudt",
+        "Davids",
+        "Davnie",
+        "Dean",
+        "Dettmer",
+        "Dill",
+        "Dittrich",
+        "Doepke",
+        "Downey",
+        "Drazkowski",
+        "Eken",
+        "Erickson",
+        "Fabian",
+        "Falk",
+        "Franson",
+        "Fritz",
+        "Garofalo",
+        "Gauthier",
+        "Gottwalt",
+        "Greene",
+        "Greiling",
+        "Gruenhagen",
+        "Gunther",
+        "Hackbarth",
+        "Hamilton",
+        "Hancock",
+        "Hansen",
+        "Hausman",
+        "Hilstrom",
+        "Hilty",
+        "Holberg",
+        "Hoppe",
+        "Hornstein",
+        "Hortman",
+        "Hosch",
+        "Howes",
+        "Huntley",
+        "Johnson",
+        "Kahn",
+        "Kath",
+        "Kelly",
+        "Kieffer",
+        "Kiel",
+        "Kiffmeyer",
+        "Knuth",
+        "Kriesel",
+        "Laine",
+        "Lanning",
+        "Leidiger",
+        "LeMieur",
+        "Lenczewski",
+        "Lesch",
+        "Liebling",
+        "Lillie",
+        "Loeffler",
+        "Lohmer",
+        "Loon",
+        "Mack",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "Mazorol",
+        "McDonald",
+        "McElfatrick",
+        "McFarlane",
+        "McNamara",
+        "Melin",
+        "Moran",
+        "Morrow",
+        "Mullery",
+        "Murdock",
+        "Murphy, E.",
+        "Murphy, M.",
+        "Murray",
+        "Myhra",
+        "Nelson",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "Paymar",
+        "Pelowski",
+        "Peppin",
+        "Persell",
+        "Petersen, B.",
+        "Poppe",
+        "Quam",
+        "Rukavina",
+        "Runbeck",
+        "Sanders",
+        "Scalze",
+        "Schomacker",
+        "Scott",
+        "Shimanski",
+        "Simon",
+        "Slawik",
+        "Slocum",
+        "Smith",
+        "Stensrud",
+        "Swedzinski",
+        "Thissen",
+        "Tillberry",
+        "Torkelson",
+        "Urdahl",
+        "Vogel",
+        "Wagenius",
+        "Ward",
+        "Wardlow",
+        "Westrom",
+        "Winkler",
+        "Woodard",
+        "Spk. Zellers"
+      ],
+      "namedNayList": [],
+      "choices": [
+        {
+          "lrlId": "15301",
+          "name": "Paul H. Anderson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301",
+          "printedName": "Anderson, P.",
+          "seatAtAction": "house:13A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "printedName": "Champion",
+          "seatAtAction": "house:58B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10123",
+          "name": "Gregory M. Davids",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "printedName": "Davids",
+          "seatAtAction": "house:31B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347",
+          "printedName": "Franson",
+          "seatAtAction": "house:11B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn H. Gruenhagen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15350",
+          "printedName": "Gruenhagen",
+          "seatAtAction": "house:25A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "12282",
+          "name": "Rick Hansen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12282",
+          "printedName": "Hansen",
+          "seatAtAction": "house:39A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "12268",
+          "name": "Tina Liebling",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12268",
+          "printedName": "Liebling",
+          "seatAtAction": "house:30A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "12269",
+          "name": "Leon M. Lillie",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269",
+          "printedName": "Lillie",
+          "seatAtAction": "house:55A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15360",
+          "name": "Joe McDonald",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15360",
+          "printedName": "McDonald",
+          "seatAtAction": "house:19B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15284",
+          "printedName": "Murphy, E.",
+          "seatAtAction": "house:64A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15366",
+          "name": "Duane Quam II",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15366",
+          "printedName": "Quam",
+          "seatAtAction": "house:29A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15314",
+          "name": "Peggy Scott",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15314",
+          "printedName": "Scott",
+          "seatAtAction": "house:49A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "house:11A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Abeler",
+        "Allen",
+        "Anderson, B.",
+        "Anderson, D.",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Banaian",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Benson, M.",
+        "Bills",
+        "Brynaert",
+        "Buesgens",
+        "Carlson",
+        "Cornish",
+        "Crawford",
+        "Daudt",
+        "Davnie",
+        "Dean",
+        "Dettmer",
+        "Dill",
+        "Dittrich",
+        "Doepke",
+        "Downey",
+        "Drazkowski",
+        "Eken",
+        "Erickson",
+        "Fabian",
+        "Falk",
+        "Fritz",
+        "Garofalo",
+        "Gauthier",
+        "Gottwalt",
+        "Greene",
+        "Greiling",
+        "Gunther",
+        "Hackbarth",
+        "Hamilton",
+        "Hancock",
+        "Hausman",
+        "Hilstrom",
+        "Hilty",
+        "Holberg",
+        "Hoppe",
+        "Hornstein",
+        "Hortman",
+        "Hosch",
+        "Howes",
+        "Huntley",
+        "Johnson",
+        "Kahn",
+        "Kath",
+        "Kelly",
+        "Kieffer",
+        "Kiel",
+        "Kiffmeyer",
+        "Knuth",
+        "Kriesel",
+        "Laine",
+        "Lanning",
+        "Leidiger",
+        "LeMieur",
+        "Lenczewski",
+        "Lesch",
+        "Loeffler",
+        "Lohmer",
+        "Loon",
+        "Mack",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "Mazorol",
+        "McElfatrick",
+        "McFarlane",
+        "McNamara",
+        "Melin",
+        "Moran",
+        "Morrow",
+        "Mullery",
+        "Murdock",
+        "Murphy, M.",
+        "Murray",
+        "Myhra",
+        "Nelson",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "Paymar",
+        "Pelowski",
+        "Peppin",
+        "Persell",
+        "Petersen, B.",
+        "Poppe",
+        "Rukavina",
+        "Runbeck",
+        "Sanders",
+        "Scalze",
+        "Schomacker",
+        "Shimanski",
+        "Simon",
+        "Slawik",
+        "Slocum",
+        "Smith",
+        "Stensrud",
+        "Swedzinski",
+        "Thissen",
+        "Tillberry",
+        "Torkelson",
+        "Urdahl",
+        "Vogel",
+        "Wagenius",
+        "Ward",
+        "Wardlow",
+        "Winkler",
+        "Woodard",
+        "Spk. Zellers"
+      ],
+      "sourceReview": "Official House journal HTML named roll and official Revisor status/version reviewed; initial HF2795 also matches House electronic roll. Individual LRL service records verified. No original PDF image inspected for House HTML journal. Retention/alias preflight pending.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2012-HF2795-senate-amended-passage",
+      "session": "2011-2012",
+      "chamber": "senate",
+      "bill": "HF2795",
+      "date": "2012-04-28",
+      "version": "As introduced plus adopted April 28 Robling floor amendment; later first engrossment reflects amended act",
+      "exactQuestion": "Passage of the bill, as amended",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "passed",
+      "scope": "Whole racing bill includes banked card-play definition, approved tribal simulcast agreements/pooling, medication rules, testing-cost reimbursement, card-club table and wager limit changes. Exact whole-bill choice; tribal authorization and card-club expansion are package context, not a separate vote on tribal exclusivity, casino authorization, or specific tax policy.",
+      "topics": [
+        "racing"
+      ],
+      "packageTopics": [
+        "tribal_exclusivity",
+        "casino_expansion",
+        "tax_revenue_regulation"
+      ],
+      "classification": "exact_bill_passage",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2011-2012/20120428112.pdf",
+          "locator": "Printed pp.6706–6707 / PDF pp.82–83, Robling amendment (adopted without named roll), named final passage; images reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/HF/2795/versions/1/",
+          "locator": "First engrossment secs.1–6, post-concurrence version; amendment in journal controls exact question."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/HF/2795/",
+          "locator": "April 28 passage 44–18 and subsequent House repassage."
+        }
+      ],
+      "tally": {
+        "yea": 44,
+        "nay": 18
+      },
+      "namedYeaList": [
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Chamberlain",
+        "Cohen",
+        "Daley",
+        "DeKruif",
+        "Dziedzic",
+        "Eaton",
+        "Fischbach",
+        "Goodwin",
+        "Harrington",
+        "Hayden",
+        "Higgins",
+        "Howe",
+        "Ingebrigtsen",
+        "Jungbauer",
+        "Koch",
+        "Koenen",
+        "Kruse",
+        "Langseth",
+        "Latz",
+        "Lillie",
+        "Magnus",
+        "Metzen",
+        "Michel",
+        "Miller",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Pappas",
+        "Pederson",
+        "Robling",
+        "Rosen",
+        "Senjem",
+        "Sheran",
+        "Sieben",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Vandeveer",
+        "Wiger",
+        "Wolf"
+      ],
+      "namedNayList": [
+        "Brown",
+        "Carlson",
+        "Dahms",
+        "Dibble",
+        "Gazelka",
+        "Gerlach",
+        "Hall",
+        "Hann",
+        "Hoffman",
+        "Kelash",
+        "Limmer",
+        "Lourey",
+        "Marty",
+        "McGuire",
+        "Nelson",
+        "Rest",
+        "Saxhaug",
+        "Torres Ray"
+      ],
+      "choices": [
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:60",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:54",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:44",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Chamberlain",
+        "Cohen",
+        "Daley",
+        "DeKruif",
+        "Dziedzic",
+        "Eaton",
+        "Fischbach",
+        "Goodwin",
+        "Harrington",
+        "Hayden",
+        "Higgins",
+        "Howe",
+        "Ingebrigtsen",
+        "Jungbauer",
+        "Koch",
+        "Koenen",
+        "Kruse",
+        "Langseth",
+        "Lillie",
+        "Magnus",
+        "Metzen",
+        "Michel",
+        "Miller",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Pappas",
+        "Pederson",
+        "Robling",
+        "Rosen",
+        "Senjem",
+        "Sheran",
+        "Sieben",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Vandeveer",
+        "Wiger",
+        "Wolf",
+        "Brown",
+        "Carlson",
+        "Dahms",
+        "Gazelka",
+        "Gerlach",
+        "Hall",
+        "Hann",
+        "Hoffman",
+        "Kelash",
+        "Limmer",
+        "Lourey",
+        "McGuire",
+        "Nelson",
+        "Rest",
+        "Saxhaug",
+        "Torres Ray"
+      ],
+      "sourceReview": "Official Senate journal named roll page image inspected and official bill status/text reviewed; individual LRL service records verified. Source receipt/alias and original retention pending.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2012-HF2795-house-repassage",
+      "session": "2011-2012",
+      "chamber": "house",
+      "bill": "HF2795",
+      "date": "2012-04-30",
+      "version": "Senate-amended bill, April 28 Robling floor amendment, first unofficial engrossment April 30",
+      "exactQuestion": "Repassage of the bill as amended by the Senate",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "passed",
+      "scope": "Same amended racing bill as Senate April 28. Separate concurrence motion prevailed without a named roll; the 97–34 named roll is repassage, not a standalone simulcast or card-club vote.",
+      "topics": [
+        "racing"
+      ],
+      "packageTopics": [
+        "tribal_exclusivity",
+        "casino_expansion",
+        "tax_revenue_regulation"
+      ],
+      "classification": "exact_bill_passage",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/cco/journals/2011-12/J0430113.htm",
+          "locator": "Printed p.9349, concurrence motion and distinct named repassage roll."
+        },
+        {
+          "url": "https://www.mnsenate.gov/journals/2011-2012/20120428112.pdf",
+          "locator": "Printed pp.6706–6707 / PDF pp.82–83, exact Senate Robling amendment."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/HF/2795/versions/1/",
+          "locator": "Final first engrossment secs.1–6."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/HF/2795/",
+          "locator": "April 30 concurrence and repassage 97–34."
+        }
+      ],
+      "tally": {
+        "yea": 97,
+        "nay": 34
+      },
+      "namedYeaList": [
+        "Allen",
+        "Anderson, P.",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Banaian",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Bills",
+        "Brynaert",
+        "Buesgens",
+        "Carlson",
+        "Cornish",
+        "Crawford",
+        "Daudt",
+        "Davids",
+        "Dean",
+        "Dettmer",
+        "Dill",
+        "Dittrich",
+        "Doepke",
+        "Drazkowski",
+        "Eken",
+        "Erickson",
+        "Fabian",
+        "Falk",
+        "Franson",
+        "Fritz",
+        "Garofalo",
+        "Gottwalt",
+        "Gunther",
+        "Hamilton",
+        "Hancock",
+        "Hansen",
+        "Hilstrom",
+        "Holberg",
+        "Hoppe",
+        "Hortman",
+        "Hosch",
+        "Howes",
+        "Huntley",
+        "Johnson",
+        "Kath",
+        "Kelly",
+        "Kieffer",
+        "Kiel",
+        "Knuth",
+        "Kriesel",
+        "Laine",
+        "Lanning",
+        "Leidiger",
+        "LeMieur",
+        "Lillie",
+        "Loon",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "McDonald",
+        "McFarlane",
+        "McNamara",
+        "Melin",
+        "Morrow",
+        "Murdock",
+        "Murphy, E.",
+        "Murray",
+        "Myhra",
+        "Nelson",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "Pelowski",
+        "Peppin",
+        "Persell",
+        "Petersen, B.",
+        "Poppe",
+        "Quam",
+        "Rukavina",
+        "Runbeck",
+        "Sanders",
+        "Scalze",
+        "Schomacker",
+        "Shimanski",
+        "Simon",
+        "Slawik",
+        "Slocum",
+        "Smith",
+        "Stensrud",
+        "Thissen",
+        "Tillberry",
+        "Torkelson",
+        "Urdahl",
+        "Vogel",
+        "Ward",
+        "Westrom",
+        "Woodard",
+        "Spk. Zellers"
+      ],
+      "namedNayList": [
+        "Abeler",
+        "Anderson, B.",
+        "Anderson, D.",
+        "Benson, M.",
+        "Champion",
+        "Clark",
+        "Davnie",
+        "Downey",
+        "Gauthier",
+        "Greiling",
+        "Gruenhagen",
+        "Hackbarth",
+        "Hausman",
+        "Hilty",
+        "Hornstein",
+        "Kahn",
+        "Kiffmeyer",
+        "Lenczewski",
+        "Lesch",
+        "Liebling",
+        "Loeffler",
+        "Lohmer",
+        "Mack",
+        "Mazorol",
+        "McElfatrick",
+        "Moran",
+        "Mullery",
+        "Murphy, M.",
+        "Paymar",
+        "Scott",
+        "Swedzinski",
+        "Wagenius",
+        "Wardlow",
+        "Winkler"
+      ],
+      "choices": [
+        {
+          "lrlId": "15301",
+          "name": "Paul H. Anderson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301",
+          "printedName": "Anderson, P.",
+          "seatAtAction": "house:13A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "printedName": "Champion",
+          "seatAtAction": "house:58B",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10123",
+          "name": "Gregory M. Davids",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "printedName": "Davids",
+          "seatAtAction": "house:31B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347",
+          "printedName": "Franson",
+          "seatAtAction": "house:11B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn H. Gruenhagen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15350",
+          "printedName": "Gruenhagen",
+          "seatAtAction": "house:25A",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "12282",
+          "name": "Rick Hansen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12282",
+          "printedName": "Hansen",
+          "seatAtAction": "house:39A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "12268",
+          "name": "Tina Liebling",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12268",
+          "printedName": "Liebling",
+          "seatAtAction": "house:30A",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "12269",
+          "name": "Leon M. Lillie",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269",
+          "printedName": "Lillie",
+          "seatAtAction": "house:55A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15360",
+          "name": "Joe McDonald",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15360",
+          "printedName": "McDonald",
+          "seatAtAction": "house:19B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15284",
+          "printedName": "Murphy, E.",
+          "seatAtAction": "house:64A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15366",
+          "name": "Duane Quam II",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15366",
+          "printedName": "Quam",
+          "seatAtAction": "house:29A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15314",
+          "name": "Peggy Scott",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15314",
+          "printedName": "Scott",
+          "seatAtAction": "house:49A",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "house:11A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Allen",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Banaian",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Bills",
+        "Brynaert",
+        "Buesgens",
+        "Carlson",
+        "Cornish",
+        "Crawford",
+        "Daudt",
+        "Dean",
+        "Dettmer",
+        "Dill",
+        "Dittrich",
+        "Doepke",
+        "Drazkowski",
+        "Eken",
+        "Erickson",
+        "Fabian",
+        "Falk",
+        "Fritz",
+        "Garofalo",
+        "Gottwalt",
+        "Gunther",
+        "Hamilton",
+        "Hancock",
+        "Hilstrom",
+        "Holberg",
+        "Hoppe",
+        "Hortman",
+        "Hosch",
+        "Howes",
+        "Huntley",
+        "Johnson",
+        "Kath",
+        "Kelly",
+        "Kieffer",
+        "Kiel",
+        "Knuth",
+        "Kriesel",
+        "Laine",
+        "Lanning",
+        "Leidiger",
+        "LeMieur",
+        "Loon",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "McFarlane",
+        "McNamara",
+        "Melin",
+        "Morrow",
+        "Murdock",
+        "Murray",
+        "Myhra",
+        "Nelson",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "Pelowski",
+        "Peppin",
+        "Persell",
+        "Petersen, B.",
+        "Poppe",
+        "Rukavina",
+        "Runbeck",
+        "Sanders",
+        "Scalze",
+        "Schomacker",
+        "Shimanski",
+        "Simon",
+        "Slawik",
+        "Slocum",
+        "Smith",
+        "Stensrud",
+        "Thissen",
+        "Tillberry",
+        "Torkelson",
+        "Urdahl",
+        "Vogel",
+        "Ward",
+        "Woodard",
+        "Spk. Zellers",
+        "Abeler",
+        "Anderson, B.",
+        "Anderson, D.",
+        "Benson, M.",
+        "Clark",
+        "Davnie",
+        "Downey",
+        "Gauthier",
+        "Greiling",
+        "Hackbarth",
+        "Hausman",
+        "Hilty",
+        "Hornstein",
+        "Kahn",
+        "Kiffmeyer",
+        "Lenczewski",
+        "Lesch",
+        "Loeffler",
+        "Lohmer",
+        "Mack",
+        "Mazorol",
+        "McElfatrick",
+        "Moran",
+        "Mullery",
+        "Murphy, M.",
+        "Paymar",
+        "Swedzinski",
+        "Wagenius",
+        "Wardlow",
+        "Winkler"
+      ],
+      "sourceReview": "Official House journal HTML named roll and official Revisor status/version reviewed; initial HF2795 also matches House electronic roll. Individual LRL service records verified. No original PDF image inspected for House HTML journal. Retention/alias preflight pending.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2012-SF1754-house-passage",
+      "session": "2011-2012",
+      "chamber": "house",
+      "bill": "SF1754",
+      "date": "2012-04-24",
+      "version": "First engrossment March 13 2012",
+      "exactQuestion": "Passage of the bill",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "passed",
+      "scope": "Specific lawful gambling proceeds uses: increase qualifying military marching/color/honor guard reimbursement from $35 to $50 per diem, clarify permitted property expenditure use. Not a vote for gambling expansion.",
+      "topics": [
+        "charitable"
+      ],
+      "packageTopics": [],
+      "classification": "exact_bill_passage",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/cco/journals/2011-12/J0424108.htm",
+          "locator": "Printed pp.9030–9031, distinct SF1754 final passage roll; same 131 names as following HF2795 roll."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/SF/1754/versions/1/",
+          "locator": "First engrossment, sec.1, changes to lawful purposes clauses (6) and (22)."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/SF/1754/",
+          "locator": "April 24 House passage 131–0."
+        }
+      ],
+      "tally": {
+        "yea": 131,
+        "nay": 0
+      },
+      "namedYeaList": [
+        "Abeler",
+        "Allen",
+        "Anderson, B.",
+        "Anderson, D.",
+        "Anderson, P.",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Banaian",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Benson, M.",
+        "Bills",
+        "Brynaert",
+        "Buesgens",
+        "Carlson",
+        "Champion",
+        "Cornish",
+        "Crawford",
+        "Daudt",
+        "Davids",
+        "Davnie",
+        "Dean",
+        "Dettmer",
+        "Dill",
+        "Dittrich",
+        "Doepke",
+        "Downey",
+        "Drazkowski",
+        "Eken",
+        "Erickson",
+        "Fabian",
+        "Falk",
+        "Franson",
+        "Fritz",
+        "Garofalo",
+        "Gauthier",
+        "Gottwalt",
+        "Greene",
+        "Greiling",
+        "Gruenhagen",
+        "Gunther",
+        "Hackbarth",
+        "Hamilton",
+        "Hancock",
+        "Hansen",
+        "Hausman",
+        "Hilstrom",
+        "Hilty",
+        "Holberg",
+        "Hoppe",
+        "Hornstein",
+        "Hortman",
+        "Hosch",
+        "Howes",
+        "Huntley",
+        "Johnson",
+        "Kahn",
+        "Kath",
+        "Kelly",
+        "Kieffer",
+        "Kiel",
+        "Kiffmeyer",
+        "Knuth",
+        "Kriesel",
+        "Laine",
+        "Lanning",
+        "Leidiger",
+        "LeMieur",
+        "Lenczewski",
+        "Lesch",
+        "Liebling",
+        "Lillie",
+        "Loeffler",
+        "Lohmer",
+        "Loon",
+        "Mack",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "Mazorol",
+        "McDonald",
+        "McElfatrick",
+        "McFarlane",
+        "McNamara",
+        "Melin",
+        "Moran",
+        "Morrow",
+        "Mullery",
+        "Murdock",
+        "Murphy, E.",
+        "Murphy, M.",
+        "Murray",
+        "Myhra",
+        "Nelson",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "Paymar",
+        "Pelowski",
+        "Peppin",
+        "Persell",
+        "Petersen, B.",
+        "Poppe",
+        "Quam",
+        "Rukavina",
+        "Runbeck",
+        "Sanders",
+        "Scalze",
+        "Schomacker",
+        "Scott",
+        "Shimanski",
+        "Simon",
+        "Slawik",
+        "Slocum",
+        "Smith",
+        "Stensrud",
+        "Swedzinski",
+        "Thissen",
+        "Tillberry",
+        "Torkelson",
+        "Urdahl",
+        "Vogel",
+        "Wagenius",
+        "Ward",
+        "Wardlow",
+        "Westrom",
+        "Winkler",
+        "Woodard",
+        "Spk. Zellers"
+      ],
+      "namedNayList": [],
+      "choices": [
+        {
+          "lrlId": "15301",
+          "name": "Paul H. Anderson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301",
+          "printedName": "Anderson, P.",
+          "seatAtAction": "house:13A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "printedName": "Champion",
+          "seatAtAction": "house:58B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10123",
+          "name": "Gregory M. Davids",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "printedName": "Davids",
+          "seatAtAction": "house:31B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347",
+          "printedName": "Franson",
+          "seatAtAction": "house:11B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn H. Gruenhagen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15350",
+          "printedName": "Gruenhagen",
+          "seatAtAction": "house:25A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "12282",
+          "name": "Rick Hansen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12282",
+          "printedName": "Hansen",
+          "seatAtAction": "house:39A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "12268",
+          "name": "Tina Liebling",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12268",
+          "printedName": "Liebling",
+          "seatAtAction": "house:30A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "12269",
+          "name": "Leon M. Lillie",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269",
+          "printedName": "Lillie",
+          "seatAtAction": "house:55A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15360",
+          "name": "Joe McDonald",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15360",
+          "printedName": "McDonald",
+          "seatAtAction": "house:19B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15284",
+          "printedName": "Murphy, E.",
+          "seatAtAction": "house:64A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15366",
+          "name": "Duane Quam II",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15366",
+          "printedName": "Quam",
+          "seatAtAction": "house:29A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "15314",
+          "name": "Peggy Scott",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15314",
+          "printedName": "Scott",
+          "seatAtAction": "house:49A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "house:11A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Abeler",
+        "Allen",
+        "Anderson, B.",
+        "Anderson, D.",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Banaian",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Benson, M.",
+        "Bills",
+        "Brynaert",
+        "Buesgens",
+        "Carlson",
+        "Cornish",
+        "Crawford",
+        "Daudt",
+        "Davnie",
+        "Dean",
+        "Dettmer",
+        "Dill",
+        "Dittrich",
+        "Doepke",
+        "Downey",
+        "Drazkowski",
+        "Eken",
+        "Erickson",
+        "Fabian",
+        "Falk",
+        "Fritz",
+        "Garofalo",
+        "Gauthier",
+        "Gottwalt",
+        "Greene",
+        "Greiling",
+        "Gunther",
+        "Hackbarth",
+        "Hamilton",
+        "Hancock",
+        "Hausman",
+        "Hilstrom",
+        "Hilty",
+        "Holberg",
+        "Hoppe",
+        "Hornstein",
+        "Hortman",
+        "Hosch",
+        "Howes",
+        "Huntley",
+        "Johnson",
+        "Kahn",
+        "Kath",
+        "Kelly",
+        "Kieffer",
+        "Kiel",
+        "Kiffmeyer",
+        "Knuth",
+        "Kriesel",
+        "Laine",
+        "Lanning",
+        "Leidiger",
+        "LeMieur",
+        "Lenczewski",
+        "Lesch",
+        "Loeffler",
+        "Lohmer",
+        "Loon",
+        "Mack",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "Mazorol",
+        "McElfatrick",
+        "McFarlane",
+        "McNamara",
+        "Melin",
+        "Moran",
+        "Morrow",
+        "Mullery",
+        "Murdock",
+        "Murphy, M.",
+        "Murray",
+        "Myhra",
+        "Nelson",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "Paymar",
+        "Pelowski",
+        "Peppin",
+        "Persell",
+        "Petersen, B.",
+        "Poppe",
+        "Rukavina",
+        "Runbeck",
+        "Sanders",
+        "Scalze",
+        "Schomacker",
+        "Shimanski",
+        "Simon",
+        "Slawik",
+        "Slocum",
+        "Smith",
+        "Stensrud",
+        "Swedzinski",
+        "Thissen",
+        "Tillberry",
+        "Torkelson",
+        "Urdahl",
+        "Vogel",
+        "Wagenius",
+        "Ward",
+        "Wardlow",
+        "Winkler",
+        "Woodard",
+        "Spk. Zellers"
+      ],
+      "sourceReview": "Official House journal HTML named roll and official Revisor status/version reviewed; initial HF2795 also matches House electronic roll. Individual LRL service records verified. No original PDF image inspected for House HTML journal. Retention/alias preflight pending.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2012-SF1754-senate-passage",
+      "session": "2011-2012",
+      "chamber": "senate",
+      "bill": "SF1754",
+      "date": "2012-03-29",
+      "version": "First engrossment March 13 2012",
+      "exactQuestion": "Passage of the bill",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "passed",
+      "scope": "Specific lawful gambling proceeds reimbursement and permitted property expenditure language; same substantive version as April 24 House vote.",
+      "topics": [
+        "charitable"
+      ],
+      "packageTopics": [],
+      "classification": "exact_bill_passage",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2011-2012/20120329096.pdf",
+          "locator": "Printed pp.5293–5294 / PDF pp.35–36; bill heading on first page and named 65–0 passage on next; both images reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/SF/1754/versions/1/",
+          "locator": "First engrossment sec.1."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/SF/1754/",
+          "locator": "March 29 Senate passage 65–0."
+        }
+      ],
+      "tally": {
+        "yea": 65,
+        "nay": 0
+      },
+      "namedYeaList": [
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Cohen",
+        "Dahms",
+        "Daley",
+        "DeKruif",
+        "Dibble",
+        "Dziedzic",
+        "Eaton",
+        "Fischbach",
+        "Gazelka",
+        "Gerlach",
+        "Gimse",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Harrington",
+        "Hayden",
+        "Higgins",
+        "Hoffman",
+        "Howe",
+        "Ingebrigtsen",
+        "Jungbauer",
+        "Kelash",
+        "Kruse",
+        "Langseth",
+        "Latz",
+        "Lillie",
+        "Limmer",
+        "Lourey",
+        "Magnus",
+        "Marty",
+        "McGuire",
+        "Metzen",
+        "Michel",
+        "Miller",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Olson",
+        "Ortman",
+        "Pappas",
+        "Parry",
+        "Pederson",
+        "Reinert",
+        "Rest",
+        "Robling",
+        "Rosen",
+        "Saxhaug",
+        "Senjem",
+        "Sheran",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Vandeveer",
+        "Wiger",
+        "Wolf"
+      ],
+      "namedNayList": [],
+      "choices": [
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:60",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:54",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:44",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Cohen",
+        "Dahms",
+        "Daley",
+        "DeKruif",
+        "Dziedzic",
+        "Eaton",
+        "Fischbach",
+        "Gazelka",
+        "Gerlach",
+        "Gimse",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Harrington",
+        "Hayden",
+        "Higgins",
+        "Hoffman",
+        "Howe",
+        "Ingebrigtsen",
+        "Jungbauer",
+        "Kelash",
+        "Kruse",
+        "Langseth",
+        "Lillie",
+        "Limmer",
+        "Lourey",
+        "Magnus",
+        "McGuire",
+        "Metzen",
+        "Michel",
+        "Miller",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Olson",
+        "Ortman",
+        "Pappas",
+        "Parry",
+        "Pederson",
+        "Reinert",
+        "Rest",
+        "Robling",
+        "Rosen",
+        "Saxhaug",
+        "Senjem",
+        "Sheran",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Vandeveer",
+        "Wiger",
+        "Wolf"
+      ],
+      "sourceReview": "Official Senate journal named roll page image inspected and official bill status/text reviewed; individual LRL service records verified. Source receipt/alias and original retention pending.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2012-SF2391-Jungbauer-racino-substitute",
+      "session": "2011-2012",
+      "chamber": "senate",
+      "bill": "SF2391",
+      "date": "2012-05-08",
+      "version": "Jungbauer delete-everything amendment to first Rosen amendment adopted May 8, 2012; fourth engrossment base",
+      "exactQuestion": "Adoption of the Jungbauer amendment to the first Rosen amendment",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "failed",
+      "scope": "Broad stadium-financing substitute with article 5 racino, state lottery gaming machines at licensed racetracks, revenue and stadium authority provisions. Exact motion and relevant article/roll pages reviewed; not an independent vote on racino, casino expansion, or tribal gaming. Entire 94-page substitute not individually visually checked.",
+      "topics": [],
+      "packageTopics": [
+        "casino_expansion",
+        "racing",
+        "tax_revenue_regulation",
+        "general_expansion"
+      ],
+      "classification": "package",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2011-2012/20120508117.pdf",
+          "locator": "Printed p.7225 / PDF p.73, Jungbauer motion begins; printed p.7309 / PDF p.157 article 5 RACINO; printed p.7318 / PDF p.166 failed named adoption roll; page images reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/SF/2391/",
+          "locator": "May 8 Special Order and final passage history, separate from failed amendment."
+        }
+      ],
+      "tally": {
+        "yea": 26,
+        "nay": 40
+      },
+      "namedYeaList": [
+        "Chamberlain",
+        "Daley",
+        "DeKruif",
+        "Fischbach",
+        "Gimse",
+        "Ingebrigtsen",
+        "Jungbauer",
+        "Koch",
+        "Langseth",
+        "Magnus",
+        "Metzen",
+        "Michel",
+        "Miller",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Olson",
+        "Ortman",
+        "Parry",
+        "Robling",
+        "Senjem",
+        "Sheran",
+        "Sparks",
+        "Stumpf",
+        "Wiger",
+        "Wolf"
+      ],
+      "namedNayList": [
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Dahms",
+        "Dibble",
+        "Dziedzic",
+        "Eaton",
+        "Gazelka",
+        "Gerlach",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Harrington",
+        "Hayden",
+        "Higgins",
+        "Hoffman",
+        "Howe",
+        "Kelash",
+        "Koenen",
+        "Kruse",
+        "Latz",
+        "Lillie",
+        "Limmer",
+        "Lourey",
+        "Marty",
+        "McGuire",
+        "Pappas",
+        "Pederson",
+        "Reinert",
+        "Rest",
+        "Rosen",
+        "Saxhaug",
+        "Sieben",
+        "Skoe",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Vandeveer"
+      ],
+      "choices": [
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:60",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:54",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:44",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "package_question_only_no_constituent_position",
+          "identityBasis": "LRL individual 87th-session record verified with chamber and historical district; crossmatched stable projected LRL identity. Do not infer present position."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Chamberlain",
+        "Daley",
+        "DeKruif",
+        "Fischbach",
+        "Gimse",
+        "Ingebrigtsen",
+        "Jungbauer",
+        "Koch",
+        "Langseth",
+        "Magnus",
+        "Metzen",
+        "Michel",
+        "Miller",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Olson",
+        "Ortman",
+        "Parry",
+        "Robling",
+        "Senjem",
+        "Sheran",
+        "Sparks",
+        "Stumpf",
+        "Wiger",
+        "Wolf",
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Dahms",
+        "Dziedzic",
+        "Eaton",
+        "Gazelka",
+        "Gerlach",
+        "Goodwin",
+        "Hall",
+        "Hann",
+        "Harrington",
+        "Hayden",
+        "Higgins",
+        "Hoffman",
+        "Howe",
+        "Kelash",
+        "Koenen",
+        "Kruse",
+        "Lillie",
+        "Limmer",
+        "Lourey",
+        "McGuire",
+        "Pappas",
+        "Pederson",
+        "Reinert",
+        "Rest",
+        "Rosen",
+        "Saxhaug",
+        "Sieben",
+        "Skoe",
+        "Thompson",
+        "Tomassoni",
+        "Torres Ray",
+        "Vandeveer"
+      ],
+      "sourceReview": "Official Senate journal named roll page image inspected and official bill status/text reviewed; individual LRL service records verified. Source receipt/alias and original retention pending.",
       "namedVoteVerified": true,
       "originalRetentionVerified": false,
       "productionAdmissionVerified": false,
