@@ -37,7 +37,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 51,
-        "withSportsSharedReference": 2
+        "withSportsSharedReference": 2,
+        "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
@@ -45,7 +46,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 150,
-        "withSportsSharedReference": 56
+        "withSportsSharedReference": 56,
+        "withUnresolvedLead": 0
       }
     },
     "racing": {
@@ -55,15 +57,17 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 50,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
         "proposal_specific_evidence": 115,
         "package_context_only": 0,
-        "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 35,
-        "withSportsSharedReference": 26
+        "unresolved_source_lead": 10,
+        "reviewed_unknown_in_bounded_screen": 25,
+        "withSportsSharedReference": 26,
+        "withUnresolvedLead": 37
       }
     },
     "charitable": {
@@ -73,7 +77,8 @@
         "package_context_only": 2,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 48,
-        "withSportsSharedReference": 1
+        "withSportsSharedReference": 1,
+        "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
@@ -81,7 +86,8 @@
         "package_context_only": 10,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 88,
-        "withSportsSharedReference": 19
+        "withSportsSharedReference": 19,
+        "withUnresolvedLead": 0
       }
     },
     "electronic_pulltabs": {
@@ -91,7 +97,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 50,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
@@ -99,7 +106,8 @@
         "package_context_only": 2,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 63,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 0
       }
     },
     "casino_expansion": {
@@ -109,7 +117,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 50,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
@@ -117,7 +126,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 150,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 0
       }
     },
     "online_emerging": {
@@ -127,7 +137,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 50,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
@@ -135,7 +146,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 97,
-        "withSportsSharedReference": 19
+        "withSportsSharedReference": 19,
+        "withUnresolvedLead": 0
       }
     },
     "tax_revenue_regulation": {
@@ -145,7 +157,8 @@
         "package_context_only": 2,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 48,
-        "withSportsSharedReference": 2
+        "withSportsSharedReference": 2,
+        "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
@@ -153,7 +166,8 @@
         "package_context_only": 62,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 64,
-        "withSportsSharedReference": 76
+        "withSportsSharedReference": 76,
+        "withUnresolvedLead": 0
       }
     },
     "safeguards": {
@@ -163,7 +177,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 51,
-        "withSportsSharedReference": 2
+        "withSportsSharedReference": 2,
+        "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
@@ -171,7 +186,8 @@
         "package_context_only": 1,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 149,
-        "withSportsSharedReference": 67
+        "withSportsSharedReference": 67,
+        "withUnresolvedLead": 0
       }
     },
     "general_expansion": {
@@ -181,7 +197,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 48,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
@@ -189,7 +206,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 149,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 0
       }
     },
     "lottery": {
@@ -199,7 +217,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 50,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 1
       },
       "returning": {
         "n": 150,
@@ -207,7 +226,8 @@
         "package_context_only": 0,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 147,
-        "withSportsSharedReference": 0
+        "withSportsSharedReference": 0,
+        "withUnresolvedLead": 0
       }
     }
   },
@@ -589,7 +609,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -825,7 +859,21 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -1027,8 +1075,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -2077,8 +2139,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -2309,7 +2385,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -2571,7 +2661,21 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -2859,8 +2963,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -3084,7 +3202,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -3363,7 +3495,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -3684,7 +3830,21 @@
               "choice": "moved_amendment"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -4124,7 +4284,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -4407,7 +4581,21 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -4643,7 +4831,21 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -4873,7 +5075,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -5780,7 +5996,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -6275,7 +6505,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -7114,7 +7358,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -7638,7 +7896,21 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "package_context_only",
@@ -8694,7 +8966,21 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -9119,8 +9405,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -9590,8 +9890,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -9761,7 +10075,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -9941,7 +10269,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -10137,8 +10479,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -10378,8 +10734,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -11330,7 +11700,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -11788,7 +12172,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -13356,7 +13754,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -13634,8 +14046,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -13959,7 +14385,21 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -14465,7 +14905,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "package_context_only",
@@ -14951,7 +15405,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "package_context_only",
@@ -15271,7 +15739,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "package_context_only",
@@ -15551,8 +16033,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "package_context_only",
@@ -15833,7 +16329,21 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -16226,8 +16736,22 @@
           "presentPosition": "unknown"
         },
         "racing": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "unresolved_source_lead",
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -16479,7 +17003,21 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "leads": [
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V12",
+              "choice": "nay",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            },
+            {
+              "type": "stored_unreconciled_roll",
+              "ref": "V11",
+              "choice": "yea",
+              "qualification": "named choice not independently source reconciled; V12 procedure only"
+            }
+          ]
         },
         "charitable": {
           "status": "proposal_specific_evidence",
@@ -16558,7 +17096,9 @@
     "fullCIExecuted": false,
     "productionAdmission": false,
     "protectedArchiveRuns": false,
-    "sourceQueueUnchanged": true
+    "sourceQueueUnchanged": true,
+    "storedV11V12MembersWithExplicitHold": 37,
+    "allOriginalRowsPreservedByReference": true
   },
   "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations."
 }
