@@ -84,10 +84,19 @@ async function capture(url,budget,mime,request={}){
 }
 const read=f=>JSON.parse(readFileSync(dir+f,'utf8'));
 async function main(){
- check(process.argv.length===3&&['journals','resolutions'].includes(process.argv[2])&&process.env.GITHUB_REPOSITORY==='killjoy00/votepredict'&&process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_HEAD_REF==='evidence/1697-mn-source-verification-checkpoint'&&process.env.GITHUB_RUN_ATTEMPT==='1'&&/^\d+$/.test(process.env.GITHUB_RUN_ID??'')&&!process.env.NEON_API_KEY&&!process.env.DATABASE_URL&&!process.env.NEON_DATABASE_URL,'KEYLESS_GATE');
+ check(process.argv.length===3&&['journals','resolutions','journal-markup'].includes(process.argv[2])&&process.env.GITHUB_REPOSITORY==='killjoy00/votepredict'&&process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_HEAD_REF==='evidence/1697-mn-source-verification-checkpoint'&&process.env.GITHUB_RUN_ATTEMPT==='1'&&/^\d+$/.test(process.env.GITHUB_RUN_ID??'')&&!process.env.NEON_API_KEY&&!process.env.DATABASE_URL&&!process.env.NEON_DATABASE_URL,'KEYLESS_GATE');
  const inventory=read('2027-incoming-house-session-inventory-20261203.json'),base=read('2027-minnesota-source-verification-checkpoint-20261206.json');
  check(inventory.ownerIssue===1697&&inventory.sessions.length===14&&base.ownerIssue===1697&&base.resolutionExceptions.length===9,'SCOPE');
  const budget={started:Date.now(),bytes:0,requests:0};
+ if(process.argv[2]==='journal-markup'){
+  for(const session of ['257','252']){
+   const url=HOST+'/Journals/'+session,raw=await capture(url,budget,'text/html'),html=new TextDecoder('utf-8',{fatal:true}).decode(raw);
+   const anchors=[...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)].map(m=>({index:m.index,markup:m[0].slice(0,500)})).filter(x=>/\/cco\/journals\/|>\s*(?:HTML|PDF)\s*</i.test(x.markup));
+   const snippets=anchors.slice(0,6).map(a=>({anchor:a.markup,preceding:html.slice(Math.max(0,a.index-400),a.index)}));
+   console.log('MNMARKUP '+JSON.stringify({session,sourceUrl:url,bodySha256:sha(raw),bodyBytes:raw.length,candidateAnchors:anchors.length,snippets}));
+  }
+  return;
+ }
  if(process.argv[2]==='journals'){
   const discovery=['2027-minnesota-state-discovery-01-07-20261205.json','2027-minnesota-state-discovery-08-14-20261205.json','2027-minnesota-state-discovery-15-21-20261205.json','2027-minnesota-state-discovery-22-29-20261205.json','2027-state-vote-exception-discovery-20261205.json'].map(read);
   const extra=read('2027-minnesota-baseline-ordinal-crosswalk-20261206.json');
