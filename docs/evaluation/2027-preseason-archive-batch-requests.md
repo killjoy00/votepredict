@@ -78,3 +78,8 @@ First marked run 47675239446 failed closed with no new receipt or start; exact u
 ## December 6 — government-house-2 activation request
 
 First Minnesota tranche completed and independently reconciled: 29/29 exact originals, 128 choices. Request the next unchanged frozen 29-source / 236-choice tranche only after exact PR and main CI, remaining daily capacity and no protected concurrency. No new source/model/serving writes or deployment.
+
+
+## December 6 — government-house-3 prepared (not activated)
+
+Next frozen 29-source / 69-existing-choice Minnesota tranche. Do not activate before successful and independently reconciled government-house-2 receipt and ledger readback, exact PR/main CI, available historical daily slot, no competing protected operation or advisory lock. New pure Minnesota state original replay helper and tests are staged for later exact-fingerprint state acquisition review. No integration or admission of additional named choices from the helper yet; no production writes, other than separately approved bounded archive batch, or deployment/model changes.
