@@ -89,7 +89,7 @@ export function reviewGovernmentOriginals(member:ProjectedMember,rows:Government
  // retained source body, review receipt and terminal archive proof above.
  if(olson.schemaVersion!=='2027-olson-reviewed-floor-rolls-v1'||olson.ownerIssue!==1697||olson.lrlId!=='15701'||
     olson.historicalOffice!=='Michigan House'||olson.historicalParty!=='R'||olson.historicalDistrict!=='55'||
-    olson.reviewed.length!==110||new Set(olson.reviewed.map(v=>v.date+':'+v.roll)).size!==110||
+    olson.reviewed.length!==132||new Set(olson.reviewed.map(v=>v.date+':'+v.roll)).size!==132||
     olson.servingEligible||olson.canonicalWriteAllowed||olson.modelWeight!==0)throw Error('Pinned Olson review scope');
  const michiganChoices=member.lrlId==='15701'?olson.reviewed.flatMap(v=>{
    const d=local.get(v.sourceUrl),pin=pdfProbe.results.find(r=>r.sourceUrl===v.sourceUrl&&r.lrlId==='15701'&&r.state==='publisher_pdf_context_located');
