@@ -73,3 +73,8 @@ After the verified 18-document first tranche and merged owner-approved historica
 ## December 6 — government-house-1 controlled diagnostic retry (supersedes tranche 2 preparation)
 
 First marked run 47675239446 failed closed with no new receipt or start; exact unchanged 29-source/128-choice tranche retry only after fresh current-main/CI, ledger and advisory-lock clearance. New bounded safe failure diagnostics; no change to source/role/daily/transaction or deployment guards. Stop on unexpected failure and reconcile. Do not activate government-house-2 until tranche 1 is independently reconciled.
+
+
+## December 6 — government-house-2 activation request
+
+First Minnesota tranche completed and independently reconciled: 29/29 exact originals, 128 choices. Request the next unchanged frozen 29-source / 236-choice tranche only after exact PR and main CI, remaining daily capacity and no protected concurrency. No new source/model/serving writes or deployment.
