@@ -35,8 +35,8 @@
     "observedFloorMarkers": 1530,
     "namedFloorCandidates": 1455,
     "pinnedVerifiedFloor": 216,
-    "supplementalQuestionMatchedPendingArchive": 26,
-    "otherNamedCandidatesPendingQuestionReview": 1213,
+    "supplementalQuestionMatchedPendingArchive": 28,
+    "otherNamedCandidatesPendingQuestionReview": 1211,
     "noNamedChoiceMarkers": 3,
     "unresolvedFloorMarkers": 72,
     "explicitCommitteeDecisionsTextReviewedPendingExactByteCrossmatch": 3,
@@ -51,7 +51,9 @@
     "explicitQuestionCandidatesFromExactReplay": 969,
     "unclassifiedAfterExactReplay": 244,
     "exactReplaySourceHolds": 0,
-    "exactReplayNamedChoiceMismatches": 0
+    "exactReplayNamedChoiceMismatches": 0,
+    "explicitQuestionCandidatesIndependentlyCorroborated": 2,
+    "explicitQuestionCandidatesPendingIndependentReview": 967
   },
   "rules": [
     "Floor event keys include date and roll, not bill alone; committee keys distinguish committee and decision type.",
@@ -62,7 +64,8 @@
     "Publisher text retrieval sometimes failed, especially page images; the 216 reviewed rows retain original pinned list/tally digest evidence and distinguish publisher-image review from text/history review.",
     "All 1239 later named candidates remain outside the pinned profile manifest. One supplemental gambling concurrence has semantic review but is not retained. Other rows require question/outcome review and archive checks.",
     "Publisher-text exception findings are stored separately from the checksum-backed pinned manifest. All 72 roll holds and 11 source parser holds remain exact-byte verification obligations; 26 roll holds now have explicit provisional source-text question, named choice and tally. Two new opening-day decisions are outside the original marker denominator.",
-    "The 1213 previously unreviewed named candidates now have exact-byte replay across 142 journals. 969 have explicit, conservatively classified passage or concurrence question/outcome; 244 remain unclassified. The 969 machine-derived question candidates are not independently source-semantic reviewed or archived; preserve them separately from manual supplemental matches and do not promote to profile admission. The old unreviewedNamedRolls list remains the formal independent-review queue; use exactQuestionReplay to identify the much smaller unresolved-question queue. No new retention or serving use."
+    "The 1213 previously unreviewed named candidates now have exact-byte replay across 142 journals. 969 have explicit, conservatively classified passage or concurrence question/outcome; 244 remain unclassified. The 969 machine-derived question candidates are not independently source-semantic reviewed or archived; preserve them separately from manual supplemental matches and do not promote to profile admission. The old unreviewedNamedRolls list remains the formal independent-review queue; use exactQuestionReplay to identify the much smaller unresolved-question queue. No new retention or serving use.",
+    "Two exact replay rows (SB1077 and HB5546) independently corroborated with Michigan Legislature official bill history, including exact date/roll/tallies and bill version. Count within the 969 replay candidates, not additional to them; move to supplemental manual question-matched queue. No archive or admission."
   ],
   "committeeDecisions": [
     {
@@ -916,6 +919,68 @@
       "archiveState": "not retained; original exact-byte retention verification required",
       "servingEligible": false,
       "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-07-066.pdf"
+    },
+    {
+      "date": "2012-05-30",
+      "journalNumber": 54,
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-30-054.pdf",
+      "bodySha256": "75e9b3d3f1e3a649af92a094b54211d8c37ef804473e9e71295e058bc3aaa28f",
+      "bodyBytes": 694971,
+      "roll": 331,
+      "state": "EXPLICIT_QUESTION_CANDIDATE",
+      "bill": "SB1077",
+      "question": "Third reading and passage",
+      "outcome": "Passed",
+      "actionKind": "passage",
+      "topic": "Raffle-license eligibility for a fraternal organization not affiliated with a national organization",
+      "choice": "yea",
+      "yeas": 109,
+      "nays": 1,
+      "firstPdfPage": 23,
+      "lastPdfPage": 24,
+      "firstPrintedPage": 1029,
+      "lastPrintedPage": 1030,
+      "questionContextSha256": "0aaa4a69d619ef97012227bbed8a813087ab2c0a3a659de94eabc681285b5b96",
+      "eventKey": "MI:House:2012-05-30:331",
+      "evidenceState": "exact_byte_replay_plus_independent_official_bill_history_question_and_tally_match_pending_original_retention",
+      "originalRetained": false,
+      "servingEligible": false,
+      "billHistory": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2012-SB-1077",
+      "version": "Senate substitute S-2; House passed without amendment",
+      "outcomeNote": "House passed; bill subsequently enacted as PA 189 of 2012",
+      "archiveState": "not retained; original exact-byte retention verification required",
+      "officialQuestionSource": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2012-SB-1077"
+    },
+    {
+      "date": "2012-11-08",
+      "journalNumber": 73,
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-11-08-073.pdf",
+      "bodySha256": "b4bf946046da2ce3361dbf46bb4e44d18b541bb98562d994253dded1df0c3796",
+      "bodyBytes": 86962,
+      "roll": 592,
+      "state": "EXPLICIT_QUESTION_CANDIDATE",
+      "bill": "HB5546",
+      "question": "Third reading and passage",
+      "outcome": "Passed",
+      "actionKind": "passage",
+      "topic": "Amend horse racing law of 1995",
+      "choice": "yea",
+      "yeas": 91,
+      "nays": 16,
+      "firstPdfPage": 4,
+      "lastPdfPage": 5,
+      "firstPrintedPage": 2250,
+      "lastPrintedPage": 2251,
+      "questionContextSha256": "3464232ec1729bb3b01c8374eacfb8411ad68f7ab1dcddeb6213428b610c94a3",
+      "eventKey": "MI:House:2012-11-08:592",
+      "evidenceState": "exact_byte_replay_plus_independent_official_bill_history_question_and_tally_match_pending_original_retention",
+      "originalRetained": false,
+      "servingEligible": false,
+      "billHistory": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2012-HB-5546",
+      "version": "House substitute H-1 as amended",
+      "outcomeNote": "House passed; subsequent Senate passage; pocket veto in January 2013",
+      "archiveState": "not retained; original exact-byte retention verification required",
+      "officialQuestionSource": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2012-HB-5546"
     }
   ],
   "journals": [
@@ -7830,8 +7895,7 @@
         327,
         328,
         329,
-        330,
-        331
+        330
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
@@ -7864,8 +7928,14 @@
           330
         ],
         "independentReviewPending": true,
-        "originalRetained": false
-      }
+        "originalRetained": false,
+        "independentQuestionReviewedRolls": [
+          331
+        ]
+      },
+      "supplementalQuestionReviewedRolls": [
+        331
+      ]
     },
     {
       "year": 2012,
@@ -8962,7 +9032,6 @@
       "verifiedPinnedCount": 0,
       "verifiedPinnedRolls": [],
       "unreviewedNamedRolls": [
-        592,
         593
       ],
       "noNamedChoiceRolls": [],
@@ -8979,8 +9048,14 @@
         ],
         "questionReviewStillRequiredRolls": [],
         "independentReviewPending": true,
-        "originalRetained": false
-      }
+        "originalRetained": false,
+        "independentQuestionReviewedRolls": [
+          592
+        ]
+      },
+      "supplementalQuestionReviewedRolls": [
+        592
+      ]
     },
     {
       "year": 2012,
