@@ -1,11 +1,11 @@
 # Temporary public-only closeout diagnostic; never merge.
-name: 1697 Olson targeted exception closeout
+name: 1697 Olson final six public source exceptions
 on:
   pull_request:
     types: [synchronize]
     paths:
       - '.github/workflows/1697-olson-closeout.yml'
-      - 'scripts/probe-2027-olson-closeout-exceptions.mjs'
+      - 'scripts/probe-2027-olson-final-six-sources.mjs'
 permissions:
   contents: read
 concurrency:
@@ -16,11 +16,6 @@ jobs:
     if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'olson-source-verification-1697-20261206' && github.event.pull_request.number == 1735 && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 6
-    strategy:
-      max-parallel: 2
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,4 +25,4 @@ jobs:
         with:
           node-version: 22
       - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
-      - run: node scripts/probe-2027-olson-closeout-exceptions.mjs ${{ matrix.shard }}
+      - run: node scripts/probe-2027-olson-final-six-sources.mjs
