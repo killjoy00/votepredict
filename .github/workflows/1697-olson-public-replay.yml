@@ -1,0 +1,34 @@
+# Temporary read-only public-source diagnostic. Remove before integration.
+name: 1697 Olson exact public question replay
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - '.github/workflows/1697-olson-public-replay.yml'
+      - 'scripts/probe-2027-olson-semantic-replay.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: olson-public-replay-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'olson-source-verification-1697-20261206' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Replay only frozen previously fingerprinted journals
+        run: node --experimental-strip-types scripts/probe-2027-olson-semantic-replay.mjs ${{ matrix.shard }}
