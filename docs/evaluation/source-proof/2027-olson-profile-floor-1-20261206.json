@@ -15217,7 +15217,7 @@
    "question": "Shall the judgment of the Chair stand as the judgment of the House?",
    "actionKind": "procedure",
    "outcome": "Chair judgment stood",
-   "topic": "Amend 1931 PA 328",
+   "topic": "Senior-facility card-playing exemption: procedural appeal of Chair's ruling on proposed H-2 substitute; not passage",
    "proposalAttribution": "publisher proposal heading",
    "questionEvidence": "by 1996 PA 539. The bill was read a second time. Rep. Byrum moved to substitute (H-2) the bill. The question being on the adoption of the substitute (H-2) offered by Rep. Byrum, Point of Order Rep. Segal requested a ruling of the Chair on how, under House Rule 12, a request for division of the house can be recog- nized. The Chair ruled the division can be granted when a member is recognized and requests a division. Rep. Segal appealed the decision of the Chair. The question being, “Shall the judgment of the Chair stand as the judgment of the House?” The judgment of the Chair stood as the judgment of the House, a majority of the members present voting therefor, by yeas and nays, as follows:",
    "versionHint": null,
@@ -15227,7 +15227,8 @@
    "historicalParty": "R",
    "evidenceState": "targeted_exact_question_extraction",
    "sourceQuestionExcerpt": "Rep. Byrum moved to substitute (H-2) the bill. The question being on the adoption of the substitute (H-2) offered by Rep. Byrum, The question being, “Shall the judgment of the Chair stand as the judgment of the House?” The judgment of the Chair stood as the judgment of the House, a majority of the members present voting therefor, by",
-   "archiveState": "exact source fingerprint; archive operator retention required"
+   "archiveState": "exact source fingerprint; archive operator retention required",
+   "gamblingContext": "procedure only; do not interpret yea as substantive support for bill or substitute"
   },
   {
    "date": "2012-03-29",
