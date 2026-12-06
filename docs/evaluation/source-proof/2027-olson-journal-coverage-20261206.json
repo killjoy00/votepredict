@@ -46,7 +46,12 @@
     "newOpeningDayMarkersPendingExactReplay": 2,
     "observedFloorMarkerLowerBound": 1532,
     "openJournalLevelHoldsWithPublisherTextAccess": 1,
-    "openJournalLevelHoldsWithoutPublisherTextAccess": 10
+    "openJournalLevelHoldsWithoutPublisherTextAccess": 10,
+    "exactReplayMatchedPreviouslyUnreviewedCandidates": 1213,
+    "explicitQuestionCandidatesFromExactReplay": 969,
+    "unclassifiedAfterExactReplay": 244,
+    "exactReplaySourceHolds": 0,
+    "exactReplayNamedChoiceMismatches": 0
   },
   "rules": [
     "Floor event keys include date and roll, not bill alone; committee keys distinguish committee and decision type.",
@@ -56,7 +61,8 @@
     "No zero-roll journal has been declared committee-complete. Original retention is evidenced by the archive operator checkpoint, not a new production read.",
     "Publisher text retrieval sometimes failed, especially page images; the 216 reviewed rows retain original pinned list/tally digest evidence and distinguish publisher-image review from text/history review.",
     "All 1239 later named candidates remain outside the pinned profile manifest. One supplemental gambling concurrence has semantic review but is not retained. Other rows require question/outcome review and archive checks.",
-    "Publisher-text exception findings are stored separately from the checksum-backed pinned manifest. All 72 roll holds and 11 source parser holds remain exact-byte verification obligations; 26 roll holds now have explicit provisional source-text question, named choice and tally. Two new opening-day decisions are outside the original marker denominator."
+    "Publisher-text exception findings are stored separately from the checksum-backed pinned manifest. All 72 roll holds and 11 source parser holds remain exact-byte verification obligations; 26 roll holds now have explicit provisional source-text question, named choice and tally. Two new opening-day decisions are outside the original marker denominator.",
+    "The 1213 previously unreviewed named candidates now have exact-byte replay across 142 journals. 969 have explicit, conservatively classified passage or concurrence question/outcome; 244 remain unclassified. The 969 machine-derived question candidates are not independently source-semantic reviewed or archived; preserve them separately from manual supplemental matches and do not promote to profile admission. The old unreviewedNamedRolls list remains the formal independent-review queue; use exactQuestionReplay to identify the much smaller unresolved-question queue. No new retention or serving use."
   ],
   "committeeDecisions": [
     {
@@ -1092,7 +1098,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [],
+        "questionReviewStillRequiredRolls": [
+          3
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1179,7 +1197,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          5
+        ],
+        "questionReviewStillRequiredRolls": [
+          4
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1202,7 +1234,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [],
+        "questionReviewStillRequiredRolls": [
+          6
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1225,7 +1269,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [
+          7
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1296,7 +1352,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          10,
+          11
+        ],
+        "questionReviewStillRequiredRolls": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1324,7 +1398,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "questionReviewStillRequiredRolls": [
+          21
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1348,7 +1440,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          23
+        ],
+        "questionReviewStillRequiredRolls": [
+          22
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1371,7 +1477,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [
+          24
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1395,7 +1513,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          26
+        ],
+        "questionReviewStillRequiredRolls": [
+          25
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1419,7 +1551,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          27,
+          28
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1443,7 +1588,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          29,
+          30
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1466,7 +1624,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [
+          31
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1489,7 +1659,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [
+          32
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1515,7 +1697,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          35,
+          36
+        ],
+        "questionReviewStillRequiredRolls": [
+          33,
+          34
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1539,7 +1737,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [],
+        "questionReviewStillRequiredRolls": [
+          37,
+          38
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1565,7 +1776,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          39,
+          40,
+          41,
+          42
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1590,7 +1816,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          43,
+          44,
+          45
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1622,7 +1862,29 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 10,
+        "explicitQuestionCandidateRolls": [
+          46,
+          47,
+          48,
+          49,
+          50,
+          52,
+          53
+        ],
+        "questionReviewStillRequiredRolls": [
+          51,
+          54,
+          55
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1657,7 +1919,32 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 13,
+        "explicitQuestionCandidateRolls": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          65,
+          66,
+          67,
+          68
+        ],
+        "questionReviewStillRequiredRolls": [
+          56,
+          64
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1682,7 +1969,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          69,
+          70,
+          71
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1707,7 +2008,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          72,
+          73,
+          74
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1732,7 +2047,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          75,
+          76
+        ],
+        "questionReviewStillRequiredRolls": [
+          77
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1788,7 +2118,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1815,7 +2161,24 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          84,
+          85,
+          86
+        ],
+        "questionReviewStillRequiredRolls": [
+          83,
+          87
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1845,7 +2208,26 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 8,
+        "explicitQuestionCandidateRolls": [
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1870,7 +2252,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          96,
+          97,
+          98
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1893,7 +2289,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [],
+        "questionReviewStillRequiredRolls": [
+          99
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1918,7 +2326,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          101,
+          102
+        ],
+        "questionReviewStillRequiredRolls": [
+          100
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -1943,7 +2366,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          103,
+          104
+        ],
+        "questionReviewStillRequiredRolls": [
+          105
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2168,7 +2606,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2196,7 +2652,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          137,
+          138,
+          139,
+          141,
+          142
+        ],
+        "questionReviewStillRequiredRolls": [
+          140
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2221,7 +2695,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          143,
+          144,
+          145
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2245,7 +2733,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          146,
+          147
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2272,7 +2773,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          148,
+          149,
+          150,
+          151,
+          152
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2297,7 +2814,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [],
+        "questionReviewStillRequiredRolls": [
+          153,
+          154,
+          155
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2356,7 +2887,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          157,
+          158
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2382,7 +2926,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          159,
+          160,
+          161,
+          162
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2410,7 +2969,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          163,
+          164,
+          165,
+          166
+        ],
+        "questionReviewStillRequiredRolls": [
+          167,
+          168
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2477,7 +3054,38 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 19,
+        "explicitQuestionCandidateRolls": [
+          188,
+          189,
+          190,
+          191
+        ],
+        "questionReviewStillRequiredRolls": [
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2502,7 +3110,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          192,
+          193,
+          194
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2607,7 +3229,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          205,
+          206
+        ],
+        "questionReviewStillRequiredRolls": [
+          207
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2635,7 +3272,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          209,
+          210,
+          211,
+          213
+        ],
+        "questionReviewStillRequiredRolls": [
+          208,
+          212
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2681,7 +3336,43 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 24,
+        "explicitQuestionCandidateRolls": [
+          214,
+          215,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236
+        ],
+        "questionReviewStillRequiredRolls": [
+          216,
+          237
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2710,7 +3401,26 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          239,
+          240,
+          241,
+          242,
+          243
+        ],
+        "questionReviewStillRequiredRolls": [
+          238,
+          244
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2743,7 +3453,30 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 11,
+        "explicitQuestionCandidateRolls": [
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          255
+        ],
+        "questionReviewStillRequiredRolls": [
+          254
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2813,7 +3546,67 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 48,
+        "explicitQuestionCandidateRolls": [
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          291,
+          294,
+          295,
+          296,
+          298,
+          303
+        ],
+        "questionReviewStillRequiredRolls": [
+          256,
+          270,
+          271,
+          278,
+          290,
+          292,
+          293,
+          297,
+          299,
+          300,
+          301,
+          302
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2879,7 +3672,34 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 15,
+        "explicitQuestionCandidateRolls": [
+          307,
+          308,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315
+        ],
+        "questionReviewStillRequiredRolls": [
+          304,
+          305,
+          306,
+          309,
+          316,
+          317,
+          318
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2909,7 +3729,24 @@
       "committeeReviewStatus": "not_exhaustively_scanned",
       "supplementalQuestionReviewedRolls": [
         322
-      ]
+      ],
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          319,
+          320,
+          321,
+          323
+        ],
+        "questionReviewStillRequiredRolls": [
+          324
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2956,7 +3793,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          325,
+          326,
+          327,
+          328
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -2979,7 +3831,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [
+          329
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3005,7 +3869,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          330,
+          331,
+          332,
+          333
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3034,7 +3913,26 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          335,
+          336,
+          340
+        ],
+        "questionReviewStillRequiredRolls": [
+          334,
+          337,
+          338,
+          339
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3074,7 +3972,36 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 18,
+        "explicitQuestionCandidateRolls": [
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3102,7 +4029,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          359,
+          360,
+          361,
+          362,
+          364
+        ],
+        "questionReviewStillRequiredRolls": [
+          363
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3127,7 +4072,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          366,
+          367
+        ],
+        "questionReviewStillRequiredRolls": [
+          365
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3156,7 +4116,26 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          368,
+          370,
+          371,
+          372,
+          373,
+          374
+        ],
+        "questionReviewStillRequiredRolls": [
+          369
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3181,7 +4160,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          375,
+          376,
+          377
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3214,7 +4207,30 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 11,
+        "explicitQuestionCandidateRolls": [
+          379,
+          380,
+          381,
+          382,
+          383,
+          384,
+          385,
+          386,
+          387,
+          388
+        ],
+        "questionReviewStillRequiredRolls": [
+          378
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3251,7 +4267,33 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 15,
+        "explicitQuestionCandidateRolls": [
+          389,
+          390,
+          391,
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401,
+          402,
+          403
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3279,7 +4321,24 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          404,
+          405,
+          406,
+          407,
+          408,
+          409
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3304,7 +4363,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          410,
+          411,
+          412
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3331,7 +4404,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          413,
+          414,
+          415,
+          416,
+          417
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3355,7 +4444,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          419
+        ],
+        "questionReviewStillRequiredRolls": [
+          418
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3380,7 +4483,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          420,
+          421,
+          422
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3403,7 +4520,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [
+          423
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3428,7 +4557,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          424,
+          425,
+          426
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3500,7 +4643,26 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          430,
+          431,
+          432,
+          434,
+          435,
+          436
+        ],
+        "questionReviewStillRequiredRolls": [
+          433
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3528,7 +4690,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          437,
+          438,
+          439,
+          440
+        ],
+        "questionReviewStillRequiredRolls": [
+          441,
+          442
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3555,7 +4735,24 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          443,
+          444,
+          445,
+          446
+        ],
+        "questionReviewStillRequiredRolls": [
+          447
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3588,7 +4785,30 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 11,
+        "explicitQuestionCandidateRolls": [
+          450,
+          454,
+          455,
+          456
+        ],
+        "questionReviewStillRequiredRolls": [
+          448,
+          449,
+          451,
+          452,
+          453,
+          457,
+          458
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3612,7 +4832,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          459,
+          460
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3644,7 +4877,29 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 10,
+        "explicitQuestionCandidateRolls": [
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470
+        ],
+        "questionReviewStillRequiredRolls": [
+          461
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3685,7 +4940,38 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 19,
+        "explicitQuestionCandidateRolls": [
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          481,
+          482,
+          483,
+          489
+        ],
+        "questionReviewStillRequiredRolls": [
+          471,
+          480,
+          484,
+          485,
+          486,
+          487,
+          488
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3714,7 +5000,26 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          491,
+          492,
+          494,
+          495,
+          496
+        ],
+        "questionReviewStillRequiredRolls": [
+          490,
+          493
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3757,7 +5062,40 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 21,
+        "explicitQuestionCandidateRolls": [
+          503,
+          504,
+          505,
+          506,
+          507,
+          508,
+          509,
+          510,
+          511,
+          512,
+          513,
+          514,
+          515,
+          517
+        ],
+        "questionReviewStillRequiredRolls": [
+          497,
+          498,
+          499,
+          500,
+          501,
+          502,
+          516
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3808,7 +5146,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          523,
+          524
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3931,7 +5282,32 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 13,
+        "explicitQuestionCandidateRolls": [
+          569,
+          571,
+          572,
+          573,
+          574,
+          575,
+          576,
+          577,
+          581
+        ],
+        "questionReviewStillRequiredRolls": [
+          570,
+          578,
+          579,
+          580
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -3977,7 +5353,43 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 24,
+        "explicitQuestionCandidateRolls": [
+          583,
+          584,
+          585,
+          586,
+          587,
+          588,
+          589,
+          591,
+          592,
+          593,
+          594,
+          595,
+          596,
+          597,
+          598,
+          599,
+          600,
+          601,
+          602,
+          605
+        ],
+        "questionReviewStillRequiredRolls": [
+          582,
+          590,
+          603,
+          604
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -4013,7 +5425,33 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 14,
+        "explicitQuestionCandidateRolls": [
+          606,
+          607,
+          608,
+          609,
+          610,
+          611,
+          612,
+          613,
+          614,
+          615,
+          616,
+          617,
+          619
+        ],
+        "questionReviewStillRequiredRolls": [
+          618
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2011,
@@ -4169,7 +5607,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4219,7 +5673,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4247,7 +5719,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "questionReviewStillRequiredRolls": [
+          13,
+          14
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4271,7 +5761,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          19,
+          20
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4297,7 +5800,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4322,7 +5840,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          25,
+          26,
+          27
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4355,7 +5887,29 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 11,
+        "explicitQuestionCandidateRolls": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4380,7 +5934,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          39,
+          40,
+          41
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4405,7 +5973,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          42,
+          43,
+          44
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4434,7 +6016,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4461,7 +6061,24 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          52,
+          53,
+          54
+        ],
+        "questionReviewStillRequiredRolls": [
+          55,
+          56
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4488,7 +6105,24 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          57,
+          58
+        ],
+        "questionReviewStillRequiredRolls": [
+          59,
+          60,
+          61
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4542,7 +6176,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          69,
+          70,
+          71
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4565,7 +6213,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [],
+        "questionReviewStillRequiredRolls": [
+          72
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4590,7 +6250,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          73,
+          74,
+          75
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4619,7 +6293,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4645,7 +6337,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          84,
+          85,
+          86
+        ],
+        "questionReviewStillRequiredRolls": [
+          83
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4674,7 +6382,26 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          88,
+          89,
+          90,
+          91,
+          92,
+          93
+        ],
+        "questionReviewStillRequiredRolls": [
+          87
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4701,7 +6428,24 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          94,
+          96
+        ],
+        "questionReviewStillRequiredRolls": [
+          95,
+          97,
+          98
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4725,7 +6469,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [],
+        "questionReviewStillRequiredRolls": [
+          99,
+          100
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4760,7 +6517,32 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 13,
+        "explicitQuestionCandidateRolls": [
+          101,
+          103,
+          105,
+          107,
+          109,
+          112,
+          113
+        ],
+        "questionReviewStillRequiredRolls": [
+          102,
+          104,
+          106,
+          108,
+          110,
+          111
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4786,7 +6568,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          114,
+          115,
+          116,
+          117
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4813,7 +6610,24 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          119,
+          120,
+          121,
+          122
+        ],
+        "questionReviewStillRequiredRolls": [
+          118
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4840,7 +6654,24 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          123,
+          124,
+          125,
+          127
+        ],
+        "questionReviewStillRequiredRolls": [
+          126
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4868,7 +6699,24 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4896,7 +6744,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          135,
+          136,
+          137
+        ],
+        "questionReviewStillRequiredRolls": [
+          134,
+          138,
+          139
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4921,7 +6787,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          140,
+          141,
+          142
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -4946,7 +6826,22 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 3,
+        "explicitQuestionCandidateRolls": [
+          143,
+          144
+        ],
+        "questionReviewStillRequiredRolls": [
+          145
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5018,7 +6913,21 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          172
+        ],
+        "questionReviewStillRequiredRolls": [
+          171
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5047,7 +6956,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5075,7 +7002,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 6,
+        "explicitQuestionCandidateRolls": [
+          181,
+          182,
+          183,
+          184,
+          185
+        ],
+        "questionReviewStillRequiredRolls": [
+          180
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5152,7 +7097,29 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 10,
+        "explicitQuestionCandidateRolls": [
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197
+        ],
+        "questionReviewStillRequiredRolls": [
+          189,
+          198
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5186,7 +7153,31 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 12,
+        "explicitQuestionCandidateRolls": [
+          199,
+          200,
+          202,
+          203,
+          206,
+          207,
+          208,
+          209
+        ],
+        "questionReviewStillRequiredRolls": [
+          201,
+          204,
+          205,
+          210
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5212,7 +7203,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          212,
+          213,
+          214
+        ],
+        "questionReviewStillRequiredRolls": [
+          211
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5256,7 +7263,41 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 22,
+        "explicitQuestionCandidateRolls": [
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236
+        ],
+        "questionReviewStillRequiredRolls": [
+          215
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5291,7 +7332,32 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 13,
+        "explicitQuestionCandidateRolls": [
+          237,
+          238,
+          239,
+          240,
+          241,
+          244,
+          245,
+          246,
+          248,
+          249
+        ],
+        "questionReviewStillRequiredRolls": [
+          242,
+          243,
+          247
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5317,7 +7383,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 3,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 4,
+        "explicitQuestionCandidateRolls": [
+          253
+        ],
+        "questionReviewStillRequiredRolls": [
+          250,
+          251,
+          252
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5370,7 +7452,28 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 10,
+        "explicitQuestionCandidateRolls": [
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5397,7 +7500,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          264,
+          265,
+          266,
+          267,
+          268
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5450,7 +7569,29 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 10,
+        "explicitQuestionCandidateRolls": [
+          269,
+          270,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278
+        ],
+        "questionReviewStillRequiredRolls": [
+          271
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5479,7 +7620,25 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5506,7 +7665,23 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 2,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 5,
+        "explicitQuestionCandidateRolls": [
+          286,
+          287,
+          288,
+          289,
+          290
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5544,7 +7719,35 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 16,
+        "explicitQuestionCandidateRolls": [
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          303,
+          304,
+          305,
+          306
+        ],
+        "questionReviewStillRequiredRolls": [
+          302
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5573,7 +7776,26 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          308,
+          309,
+          310,
+          311,
+          312,
+          313
+        ],
+        "questionReviewStillRequiredRolls": [
+          307
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5613,7 +7835,37 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 18,
+        "explicitQuestionCandidateRolls": [
+          314,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          331
+        ],
+        "questionReviewStillRequiredRolls": [
+          315,
+          316,
+          323,
+          330
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5652,7 +7904,36 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 17,
+        "explicitQuestionCandidateRolls": [
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341,
+          342,
+          343,
+          344,
+          346,
+          347
+        ],
+        "questionReviewStillRequiredRolls": [
+          332,
+          345,
+          348
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5675,7 +7956,19 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 1,
+        "explicitQuestionCandidateRolls": [],
+        "questionReviewStillRequiredRolls": [
+          349
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5775,7 +8068,32 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 13,
+        "explicitQuestionCandidateRolls": [
+          357,
+          359,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          369
+        ],
+        "questionReviewStillRequiredRolls": [
+          358,
+          360,
+          368
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5837,7 +8155,59 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 40,
+        "explicitQuestionCandidateRolls": [
+          373,
+          374,
+          375,
+          376,
+          377,
+          378,
+          379,
+          380,
+          381,
+          382,
+          385,
+          386,
+          388,
+          389,
+          390,
+          391,
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          409
+        ],
+        "questionReviewStillRequiredRolls": [
+          370,
+          371,
+          372,
+          383,
+          384,
+          387,
+          406,
+          407,
+          408
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5877,7 +8247,37 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 18,
+        "explicitQuestionCandidateRolls": [
+          412,
+          413,
+          414,
+          415,
+          417,
+          418,
+          419,
+          421,
+          423,
+          424,
+          425
+        ],
+        "questionReviewStillRequiredRolls": [
+          410,
+          411,
+          416,
+          420,
+          422,
+          426,
+          427
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -5920,7 +8320,40 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 21,
+        "explicitQuestionCandidateRolls": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          448
+        ],
+        "questionReviewStillRequiredRolls": [
+          428,
+          444,
+          445,
+          446,
+          447
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6050,7 +8483,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [],
+        "questionReviewStillRequiredRolls": [
+          511,
+          512
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6411,7 +8857,64 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 45,
+        "explicitQuestionCandidateRolls": [
+          548,
+          549,
+          550,
+          551,
+          552,
+          554,
+          555,
+          556,
+          557,
+          559,
+          560,
+          561,
+          562,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571,
+          574,
+          575,
+          576,
+          578,
+          579,
+          581,
+          582,
+          583,
+          584,
+          585,
+          586,
+          587,
+          588,
+          589,
+          590
+        ],
+        "questionReviewStillRequiredRolls": [
+          547,
+          553,
+          558,
+          563,
+          564,
+          572,
+          573,
+          577,
+          580,
+          591
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6464,7 +8967,20 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 4,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 2,
+        "explicitQuestionCandidateRolls": [
+          592,
+          593
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6497,7 +9013,29 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 11,
+        "explicitQuestionCandidateRolls": [
+          594,
+          595,
+          596,
+          597,
+          598,
+          599,
+          600,
+          601,
+          602,
+          603,
+          604
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6542,7 +9080,42 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 23,
+        "explicitQuestionCandidateRolls": [
+          607,
+          608,
+          609,
+          610,
+          611,
+          612,
+          613,
+          614,
+          615,
+          616,
+          617,
+          619,
+          621,
+          622,
+          623,
+          624,
+          625,
+          626,
+          627
+        ],
+        "questionReviewStillRequiredRolls": [
+          605,
+          606,
+          618,
+          620
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6600,7 +9173,55 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 36,
+        "explicitQuestionCandidateRolls": [
+          629,
+          630,
+          631,
+          632,
+          633,
+          634,
+          635,
+          636,
+          637,
+          638,
+          639,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645,
+          646,
+          647,
+          648,
+          649,
+          650,
+          651,
+          652,
+          653,
+          655,
+          656,
+          657,
+          658,
+          659,
+          660,
+          661,
+          663
+        ],
+        "questionReviewStillRequiredRolls": [
+          628,
+          654,
+          662
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6631,7 +9252,27 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 9,
+        "explicitQuestionCandidateRolls": [
+          664,
+          665,
+          666,
+          667,
+          668,
+          669,
+          670,
+          671,
+          672
+        ],
+        "questionReviewStillRequiredRolls": [],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6668,7 +9309,34 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 15,
+        "explicitQuestionCandidateRolls": [
+          674,
+          675,
+          676,
+          677,
+          678,
+          679,
+          680,
+          681,
+          682,
+          683,
+          686,
+          687
+        ],
+        "questionReviewStillRequiredRolls": [
+          673,
+          684,
+          685
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6722,7 +9390,51 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 32,
+        "explicitQuestionCandidateRolls": [
+          689,
+          690,
+          692,
+          696,
+          697,
+          698,
+          699,
+          700,
+          701,
+          703,
+          704,
+          705,
+          706,
+          707,
+          708,
+          709,
+          710,
+          711,
+          712,
+          713,
+          714,
+          715,
+          716,
+          717,
+          718,
+          719
+        ],
+        "questionReviewStillRequiredRolls": [
+          688,
+          691,
+          693,
+          694,
+          695,
+          702
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6751,7 +9463,26 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 1,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 7,
+        "explicitQuestionCandidateRolls": [
+          724
+        ],
+        "questionReviewStillRequiredRolls": [
+          720,
+          721,
+          722,
+          723,
+          725,
+          726
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -6830,7 +9561,76 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 57,
+        "explicitQuestionCandidateRolls": [
+          728,
+          729,
+          730,
+          731,
+          732,
+          733,
+          734,
+          735,
+          736,
+          737,
+          738,
+          739,
+          740,
+          741,
+          742,
+          743,
+          744,
+          745,
+          746,
+          747,
+          748,
+          749,
+          750,
+          751,
+          752,
+          753,
+          754,
+          755,
+          756,
+          757,
+          758,
+          759,
+          760,
+          761,
+          762,
+          763,
+          764,
+          765,
+          766,
+          767,
+          768,
+          769,
+          770,
+          771,
+          772,
+          773,
+          774,
+          775,
+          776,
+          777,
+          778,
+          779,
+          780,
+          781,
+          782
+        ],
+        "questionReviewStillRequiredRolls": [
+          727,
+          783
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -7004,7 +9804,64 @@
       ],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "exactQuestionReplay": {
+        "workflowRunId": "47708558857",
+        "shard": 0,
+        "exactByteMatched": true,
+        "matchedNamedRolls": 45,
+        "explicitQuestionCandidateRolls": [
+          869,
+          870,
+          871,
+          872,
+          873,
+          874,
+          875,
+          876,
+          877,
+          878,
+          879,
+          881,
+          882,
+          884,
+          885,
+          886,
+          887,
+          888,
+          889,
+          890,
+          894,
+          895,
+          897,
+          898,
+          899,
+          900,
+          901,
+          902,
+          903,
+          904,
+          905,
+          906,
+          907,
+          908,
+          910
+        ],
+        "questionReviewStillRequiredRolls": [
+          880,
+          883,
+          891,
+          892,
+          893,
+          896,
+          909,
+          911,
+          912,
+          913
+        ],
+        "independentReviewPending": true,
+        "originalRetained": false
+      }
     },
     {
       "year": 2012,
@@ -7048,6 +9905,25 @@
       "unresolvedExactByteRollHolds": 72,
       "rollHoldsWithoutTextReview": 46,
       "journalLevelParserHolds": 11
+    }
+  },
+  "exactQuestionReplay": {
+    "path": "docs/evaluation/source-proof/2027-olson-exact-question-replay-20261206.json",
+    "blobSha": "8bce6a4ffa8609e4e43f6f3fb90ec0408630a2d8",
+    "sourceHead": "5e9e37bea2f6f7d765b718d767b13e867c071f6d",
+    "workflowRunId": "47708558857",
+    "summary": {
+      "journals": 142,
+      "attempted": 142,
+      "bytes": 16521626,
+      "matched": 1213,
+      "explicit": 969,
+      "questionHeld": 244,
+      "mismatch": 0,
+      "sourceHolds": 0,
+      "passage": 867,
+      "concurrence": 102,
+      "failed": 3
     }
   }
 }
