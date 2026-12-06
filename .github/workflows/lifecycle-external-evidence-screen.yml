@@ -1,8 +1,6 @@
 name: Lifecycle external evidence screen
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

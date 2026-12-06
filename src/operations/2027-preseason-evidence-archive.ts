@@ -119,8 +119,9 @@ export async function retainPreseasonSourceInTransaction(client:Pick<PoolClient,
     receipt.publisher!==target.publisher||!/^\d{1,20}:1$/.test(receipt.runId)||!Number.isFinite(Date.parse(receipt.observedAt))||
     receipt.rawBodyRetained||receipt.reviewRequired!==true||receipt.servingEligible!==false||receipt.canonicalWriteAllowed!==false||receipt.modelWeight!==0||
     raw.length<1||raw.length>PRESEASON_LIMITS.maxPageBytes||raw.length!==receipt.bodyBytes||hash(raw)!==receipt.bodySha256)throw Error('Invalid preseason source receipt');
-  if(target.kind==='published_education_questionnaire_pdf'&&(raw.length<300||raw.subarray(0,5).toString('ascii')!=='%PDF-'||receipt.identityNameMentioned!==true))throw Error('Invalid education original');
-  await storeBlob(client,raw,target.kind==='published_education_questionnaire_pdf'?'application/pdf':'application/octet-stream',target.kind==='published_education_questionnaire_pdf');
+  const pdf=target.kind==='published_education_questionnaire_pdf'||target.kind==='historical_government_document_pdf';
+  if(pdf&&(raw.length<300||raw.subarray(0,5).toString('ascii')!=='%PDF-'||receipt.identityNameMentioned!==true))throw Error('Invalid PDF original');
+  await storeBlob(client,raw,pdf?'application/pdf':'application/octet-stream',pdf);
     const digest=await storeBlob(client,Buffer.from(JSON.stringify({...receipt,rawBodyRetained:true})),PRESEASON_RECEIPT_TYPE,true);
     const accepted=(await client.query<{accepted_at:Date}>('SELECT accepted_at FROM evidence_content_blobs WHERE sha256=$1',[digest])).rows[0]?.accepted_at;
     if(!accepted||Math.abs(accepted.getTime()-Date.parse(receipt.observedAt))>300000)throw Error('Preseason archive acceptance clock mismatch');
@@ -131,4 +132,15 @@ export async function retainPreseasonSource(db:Pick<Pool,'connect'>,target:Prese
   const client=await db.connect();
   try{await client.query('BEGIN');const digest=await retainPreseasonSourceInTransaction(client,target,receipt,raw);await client.query('COMMIT');return digest;}
   catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
+}
+
+/** Match the new historical receipt reader's authenticated terminal envelope.
+ * Legacy policy/education events retain their original format. */
+export function governmentArchiveTerminalEvent(runId:string,day:string,summary:{batch:string;targets:number;rawBodiesRetained:number;previouslyArchived:number;failed:number;servingEvidenceCreated:number;newVotesInserted?:number}){
+ if(!/^\d{1,20}:1$/.test(runId)||!/^\d{4}-\d{2}-\d{2}$/.test(day)||
+  !/^(government-document-1|government-house-[1-7])$/.test(summary.batch)||
+  ![summary.targets,summary.rawBodiesRetained,summary.previouslyArchived,summary.failed].every(n=>Number.isSafeInteger(n)&&n>=0)||
+  summary.targets<1||summary.targets>PRESEASON_LIMITS.sources||summary.rawBodiesRetained+summary.previouslyArchived+summary.failed!==summary.targets||
+  summary.servingEvidenceCreated!==0||(summary.batch.startsWith('government-house-')&&summary.newVotesInserted!==0))throw Error('Invalid government archive terminal summary');
+ return {schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch:summary.batch,state:summary.failed?'partial_failure':'completed',auth:'existing-protected-neon-role-switch',summary};
 }

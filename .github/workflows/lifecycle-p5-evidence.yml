@@ -1,8 +1,6 @@
 name: Lifecycle P5 evidence allocation
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

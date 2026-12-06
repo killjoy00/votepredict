@@ -1,0 +1,2346 @@
+{
+  "schemaVersion": 1,
+  "issue": 1693,
+  "observedOn": "2026-12-02",
+  "roster": {
+    "path": "docs/evaluation/source-proof/2027-preseason-roster-20261126.json",
+    "sha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+    "priorGapEvent": {
+      "runId": "46790871515",
+      "attempt": 1,
+      "eventSha256": "598345a1fe84159096ab58d61e176c80f5220d977aa07ff946dd74061e7e9f0a"
+    }
+  },
+  "diagnostic": {
+    "pullRequest": 1699,
+    "headSha": "b49e6e049e79cd29345925a4fb440c393e155ab3",
+    "runId": "46911275773",
+    "jobId": "143567278972",
+    "registryReceipt": {
+      "url": "https://register.cfb.mn.gov/reports/api/",
+      "finalUrl": "https://register.cfb.mn.gov/reports/api/",
+      "observedAt": "2026-12-02T15:10:57.132Z",
+      "bodySha256": "d5a7c7fd28696eaec44120c6d258ff2861694ab9f103382270affbf4dd64aab5",
+      "bodyBytes": 106700,
+      "requestBodySha256": "163746c5fefd6687b591a433bcdad088605cec9b49fa873535d4efd609667e44"
+    },
+    "registryRows": 755,
+    "boardOriginalHold": "board_original_unavailable_or_outside_bound",
+    "eisDirectoryReceipt": {
+      "url": "https://register.cfb.mn.gov/reports-and-data/officials-financial-disclosure/agency/60200000/",
+      "finalUrl": "https://register.cfb.mn.gov/reports-and-data/officials-financial-disclosure/agency/60200000/",
+      "observedAt": "2026-12-02T15:10:58.135Z",
+      "bodySha256": "1c74fba6a29b7b99577cb4c7b3132688783a15f816990269ab3fafda68cc863d",
+      "bodyBytes": 136054
+    },
+    "eisNameChecksVerified": 0,
+    "summary": {
+      "targets": 38,
+      "registryLeads": 38,
+      "boardRows": 0,
+      "indexedReferences": 38,
+      "requests": 43,
+      "bytes": 1223887,
+      "reviewOnly": true,
+      "acceptedMatches": 0,
+      "protectedWrites": 0
+    }
+  },
+  "status": {
+    "reviewOnly": true,
+    "admitted": false,
+    "rawIdentityEvidenceRetained": false,
+    "originalReportHeaderVerificationRequired": true,
+    "servingEligible": false,
+    "canonicalWriteAllowed": false,
+    "modelWeight": 0
+  },
+  "counts": {
+    "targets": 38,
+    "activeRegistrations": 38,
+    "exactIndexedPreGeneralReferences": 38,
+    "priorSameSeatRegistrationCorroborated": 36,
+    "changedOfficeBoardCorroborated": 2,
+    "boardIndexedRows": 33,
+    "amendedReferences": 3,
+    "newOriginalsRetained": 0,
+    "admitted": 0
+  },
+  "collectionContract": [
+    "Require an individually reviewed exact LRL ID, seat, registration ID and registry name key; no generic name normalization expansion, fuzzy match, or district-only fallback.",
+    "Bind to the prior gap event and current roster. Re-read live registry and reference; changed identity, amendment, seat, termination or conflicting registration holds for review; do not silently substitute.",
+    "Only Wiener and Jacob have individually documented former House committee exclusions, not a generic other-seat override.",
+    "Verify original PDF header name against exact documented variants, exact registration, exact current chamber/district, filing period and selected amendment before retaining through existing protected archive. Record private source bytes/hash and same-run V2 per established contract.",
+    "Preserve #1695 priority and serialized #1693 acquisition, existing caps, authorization, CI, and exact-head main guards; do not treat this review-only manifest as production approval."
+  ],
+  "records": [
+    {
+      "lrlId": "15631",
+      "seat": "house:1B",
+      "rosterName": "Steve Gander",
+      "electionName": "Steve Gander",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15631",
+      "registrationNumber": "19052",
+      "registryNameKey": "steven gander",
+      "registeredOn": "2024-01-24",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=17",
+          "page": 17,
+          "name": "Steven Gander",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "19052",
+          "candidateName": "Steven Gander",
+          "committeeName": "Gander, Steven House Committee",
+          "district": "1B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "19052",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:10:58.464Z",
+        "bodySha256": "e52199d955b8d9a5fcdaad0e9ad97139028b16625501940084789dc16f887c0c",
+        "bodyBytes": 7931,
+        "requestBodySha256": "28fe4175ae6d317a397595b408682ba6fe78d55ef5c6f13937c7b02c3275c46b",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15629",
+      "seat": "house:2A",
+      "rosterName": "Bidal Duran Jr.",
+      "electionName": "Bidal Duran Jr",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15629",
+      "registrationNumber": "19043",
+      "registryNameKey": "duran bidal jr",
+      "registeredOn": "2024-01-13",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=16",
+          "page": 16,
+          "name": "Bidal Duran",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "19043",
+          "candidateName": "Bidal Jr Duran",
+          "committeeName": "Duran, Bidal Jr House Committee",
+          "district": "2A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "19043",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:10:58.702Z",
+        "bodySha256": "588373da8a51ef5b2f9a4af44027cda6edb0b8796b7fbf0ff1eb9d1adc1ed587",
+        "bodyBytes": 8727,
+        "requestBodySha256": "73397b912bdb9bb6a8b87b7122511b7983bc021167c918c4bcff961c596d427e",
+        "referenceCount": 4
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15623",
+      "seat": "house:3A",
+      "rosterName": "Roger J Skraba",
+      "electionName": "Roger J. Skraba",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15623",
+      "registrationNumber": "18918",
+      "registryNameKey": "roger joseph skraba",
+      "registeredOn": "2022-05-18",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=22",
+          "page": 22,
+          "name": "Roger Joseph Skraba",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18918",
+          "candidateName": "Roger Joseph Skraba",
+          "committeeName": "Skraba, Roger Joseph House Committee",
+          "district": "3A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18918",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:10:59.127Z",
+        "bodySha256": "7ae344d8377fdaccdef63767ea7f0b714e446af379875c42a3549b366c59e472",
+        "bodyBytes": 16879,
+        "requestBodySha256": "604c72b98d503d19b03f7eca03616eee263126c99be7b2841fdd409ee918d776",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15592",
+      "seat": "house:5A",
+      "rosterName": "Krista Knudsen",
+      "electionName": "Krista Knudsen",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15592",
+      "registrationNumber": "18785",
+      "registryNameKey": "krista l knudsen",
+      "registeredOn": "2022-02-23",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=19",
+          "page": 19,
+          "name": "Krista Knudsen",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18785",
+          "candidateName": "Krista L Knudsen",
+          "committeeName": "Knudsen, Krista L House Committee",
+          "district": "5A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report - Amendment #1",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18785",
+        "amendment": 1
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:10:59.468Z",
+        "bodySha256": "48e0da86c623a4aec9871d4cb5d4162c59b92e094a66f18bf2342d3c9063bb42",
+        "bodyBytes": 13108,
+        "requestBodySha256": "efdfec309661dcafe50ac9c1c6776254f299ac0d49c7f683673a3444786d0316",
+        "referenceCount": 4
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15593",
+      "seat": "senate:5",
+      "rosterName": "Mike Wiener",
+      "electionName": "Mike Wiener",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15593",
+      "registrationNumber": "19413",
+      "registryNameKey": "michael wiener",
+      "registeredOn": "2026-02-26",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=23",
+          "page": 23,
+          "name": "Michael Wiener",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18897",
+          "candidateName": "Michael Wiener",
+          "committeeName": "Wiener, Michael House Committee",
+          "district": "5B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": false,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": {
+          "registrationNumber": "18897",
+          "seat": "house:5B",
+          "reason": "separate former House committee; verified Senate registration in official November Board audit and December registry"
+        }
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [
+          {
+            "registrationNumber": "18897",
+            "seat": "house:5B"
+          }
+        ],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "19413",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:10:59.920Z",
+        "bodySha256": "54b007f97c0f0921f8cd435933cbcb5f0b793225dbde087dacfb6bf315d590d6",
+        "bodyBytes": 3387,
+        "requestBodySha256": "596adf148febb8012d6a7cc72203a5fb13c56e60f0312bd1d4166db14eec95b8",
+        "referenceCount": 2
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15595",
+      "seat": "house:8B",
+      "rosterName": "Liish Kozlowski",
+      "electionName": "Liish Kozlowski",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15595",
+      "registrationNumber": "18886",
+      "registryNameKey": "alicia kozlowski",
+      "registeredOn": "2022-04-07",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=19",
+          "page": 19,
+          "name": "Alicia Kozlowski",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18886",
+          "candidateName": "Alicia Kozlowski",
+          "committeeName": "Kozlowski, Alicia House Committee",
+          "district": "8B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18886",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:00.391Z",
+        "bodySha256": "260ad3f53d2df62701a25b5056c30797158a6e48b1d90b65d626acdc99632e2f",
+        "bodyBytes": 18881,
+        "requestBodySha256": "ea91a4b4dde969ec752e783091beb4b6af29469824dd03ddbded3646f206b8e4",
+        "referenceCount": 7
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15428",
+      "seat": "house:9A",
+      "rosterName": "Jeff Backer",
+      "electionName": "Jeff Backer",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15428",
+      "registrationNumber": "17735",
+      "registryNameKey": "backer jeff w jr",
+      "registeredOn": "2014-03-28",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=15",
+          "page": 15,
+          "name": "Jeff Backer",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "17735",
+          "candidateName": "Jeff W Jr Backer",
+          "committeeName": "Backer, Jeff W Jr House Committee",
+          "district": "9A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "17735",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:00.855Z",
+        "bodySha256": "2527a1f2abf9c1f484ffcfd3de750f76a14cab39e01ad3f9ba2e61e55ca6c734",
+        "bodyBytes": 35956,
+        "requestBodySha256": "bdbbac3a13347069c41d0bc7713489be29b8de17132823edbbe48582b891baf8",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15580",
+      "seat": "senate:10",
+      "rosterName": "Nathan Wesenberg",
+      "electionName": "Nathan Wesenberg",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15580",
+      "registrationNumber": "18778",
+      "registryNameKey": "nathanial l wesenberg",
+      "registeredOn": "2022-02-23",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": null,
+        "octoberBulk": {
+          "registrationNumber": "18778",
+          "candidateName": "Nathanial L Wesenberg",
+          "committeeName": "Wesenberg, Nathanial L Senate Committee",
+          "district": "10",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18778",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:01.225Z",
+        "bodySha256": "5795993f68e45d06cfd66975425ed5e9fbefdfafd05a5064fcb9ad029fae3e7c",
+        "bodyBytes": 15350,
+        "requestBodySha256": "637f49ed88052d90bec1dd62872274101cf4f67bc534f28aaaef1227b898cbde",
+        "referenceCount": 6
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15534",
+      "seat": "house:11B",
+      "rosterName": "Nathan Nelson",
+      "electionName": "Nathan Nelson",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15534",
+      "registrationNumber": "18412",
+      "registryNameKey": "nathan d nelson",
+      "registeredOn": "2019-02-20",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=20",
+          "page": 20,
+          "name": "Nathan Nelson",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18412",
+          "candidateName": "Nathan D Nelson",
+          "committeeName": "Nelson, Nathan D House Committee",
+          "district": "11B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18412",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:01.647Z",
+        "bodySha256": "4c2336a74beb9e48610c9ef84a244281273ca6b2d29e5b185ba9890857484c9a",
+        "bodyBytes": 28346,
+        "requestBodySha256": "3857325fc659de86cedce1ec4962b68b3a45d65bc2c9c8f218a2eb450776682c",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15347",
+      "seat": "house:12B",
+      "rosterName": "Mary Franson",
+      "electionName": "Mary Franson",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347",
+      "registrationNumber": "16986",
+      "registryNameKey": "mary d franson",
+      "registeredOn": "2009-12-28",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=17",
+          "page": 17,
+          "name": "Mary Franson",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "16986",
+          "candidateName": "Mary D Franson",
+          "committeeName": "Franson, Mary D House Committee",
+          "district": "12B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "16986",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:02.054Z",
+        "bodySha256": "fb165de142b1e382566785b55d0c565b1395f1ca7f82966d7fd9e9b501df1793",
+        "bodyBytes": 46302,
+        "requestBodySha256": "ab96d03c1af97d92f8f9b3889ecd8fb4e2c807827d0546fbee09ed3e712d18b3",
+        "referenceCount": 4
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15429",
+      "seat": "house:16B",
+      "rosterName": "Dave Baker",
+      "electionName": "Dave Baker",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15429",
+      "registrationNumber": "17700",
+      "registryNameKey": "david dave baker",
+      "registeredOn": "2014-01-29",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=15",
+          "page": 15,
+          "name": "David (Dave) Baker",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "17700",
+          "candidateName": "David (Dave) Baker",
+          "committeeName": "Baker, David (Dave) House Committee",
+          "district": "16B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "17700",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:02.409Z",
+        "bodySha256": "208215c76e25262034060d6bef8c5522bbf56f1853b4797167c82e0f352dcce6",
+        "bodyBytes": 32371,
+        "requestBodySha256": "1f2c1d36b2d7f6f883fa352ea4333ab6d0368ad97d0496f8b30bd50ee4321829",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15481",
+      "seat": "senate:18",
+      "rosterName": "Nick A. Frentz",
+      "electionName": "Nick Frentz",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15481",
+      "registrationNumber": "17919",
+      "registryNameKey": "nick andrew frentz",
+      "registeredOn": "2016-01-04",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=17",
+          "page": 17,
+          "name": "Nick Andrew Frentz",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "17919",
+          "candidateName": "Nick Andrew Frentz",
+          "committeeName": "Frentz, Nick Andrew Senate Committee",
+          "district": "18",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "17919",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:02.830Z",
+        "bodySha256": "a6a07f80561a228d88faf950d1f5ce6939e8e914a32d8045fe761e185decd61e",
+        "bodyBytes": 24661,
+        "requestBodySha256": "9ca6746648b485982087ca143cf371d3de440a0946e1d1bb518e6ec030b007c1",
+        "referenceCount": 4
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15645",
+      "seat": "house:19B",
+      "rosterName": "Thomas J. Sexton",
+      "electionName": "Thomas J. Sexton",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15645",
+      "registrationNumber": "19096",
+      "registryNameKey": "thomas james sexton",
+      "registeredOn": "2024-04-01",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=22",
+          "page": 22,
+          "name": "Thomas James Sexton",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "19096",
+          "candidateName": "Thomas James Sexton",
+          "committeeName": "Sexton, Thomas James House Committee",
+          "district": "19B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "19096",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:03.228Z",
+        "bodySha256": "9f56c12c251ba2deb26a8ef8e795db76e404c70181b73ddc337dbb25e9ed4dbd",
+        "bodyBytes": 15467,
+        "requestBodySha256": "04ecc403595ee2578c656022dc9a808a5dbc34f25c32d4ab6f016b7b5f079d9c",
+        "referenceCount": 4
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15602",
+      "seat": "house:20A",
+      "rosterName": "Pam Altendorf",
+      "electionName": "Pam Altendorf",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15602",
+      "registrationNumber": "18760",
+      "registryNameKey": "pamela altendorf",
+      "registeredOn": "2022-02-02",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=15",
+          "page": 15,
+          "name": "Pamela Altendorf",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18760",
+          "candidateName": "Pamela Altendorf",
+          "committeeName": "Altendorf, Pamela House Committee",
+          "district": "20A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report - Amendment #1",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18760",
+        "amendment": 1
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:03.611Z",
+        "bodySha256": "5de9ec597ed991b853b248890ca0f34764af129831359e2ba37c6e0c9c026e99",
+        "bodyBytes": 15282,
+        "requestBodySha256": "355d7b6233b341441ca52cb04fa01f6c081c42f835c146ae97c9b59f4984e88b",
+        "referenceCount": 5
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15603",
+      "seat": "senate:20",
+      "rosterName": "Steven E. Jacob",
+      "electionName": "Steven E Jacob",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15603",
+      "registrationNumber": "19366",
+      "registryNameKey": "steven jacob",
+      "registeredOn": "2026-01-21",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=18",
+          "page": 18,
+          "name": "Steven Jacob",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18799",
+          "candidateName": "Steven E Jacob",
+          "committeeName": "Jacob, Steven E House Committee",
+          "district": "20B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": false,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": {
+          "registrationNumber": "18799",
+          "seat": "house:20B",
+          "reason": "separate former House committee; verified Senate registration in official November Board audit and December registry"
+        }
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [
+          {
+            "registrationNumber": "18799",
+            "seat": "house:20B"
+          }
+        ],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "19366",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:03.916Z",
+        "bodySha256": "3ab3803e3ab3aa6a641091f87ad946e354f165add5f95ad203089ce988ac017c",
+        "bodyBytes": 3391,
+        "requestBodySha256": "4a6cb7ac47aa2e45f7b3d647120c698f35b3a6d5fd66f8526b60c396b2227115",
+        "referenceCount": 2
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15604",
+      "seat": "house:21B",
+      "rosterName": "Marj J. Fogelman",
+      "electionName": "Marj J Fogelman",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15604",
+      "registrationNumber": "18826",
+      "registryNameKey": "marj fogelman",
+      "registeredOn": "2022-03-09",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=17",
+          "page": 17,
+          "name": "Marj Fogelman",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18826",
+          "candidateName": "Marj Fogelman",
+          "committeeName": "Fogelman, Marj House Committee",
+          "district": "21B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18826",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:04.280Z",
+        "bodySha256": "68f0dcfc4b2e1d8ddd42529cacecccf42be5514de23a62bd8ed96402e69a40f6",
+        "bodyBytes": 15208,
+        "requestBodySha256": "11ceda266c701868b4e64713cdd4d184c1b7cb3ba6d2345cf7d4ee5c95ecf98c",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15544",
+      "seat": "house:22A",
+      "rosterName": "Bjorn Olson",
+      "electionName": "Bjorn Olson",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15544",
+      "registrationNumber": "18497",
+      "registryNameKey": "christian bjorn olson",
+      "registeredOn": "2020-01-06",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=20",
+          "page": 20,
+          "name": "Christian Bjorn Olson",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18497",
+          "candidateName": "Christian Bjorn Olson",
+          "committeeName": "Olson, Christian Bjorn House Committee",
+          "district": "22A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18497",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:04.682Z",
+        "bodySha256": "26d00ed9e78385d9933d6ef3a91886cb63615f23f125fb4d2303a2e2b03767fd",
+        "bodyBytes": 19864,
+        "requestBodySha256": "e3bd937ca2ad0bb2f5f4ad1d0472cebfb7b75e40281423fc35af0f1c35691ab6",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15646",
+      "seat": "house:22B",
+      "rosterName": "Terry M. Stier",
+      "electionName": "Terry Matthew Stier",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15646",
+      "registrationNumber": "19039",
+      "registryNameKey": "terry stier",
+      "registeredOn": "2024-01-08",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=22",
+          "page": 22,
+          "name": "Terry Stier",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "19039",
+          "candidateName": "Terry Stier",
+          "committeeName": "Stier, Terry House Committee",
+          "district": "22B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "19039",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:05.042Z",
+        "bodySha256": "861fce510265440f145d31fa3c006928f16bba11f79ab9d31c2ca641882100ee",
+        "bodyBytes": 8902,
+        "requestBodySha256": "62de2ea09614c9fd5aaab6e71a613c60c879866071886e375579bcf43f47b63f",
+        "referenceCount": 4
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15366",
+      "seat": "house:24A",
+      "rosterName": "Duane Quam II",
+      "electionName": "Duane Quam",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15366",
+      "registrationNumber": "17093",
+      "registryNameKey": "quam duane r jr",
+      "registeredOn": "2010-04-09",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=21",
+          "page": 21,
+          "name": "Duane Quam",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "17093",
+          "candidateName": "Duane R Jr Quam",
+          "committeeName": "Quam, Duane R Jr House Committee",
+          "district": "24A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "17093",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:05.445Z",
+        "bodySha256": "926921830e960b9d26e75c46386375cbec7cd833fb1116d7431b94ca244e5ada",
+        "bodyBytes": 44657,
+        "requestBodySha256": "5c4dc4ac2638319c534a5e8ac78632610c5ecc70b1e813d122ad186bb4189f11",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15605",
+      "seat": "house:25A",
+      "rosterName": "Kimberly C Hicks",
+      "electionName": "Kim Hicks",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15605",
+      "registrationNumber": "18519",
+      "registryNameKey": "kimberly kim hicks",
+      "registeredOn": "2020-02-05",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=18",
+          "page": 18,
+          "name": "Kimberly (Kim) Hicks",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18519",
+          "candidateName": "Kimberly (Kim) Hicks",
+          "committeeName": "Hicks, Kimberly (Kim) House Committee",
+          "district": "25A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-617535497",
+          "sourceSha256": "0e5957c955dbc0b7b305d072b8cdcf5f0869efc19d54d8247c6a433b5c03a4e9",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report - Amendment #2",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18519",
+        "amendment": 2
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:05.808Z",
+        "bodySha256": "47882d740f7bfe8da7dad5e4d76bf03a5a7b25974701b734f308c4f086ab91d2",
+        "bodyBytes": 21676,
+        "requestBodySha256": "529532ae9d327329617cd9c2ff06b0211c416f89bcf9c8eaa308d58351d31396",
+        "referenceCount": 6
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15500",
+      "seat": "house:27A",
+      "rosterName": "Shane Mekeland",
+      "electionName": "Shane Mekeland",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15500",
+      "registrationNumber": "18171",
+      "registryNameKey": "shane d mekeland",
+      "registeredOn": "2017-08-31",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=20",
+          "page": 20,
+          "name": "Shane Mekeland",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18171",
+          "candidateName": "Shane D Mekeland",
+          "committeeName": "Mekeland, Shane D House Committee",
+          "district": "27A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18171",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:06.254Z",
+        "bodySha256": "2d221b152ece20a3ad531d5f99873aa5b5e70707e9ea539b5af508b8c93a6934",
+        "bodyBytes": 24594,
+        "requestBodySha256": "2f4c8e1e1065df49dba74c735e51976b013a49105610ef90ce6eeacb04af842f",
+        "referenceCount": 4
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15643",
+      "seat": "house:28B",
+      "rosterName": "Max Rymer",
+      "electionName": "Max Rymer",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15643",
+      "registrationNumber": "18005",
+      "registryNameKey": "maxwell max rymer",
+      "registeredOn": "2016-04-12",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=21",
+          "page": 21,
+          "name": "Maxwell (Max) Rymer",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18005",
+          "candidateName": "Maxwell (Max) Rymer",
+          "committeeName": "Rymer, Maxwell (Max) House Committee",
+          "district": "28B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18005",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:06.684Z",
+        "bodySha256": "f0b1483944fcbc585f0ed10744d4fbfd8f73a9238e68c76dd49fd27c74b3d75a",
+        "bodyBytes": 19900,
+        "requestBodySha256": "e9c450c804fc6b5101ec2d7bc69aa2670397dc045fe116fb240d1b7117e0d5a4",
+        "referenceCount": 5
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15360",
+      "seat": "house:29A",
+      "rosterName": "Joe McDonald",
+      "electionName": "Joe McDonald",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15360",
+      "registrationNumber": "17167",
+      "registryNameKey": "joseph joe mcdonald",
+      "registeredOn": "2010-06-09",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=20",
+          "page": 20,
+          "name": "Joseph (Joe) McDonald",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "17167",
+          "candidateName": "Joseph (Joe) McDonald",
+          "committeeName": "McDonald, Joseph (Joe) House Committee",
+          "district": "29A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "17167",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:07.101Z",
+        "bodySha256": "5e3a4e85181386f5abbb2b89c9d82a61108fa3780729e95757f87cfa0d1b0b63",
+        "bodyBytes": 47067,
+        "requestBodySha256": "a321f6e88e5e8468a91491d309c436289615876d69620830610a6ed5aa326d3e",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15409",
+      "seat": "house:29B",
+      "rosterName": "Marion Rarick",
+      "electionName": "Marion (O'Neill) Rarick",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15409",
+      "registrationNumber": "17357",
+      "registryNameKey": "marion olivia rarick",
+      "registeredOn": "2012-02-24",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=21",
+          "page": 21,
+          "name": "Marion Olivia Rarick",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "17357",
+          "candidateName": "Marion Olivia Rarick",
+          "committeeName": "Rarick, Marion Olivia House Committee",
+          "district": "29B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "17357",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:07.658Z",
+        "bodySha256": "e31cb7b42720e5b5e138e439c80f3492748edaf85f9879fd55cf3fa062fd4b85",
+        "bodyBytes": 37969,
+        "requestBodySha256": "be479ecfa24e268eb90060b9ca9d7c5ff25747eb3bb53e696578715b8f8cfe17",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15314",
+      "seat": "house:31B",
+      "rosterName": "Peggy Scott",
+      "electionName": "Peggy Scott",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15314",
+      "registrationNumber": "16703",
+      "registryNameKey": "peggy sue scott",
+      "registeredOn": "2008-02-14",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=22",
+          "page": 22,
+          "name": "Peggy Sue Scott",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "16703",
+          "candidateName": "Peggy Sue Scott",
+          "committeeName": "Scott, Peggy Sue House Committee",
+          "district": "31B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "16703",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:08.086Z",
+        "bodySha256": "acb761bc39d91ffe2e2a8899bdcf0a243e95e09b8f5bed5a856a11cff81972e7",
+        "bodyBytes": 43263,
+        "requestBodySha256": "12047690eb7f740d5f1875b26831c11c6c46fa6793ae21405d9565e333a2078a",
+        "referenceCount": 4
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15455",
+      "seat": "senate:31",
+      "rosterName": "Calvin K. Bahr",
+      "electionName": "Calvin Bahr",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15455",
+      "registrationNumber": "18864",
+      "registryNameKey": "calvin cal k bahr",
+      "registeredOn": "2022-03-28",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=15",
+          "page": 15,
+          "name": "Calvin (Cal) Bahr",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18864",
+          "candidateName": "Calvin (Cal) K Bahr",
+          "committeeName": "Bahr, Calvin (Cal) K Senate Committee",
+          "district": "31",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18864",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:08.380Z",
+        "bodySha256": "48f946f2b94ed6693030139598c6b18a58c78968a5830c8f740be0e836575156",
+        "bodyBytes": 10189,
+        "requestBodySha256": "874cd50c423cec982a954bb68f23f0a7b609ffe63aa75377cb36c45ed3cf718c",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15507",
+      "seat": "house:35A",
+      "rosterName": "Zack Stephenson",
+      "electionName": "Zack Stephenson",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15507",
+      "registrationNumber": "18129",
+      "registryNameKey": "zachary stephenson",
+      "registeredOn": "2017-01-17",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": null,
+        "octoberBulk": {
+          "registrationNumber": "18129",
+          "candidateName": "Zachary Stephenson",
+          "committeeName": "Stephenson, Zachary House Committee",
+          "district": "35A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 0,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18129",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:08.755Z",
+        "bodySha256": "b1bceb9298b5901fe0bf60013953728fc479de0a7b84998ccbe65fb368d00a5d",
+        "bodyBytes": 32935,
+        "requestBodySha256": "3293871362705b82239d2ed6f7e8270b65684aaab255c8251b7598e8ae78fc1f",
+        "referenceCount": 5
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15634",
+      "seat": "house:38A",
+      "rosterName": "Huldah Momanyi-Hiltsley",
+      "electionName": "Huldah Momanyi-Hiltsley",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15634",
+      "registrationNumber": "19040",
+      "registryNameKey": "huldah hiltsley",
+      "registeredOn": "2024-01-10",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=20",
+          "page": 20,
+          "name": "Huldah Momanyi Hiltsley",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "19040",
+          "candidateName": "Huldah Momanyi Hiltsley",
+          "committeeName": "Momanyi Hiltsley, Huldah House Committee",
+          "district": "38A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-617535497",
+          "sourceSha256": "0e5957c955dbc0b7b305d072b8cdcf5f0869efc19d54d8247c6a433b5c03a4e9",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "19040",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:09.071Z",
+        "bodySha256": "95dcc5a227fb4f771913691433cb04e12d6ec35119cfc9c8ee74e18fe33dfd9a",
+        "bodyBytes": 8900,
+        "requestBodySha256": "1efaf58fc188129fd9c79100cdeb154ca128950e6015f7d79bb4af2bd033ac52",
+        "referenceCount": 6
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15466",
+      "seat": "senate:39",
+      "rosterName": "Mary K. Kunesh",
+      "electionName": "Mary K Kunesh",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15466",
+      "registrationNumber": "18500",
+      "registryNameKey": "mary kunesh",
+      "registeredOn": "2020-01-10",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=19",
+          "page": 19,
+          "name": "Mary Kunesh",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18500",
+          "candidateName": "Mary Kunesh",
+          "committeeName": "Kunesh, Mary Senate Committee",
+          "district": "39",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18500",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:09.573Z",
+        "bodySha256": "8e90c29ec19e8f38805323fa3c3aa518d52cdd496ae31a595a45cec274c61165",
+        "bodyBytes": 20086,
+        "requestBodySha256": "e42c818962fa8a20f05bf0aee8187bf0e6bf8b93702293951a1d5f7cd20a73f2",
+        "referenceCount": 4
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15512",
+      "seat": "house:42B",
+      "rosterName": "Ginny Klevorn",
+      "electionName": "Ginny Klevorn",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15512",
+      "registrationNumber": "17950",
+      "registryNameKey": "virginia klevorn",
+      "registeredOn": "2016-02-08",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": null,
+        "octoberBulk": {
+          "registrationNumber": "17950",
+          "candidateName": "Virginia (Ginny) Klevorn",
+          "committeeName": "Klevorn, Virginia (Ginny) House Committee",
+          "district": "42B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "17950",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:09.918Z",
+        "bodySha256": "611121d13f94a4673444be62bfcfcec84bab4c8d368245e06cefd3566d0912e5",
+        "bodyBytes": 28461,
+        "requestBodySha256": "0332e355f8253a3372f5e1a6374d7feb1803cfe5ae63adeef487b28e08a0a1e0",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "12269",
+      "seat": "house:44B",
+      "rosterName": "Leon M. Lillie",
+      "electionName": "Leon M. Lillie",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269",
+      "registrationNumber": "16132",
+      "registryNameKey": "leon lillie",
+      "registeredOn": "2004-06-14",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=19",
+          "page": 19,
+          "name": "Leon Lillie",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "16132",
+          "candidateName": "Leon Lillie",
+          "committeeName": "Lillie, Leon House Committee",
+          "district": "44B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "16132",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:10.359Z",
+        "bodySha256": "c2a0faa123d59b50d1d6ef261841116411a1a63de6388a38205b2a6c87cfcc4c",
+        "bodyBytes": 44184,
+        "requestBodySha256": "3d373ccc02206b9859192143e2f949280f0c63ae0adc536c818e6f94c9e9eb31",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "10772",
+      "seat": "senate:46",
+      "rosterName": "Ronald Steven Latz",
+      "electionName": "Ron Latz",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+      "registrationNumber": "16553",
+      "registryNameKey": "ronald s latz",
+      "registeredOn": "2006-07-26",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=19",
+          "page": 19,
+          "name": "Ronald Latz",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "16553",
+          "candidateName": "Ronald S Latz",
+          "committeeName": "Latz, Ronald S Senate Committee",
+          "district": "46",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-617535497",
+          "sourceSha256": "0e5957c955dbc0b7b305d072b8cdcf5f0869efc19d54d8247c6a433b5c03a4e9",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "16553",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:10.769Z",
+        "bodySha256": "03b1911e080ff54129522c0d96ea5b019d03d6f7c72c7b0e9409f591f2c41af6",
+        "bodyBytes": 47153,
+        "requestBodySha256": "33161cbf687e37f729342e12b4254a2b747e1230ea2120996041b0f6e3d44bd5",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15622",
+      "seat": "house:48B",
+      "rosterName": "Lucille Rehm",
+      "electionName": "Lucille \"Lucy\" Rehm",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15622",
+      "registrationNumber": "18794",
+      "registryNameKey": "lucy rehm",
+      "registeredOn": "2022-02-25",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=21",
+          "page": 21,
+          "name": "Lucy Rehm",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18794",
+          "candidateName": "Lucy Rehm",
+          "committeeName": "Rehm, Lucy House Committee",
+          "district": "48B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18794",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:11.121Z",
+        "bodySha256": "660561996bc0eb6eb9816d04f780c9d0c4f2b51099b504f1a67666f082847bf2",
+        "bodyBytes": 18218,
+        "requestBodySha256": "94e67d401cf02889f3c97c02419ea0f76ff7b96cbb06c8db4fec9790b5c026f9",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "12282",
+      "seat": "house:53B",
+      "rosterName": "Rick Hansen",
+      "electionName": "Rick Hansen",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12282",
+      "registrationNumber": "16189",
+      "registryNameKey": "richard rick j hansen",
+      "registeredOn": "2004-07-29",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=17",
+          "page": 17,
+          "name": "Richard (Rick) Hansen",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "16189",
+          "candidateName": "Richard (Rick) J Hansen",
+          "committeeName": "Hansen, Richard (Rick) J House Committee",
+          "district": "53B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 0,
+        "exactNameOtherSeats": [],
+        "exactKnownName": false
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "16189",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:11.511Z",
+        "bodySha256": "78ae7213a34a1e32ec980a95f6635e28689e3fb8c496882d6bd43754a5cb6dc0",
+        "bodyBytes": 45763,
+        "requestBodySha256": "3a76e55f12ae0c961c9fb074583a2c76cf2b33e0fae7cf245c09227dabcf3b74",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15527",
+      "seat": "house:56B",
+      "rosterName": "John Huot",
+      "electionName": "John Huot",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15527",
+      "registrationNumber": "17962",
+      "registryNameKey": "john duffy huot",
+      "registeredOn": "2016-02-24",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=18",
+          "page": 18,
+          "name": "John Duffy Huot",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "17962",
+          "candidateName": "John Duffy Huot",
+          "committeeName": "Huot, John Duffy House Committee",
+          "district": "56B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-617535497",
+          "sourceSha256": "0e5957c955dbc0b7b305d072b8cdcf5f0869efc19d54d8247c6a433b5c03a4e9",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "17962",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:11.938Z",
+        "bodySha256": "d4eef125c56048aa0df02f2ce67b63be3716e9db7c381fe0e8630315ce1dce17",
+        "bodyBytes": 32076,
+        "requestBodySha256": "188ce7b6cd9c43b43bd821b07e5f6fabe69acc37ac9afc94b2e653b9917bf1f2",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15529",
+      "seat": "house:61B",
+      "rosterName": "Jamie Long",
+      "electionName": "Jamie Long",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15529",
+      "registrationNumber": "18165",
+      "registryNameKey": "james jamie long",
+      "registeredOn": "2017-08-15",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": null,
+        "octoberBulk": {
+          "registrationNumber": "18165",
+          "candidateName": "James (Jamie) Long",
+          "committeeName": "Long, James (Jamie) House Committee",
+          "district": "61B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2026985457",
+          "sourceSha256": "f0642d997ff0aaf88ebf87fde9f5af7248460926d55c5b14ad3c76659b954e73",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 0,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18165",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:12.292Z",
+        "bodySha256": "e10b9762b1e593e55a016b1ea2732667f649996339480281045ba2b8a6a73d52",
+        "bodyBytes": 28138,
+        "requestBodySha256": "0aa9973c44ad6f3cadc55edb85527cc58d92df4f34a7d2b8c03b3c21a18d8538",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15444",
+      "seat": "house:64B",
+      "rosterName": "Dave Pinto",
+      "electionName": "Dave Pinto",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15444",
+      "registrationNumber": "17675",
+      "registryNameKey": "david p pinto",
+      "registeredOn": "2013-12-09",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": null,
+        "octoberBulk": {
+          "registrationNumber": "17675",
+          "candidateName": "David P Pinto",
+          "committeeName": "Pinto, David P House Committee",
+          "district": "64B",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 0,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "17675",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:12.645Z",
+        "bodySha256": "a13cfeac1d17b582cec8f601c5a800aba7ccf09babcf787b019afd9b084ef311",
+        "bodyBytes": 35774,
+        "requestBodySha256": "74f4bb409a5295740538c27dd8ab1a48f88ac663de96f9cd8e11e78386c000b9",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    },
+    {
+      "lrlId": "15576",
+      "seat": "house:67A",
+      "rosterName": "Liz Lee",
+      "electionName": "Liz Lee",
+      "identitySourceUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15576",
+      "registrationNumber": "18701",
+      "registryNameKey": "kaozouapa elizabeth lee",
+      "registeredOn": "2021-09-09",
+      "terminatedOn": null,
+      "independentEvidence": {
+        "boardAudit": {
+          "url": "https://register.cfb.mn.gov/pdf/bdinfo/agendas/2026_11_04_materials.pdf#page=19",
+          "page": 19,
+          "name": "Kaozouapa Elizabeth Lee",
+          "reviewMethod": "official indexed text; original PDF unavailable within bounded diagnostic",
+          "rawRetained": false
+        },
+        "octoberBulk": {
+          "registrationNumber": "18701",
+          "candidateName": "Kaozouapa Elizabeth Lee",
+          "committeeName": "Lee, Kaozouapa Elizabeth House Committee",
+          "district": "67A",
+          "observedAt": "2026-10-05T13:43:20.492Z",
+          "url": "https://register.cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-1315784544",
+          "sourceSha256": "8c0af7b55dcbfe619dac2bc58cd9d545cdc7187080ddd3b091815d3c859860df",
+          "sameCurrentRegistration": true,
+          "rawRetained": false
+        },
+        "excludedFormerRegistration": null
+      },
+      "registryDiagnostic": {
+        "pinnedCount": 1,
+        "exactNameSeatCount": 1,
+        "exactNameOtherSeats": [],
+        "exactKnownName": true
+      },
+      "reference": {
+        "filingYear": 2026,
+        "reportName": "2026 Pre-General Report",
+        "year": "26",
+        "type": "pcc",
+        "period": "E",
+        "se": "0",
+        "registrationNumber": "18701",
+        "amendment": 0
+      },
+      "referenceReceipt": {
+        "url": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "finalUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/api",
+        "observedAt": "2026-12-02T15:11:13.031Z",
+        "bodySha256": "901029926e17f143f3d8f8a73d6df16eb8275ee1dca2c108f76b959355cd5aca",
+        "bodyBytes": 16425,
+        "requestBodySha256": "1ef5f92b5888f4915dba221483a2551df20fa0ec38f18212f151b22c0640254c",
+        "referenceCount": 3
+      },
+      "reviewStatus": "registration_and_reference_independently_corroborated_original_pending",
+      "originalRetained": false,
+      "admitted": false
+    }
+  ]
+}
