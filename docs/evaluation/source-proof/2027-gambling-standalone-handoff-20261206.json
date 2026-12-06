@@ -182,10 +182,10 @@
       },
       "returning": {
         "n": 150,
-        "proposal_specific_evidence": 5,
+        "proposal_specific_evidence": 6,
         "package_context_only": 1,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 144,
+        "reviewed_unknown_in_bounded_screen": 143,
         "withSportsSharedReference": 67,
         "withUnresolvedLead": 0
       }
@@ -291,7 +291,7 @@
       "chamber": "senate",
       "bill": "SF4515",
       "version": "First engrossment, proposed A-3 amendment printed in journal",
-      "exactQuestion": "Dibble moved to amend S.F. No. 4515 with A-3; President ruled the amendment not germane following Lieske's point of order.",
+      "exactQuestion": "Senator Dibble moved to amend S.F. No. 4515 as follows (A-3):",
       "evidenceType": "amendment_motion",
       "choice": "moved_amendment",
       "outcome": "ruled not germane; no named vote; not adopted",
@@ -507,6 +507,44 @@
       "productionAdmissionVerified": false,
       "servingEligible": false,
       "modelWeight": 0
+    },
+    {
+      "id": "standalone-2021-SF1753-author-15381",
+      "lrlId": "15381",
+      "name": "John A. Hoffman",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+      "date": "2021-03-04",
+      "session": "2021-2022",
+      "chamber": "senate",
+      "seatAtAction": "Senate 36",
+      "bill": "SF1753",
+      "version": "As introduced",
+      "exactQuestion": "Listed author on introduction of the compulsive gambling funding and treatment recommendation/report proposal.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_safeguard_proposal_only",
+      "outcome": "Introduced and referred; no standalone passage established.",
+      "topics": [
+        "safeguards"
+      ],
+      "scope": "Agency-management recommendation and report on compulsive gambling funds and treatment; not evidence of support for a specified spending increase or gambling expansion.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/1753/?body=Senate",
+          "locator": "Authors and introduction action, March 4 2021"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/1753/versions/0/",
+          "locator": "Section 1, recommendation and reporting requirement"
+        }
+      ],
+      "sourceReview": "Official publisher source reviewed; no retained original hash, alias/receipt preflight, canonical admission or current position certified.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
     }
   ],
   "sourceExceptions": [
@@ -521,9 +559,19 @@
       "existingOriginalSha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
       "existingOriginalBytes": 28283947,
       "disposition": "hold_named_choice_reconciliation_and_original_body",
-      "details": "May 19 2024 SF2219 Senate passage as amended 36–25 (journal p.18001 in official bill status); tabling motion 24–36 failed, procedural only. Official third engrossment establishes HHR/unauthorized racing expansion scope; named roll journal inaccessible; 37 projected stored V11 leads remain held. Do not promote aggregate counts to individual positions or duplicate original acquisition. Official bill status/aggregate question checks did not recover the named list; retry of large publisher journal and index link failed. Keep all 37 members held.",
+      "details": "May 19 2024 SF2219 Senate passage as amended 36–25 (journal p.18001 in official bill status); tabling motion 24–36 failed, procedural only. Official third engrossment establishes HHR/unauthorized racing expansion scope; named roll journal inaccessible; 37 projected stored V11 leads remain held. Do not promote aggregate counts to individual positions or duplicate original acquisition. Official bill status/aggregate question checks did not recover the named list; retry of large publisher journal and index link failed. Keep all 37 members held. The official Senate bill log records the 10:48 tabling motion 24–36 failed and 10:52 passage 36–25 passed. LegiScan erroneously describes 24–36 failed as the passage vote as well; its named list cannot establish the true passage choices. Keep the 37 named leads on hold.",
       "version": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/",
-      "statusUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/"
+      "statusUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/",
+      "sources": [
+        {
+          "url": "https://mnsenate.granicus.com/DocumentViewer.php?file=mnsenate_faf14a5b5f0cfded018454787055f318.pdf&view=1",
+          "locator": "May 19 2024 bill log p.1, 10:48 and 10:52, page image reviewed"
+        },
+        {
+          "url": "https://legiscan.com/MN/votes/SF2219/2023",
+          "locator": "secondary vote listing, passage tally conflicts with official bill log; disqualified for final roll reconciliation"
+        }
+      ]
     },
     {
       "id": "HF1938-A3",
@@ -637,6 +685,46 @@
         {
           "url": "https://www.revisor.mn.gov/bills/89/2015/0/SF/229/",
           "locator": "House action May 14 2015, p4500"
+        }
+      ]
+    },
+    {
+      "id": "historical-casino-tribal-authorship-screen",
+      "family": "casino_expansion",
+      "disposition": "historical_author_screen_no_projected_identity_join",
+      "details": "Historical casino referendum, racino and tribal compact proposals screened for author evidence: HF831 (2011), SF719 (2009), SF2596 (2012), HF2197 (2012), SF1410 (2011), HF2999 (2012), SF410 (2025). No exact projected roster author match established in these screens. The historical SF1399 Hoffman surname is not assigned to John A. Hoffman; LRL dates his Senate service from 2013. No floor choice or general position inferred. Not an exhaustive review of historical votes.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2011/0/HF/831/",
+          "locator": "Authors and actions, proposed casino referendum"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/86/2009/0/SF/719/",
+          "locator": "Authors"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2012/0/SF/2596/",
+          "locator": "Authors"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2011/0/SF/1410/",
+          "locator": "Authors and compact proposal"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "locator": "John A. Hoffman service history"
+        }
+      ]
+    },
+    {
+      "id": "SF2391-2012-racino-substitute",
+      "family": "casino_expansion",
+      "disposition": "hold_exact_package_scope_and_historical_identity",
+      "details": "Senate journal May 8 2012 contains racino-related package/substitute text and a 26–40 roll. Printed pp.7309 (article 5) and 7318 reviewed in page images. Complete amendment/base scope and historical member identity reconciliation not completed; no standalone policy choice inferred.",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2011-2012/20120508117.pdf",
+          "locator": "Printed pp.7309 and 7318"
         }
       ]
     }
@@ -9505,8 +9593,15 @@
           "presentPosition": "unknown"
         },
         "safeguards": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2021-SF1753-author-15381",
+              "choice": "listed_author"
+            }
+          ]
         },
         "general_expansion": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -17811,7 +17906,7 @@
       "namedSenateRollTally": 67,
       "projectedNamedSenateChoices": 45,
       "projectedProceduralChoices": 15,
-      "projectedAuthorshipRows": 5,
+      "projectedAuthorshipRows": 6,
       "projectedAmendmentMoverRows": 1,
       "fullRosterCoverageRecomputed": true,
       "unprintedCommitteeChoiceNotInferred": true,
@@ -17828,7 +17923,7 @@
       "bill": "SF4515",
       "date": "2026-05-16",
       "version": "First engrossment (April 7); A-3 ruled not germane before passage",
-      "exactQuestion": "Shall S.F. No. 4515 pass?",
+      "exactQuestion": "The question was taken on the passage of the bill.",
       "evidenceType": "new_publisher_roll",
       "outcome": "passed",
       "tally": {
@@ -17842,7 +17937,7 @@
       "sources": [
         {
           "url": "https://www.mnsenate.gov/journals/2025-2026/20260516077.pdf",
-          "locator": "Printed pp. 10820–10822 (PDF pp. 6–8); named final roll p. 10821, Rule 40 votes following the roll; page images and text reviewed."
+          "locator": "Printed pp. 10820–10822 (PDF pp. 6–8), A-3 at pp. 10820–10821, named final roll pp. 10821–10822, Rule 40 voting record p. 10822; page images reviewed."
         },
         {
           "url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4515/",
@@ -18506,7 +18601,10 @@
       "originalRetentionVerified": false,
       "productionAdmissionVerified": false,
       "servingEligible": false,
-      "modelWeight": 0
+      "modelWeight": 0,
+      "existingReferences": [
+        "A47"
+      ]
     },
     {
       "id": "standalone-2025-HF733-table",
@@ -18743,7 +18841,7 @@
     "sports": {
       "pr": 1731,
       "commit": "2db7077428325e95b8afa6600faa95ec75f0a50c",
-      "source": "https://github.com/killjoy00/votepredict/issues/1696#issuecomment-7464950630",
+      "source": "https://github.com/killjoy00/votepredict/pull/1731",
       "disposition": "Reuse owner review of SF1949 A95 and A98 as withdrawn shared package context only; no independent substantive provision position or duplicate question."
     },
     "historical": {
