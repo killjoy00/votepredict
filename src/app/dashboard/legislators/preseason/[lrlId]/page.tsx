@@ -133,6 +133,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               <div className={preview.records}>{archive.finances.map(item=>(
                 <article key={item.key} className={preview.record}>
                   <h3>Candidate committee {item.registration}</h3>
+                  <p>{item.filingVersion??'Filing version unavailable'}</p>
                   <div className={preview.metrics}>
                     <div><span>Reported receipts</span><strong>{money(item.receiptsCents)}</strong><small>Total from filing</small></div>
                     <div><span>Reported expenditures &amp; disbursements</span><strong>{money(item.detail?.disbursementsCents)}</strong><small>Cash, unpaid bills and in-kind</small></div>

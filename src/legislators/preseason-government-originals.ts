@@ -102,7 +102,7 @@ type OlsonManifest=typeof olson;
 type OlsonChoice=OlsonManifest['reviewed'][number];
 export function olsonQuestionKind(question:string){
  if(/^(?:Third reading and passage|Passage)/i.test(question))return 'Passage';
- if(/^(?:Concur\\b|Concurrence\\b)/i.test(question))return 'Concurrence';
+ if(/^(?:Concur\b|Concurrence\b)/i.test(question))return 'Concurrence';
  if(/^Adopt conference report/i.test(question))return 'Conference report';
  if(/^Shall the judgment of the Chair/i.test(question))return 'Procedural question';
  return 'Reviewed question';
@@ -136,7 +136,7 @@ export function reviewPinnedOlsonChoices(manifest:OlsonManifest,local:ReadonlyMa
       p.choice!==v.choice||p.yeas!==v.yeas||p.nays!==v.nays||p.firstPdfPage!==v.firstPdfPage||p.lastPdfPage!==v.lastPdfPage||
       p.firstPrintedPage!==v.firstPrintedPage||p.lastPrintedPage!==v.lastPrintedPage||
       p.questionContextSha256!==v.questionContextSha256||!sha(v.questionContextSha256)||
-      (p.billHint!==null&&p.billHint!==v.bill)||!/^([HS]B)\\d+$/.test(v.bill)||
+      (p.billHint!==null&&p.billHint!==v.bill)||!/^([HS]B)\d+$/.test(v.bill)||
       !v.question.trim()||!v.topic.trim()||!v.outcome.trim())return [];
    return [{...v,key:'mi-house:'+key(v.date,v.roll),receiptSha:d.receiptSha,journalNumber:j.journal.number,questionKind:olsonQuestionKind(v.question)}];
  }).sort((a,b)=>b.date.localeCompare(a.date)||b.roll-a.roll);
