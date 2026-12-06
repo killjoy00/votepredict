@@ -68,3 +68,8 @@ After actual terminal workflow, independently match every accepted original SHA-
 ## December 6 — government-house-2 (prepared, not activated)
 
 After the verified 18-document first tranche and merged owner-approved historical ten-start allowance (#1727), prepare the next frozen recovery tranche of 29 source URLs, covering 236 prior named choices (Dorholt 2; Munson 234). No change to inventory, source caps, role, exact-main or daily controls. Only activate after independently reconciling terminal government-house-1 run, confirmed same-day remaining allowance and no unreconciled starts, active protected work or advisory lock, exact-head and current-main successful CI, and unchanged main. No additional scheduling or deployment. Review/verify actual committed originals and receipts before further activation.
+
+
+## December 6 — government-house-1 controlled diagnostic retry (supersedes tranche 2 preparation)
+
+First marked run 47675239446 failed closed with no new receipt or start; exact unchanged 29-source/128-choice tranche retry only after fresh current-main/CI, ledger and advisory-lock clearance. New bounded safe failure diagnostics; no change to source/role/daily/transaction or deployment guards. Stop on unexpected failure and reconcile. Do not activate government-house-2 until tranche 1 is independently reconciled.
