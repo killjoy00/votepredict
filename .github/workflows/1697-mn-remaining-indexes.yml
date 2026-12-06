@@ -1,11 +1,11 @@
 # One-shot keyless public index verification. Remove after completion.
-name: 1697 Minnesota journal date index repair
+name: 1697 Minnesota special-session overlap verification
 on:
   pull_request:
     types: [synchronize]
     paths:
       - '.github/workflows/1697-mn-remaining-indexes.yml'
-      - 'scripts/probe-2027-minnesota-remaining-indexes.mjs'
+      - 'scripts/probe-2027-minnesota-special-session-overlap.mjs'
 permissions:
   contents: read
 jobs:
@@ -22,4 +22,4 @@ jobs:
         with:
           node-version: 22
       - run: node --test tests/2027-minnesota-remaining-indexes.test.mjs
-      - run: node scripts/probe-2027-minnesota-remaining-indexes.mjs journals
+      - run: node scripts/probe-2027-minnesota-special-session-overlap.mjs
