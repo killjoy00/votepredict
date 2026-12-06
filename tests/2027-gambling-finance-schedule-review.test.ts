@@ -39,4 +39,15 @@ test('exact PDF, receipt and V2 identity, version and hash lineage is required',
  assert.throws(()=>verifyFinanceScanOriginal({...t,lrlId:'99999'},rows),/FINANCE_SCAN_LINEAGE/);
  const bad=Buffer.from(JSON.stringify({...v,reference:{...reference,amendment:1}})),badSha=sha(bad);
  assert.throws(()=>verifyFinanceScanOriginal({...t,validationSha256:badSha},[...rows.slice(0,2),{sha256:badSha,media_type:V2_TYPE,body:bad}]),/FINANCE_SCAN_REPORT_VERSION/);
+ const amendedUrl=url.replace('amend=0','amend=2');
+ const amendedRef={...reference,amendment:2,reportName:'2026 Pre-General Report - Amendment #2'};
+ const ar=Buffer.from(JSON.stringify({...JSON.parse(r.toString()),reference:amendedRef,sourceReceipt:{...JSON.parse(r.toString()).sourceReceipt,url:amendedUrl,finalUrl:amendedUrl}}));
+ const av=Buffer.from(JSON.stringify({...v,reference:amendedRef,priorReviewSha256:sha(ar)}));
+ const amended={...t,reportUrl:amendedUrl,reviewSha256:sha(ar),validationSha256:sha(av)};
+ const amendedRows=[rows[0],{sha256:sha(ar),media_type:REVIEW_TYPE,body:ar},{sha256:sha(av),media_type:V2_TYPE,body:av}];
+ assert.deepEqual(verifyFinanceScanOriginal(amended,amendedRows),raw);
+ const wrongRef={...amendedRef,reportName:'2026 Pre-General Report - Amendment #1'};
+ const wr=Buffer.from(JSON.stringify({...JSON.parse(ar.toString()),reference:wrongRef}));
+ const wv=Buffer.from(JSON.stringify({...JSON.parse(av.toString()),reference:wrongRef,priorReviewSha256:sha(wr)}));
+ assert.throws(()=>verifyFinanceScanOriginal({...amended,reviewSha256:sha(wr),validationSha256:sha(wv)},[rows[0],{sha256:sha(wr),media_type:REVIEW_TYPE,body:wr},{sha256:sha(wv),media_type:V2_TYPE,body:wv}]),/FINANCE_SCAN_REPORT_VERSION/);
 });

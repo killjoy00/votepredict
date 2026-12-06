@@ -51,9 +51,11 @@ export function verifyFinanceScanOriginal(t:FinanceTarget,rows:BlobRow[]){
  const v=JSON.parse(verifiedBlob(rows,t.validationSha256,V2_TYPE).toString('utf8'));
  for(const x of [r,v])if(x.session!=='2027-2028'||x.rosterSha256!==ROSTER_SHA||x.lrlId!==t.lrlId||x.seat!==t.seat||x.cohort!==t.cohort||x.registrationNumber!==t.registration||x.rawBodyRetained!==true||x.reviewRequired!==true||x.servingEligible!==false||x.canonicalWriteAllowed!==false||x.modelWeight!==0)throw Error('FINANCE_SCAN_LINEAGE');
  const q=new URL(t.reportUrl).searchParams;
+ const amendment=Number(q.get('amend'));
+ const reportName='2026 Pre-General Report'+(amendment===0?'':' - Amendment #'+amendment);
  if(r.schemaVersion!=='2027-preseason-finance-report-review-v1'||v.schemaVersion!=='2027-preseason-finance-summary-validation-v2'||r.sourceReceipt?.url!==t.reportUrl||r.sourceReceipt?.finalUrl!==t.reportUrl||r.sourceReceipt?.bodySha256!==t.originalSha256||r.sourceReceipt?.bodyBytes!==t.bytes||
  v.sourceBodySha256!==t.originalSha256||v.sourceBodyBytes!==t.bytes||v.priorReviewSha256!==t.reviewSha256||v.sourceRunId!==r.runId||v.detail?.aggregateScope!=='printed_report_summary_not_transaction_reconciliation'||
- !isDeepStrictEqual(r.reference,v.reference)||r.reference?.registrationNumber!==t.registration||r.reference?.reportName!=='2026 Pre-General Report'||r.reference?.filingYear!==2026||r.reference?.period!==q.get('period')||String(r.reference?.amendment)!==q.get('amend'))throw Error('FINANCE_SCAN_REPORT_VERSION');
+ !isDeepStrictEqual(r.reference,v.reference)||r.reference?.registrationNumber!==t.registration||r.reference?.reportName!==reportName||r.reference?.filingYear!==2026||r.reference?.period!==q.get('period')||String(r.reference?.amendment)!==q.get('amend'))throw Error('FINANCE_SCAN_REPORT_VERSION');
  return raw;
 }
 const normalize=(s:string)=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
