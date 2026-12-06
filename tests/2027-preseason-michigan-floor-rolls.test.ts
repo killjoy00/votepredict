@@ -53,3 +53,30 @@ test('December 13 page correction is restricted to the exact journal URL, hash, 
  assert.equal(parseMichiganFloorRolls(real,s).holds[0].reason,'ROLL_PAGE_HEADER');
  assert.equal(parseMichiganFloorRolls(real,correctMichiganPrintedFirstPage(s,u,h,322947)).records[0].firstPrintedPage,2716);
 });
+
+test('publisher page header without period still requires the exact date, journal and printed page',()=>{
+ const raw=fixture(roster.slice(0,75),roster.slice(75)).replace('[No. 17','[No 17').replace('No. 17]','No 17]');
+ assert.equal(parseMichiganFloorRolls(raw,scope).records.length,1);
+ assert.equal(parseMichiganFloorRolls(raw.replace('No 17]','No 18]'),scope).holds[0].reason,'ROLL_PAGE_HEADER');
+});
+test('two additional annual-index corrections are exact fingerprint-bound',()=>{
+ for(const p of [
+  {year:2011,number:43,date:'2011-05-12',printedFirstPage:646,corrected:645,sha:'94411e2622b7b79b1ec979910198f3079fc1ab037582a3cc0695d92dbb78bae6',bytes:150322},
+  {year:2012,number:68,date:'2012-09-19',printedFirstPage:2087,corrected:2091,sha:'1ec1f4fe4e53ca3371571b819bed8513265d11b22613f372a632558d9c806459',bytes:142723}
+ ]){
+  const u='https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/'+p.year+'-HJ-'+p.date.slice(5)+'-'+String(p.number).padStart(3,'0')+'.pdf';
+  assert.equal(correctMichiganPrintedFirstPage(p,u,p.sha,p.bytes).printedFirstPage,p.corrected);
+  assert.equal(correctMichiganPrintedFirstPage(p,u,p.sha,p.bytes+1).printedFirstPage,p.printedFirstPage);
+  assert.equal(correctMichiganPrintedFirstPage(p,u+'?changed',p.sha,p.bytes).printedFirstPage,p.printedFirstPage);
+ }
+});
+test('only explicit complete third-reading disposition becomes a semantic candidate, not an admission',()=>{
+ const base=fixture(roster.slice(0,75),roster.slice(75)).replace('Was read a third time and passed.','A bill to amend 1949 PA 300, entitled "Michigan vehicle code," by amending section 682.\nWas read a third time and passed, a majority of the members serving voting therefor, by yeas and nays, as follows:');
+ const good=parseMichiganFloorRolls(base,scope).records[0];
+ assert.deepEqual(good.semanticCandidate,{bill:'HB5032',question:'Third reading and passage',outcome:'Passed',topic:'Amend 1949 PA 300'});
+ assert.equal(good.questionReviewRequired,true);
+ const failed=base.replace('time and passed, a majority of the members serving voting','time and not passed, a majority of the members serving not voting');
+ assert.equal(parseMichiganFloorRolls(failed,scope).records[0].semanticCandidate?.outcome,'Failed');
+ const ambiguous=base.replace('Was read a third time','Rep. Example moved that the bill be amended.\nWas read a third time');
+ assert.equal(parseMichiganFloorRolls(ambiguous,scope).records[0].semanticCandidate,undefined);
+});

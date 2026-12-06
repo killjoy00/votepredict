@@ -80,25 +80,30 @@ export async function fetchStateDiscoveryBody(target:StateDiscoveryTarget,budget
 export function reviewMinnesotaDetail(target:MinnesotaTarget,body:Buffer){
  const events=parseHouseVoteDetailHtml({html:body.toString('utf8'),sessionKey:target.key,sourceUrl:target.sourceUrl});
  if(!events.length||events.length>1000||new Set(events.map(x=>x.externalKey)).size!==events.length)throw Error('DISCOVERY_MN_EVENTS');
- const records=[];let outOfTerm=0,unlisted=0;
+ const records=[],locatorHolds=[];let outOfTerm=0,unlisted=0,missingLocatorEvents=0;
  for(const e of events){
-  if(e.sourceUrl!==target.sourceUrl||e.billIdentifier!==target.normalizedBill||!isoDate(e.occurredOn)||!e.journalPage||!/^\d+$/.test(e.journalPage)||
-    !e.externalKey.startsWith(target.key+':'+target.normalizedBill+':'+e.occurredOn+':'+e.journalPage+':')||
+  if(e.sourceUrl!==target.sourceUrl||e.billIdentifier!==target.normalizedBill||!isoDate(e.occurredOn)||(e.journalPage!==undefined&&!/^\d+$/.test(e.journalPage))||
+    !e.externalKey.startsWith(target.key+':'+target.normalizedBill+':'+e.occurredOn+':'+(e.journalPage??'no-journal')+':')||
     !Number.isSafeInteger(e.yeaCount)||!Number.isSafeInteger(e.nayCount)||e.yeaCount<0||e.nayCount<0||e.yeaCount+e.nayCount>134||
     e.memberVotes.length!==e.yeaCount+e.nayCount||e.memberVotes.filter(v=>v.choice==='yea').length!==e.yeaCount||
     e.memberVotes.filter(v=>v.choice==='nay').length!==e.nayCount||new Set(e.memberVotes.map(v=>v.normalizedName)).size!==e.memberVotes.length)
     throw Error('DISCOVERY_MN_EVENT_SCOPE');
+  if(!e.journalPage)missingLocatorEvents++;
   for(const id of target.members){
    const member=idScope[id as StateId];if(!member)throw Error('DISCOVERY_MN_MEMBER');
    if(e.occurredOn<member.from||e.occurredOn>member.to){outOfTerm++;continue;}
    const votes=e.memberVotes.filter(v=>v.normalizedName===normalizeMemberName(member.name));
    if(!votes.length){unlisted++;continue;}
    if(votes.length!==1||votes[0].sourceName!==member.name||!['yea','nay'].includes(votes[0].choice))throw Error('DISCOVERY_MN_CHOICE');
-   records.push({lrlId:id,eventKey:e.externalKey,bill:e.billIdentifier,date:e.occurredOn,journalPage:e.journalPage,choice:votes[0].choice,
+   const record={lrlId:id,eventKey:e.externalKey,bill:e.billIdentifier,date:e.occurredOn,choice:votes[0].choice,
      yeas:e.yeaCount,nays:e.nayCount,historicalDistrict:member.district,historicalParty:member.party,
      voteKindHint:e.voteKind,motionSha256:hash(e.motionText),motionLength:e.motionText.length,amendmentHint:e.amendmentRef??null,
-     questionAndOutcomeReviewRequired:true,originalRetained:false,servingEligible:false});
+     questionAndOutcomeReviewRequired:true,originalRetained:false,servingEligible:false};
+   // A missing publisher locator cannot be admitted. Preserve the exact named
+   // ballot as a separate hold without losing other fully located ballots.
+   if(!e.journalPage)locatorHolds.push({...record,journalPage:null,reason:'MISSING_JOURNAL_LOCATOR'});
+   else records.push({...record,journalPage:e.journalPage});
   }
  }
- return {parsedEvents:events.length,records,outOfTerm,unlisted,namedChoiceCandidates:records.length,rawBodyRetained:false,admittedChoices:0};
+ return {parsedEvents:events.length,records,locatorHolds,missingLocatorEvents,outOfTerm,unlisted,namedChoiceCandidates:records.length,rawBodyRetained:false,admittedChoices:0};
 }

@@ -36,3 +36,14 @@ test('unapproved target rejected before any network request',async()=>{
  await assert.rejects(fetchStateDiscoveryBody({...s.targets[0],sourceUrl:'https://example.com/file.pdf'},budget,s.targets,async()=>{called++;throw Error('network');}),/DISCOVERY_TARGET_SCOPE/);
  assert.equal(called,0);assert.equal(budget.requests,0);
 });
+
+test('missing journal locator holds only the affected ballot, never an otherwise valid located ballot',()=>{
+ const t=buildStateDiscoveryShards(mi,mn).flatMap(s=>s.targets).find(x=>x.kind==='mn'&&x.key==='239')!;
+ if(t.kind!=='mn')throw Error('test scope');
+ const event=(page:string,day:string)=>'<h2>'+t.normalizedBill+'</h2><div>Passage</div><div>2 YEA and 1 Nay</div><div>Date: '+day+'</div><div>Journal Page '+page+'</div><div>Those who voted in the affirmative were:</div><div>Dorholt</div><div>Other</div><div>Those who voted in the negative were:</div><div>Opposed</div>';
+ const r=reviewMinnesotaDetail(t,Buffer.from(event('-', '03/12/2013')+event('124','03/13/2013')));
+ assert.equal(r.records.length,1);assert.equal(r.records[0].journalPage,'124');
+ assert.equal(r.locatorHolds.length,1);assert.equal(r.locatorHolds[0].journalPage,null);assert.equal(r.locatorHolds[0].choice,'yea');
+ assert.equal(r.locatorHolds[0].reason,'MISSING_JOURNAL_LOCATOR');assert.equal(r.missingLocatorEvents,1);
+ assert.equal(r.admittedChoices,0);
+});

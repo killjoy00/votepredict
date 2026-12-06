@@ -9,7 +9,15 @@ export function correctMichiganPrintedFirstPage(scope:MichiganJournalScope,sourc
  sourceUrl==='https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-13-082.pdf'&&
  bodySha256==='06ad9614321801aa7e6079c34e0729263c14d415a6b15001cca1dae8c49eb39e'&&bodyBytes===322947)
   return {...scope,printedFirstPage:2715};
- return scope;
+ // The publisher's own printed pages disprove two annual-index offsets.
+ // Match the exact body, URL, date, number and old index before correcting.
+ const fixes=[
+  {year:2011,number:43,date:'2011-05-12',old:646,corrected:645,sha:'94411e2622b7b79b1ec979910198f3079fc1ab037582a3cc0695d92dbb78bae6',bytes:150322},
+  {year:2012,number:68,date:'2012-09-19',old:2087,corrected:2091,sha:'1ec1f4fe4e53ca3371571b819bed8513265d11b22613f372a632558d9c806459',bytes:142723},
+ ];
+ const fix=fixes.find(f=>scope.year===f.year&&scope.number===f.number&&scope.date===f.date&&scope.printedFirstPage===f.old&&bodySha256===f.sha&&bodyBytes===f.bytes&&
+  sourceUrl==='https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/'+f.year+'-HJ-'+f.date.slice(5)+'-'+String(f.number).padStart(3,'0')+'.pdf');
+ return fix?{...scope,printedFirstPage:fix.corrected}:scope;
 }
 type Line={text:string;page:number;pageHeader:boolean};
 type Choice='yea'|'nay'|'no_named_choice';
@@ -18,6 +26,7 @@ export type MichiganFloorCandidate={
  roll:number;choice:Choice;yeas:number;nays:number;firstPdfPage:number;lastPdfPage:number;
  firstPrintedPage:number;lastPrintedPage:number;questionContextSha256:string;
  questionContextFirstPdfPage:number;questionContextTruncated:boolean;billHint:string|null;
+ semanticCandidate?:{bill:string;question:'Third reading and passage';outcome:'Passed'|'Failed';topic:string};
  questionReviewRequired:true;originalRetained:false;servingEligible:false;
 };
 const fold=(s:string)=>s.normalize('NFKC').replace(/[‘’]/g,"'").replace(/[‐‑–]/g,'-').replace(/\s+/g,' ').trim();
@@ -42,6 +51,23 @@ function names(lines:Line[],roster:Set<string>,expected:number){
  }
  if(found.size!==expected)throw Error('ROLL_TALLY_MISMATCH');
  return found;
+}
+
+// Narrow semantic candidate: only a complete, immediately preceding bill
+// heading, statutory amendment title and explicit third-reading disposition.
+// Never promote a motion, amendment, inferred majority, stale bill hint or
+// truncated context. Still requires original retention and independent review.
+function simplePassage(context:string[],truncated:boolean){
+ if(truncated)return undefined;
+ let at=-1;for(let i=0;i<context.length;i++)if(/^(House|Senate) Bill No\.\s*\d{1,5}, entitled$/i.test(context[i]))at=i;
+ if(at<0)return undefined;
+ const h=/^(House|Senate) Bill No\.\s*(\d{1,5}), entitled$/i.exec(context[at])!;
+ const tail=context.slice(at+1).join(' ');
+ const m=/^A bill to amend (\d{4}) (?:\(Ex Sess\) )?PA (\d+), entitled [\s\S]+? Was read a third time and (passed|not passed), a majority of the members serving (?:not )?voting therefor, by yeas and nays, as follows:$/i.exec(tail);
+ if(!m||/\b(?:Rep\.|Sen\.|The question being|The motion|The amendment|moved that|Was read a second time)\b/i.test(tail))return undefined;
+ const passed=m[3].toLowerCase()==='passed';
+ if(passed===/serving not voting therefor/i.test(tail))return undefined;
+ return {bill:(h[1].toLowerCase()==='house'?'HB':'SB')+h[2],question:'Third reading and passage' as const,outcome:passed?'Passed' as const:'Failed' as const,topic:'Amend '+m[1]+' PA '+m[2]};
 }
 
 // Keyless candidate extraction only. Attendance is used solely as an identity
@@ -77,7 +103,7 @@ export function parseMichiganFloorRolls(layout:string,scope:MichiganJournalScope
   const lines=pages[i].split('\n'),printed=scope.printedFirstPage+i;
   const isHeader=(line:string)=>{
    const t=fold(line);
-   return t.includes('JOURNAL OF THE HOUSE')&&t.includes(dateLabel)&&new RegExp('\\bNo\\.\\s*'+scope.number+'\\b').test(t)&&
+   return t.includes('JOURNAL OF THE HOUSE')&&t.includes(dateLabel)&&new RegExp('\\bNo\\.?\\s*'+scope.number+'\\b').test(t)&&
     (t.startsWith(String(printed)+' ')||t.endsWith(' '+printed));
   };
   pageValid.push(i===0?false:lines.some(isHeader));
@@ -119,7 +145,7 @@ export function parseMichiganFloorRolls(layout:string,scope:MichiganJournalScope
    records.push({roll,choice,yeas,nays,firstPdfPage,lastPdfPage,firstPrintedPage:scope.printedFirstPage+firstPdfPage-1,
     lastPrintedPage:scope.printedFirstPage+lastPdfPage-1,questionContextSha256:digest(context.join('\n')),
     questionContextFirstPdfPage:flat[contextStart]?.page??firstPdfPage,questionContextTruncated:contextStart!==actualFrom,
-    billHint:hints.at(-1)??null,questionReviewRequired:true,originalRetained:false,servingEligible:false});
+    billHint:hints.at(-1)??null,semanticCandidate:choice==='no_named_choice'?undefined:simplePassage(context,contextStart!==actualFrom),questionReviewRequired:true,originalRetained:false,servingEligible:false});
   }catch(e){const reason=e instanceof Error&&/^ROLL_[A-Z_]+$/.test(e.message)?e.message:'ROLL_UNVERIFIED';holds.push({roll,pdfPage:flat[i].page,reason});}
  }
  return {journal:scope,rosterNames:roster.size,rollMarkers:starts.length,namedChoiceCandidates:records.filter(r=>r.choice!=='no_named_choice').length,
