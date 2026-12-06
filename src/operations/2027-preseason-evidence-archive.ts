@@ -138,9 +138,9 @@ export async function retainPreseasonSource(db:Pick<Pool,'connect'>,target:Prese
  * Legacy policy/education events retain their original format. */
 export function governmentArchiveTerminalEvent(runId:string,day:string,summary:{batch:string;targets:number;rawBodiesRetained:number;previouslyArchived:number;failed:number;servingEvidenceCreated:number;newVotesInserted?:number}){
  if(!/^\d{1,20}:1$/.test(runId)||!/^\d{4}-\d{2}-\d{2}$/.test(day)||
-  !/^(government-document-1|government-house-[1-7])$/.test(summary.batch)||
+  !/^(government-document-1|government-house-[1-7]|state-original-(?:[1-9]|[12][0-9]|3[0-5]))$/.test(summary.batch)||
   ![summary.targets,summary.rawBodiesRetained,summary.previouslyArchived,summary.failed].every(n=>Number.isSafeInteger(n)&&n>=0)||
   summary.targets<1||summary.targets>PRESEASON_LIMITS.sources||summary.rawBodiesRetained+summary.previouslyArchived+summary.failed!==summary.targets||
-  summary.servingEvidenceCreated!==0||(summary.batch.startsWith('government-house-')&&summary.newVotesInserted!==0))throw Error('Invalid government archive terminal summary');
+  summary.servingEvidenceCreated!==0||((summary.batch.startsWith('government-house-')||summary.batch.startsWith('state-original-'))&&summary.newVotesInserted!==0))throw Error('Invalid government archive terminal summary');
  return {schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch:summary.batch,state:summary.failed?'partial_failure':'completed',auth:'existing-protected-neon-role-switch',summary};
 }

@@ -36,12 +36,12 @@ on:
         type: choice
         required: true
         default: initial
-        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2, policy-closeout-1, government-house-1, government-house-2, government-house-3, government-house-4, government-house-5, government-house-6, government-house-7, government-document-1]
+        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2, policy-closeout-1, government-house-1, government-house-2, government-house-3, government-house-4, government-house-5, government-house-6, government-house-7, government-document-1, state-original-1, state-original-2, state-original-3, state-original-4, state-original-5, state-original-6, state-original-7, state-original-8, state-original-9, state-original-10, state-original-11, state-original-12, state-original-13, state-original-14, state-original-15, state-original-16, state-original-17, state-original-18, state-original-19, state-original-20, state-original-21, state-original-22, state-original-23, state-original-24, state-original-25, state-original-26, state-original-27, state-original-28, state-original-29, state-original-30, state-original-31, state-original-32, state-original-33, state-original-34, state-original-35]
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: votepredict-2027-preseason-archive
+  group: ${{ github.event_name == 'pull_request' && format('votepredict-2027-preseason-verify-pr-{0}', github.event.pull_request.number) || 'votepredict-2027-preseason-archive' }}
   cancel-in-progress: false
 jobs:
   verify:
