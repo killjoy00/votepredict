@@ -27,7 +27,7 @@ test('reviewed Olson floor choices require exact retained source receipts, ident
  const sources=[...new Set(olson.reviewed.map(v=>v.sourceUrl))].map(url=>pdfs.sources.find(s=>s.url===url)!);
  const rows:GovernmentOriginalRow[]=sources.map(s=>{const p=probe.results.find(x=>x.sourceUrl===s.url)!;return {...row,media_type:'application/vnd.votepredict.2027-preseason-source-review+json',value:{schemaVersion:'2027-preseason-source-review-v1',session:'2027-2028',rosterSha256:ROSTER_SHA,lrlId:s.lrlId,seat:s.seat,sourceUrl:s.url,sourceKind:'historical_government_document_pdf',publisher:s.publisher,bodySha256:p.bodySha256,bodyBytes:p.bodyBytes,runId:'123:1',rawBodyRetained:true,reviewRequired:true,identityNameMentioned:true,claimedPublicationAt:null,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0}};});
  assert.equal(sources.length,4);
- assert.equal(reviewGovernmentOriginals(person,rows).michiganChoices.length,66);
+ assert.equal(reviewGovernmentOriginals(person,rows).michiganChoices.length,106);
  assert.equal(reviewGovernmentOriginals(person,[]).michiganChoices.length,0);
  assert.equal(reviewGovernmentOriginals(member,rows).michiganChoices.length,0);
  for(const bad of rows.map(r=>({...r,original_ok:false})))assert.equal(reviewGovernmentOriginals(person,[bad]).michiganChoices.length,0);
