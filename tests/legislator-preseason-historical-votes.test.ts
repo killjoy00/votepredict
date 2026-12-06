@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {previewRoster,ROSTER_SHA} from '../src/legislators/preseason-preview.js';
 import {historicalVotes,historicalVoteParams,type HistoricalRow} from '../src/legislators/preseason-historical-votes.js';
 const member=previewRoster().find(m=>m.lrlId==='15496')!;
@@ -23,4 +24,12 @@ test('historical named receipts require exact pilot, source and identity linkage
 test('duplicate exact historical event receipts are held rather than counted twice',()=>{
   assert.equal(historicalVotes(member,[row,{...row,sha256:'d'.repeat(64)}]).votes.length,0);
   assert.equal(historicalVotes(member,[row,{...row,sha256:'d'.repeat(64)}]).held,2);
+});
+
+test('preseason sample display withholds legacy motion and action labels until independent review',()=>{
+ const page=readFileSync(new URL('../src/app/dashboard/legislators/preseason/[lrlId]/page.tsx',import.meta.url),'utf8');
+ assert.doesNotMatch(page,/\{v\.motionText\}|label\(v\.voteKind\)/);
+ assert.match(page,/Question, action type and outcome not independently verified/);
+ assert.match(page,/cross-roll attribution errors/);
+ assert.match(page,/Printed tally \{v\.yeaCount\} Yes \/ \{v\.nayCount\} No/);
 });

@@ -183,7 +183,7 @@ export function groupPolicyObservations(items:readonly PolicyItem[]){
   }).filter(g=>g.count>0);
 }
 export type FinanceDetail={key:string;reviewedAt:string;disbursementsCents?:number;beginningCashCents?:number;endingCashCents?:number;reportedLoansCents?:number;cashReceiptsCents:number;inKindReceiptsCents:number;cashDisbursementsCents?:number;unpaidBillsCents?:number;inKindDisbursementsCents?:number};
-export type FinanceItem={key:string;registration:string;reportUrl:string;periodStart?:string;periodEnd?:string;received?:string;observedAt:string;receiptsCents?:number;bodySha:string;detail?:FinanceDetail};
+export type FinanceItem={key:string;registration:string;reportUrl:string;filingVersion?:string;periodStart?:string;periodEnd?:string;received?:string;observedAt:string;receiptsCents?:number;bodySha:string;detail?:FinanceDetail};
 
 function exactFinanceDetail(member:ProjectedMember,row:ArchiveRow,report:ArchiveRow,item:FinanceItem):FinanceDetail|undefined {
   const v=obj(row.value),r=obj(report.value);
@@ -255,7 +255,13 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
       // promote tentative disbursement/cash/loan fields from the early parser.
       const cents=integer(summary.totalReceiptsCents),cells=summary.receiptCellsCents;
       const valid=Array.isArray(cells)&&cells.length===3&&cells.every(x=>integer(x)!==undefined)&&cells[0]+cells[1]===cells[2]&&cells[2]===cents;
-      finances.push({key:row.sha256,registration,reportUrl,periodStart:date(summary.coverageStartOn),periodEnd:date(summary.coverageEndOn),
+      // Display the archived filing version only when the report name and
+      // amendment index agree. Missing legacy metadata stays unknown.
+      const amendment=integer(reference.amendment);
+      const reportName=amendment===undefined||amendment<0?undefined:
+        amendment===0?'2026 Pre-General Report':'2026 Pre-General Report - Amendment #'+amendment;
+      const filingVersion=reportName&&reference.reportName===reportName?reportName:undefined;
+      finances.push({key:row.sha256,registration,reportUrl,filingVersion,periodStart:date(summary.coverageStartOn),periodEnd:date(summary.coverageEndOn),
         received:date(summary.boardReceivedOn),observedAt,receiptsCents:valid?cents:undefined,bodySha});
       continue;
     }

@@ -6,6 +6,8 @@ import { archiveParams, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_
   PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, groupPolicyObservations, type ArchiveRow } from '@/legislators/preseason-preview';
 import { historicalVotes,HISTORICAL_VOTES_SQL,historicalVoteParams,type HistoricalRow } from '@/legislators/preseason-historical-votes';
 import {GOVERNMENT_ORIGINALS_SQL,governmentOriginalParams,reviewGovernmentOriginals,type GovernmentOriginalRow} from '@/legislators/preseason-government-originals';
+import { lookupPreseasonHistoryLink } from '@/legislators/preseason-history-link';
+import { educationOriginalHref } from '@/legislators/preseason-education-original';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
 
@@ -20,10 +22,10 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   const member=previewRoster().find(m=>m.lrlId===lrlId);
   if(!member)notFound();
   const district=districtFor(member);
-  const canonical=(await pool.query<{id:string}>(`
+  const canonical=await lookupPreseasonHistoryLink(async()=>(await pool.query<{id:string}>(`
     SELECT l.id FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id
-    WHERE j.slug='us-mn' AND l.external_key=$1
-  `,['lrl:'+member.lrlId])).rows[0];
+    WHERE j.slug='us-mn' AND l.external_key=$1 LIMIT 2
+  `,['lrl:'+member.lrlId])).rows);
   // Archive availability is independent of the pinned roster; fail visibly
   // without falling back to leads or claiming zero evidence.
   let archive:ReturnType<typeof reviewPreviewArchive>|undefined;
@@ -50,12 +52,14 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   }catch{
     // Never present a source as retained when its independent linkage fails.
   }
+  const educationSource=archive?.policies.find(p=>p.sourceKind==='published_candidate_questionnaire'&&educationOriginalHref(member.lrlId,p.source))?.source;
+  const educationHref=educationSource?educationOriginalHref(member.lrlId,educationSource):undefined;
   return (
     <main className={styles.shell}>
       <nav className={preview.nav} aria-label="Workspace navigation">
-        <Link href="/dashboard/legislators/preseason">← 2027 profiles</Link>
-        <Link href="/dashboard/legislators">Legislator directory</Link>
-        {canonical?<Link href={'/dashboard/legislators/'+canonical.id}>Legislative history</Link>:null}
+        <Link prefetch={false} href="/dashboard/legislators/preseason">← 2027 profiles</Link>
+        <Link prefetch={false} href="/dashboard/legislators">Legislator directory</Link>
+        {canonical.state==='linked'?<Link prefetch={false} href={'/dashboard/legislators/'+canonical.id}>Legislative history</Link>:null}
       </nav>
       <section className={preview.hero}>
         <span className={styles.kicker}>Projected 2027 member</span>
@@ -63,13 +67,14 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <p>{member.seat.replace(':',' · District ')} · {member.party} · {isIncoming(member)?'Incoming member':'Returning member'}</p>
         <p>Roster as of {PREVIEW_DATE} · {label(member.basis)} · {label(member.oathDateStatus)}. Not a confirmed seating record.</p>
         <a href={member.sourceUrl} target="_blank" rel="noreferrer">Legislative Reference Library ↗</a>
-        {canonical?<p><Link href={'/dashboard/legislators/'+canonical.id}>View prior legislative service →</Link></p>:<p>No verified link to an existing legislative profile.</p>}
+        {canonical.state==='linked'?<p><Link prefetch={false} href={'/dashboard/legislators/'+canonical.id}>View prior legislative service →</Link></p>:<p>{canonical.state==='unavailable'?'Legislative history link temporarily unavailable.':canonical.state==='ambiguous'?'Legislative history link withheld: identity match is ambiguous.':'No verified link to an existing legislative profile. This does not rule out earlier service.'}</p>}
       </section>
       <nav className={preview.overview} aria-label="Profile sections">
         <a href="#district"><span>Election context</span><strong>{district?.status==='reported_tally'?pct(district.leaderShare):'Unavailable'}</strong><small>Reported vote share →</small></a>
         <a href="#policy"><span>Policy positions</span><strong>{archive?archive.policies.length:'Unavailable'}</strong><small>Candidate statements →</small></a>
-        <a href={archive?"#finance":"#policy"}><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
+        <a href="#finance"><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
         <a href="#prior-votes"><span>Prior votes</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled voting records →</small></a>
+        {isIncoming(member)?<a href="#government-originals"><span>Recovered originals</span><strong>{recovered?recovered.houseDocuments+recovered.documents.length:'Unavailable'}</strong><small>Retained source documents →</small></a>:null}
       </nav>
       <section id="district" className={preview.panel}>
         <span className={styles.kicker}>Election and district context</span>
@@ -84,7 +89,10 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <p className={preview.note}>District results as reported on {DISTRICT_OBSERVATION_DATE}; final certification is not verified here.</p>
         <a href={DISTRICT_SOURCE_URL} target="_blank" rel="noreferrer">Open official district-results source ↗</a>
       </section>
-      {!archive?<section id="policy" className={preview.panel}><h2>Research temporarily unavailable</h2><p>Candidate statements and filings could not be loaded. Election information is still available.</p></section>:(
+      {!archive?<>
+        <section id="policy" className={preview.panel}><h2>Candidate policy records temporarily unavailable</h2><p>Reviewed candidate statements could not be loaded. This does not imply a position.</p></section>
+        <section id="finance" className={preview.panel}><h2>Campaign finance temporarily unavailable</h2><p>Official filing reviews could not be loaded. Amounts are unknown, not zero.</p></section>
+      </>:(
         <>
           <section id="policy" className={preview.panel}>
             <span className={styles.kicker}>Reviewed candidate statements</span>
@@ -109,7 +117,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                             {item.clarification?<p><strong>Review note:</strong> {item.clarification}</p>:null}
                             {item.exactQuote?<p><q>{item.exactQuote}</q></p>:null}
                             <p className={preview.note}>Source: {item.locator} · Observed {item.observedAt.slice(0,10)} · Reviewed {item.reviewedOn.slice(0,10)}</p>
-                            <a href={item.source} target="_blank" rel="noreferrer">Original source ↗</a>
+                            <a href={item.source} target="_blank" rel="noreferrer">Publisher source ↗</a>
+                            {educationHref&&educationSource===item.source&&item.sourceKind==='published_candidate_questionnaire'?<p><a href={educationHref}>Open verified retained PDF (owner only)</a></p>:null}
                             {item.homepageSource?<p className={preview.note}>Attribution verified via <a href={item.homepageSource} target="_blank" rel="noreferrer">campaign website</a>.</p>:null}
                             <details className={preview.note}><summary>Source verification details</summary><p>Original SHA-256: <code>{item.bodySha}</code></p><p>Review SHA-256: <code>{item.reviewSha}</code></p><p>Review status: {label(item.reviewStatus)}</p></details>
                           </article>
@@ -128,6 +137,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               <div className={preview.records}>{archive.finances.map(item=>(
                 <article key={item.key} className={preview.record}>
                   <h3>Candidate committee {item.registration}</h3>
+                  <p>{item.filingVersion??'Filing version unavailable'}</p>
                   <div className={preview.metrics}>
                     <div><span>Reported receipts</span><strong>{money(item.receiptsCents)}</strong><small>Total from filing</small></div>
                     <div><span>Reported expenditures &amp; disbursements</span><strong>{money(item.detail?.disbursementsCents)}</strong><small>Cash, unpaid bills and in-kind</small></div>
@@ -167,7 +177,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                     <div className={preview.records}>{history.votes.filter(v=>v.priorSession===session).map(v=>(
                       <article key={v.key} className={preview.record}>
                         <h3>{v.billIdentifier} · {v.choice==='yea'?'Yes':'No'}</h3>
-                        <p>{v.motionText}</p><p className={preview.note}>{v.occurredOn} · Prior district {v.priorDistrict} · Printed name {v.sourceName} · {label(v.voteKind)} · Journal page {v.journalPage} · Printed tally {v.yeaCount} Yes / {v.nayCount} No</p>
+                        <p className={preview.note}>{v.occurredOn} · Prior district {v.priorDistrict} · Printed name {v.sourceName} · Journal page {v.journalPage} · Printed tally {v.yeaCount} Yes / {v.nayCount} No</p>
+                        <p className={preview.note}>Question, action type and outcome not independently verified. Do not infer passage or a policy position from this named choice.</p>
                         <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Open official historical roll call ↗</a> · <a href={v.identityUrl} target="_blank" rel="noreferrer">LRL prior-service identity ↗</a></p>
                         <details className={preview.note}><summary>Source verification details</summary>
                           <p>Earlier observed source checksum: <code>{v.bodySha}</code></p><p>Observed {v.observedAt}</p>
@@ -180,13 +191,13 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               </>
             )}
             {history?.held?<p className={preview.note}>{history.held} historical record(s) excluded by source or duplicate checks.</p>:null}
-            <p className={preview.note}>These sampled records are for reference only; the original capture retained only checksums. Recovered originals, where available, appear separately below. They are excluded from official vote totals and forecasting.</p>
+            <p className={preview.note}>These sampled records are for reference only; the original capture retained only checksums. Earlier motion and action-type labels are withheld because source review found cross-roll attribution errors. Recovered originals, where available, appear separately below. They are excluded from official vote totals and forecasting.</p>
           </section>
           {isIncoming(member)?<section id="government-originals" className={preview.panel}>
             <span className={styles.kicker}>Historical government sources</span>
             <h2>Recovered original voting records</h2>
             {!recovered?<p>Original verification is temporarily unavailable.</p>:<>
-              <p>{recovered.choices.length} existing named Minnesota House choices replayed against {recovered.houseDocuments} retained source document(s). These overlap historical records; do not add the counts.</p>
+              <p>{recovered.choices.length} existing named Minnesota House choices replayed against {recovered.houseDocuments} retained source document(s). These can overlap the sampled historical records above; do not add the counts. Zero reviewed choices does not mean no prior service.</p>
               <p className={preview.note}>Named choice, date and printed tally matched. Exact motion text, substantive topic and outcome require further review; no forecasting use.</p>
               {recovered.choices.map(v=><details className={preview.record} key={v.key}><summary><strong>{v.bill} · {v.choice==='yea'?'Yes':'No'}</strong> · {v.date}</summary>
                 <p>{v.session} · Minnesota House {v.district} · Historical party {v.party} · Journal page {v.page} · Printed tally {v.yeas} Yes / {v.nays} No</p>
@@ -194,8 +205,9 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                 <p className={preview.note}>Original SHA-256: <code>{v.bodySha}</code> · Receipt SHA-256: <code>{v.receiptSha}</code></p>
               </details>)}
               {member.lrlId==='15701'?<><h3>Reviewed Michigan House votes</h3>
-              <p>{recovered.michiganChoices.length} individual floor choices with reviewed questions and exact retained originals. Historical district 55 · Republican · 2011–12.</p>
-              {recovered.michiganChoices.map(v=><details className={preview.record} key={v.key}><summary><strong>{v.bill} · Yes</strong> · {v.date}</summary>
+              <p>Historical district 55 · Republican · 2011–12. These are historical questions, not 2027 positions.</p>
+              {recovered.michiganReviewUnavailable?<p>Michigan question review is temporarily unavailable.</p>:<p>{recovered.michiganChoices.length} of {recovered.michiganReviewedCount} reviewed individual floor choices linked to exact retained originals.{recovered.michiganWithheld?' '+recovered.michiganWithheld+' reviewed choice(s) withheld pending source or provenance checks.':''} This is a bounded review, not complete legislative service.</p>}
+              {recovered.michiganChoices.map(v=><details className={preview.record} key={v.key}><summary><strong>{v.bill} · {v.choice==='yea'?'Yes':'No'}</strong> · {v.date} · {v.questionKind}</summary>
                 <p>{v.question} · {v.topic}</p><p>Roll {v.roll} · Printed tally {v.yeas} Yes / {v.nays} No · {v.outcome} · Journal {v.journalNumber}, pages {v.firstPrintedPage}–{v.lastPrintedPage}</p>
                 <p><a href={v.sourceUrl+'#page='+v.firstPdfPage} target="_blank" rel="noreferrer">Official named roll call ↗</a></p>
                 <p className={preview.note}>Exact retained original SHA-256: <code>{v.bodySha256}</code> · Receipt SHA-256: <code>{v.receiptSha}</code>. Question and topic are reviewed paraphrases; not a vote on every provision or a current position. No forecasting use.</p>

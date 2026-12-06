@@ -129,3 +129,12 @@ test('exact education PDF review displays candidate text only for pinned member,
  for(const bad of [row({...v,reviewMethod:'unreviewed'},{receipt_value:edReceipt}),row({...v,sourceRunId:'1:1'},{receipt_value:edReceipt}),row({...v,statements:[{...v.statements[0],pageNumber:2}]},{receipt_value:edReceipt}),row(v,{receipt_value:{...edReceipt,identityNameMentioned:false}}),row(v,{receipt_value:edReceipt,original_present:false})])assert.equal(reviewPreviewArchive(m,[bad]).policies.length,0);
  assert.equal(reviewPreviewArchive(m,[valid,{...valid,sha256:'f'.repeat(64)}]).policies.length,0);
 });
+
+test('finance labels only report versions corroborated by amendment index and filed report name',()=>{
+ const review=(reference:Record<string,unknown>)=>reviewPreviewArchive(member,[row({...originalFinance,reference:{...originalFinance.reference,...reference}},{media_type:TYPES.finance})]).finances[0];
+ assert.equal(review({amendment:0,reportName:'2026 Pre-General Report'}).filingVersion,'2026 Pre-General Report');
+ assert.equal(review({amendment:3,reportName:'2026 Pre-General Report - Amendment #3'}).filingVersion,'2026 Pre-General Report - Amendment #3');
+ for(const reference of [{},{amendment:1,reportName:'2026 Pre-General Report'},{amendment:-1,reportName:'2026 Pre-General Report - Amendment #-1'},{amendment:'2',reportName:'2026 Pre-General Report - Amendment #2'}]){
+   const result=review(reference);assert.equal(result.filingVersion,undefined);assert.equal(result.receiptsCents,1000);
+ }
+});
