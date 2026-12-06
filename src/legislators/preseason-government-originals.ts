@@ -4,6 +4,7 @@ import house from '../../docs/evaluation/source-proof/2027-incoming-house-origin
 import pdfs from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json';
 import pdfProbe from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json';
 import olson from '../../docs/evaluation/source-proof/2027-olson-reviewed-floor-rolls-20261205.json';
+import olsonPins from '../../docs/evaluation/source-proof/2027-olson-pinned-floor-choice-inventory-20261205.json';
 import {ROSTER_SHA,type ProjectedMember} from './preseason-preview';
 import type {HouseRecoveryDocument} from '../operations/2027-preseason-house-original-recovery';
 const HOUSE_TYPE='application/vnd.votepredict.2027-preseason-house-original-review+json';
@@ -85,18 +86,59 @@ export function reviewGovernmentOriginals(member:ProjectedMember,rows:Government
    local.set(url,{sourceUrl:url,publisher:d.publisher,pages:d.pages,purpose:d.purpose,bodySha:r.bodySha256,receiptSha:row.receipt_sha});
   }else held++;
  }
- // A keyless reviewed question is not an admitted vote. Require the exact
- // retained source body, review receipt and terminal archive proof above.
- if(olson.schemaVersion!=='2027-olson-reviewed-floor-rolls-v1'||olson.ownerIssue!==1697||olson.lrlId!=='15701'||
-    olson.historicalOffice!=='Michigan House'||olson.historicalParty!=='R'||olson.historicalDistrict!=='55'||
-    olson.reviewed.length!==143||new Set(olson.reviewed.map(v=>v.date+':'+v.roll)).size!==143||
-    olson.servingEligible||olson.canonicalWriteAllowed||olson.modelWeight!==0)throw Error('Pinned Olson review scope');
- const michiganChoices=member.lrlId==='15701'?olson.reviewed.flatMap(v=>{
-   const d=local.get(v.sourceUrl),pin=pdfProbe.results.find(r=>r.sourceUrl===v.sourceUrl&&r.lrlId==='15701'&&r.state==='publisher_pdf_context_located');
-   if(!d||!pin||d.bodySha!==v.bodySha256||pin.bodySha256!==v.bodySha256||pin.bodyBytes!==v.bodyBytes||
-      !sha(v.questionContextSha256)||!/^201[12]-\d{2}-\d{2}$/.test(v.date)||!/^([HS]B)\d+$/.test(v.bill)||v.choice!=='yea'||
-      !Number.isSafeInteger(v.roll)||v.roll<1||v.yeas<1||v.nays<0||v.yeas+v.nays>110||v.lastPdfPage<v.firstPdfPage||v.lastPrintedPage<v.firstPrintedPage)return [];
-   return [{...v,key:'mi-house:'+v.date+':'+v.roll,receiptSha:d.receiptSha}];
- }).sort((a,b)=>b.date.localeCompare(a.date)||b.roll-a.roll):[];
- return {choices:[...accepted.values()].flat().sort((a,b)=>b.date.localeCompare(a.date)||a.key.localeCompare(b.key)),michiganChoices,documents:[...local.values()],houseDocuments:accepted.size,held:held+duplicates.size};
+ // The Olson review is independent of other members' recovered records.
+ // A reviewed question is not an admitted vote: require the pinned named
+ // list and the exact retained source/terminal proof above.
+ const michigan=member.lrlId==='15701'
+   ?reviewPinnedOlsonChoices(olson,local)
+   :{choices:[],reviewedCount:0,withheld:0,unavailable:false};
+ return {choices:[...accepted.values()].flat().sort((a,b)=>b.date.localeCompare(a.date)||a.key.localeCompare(b.key)),
+   michiganChoices:michigan.choices,michiganReviewedCount:michigan.reviewedCount,
+   michiganWithheld:michigan.withheld,michiganReviewUnavailable:michigan.unavailable,
+   documents:[...local.values()],houseDocuments:accepted.size,held:held+duplicates.size};
+}
+
+type OlsonManifest=typeof olson;
+type OlsonChoice=OlsonManifest['reviewed'][number];
+export function olsonQuestionKind(question:string){
+ if(/^(?:Third reading and passage|Passage)/i.test(question))return 'Passage';
+ if(/^(?:Concur\\b|Concurrence\\b)/i.test(question))return 'Concurrence';
+ if(/^Adopt conference report/i.test(question))return 'Conference report';
+ if(/^Shall the judgment of the Chair/i.test(question))return 'Procedural question';
+ return 'Reviewed question';
+}
+
+/** Only the frozen nine-journal choice inventory is eligible here. The
+ * semantic review may grow within that inventory without a loader rewrite.
+ * No new sources, choices or outcomes are inferred by this display helper. */
+export function reviewPinnedOlsonChoices(manifest:OlsonManifest,local:ReadonlyMap<string,RetainedGovernmentDocument>){
+ const key=(date:string,roll:number)=>date+':'+roll;
+ const pins=olsonPins.journals.flatMap(j=>j.records.map(p=>({p,j,key:key(j.journal.date,p.roll)})));
+ const byKey=new Map(pins.map(p=>[p.key,p]));
+ const empty={choices:[] as (OlsonChoice & {key:string;receiptSha:string;journalNumber:number;questionKind:string})[],reviewedCount:0,withheld:0,unavailable:true};
+ if(olsonPins.schemaVersion!=='2027-olson-pinned-floor-choice-inventory-v1'||olsonPins.ownerIssue!==1697||olsonPins.lrlId!=='15701'||
+   olsonPins.journals.length!==9||new Set(olsonPins.journals.map(j=>j.sourceUrl)).size!==9||
+   olsonPins.summary.candidates!==216||pins.length!==216||byKey.size!==pins.length||
+   olsonPins.servingEligible||olsonPins.canonicalWriteAllowed||olsonPins.modelWeight!==0||
+   manifest.schemaVersion!=='2027-olson-reviewed-floor-rolls-v1'||manifest.ownerIssue!==1697||manifest.lrlId!=='15701'||
+   manifest.historicalOffice!=='Michigan House'||manifest.historicalParty!=='R'||manifest.historicalDistrict!=='55'||
+   manifest.diagnosticHead!=='18fefd41dbc67d5e21f499bd4425bf3e9e77be72'||
+   manifest.reviewed.length<1||manifest.reviewed.length>pins.length||
+   new Set(manifest.reviewed.map(v=>key(v.date,v.roll))).size!==manifest.reviewed.length||
+   manifest.servingEligible||manifest.canonicalWriteAllowed||manifest.modelWeight!==0)return empty;
+ const choices=manifest.reviewed.flatMap(v=>{
+   const match=byKey.get(key(v.date,v.roll)),d=local.get(v.sourceUrl),probe=pdfProbe.results.find(r=>r.sourceUrl===v.sourceUrl&&r.lrlId==='15701'&&r.state==='publisher_pdf_context_located');
+   if(!match||!d||!probe)return [];
+   const {p,j}=match;
+   if(j.sourceUrl!==v.sourceUrl||j.bodySha256!==v.bodySha256||j.bodyBytes!==v.bodyBytes||
+      d.bodySha!==v.bodySha256||probe.bodySha256!==v.bodySha256||probe.bodyBytes!==v.bodyBytes||
+      (v.journalNumber!=null&&v.journalNumber!==j.journal.number)||
+      p.choice!==v.choice||p.yeas!==v.yeas||p.nays!==v.nays||p.firstPdfPage!==v.firstPdfPage||p.lastPdfPage!==v.lastPdfPage||
+      p.firstPrintedPage!==v.firstPrintedPage||p.lastPrintedPage!==v.lastPrintedPage||
+      p.questionContextSha256!==v.questionContextSha256||!sha(v.questionContextSha256)||
+      (p.billHint!==null&&p.billHint!==v.bill)||!/^([HS]B)\\d+$/.test(v.bill)||
+      !v.question.trim()||!v.topic.trim()||!v.outcome.trim())return [];
+   return [{...v,key:'mi-house:'+key(v.date,v.roll),receiptSha:d.receiptSha,journalNumber:j.journal.number,questionKind:olsonQuestionKind(v.question)}];
+ }).sort((a,b)=>b.date.localeCompare(a.date)||b.roll-a.roll);
+ return {choices,reviewedCount:manifest.reviewed.length,withheld:manifest.reviewed.length-choices.length,unavailable:false};
 }

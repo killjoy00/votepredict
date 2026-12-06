@@ -199,8 +199,9 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                 <p className={preview.note}>Original SHA-256: <code>{v.bodySha}</code> · Receipt SHA-256: <code>{v.receiptSha}</code></p>
               </details>)}
               {member.lrlId==='15701'?<><h3>Reviewed Michigan House votes</h3>
-              <p>{recovered.michiganChoices.length} individual floor choices with reviewed questions and exact retained originals. Historical district 55 · Republican · 2011–12.</p>
-              {recovered.michiganChoices.map(v=><details className={preview.record} key={v.key}><summary><strong>{v.bill} · Yes</strong> · {v.date}</summary>
+              <p>Historical district 55 · Republican · 2011–12. These are historical questions, not 2027 positions.</p>
+              {recovered.michiganReviewUnavailable?<p>Michigan question review is temporarily unavailable.</p>:<p>{recovered.michiganChoices.length} of {recovered.michiganReviewedCount} reviewed individual floor choices linked to exact retained originals.{recovered.michiganWithheld?' '+recovered.michiganWithheld+' reviewed choice(s) withheld pending source or provenance checks.':''} This is a bounded review, not complete legislative service.</p>}
+              {recovered.michiganChoices.map(v=><details className={preview.record} key={v.key}><summary><strong>{v.bill} · {v.choice==='yea'?'Yes':'No'}</strong> · {v.date} · {v.questionKind}</summary>
                 <p>{v.question} · {v.topic}</p><p>Roll {v.roll} · Printed tally {v.yeas} Yes / {v.nays} No · {v.outcome} · Journal {v.journalNumber}, pages {v.firstPrintedPage}–{v.lastPrintedPage}</p>
                 <p><a href={v.sourceUrl+'#page='+v.firstPdfPage} target="_blank" rel="noreferrer">Official named roll call ↗</a></p>
                 <p className={preview.note}>Exact retained original SHA-256: <code>{v.bodySha256}</code> · Receipt SHA-256: <code>{v.receiptSha}</code>. Question and topic are reviewed paraphrases; not a vote on every provision or a current position. No forecasting use.</p>
