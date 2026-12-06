@@ -49,7 +49,7 @@ function classifyQuestion(question,before,outcome){
  if(/Shall the decision of .+ stand as the judgment of the House\?/i.test(question)&&/^So it was the judgment of the House that the decision of .+ should (?:not )?stand\.$/i.test(outcome))return 'appeal';
  if(/Neu Brindley amendment/i.test(question)&&/(?:first|second) portion/i.test(question)&&/^The (?:motion|amendment|first portion|second portion).*(?:prevailed|adopted|did not prevail|not adopted)\.$/i.test(outcome))return 'portion';
  if(/Garofalo motion/i.test(question)&&before.some(x=>/Garofalo moved that the House recess/i.test(x.s))&&/^The motion (?:prevailed|did not prevail)\.$/i.test(outcome))return 'recess';
- if(/Davids point of order/i.test(question)&&/^So it was the judgment of the House that the Davids point of order was (?:not )?well taken\.$/i.test(outcome))return 'point';
+ if(/Davids point of order/i.test(question)&&/^So it was the judgment of the House that the Davids point of order was (?:not )?well taken(?: and the Berg amendment was (?:not )?in order)?\.$/i.test(outcome))return 'point';
  if(/Winkler motion/i.test(question)&&before.some(x=>/Winkler moved.*(?:lay|laid).*table/i.test(x.s))&&/^The motion (?:prevailed|did not prevail)\.$/i.test(outcome))return 'table';
  return null;
 }
