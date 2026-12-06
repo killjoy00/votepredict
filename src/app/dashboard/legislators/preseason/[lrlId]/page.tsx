@@ -7,6 +7,7 @@ import { archiveParams, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_
 import { historicalVotes,HISTORICAL_VOTES_SQL,historicalVoteParams,type HistoricalRow } from '@/legislators/preseason-historical-votes';
 import {GOVERNMENT_ORIGINALS_SQL,governmentOriginalParams,reviewGovernmentOriginals,type GovernmentOriginalRow} from '@/legislators/preseason-government-originals';
 import { lookupPreseasonHistoryLink } from '@/legislators/preseason-history-link';
+import { educationOriginalHref } from '@/legislators/preseason-education-original';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
 
@@ -51,6 +52,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   }catch{
     // Never present a source as retained when its independent linkage fails.
   }
+  const educationSource=archive?.policies.find(p=>p.sourceKind==='published_candidate_questionnaire'&&educationOriginalHref(member.lrlId,p.source))?.source;
+  const educationHref=educationSource?educationOriginalHref(member.lrlId,educationSource):undefined;
   return (
     <main className={styles.shell}>
       <nav className={preview.nav} aria-label="Workspace navigation">
@@ -114,7 +117,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                             {item.clarification?<p><strong>Review note:</strong> {item.clarification}</p>:null}
                             {item.exactQuote?<p><q>{item.exactQuote}</q></p>:null}
                             <p className={preview.note}>Source: {item.locator} · Observed {item.observedAt.slice(0,10)} · Reviewed {item.reviewedOn.slice(0,10)}</p>
-                            <a href={item.source} target="_blank" rel="noreferrer">Original source ↗</a>
+                            <a href={item.source} target="_blank" rel="noreferrer">Publisher source ↗</a>
+                            {educationHref&&educationSource===item.source&&item.sourceKind==='published_candidate_questionnaire'?<p><a href={educationHref}>Open verified retained PDF (owner only)</a></p>:null}
                             {item.homepageSource?<p className={preview.note}>Attribution verified via <a href={item.homepageSource} target="_blank" rel="noreferrer">campaign website</a>.</p>:null}
                             <details className={preview.note}><summary>Source verification details</summary><p>Original SHA-256: <code>{item.bodySha}</code></p><p>Review SHA-256: <code>{item.reviewSha}</code></p><p>Review status: {label(item.reviewStatus)}</p></details>
                           </article>
@@ -173,7 +177,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                     <div className={preview.records}>{history.votes.filter(v=>v.priorSession===session).map(v=>(
                       <article key={v.key} className={preview.record}>
                         <h3>{v.billIdentifier} · {v.choice==='yea'?'Yes':'No'}</h3>
-                        <p>{v.motionText}</p><p className={preview.note}>{v.occurredOn} · Prior district {v.priorDistrict} · Printed name {v.sourceName} · {label(v.voteKind)} · Journal page {v.journalPage} · Printed tally {v.yeaCount} Yes / {v.nayCount} No</p>
+                        <p className={preview.note}>{v.occurredOn} · Prior district {v.priorDistrict} · Printed name {v.sourceName} · Journal page {v.journalPage} · Printed tally {v.yeaCount} Yes / {v.nayCount} No</p>
+                        <p className={preview.note}>Question, action type and outcome not independently verified. Do not infer passage or a policy position from this named choice.</p>
                         <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Open official historical roll call ↗</a> · <a href={v.identityUrl} target="_blank" rel="noreferrer">LRL prior-service identity ↗</a></p>
                         <details className={preview.note}><summary>Source verification details</summary>
                           <p>Earlier observed source checksum: <code>{v.bodySha}</code></p><p>Observed {v.observedAt}</p>
@@ -186,7 +191,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               </>
             )}
             {history?.held?<p className={preview.note}>{history.held} historical record(s) excluded by source or duplicate checks.</p>:null}
-            <p className={preview.note}>These sampled records are for reference only; the original capture retained only checksums. Recovered originals, where available, appear separately below. They are excluded from official vote totals and forecasting.</p>
+            <p className={preview.note}>These sampled records are for reference only; the original capture retained only checksums. Earlier motion and action-type labels are withheld because source review found cross-roll attribution errors. Recovered originals, where available, appear separately below. They are excluded from official vote totals and forecasting.</p>
           </section>
           {isIncoming(member)?<section id="government-originals" className={preview.panel}>
             <span className={styles.kicker}>Historical government sources</span>
