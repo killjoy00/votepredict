@@ -17,7 +17,7 @@ function lines(s){return String(s??"").split(/<br\s*\/?>/i).map(clean).filter(Bo
 
 function names(s){return [...String(s??"").matchAll(/<td(?:\s[^>]*)?>([^<]*)/gi)].map(m=>clean(m[1])).filter(Boolean)}
 
-function scope(url){const m=/^https:\/\/www\.house\.mn\.gov\/Votes\/Details\?SessionKey=(239|246|249|257)&BillNumber=([HS]F)0*(\d+)$/.exec(url);check(m,"SOURCE_SCOPE");return{session:m[1],bill:m[2]+m[3]}}
+function scope(url){const m=/^https:\/\/www\.house\.mn\.gov\/Votes\/Details\?SessionKey=(239|246|249|251|252|257)&BillNumber=([HS]F)0*(\d+)$/.exec(url);check(m,"SOURCE_SCOPE");return{session:m[1],bill:m[2]+m[3]}}
 
 function parsePanel(panel,ordinal,url){
  const target=scope(url),summary=panel.match(/<tbody>[\s\S]*?<\/tbody>/i)?.[0],heading=panel.match(/<div class="panel-content">[\s\S]*?Those who voted in the affirmative were:/i)?.[0],affirmative=panel.match(/Those who voted in the affirmative were:[\s\S]*?<\/table>/i)?.[0],negative=panel.match(/Those who voted in the negative were:[\s\S]*?<\/table>/i)?.[0];
