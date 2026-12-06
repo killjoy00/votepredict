@@ -15,3 +15,15 @@ test('publisher unquoted uppercase anchors and mixed quoting are parsed without 
  assert.throws(()=>parseJournalIndex(native.replaceAll('www.house.mn.gov','example.org'),'257'),/INDEX_NO_LINKS/);
  assert.throws(()=>parseJournalIndex(native.replaceAll('href=','data-href='),'257'),/INDEX_NO_LINKS/);
 });
+
+test('isolation mode keeps unique dates, deduplicates identical entries, and quarantines conflicting dates/day/URLs',()=>{
+ const unique='<div>Monday, April 19, 2021</div><p>42nd Legislative Day</p><A href=/cco/journals/2021-22/J0419042.htm>HTML</A>';
+ const base='<div>Monday, April 26, 2021</div><p>46th Legislative Day</p><A href=/cco/journals/2021-22/J0426046.htm>HTML</A>';
+ const repeated=parseJournalIndex(unique+base+base,'257',{isolateConflicts:true});
+ assert.equal(repeated.entries.length,2);assert.equal(repeated.exceptions.filter(e=>e.reason==='DUPLICATE_IDENTICAL_ENTRY').length,1);
+ const conflict=base.replace('J0426046.htm','J0426046part2.htm');
+ const r=parseJournalIndex(unique+base+conflict,'257',{isolateConflicts:true});
+ assert.equal(r.entries.length,1);assert.equal(r.entries[0].date,'2021-04-19');assert.equal(r.exceptions.filter(e=>e.reason==='CONFLICTING_INDEX_ENTRY').length,2);
+ const dayConflict=base.replace('46th','42nd');
+ assert.equal(parseJournalIndex(unique+dayConflict,'257',{isolateConflicts:true}).entries.length,0);
+});
