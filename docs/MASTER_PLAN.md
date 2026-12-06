@@ -61,3 +61,15 @@ Update this plan when a dated readback, release, capture, resolution or audit de
 [deploy]: https://github.com/killjoy00/votepredict/issues/732
 [quick]: https://github.com/killjoy00/votepredict/issues/287
 [lifecycle]: https://github.com/killjoy00/votepredict/issues/310
+
+
+## December 6 independent audit checkpoint
+
+**Interim decision: BLOCKED (#1698).** This checkpoint supersedes the December 2 collection counts above, which are retained as historical context. Independent primary Neon read-only repeatable-read queries with explicit rollback on December 6 returned exactly 201 pinned member rows: 201/201 finance original/review/V2 hash, PDF signature/length, seat/cohort, registration/reference and non-serving flag checks passed; 51/51 incoming members have at least one policy review with hash-matching original and receipt; 150/150 returning members have historical vote events linked by stable LRL identity. No exceptions under these initial checks. Detailed financial arithmetic, policy directional classification, semantic duplication, availability timing, and source-level vote integrity remain open audit checks. #1693 and #1701 are closed; their reported final counts are 201 pairs and 380 strictly directional observations respectively.
+
+- #1697 owner-narrowed scope: recover state legislative histories only for Dorholt, Cantrell, Munson and Olson, with originals and authorized profile readback; preserve existing 51-member inventory and local evidence without new local research. Historical lane remains open.
+- #1696 / #1703 remains open: 149 broader / 148 scoped source-reviewed member leads at the December 5 audit handoff, not final production positions. Itemized finance, district joins, original retention/admission and matrix readback remain outstanding.
+- #1685 signed-in desktop/mobile production acceptance remains open; last recorded deployment 870849cf. No deployment or protected acquisition triggered by this audit.
+- Official roster certification and activation remain separate: Senate 4 scheduled December 8, January 4 term turnover, January 12 convening; future-reported oaths are not actual oath evidence. Reconcile any changed identity before handoff.
+
+Do not close #1698 or authorize live forecast handoff until the pinned per-member audit, gambling readback, material exceptions and signed-in access are verified. Keep exact-main/protected operations with the existing archive operator. This branch-only documentation update does not activate anything.
