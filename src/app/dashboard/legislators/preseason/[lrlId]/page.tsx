@@ -6,6 +6,7 @@ import { archiveParams, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_
   PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, groupPolicyObservations, type ArchiveRow } from '@/legislators/preseason-preview';
 import { historicalVotes,HISTORICAL_VOTES_SQL,historicalVoteParams,type HistoricalRow } from '@/legislators/preseason-historical-votes';
 import {GOVERNMENT_ORIGINALS_SQL,governmentOriginalParams,reviewGovernmentOriginals,type GovernmentOriginalRow} from '@/legislators/preseason-government-originals';
+import { lookupPreseasonHistoryLink } from '@/legislators/preseason-history-link';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
 
@@ -20,10 +21,10 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   const member=previewRoster().find(m=>m.lrlId===lrlId);
   if(!member)notFound();
   const district=districtFor(member);
-  const canonical=(await pool.query<{id:string}>(`
+  const canonical=await lookupPreseasonHistoryLink(async()=>(await pool.query<{id:string}>(`
     SELECT l.id FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id
-    WHERE j.slug='us-mn' AND l.external_key=$1
-  `,['lrl:'+member.lrlId])).rows[0];
+    WHERE j.slug='us-mn' AND l.external_key=$1 LIMIT 2
+  `,['lrl:'+member.lrlId])).rows);
   // Archive availability is independent of the pinned roster; fail visibly
   // without falling back to leads or claiming zero evidence.
   let archive:ReturnType<typeof reviewPreviewArchive>|undefined;
@@ -53,9 +54,9 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   return (
     <main className={styles.shell}>
       <nav className={preview.nav} aria-label="Workspace navigation">
-        <Link href="/dashboard/legislators/preseason">← 2027 profiles</Link>
-        <Link href="/dashboard/legislators">Legislator directory</Link>
-        {canonical?<Link href={'/dashboard/legislators/'+canonical.id}>Legislative history</Link>:null}
+        <Link prefetch={false} href="/dashboard/legislators/preseason">← 2027 profiles</Link>
+        <Link prefetch={false} href="/dashboard/legislators">Legislator directory</Link>
+        {canonical.state==='linked'?<Link prefetch={false} href={'/dashboard/legislators/'+canonical.id}>Legislative history</Link>:null}
       </nav>
       <section className={preview.hero}>
         <span className={styles.kicker}>Projected 2027 member</span>
@@ -63,13 +64,14 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <p>{member.seat.replace(':',' · District ')} · {member.party} · {isIncoming(member)?'Incoming member':'Returning member'}</p>
         <p>Roster as of {PREVIEW_DATE} · {label(member.basis)} · {label(member.oathDateStatus)}. Not a confirmed seating record.</p>
         <a href={member.sourceUrl} target="_blank" rel="noreferrer">Legislative Reference Library ↗</a>
-        {canonical?<p><Link href={'/dashboard/legislators/'+canonical.id}>View prior legislative service →</Link></p>:<p>No verified link to an existing legislative profile.</p>}
+        {canonical.state==='linked'?<p><Link prefetch={false} href={'/dashboard/legislators/'+canonical.id}>View prior legislative service →</Link></p>:<p>{canonical.state==='unavailable'?'Legislative history link temporarily unavailable.':canonical.state==='ambiguous'?'Legislative history link withheld: identity match is ambiguous.':'No verified link to an existing legislative profile. This does not rule out earlier service.'}</p>}
       </section>
       <nav className={preview.overview} aria-label="Profile sections">
         <a href="#district"><span>Election context</span><strong>{district?.status==='reported_tally'?pct(district.leaderShare):'Unavailable'}</strong><small>Reported vote share →</small></a>
         <a href="#policy"><span>Policy positions</span><strong>{archive?archive.policies.length:'Unavailable'}</strong><small>Candidate statements →</small></a>
-        <a href={archive?"#finance":"#policy"}><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
+        <a href="#finance"><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
         <a href="#prior-votes"><span>Prior votes</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled voting records →</small></a>
+        {isIncoming(member)?<a href="#government-originals"><span>Recovered originals</span><strong>{recovered?recovered.houseDocuments+recovered.documents.length:'Unavailable'}</strong><small>Retained source documents →</small></a>:null}
       </nav>
       <section id="district" className={preview.panel}>
         <span className={styles.kicker}>Election and district context</span>
@@ -84,7 +86,10 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <p className={preview.note}>District results as reported on {DISTRICT_OBSERVATION_DATE}; final certification is not verified here.</p>
         <a href={DISTRICT_SOURCE_URL} target="_blank" rel="noreferrer">Open official district-results source ↗</a>
       </section>
-      {!archive?<section id="policy" className={preview.panel}><h2>Research temporarily unavailable</h2><p>Candidate statements and filings could not be loaded. Election information is still available.</p></section>:(
+      {!archive?<>
+        <section id="policy" className={preview.panel}><h2>Candidate policy records temporarily unavailable</h2><p>Reviewed candidate statements could not be loaded. This does not imply a position.</p></section>
+        <section id="finance" className={preview.panel}><h2>Campaign finance temporarily unavailable</h2><p>Official filing reviews could not be loaded. Amounts are unknown, not zero.</p></section>
+      </>:(
         <>
           <section id="policy" className={preview.panel}>
             <span className={styles.kicker}>Reviewed candidate statements</span>
@@ -186,7 +191,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
             <span className={styles.kicker}>Historical government sources</span>
             <h2>Recovered original voting records</h2>
             {!recovered?<p>Original verification is temporarily unavailable.</p>:<>
-              <p>{recovered.choices.length} existing named Minnesota House choices replayed against {recovered.houseDocuments} retained source document(s). These overlap historical records; do not add the counts.</p>
+              <p>{recovered.choices.length} existing named Minnesota House choices replayed against {recovered.houseDocuments} retained source document(s). These can overlap the sampled historical records above; do not add the counts. Zero reviewed choices does not mean no prior service.</p>
               <p className={preview.note}>Named choice, date and printed tally matched. Exact motion text, substantive topic and outcome require further review; no forecasting use.</p>
               {recovered.choices.map(v=><details className={preview.record} key={v.key}><summary><strong>{v.bill} · {v.choice==='yea'?'Yes':'No'}</strong> · {v.date}</summary>
                 <p>{v.session} · Minnesota House {v.district} · Historical party {v.party} · Journal page {v.page} · Printed tally {v.yeas} Yes / {v.nays} No</p>
