@@ -420,3 +420,24 @@ Minnesota: Dorholt 1,006, Munson 776, Cantrell 584 additional named-choice candi
 - [Minnesota shards 1–7](source-proof/2027-minnesota-state-discovery-01-07-20261205.json), [8–14](source-proof/2027-minnesota-state-discovery-08-14-20261205.json), [15–21](source-proof/2027-minnesota-state-discovery-15-21-20261205.json), [22–29](source-proof/2027-minnesota-state-discovery-22-29-20261205.json)
 
 The temporary read-only discovery workflow matrix is removed; restored the exact reviewed protected archive workflow from current main. The keyless bounded discovery implementation/tests and structured results remain. Next work is narrowly targeted exception diagnostics, exact semantic question/outcome review and retained original/profile admission, not repeating successful discovery. No new local research or forecast changes. The actual Chicago-day production acquisition gate remains consumed by policy-closeout-1 on December 5; #1726 is still the existing eligible-next-day first acquisition PR.
+
+### 2026-12-05 — additional state-vote semantic review and locator recovery (#1697)
+
+- Olson: 10 additional exact named-list records crossmatched to the official House journal question and outcome (publisher text plus previously validated fingerprinted list evidence; image review incomplete for this tranche). Manifest now contains 66 of 216 previously pinned choices, not 66 retained originals or production admissions. No new original receipt. July 18 roll 499 is the second concurrence on HB5007 following reconsideration, not the motion to reconsider itself; retain it separately from roll 498.
+
+| Date | Roll | Bill | Question | Choice and tally | Printed pages |
+|---|---:|---|---|---|---|
+| 2012-06-14 | 449 | SB1040 | Third reading and passage | Yea; 57–47; Passed | 1857–1857 |
+| 2012-06-14 | 450 | SB871 | Third reading and passage as amended | Yea; 79–31; Passed | 1862–1862 |
+| 2012-06-14 | 451 | SB543 | Third reading and passage | Yea; 110–0; Passed | 1863–1864 |
+| 2012-06-14 | 452 | SB1104 | Third reading and passage | Yea; 110–0; Passed | 1864–1864 |
+| 2012-06-14 | 453 | SB853 | Third reading and passage | Yea; 110–0; Passed | 1865–1865 |
+| 2012-06-14 | 454 | SB1030 | Third reading and passage | Yea; 110–0; Passed | 1866–1866 |
+| 2012-06-14 | 455 | SB1034 | Third reading and passage as amended | Yea; 110–0; Passed | 1867–1867 |
+| 2012-07-18 | 498 | HB5007 | Concurrence in Senate substitute S-2 as substituted H-5 | Yea; 62–47; Concurred | 1973–1974 |
+| 2012-07-18 | 499 | HB5007 | Concurrence in Senate substitute S-2 as substituted H-5, following reconsideration | Yea; 62–48; Concurred | 1974–1975 |
+| 2012-07-18 | 500 | HB5668 | Third reading and passage | Yea; 110–0; Passed | 1975–1976 |
+
+Official sources: [journal PDF](https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf); [journal PDF](https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-07-18-063.pdf). Each reviewed row is bound to its previously verified exact-body and question-context SHA-256, named choice, tally and page span in the Olson reviewed-floor-rolls manifest.
+
+- Munson: recovered missing journal locator for HF947 repassage as amended by conference, May 20, 2018, printed pp. 11690–11691 (PDF pp. 154–155). Official journal records Munson among the yeas, 85–42, House repassed the bill (tax omnibus and K–12 provisions); subsequent veto is a separate outcome. [Official journal](https://www.house.mn.gov/cco/journals/2017-18/J0520102.pdf); [bill history](https://www.revisor.mn.gov/bills/90/2017/0/HF/947/?body=House&list=open). The vote-detail page omitted the journal page for this event, explaining at least this source's event-scope hold. This is a source-reviewed locator recovery, not an archive receipt, insertion, or reason to relax the remaining source holds. Preserve pending exact-body retention and deduplication.
