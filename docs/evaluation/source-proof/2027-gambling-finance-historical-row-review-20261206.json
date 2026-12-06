@@ -1,0 +1,3083 @@
+{
+  "schemaVersion": "2027-gambling-finance-retained-historical-page-review-delta-v1",
+  "tracker": 1696,
+  "recipientPr": 1703,
+  "date": "2026-12-06",
+  "parentAuditCommit": "e60e6e35eaaa8d9e685787bc3c6ac440cf701a48",
+  "parentAuditBlob": "5e751d46dbc247a4d9278c30a871abe409b6ca86",
+  "scope": "One-time reference-only audit delta, not a replacement evidence store. Existing legacy raw page text associated with retained hash-valid original PDFs; no new PDF extraction, visual review, admission, or statement of policy stance. Only exact scoped report associations; earlier/later report versions may repeat the same transaction.",
+  "source": "primary votepredict REPEATABLE READ READ ONLY/ROLLBACK, cfb_official_senate_pdf_versions / cfb_finance_report_schedule_pages / scoped evidence_items",
+  "registryStatus": "40550 independently verified retained CFB registry. 30555 and 30750 printed exact official name/registration in retained filing text; independent registry proof pending. 40889 independent registry verified; no report association in recovered 41.",
+  "counts": {
+    "retainedPreGeneralReports": 201,
+    "preGeneralNewScan": 0,
+    "scopedHistoricalReportAssociations": 53,
+    "historicalReports": 41,
+    "historicalMembers": 28,
+    "historicalPairs": 43,
+    "exactNameRegistrationHits": 53,
+    "datedRowLocators": 57,
+    "statuses": {
+      "retained_page_text_and_unique_legacy_key_match_visual_review_pending": 53,
+      "legacy_column_geometry_review_required": 4
+    },
+    "uniqueLegacyKeysWithStrictTextMatch": 53,
+    "membersWithStrictTextMatch": 28,
+    "newlyVisuallyVerifiedTransactions": 0,
+    "newlyAdmittedTransactions": 0
+  },
+  "dispositions": {
+    "allCurrentPreGeneral": "approved locator execution and actual row review pending",
+    "otherHistoricalReportReferences": "123 report keys not in existing 2021–25 Senate registry; 2 archived bulk URLs unresolved; other stores and alias checks pending",
+    "legacyColumnGeometry": "Old text layout prints header in a different order than row tokens; do not certify cash/in-kind columns from order alone; verify visual geometry",
+    "strictTextMatch": "Exact printed A1 schedule header in page or nearest preceding explicit schedule page, exact name and registration line, contiguous Date Cash In kind Total row, arithmetic, date, and unique existing legacy row key. No visual/independent re-extraction; not admission-ready. Deduplicate by legacy row key and preserve all report locators.",
+    "registryIdentity": "Do not infer affiliation with another legal entity from printed registration or infer policy direction."
+  },
+  "reportAssociations": [
+    {
+      "lrl": "10709",
+      "org": "30750",
+      "id": "17373:25:pcc:YE:0:0",
+      "sha": "744c4b62b055ab631ccf0d1af080c80f5b3c1ad3fc0b233fe0a1fdf48ff6af87",
+      "bytes": 31595,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17373&amend=0",
+      "committee_registration": "17373"
+    },
+    {
+      "lrl": "10772",
+      "org": "30750",
+      "id": "16553:25:pcc:YE:0:0",
+      "sha": "9ba91d36c1d93cea99c78e74dc06160ac35406532c8b01c25ef8e7242dfe85e2",
+      "bytes": 74344,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16553&amend=0",
+      "committee_registration": "16553"
+    },
+    {
+      "lrl": "15284",
+      "org": "30750",
+      "id": "18443:25:pcc:YE:0:0",
+      "sha": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+      "bytes": 46422,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+      "committee_registration": "18443"
+    },
+    {
+      "lrl": "15284",
+      "org": "40550",
+      "id": "18443:22:pcc:C:0:0",
+      "sha": "35b8ba5a3e4b19acf235b077f0559dfee18a58fa009d44d44777dd61feadccbc",
+      "bytes": 559878,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=C&se=0&regnum=18443&amend=0",
+      "committee_registration": "18443"
+    },
+    {
+      "lrl": "15284",
+      "org": "40550",
+      "id": "18443:22:pcc:YE:0:0",
+      "sha": "b03462fc7ac658f80b0dbecf511b16aef4039e151c9c5f1b5237f562a3f4586e",
+      "bytes": 837933,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+      "committee_registration": "18443"
+    },
+    {
+      "lrl": "15284",
+      "org": "40550",
+      "id": "18443:25:pcc:YE:0:0",
+      "sha": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+      "bytes": 46422,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+      "committee_registration": "18443"
+    },
+    {
+      "lrl": "15380",
+      "org": "30555",
+      "id": "17481:25:pcc:YE:0:0",
+      "sha": "e079e8e7cfe2e515501c6b508ac87f41ef29079a6f245e29b015fe7a980f4860",
+      "bytes": 22004,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17481&amend=0",
+      "committee_registration": "17481"
+    },
+    {
+      "lrl": "15380",
+      "org": "30750",
+      "id": "17481:25:pcc:YE:0:0",
+      "sha": "e079e8e7cfe2e515501c6b508ac87f41ef29079a6f245e29b015fe7a980f4860",
+      "bytes": 22004,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17481&amend=0",
+      "committee_registration": "17481"
+    },
+    {
+      "lrl": "15381",
+      "org": "30555",
+      "id": "17319:25:pcc:YE:0:0",
+      "sha": "e4a02fee109398987678b4abb9d2b3d1050267665356968e673d70947cabfa08",
+      "bytes": 45238,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=0",
+      "committee_registration": "17319"
+    },
+    {
+      "lrl": "15381",
+      "org": "30750",
+      "id": "17319:25:pcc:YE:0:0",
+      "sha": "e4a02fee109398987678b4abb9d2b3d1050267665356968e673d70947cabfa08",
+      "bytes": 45238,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=0",
+      "committee_registration": "17319"
+    },
+    {
+      "lrl": "15382",
+      "org": "30555",
+      "id": "16964:25:pcc:YE:0:0",
+      "sha": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+      "bytes": 30885,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16964&amend=0",
+      "committee_registration": "16964"
+    },
+    {
+      "lrl": "15382",
+      "org": "30750",
+      "id": "16964:25:pcc:YE:0:0",
+      "sha": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+      "bytes": 30885,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16964&amend=0",
+      "committee_registration": "16964"
+    },
+    {
+      "lrl": "15438",
+      "org": "30555",
+      "id": "18777:24:pcc:YE:0:0",
+      "sha": "fd94133ad1f7fd4d8f5cd8862c10be434498627f6bc7de958575c190d40aeeb4",
+      "bytes": 29295,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18777&amend=0",
+      "committee_registration": "18777"
+    },
+    {
+      "lrl": "15445",
+      "org": "30555",
+      "id": "18406:23:pcc:YE:0:0",
+      "sha": "6481dceb9dd95ddd0a52966e62663d6abfacde62466e72537802701b224acc97",
+      "bytes": 21953,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18406&amend=0",
+      "committee_registration": "18406"
+    },
+    {
+      "lrl": "15445",
+      "org": "30555",
+      "id": "18406:25:pcc:YE:0:0",
+      "sha": "6f66f7a3855eee6f794bbc88930439288bb00c800607fed631d80dffa89f5f91",
+      "bytes": 24469,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18406&amend=0",
+      "committee_registration": "18406"
+    },
+    {
+      "lrl": "15455",
+      "org": "30555",
+      "id": "18864:24:pcc:YE:0:0",
+      "sha": "a039173fc3fe7451358826d6dacde5d8a535bc2aed1a1824f65aa95926c2e256",
+      "bytes": 17933,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18864&amend=0",
+      "committee_registration": "18864"
+    },
+    {
+      "lrl": "15455",
+      "org": "40550",
+      "id": "18864:24:pcc:YE:0:0",
+      "sha": "a039173fc3fe7451358826d6dacde5d8a535bc2aed1a1824f65aa95926c2e256",
+      "bytes": 17933,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18864&amend=0",
+      "committee_registration": "18864"
+    },
+    {
+      "lrl": "15466",
+      "org": "30555",
+      "id": "18500:23:pcc:YE:0:0",
+      "sha": "35a1a6897c8c3c2481469f09cfe52bb52ea5446fbe6d9a881bcb899d6a5010df",
+      "bytes": 23066,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+      "committee_registration": "18500"
+    },
+    {
+      "lrl": "15466",
+      "org": "30555",
+      "id": "18500:25:pcc:YE:0:0",
+      "sha": "12bc5d4e699c6438b903115d0a440e1b3125570e02f39f6afc68c08b0b3e3331",
+      "bytes": 25754,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+      "committee_registration": "18500"
+    },
+    {
+      "lrl": "15466",
+      "org": "40550",
+      "id": "18500:24:pcc:YE:0:0",
+      "sha": "6b510f01e25cd20a5a2c22d722e14e4a349a40056365b251ca34bbb9e05c9fd2",
+      "bytes": 22314,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+      "committee_registration": "18500"
+    },
+    {
+      "lrl": "15466",
+      "org": "40550",
+      "id": "18500:25:pcc:YE:0:0",
+      "sha": "12bc5d4e699c6438b903115d0a440e1b3125570e02f39f6afc68c08b0b3e3331",
+      "bytes": 25754,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+      "committee_registration": "18500"
+    },
+    {
+      "lrl": "15473",
+      "org": "40550",
+      "id": "18724:24:pcc:YE:0:0",
+      "sha": "bc12a4863a887ed297217ca518a898ead8cb204d180395d568a608f45a0c547e",
+      "bytes": 19913,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18724&amend=0",
+      "committee_registration": "18724"
+    },
+    {
+      "lrl": "15481",
+      "org": "30750",
+      "id": "17919:25:pcc:YE:0:0",
+      "sha": "d73202c853b120501a8126f2973a7264162986693ec7b8cf3e03ea090f50a589",
+      "bytes": 42514,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17919&amend=0",
+      "committee_registration": "17919"
+    },
+    {
+      "lrl": "15481",
+      "org": "40550",
+      "id": "17919:22:pcc:YE:0:1",
+      "sha": "cfb52940dbe605169700d6c5f51a499431b0e558a2011cdf81f37fde79c73c4d",
+      "bytes": 43399,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17919&amend=1",
+      "committee_registration": "17919"
+    },
+    {
+      "lrl": "15481",
+      "org": "40550",
+      "id": "17919:25:pcc:YE:0:0",
+      "sha": "d73202c853b120501a8126f2973a7264162986693ec7b8cf3e03ea090f50a589",
+      "bytes": 42514,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17919&amend=0",
+      "committee_registration": "17919"
+    },
+    {
+      "lrl": "15483",
+      "org": "30555",
+      "id": "17964:23:pcc:YE:0:0",
+      "sha": "46060e3bf27850f4ca4200e2cccf66cae7308e0bdc588e2f2ab393a572dfb0f0",
+      "bytes": 27746,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17964&amend=0",
+      "committee_registration": "17964"
+    },
+    {
+      "lrl": "15483",
+      "org": "30555",
+      "id": "17964:25:pcc:YE:0:0",
+      "sha": "0889e673535a0aba5b53dc26d5904db3cfab48f87e822552557f47b78bfa0330",
+      "bytes": 40585,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17964&amend=0",
+      "committee_registration": "17964"
+    },
+    {
+      "lrl": "15485",
+      "org": "30750",
+      "id": "18011:25:pcc:YE:0:0",
+      "sha": "2409575ab5385102bdf670551ed194803cbc7c99aa5649d77aeee1c48996d888",
+      "bytes": 40944,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18011&amend=0",
+      "committee_registration": "18011"
+    },
+    {
+      "lrl": "15487",
+      "org": "30555",
+      "id": "17893:25:pcc:YE:0:0",
+      "sha": "e8f72f00e84068e6a16637679feb307f3982fabffff63f21244f33fc5d4fb74d",
+      "bytes": 26592,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17893&amend=0",
+      "committee_registration": "17893"
+    },
+    {
+      "lrl": "15489",
+      "org": "30555",
+      "id": "17994:25:pcc:YE:0:0",
+      "sha": "8a23f55091aa10134bba9d2cfcbdcee2bfff892780815bd4bc73f3c28bd66915",
+      "bytes": 20184,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17994&amend=0",
+      "committee_registration": "17994"
+    },
+    {
+      "lrl": "15489",
+      "org": "30750",
+      "id": "17994:25:pcc:YE:0:0",
+      "sha": "8a23f55091aa10134bba9d2cfcbdcee2bfff892780815bd4bc73f3c28bd66915",
+      "bytes": 20184,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17994&amend=0",
+      "committee_registration": "17994"
+    },
+    {
+      "lrl": "15489",
+      "org": "40550",
+      "id": "17994:24:pcc:YE:0:2",
+      "sha": "a1ef15b9cd2523cb825fd385b39ce4f5541b844b1fb1589d324d16b735e459ce",
+      "bytes": 20960,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=17994&amend=2",
+      "committee_registration": "17994"
+    },
+    {
+      "lrl": "15491",
+      "org": "30555",
+      "id": "17876:23:pcc:YE:0:0",
+      "sha": "d5f6a617494b7f145964435c303fc3d6c88b7244592ee0099728826fb576313f",
+      "bytes": 22712,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+      "committee_registration": "17876"
+    },
+    {
+      "lrl": "15491",
+      "org": "30555",
+      "id": "17876:25:pcc:YE:0:0",
+      "sha": "790efeadbdf12f23e170ad92d0b2beee186eea01d51c6c83763c2ea8d1b361e5",
+      "bytes": 22240,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+      "committee_registration": "17876"
+    },
+    {
+      "lrl": "15541",
+      "org": "30555",
+      "id": "18749:25:pcc:YE:0:0",
+      "sha": "5a0d539bb648521f900ff15b70e1f7d6c58f1dc8cdd97033a8d68261ecc10519",
+      "bytes": 79619,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18749&amend=0",
+      "committee_registration": "18749"
+    },
+    {
+      "lrl": "15545",
+      "org": "30555",
+      "id": "18901:23:pcc:YE:0:0",
+      "sha": "6165f48be169ecc772d3eea7c3f39ca66c5aea665df8a5d114f3886d4289692d",
+      "bytes": 27345,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18901&amend=0",
+      "committee_registration": "18901"
+    },
+    {
+      "lrl": "15545",
+      "org": "30555",
+      "id": "18901:25:pcc:YE:0:0",
+      "sha": "aa5ced650d6f6418631e91a1fc733526b974cb43645c8cd468dffc50157492ba",
+      "bytes": 30276,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18901&amend=0",
+      "committee_registration": "18901"
+    },
+    {
+      "lrl": "15545",
+      "org": "40550",
+      "id": "18901:24:pcc:YE:0:0",
+      "sha": "5817d4434ed85acc4e8d27eee6a61a7e39b605476dd88681a90b43ab1fabba99",
+      "bytes": 27962,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18901&amend=0",
+      "committee_registration": "18901"
+    },
+    {
+      "lrl": "15555",
+      "org": "30750",
+      "id": "18453:25:pcc:YE:0:0",
+      "sha": "a50b396fef8c8151891e780b137fef75d1875f6b601dc56bddedf2f3124c0c37",
+      "bytes": 30997,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18453&amend=0",
+      "committee_registration": "18453"
+    },
+    {
+      "lrl": "15555",
+      "org": "40550",
+      "id": "18453:22:pcc:YE:0:0",
+      "sha": "ee14fc79cfb93f3a5db96083c4d37775cef3dc58a3ed69d0e16eb43deea3569b",
+      "bytes": 429914,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18453&amend=0",
+      "committee_registration": "18453"
+    },
+    {
+      "lrl": "15556",
+      "org": "30555",
+      "id": "18457:25:pcc:YE:0:0",
+      "sha": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+      "bytes": 38219,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18457&amend=0",
+      "committee_registration": "18457"
+    },
+    {
+      "lrl": "15556",
+      "org": "30750",
+      "id": "18457:25:pcc:YE:0:0",
+      "sha": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+      "bytes": 38219,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18457&amend=0",
+      "committee_registration": "18457"
+    },
+    {
+      "lrl": "15557",
+      "org": "30555",
+      "id": "18466:23:pcc:YE:0:0",
+      "sha": "4ae2061c73e2c30e9bb92575c8de5eec72288d9aa3c599df36c060ea13a48225",
+      "bytes": 25185,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18466&amend=0",
+      "committee_registration": "18466"
+    },
+    {
+      "lrl": "15558",
+      "org": "30555",
+      "id": "18509:25:pcc:YE:0:0",
+      "sha": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+      "bytes": 29179,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18509&amend=0",
+      "committee_registration": "18509"
+    },
+    {
+      "lrl": "15558",
+      "org": "30750",
+      "id": "18509:25:pcc:YE:0:0",
+      "sha": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+      "bytes": 29179,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18509&amend=0",
+      "committee_registration": "18509"
+    },
+    {
+      "lrl": "15564",
+      "org": "30750",
+      "id": "18430:25:pcc:YE:0:0",
+      "sha": "ecb939ab9db5b048c1eb410565a5f54e1d369bfac8a5ba213e75bc6e95aed0ba",
+      "bytes": 45777,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18430&amend=0",
+      "committee_registration": "18430"
+    },
+    {
+      "lrl": "15582",
+      "org": "30555",
+      "id": "18781:23:pcc:YE:0:0",
+      "sha": "d68d399d233441e3b58e700e2726d6bf8c6c8701d8e142bdf72be950a037e87d",
+      "bytes": 35752,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+      "committee_registration": "18781"
+    },
+    {
+      "lrl": "15582",
+      "org": "30555",
+      "id": "18781:25:pcc:YE:0:0",
+      "sha": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "bytes": 49892,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+      "committee_registration": "18781"
+    },
+    {
+      "lrl": "15582",
+      "org": "30750",
+      "id": "18781:25:pcc:YE:0:0",
+      "sha": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "bytes": 49892,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+      "committee_registration": "18781"
+    },
+    {
+      "lrl": "15584",
+      "org": "30555",
+      "id": "18845:25:pcc:YE:0:0",
+      "sha": "e6f021afbe54856cfd5d10e2560c2f6ba83144a2b1ab0eb6166ce8201a907c2f",
+      "bytes": 38855,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18845&amend=0",
+      "committee_registration": "18845"
+    },
+    {
+      "lrl": "15584",
+      "org": "30750",
+      "id": "18845:25:pcc:YE:0:0",
+      "sha": "e6f021afbe54856cfd5d10e2560c2f6ba83144a2b1ab0eb6166ce8201a907c2f",
+      "bytes": 38855,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18845&amend=0",
+      "committee_registration": "18845"
+    },
+    {
+      "lrl": "15588",
+      "org": "40550",
+      "id": "18730:24:pcc:YE:0:0",
+      "sha": "8e16d9d1c5dee2fdc964093ba77d782b37909444e4e5cf281535fc00d17996aa",
+      "bytes": 33288,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18730&amend=0",
+      "committee_registration": "18730"
+    },
+    {
+      "lrl": "15589",
+      "org": "40550",
+      "id": "18766:24:pcc:YE:0:0",
+      "sha": "838b0d8f3acc9e155ad1f5e26f4293b95eb2f65aeea38665b87db7b3103e3a73",
+      "bytes": 18233,
+      "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18766&amend=0",
+      "committee_registration": "18766"
+    }
+  ],
+  "locators": [
+    {
+      "lrlId": "10709",
+      "filerRegistration": "17373",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "17373:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "744c4b62b055ab631ccf0d1af080c80f5b3c1ad3fc0b233fe0a1fdf48ff6af87",
+      "originalBytes": 31595,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17373&amend=0",
+      "page": 7,
+      "organizationLine": 3,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 6,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "scheduleHeaderPage": 7,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-13",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "fc522286eba8521d03e00007c7410d3e8f0470ab3985f0484e35ab96fe6039ca"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "10772",
+      "filerRegistration": "16553",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "16553:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "9ba91d36c1d93cea99c78e74dc06160ac35406532c8b01c25ef8e7242dfe85e2",
+      "originalBytes": 74344,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16553&amend=0",
+      "page": 18,
+      "organizationLine": 11,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 14,
+      "transactionLineSha256": "fd13b126a4da804a49b676861cb15ac2f122b897ed43511f0de5d4992af65f9a",
+      "scheduleHeaderPage": 18,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-10",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "65a6c3594c800ec61942aae26d47f9402e7a7dfa77a00556aaf71b66231a955c"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15284",
+      "filerRegistration": "18443",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18443:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+      "originalBytes": 46422,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+      "page": 10,
+      "organizationLine": 7,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 10,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "scheduleHeaderPage": 10,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-13",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "158ae463f8b48351a9712b317a3b556aba2b80a01c3ff7b7f73ee6bf0fe551d9"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15284",
+      "filerRegistration": "18443",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18443:22:pcc:C:0:0",
+      "reportYear": 2022,
+      "amendment": 0,
+      "originalSha256": "35b8ba5a3e4b19acf235b077f0559dfee18a58fa009d44d44777dd61feadccbc",
+      "originalBytes": 559878,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=C&se=0&regnum=18443&amend=0",
+      "page": 9,
+      "organizationLine": 40,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 43,
+      "transactionLineSha256": "5bc0d900950780e519406809a8cd7f3ed774ae4fa1a1cea5f94c990423a57fa1",
+      "scheduleHeaderPage": 9,
+      "scheduleHeader": "Schedule A1-PCF Political Committee/Fund Contributions Received",
+      "printedDate": "2022-01-28",
+      "printedNumericColumns": [
+        30000,
+        30000,
+        0
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "legacy_total_cash_date",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "df47bcf98e5b85f8310108434cdba12032a94ed2607e7e33f06df56d281edce3"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "legacy_column_geometry_review_required",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15284",
+      "filerRegistration": "18443",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18443:22:pcc:YE:0:0",
+      "reportYear": 2022,
+      "amendment": 0,
+      "originalSha256": "b03462fc7ac658f80b0dbecf511b16aef4039e151c9c5f1b5237f562a3f4586e",
+      "originalBytes": 837933,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+      "page": 20,
+      "organizationLine": 7,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 10,
+      "transactionLineSha256": "5bc0d900950780e519406809a8cd7f3ed774ae4fa1a1cea5f94c990423a57fa1",
+      "scheduleHeaderPage": 20,
+      "scheduleHeader": "Schedule A1-PCF Political Committee/Fund Contributions Received",
+      "printedDate": "2022-01-28",
+      "printedNumericColumns": [
+        30000,
+        30000,
+        0
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "legacy_total_cash_date",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "df47bcf98e5b85f8310108434cdba12032a94ed2607e7e33f06df56d281edce3"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "legacy_column_geometry_review_required",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15284",
+      "filerRegistration": "18443",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18443:22:pcc:YE:0:0",
+      "reportYear": 2022,
+      "amendment": 0,
+      "originalSha256": "b03462fc7ac658f80b0dbecf511b16aef4039e151c9c5f1b5237f562a3f4586e",
+      "originalBytes": 837933,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+      "page": 20,
+      "organizationLine": 7,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 11,
+      "transactionLineSha256": "8e6cee2cc2b06788fbe4e3a2058f2db40cd1adc4613dcdf998d2beb104756795",
+      "scheduleHeaderPage": 20,
+      "scheduleHeader": "Schedule A1-PCF Political Committee/Fund Contributions Received",
+      "printedDate": "2022-10-31",
+      "printedNumericColumns": [
+        50000,
+        50000,
+        0
+      ],
+      "cashCents": 50000,
+      "inKindCents": 0,
+      "totalCents": 50000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "legacy_total_cash_date",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "40b8583cec07f97cbadf201a242695b77bd84bdb3640b78dd55a0ca1a67a122f"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "legacy_column_geometry_review_required",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15284",
+      "filerRegistration": "18443",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18443:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+      "originalBytes": 46422,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+      "page": 11,
+      "organizationLine": 13,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 16,
+      "transactionLineSha256": "69458aed0898b97b279437818cbe8a02ade3c7dab6489f03a59382d20a5cfb32",
+      "scheduleHeaderPage": 10,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-13",
+      "printedNumericColumns": [
+        100000,
+        0,
+        100000
+      ],
+      "cashCents": 100000,
+      "inKindCents": 0,
+      "totalCents": 100000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "35a12badb6a071c5f5d72b44e01eceeb7a5446ae6dab1025660e33486bd8cb25"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15380",
+      "filerRegistration": "17481",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "17481:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "e079e8e7cfe2e515501c6b508ac87f41ef29079a6f245e29b015fe7a980f4860",
+      "originalBytes": 22004,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17481&amend=0",
+      "page": 5,
+      "organizationLine": 19,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 22,
+      "transactionLineSha256": "923d868fcd463b78237d42c97f5b421ea50a0a881335311eac12c82095eb0956",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-09-16",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "38e1624c7d57e3ad764b8150a8dd5f1ec01ae52eaffb911a6e901e2ebced63d9"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15380",
+      "filerRegistration": "17481",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "17481:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "e079e8e7cfe2e515501c6b508ac87f41ef29079a6f245e29b015fe7a980f4860",
+      "originalBytes": 22004,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17481&amend=0",
+      "page": 5,
+      "organizationLine": 3,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 6,
+      "transactionLineSha256": "5a89afa8a3ea04661494b9aae0a2e8423ebda1f69796ab014219fe807a0a3a88",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-11-17",
+      "printedNumericColumns": [
+        30000,
+        0,
+        30000
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "3166938a62f2a968695ee70bd8cc7636355141aacd6d2189bdc3456df87129f4"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15381",
+      "filerRegistration": "17319",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "17319:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "e4a02fee109398987678b4abb9d2b3d1050267665356968e673d70947cabfa08",
+      "originalBytes": 45238,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=0",
+      "page": 9,
+      "organizationLine": 39,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 42,
+      "transactionLineSha256": "37382959e081ad4817f8a7494afad0470e622983115929db8c20e31ffc16ed30",
+      "scheduleHeaderPage": 8,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-12-23",
+      "printedNumericColumns": [
+        50000,
+        0,
+        50000
+      ],
+      "cashCents": 50000,
+      "inKindCents": 0,
+      "totalCents": 50000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "38af94a0c677e2be04234892d4481c4218c05c9a4eff14c0a3519760f99c4fd8"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15381",
+      "filerRegistration": "17319",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "17319:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "e4a02fee109398987678b4abb9d2b3d1050267665356968e673d70947cabfa08",
+      "originalBytes": 45238,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=0",
+      "page": 8,
+      "organizationLine": 7,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 10,
+      "transactionLineSha256": "a5413b029fd49e027601b6bf61446ae77aab509b4d2435b87ca1754a8ee6e4c4",
+      "scheduleHeaderPage": 8,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-12-30",
+      "printedNumericColumns": [
+        30000,
+        0,
+        30000
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "e4f0375d7c62e7922f55dac4cb8ed92dc340678a468ec5793bb72eb76031ef9b"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15382",
+      "filerRegistration": "16964",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "16964:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+      "originalBytes": 30885,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16964&amend=0",
+      "page": 6,
+      "organizationLine": 35,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 38,
+      "transactionLineSha256": "a3a9573bb487378a1064ce1bceb6006c6926398227e22b5babce3d564587a8a8",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-08-08",
+      "printedNumericColumns": [
+        50000,
+        0,
+        50000
+      ],
+      "cashCents": 50000,
+      "inKindCents": 0,
+      "totalCents": 50000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "62775f15876ce35b10c49c7bb12bd2096ae0b4211c634441e0cb3cdbbe9e1e10"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15382",
+      "filerRegistration": "16964",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "16964:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+      "originalBytes": 30885,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16964&amend=0",
+      "page": 5,
+      "organizationLine": 7,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 10,
+      "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-06",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "76deb0ca24a753b7613860633a2ec6bfc39c374182436040fc03350ca5c4f021"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15438",
+      "filerRegistration": "18777",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18777:24:pcc:YE:0:0",
+      "reportYear": 2024,
+      "amendment": 0,
+      "originalSha256": "fd94133ad1f7fd4d8f5cd8862c10be434498627f6bc7de958575c190d40aeeb4",
+      "originalBytes": 29295,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18777&amend=0",
+      "page": 7,
+      "organizationLine": 15,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 18,
+      "transactionLineSha256": "55b735c0ad0a77f86ab4a6200be5ded0a6b5b928ae2c27098e3a2f6b65e11014",
+      "scheduleHeaderPage": 7,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2024-10-11",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "2aa053fb379781ea0c9a6b74171f8a168a415780d1634d925c79953958e7e5c3"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15445",
+      "filerRegistration": "18406",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18406:23:pcc:YE:0:0",
+      "reportYear": 2023,
+      "amendment": 0,
+      "originalSha256": "6481dceb9dd95ddd0a52966e62663d6abfacde62466e72537802701b224acc97",
+      "originalBytes": 21953,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18406&amend=0",
+      "page": 5,
+      "organizationLine": 33,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 36,
+      "transactionLineSha256": "18a1d132af11defeb52067ac6b06600d0fea0a5648a3e7827be58acbcb9f74e2",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2023-09-07",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "28c029fe63a2b8626d3fe1a8d63fc60344638fb4b570ae2cf90e26cba2302647"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15445",
+      "filerRegistration": "18406",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18406:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "6f66f7a3855eee6f794bbc88930439288bb00c800607fed631d80dffa89f5f91",
+      "originalBytes": 24469,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18406&amend=0",
+      "page": 6,
+      "organizationLine": 5,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 8,
+      "transactionLineSha256": "2825e9ef99b67e7b47f5f0b7a0bd0604c7e5dc7b9bbcd4e78fdf8ac34e40b9da",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-08-10",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "ccf7f025c1f9f2e6642849d9aed13599f38c6c1cd9e6e9a2b9153b781ae83f95"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15455",
+      "filerRegistration": "18864",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18864:24:pcc:YE:0:0",
+      "reportYear": 2024,
+      "amendment": 0,
+      "originalSha256": "a039173fc3fe7451358826d6dacde5d8a535bc2aed1a1824f65aa95926c2e256",
+      "originalBytes": 17933,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18864&amend=0",
+      "page": 4,
+      "organizationLine": 7,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 10,
+      "transactionLineSha256": "9834559530d9eab8bf38501c3f20ce5886b26552503ac828e310a0d7d55a29a2",
+      "scheduleHeaderPage": 4,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2024-12-26",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "0f0615fb011f5cd38b15a5b06fb044f3c157193dc275c37363625c2be63745c7"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15455",
+      "filerRegistration": "18864",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18864:24:pcc:YE:0:0",
+      "reportYear": 2024,
+      "amendment": 0,
+      "originalSha256": "a039173fc3fe7451358826d6dacde5d8a535bc2aed1a1824f65aa95926c2e256",
+      "originalBytes": 17933,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18864&amend=0",
+      "page": 4,
+      "organizationLine": 11,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 14,
+      "transactionLineSha256": "4d302e8d7d4910e92d7532ab93bc74acc87a7d25e19f8fcd5b2779cc58cc25db",
+      "scheduleHeaderPage": 4,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2024-02-09",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "3ac205a53e3858e28458d3ddf4d9c1336cb615caed93cf90077f5ae105df0575"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15466",
+      "filerRegistration": "18500",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18500:23:pcc:YE:0:0",
+      "reportYear": 2023,
+      "amendment": 0,
+      "originalSha256": "35a1a6897c8c3c2481469f09cfe52bb52ea5446fbe6d9a881bcb899d6a5010df",
+      "originalBytes": 23066,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+      "page": 5,
+      "organizationLine": 23,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 26,
+      "transactionLineSha256": "313c4ff360ecbe95b451783a4ec14b4a943a15f4b007c04f487090cf608b5e87",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2023-08-11",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "492d860cae0111b88512be1f64a84d3e9ef3d2bf432f67985ebfeaeb4d57cb95"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15466",
+      "filerRegistration": "18500",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18500:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "12bc5d4e699c6438b903115d0a440e1b3125570e02f39f6afc68c08b0b3e3331",
+      "originalBytes": 25754,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+      "page": 5,
+      "organizationLine": 15,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 18,
+      "transactionLineSha256": "637a4d3a329d34842a683f09222090a13c17b489c587fe2da8a86c98e459773c",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-08-08",
+      "printedNumericColumns": [
+        100000,
+        0,
+        100000
+      ],
+      "cashCents": 100000,
+      "inKindCents": 0,
+      "totalCents": 100000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "851e55ee21468492b88c2cc0e24f7cbcd0e87ee82a463f7b2bd3fde949661683"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15466",
+      "filerRegistration": "18500",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18500:24:pcc:YE:0:0",
+      "reportYear": 2024,
+      "amendment": 0,
+      "originalSha256": "6b510f01e25cd20a5a2c22d722e14e4a349a40056365b251ca34bbb9e05c9fd2",
+      "originalBytes": 22314,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+      "page": 4,
+      "organizationLine": 3,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 6,
+      "transactionLineSha256": "17df0aadbc1ea99c096764ab26c84064ecc47d284fb52c18a27fa96e6913f8c6",
+      "scheduleHeaderPage": 4,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2024-01-09",
+      "printedNumericColumns": [
+        100000,
+        0,
+        100000
+      ],
+      "cashCents": 100000,
+      "inKindCents": 0,
+      "totalCents": 100000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "dba4ed6022bc31088f4d3a424482560afde7b17c3be4fe6939452e1eb56bd9c6"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15466",
+      "filerRegistration": "18500",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18500:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "12bc5d4e699c6438b903115d0a440e1b3125570e02f39f6afc68c08b0b3e3331",
+      "originalBytes": 25754,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+      "page": 5,
+      "organizationLine": 19,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 22,
+      "transactionLineSha256": "2787a03baac344ce7e1aca92458cc0816ca5b284b5501d728348332875e23897",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-09",
+      "printedNumericColumns": [
+        100000,
+        0,
+        100000
+      ],
+      "cashCents": 100000,
+      "inKindCents": 0,
+      "totalCents": 100000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "cc4c6bd0ee4c30e89415d5367d99ea7f2d8446dda6f984710447f9339e854990"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15473",
+      "filerRegistration": "18724",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18724:24:pcc:YE:0:0",
+      "reportYear": 2024,
+      "amendment": 0,
+      "originalSha256": "bc12a4863a887ed297217ca518a898ead8cb204d180395d568a608f45a0c547e",
+      "originalBytes": 19913,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18724&amend=0",
+      "page": 4,
+      "organizationLine": 3,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 6,
+      "transactionLineSha256": "769c15928491c6b8e09342c696941be8a9671f0b0acecefddf60401e181b4e28",
+      "scheduleHeaderPage": 4,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2024-01-02",
+      "printedNumericColumns": [
+        30000,
+        0,
+        30000
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "4e317f3a7ae2bbe135915f149e9896fa45006584802c8f8ee66f5deb61d5fb94"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15481",
+      "filerRegistration": "17919",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "17919:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "d73202c853b120501a8126f2973a7264162986693ec7b8cf3e03ea090f50a589",
+      "originalBytes": 42514,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17919&amend=0",
+      "page": 9,
+      "organizationLine": 11,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 14,
+      "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+      "scheduleHeaderPage": 9,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-06",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "2853788d13aa9ca1b6c8eccd15ddc465c883f5c0adcf9363eb1c2617ac507706"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15481",
+      "filerRegistration": "17919",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "17919:22:pcc:YE:0:1",
+      "reportYear": 2022,
+      "amendment": 1,
+      "originalSha256": "cfb52940dbe605169700d6c5f51a499431b0e558a2011cdf81f37fde79c73c4d",
+      "originalBytes": 43399,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17919&amend=1",
+      "page": 8,
+      "organizationLine": 11,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 14,
+      "transactionLineSha256": "cf1e56322e6ff10a850ad0cfe3023fd3b9a9ddae466d9348c3c5639d6cf15149",
+      "scheduleHeaderPage": 8,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2022-01-25",
+      "printedNumericColumns": [
+        50000,
+        0,
+        50000
+      ],
+      "cashCents": 50000,
+      "inKindCents": 0,
+      "totalCents": 50000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "8411fa6e3eda219340dd5c9d5ffc3687dd7868c6fd74c9507be4a97a03ab6eb7"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15481",
+      "filerRegistration": "17919",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "17919:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "d73202c853b120501a8126f2973a7264162986693ec7b8cf3e03ea090f50a589",
+      "originalBytes": 42514,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17919&amend=0",
+      "page": 10,
+      "organizationLine": 39,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 42,
+      "transactionLineSha256": "69458aed0898b97b279437818cbe8a02ade3c7dab6489f03a59382d20a5cfb32",
+      "scheduleHeaderPage": 9,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-13",
+      "printedNumericColumns": [
+        100000,
+        0,
+        100000
+      ],
+      "cashCents": 100000,
+      "inKindCents": 0,
+      "totalCents": 100000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "e39f7b7dc1ef0c1acd66ac85296da0721de6bba1b65af0fc841aaf3e394c0606"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15483",
+      "filerRegistration": "17964",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "17964:23:pcc:YE:0:0",
+      "reportYear": 2023,
+      "amendment": 0,
+      "originalSha256": "46060e3bf27850f4ca4200e2cccf66cae7308e0bdc588e2f2ab393a572dfb0f0",
+      "originalBytes": 27746,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17964&amend=0",
+      "page": 5,
+      "organizationLine": 31,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 34,
+      "transactionLineSha256": "39395a1f2ef77612de854bb4b0b776f6eb71e45a86dc2f8e44297fac2ab53d24",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2023-10-10",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "0771c76d3a64aa7db29c11a718f9955057032f61f3080c151ac30f0594298958"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15483",
+      "filerRegistration": "17964",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "17964:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "0889e673535a0aba5b53dc26d5904db3cfab48f87e822552557f47b78bfa0330",
+      "originalBytes": 40585,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17964&amend=0",
+      "page": 7,
+      "organizationLine": 43,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 46,
+      "transactionLineSha256": "8e695e3a00669f6b0ea098802f0176331ce33e2db4686e67c9fb92016c98d4fe",
+      "scheduleHeaderPage": 6,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-09-02",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "13b84ec086d649ae3249c6b1fc4db798c9158293f5dbd1c5568cde8b9fd1ad64"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15485",
+      "filerRegistration": "18011",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18011:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "2409575ab5385102bdf670551ed194803cbc7c99aa5649d77aeee1c48996d888",
+      "originalBytes": 40944,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18011&amend=0",
+      "page": 6,
+      "organizationLine": 3,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 6,
+      "transactionLineSha256": "fd13b126a4da804a49b676861cb15ac2f122b897ed43511f0de5d4992af65f9a",
+      "scheduleHeaderPage": 6,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-10",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "d4faf5a0c231b4d5a070aae3809940384461213a4f1ada0fd413264802e7a2c0"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15485",
+      "filerRegistration": "18011",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18011:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "2409575ab5385102bdf670551ed194803cbc7c99aa5649d77aeee1c48996d888",
+      "originalBytes": 40944,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18011&amend=0",
+      "page": 6,
+      "organizationLine": 3,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 7,
+      "transactionLineSha256": "373e7bcce41b30287715d80450e0901cab87091a78b99137d00de59279ac3129",
+      "scheduleHeaderPage": 6,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-10-21",
+      "printedNumericColumns": [
+        50000,
+        0,
+        50000
+      ],
+      "cashCents": 50000,
+      "inKindCents": 0,
+      "totalCents": 50000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "c5c42d8966b522f189f424084f691001654bc3881796f774df3b7af3dd5b5449"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15487",
+      "filerRegistration": "17893",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "17893:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "e8f72f00e84068e6a16637679feb307f3982fabffff63f21244f33fc5d4fb74d",
+      "originalBytes": 26592,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17893&amend=0",
+      "page": 5,
+      "organizationLine": 27,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 30,
+      "transactionLineSha256": "671ac1b7a5d143e43e98f030f95cded4aeeb2c27d482ef462d3512c6a6f7550e",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-09-15",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "2a21521ce613d95b1a513b2447577b9ecb2ba331901bde7c2703f117e8d907dc"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15489",
+      "filerRegistration": "17994",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "17994:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "8a23f55091aa10134bba9d2cfcbdcee2bfff892780815bd4bc73f3c28bd66915",
+      "originalBytes": 20184,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17994&amend=0",
+      "page": 5,
+      "organizationLine": 19,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 22,
+      "transactionLineSha256": "51286aaf4689af85926cf6fe239175d6560b5945ce8582dfb5958e8b66569aa0",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-11-01",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "b56cf381c191e9a362eebe22e5741dee30bbdfcfbe248caf093401a439ca50b5"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15489",
+      "filerRegistration": "17994",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "17994:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "8a23f55091aa10134bba9d2cfcbdcee2bfff892780815bd4bc73f3c28bd66915",
+      "originalBytes": 20184,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17994&amend=0",
+      "page": 5,
+      "organizationLine": 11,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 14,
+      "transactionLineSha256": "a2bb7307bc773b775565c13e93129d0a03bc6c456201f18607436ec201c252bf",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-12-29",
+      "printedNumericColumns": [
+        50000,
+        0,
+        50000
+      ],
+      "cashCents": 50000,
+      "inKindCents": 0,
+      "totalCents": 50000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "89ef8f0251a7c1d86c698437cb0350ea1eb7b55dd27c98fedcd516c533df914b"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15489",
+      "filerRegistration": "17994",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "17994:24:pcc:YE:0:2",
+      "reportYear": 2024,
+      "amendment": 2,
+      "originalSha256": "a1ef15b9cd2523cb825fd385b39ce4f5541b844b1fb1589d324d16b735e459ce",
+      "originalBytes": 20960,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=17994&amend=2",
+      "page": 5,
+      "organizationLine": 3,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 6,
+      "transactionLineSha256": "0be9ea0ac97033e4767eb61a0744360b3106bf379455fd8b6c7d083adef161a5",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2024-01-09",
+      "printedNumericColumns": [
+        30000,
+        0,
+        30000
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "fd5eecddaa595044f2f47d9f7c09ee224c88ab1b5bfac1b1d7978ac51da43289"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15491",
+      "filerRegistration": "17876",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "17876:23:pcc:YE:0:0",
+      "reportYear": 2023,
+      "amendment": 0,
+      "originalSha256": "d5f6a617494b7f145964435c303fc3d6c88b7244592ee0099728826fb576313f",
+      "originalBytes": 22712,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+      "page": 5,
+      "organizationLine": 27,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 30,
+      "transactionLineSha256": "ebf19b7d0f90f2ad4f2a1f811075f5982f42e8a11a66b9be30451fa7378978a7",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2023-09-18",
+      "printedNumericColumns": [
+        50000,
+        0,
+        50000
+      ],
+      "cashCents": 50000,
+      "inKindCents": 0,
+      "totalCents": 50000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "a4ffeba6d5ed9ff2bce2d530405070eca2e0702788971d764c9c7eb6f88567ea"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15491",
+      "filerRegistration": "17876",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "17876:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "790efeadbdf12f23e170ad92d0b2beee186eea01d51c6c83763c2ea8d1b361e5",
+      "originalBytes": 22240,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+      "page": 5,
+      "organizationLine": 31,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 34,
+      "transactionLineSha256": "b9dfbdffaef833b21e14fe75b6159180cbcd54b109d355ac36cc798866f3e8d7",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-09-12",
+      "printedNumericColumns": [
+        100000,
+        0,
+        100000
+      ],
+      "cashCents": 100000,
+      "inKindCents": 0,
+      "totalCents": 100000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "beb665f7e09927acf015367e153bce650535c0efb2b303a67f25e6ac87620e73"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15541",
+      "filerRegistration": "18749",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18749:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "5a0d539bb648521f900ff15b70e1f7d6c58f1dc8cdd97033a8d68261ecc10519",
+      "originalBytes": 79619,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18749&amend=0",
+      "page": 22,
+      "organizationLine": 47,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 50,
+      "transactionLineSha256": "d762c5f78a4b4eceed541e12a44bd4bbe1278322507a42b9fccbb75e22096379",
+      "scheduleHeaderPage": 21,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-08-26",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "d23abd616d4a3055531606734c53fd36ade54169dd60851b5a06739d76b55595"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15545",
+      "filerRegistration": "18901",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18901:23:pcc:YE:0:0",
+      "reportYear": 2023,
+      "amendment": 0,
+      "originalSha256": "6165f48be169ecc772d3eea7c3f39ca66c5aea665df8a5d114f3886d4289692d",
+      "originalBytes": 27345,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18901&amend=0",
+      "page": 5,
+      "organizationLine": 27,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 30,
+      "transactionLineSha256": "9346f37c18eec215c472e46204b7f9b18e1ec23f52f9e411461d470b95be9c48",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2023-08-15",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "f117a4c335d43d6f9397ba084f81064157e866ea64107ddfeeb24c5f7d323e9e"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15545",
+      "filerRegistration": "18901",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18901:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "aa5ced650d6f6418631e91a1fc733526b974cb43645c8cd468dffc50157492ba",
+      "originalBytes": 30276,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18901&amend=0",
+      "page": 6,
+      "organizationLine": 29,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 32,
+      "transactionLineSha256": "eb4fe95d081f2e988aa0e3e67191f79039953f5ecf8d4e6b30d7ac6cc8b16231",
+      "scheduleHeaderPage": 6,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-08-11",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "f8bad67b4f9ad4c3cb4027becf5e99728f54ddce9705fa04a8d3518efacfb9bb"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15545",
+      "filerRegistration": "18901",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18901:24:pcc:YE:0:0",
+      "reportYear": 2024,
+      "amendment": 0,
+      "originalSha256": "5817d4434ed85acc4e8d27eee6a61a7e39b605476dd88681a90b43ab1fabba99",
+      "originalBytes": 27962,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18901&amend=0",
+      "page": 5,
+      "organizationLine": 11,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 14,
+      "transactionLineSha256": "54322b54c3cd867f8fb42f36de090707f2e256a0c0e2b88a886d0cf725271d2d",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2024-01-30",
+      "printedNumericColumns": [
+        30000,
+        0,
+        30000
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "364d0e2ee10739ee2e6f877581f78eceebbc0e84b88eba442707a92a5685f4b7"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15555",
+      "filerRegistration": "18453",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18453:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "a50b396fef8c8151891e780b137fef75d1875f6b601dc56bddedf2f3124c0c37",
+      "originalBytes": 30997,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18453&amend=0",
+      "page": 7,
+      "organizationLine": 11,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 14,
+      "transactionLineSha256": "2db299ca895a582d0305eb6819d5ffeab8cbb52cbc0bce2691a48e2d441616c2",
+      "scheduleHeaderPage": 7,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-11-30",
+      "printedNumericColumns": [
+        30000,
+        0,
+        30000
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "769a4cfb5e50b71077462091e6b0a1979a94c9a9307ecc66973380c06a651002"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15555",
+      "filerRegistration": "18453",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18453:22:pcc:YE:0:0",
+      "reportYear": 2022,
+      "amendment": 0,
+      "originalSha256": "ee14fc79cfb93f3a5db96083c4d37775cef3dc58a3ed69d0e16eb43deea3569b",
+      "originalBytes": 429914,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18453&amend=0",
+      "page": 6,
+      "organizationLine": 15,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 18,
+      "transactionLineSha256": "0aa862a1ecf596c80bd6754db3d4fa1861eb0738ffe3f585c483ebda2bdac416",
+      "scheduleHeaderPage": 6,
+      "scheduleHeader": "Schedule A1-PCF Political Committee/Fund Contributions Received",
+      "printedDate": "2022-01-23",
+      "printedNumericColumns": [
+        30000,
+        30000,
+        0
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "legacy_total_cash_date",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "674f33c63b2dc4e326468c8874703dac624ffce8c1761469ccf5733e6b32b7ac"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "legacy_column_geometry_review_required",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15556",
+      "filerRegistration": "18457",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18457:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+      "originalBytes": 38219,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18457&amend=0",
+      "page": 8,
+      "organizationLine": 5,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 8,
+      "transactionLineSha256": "7440993f34fd858cda81e95c036c0d55eb5303c4d3b93acee60df0511ecc649f",
+      "scheduleHeaderPage": 7,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-12-12",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "a0077a90e5e03b540852450a6f749ac2036aa0826a0417958194c940fc5e9b01"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15556",
+      "filerRegistration": "18457",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18457:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+      "originalBytes": 38219,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18457&amend=0",
+      "page": 7,
+      "organizationLine": 7,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 10,
+      "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+      "scheduleHeaderPage": 7,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-06",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "434cca63fa71dcd48803abf9840841072cc29145460e2429bf9024458427550e"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15556",
+      "filerRegistration": "18457",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18457:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+      "originalBytes": 38219,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18457&amend=0",
+      "page": 7,
+      "organizationLine": 7,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 11,
+      "transactionLineSha256": "7440993f34fd858cda81e95c036c0d55eb5303c4d3b93acee60df0511ecc649f",
+      "scheduleHeaderPage": 7,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-12-12",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "950f45ff5de0a874febd3b9814c15b2e3d92ff7dbe4f696aaa48ae09260c82d1"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15557",
+      "filerRegistration": "18466",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18466:23:pcc:YE:0:0",
+      "reportYear": 2023,
+      "amendment": 0,
+      "originalSha256": "4ae2061c73e2c30e9bb92575c8de5eec72288d9aa3c599df36c060ea13a48225",
+      "originalBytes": 25185,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18466&amend=0",
+      "page": 6,
+      "organizationLine": 29,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 32,
+      "transactionLineSha256": "589216b6330cbee4631bd35a0e6fb304ea787dce50566ba47e813ff1db30f77e",
+      "scheduleHeaderPage": 6,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2023-12-21",
+      "printedNumericColumns": [
+        50000,
+        0,
+        50000
+      ],
+      "cashCents": 50000,
+      "inKindCents": 0,
+      "totalCents": 50000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "6a9c911ed41bc8af47418c00ce5801945c0b55f1da692006b4b30794e5a74941"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15558",
+      "filerRegistration": "18509",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18509:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+      "originalBytes": 29179,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18509&amend=0",
+      "page": 6,
+      "organizationLine": 31,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 34,
+      "transactionLineSha256": "fa751b4409ddc712ac25b0900392f49eb8329814f9fcb21ce7869f62f729220c",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-10-14",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "d92cedce8a63dad87d775304f422e6146ef562b0a915138f3fb0878d3d0de34b"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15558",
+      "filerRegistration": "18509",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18509:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+      "originalBytes": 29179,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18509&amend=0",
+      "page": 5,
+      "organizationLine": 9,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 12,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-13",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "8d1bde348d7ad1d20a3ab445d472e78c1f04d1d80dee82eb47f9faced298a784"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15564",
+      "filerRegistration": "18430",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18430:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "ecb939ab9db5b048c1eb410565a5f54e1d369bfac8a5ba213e75bc6e95aed0ba",
+      "originalBytes": 45777,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18430&amend=0",
+      "page": 10,
+      "organizationLine": 7,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 10,
+      "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+      "scheduleHeaderPage": 10,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-06",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "0025481b7c1c3b0d987242ea78b77d2047a175f25733dbaa677f66e2568ecf36"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15582",
+      "filerRegistration": "18781",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18781:23:pcc:YE:0:0",
+      "reportYear": 2023,
+      "amendment": 0,
+      "originalSha256": "d68d399d233441e3b58e700e2726d6bf8c6c8701d8e142bdf72be950a037e87d",
+      "originalBytes": 35752,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+      "page": 6,
+      "organizationLine": 33,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 36,
+      "transactionLineSha256": "b2970225232ba838581f54fe47f885043fb51288389a264b7894eecb2f54e747",
+      "scheduleHeaderPage": 6,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2023-10-05",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "464493cd751fcd8351838d0bd97f3d9e28535bd4ddf6f002bd2a0827a42fd592"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15582",
+      "filerRegistration": "18781",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18781:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "originalBytes": 49892,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+      "page": 11,
+      "organizationLine": 37,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 40,
+      "transactionLineSha256": "eb4fe95d081f2e988aa0e3e67191f79039953f5ecf8d4e6b30d7ac6cc8b16231",
+      "scheduleHeaderPage": 10,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-08-11",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "880103deb648c59de5b44624cb26e6e030f9af1677b3b87a5bb82db8ec69e8e8"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15582",
+      "filerRegistration": "18781",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18781:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "originalBytes": 49892,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+      "page": 10,
+      "organizationLine": 7,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 10,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "scheduleHeaderPage": 10,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-13",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "c5c712a82f27d9e1409b5809ee241d8f9aaf31f3e6b47bff385df8ebedc3851f"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15582",
+      "filerRegistration": "18781",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18781:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "originalBytes": 49892,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+      "page": 10,
+      "organizationLine": 7,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 11,
+      "transactionLineSha256": "e56d4d7a0280bff0bfb9ad88b4c9c9dfa66ac89dc84b255fdf5cdc889b62d6ff",
+      "scheduleHeaderPage": 10,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-12-13",
+      "printedNumericColumns": [
+        30000,
+        0,
+        30000
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "f218bdb2dfe0d3511aa5edd03e29c6f0260f85b665f27d14754bbbf553ee850c"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15584",
+      "filerRegistration": "18845",
+      "counterpartyRegistration": "30555",
+      "counterpartyName": "Prairie Island Indian Community PAC",
+      "reportVersionId": "18845:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "e6f021afbe54856cfd5d10e2560c2f6ba83144a2b1ab0eb6166ce8201a907c2f",
+      "originalBytes": 38855,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18845&amend=0",
+      "page": 9,
+      "organizationLine": 45,
+      "organizationLineSha256": "1f8eaf7e8d9fa00c9c9e8a937777b6d1de21fb72f24a685dcbe0f8f8c8f710ac",
+      "transactionLine": 48,
+      "transactionLineSha256": "eb4fe95d081f2e988aa0e3e67191f79039953f5ecf8d4e6b30d7ac6cc8b16231",
+      "scheduleHeaderPage": 8,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-08-11",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "b526e9c0efee531c962d6970d700c85305d0eabbd9373da53d276da788853ae9"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15584",
+      "filerRegistration": "18845",
+      "counterpartyRegistration": "30750",
+      "counterpartyName": "Campaign Fund of Canterbury Park",
+      "reportVersionId": "18845:25:pcc:YE:0:0",
+      "reportYear": 2025,
+      "amendment": 0,
+      "originalSha256": "e6f021afbe54856cfd5d10e2560c2f6ba83144a2b1ab0eb6166ce8201a907c2f",
+      "originalBytes": 38855,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18845&amend=0",
+      "page": 8,
+      "organizationLine": 9,
+      "organizationLineSha256": "d80ce819c87b87a858b9c8f15accbb8f4d6ff528e69e8d5185b3945c26828506",
+      "transactionLine": 12,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "scheduleHeaderPage": 8,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2025-01-13",
+      "printedNumericColumns": [
+        25000,
+        0,
+        25000
+      ],
+      "cashCents": 25000,
+      "inKindCents": 0,
+      "totalCents": 25000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "4f0e7f6b31e92901dad0394d4894e25048833ebc73c57a2fd06281dfc8c02030"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": false,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15588",
+      "filerRegistration": "18730",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18730:24:pcc:YE:0:0",
+      "reportYear": 2024,
+      "amendment": 0,
+      "originalSha256": "8e16d9d1c5dee2fdc964093ba77d782b37909444e4e5cf281535fc00d17996aa",
+      "originalBytes": 33288,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18730&amend=0",
+      "page": 7,
+      "organizationLine": 3,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 6,
+      "transactionLineSha256": "0be9ea0ac97033e4767eb61a0744360b3106bf379455fd8b6c7d083adef161a5",
+      "scheduleHeaderPage": 7,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2024-01-09",
+      "printedNumericColumns": [
+        30000,
+        0,
+        30000
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "4ccac267e6c8e18267570995a52a41501075e776fc5d0e62cf2639a528a80ea6"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15589",
+      "filerRegistration": "18766",
+      "counterpartyRegistration": "40550",
+      "counterpartyName": "Shakopee Mdewakanton Sioux",
+      "reportVersionId": "18766:24:pcc:YE:0:0",
+      "reportYear": 2024,
+      "amendment": 0,
+      "originalSha256": "838b0d8f3acc9e155ad1f5e26f4293b95eb2f65aeea38665b87db7b3103e3a73",
+      "originalBytes": 18233,
+      "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18766&amend=0",
+      "page": 5,
+      "organizationLine": 11,
+      "organizationLineSha256": "88061357e46c0fb0ef3be4980f03c03bed83f87f3cf6e5fbe96a9d259797c830",
+      "transactionLine": 14,
+      "transactionLineSha256": "821b591e9a0b7bf748a987c1e3289e1c418e5b6c153f349f9bf8c00ce823fa8e",
+      "scheduleHeaderPage": 5,
+      "scheduleHeader": "Schedule A1 - PCF Contributions from Political Committees and Political Funds",
+      "printedDate": "2024-02-07",
+      "printedNumericColumns": [
+        30000,
+        0,
+        30000
+      ],
+      "cashCents": 30000,
+      "inKindCents": 0,
+      "totalCents": 30000,
+      "transactionType": "candidate_contribution_received",
+      "columnLayout": "date_cash_in_kind_total",
+      "arithmeticConsistent": true,
+      "yearConsistent": true,
+      "legacyRowKeys": [
+        "0265f676e8eca69fa14f60fe87a7cf32f6a285391be948d10b4e633e42e23f4d"
+      ],
+      "legacyReceiptTypes": [
+        "Contribution"
+      ],
+      "legacyContributorTypes": [
+        "Political Committee/Fund"
+      ],
+      "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending",
+      "registryIdentityIndependent": true,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
+    }
+  ],
+  "unresolved": []
+}
