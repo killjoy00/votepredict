@@ -1,0 +1,805 @@
+{
+  "schemaVersion": "2027-mn-cross-session-overlap-v1",
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-06",
+  "inputManifests": [
+    "2027-minnesota-source-verification-checkpoint-20261206.json",
+    "2027-minnesota-baseline-ordinal-crosswalk-20261206.json",
+    "2027-minnesota-excluded-resolution-discovery-20261206.json",
+    "2027-minnesota-state-discovery-01-07-20261205.json",
+    "2027-minnesota-state-discovery-08-14-20261205.json",
+    "2027-minnesota-state-discovery-15-21-20261205.json",
+    "2027-minnesota-state-discovery-22-29-20261205.json",
+    "2027-state-vote-exception-discovery-20261205.json"
+  ],
+  "rawCandidateKeys": 3058,
+  "countByMember": {
+    "15393": 1026,
+    "15496": 1387,
+    "15524": 645
+  },
+  "crossSessionOverlapGroups": [
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "251:HF5:2020-06-12:23:1",
+          "bill": "HF5",
+          "date": "2020-06-12",
+          "journalPage": "23",
+          "choice": "yea",
+          "yeas": 132,
+          "nays": 1,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "252:HF5:2020-06-12:23:1",
+          "bill": "HF5",
+          "date": "2020-06-12",
+          "journalPage": "23",
+          "choice": "yea",
+          "yeas": 132,
+          "nays": 1,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15524",
+          "eventKey": "251:HF5:2020-06-12:23:1",
+          "bill": "HF5",
+          "date": "2020-06-12",
+          "journalPage": "23",
+          "choice": "yea",
+          "yeas": 132,
+          "nays": 1,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15524",
+          "eventKey": "252:HF5:2020-06-12:23:1",
+          "bill": "HF5",
+          "date": "2020-06-12",
+          "journalPage": "23",
+          "choice": "yea",
+          "yeas": 132,
+          "nays": 1,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "251:HF5:2020-06-12:23:2",
+          "bill": "HF5",
+          "date": "2020-06-12",
+          "journalPage": "23",
+          "choice": "nay",
+          "yeas": 129,
+          "nays": 5,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "252:HF5:2020-06-12:23:2",
+          "bill": "HF5",
+          "date": "2020-06-12",
+          "journalPage": "23",
+          "choice": "nay",
+          "yeas": 129,
+          "nays": 5,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15524",
+          "eventKey": "251:HF5:2020-06-12:23:2",
+          "bill": "HF5",
+          "date": "2020-06-12",
+          "journalPage": "23",
+          "choice": "yea",
+          "yeas": 129,
+          "nays": 5,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15524",
+          "eventKey": "252:HF5:2020-06-12:23:2",
+          "bill": "HF5",
+          "date": "2020-06-12",
+          "journalPage": "23",
+          "choice": "yea",
+          "yeas": 129,
+          "nays": 5,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "251:HF5:2019-05-25:24:3",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "24",
+          "choice": "yea",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "252:HF5:2019-05-25:24:3",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "24",
+          "choice": "yea",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15524",
+          "eventKey": "251:HF5:2019-05-25:24:3",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "24",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15524",
+          "eventKey": "252:HF5:2019-05-25:24:3",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "24",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "251:HF5:2019-05-25:26:4",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "26",
+          "choice": "yea",
+          "yeas": 54,
+          "nays": 74,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "252:HF5:2019-05-25:26:4",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "26",
+          "choice": "yea",
+          "yeas": 54,
+          "nays": 74,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15524",
+          "eventKey": "251:HF5:2019-05-25:26:4",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "26",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 74,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15524",
+          "eventKey": "252:HF5:2019-05-25:26:4",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "26",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 74,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "251:HF5:2019-05-25:27:5",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "27",
+          "choice": "yea",
+          "yeas": 53,
+          "nays": 75,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "252:HF5:2019-05-25:27:5",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "27",
+          "choice": "yea",
+          "yeas": 53,
+          "nays": 75,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15524",
+          "eventKey": "251:HF5:2019-05-25:27:5",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "27",
+          "choice": "nay",
+          "yeas": 53,
+          "nays": 75,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15524",
+          "eventKey": "252:HF5:2019-05-25:27:5",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "27",
+          "choice": "nay",
+          "yeas": 53,
+          "nays": 75,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "251:HF5:2019-05-25:28:6",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "28",
+          "choice": "yea",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "252:HF5:2019-05-25:28:6",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "28",
+          "choice": "yea",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15524",
+          "eventKey": "251:HF5:2019-05-25:28:6",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "28",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15524",
+          "eventKey": "252:HF5:2019-05-25:28:6",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "28",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "251:HF5:2019-05-25:30:7",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "30",
+          "choice": "yea",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "252:HF5:2019-05-25:30:7",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "30",
+          "choice": "yea",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15524",
+          "eventKey": "251:HF5:2019-05-25:30:7",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "30",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15524",
+          "eventKey": "252:HF5:2019-05-25:30:7",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "30",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 73,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "251:HF5:2019-05-25:32:8",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "32",
+          "choice": "nay",
+          "yeas": 74,
+          "nays": 54,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "252:HF5:2019-05-25:32:8",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "32",
+          "choice": "nay",
+          "yeas": 74,
+          "nays": 54,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15524",
+          "eventKey": "251:HF5:2019-05-25:32:8",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "32",
+          "choice": "yea",
+          "yeas": 74,
+          "nays": 54,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+          "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+          "bodyBytes": 127834
+        },
+        {
+          "lrlId": "15524",
+          "eventKey": "252:HF5:2019-05-25:32:8",
+          "bill": "HF5",
+          "date": "2019-05-25",
+          "journalPage": "32",
+          "choice": "yea",
+          "yeas": 74,
+          "nays": 54,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+          "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+          "bodyBytes": 127852
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    }
+  ],
+  "sameSessionRepeatedTupleGroups": [
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF2128:2021-04-26:6790:13",
+          "bill": "HF2128",
+          "date": "2021-04-26",
+          "journalPage": "6790",
+          "choice": "yea",
+          "yeas": 63,
+          "nays": 70,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+          "bodySha256": null,
+          "bodyBytes": null
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF2128:2021-04-26:6790:14",
+          "bill": "HF2128",
+          "date": "2021-04-26",
+          "journalPage": "6790",
+          "choice": "yea",
+          "yeas": 63,
+          "nays": 70,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+          "bodySha256": null,
+          "bodyBytes": null
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15393",
+          "eventKey": "239:HF1233:2013-04-22:3715:26",
+          "bill": "HF1233",
+          "date": "2013-04-22",
+          "journalPage": "3715",
+          "choice": "nay",
+          "yeas": 71,
+          "nays": 62,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+          "bodySha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+          "bodyBytes": 348316
+        },
+        {
+          "lrlId": "15393",
+          "eventKey": "239:HF1233:2013-04-22:3715:27",
+          "bill": "HF1233",
+          "date": "2013-04-22",
+          "journalPage": "3715",
+          "choice": "nay",
+          "yeas": 71,
+          "nays": 62,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+          "bodySha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+          "bodyBytes": 348316
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15393",
+          "eventKey": "239:HF3014:2014-04-07:9652:14",
+          "bill": "HF3014",
+          "date": "2014-04-07",
+          "journalPage": "9652",
+          "choice": "nay",
+          "yeas": 60,
+          "nays": 72,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF3014",
+          "bodySha256": "ec279d9ad04ef1473ad066461a2d866538dce497d720c37caa59dadddde3a550",
+          "bodyBytes": 188107
+        },
+        {
+          "lrlId": "15393",
+          "eventKey": "239:HF3014:2014-04-07:9652:15",
+          "bill": "HF3014",
+          "date": "2014-04-07",
+          "journalPage": "9652",
+          "choice": "nay",
+          "yeas": 60,
+          "nays": 72,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF3014",
+          "bodySha256": "ec279d9ad04ef1473ad066461a2d866538dce497d720c37caa59dadddde3a550",
+          "bodyBytes": 188107
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15393",
+          "eventKey": "239:SF778:2013-05-20:6343:19",
+          "bill": "SF778",
+          "date": "2013-05-20",
+          "journalPage": "6343",
+          "choice": "nay",
+          "yeas": 61,
+          "nays": 72,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0778",
+          "bodySha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+          "bodyBytes": 211148
+        },
+        {
+          "lrlId": "15393",
+          "eventKey": "239:SF778:2013-05-20:6343:20",
+          "bill": "SF778",
+          "date": "2013-05-20",
+          "journalPage": "6343",
+          "choice": "nay",
+          "yeas": 61,
+          "nays": 72,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0778",
+          "bodySha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+          "bodyBytes": 211148
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15393",
+          "eventKey": "239:SF2490:2014-05-06:10177:3",
+          "bill": "SF2490",
+          "date": "2014-05-06",
+          "journalPage": "10177",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 72,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2490",
+          "bodySha256": "a462d3b25afd62dc49c435d24aadbc3e493068e8d6492a22a5c1069bde466dc2",
+          "bodyBytes": 110712
+        },
+        {
+          "lrlId": "15393",
+          "eventKey": "239:SF2490:2014-05-06:10177:4",
+          "bill": "SF2490",
+          "date": "2014-05-06",
+          "journalPage": "10177",
+          "choice": "nay",
+          "yeas": 54,
+          "nays": 72,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2490",
+          "bodySha256": "a462d3b25afd62dc49c435d24aadbc3e493068e8d6492a22a5c1069bde466dc2",
+          "bodyBytes": 110712
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "249:HF1555:2019-04-29:4851:19",
+          "bill": "HF1555",
+          "date": "2019-04-29",
+          "journalPage": "4851",
+          "choice": "yea",
+          "yeas": 57,
+          "nays": 74,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1555",
+          "bodySha256": "3855b14234265f39e91dfafc697bbf01a30f128eaf468e7b2e77cd3a91a0ae27",
+          "bodyBytes": 280135
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "249:HF1555:2019-04-29:4851:20",
+          "bill": "HF1555",
+          "date": "2019-04-29",
+          "journalPage": "4851",
+          "choice": "yea",
+          "yeas": 57,
+          "nays": 74,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1555",
+          "bodySha256": "3855b14234265f39e91dfafc697bbf01a30f128eaf468e7b2e77cd3a91a0ae27",
+          "bodyBytes": 280135
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15524",
+          "eventKey": "249:HF1555:2019-04-29:4851:19",
+          "bill": "HF1555",
+          "date": "2019-04-29",
+          "journalPage": "4851",
+          "choice": "nay",
+          "yeas": 57,
+          "nays": 74,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1555",
+          "bodySha256": "3855b14234265f39e91dfafc697bbf01a30f128eaf468e7b2e77cd3a91a0ae27",
+          "bodyBytes": 280135
+        },
+        {
+          "lrlId": "15524",
+          "eventKey": "249:HF1555:2019-04-29:4851:20",
+          "bill": "HF1555",
+          "date": "2019-04-29",
+          "journalPage": "4851",
+          "choice": "nay",
+          "yeas": 57,
+          "nays": 74,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1555",
+          "bodySha256": "3855b14234265f39e91dfafc697bbf01a30f128eaf468e7b2e77cd3a91a0ae27",
+          "bodyBytes": 280135
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    },
+    {
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "246:HF4404:2018-05-14:no-journal:1",
+          "bill": "HF4404",
+          "date": "2018-05-14",
+          "journalPage": null,
+          "choice": "yea",
+          "yeas": 124,
+          "nays": 0,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4404",
+          "bodySha256": null,
+          "bodyBytes": null
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "246:HF4404:2018-05-14:no-journal:2",
+          "bill": "HF4404",
+          "date": "2018-05-14",
+          "journalPage": null,
+          "choice": "yea",
+          "yeas": 124,
+          "nays": 0,
+          "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4404",
+          "bodySha256": null,
+          "bodyBytes": null
+        }
+      ],
+      "status": "hold_pending_panel_and_journal_identity"
+    }
+  ],
+  "summary": {
+    "crossSessionGroups": 16,
+    "sameSessionGroups": 8,
+    "candidateKeyCountIfCrossSessionAliasesConfirmed": 3042,
+    "excludedFromAdmission": 48
+  },
+  "routingObservations": [
+    {
+      "session": "246",
+      "detailDate": "2018-03-19",
+      "journalDate": "2018-03-19",
+      "day": 72,
+      "url": "https://www.house.mn.gov/cco/journals/2017-18/J0319072.htm",
+      "status": "publisher_journal_header_text_confirmed_index_date_label_incorrect",
+      "affectedCandidateKeys": 8,
+      "originalRetained": false
+    },
+    {
+      "session": "249",
+      "detailDate": "2020-04-17",
+      "journalDate": "2020-04-20",
+      "day": 81,
+      "url": "https://www.house.mn.gov/cco/journals/2019-20/J0417081.htm",
+      "status": "publisher_journal_header_text_confirmed_no_meeting_wrong_index_label_do_not_route",
+      "affectedCandidateKeys": 4,
+      "originalRetained": false
+    }
+  ],
+  "limitations": [
+    "Cross-session tuple equality alone is not proof of identical roll call. Both HF5 details have different body hashes. Preserve both keys until full panels and journal identity confirm alias.",
+    "Same-session repeated tuples can represent distinct votes; preserve ordinals and do not collapse.",
+    "No production readback or original archival performed in this manifest."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
