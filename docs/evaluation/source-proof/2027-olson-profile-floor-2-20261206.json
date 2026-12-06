@@ -10289,7 +10289,7 @@
    "bill": "SB109",
    "question": "Third reading and passage",
    "outcome": "Passed",
-   "topic": "Amend 1939 PA 280",
+   "topic": "Prohibit access to cash benefits at ATMs in casinos or casino enterprises (1939 PA 280, section 57v; enacted as 2012 PA 197)",
    "actionKind": "passage",
    "versionHint": null,
    "proposalAttribution": "two exact-source parser classifications corroborated; not independent human review",
@@ -10300,7 +10300,9 @@
    "historicalParty": "R",
    "evidenceState": "two_parser_exact_question_corroboration",
    "sourceQuestionExcerpt": "Was read a third time and passed, a majority of the members serving voting therefor, by yeas and nays, as follows:",
-   "archiveState": "exact source fingerprint; archive operator retention required"
+   "archiveState": "exact source fingerprint; archive operator retention required",
+   "officialProposalSource": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2011-SB-0109",
+   "gamblingContext": "casino cash-benefit access restriction; distinct from HB4722"
   },
   {
    "date": "2012-06-13",
