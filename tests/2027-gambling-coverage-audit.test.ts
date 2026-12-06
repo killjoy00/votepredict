@@ -190,7 +190,7 @@ test("all projected members have explicit issue cells, exact references, and no 
             assert.equal(topic, "lottery");
             assert.ok(cell.leads.includes(ref) || cell.direct.includes(ref));
             if (cell.direct.includes(ref)) {
-              assert.match(ref.ref, /^additionalGovernmentVoteLeads:[024]$/);
+              assert.match(ref.ref, /^additionalGovernmentVoteLeads:[01245]$/);
               assert.equal(ref.choice,"yea");
               assert.equal(ref.retainedOriginal,false);
             }
@@ -228,8 +228,8 @@ test("all projected members have explicit issue cells, exact references, and no 
   assert.equal(cumings.issueEvidenceMatrix.sports.direct[0].choice, "conditional");
   assert.equal(cumings.issueEvidenceMatrix.safeguards.direct[0].choice, "conditional");
   const olson = audit.members.find(m => m.lrlId === "15701")!;
-  assert.equal(olson.issueEvidenceMatrix.lottery.direct.length, 3);
-  assert.equal(olson.issueEvidenceMatrix.lottery.leads.length, 3);
+  assert.equal(olson.issueEvidenceMatrix.lottery.direct.length, 5);
+  assert.equal(olson.issueEvidenceMatrix.lottery.leads.length, 1);
 });
 
 test("issue coverage reconciles by cohort, chamber, party, and evidence type", () => {
@@ -979,9 +979,9 @@ test("December 4 exact finance archive reuse and Michigan historical-agent lotte
  assert.deepEqual(q.nonEPeriodReferences.map((r:any)=>[r.lrlId,r.period,r.reportName]),[["15654","K","2026 Pre-General Report"],["15655","H","2026 Pre-General Report"]]);
  for(const id of q.lrlIds){const m=raw.members.find((m:any)=>m.lrlId===id);assert.equal(m.cohort,"returning");assert.match(m.financeContextReview.exact2026PreGeneralSummary.verification,/aggregate only; schedule not reviewed/);assert.equal(m.financeContextReview.positionInferenceAllowed,false);}
  const m=raw.members.find((m:any)=>m.lrlId==="15701"),c=m.issueEvidenceMatrix.lottery,v=m.publicSearchReview.additionalGovernmentVoteLeads;
- assert.deepEqual(c.direct.map((r:any)=>[v[Number(r.ref.split(":")[1])].identifier,v[Number(r.ref.split(":")[1])].roll,r.choice]),[["HB5032",66,"yea"],["SB601",501,"yea"],["HB5033",67,"yea"]]);
- for(const r of c.direct){const vote=v[Number(r.ref.split(":")[1])];assert.equal(vote.ownerIssue,1697);assert.equal(vote.ownerLedger.commit,"4de6eb9809e254e6999e7390cf10ff85ed862e85");assert.equal(vote.originalRetentionVerified,false);assert.equal(vote.productionAdmissionVerified,false);assert.equal(vote.servingEligible,false);assert.equal(vote.modelWeight,0);assert.ok(raw.retentionFollowupInventory.rows.some((s:any)=>s.urls.includes(vote.sourceUrl)&&s.disposition==="cross_agent_hold_reuse"&&s.references.includes("cross_agent_vote:15701:"+r.ref)));}
- for(const idx of [1,3]){assert.equal(v[idx].choice,"unknown");assert.equal(v[idx].status,"aggregate_only_named_choice_unverified_hold");}
+ assert.deepEqual(c.direct.map((r:any)=>[v[Number(r.ref.split(":")[1])].identifier,v[Number(r.ref.split(":")[1])].roll,r.choice]),[["HB5032",66,"yea"],["SB601",501,"yea"],["HB5033",67,"yea"],["HB5437",464,"yea"],["HB5147",537,"yea"]]);
+ for(const r of c.direct){const vote=v[Number(r.ref.split(":")[1])];assert.equal(vote.ownerIssue,1697);assert.equal(vote.ownerLedger.commit,["HB5437","HB5147"].includes(vote.identifier)?"424d7fbcfd7e49d0f54035ce7363e89bba4daabb":"4de6eb9809e254e6999e7390cf10ff85ed862e85");assert.equal(vote.originalRetentionVerified,false);assert.equal(vote.productionAdmissionVerified,false);assert.equal(vote.servingEligible,false);assert.equal(vote.modelWeight,0);assert.ok(raw.retentionFollowupInventory.rows.some((s:any)=>s.urls.includes(vote.sourceUrl)&&s.disposition==="cross_agent_hold_reuse"&&s.references.includes("cross_agent_vote:15701:"+r.ref)));}
+ for(const idx of [3]){assert.equal(v[idx].choice,"unknown");assert.equal(v[idx].status,"aggregate_only_named_choice_unverified_hold");}
  assert.equal(c.presentPosition,"unknown");assert.equal(c.productionAdmission,"not_certified");
  for(const [topic,cell] of Object.entries(m.issueEvidenceMatrix) as [string,any][])if(topic!=="lottery")assert.ok(!cell.direct.some((r:any)=>r.type==="cross_agent_vote"));
  assert.equal(raw.crossAgentReviewedCoverage.groups.all.withAnySourceReviewedPoliticalEvidence,148);
@@ -1033,4 +1033,13 @@ test("December 5 policy closeout does not substitute a different publisher or a 
  assert.equal(route.preflight.metadataRows,0);assert.equal(route.preflight.receipts,0);
  assert.ok(q.excluded.some((z:any)=>z.url===s.sourceUrl));assert.ok(!q.sources.some((z:any)=>z.url===s.sourceUrl||z.url===p.sourceUrl));
  assert.equal(q.sources.length,29);assert.equal(raw.reviewedEvidenceCoverage.all.withAdmittedOriginalStatement,3);
+});
+
+
+test("December 5 owner manifest and retained finance original readiness",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const m=raw.members.find((m:any)=>m.lrlId==="15701"),v=m.publicSearchReview.additionalGovernmentVoteLeads;
+ for(const [idx,bill,roll,sha] of [[1,"HB5437",464,"876a5c385906c7dd72d77362c4b7f646cd1e7e9cd37272d94af66d1b7467f2b1"],[5,"HB5147",537,"558eb248cc08442c409897b530dca3bfdae5a0f23a6a3217dc0476b244fad79a"]] as const){const x=v[idx];assert.equal(x.identifier,bill);assert.equal(x.roll,roll);assert.equal(x.keylessFingerprint.sha256,sha);assert.equal(x.ownerLedger.blobSha,"352d9a3b09fd8a8537d48c41967c81717530f092");assert.equal(x.originalRetentionVerified,false);assert.equal(x.productionAdmissionVerified,false);assert.equal(x.modelWeight,0);}
+ assert.equal(raw.crossAgentReviewedCoverage.latestOwnerManifestReuse.currentReviewedNamedChoices,5);
+ const q=raw.financeContextReview.dec5ScheduleReadiness;assert.equal(q.roster,201);assert.equal(q.sharedOriginalBlobMatches,201);assert.equal(q.validPdfShaSizeSignature,201);assert.equal(q.legacyScheduleMatches,0);assert.equal(q.legacyV2RawMatches,0);assert.equal(raw.financeContextReview.positionInferenceAllowed,false);
 });

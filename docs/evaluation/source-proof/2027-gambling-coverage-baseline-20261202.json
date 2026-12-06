@@ -52868,7 +52868,7 @@
           "calendarUrl": "https://www.legislature.mi.gov/documents/2011-2012/Calendar/house/pdf/2011-HC-12-08-099.pdf",
           "ownerIssue": 1697
         },
-        "limitation": "Three proposal-specific Michigan lottery choices reviewed by historical agent; prior HB5147 handoff remains lead, two aggregate-only holds. No inference on other proposals or present stance; no duplicate original acquisition.",
+        "limitation": "Five exact proposal-specific Michigan lottery choices in historical agent reviewed records, one aggregate-only concurrence hold. No current stance or duplicate original acquisition.",
         "additionalGovernmentVoteLeads": [
           {
             "date": "2012-02-21",
@@ -52909,14 +52909,37 @@
             "date": "2012-06-14",
             "identifier": "HB5437",
             "roll": 464,
-            "choice": "unknown",
+            "choice": "yea",
             "tally": "110–0",
-            "scope": "Lottery-prize deduction for unemployment compensation debts; HB5437 H-1 passage, aggregate 110–0 corroborated; named list unavailable.",
-            "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf#page=27",
-            "status": "aggregate_only_named_choice_unverified_hold",
+            "scope": "Lottery act §32; lottery-prize deduction for unemployment compensation debts; Third reading and passage.",
+            "locator": "PDF pp. 27–27; printed pp. 1877–1877",
+            "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf",
+            "billHistoryUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2012-HB-5437",
+            "classification": "supportive",
+            "status": "cross_agent_named_list_and_question_reviewed_original_retention_pending",
             "ownerIssue": 1697,
-            "sourceHandoffComment": 7424654692,
-            "billHistoryUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2012-HB-5437"
+            "sourceHandoffComment": 7446021485,
+            "ownerLedger": {
+              "commit": "424d7fbcfd7e49d0f54035ce7363e89bba4daabb",
+              "path": "docs/evaluation/source-proof/2027-olson-reviewed-floor-rolls-20261205.json",
+              "blobSha": "352d9a3b09fd8a8537d48c41967c81717530f092",
+              "section": "reviewed: 2012-06-14 roll 464"
+            },
+            "historicalOffice": "Michigan House District 55",
+            "historicalParty": "R",
+            "identityUrl": "https://mdoe.state.mi.us/legislators/Legislator/LegislatorDetail/4313",
+            "keylessFingerprint": {
+              "sha256": "876a5c385906c7dd72d77362c4b7f646cd1e7e9cd37272d94af66d1b7467f2b1",
+              "bytes": 230321,
+              "questionContextSha256": "6ea20ebad3600d827dba63adc9919c44f9a8d8ccb31b76410c6a21ed65efc4f3",
+              "qualification": "Owner manifest fingerprint and exact named choice, not independently retained original."
+            },
+            "qualification": "Support for exact historical lottery question only; no present or sports-betting stance. Original retention and admission pending.",
+            "originalRetentionVerified": false,
+            "productionAdmissionVerified": false,
+            "servingEligible": false,
+            "canonicalWriteAllowed": false,
+            "modelWeight": 0
           },
           {
             "date": "2012-07-18",
@@ -52992,6 +53015,42 @@
               "qualification": "Historical-agent keyless fingerprint; not retained original or hash replay by gambling lane."
             },
             "qualification": "Support for this exact historical legislative question only. Full version and original retention pending; not a current position, expansion stance or sports/tribal inference.",
+            "originalRetentionVerified": false,
+            "productionAdmissionVerified": false,
+            "servingEligible": false,
+            "canonicalWriteAllowed": false,
+            "modelWeight": 0
+          },
+          {
+            "date": "2011-12-08",
+            "identifier": "HB5147",
+            "roll": 537,
+            "choice": "yea",
+            "tally": "107–1",
+            "scope": "Lottery prize payout percentage sunset; Third reading and passage.",
+            "locator": "PDF pp. 8–9; printed pp. 2784–2785",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf",
+            "billHistoryUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2011-HB-5147",
+            "classification": "supportive",
+            "status": "cross_agent_named_list_and_question_reviewed_original_retention_pending",
+            "ownerIssue": 1697,
+            "sourceHandoffComment": 7349686469,
+            "ownerLedger": {
+              "commit": "424d7fbcfd7e49d0f54035ce7363e89bba4daabb",
+              "path": "docs/evaluation/source-proof/2027-olson-reviewed-floor-rolls-20261205.json",
+              "blobSha": "352d9a3b09fd8a8537d48c41967c81717530f092",
+              "section": "reviewed: 2011-12-08 roll 537"
+            },
+            "historicalOffice": "Michigan House District 55",
+            "historicalParty": "R",
+            "identityUrl": "https://mdoe.state.mi.us/legislators/Legislator/LegislatorDetail/4313",
+            "keylessFingerprint": {
+              "sha256": "558eb248cc08442c409897b530dca3bfdae5a0f23a6a3217dc0476b244fad79a",
+              "bytes": 135504,
+              "questionContextSha256": "6edbfa4dbfd0d6b64ce8db7fdcb61e4e09024ca8c8df37affb2b6b4e03a83a69",
+              "qualification": "Owner manifest fingerprint and exact named choice, not independently retained original."
+            },
+            "qualification": "Support for exact historical lottery question only; no present or sports-betting stance. Original retention and admission pending.",
             "originalRetentionVerified": false,
             "productionAdmissionVerified": false,
             "servingEligible": false,
@@ -53120,22 +53179,24 @@
               "choice": "yea",
               "review": "cross_agent_publisher_text_and_image_reviewed_original_retention_pending",
               "retainedOriginal": false
-            }
-          ],
-          "package": [],
-          "leads": [
-            {
-              "type": "cross_agent_vote",
-              "ref": "governmentVoteHandoff",
-              "choice": "yea",
-              "review": "other_agent_original_reviewed_original_retention_pending"
             },
             {
               "type": "cross_agent_vote",
               "ref": "additionalGovernmentVoteLeads:1",
-              "choice": "unknown",
-              "review": "aggregate_only_named_choice_unverified_hold"
+              "choice": "yea",
+              "review": "cross_agent_named_list_and_question_reviewed_original_retention_pending",
+              "retainedOriginal": false
             },
+            {
+              "type": "cross_agent_vote",
+              "ref": "additionalGovernmentVoteLeads:5",
+              "choice": "yea",
+              "review": "cross_agent_named_list_and_question_reviewed_original_retention_pending",
+              "retainedOriginal": false
+            }
+          ],
+          "package": [],
+          "leads": [
             {
               "type": "cross_agent_vote",
               "ref": "additionalGovernmentVoteLeads:3",
@@ -66740,7 +66801,7 @@
     "qualification": "Screening completed for each incoming roster identity, not exhaustive final review or production evidence admission. New findings and archive references only, existing source evidence remains canonical."
   },
   "coordination": {
-    "governmentVoting": "#1697 exact owner ledger 105babb2b596dc0343360504a1f32df6aa21f1dc; Dec 5 HF3 package handoff 7439682717 reconciled; historical original acquisition remains agent-owned.",
+    "governmentVoting": "#1697 exact owner ledger 105babb2b596dc0343360504a1f32df6aa21f1dc; Dec 5 HF3 package handoff 7439682717 reconciled; historical original acquisition remains agent-owned. Latest #1727 owner manifest 424d7fbcfd7e49d0f54035ce7363e89bba4daabb reconciled HB5437 and HB5147; no duplicate retention.",
     "finance": "#1693 closed 201/201; final exact original/V2 pair readback reconciled Dec 5. Finance acquisition complete; gambling transaction-level review remains separate.",
     "policy": "#1701 closed 51/51; Bertschinger Freedom Voter Guide original and 16 policy responses independently reconciled, no gambling response; distinct iVoterGuide source remains an unretained future #1696 target.",
     "readiness": "#1698",
@@ -72465,6 +72526,17 @@
         "15646"
       ],
       "qualification": "Independent primary repeatable-read read-only rollback: 20 additional direct-lineage pairs match exact roster, registration, filing reference, committed event crosswalk, original/review/V2/event SHA-256, PDF signature and length, diagnostic and non-serving flags. Earlier 181 references preserved; finance #1693 closed. Aggregate summary coverage does not verify any itemized gambling transaction or current position."
+    },
+    "dec5ScheduleReadiness": {
+      "date": "2026-12-05",
+      "roster": 201,
+      "sharedOriginalBlobMatches": 201,
+      "validPdfShaSizeSignature": 201,
+      "legacyScheduleMatches": 0,
+      "legacyV2RawMatches": 0,
+      "legacyBodyCaptureMatches": 0,
+      "legacyExactTransactionLinksForSixRegistryIds": 0,
+      "qualification": "Independent default-primary REPEATABLE READ READ ONLY check by exact pinned roster report SHA. Existing legacy schedule tables have no matching report SHA; shared originals are intact. Zero exact links in bounded registration-field screen is not proof of absence of transactions. Reuse shared originals for separate itemized extraction; do not download or infer stance."
     }
   },
   "amendmentMotionReviews": {
@@ -78224,7 +78296,8 @@
           "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf"
         ],
         "references": [
-          "cross_agent_vote:15701:governmentVoteHandoff"
+          "cross_agent_vote:15701:governmentVoteHandoff",
+          "cross_agent_vote:15701:additionalGovernmentVoteLeads:5"
         ],
         "types": [
           "cross_agent_government_vote"
@@ -78232,7 +78305,8 @@
         "admittedStatementRefs": [],
         "firstBatchIds": [],
         "governmentRefs": [
-          "#1697:4de6eb9809e254e6999e7390cf10ff85ed862e85:2011-12-08"
+          "#1697:4de6eb9809e254e6999e7390cf10ff85ed862e85:2011-12-08",
+          "#1697:424d7fbcfd7e49d0f54035ce7363e89bba4daabb:2011-12-08"
         ],
         "exclusions": [
           "Government-voting agent owns original acquisition; reuse only. No separate gambling download. Exact URL metadata and bounded receipt preflight is not a complete alias/archive check."
@@ -78287,7 +78361,8 @@
         "admittedStatementRefs": [],
         "firstBatchIds": [],
         "governmentRefs": [
-          "#1697:4de6eb9809e254e6999e7390cf10ff85ed862e85:2012-06-14"
+          "#1697:4de6eb9809e254e6999e7390cf10ff85ed862e85:2012-06-14",
+          "#1697:424d7fbcfd7e49d0f54035ce7363e89bba4daabb:2012-06-14"
         ],
         "exclusions": [
           "Government-voting agent owns original acquisition; reuse only. No separate gambling download. Exact URL metadata and bounded receipt preflight is not a complete alias/archive check."
@@ -78462,6 +78537,17 @@
         "withCrossAgentSourceReviewedChoice": 0,
         "withAnySourceReviewedPoliticalEvidence": 69
       }
+    },
+    "latestOwnerManifestReuse": {
+      "date": "2026-12-05",
+      "ownerIssue": 1697,
+      "ownerLedgerHead": "424d7fbcfd7e49d0f54035ce7363e89bba4daabb",
+      "ownerLedgerBlob": "352d9a3b09fd8a8537d48c41967c81717530f092",
+      "previousReviewedNamedChoices": 3,
+      "currentReviewedNamedChoices": 5,
+      "upgradedPriorLeads": 2,
+      "remainingAggregateOnlyHolds": 1,
+      "qualification": "Exact named choices already reviewed by owner, member union unchanged; no retained original, production admission or current-position inference."
     }
   },
   "dec5GovernmentPackageReuse": {
