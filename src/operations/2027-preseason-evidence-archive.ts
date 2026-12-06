@@ -23,15 +23,15 @@ export async function assertArchiveDailySlot(client:Pick<PoolClient,'query'>,bat
  WITH events AS MATERIALIZED (
   SELECT sha256,body,convert_from(body,'UTF8')::jsonb AS v
   FROM evidence_content_blobs WHERE media_type=$1 AND octet_length(body)<=131072
-  AND accepted_at>=($2::date::timestamp AT TIME ZONE 'America/Chicago')
-  AND accepted_at<(($2::date+1)::timestamp AT TIME ZONE 'America/Chicago')
+  AND accepted_at>=($2::text::date::timestamp AT TIME ZONE 'America/Chicago')
+  AND accepted_at<(($2::text::date+1)::timestamp AT TIME ZONE 'America/Chicago')
  ), starts AS (
   SELECT * FROM events WHERE v->>'state'='started'
  )
  SELECT (now() AT TIME ZONE 'America/Chicago')::date::text AS day,
  count(*)::int AS starts,
  count(*) FILTER (WHERE encode(sha256(s.body),'hex')<>s.sha256
-  OR s.v->>'day' IS DISTINCT FROM $2
+  OR s.v->>'day' IS DISTINCT FROM $2::text
   OR coalesce(s.v->>'runId','') !~ '^[0-9]{1,20}:1$'
   OR coalesce(s.v->>'batch','')=''
   OR (SELECT count(*) FROM starts d WHERE d.v->>'runId'=s.v->>'runId')<>1
