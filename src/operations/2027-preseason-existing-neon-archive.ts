@@ -17,17 +17,12 @@ export function assertExistingArchiveRun(env:Record<string,string|undefined>,eve
   const repo=event.repository as {full_name?:string;default_branch?:string}|undefined;
   const head=event.head_commit as {id?:string;message?:string}|undefined;
   const dispatch=env.GITHUB_EVENT_NAME==='workflow_dispatch'&&(event.inputs as {archive?:string|boolean}|undefined)?.archive?.toString()==='true';
-  // Only the 35 fixed additional state-history batches, explicitly selected
-  // by manual dispatch, may use the finite post-opening-day extension.
-  const requested=(event.inputs as {archive_batch?:unknown}|undefined)?.archive_batch;
-  const stateHistory=dispatch&&typeof requested==='string'&&/^state-original-(?:[1-9]|[12][0-9]|3[0-5])$/.test(requested);
-  const exclusiveEnd=stateHistory?'2027-02-01':'2027-01-12';
   const markedPush=env.GITHUB_EVENT_NAME==='push'&&event.after===env.GITHUB_SHA&&head?.id===env.GITHUB_SHA&&
     event.forced!==true&&event.deleted!==true&&head?.message?.includes(ARCHIVE_MARKER);
   if(env.VERCEL||env.GITHUB_REPOSITORY!=='killjoy00/votepredict'||repo?.full_name!==env.GITHUB_REPOSITORY||repo.default_branch!=='main'||
     env.GITHUB_REF!=='refs/heads/main'||env.GITHUB_WORKFLOW_REF!==ARCHIVE_WORKFLOW||env.GITHUB_RUN_ATTEMPT!=='1'||
     env.VOTEPREDICT_2027_PRESEASON_CI_VERIFIED!=='true'||!(/^[a-f0-9]{40}$/.test(env.GITHUB_SHA??''))||
-    !(/^\d{1,20}$/.test(env.GITHUB_RUN_ID??''))||(!dispatch&&!markedPush)||day<'2026-11-26'||day>=exclusiveEnd)
+    !(/^\d{1,20}$/.test(env.GITHUB_RUN_ID??''))||(!dispatch&&!markedPush)||day<'2026-11-26'||day>='2027-01-12')
     throw Error('Existing Neon archive approval gate failed');
   return {day,runId:env.GITHUB_RUN_ID+':1'};
 }

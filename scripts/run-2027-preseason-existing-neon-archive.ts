@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {Pool} from 'pg';
-import {buildPreseasonTargets,fetchPreseasonTarget,retainPreseasonSourceInTransaction,PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE,governmentArchiveTerminalEvent} from '../src/operations/2027-preseason-evidence-archive.js';
+import {buildPreseasonTargets,fetchPreseasonTarget,retainPreseasonSourceInTransaction,PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE,governmentArchiveTerminalEvent,assertArchiveDailySlot,HISTORICAL_DAILY_BATCH_LIMIT} from '../src/operations/2027-preseason-evidence-archive.js';
 import {assertExistingArchiveRun,assertArchiveConnection,withRestrictedArchiveTransaction,addRonnenbergTarget,ARCHIVE_OWNER,ARCHIVE_ROLE,ARCHIVE_PROJECT} from '../src/operations/2027-preseason-existing-neon-archive.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {storeBlob} from '../src/operations/2027-daily-collection.js';
@@ -77,7 +77,7 @@ async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[n
 }
 async function main(){
   if(process.argv.length!==3||!['--plan','--archive'].includes(process.argv[2]))throw Error('Invalid archive mode');
-  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),governmentHouseOriginalRecovery:GOVERNMENT_HOUSE_BATCHES.map(batch=>({batch,targets:governmentInventory[batch].length,existingChoices:governmentInventory[batch].reduce((n,d)=>n+d.namedCount,0)})),stateOriginalRecovery:stateOriginalInventory.map(b=>({batch:b.id,targets:b.sources.length,candidates:b.candidates,held:b.held,expectedBytes:b.bodyBytes})),maxBytes:PRESEASON_LIMITS.maxBytes,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
+  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),governmentHouseOriginalRecovery:GOVERNMENT_HOUSE_BATCHES.map(batch=>({batch,targets:governmentInventory[batch].length,existingChoices:governmentInventory[batch].reduce((n,d)=>n+d.namedCount,0)})),stateOriginalRecovery:stateOriginalInventory.map(b=>({batch:b.id,targets:b.sources.length,candidates:b.candidates,held:b.held,expectedBytes:b.bodyBytes})),maxBytes:PRESEASON_LIMITS.maxBytes,historicalDailyBatchLimit:HISTORICAL_DAILY_BATCH_LIMIT,otherDailyBatchLimit:1,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
   const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!,'utf8')) as Record<string,unknown>;
   const {day,runId}=assertExistingArchiveRun(process.env,event,new Date());
   const stateOriginalBatch=selectStateOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
@@ -92,7 +92,7 @@ async function main(){
   if(governmentBatch){await runGovernmentHouseArchive(governmentBatch,day,runId,assertExactMain);return;}
   const batch=selectApprovedArchiveBatch(process.env.GITHUB_EVENT_NAME,event),targets=inventory[batch];
   if(batch==='policy-closeout-1'&&day<'2026-12-03')throw Error('Policy closeout next-day gate');
-  if(batch===GOVERNMENT_PDF_BATCH&&day<'2026-12-04')throw Error('Government PDF next-day gate');
+  if(batch===GOVERNMENT_PDF_BATCH&&day<'2026-12-06')throw Error('Government PDF next-day gate');
   // Capture untrusted public sources before obtaining owner DB credentials. No
   // body or response text enters public logs. Three-minute acquisition window
   // leaves time to commit inside the five-minute receipt acceptance guard.
@@ -109,8 +109,7 @@ async function main(){
   const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
   try{
     const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
-      const starts=(await client.query<{count:number}>("SELECT count(*)::int AS count FROM evidence_content_blobs WHERE media_type=$1 AND accepted_at>=($2::date::timestamp AT TIME ZONE 'America/Chicago') AND accepted_at<(($2::date+1)::timestamp AT TIME ZONE 'America/Chicago') AND convert_from(body,'UTF8')::jsonb->>'state'='started'",[PRESEASON_EVENT_TYPE,day])).rows[0]?.count;
-      if(starts!==0)throw Error('One preseason archive batch per day');
+      await assertArchiveDailySlot(client,batch,day);
       const inventory=(await client.query<{url:string}>("SELECT DISTINCT convert_from(body,'UTF8')::jsonb->>'sourceUrl' AS url FROM evidence_content_blobs WHERE media_type=$1 LIMIT 1001",[PRESEASON_RECEIPT_TYPE])).rows;
       if(inventory.length>1000)throw Error('Archive receipt inventory exceeds bound');
       const prior=new Set(inventory.map(r=>r.url));

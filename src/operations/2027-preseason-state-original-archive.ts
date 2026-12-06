@@ -1,12 +1,12 @@
 import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import type {PoolClient} from 'pg';
-import {PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,governmentArchiveTerminalEvent,type PreseasonBudget} from './2027-preseason-evidence-archive';
+import {PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,governmentArchiveTerminalEvent,assertArchiveDailySlot,type PreseasonBudget} from './2027-preseason-evidence-archive';
 import {fetchStateDiscoveryBody,type StateDiscoveryTarget} from './2027-preseason-state-vote-discovery';
 import {storeBlob} from './2027-daily-collection';
 
 export const STATE_ORIGINAL_RECEIPT_TYPE='application/vnd.votepredict.2027-preseason-state-original-review+json';
-export const STATE_ORIGINAL_END='2027-02-01'; // exclusive, Chicago; only explicitly selected state batches
+export const STATE_ORIGINAL_END='2027-01-12'; // original exclusive Chicago cutoff restored
 export const STATE_ORIGINAL_BATCHES=Array.from({length:35},(_,i)=>'state-original-'+(i+1));
 const ROSTER_SHA='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
 const digest=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
@@ -52,18 +52,23 @@ export function parseStateOriginalPlan(raw:string,index:readonly StateDiscoveryT
  if(seen.size!==1013||candidates!==3654||held!==160)throw Error('STATE_ORIGINAL_INVENTORY_SCOPE');
  return plan.batches;
 }
-// No marked push for new tranches, only explicit first-attempt workflow dispatch.
+// Exactly one explicitly reviewed selector, through the existing main
+// archive marker or manual dispatch. The outer exact-main/CI gate is unchanged.
 export function selectStateOriginalBatch(eventName:string|undefined,event:Record<string,unknown>):string|null{
- const input=(event.inputs as {archive_batch?:unknown}|undefined)?.archive_batch;
- if(eventName==='workflow_dispatch'&&typeof input==='string'&&input.startsWith('state-original-')){
-  if(!isStateOriginalBatch(input)||(event.inputs as {archive?:unknown}).archive?.toString()!=='true')throw Error('STATE_ORIGINAL_APPROVAL');
-  return input;
- }
- if(eventName==='push'){
+ let input:unknown;
+ if(eventName==='workflow_dispatch'){
+  input=(event.inputs as {archive_batch?:unknown}|undefined)?.archive_batch;
+  if(typeof input==='string'&&input.startsWith('state-original-')&&(event.inputs as {archive?:unknown}).archive?.toString()!=='true')throw Error('STATE_ORIGINAL_APPROVAL');
+ }else if(eventName==='push'){
   const msg=(event.head_commit as {message?:string}|undefined)?.message??'';
-  if(msg.split(/\r?\n/).some(l=>l.startsWith('VOTEPREDICT_PRESEASON_BATCH=state-original-')))throw Error('STATE_ORIGINAL_MANUAL_ONLY');
+  const markers=msg.split(/\r?\n/).filter(l=>l.startsWith('VOTEPREDICT_PRESEASON_BATCH='));
+  if(markers.length>1)throw Error('STATE_ORIGINAL_AMBIGUOUS');
+  input=markers[0]?.slice('VOTEPREDICT_PRESEASON_BATCH='.length);
+  if(typeof input==='string'&&input.startsWith('state-original-')&&!msg.includes('VOTEPREDICT_PRESEASON_ORIGINAL_ARCHIVE_20261126'))throw Error('STATE_ORIGINAL_APPROVAL');
  }
- return null;
+ if(typeof input!=='string'||!input.startsWith('state-original-'))return null;
+ if(!isStateOriginalBatch(input))throw Error('STATE_ORIGINAL_APPROVAL');
+ return input;
 }
 export function verifyStateOriginalCapture(pin:StateOriginalPin,raw:Buffer){
  if(raw.length!==pin.bodyBytes||raw.length<300||raw.length>PRESEASON_LIMITS.maxPageBytes||digest(raw)!==pin.bodySha256||(pin.target.kind==='mi'&&raw.subarray(0,5).toString('ascii')!=='%PDF-'))throw Error('STATE_ORIGINAL_FINGERPRINT');
@@ -87,10 +92,14 @@ export async function archiveStateOriginalBatch(client:Pick<PoolClient,'query'>,
   verifyStateOriginalCapture(c.pin,c.data.raw);
   if(!Number.isFinite(Date.parse(c.data.observedAt))||Math.abs(Date.now()-Date.parse(c.data.observedAt))>300000)throw Error('STATE_ORIGINAL_CLOCK');
  }
- const gate=(await client.query<{day:string;starts:number;first:boolean}>(String.raw`SELECT (now() AT TIME ZONE 'America/Chicago')::date::text AS day,
- (SELECT count(*)::int FROM evidence_content_blobs WHERE media_type=$1 AND accepted_at>=($2::date::timestamp AT TIME ZONE 'America/Chicago') AND accepted_at<(($2::date+1)::timestamp AT TIME ZONE 'America/Chicago') AND convert_from(body,'UTF8')::jsonb->>'state'='started') AS starts,
- EXISTS(SELECT 1 FROM evidence_content_blobs WHERE media_type=$1 AND encode(sha256(body),'hex')=sha256 AND convert_from(body,'UTF8')::jsonb->>'batch'='government-document-1' AND convert_from(body,'UTF8')::jsonb->>'auth'='existing-protected-neon-role-switch' AND convert_from(body,'UTF8')::jsonb->>'state'='completed' AND convert_from(body,'UTF8')::jsonb->'summary'->>'failed'='0' AND convert_from(body,'UTF8')::jsonb->'summary'->>'targets'='18' AND (convert_from(body,'UTF8')::jsonb->'summary'->>'rawBodiesRetained')::int+(convert_from(body,'UTF8')::jsonb->'summary'->>'previouslyArchived')::int=18) AS first`,[PRESEASON_EVENT_TYPE,day])).rows[0];
- if(!gate||gate.day!==day||gate.starts!==0||!gate.first)throw Error('STATE_ORIGINAL_DAILY_OR_FIRST_TRANCHE_GATE');
+ await assertArchiveDailySlot(client,batch.id,day);
+ const first=(await client.query<{ok:boolean}>(String.raw`
+ WITH events AS MATERIALIZED (SELECT sha256,body,convert_from(body,'UTF8')::jsonb v FROM evidence_content_blobs WHERE media_type=$1 AND octet_length(body)<=131072)
+ SELECT EXISTS(SELECT 1 FROM events e WHERE encode(sha256(e.body),'hex')=e.sha256 AND e.v->>'batch'='government-document-1' AND e.v->>'auth'='existing-protected-neon-role-switch' AND e.v->>'state'='completed'
+ AND e.v->'summary'->>'failed'='0' AND e.v->'summary'->>'targets'='18'
+ AND (e.v->'summary'->>'rawBodiesRetained')::int+(e.v->'summary'->>'previouslyArchived')::int=18
+ AND EXISTS(SELECT 1 FROM events s WHERE s.v->>'state'='started' AND s.v->>'runId'=e.v->>'runId' AND s.v->>'batch'=e.v->>'batch' AND s.v->>'day'=e.v->>'day' AND s.v->>'auth'='existing-protected-neon-role-switch' AND encode(sha256(s.body),'hex')=s.sha256)) AS ok`,[PRESEASON_EVENT_TYPE])).rows[0]?.ok;
+ if(first!==true)throw Error('STATE_ORIGINAL_FIRST_TRANCHE_GATE');
  // Query only this finite batch, not the whole growing history. A previous
  // receipt counts only if its exact original and linked terminal event match.
  const previous=(await client.query<{source_url:string;value:unknown;ok:boolean;original_ok:boolean;terminal_ok:boolean}>(String.raw`
