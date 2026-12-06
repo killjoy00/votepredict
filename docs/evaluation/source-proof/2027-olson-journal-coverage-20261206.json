@@ -39,7 +39,14 @@
     "otherNamedCandidatesPendingQuestionReview": 1238,
     "noNamedChoiceMarkers": 3,
     "unresolvedFloorMarkers": 72,
-    "explicitCommitteeDecisionsTextReviewedPendingExactByteCrossmatch": 3
+    "explicitCommitteeDecisionsTextReviewedPendingExactByteCrossmatch": 3,
+    "publisherTextNewFloorChoicesPendingByteReplay": 28,
+    "priorRollHoldsWithPublisherTextReview": 26,
+    "priorRollHoldsWithoutPublisherTextReview": 46,
+    "newOpeningDayMarkersPendingExactReplay": 2,
+    "observedFloorMarkerLowerBound": 1532,
+    "openJournalLevelHoldsWithPublisherTextAccess": 1,
+    "openJournalLevelHoldsWithoutPublisherTextAccess": 10
   },
   "rules": [
     "Floor event keys include date and roll, not bill alone; committee keys distinguish committee and decision type.",
@@ -48,7 +55,8 @@
     "11 source-level holds are parser failures, not proven missing official records. 72 marker holds include 52 page-header and 20 name/duplicate exceptions.",
     "No zero-roll journal has been declared committee-complete. Original retention is evidenced by the archive operator checkpoint, not a new production read.",
     "Publisher text retrieval sometimes failed, especially page images; the 216 reviewed rows retain original pinned list/tally digest evidence and distinguish publisher-image review from text/history review.",
-    "All 1239 later named candidates remain outside the pinned profile manifest. One supplemental gambling concurrence has semantic review but is not retained. Other rows require question/outcome review and archive checks."
+    "All 1239 later named candidates remain outside the pinned profile manifest. One supplemental gambling concurrence has semantic review but is not retained. Other rows require question/outcome review and archive checks.",
+    "Publisher-text exception findings are stored separately from the checksum-backed pinned manifest. All 72 roll holds and 11 source parser holds remain exact-byte verification obligations; 26 roll holds now have explicit provisional source-text question, named choice and tally. Two new opening-day decisions are outside the original marker denominator."
   ],
   "committeeDecisions": [
     {
@@ -174,7 +182,18 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "text_accessible_named_rolls_reviewed_exact_replay_pending",
+        "rolls": [
+          1,
+          2
+        ],
+        "file": "docs/evaluation/source-proof/2027-olson-exception-text-reviews-20261206.json",
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2011,
@@ -488,7 +507,18 @@
           "reason": "ROLL_PAGE_HEADER"
         }
       ],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "text_accessible_named_rolls_reviewed_exact_replay_pending",
+        "rolls": [
+          8,
+          9
+        ],
+        "file": "docs/evaluation/source-proof/2027-olson-exception-text-reviews-20261206.json",
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2011,
@@ -973,7 +1003,15 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2011,
@@ -1318,7 +1356,40 @@
           "reason": "ROLL_PAGE_HEADER"
         }
       ],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "text_accessible_named_rolls_reviewed_exact_replay_pending",
+        "rolls": [
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129
+        ],
+        "file": "docs/evaluation/source-proof/2027-olson-exception-text-reviews-20261206.json",
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2011,
@@ -1503,7 +1574,15 @@
           "reason": "ROLL_PAGE_HEADER"
         }
       ],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2011,
@@ -1745,7 +1824,15 @@
           "reason": "ROLL_NAME_OR_DUPLICATE"
         }
       ],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2011,
@@ -1997,7 +2084,15 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2011,
@@ -3187,7 +3282,15 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2011,
@@ -3208,7 +3311,15 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2012,
@@ -3229,7 +3340,15 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2012,
@@ -4242,7 +4361,15 @@
           "reason": "ROLL_NAME_OR_DUPLICATE"
         }
       ],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2012,
@@ -4854,7 +4981,15 @@
           "reason": "ROLL_NAME_OR_DUPLICATE"
         }
       ],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2012,
@@ -5237,7 +5372,15 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2012,
@@ -5384,7 +5527,15 @@
           "reason": "ROLL_PAGE_HEADER"
         }
       ],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2012,
@@ -5405,7 +5556,15 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2012,
@@ -5426,7 +5585,15 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2012,
@@ -5514,7 +5681,15 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     },
     {
       "year": 2012,
@@ -6099,7 +6274,29 @@
       "unreviewedNamedRolls": [],
       "noNamedChoiceRolls": [],
       "unresolvedFloorMarkers": [],
-      "committeeReviewStatus": "not_exhaustively_scanned"
+      "committeeReviewStatus": "not_exhaustively_scanned",
+      "publisherTextReview": {
+        "asOf": "2026-12-06",
+        "status": "browser_access_failed_not_proven_missing",
+        "rolls": [],
+        "file": null,
+        "rawBytesVerified": false,
+        "screenImagesVerified": false
+      }
     }
-  ]
+  ],
+  "exceptionTextReview": {
+    "path": "docs/evaluation/source-proof/2027-olson-exception-text-reviews-20261206.json",
+    "blobSha": "968602646c25381c4209d2993d89569936c85413",
+    "summary": {
+      "newTextReviewedFloorChoices": 28,
+      "priorRollHoldsWithTextReview": 26,
+      "openingJournalNewFloorChoices": 2,
+      "exactByteValidatedNewChoices": 0,
+      "retainedNewOriginals": 0,
+      "unresolvedExactByteRollHolds": 72,
+      "rollHoldsWithoutTextReview": 46,
+      "journalLevelParserHolds": 11
+    }
+  }
 }
