@@ -1043,3 +1043,14 @@ test("December 5 owner manifest and retained finance original readiness",()=>{
  assert.equal(raw.crossAgentReviewedCoverage.latestOwnerManifestReuse.currentReviewedNamedChoices,5);
  const q=raw.financeContextReview.dec5ScheduleReadiness;assert.equal(q.roster,201);assert.equal(q.sharedOriginalBlobMatches,201);assert.equal(q.validPdfShaSizeSignature,201);assert.equal(q.legacyScheduleMatches,0);assert.equal(q.legacyV2RawMatches,0);assert.equal(raw.financeContextReview.positionInferenceAllowed,false);
 });
+
+
+test("December 5 official finance registry reuse remains distinct from transaction proof and full source routing readback",()=>{
+ const raw=JSON.parse(readFileSync("docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json","utf8"));
+ const r=raw.financeContextReview.dec5OrganizationRegistryReuse;
+ assert.equal(r.verifiedRegistrations,2);assert.deepEqual(r.remainingRegistrations,["30315","30555","30563","30750"]);
+ assert.equal(r.organizationMemberPairs,56);assert.equal(r.distinctStoredTransactionLeads,99);assert.equal(r.verifiedTransactions,0);assert.equal(r.positionInferenceAllowed,false);
+ for(const x of r.verified){assert.equal(x.originalHtmlHashVerified,true);assert.match(x.bodySha256,/^[a-f0-9]{64}$/);assert.equal(x.verifiedTransactions,0);assert.equal(x.affiliationOrPolicyInferenceAllowed,false);assert.equal(x.servingEligible,false);assert.equal(x.modelWeight,0);const links=raw.members.flatMap((m:any)=>m.financeContextReview.organizationLeads.filter((l:any)=>l.contributor_reg===x.registration));assert.equal(links.length,x.memberLeadPairs);assert.equal(links.reduce((n:number,l:any)=>n+l.distinct_rows,0),x.unverifiedTransactionLeads);}
+ const ids=new Set(r.verified.map((v:any)=>v.registration));assert.equal(raw.members.filter((m:any)=>m.financeContextReview.organizationLeads.some((l:any)=>ids.has(l.contributor_reg))).length,r.distinctMembersWithAssociatedUnverifiedLeads);
+ const q=raw.retentionFollowupInventory.dec5IndependentReadback;assert.equal(q.total,231);assert.equal(q.verifiedReceiptBody,3);assert.equal(q.unretainedOrNotProven,228);assert.equal(q.groups.reduce((n:number,g:any)=>n+g.groups,0),231);assert.equal(q.groups.reduce((n:number,g:any)=>n+g.verifiedReceiptBody,0),3);assert.equal(q.groups.find((g:any)=>g.disposition==="existing_first_queue").verifiedReceiptBody,0);
+});

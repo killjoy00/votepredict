@@ -72537,6 +72537,65 @@
       "legacyBodyCaptureMatches": 0,
       "legacyExactTransactionLinksForSixRegistryIds": 0,
       "qualification": "Independent default-primary REPEATABLE READ READ ONLY check by exact pinned roster report SHA. Existing legacy schedule tables have no matching report SHA; shared originals are intact. Zero exact links in bounded registration-field screen is not proof of absence of transactions. Reuse shared originals for separate itemized extraction; do not download or infer stance."
+    },
+    "dec5OrganizationRegistryReuse": {
+      "date": "2026-12-05",
+      "scope": "Read-only reuse of existing official CFB HTML observations, exact published name-registration pair and retained raw byte hash. The notice index confirms registered listing, not a donation to any legislator, ownership, affiliation, or position.",
+      "verified": [
+        {
+          "registration": "40550",
+          "name": "Shakopee Mdewakanton Sioux",
+          "observationId": "3cdbc271-d0c5-4bf2-94c2-81269fe34dbd",
+          "bodySha256": "81741388620445d15bd450b987ae8b429c4855de449cbe96842aa2af1bf961b3",
+          "observedAt": "2026-10-19T20:02:50.587Z",
+          "bodyBytes": 70806,
+          "matchingRetainedCaptures": 2,
+          "sourceUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/large-contribution-notices/",
+          "sourceTable": "cfb_issue_finance_source_observations",
+          "sourceRole": "cfb_registry_index",
+          "exactPublisherLocator": "<dt>Shakopee Mdewakanton Sioux - 40550</dt>",
+          "originalHtmlHashVerified": true,
+          "memberLeadPairs": 52,
+          "unverifiedTransactionLeads": 94,
+          "verifiedTransactions": 0,
+          "affiliationOrPolicyInferenceAllowed": false,
+          "servingEligible": false,
+          "modelWeight": 0
+        },
+        {
+          "registration": "40889",
+          "name": "Leech Lake PAC",
+          "observationId": "9ab47fdc-2ef0-45cd-b634-b8a2e062207e",
+          "bodySha256": "33ac964ee4eba0321f74865c7b4a7c8aca338088fd7c923ca2a4037528de5fb0",
+          "observedAt": "2026-12-01T04:57:39.480Z",
+          "bodyBytes": 91855,
+          "matchingRetainedCaptures": 6,
+          "sourceUrl": "https://register.cfb.mn.gov/reports-and-data/viewers/campaign-finance/large-contribution-notices/",
+          "sourceTable": "cfb_issue_finance_source_observations",
+          "sourceRole": "cfb_registry_index",
+          "exactPublisherLocator": "<dt>Leech Lake PAC - 40889</dt>",
+          "originalHtmlHashVerified": true,
+          "memberLeadPairs": 4,
+          "unverifiedTransactionLeads": 5,
+          "verifiedTransactions": 0,
+          "affiliationOrPolicyInferenceAllowed": false,
+          "servingEligible": false,
+          "modelWeight": 0
+        }
+      ],
+      "verifiedRegistrations": 2,
+      "remainingRegistrations": [
+        "30315",
+        "30555",
+        "30563",
+        "30750"
+      ],
+      "distinctMembersWithAssociatedUnverifiedLeads": 53,
+      "organizationMemberPairs": 56,
+      "distinctStoredTransactionLeads": 99,
+      "verifiedTransactions": 0,
+      "positionInferenceAllowed": false,
+      "modelWeight": 0
     }
   },
   "amendmentMotionReviews": {
@@ -78489,7 +78548,52 @@
         },
         "disposition": "cross_agent_hold_reuse"
       }
-    ]
+    ],
+    "dec5IndependentReadback": {
+      "date": "2026-12-05",
+      "scope": "Primary repeatable-read read-only exact enumerated URL lookup against source_documents and shared preseason source-review and historical-vote-document receipts; verify retained body SHA-256 and byte count. No alias guesses or new downloads. Bounded to enumerated groups.",
+      "groups": [
+        {
+          "disposition": "admitted_original_reuse",
+          "groups": 3,
+          "verifiedReceiptBody": 3,
+          "metadataGroups": 0,
+          "exactMetadataBlob": 0
+        },
+        {
+          "disposition": "cross_agent_hold_reuse",
+          "groups": 10,
+          "verifiedReceiptBody": 0,
+          "metadataGroups": 3,
+          "exactMetadataBlob": 0
+        },
+        {
+          "disposition": "existing_first_queue",
+          "groups": 29,
+          "verifiedReceiptBody": 0,
+          "metadataGroups": 6,
+          "exactMetadataBlob": 0
+        },
+        {
+          "disposition": "future_retention_review_required",
+          "groups": 188,
+          "verifiedReceiptBody": 0,
+          "metadataGroups": 16,
+          "exactMetadataBlob": 0
+        },
+        {
+          "disposition": "source_limit_hold",
+          "groups": 1,
+          "verifiedReceiptBody": 0,
+          "metadataGroups": 1,
+          "exactMetadataBlob": 0
+        }
+      ],
+      "total": 231,
+      "verifiedReceiptBody": 3,
+      "unretainedOrNotProven": 228,
+      "qualification": "Existing three admitted source groups only. No new archive receipts; 29-source queue remains unretained, no release inferred."
+    }
   },
   "crossAgentReviewedCoverage": {
     "date": "2026-12-04",
