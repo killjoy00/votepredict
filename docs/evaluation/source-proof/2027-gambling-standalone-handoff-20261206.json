@@ -213,19 +213,19 @@
     "lottery": {
       "incoming": {
         "n": 51,
-        "proposal_specific_evidence": 1,
+        "proposal_specific_evidence": 2,
         "package_context_only": 0,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 50,
+        "reviewed_unknown_in_bounded_screen": 49,
         "withSportsSharedReference": 0,
         "withUnresolvedLead": 1
       },
       "returning": {
         "n": 150,
-        "proposal_specific_evidence": 3,
+        "proposal_specific_evidence": 79,
         "package_context_only": 0,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 147,
+        "reviewed_unknown_in_bounded_screen": 71,
         "withSportsSharedReference": 0,
         "withUnresolvedLead": 0
       }
@@ -727,6 +727,30 @@
           "locator": "Printed pp.7309 and 7318"
         }
       ]
+    },
+    {
+      "id": "SF151-original-retention-and-identity-scope",
+      "family": "lottery",
+      "disposition": "publisher_review_complete_original_receipt_pending",
+      "details": "Two standalone named votes fully enumerated, 66 Senate and 131 House. Projected member joins restricted to exact full-name 2021 roster matches; unassigned printed names remain unassigned. House journal page image unavailable; official House electronic roll and indexed official journal text matched. No new original bytes retained. Munson's House row should reuse #1697 historical source intake, not duplicate it. McDonald expressly excused; no choice inferred.",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2021-2022/20210421044.pdf",
+          "locator": "pp.3035–3036"
+        },
+        {
+          "url": "https://www.house.mn.gov/votes/Details?BillNumber=SF0151&SessionKey=257",
+          "locator": "April 29 2021 passage"
+        },
+        {
+          "url": "https://house.leg.state.mn.us/cco/journals/2021-22/J0429049.pdf",
+          "locator": "p.6895"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2021/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "pp. IX–XVII"
+        }
+      ]
     }
   ],
   "rows": [
@@ -876,8 +900,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -1028,8 +1059,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -1212,8 +1250,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -1328,8 +1373,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -2285,8 +2337,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -2452,8 +2511,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -2883,8 +2949,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -2990,8 +3063,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -3198,8 +3278,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -3619,8 +3706,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -3726,8 +3820,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -3824,8 +3925,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -3917,8 +4025,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -4012,8 +4127,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -4410,8 +4532,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -4718,8 +4847,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -4833,8 +4969,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -5134,8 +5277,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -5270,8 +5420,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -5413,8 +5570,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -5633,8 +5797,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -6189,8 +6360,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -6337,8 +6515,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -6466,8 +6651,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -6571,8 +6763,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -6659,8 +6858,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -6747,8 +6953,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -7089,8 +7302,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -7322,6 +7542,11 @@
               "type": "sponsorship",
               "ref": "A62",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown"
@@ -7517,8 +7742,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -7653,8 +7885,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -7999,8 +8238,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -8196,8 +8442,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -8520,8 +8773,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -8713,8 +8973,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -8842,8 +9109,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -8969,8 +9243,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -9395,8 +9676,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -9608,8 +9896,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -9723,8 +10018,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -10222,8 +10524,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -10454,8 +10763,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -10743,8 +11059,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -10968,8 +11291,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -11324,8 +11654,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -11627,8 +11964,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -11729,8 +12073,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -11823,6 +12174,11 @@
               "type": "sponsorship",
               "ref": "A62",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown"
@@ -12027,8 +12383,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -12108,8 +12471,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -12310,8 +12680,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -12405,8 +12782,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -12746,8 +13130,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -12932,8 +13323,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -13074,6 +13472,11 @@
               "type": "representative_statement",
               "ref": "statement:0",
               "choice": "supportive"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown"
@@ -13311,8 +13714,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -13473,8 +13883,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -13788,8 +14205,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -13969,8 +14393,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -14347,8 +14778,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -14514,8 +14952,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -14602,8 +15047,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -14726,8 +15178,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -15023,8 +15482,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -15201,8 +15667,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -15475,8 +15948,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -15615,8 +16095,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -15731,8 +16218,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -15819,8 +16313,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -15907,8 +16408,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -16127,8 +16635,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -16297,8 +16812,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -16437,8 +16959,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -16594,8 +17123,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -16794,8 +17330,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -17084,8 +17627,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -17189,8 +17739,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -17511,8 +18068,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -17777,8 +18341,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -17884,8 +18455,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2021-SF151-senate-passage",
+              "choice": "yea"
+            }
+          ]
         }
       }
     }
@@ -17912,9 +18490,21 @@
       "unprintedCommitteeChoiceNotInferred": true,
       "sourcePreflightCompleted": false,
       "fullCIExecuted": false
+    },
+    "thirdPass": {
+      "rawSenateChoices": 66,
+      "rawHouseChoices": 131,
+      "projectedSenateChoices": 25,
+      "projectedHouseChoices": 55,
+      "projectedIncomingChoices": 1,
+      "distinctProjectedMembers": 80,
+      "fullRosterCoverageRecomputed": true,
+      "sourceAliasReceiptPreflightCompleted": false,
+      "existingRoutingMatches": [],
+      "fullCIExecuted": false
     }
   },
-  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation.",
+  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification.",
   "newQuestionEvidence": [
     {
       "id": "standalone-2026-SF4515-passage",
@@ -18835,6 +19425,1359 @@
       "productionAdmissionVerified": false,
       "servingEligible": false,
       "modelWeight": 0
+    },
+    {
+      "session": "2021-2022",
+      "bill": "SF151",
+      "version": "First engrossment following April 21 Senate delete-everything amendment; House passed same Senate file without amendment per official history",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "passed",
+      "scope": "Exact SF151 lottery prize winner privacy and second-chance drawing definition: names private for lottery or second-chance cash prizes above $10,000, with written consent exception. No inference about lottery expansion, tribal casinos, sports wagering, or addiction treatment.",
+      "topics": [
+        "lottery"
+      ],
+      "sourceReview": "Official roll text and dated version reviewed; exact original retention/hash, receipt alias preflight and admission not certified. Historical full name and chamber/district matched against official 2021 roster and pinned LRL identity; no surname-only join.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "id": "standalone-2021-SF151-senate-passage",
+      "chamber": "senate",
+      "date": "2021-04-21",
+      "exactQuestion": "The question was taken on the passage of the bill, as amended.",
+      "tally": {
+        "yea": 66,
+        "nay": 0
+      },
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2021-2022/20210421044.pdf",
+          "locator": "Printed pp.3035–3036 (PDF pp.9–10), substitute text, named final roll and Rule 40 attribution; page images reviewed"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/151/?body=Senate",
+          "locator": "April 21 2021 amended third reading, p.3035"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/151/versions/1/",
+          "locator": "Sections 1–2; second chance drawing definition and prize-winner data"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2021/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "2021 Senate members, printed pp. IX–XII (IX–XI page images reviewed)"
+        }
+      ],
+      "namedYeaList": [
+        "Abeler",
+        "Anderson",
+        "Bakk",
+        "Benson",
+        "Bigham",
+        "Carlson",
+        "Chamberlain",
+        "Champion",
+        "Clausen",
+        "Coleman",
+        "Cwodzinski",
+        "Dahms",
+        "Dibble",
+        "Dornink",
+        "Draheim",
+        "Duckworth",
+        "Dziedzic",
+        "Eaton",
+        "Eichorn",
+        "Eken",
+        "Fateh",
+        "Franzen",
+        "Frentz",
+        "Gazelka",
+        "Goggin",
+        "Hawj",
+        "Hoffman",
+        "Housley",
+        "Howe",
+        "Ingebrigtsen",
+        "Isaacson",
+        "Jasinski",
+        "Johnson",
+        "Johnson Stewart",
+        "Kent",
+        "Kiffmeyer",
+        "Klein",
+        "Koran",
+        "Kunesh",
+        "Lang",
+        "Latz",
+        "Limmer",
+        "Marty",
+        "Mathews",
+        "McEwen",
+        "Miller",
+        "Murphy",
+        "Nelson",
+        "Newton",
+        "Osmek",
+        "Pappas",
+        "Port",
+        "Pratt",
+        "Putnam",
+        "Rarick",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Senjem",
+        "Tomassoni",
+        "Torres Ray",
+        "Utke",
+        "Weber",
+        "Westrom",
+        "Wiger",
+        "Wiklund"
+      ],
+      "rule40CastBy": {
+        "Anderson": "Jasinski",
+        "Coleman": "Jasinski",
+        "Duckworth": "Jasinski",
+        "Eichorn": "Jasinski",
+        "Housley": "Jasinski",
+        "Ingebrigtsen": "Jasinski",
+        "Lang": "Jasinski",
+        "Rosen": "Jasinski",
+        "Senjem": "Jasinski",
+        "Westrom": "Jasinski",
+        "Bigham": "Frentz",
+        "Carlson": "Frentz",
+        "Champion": "Frentz",
+        "Clausen": "Frentz",
+        "Dibble": "Frentz",
+        "Eaton": "Frentz",
+        "Eken": "Frentz",
+        "Fateh": "Frentz",
+        "Hawj": "Frentz",
+        "Isaacson": "Frentz",
+        "Johnson Stewart": "Frentz",
+        "Latz": "Frentz",
+        "Marty": "Frentz",
+        "McEwen": "Frentz",
+        "Newton": "Frentz",
+        "Port": "Frentz",
+        "Putnam": "Frentz",
+        "Rest": "Frentz",
+        "Torres Ray": "Frentz",
+        "Wiklund": "Frentz"
+      },
+      "choices": [
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15485",
+          "printedName": "Johnson",
+          "seatAtAction": "senate:1",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15537",
+          "name": "Jennifer A McEwen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15537",
+          "printedName": "McEwen",
+          "seatAtAction": "senate:7",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15445",
+          "printedName": "Rarick",
+          "seatAtAction": "senate:11",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "senate:12",
+          "choice": "yea",
+          "castBy": "Jasinski",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15564",
+          "name": "Aric Putnam",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15564",
+          "printedName": "Putnam",
+          "seatAtAction": "senate:14",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15489",
+          "printedName": "Lang",
+          "seatAtAction": "senate:17",
+          "choice": "yea",
+          "castBy": "Jasinski",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15481",
+          "printedName": "Frentz",
+          "seatAtAction": "senate:19",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15483",
+          "printedName": "Jasinski",
+          "seatAtAction": "senate:24",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15560",
+          "name": "Gene Dornink",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15560",
+          "printedName": "Dornink",
+          "seatAtAction": "senate:27",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15491",
+          "name": "Andrew Mathews",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15491",
+          "printedName": "Mathews",
+          "seatAtAction": "senate:15",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15487",
+          "printedName": "Koran",
+          "seatAtAction": "senate:32",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "yea",
+          "castBy": "Jasinski",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15466",
+          "name": "Mary K. Kunesh",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15466",
+          "printedName": "Kunesh",
+          "seatAtAction": "senate:41",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:66",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15555",
+          "name": "Ann M. Johnson Stewart",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15555",
+          "printedName": "Johnson Stewart",
+          "seatAtAction": "senate:44",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15556",
+          "name": "Julia E. Coleman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15556",
+          "printedName": "Coleman",
+          "seatAtAction": "senate:47",
+          "choice": "yea",
+          "castBy": "Jasinski",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15557",
+          "name": "Lindsey Port",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15557",
+          "printedName": "Port",
+          "seatAtAction": "senate:56",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15558",
+          "name": "Zach Duckworth",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15558",
+          "printedName": "Duckworth",
+          "seatAtAction": "senate:58",
+          "choice": "yea",
+          "castBy": "Jasinski",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "printedName": "Champion",
+          "seatAtAction": "senate:59",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15559",
+          "name": "Omar Fateh",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15559",
+          "printedName": "Fateh",
+          "seatAtAction": "senate:62",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15284",
+          "printedName": "Murphy",
+          "seatAtAction": "senate:64",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "yea",
+          "castBy": "Frentz",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Abeler",
+        "Anderson",
+        "Bakk",
+        "Benson",
+        "Bigham",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Cwodzinski",
+        "Dahms",
+        "Draheim",
+        "Dziedzic",
+        "Eaton",
+        "Eichorn",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goggin",
+        "Howe",
+        "Ingebrigtsen",
+        "Isaacson",
+        "Kent",
+        "Kiffmeyer",
+        "Klein",
+        "Limmer",
+        "Miller",
+        "Nelson",
+        "Newton",
+        "Osmek",
+        "Pappas",
+        "Pratt",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Senjem",
+        "Tomassoni",
+        "Torres Ray",
+        "Utke",
+        "Weber",
+        "Wiger",
+        "Wiklund"
+      ]
+    },
+    {
+      "session": "2021-2022",
+      "bill": "SF151",
+      "version": "First engrossment following April 21 Senate delete-everything amendment; House passed same Senate file without amendment per official history",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "passed",
+      "scope": "Exact SF151 lottery prize winner privacy and second-chance drawing definition: names private for lottery or second-chance cash prizes above $10,000, with written consent exception. No inference about lottery expansion, tribal casinos, sports wagering, or addiction treatment.",
+      "topics": [
+        "lottery"
+      ],
+      "sourceReview": "Official roll text and dated version reviewed; exact original retention/hash, receipt alias preflight and admission not certified. Historical full name and chamber/district matched against official 2021 roster and pinned LRL identity; no surname-only join.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0,
+      "id": "standalone-2021-SF151-house-passage",
+      "chamber": "house",
+      "date": "2021-04-29",
+      "exactQuestion": "The question was taken on the passage of the bill and the roll was called.",
+      "tally": {
+        "yea": 131,
+        "nay": 0
+      },
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/votes/Details?BillNumber=SF0151&SessionKey=257",
+          "locator": "SF0151, 04/29/2021, Passage, journal p.6895; all 131 named yeas"
+        },
+        {
+          "url": "https://house.leg.state.mn.us/cco/journals/2021-22/J0429049.pdf",
+          "locator": "Printed p.6895 (PDF p.45), final named roll; publisher indexed text matched electronic roll; page image request failed"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/151/?body=Senate",
+          "locator": "April 29 2021 third reading, p.6895"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/151/versions/1/",
+          "locator": "Sections 1–2; second chance drawing definition and prize-winner data"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2021/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "2021 House members, printed pp. XIII–XVII; page images reviewed"
+        }
+      ],
+      "namedYeaList": [
+        "Acomb",
+        "Agbaje",
+        "Akland",
+        "Albright",
+        "Anderson",
+        "Backer",
+        "Bahner",
+        "Bahr",
+        "Baker",
+        "Becker-Finn",
+        "Bennett",
+        "Berg",
+        "Bernardy",
+        "Bierman",
+        "Bliss",
+        "Boe",
+        "Boldon",
+        "Burkel",
+        "Carlson",
+        "Christensen",
+        "Daniels",
+        "Daudt",
+        "Davids",
+        "Davnie",
+        "Demuth",
+        "Dettmer",
+        "Drazkowski",
+        "Ecklund",
+        "Edelson",
+        "Elkins",
+        "Erickson",
+        "Feist",
+        "Fischer",
+        "Franke",
+        "Franson",
+        "Frazier",
+        "Frederick",
+        "Freiberg",
+        "Garofalo",
+        "Gomez",
+        "Green",
+        "Greenman",
+        "Grossell",
+        "Gruenhagen",
+        "Haley",
+        "Hamilton",
+        "Hansen, R.",
+        "Hanson, J.",
+        "Hausman",
+        "Heinrich",
+        "Heintzeman",
+        "Her",
+        "Hollins",
+        "Hornstein",
+        "Hortman",
+        "Howard",
+        "Huot",
+        "Igo",
+        "Johnson",
+        "Jordan",
+        "Jurgens",
+        "Keeler",
+        "Kiel",
+        "Klevorn",
+        "Koegel",
+        "Kotyza-Witthuhn",
+        "Koznick",
+        "Kresha",
+        "Lee",
+        "Liebling",
+        "Lillie",
+        "Lippert",
+        "Lislegard",
+        "Long",
+        "Lucero",
+        "Lueck",
+        "Mariani",
+        "Marquart",
+        "Masin",
+        "Mekeland",
+        "Miller",
+        "Moller",
+        "Moran",
+        "Morrison",
+        "Mortensen",
+        "Mueller",
+        "Munson",
+        "Murphy",
+        "Nash",
+        "Nelson, M.",
+        "Nelson, N.",
+        "Neu Brindley",
+        "Noor",
+        "Novotny",
+        "O'Driscoll",
+        "Olson, B.",
+        "Olson, L.",
+        "O'Neill",
+        "Pelowski",
+        "Petersburg",
+        "Pfarr",
+        "Pierson",
+        "Pinto",
+        "Poston",
+        "Pryor",
+        "Quam",
+        "Raleigh",
+        "Rasmusson",
+        "Reyer",
+        "Richardson",
+        "Robbins",
+        "Sandell",
+        "Sandstede",
+        "Schomacker",
+        "Schultz",
+        "Scott",
+        "Stephenson",
+        "Sundin",
+        "Swedzinski",
+        "Theis",
+        "Thompson",
+        "Torkelson",
+        "Urdahl",
+        "Vang",
+        "Wazlawik",
+        "West",
+        "Winkler",
+        "Wolgamott",
+        "Xiong, J.",
+        "Xiong, T.",
+        "Youakim"
+      ],
+      "choices": [
+        {
+          "lrlId": "15538",
+          "name": "John Burkel",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15538",
+          "printedName": "Burkel",
+          "seatAtAction": "house:1A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15458",
+          "name": "Matt Bliss",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15458",
+          "printedName": "Bliss",
+          "seatAtAction": "house:5A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15395",
+          "printedName": "Green",
+          "seatAtAction": "house:2B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15435",
+          "name": "Joshua Heintzeman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15435",
+          "printedName": "Heintzeman",
+          "seatAtAction": "house:10A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15540",
+          "name": "Spencer Igo",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15540",
+          "printedName": "Igo",
+          "seatAtAction": "house:5B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15428",
+          "name": "Jeff Backer",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15428",
+          "printedName": "Backer",
+          "seatAtAction": "house:12A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15541",
+          "name": "Jordan Rasmusson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15541",
+          "printedName": "Rasmusson",
+          "seatAtAction": "house:8A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15534",
+          "name": "Nathan Nelson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15534",
+          "printedName": "Nelson, N.",
+          "seatAtAction": "house:11B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15301",
+          "name": "Paul H. Anderson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301",
+          "printedName": "Anderson",
+          "seatAtAction": "house:12B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347",
+          "printedName": "Franson",
+          "seatAtAction": "house:8B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15429",
+          "name": "Dave Baker",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15429",
+          "printedName": "Baker",
+          "seatAtAction": "house:17B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn H. Gruenhagen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15350",
+          "printedName": "Gruenhagen",
+          "seatAtAction": "house:18B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15542",
+          "name": "Luke Frederick",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15542",
+          "printedName": "Frederick",
+          "seatAtAction": "house:19B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15544",
+          "name": "Bjorn Olson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15544",
+          "printedName": "Olson, B.",
+          "seatAtAction": "house:23A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15496",
+          "name": "Jeremy Munson",
+          "cohort": "incoming",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
+          "printedName": "Munson",
+          "seatAtAction": "house:23B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15561",
+          "name": "Patricia K. Mueller",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15561",
+          "printedName": "Mueller",
+          "seatAtAction": "house:27B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15366",
+          "name": "Duane Quam II",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15366",
+          "printedName": "Quam",
+          "seatAtAction": "house:25A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "12268",
+          "name": "Tina Liebling",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12268",
+          "printedName": "Liebling",
+          "seatAtAction": "house:26A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15545",
+          "name": "Liz Boldon",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15545",
+          "printedName": "Boldon",
+          "seatAtAction": "house:25B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "10123",
+          "name": "Gregory M. Davids",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "printedName": "Davids",
+          "seatAtAction": "house:28B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15500",
+          "name": "Shane Mekeland",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15500",
+          "printedName": "Mekeland",
+          "seatAtAction": "house:15B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15409",
+          "name": "Marion Rarick",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15409",
+          "printedName": "O'Neill",
+          "seatAtAction": "house:29B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15438",
+          "name": "Eric Lucero",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15438",
+          "printedName": "Lucero",
+          "seatAtAction": "house:30B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15314",
+          "name": "Peggy Scott",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15314",
+          "printedName": "Scott",
+          "seatAtAction": "house:35B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15455",
+          "name": "Calvin K. Bahr",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15455",
+          "printedName": "Bahr",
+          "seatAtAction": "house:31B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15476",
+          "name": "Nolan West",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15476",
+          "printedName": "West",
+          "seatAtAction": "house:37B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15507",
+          "name": "Zack Stephenson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15507",
+          "printedName": "Stephenson",
+          "seatAtAction": "house:36A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15505",
+          "name": "Kristin Bahner",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15505",
+          "printedName": "Bahner",
+          "seatAtAction": "house:34B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15510",
+          "name": "Samantha Vang",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15510",
+          "printedName": "Vang",
+          "seatAtAction": "house:40B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15512",
+          "name": "Ginny Klevorn",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15512",
+          "printedName": "Klevorn",
+          "seatAtAction": "house:44A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15398",
+          "name": "Mike Freiberg",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15398",
+          "printedName": "Freiberg",
+          "seatAtAction": "house:45B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15396",
+          "name": "Peter Fischer",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15396",
+          "printedName": "Fischer",
+          "seatAtAction": "house:43A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "12269",
+          "name": "Leon M. Lillie",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269",
+          "printedName": "Lillie",
+          "seatAtAction": "house:43B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15513",
+          "name": "Patty Acomb",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15513",
+          "printedName": "Acomb",
+          "seatAtAction": "house:44B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15450",
+          "name": "Cheryl Youakim",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15450",
+          "printedName": "Youakim",
+          "seatAtAction": "house:46B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15441",
+          "name": "Jim Nash",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15441",
+          "printedName": "Nash",
+          "seatAtAction": "house:47A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15515",
+          "name": "Carlie Kotyza-Witthuhn",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15515",
+          "printedName": "Kotyza-Witthuhn",
+          "seatAtAction": "house:48B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15517",
+          "name": "Steve Elkins",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15517",
+          "printedName": "Elkins",
+          "seatAtAction": "house:49B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15518",
+          "name": "Michael Howard",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15518",
+          "printedName": "Howard",
+          "seatAtAction": "house:50A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15549",
+          "name": "Liz Reyer",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15549",
+          "printedName": "Reyer",
+          "seatAtAction": "house:51B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "12282",
+          "name": "Rick Hansen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12282",
+          "printedName": "Hansen, R.",
+          "seatAtAction": "house:52A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15563",
+          "name": "Jessica Hanson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15563",
+          "printedName": "Hanson, J.",
+          "seatAtAction": "house:56A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15526",
+          "name": "Robert Bierman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15526",
+          "printedName": "Bierman",
+          "seatAtAction": "house:57A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15527",
+          "name": "John Huot",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15527",
+          "printedName": "Huot",
+          "seatAtAction": "house:57B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15436",
+          "name": "Jon Koznick",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15436",
+          "printedName": "Koznick",
+          "seatAtAction": "house:58A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15468",
+          "name": "Fue Lee",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15468",
+          "printedName": "Lee",
+          "seatAtAction": "house:59A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15551",
+          "name": "Esther Agbaje",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15551",
+          "printedName": "Agbaje",
+          "seatAtAction": "house:59B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15535",
+          "name": "Sydney Jordan",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15535",
+          "printedName": "Jordan",
+          "seatAtAction": "house:60A",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15528",
+          "name": "Mohamud Noor",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15528",
+          "printedName": "Noor",
+          "seatAtAction": "house:60B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15529",
+          "name": "Jamie Long",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15529",
+          "printedName": "Long",
+          "seatAtAction": "house:61B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15531",
+          "name": "Aisha Gomez",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15531",
+          "printedName": "Gomez",
+          "seatAtAction": "house:62B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15552",
+          "name": "Emma Greenman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15552",
+          "printedName": "Greenman",
+          "seatAtAction": "house:63B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15444",
+          "name": "Dave Pinto",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15444",
+          "printedName": "Pinto",
+          "seatAtAction": "house:64B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15553",
+          "name": "Athena Hollins",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15553",
+          "printedName": "Hollins",
+          "seatAtAction": "house:66B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        },
+        {
+          "lrlId": "15533",
+          "name": "Jay Xiong",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15533",
+          "printedName": "Xiong, J.",
+          "seatAtAction": "house:67B",
+          "choice": "yea",
+          "classification": "supportive_of_exact_bill_passage_only",
+          "identityBasis": "Official 2021 session-law roster full name/chamber/district plus frozen LRL identity. Historical O'Neill/Rarick and other name forms matched to existing exact identity, not current seat."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Akland",
+        "Albright",
+        "Becker-Finn",
+        "Bennett",
+        "Berg",
+        "Bernardy",
+        "Boe",
+        "Carlson",
+        "Christensen",
+        "Daniels",
+        "Daudt",
+        "Davnie",
+        "Demuth",
+        "Dettmer",
+        "Drazkowski",
+        "Ecklund",
+        "Edelson",
+        "Erickson",
+        "Feist",
+        "Franke",
+        "Frazier",
+        "Garofalo",
+        "Grossell",
+        "Haley",
+        "Hamilton",
+        "Hausman",
+        "Heinrich",
+        "Her",
+        "Hornstein",
+        "Hortman",
+        "Johnson",
+        "Jurgens",
+        "Keeler",
+        "Kiel",
+        "Koegel",
+        "Kresha",
+        "Lippert",
+        "Lislegard",
+        "Lueck",
+        "Mariani",
+        "Marquart",
+        "Masin",
+        "Miller",
+        "Moller",
+        "Moran",
+        "Morrison",
+        "Mortensen",
+        "Murphy",
+        "Nelson, M.",
+        "Neu Brindley",
+        "Novotny",
+        "O'Driscoll",
+        "Olson, L.",
+        "Pelowski",
+        "Petersburg",
+        "Pfarr",
+        "Pierson",
+        "Poston",
+        "Pryor",
+        "Raleigh",
+        "Richardson",
+        "Robbins",
+        "Sandell",
+        "Sandstede",
+        "Schomacker",
+        "Schultz",
+        "Sundin",
+        "Swedzinski",
+        "Theis",
+        "Thompson",
+        "Torkelson",
+        "Urdahl",
+        "Wazlawik",
+        "Winkler",
+        "Wolgamott",
+        "Xiong, T."
+      ]
     }
   ],
   "crossAgentReuse": {
@@ -18854,6 +20797,70 @@
         "locator": "PDF p29 printed p545",
         "sha256": "adee6e7b28ef5f61f80b77a998a2a8416da35e0499b42e788acfeec4029b5a10",
         "originalRetentionVerified": false
+      },
+      "additionalHandoff": {
+        "source": "https://github.com/killjoy00/votepredict/issues/1696#issuecomment-7465510012",
+        "ledgerCommit": "2bffe2eece12323b5a584ce8d1f62a849cfc41fa",
+        "lrlId": "15701",
+        "disposition": "Four historical choices matched by #1697 from existing named discovery and exact question records; no duplicate acquisition. Candidate rows pending archive verification, not promoted to direct coverage in this handoff.",
+        "choices": [
+          {
+            "bill": "HB5009",
+            "date": "2012-03-29",
+            "roll": 152,
+            "question": "Third-reading passage, senior-facility card-playing exemption",
+            "choice": "yea",
+            "tally": [
+              106,
+              4
+            ],
+            "source": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-29-034.pdf#page=12",
+            "locator": "printed 528 / PDF 12"
+          },
+          {
+            "bill": "SB711",
+            "date": "2012-03-29",
+            "roll": 162,
+            "question": "Third-reading passage, sharing lottery winner names with human services",
+            "choice": "yea",
+            "tally": [
+              109,
+              1
+            ],
+            "source": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-29-034.pdf#page=24",
+            "locator": "printed 540–541 / PDF 24–25"
+          },
+          {
+            "bill": "SB712",
+            "date": "2012-03-29",
+            "roll": 163,
+            "question": "Third-reading passage, lottery/gambling winnings and assistance eligibility",
+            "choice": "yea",
+            "tally": [
+              109,
+              1
+            ],
+            "source": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-29-034.pdf#page=25",
+            "locator": "printed 541–542 / PDF 25–26"
+          },
+          {
+            "bill": "HB4722",
+            "date": "2011-09-07",
+            "roll": 322,
+            "question": "Third-reading passage, prohibit cash assistance access at casino ATMs",
+            "choice": "yea",
+            "tally": [
+              108,
+              0
+            ],
+            "source": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-07-066.pdf#page=7",
+            "locator": "printed 2127 / PDF 7; direct PDF not newly fetched by owner"
+          }
+        ],
+        "unresolved": [
+          "SB109 roll 429",
+          "HB5009 roll 145"
+        ]
       }
     }
   }
