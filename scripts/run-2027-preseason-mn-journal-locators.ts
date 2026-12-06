@@ -6,8 +6,11 @@ async function main(){
  const holds=data.shards.flatMap(s=>s.records.flatMap(r=>r.locatorHolds??[]));
  if(data.ownerIssue!==1697||holds.length!==88||new Set(holds.map(h=>h.eventKey)).size!==88||new Set(holds.map(h=>h.date)).size!==8||holds.some(h=>!journalTargets.some(t=>t.date===h.date)))throw Error('JOURNAL_HOLD_SCOPE');
  const budget={started:Date.now(),bytes:0,requests:0};let parsed=0,matches=0;
+ // Do not repeat the three HTML downloads already held at the existing byte cap.
+ const oversized=new Set(['2018-05-15','2018-05-19','2018-05-20']);
  for(const target of journalTargets){
   const held=holds.filter(h=>h.date===target.date);
+  if(oversized.has(target.date)){console.log('MN_JOURNAL_HOLD '+JSON.stringify({target,holds:held.length,state:'PRIOR_JOURNAL_SIZE_HOLD',remaining:held.map(h=>h.eventKey),rawBodyRetained:false,newVotesInserted:0}));continue;}
   try{const captured=await fetchJournal(target,budget),r=crossmatchJournalPassages(captured.html,target,held);parsed++;matches+=r.matches.length;console.log('MN_JOURNAL_RESULT '+JSON.stringify({target,bodySha256:captured.bodySha256,bodyBytes:captured.bodyBytes,holds:held.length,...r}));}
   catch(e){const m=e instanceof Error?e.message:'';console.log('MN_JOURNAL_HOLD '+JSON.stringify({target,holds:held.length,state:/^JOURNAL_[A-Z_]+$/.test(m)?m:'SOURCE_UNAVAILABLE',remaining:held.map(h=>h.eventKey),rawBodyRetained:false,newVotesInserted:0}));}
  }

@@ -34,3 +34,15 @@ test('every proposed tranche respects existing source and byte limits, and named
  assert.equal(nameds,809);assert.equal(plan.batches.filter((b:any)=>b.sources.some((s:any)=>s.priority==='named')).length,28);
  assert.equal(plan.totals.existingFrozenBatches+plan.batches.length-plan.totals.remainingCalendarSlotsBeforeCutoff,6);
 });
+
+test('every planned fingerprint and count is traceable to actual keyless discovery',()=>{
+ const names=['2027-olson-remaining-journal-discovery-20261205.json',...['01-07','08-14','15-21','22-29'].map(n=>'2027-minnesota-state-discovery-'+n+'-20261205.json'),'2027-state-vote-exception-discovery-20261205.json'];
+ const receipts=new Map<string,any>();
+ for(const n of names){const d=JSON.parse(read(n));for(const shard of d.shards)for(const row of shard.records){assert.ok(!receipts.has(row.target.sourceUrl));receipts.set(row.target.sourceUrl,{row,run:d.workflowRunId});}}
+ assert.equal(receipts.size,1002);
+ for(const b of plan.batches)for(const s of b.sources){
+  const r=receipts.get(s.target.sourceUrl);assert.ok(r);assert.deepEqual(s.target,r.row.target);
+  assert.equal(s.bodySha256,r.row.bodySha256);assert.equal(s.bodyBytes,r.row.bodyBytes);assert.equal(s.sourceRunId,r.run);
+  assert.equal(s.candidates,r.row.namedChoiceCandidates);assert.equal(s.held,(r.row.holds?.length??0)+(r.row.locatorHolds?.length??0));
+ }
+});

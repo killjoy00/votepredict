@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "2027-munson-journal-locator-diagnostic-v1",
+  "ownerIssue": 1697,
+  "sourceHead": "fecd0526cfed0befd04ad9a344a05237abca4f77",
+  "workflowRunId": "47605648751",
+  "jobId": "145943509470",
+  "scope": "Completed bounded first journal diagnostic. Zero automated matches; four HTML bodies fingerprinted, three size holds and one identity hold. PDF alternatives listed by the official journal index are leads, not retained bodies or verified PDF captures.",
+  "summary": {
+    "targets": 8,
+    "attempted": 8,
+    "bytes": 5213797,
+    "parsed": 4,
+    "holds": 88,
+    "matches": 0,
+    "remaining": 88,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+  },
+  "records": [
+    {
+      "target": {
+        "date": "2018-05-14",
+        "day": "96th",
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm"
+      },
+      "bodySha256": "d7cce3eb85fd6bfa84afd6b96fbb97c0d2d5d9a97814aa630c239352ed855675",
+      "bodyBytes": 2013861,
+      "holds": 26,
+      "pageHeaders": 116,
+      "passageCandidates": 0,
+      "matches": [],
+      "remaining": [
+        "246:HF1243:2018-05-14:no-journal:2",
+        "246:HF3221:2018-05-14:no-journal:1",
+        "246:HF3249:2018-05-14:no-journal:2",
+        "246:HF3380:2018-05-14:no-journal:1",
+        "246:HF3421:2018-05-14:no-journal:1",
+        "246:HF3421:2018-05-14:no-journal:2",
+        "246:HF3421:2018-05-14:no-journal:3",
+        "246:HF3421:2018-05-14:no-journal:4",
+        "246:HF3421:2018-05-14:no-journal:5",
+        "246:HF3422:2018-05-14:no-journal:1",
+        "246:HF3423:2018-05-14:no-journal:1",
+        "246:HF3660:2018-05-14:no-journal:1",
+        "246:HF3666:2018-05-14:no-journal:1",
+        "246:HF3759:2018-05-14:no-journal:1",
+        "246:HF3799:2018-05-14:no-journal:1",
+        "246:HF4133:2018-05-14:no-journal:1",
+        "246:HF4133:2018-05-14:no-journal:2",
+        "246:HF4404:2018-05-14:no-journal:1",
+        "246:HF4404:2018-05-14:no-journal:2",
+        "246:HF4404:2018-05-14:no-journal:3",
+        "246:HF4404:2018-05-14:no-journal:4",
+        "246:HF4404:2018-05-14:no-journal:5",
+        "246:HF4425:2018-05-14:no-journal:1",
+        "246:SF3000:2018-05-14:no-journal:1",
+        "246:SF3245:2018-05-14:no-journal:1",
+        "246:SF3461:2018-05-14:no-journal:1"
+      ],
+      "rawBodyRetained": false,
+      "newVotesInserted": 0
+    },
+    {
+      "target": {
+        "date": "2018-05-16",
+        "day": "98th",
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm"
+      },
+      "bodySha256": "c18a60389ffc732abd655259140c52221e72d08da45b3fe764ee485a335b77d7",
+      "bodyBytes": 763360,
+      "holds": 12,
+      "pageHeaders": 30,
+      "passageCandidates": 0,
+      "matches": [],
+      "remaining": [
+        "246:HF1180:2018-05-16:no-journal:1",
+        "246:HF1481:2018-05-16:no-journal:1",
+        "246:HF2835:2018-05-16:no-journal:2",
+        "246:HF3202:2018-05-16:no-journal:1",
+        "246:HF3463:2018-05-16:no-journal:1",
+        "246:HF3610:2018-05-16:no-journal:1",
+        "246:HF3611:2018-05-16:no-journal:1",
+        "246:HF3674:2018-05-16:no-journal:1",
+        "246:HF4003:2018-05-16:no-journal:2",
+        "246:SF327:2018-05-16:no-journal:1",
+        "246:SF893:2018-05-16:no-journal:1",
+        "246:SF2869:2018-05-16:no-journal:1"
+      ],
+      "rawBodyRetained": false,
+      "newVotesInserted": 0
+    },
+    {
+      "target": {
+        "date": "2018-05-17",
+        "day": "99th",
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0517099.htm"
+      },
+      "bodySha256": "2daa583721e6ead0294e89fc07f8be3a990cf25f0ac30c17c29a4cd0294eae21",
+      "bodyBytes": 366488,
+      "holds": 5,
+      "pageHeaders": 16,
+      "passageCandidates": 0,
+      "matches": [],
+      "remaining": [
+        "246:HF3265:2018-05-17:no-journal:2",
+        "246:HF3759:2018-05-17:no-journal:2",
+        "246:HF4437:2018-05-17:no-journal:1",
+        "246:SF3168:2018-05-17:no-journal:1",
+        "246:SF3326:2018-05-17:no-journal:1"
+      ],
+      "rawBodyRetained": false,
+      "newVotesInserted": 0
+    },
+    {
+      "target": {
+        "date": "2018-05-18",
+        "day": "100th",
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0518100.htm"
+      },
+      "bodySha256": "bf3a16e9a83b32e3669b9f1d424818ad904090d3cfcf23dfc47f4d46f69d20ef",
+      "bodyBytes": 811557,
+      "holds": 8,
+      "pageHeaders": 60,
+      "passageCandidates": 0,
+      "matches": [],
+      "remaining": [
+        "246:HF3232:2018-05-18:no-journal:2",
+        "246:HF3763:2018-05-18:no-journal:2",
+        "246:HF4133:2018-05-18:no-journal:3",
+        "246:HF4133:2018-05-18:no-journal:4",
+        "246:SF2578:2018-05-18:no-journal:2",
+        "246:SF2809:2018-05-18:no-journal:2",
+        "246:SF3297:2018-05-18:no-journal:1",
+        "246:SF3673:2018-05-18:no-journal:1"
+      ],
+      "rawBodyRetained": false,
+      "newVotesInserted": 0
+    }
+  ],
+  "holds": [
+    {
+      "target": {
+        "date": "2018-05-15",
+        "day": "97th",
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0515097.htm"
+      },
+      "holds": 17,
+      "state": "JOURNAL_SIZE",
+      "remaining": [
+        "246:HF2746:2018-05-15:no-journal:2",
+        "246:HF3548:2018-05-15:no-journal:2",
+        "246:HF3873:2018-05-15:no-journal:1",
+        "246:HF4385:2018-05-15:no-journal:7",
+        "246:SF2675:2018-05-15:no-journal:1",
+        "246:SF2683:2018-05-15:no-journal:1",
+        "246:SF2685:2018-05-15:no-journal:1",
+        "246:SF2809:2018-05-15:no-journal:1",
+        "246:SF2863:2018-05-15:no-journal:1",
+        "246:SF2991:2018-05-15:no-journal:1",
+        "246:SF3102:2018-05-15:no-journal:1",
+        "246:SF3143:2018-05-15:no-journal:1",
+        "246:SF3310:2018-05-15:no-journal:1",
+        "246:SF3310:2018-05-15:no-journal:2",
+        "246:SF3367:2018-05-15:no-journal:1",
+        "246:SF3480:2018-05-15:no-journal:1",
+        "246:SF3569:2018-05-15:no-journal:1"
+      ],
+      "rawBodyRetained": false,
+      "newVotesInserted": 0
+    },
+    {
+      "target": {
+        "date": "2018-05-19",
+        "day": "101st",
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0519101.htm"
+      },
+      "holds": 3,
+      "state": "JOURNAL_SIZE",
+      "remaining": [
+        "246:HF3202:2018-05-19:no-journal:2",
+        "246:SF3310:2018-05-19:no-journal:3",
+        "246:SF3463:2018-05-19:no-journal:1"
+      ],
+      "rawBodyRetained": false,
+      "newVotesInserted": 0
+    },
+    {
+      "target": {
+        "date": "2018-05-20",
+        "day": "102nd",
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm"
+      },
+      "holds": 16,
+      "state": "JOURNAL_SIZE",
+      "remaining": [
+        "246:HF740:2018-05-20:no-journal:2",
+        "246:HF947:2018-05-20:no-journal:2",
+        "246:HF2835:2018-05-20:no-journal:3",
+        "246:HF2899:2018-05-20:no-journal:2",
+        "246:HF3422:2018-05-20:no-journal:2",
+        "246:HF3423:2018-05-20:no-journal:2",
+        "246:HF3463:2018-05-20:no-journal:2",
+        "246:HF3660:2018-05-20:no-journal:2",
+        "246:HF3972:2018-05-20:no-journal:2",
+        "246:HF4425:2018-05-20:no-journal:2",
+        "246:SF799:2018-05-20:no-journal:2",
+        "246:SF2620:2018-05-20:no-journal:1",
+        "246:SF3062:2018-05-20:no-journal:1",
+        "246:SF3656:2018-05-20:no-journal:17",
+        "246:SF3656:2018-05-20:no-journal:18",
+        "246:SF4075:2018-05-20:no-journal:1"
+      ],
+      "rawBodyRetained": false,
+      "newVotesInserted": 0
+    },
+    {
+      "target": {
+        "date": "2021-06-26",
+        "day": "12th",
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.htm"
+      },
+      "holds": 1,
+      "state": "JOURNAL_PAGE_IDENTITY",
+      "remaining": [
+        "299:HF2:2021-06-26:no-journal:11"
+      ],
+      "rawBodyRetained": false,
+      "newVotesInserted": 0
+    }
+  ],
+  "pdfAlternates": [
+    {
+      "date": "2018-05-15",
+      "url": "https://www.house.mn.gov/cco/journals/2017-18/J0515097.pdf",
+      "printedFirstPage": 10517,
+      "pages": 198
+    },
+    {
+      "date": "2018-05-19",
+      "url": "https://www.house.mn.gov/cco/journals/2017-18/J0519101.pdf",
+      "printedFirstPage": 10821,
+      "pages": 716
+    },
+    {
+      "date": "2018-05-20",
+      "url": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.pdf",
+      "printedFirstPage": 11537,
+      "pages": 304
+    }
+  ],
+  "rawBodiesRetained": 0,
+  "newVotesInserted": 0,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

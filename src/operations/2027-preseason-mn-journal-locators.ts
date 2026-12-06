@@ -15,19 +15,27 @@ export const journalTargets=Object.freeze([
 ]);
 export type JournalTarget=(typeof journalTargets)[number];
 export type LocatorHold={eventKey:string;bill:string;date:string;choice:'yea'|'nay';yeas:number;nays:number;lrlId:string;motionSha256:string;voteKindHint:string};
-const fold=(s:string)=>s.normalize('NFKC').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/\s+/g,' ').trim();
+const fold=(s:string)=>s.normalize('NFKC').replace(/\u00ad/g,'').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/\s+/g,' ').trim();
 function decode(s:string){
- return s.replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&apos;|&#39;/gi,"'").replace(/&quot;/gi,'"').replace(/&(?:ndash|mdash);/gi,'-').replace(/&rsquo;/gi,"'").replace(/&#(x[0-9a-f]+|\d+);/gi,(_m,n:string)=>{const v=n.startsWith('x')?parseInt(n.slice(1),16):Number(n);return v>=0&&v<=0x10ffff?String.fromCodePoint(v):'\ufffd';});
+ return s.replace(/&(?:nbsp|ensp|emsp|thinsp);/gi,' ').replace(/&shy;/gi,'').replace(/&amp;/gi,'&').replace(/&apos;|&#39;/gi,"'").replace(/&quot;/gi,'"').replace(/&(?:ndash|mdash);/gi,'-').replace(/&rsquo;/gi,"'").replace(/&#(x[0-9a-f]+|\d+);/gi,(_m,n:string)=>{const v=n.startsWith('x')?parseInt(n.slice(1),16):Number(n);return v>=0&&v<=0x10ffff?String.fromCodePoint(v):'\ufffd';});
 }
 function paragraphs(html:string){
  if(!html.length||html.length>PRESEASON_LIMITS.maxPageBytes*2)throw Error('JOURNAL_LAYOUT_SIZE');
  return html.replace(/<!--[\s\S]*?-->/g,'').replace(/<(head|script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
- .replace(/[\r\n]+/g,' ').replace(/<\/(?:p|div|td|th|tr|h[1-6]|li|table|blockquote|center)>|<br\b[^>]*\/?>|<hr\b[^>]*\/?>/gi,'\n').replace(/<[^>]+>/g,'').split('\n').map(x=>fold(decode(x))).filter(Boolean);
+ .replace(/[\r\n]+/g,' ').replace(/<\/?(?:p|div|td|th|tr|h[1-6]|li|table|blockquote|center|br|hr)\b[^>]*>/gi,'\n').replace(/<[^>]+>/g,'').split('\n').map(x=>fold(decode(x))).filter(Boolean);
+}
+// Explicit legacy Word encodings only; do not guess a malformed journal.
+export function decodeJournalHtml(raw:Buffer,ct:string){
+ const prefix=raw.subarray(0,8192).toString('latin1');
+ const header=/charset\s*=\s*["']?([a-z0-9_-]+)/i.exec(ct)?.[1]?.toLowerCase();
+ const declared=/<meta\b[^>]*charset\s*=\s*["']?([a-z0-9_-]+)/i.exec(prefix)?.[1]?.toLowerCase();
+ const encoding=header??declared;
+ return encoding==='windows-1252'||encoding==='iso-8859-1'?new TextDecoder('windows-1252').decode(raw):decodePublicTextBytes(raw,ct);
 }
 type Block={s:string;page:number};
 const countPattern=/^The question was taken on the (passage|repassage) of the bill and the roll was called\.\s*There were (\d{1,3}) yeas and (\d{1,3}) nays as follows:$/i;
 const affirmative=/^Those who voted in the affirmative were:$/i,negative=/^Those who voted in the negative were:$/i;
-const outcomePattern=/^The bill was (passed|repassed)(?:, as amended by (?:the Senate|Conference),)? and its title agreed to\.$|^The bill was not (passed|repassed)\.$/i;
+const outcomePattern=/^The bill was (passed|repassed)(?:, as amended(?: by (?:the Senate|Conference))?,)? and its title agreed to\.$|^The bill was not (passed|repassed)\.$/i;
 const namePattern=/^(?:Spk\. )?[A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.)?$/u;
 function readNames(blocks:Block[],from:number,n:number){
  const out:string[]=[];
@@ -49,23 +57,25 @@ export function crossmatchJournalPassages(html:string,target:JournalTarget,holds
   if(page)blocks.push({s,page});
  }
  if(!headers)throw Error('JOURNAL_PAGE_IDENTITY');
+ const stages={count:0,title:0,reading:0,affirmative:0,yesList:0,noList:0,disjoint:0,named:0,outcome:0};
  const candidates:Array<{bill:string;yeas:number;nays:number;choice:'yea'|'nay';question:string;outcome:string;firstPrintedPage:number;lastPrintedPage:number;journalContextSha256:string;namedListSha256:string;questionTextSha256:string}>=[];
  for(let i=2;i<blocks.length;i++){
-  const match=countPattern.exec(blocks[i].s);if(!match)continue;
+  const match=countPattern.exec(blocks[i].s);if(!match)continue;stages.count++;
   const title=/^([HS])\.\s*F\.\s*No\.\s*(\d{1,5}),\s*A bill for an act\b/i.exec(blocks[i-2].s);
-  const read=/^The bill was read for the third time(?:, as amended by (the Senate|Conference),)? and placed upon its (final passage|repassage)\.$/i.exec(blocks[i-1].s);
-  if(!title||!read||((match[1].toLowerCase()==='repassage')!==(read[2].toLowerCase()==='repassage')))continue;
-  const yeas=Number(match[2]),nays=Number(match[3]);if(yeas+nays<1||yeas+nays>134||!affirmative.test(blocks[i+1]?.s??''))continue;
-  const yes=readNames(blocks,i+2,yeas);if(!yes)continue;
+  const read=/^The bill was (?:read for the third time(?:, as amended by (the Senate|Conference),)? and )?placed upon its (final passage|repassage)\.$/i.exec(blocks[i-1].s);
+  if(!title)continue;stages.title++;
+  if(!read||((match[1].toLowerCase()==='repassage')!==(read[2].toLowerCase()==='repassage')))continue;stages.reading++;
+  const yeas=Number(match[2]),nays=Number(match[3]);if(yeas+nays<1||yeas+nays>134||!affirmative.test(blocks[i+1]?.s??''))continue;stages.affirmative++;
+  const yes=readNames(blocks,i+2,yeas);if(!yes)continue;stages.yesList++;
   let next=i+2+yeas;
   if(negative.test(blocks[next]?.s??''))next++;else if(nays)continue;
-  const no=readNames(blocks,next,nays);if(!no)continue;next+=nays;
+  const no=readNames(blocks,next,nays);if(!no)continue;next+=nays;stages.noList++;
   const y=new Set(yes.map(x=>x.toLowerCase())),n=new Set(no.map(x=>x.toLowerCase()));
-  if([...y].some(x=>n.has(x)))continue;
-  const choice=y.has('munson')?'yea':n.has('munson')?'nay':null;if(!choice)continue;
+  if([...y].some(x=>n.has(x)))continue;stages.disjoint++;
+  const choice=y.has('munson')?'yea':n.has('munson')?'nay':null;if(!choice)continue;stages.named++;
   const outcome=outcomePattern.exec(blocks[next]?.s??'');if(!outcome)continue;
   const repassage=match[1].toLowerCase()==='repassage';
-  if((outcome[1]??outcome[2]).toLowerCase()!==(repassage?'repassed':'passed'))continue;
+  if((outcome[1]??outcome[2]).toLowerCase()!==(repassage?'repassed':'passed'))continue;stages.outcome++;
   candidates.push({bill:title[1].toUpperCase()+'F'+Number(title[2]),yeas,nays,choice,
    question:repassage?'Repassage'+(read[1]?' as amended by '+read[1]:''):'Final passage',
    outcome:outcome[2]?'Failed':repassage?'Repassed':'Passed',
@@ -80,7 +90,7 @@ export function crossmatchJournalPassages(html:string,target:JournalTarget,holds
   if(same.length!==1||matching.length!==1||matching[0].choice!==h.choice)return [];
   return [{eventKey:h.eventKey,lrlId:h.lrlId,date:h.date,detailMotionSha256:h.motionSha256,journalUrl:target.url,...matching[0],reviewRequired:true,originalRetained:false,servingEligible:false}];
  });
- return {pageHeaders:headers,passageCandidates:candidates.length,matches,remaining:holds.filter(h=>!matches.some(m=>m.eventKey===h.eventKey)).map(h=>h.eventKey),rawBodyRetained:false,newVotesInserted:0};
+ return {pageHeaders:headers,stages,passageCandidates:candidates.length,matches,remaining:holds.filter(h=>!matches.some(m=>m.eventKey===h.eventKey)).map(h=>h.eventKey),rawBodyRetained:false,newVotesInserted:0};
 }
 export async function fetchJournal(target:JournalTarget,budget:PreseasonBudget){
  if(!journalTargets.some(x=>x.date===target.date&&x.day===target.day&&x.url===target.url))throw Error('JOURNAL_TARGET_SCOPE');
@@ -94,5 +104,5 @@ export async function fetchJournal(target:JournalTarget,budget:PreseasonBudget){
  const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0;
  try{for(;;){const p=await reader.read();if(p.done)break;size+=p.value.byteLength;budget.bytes+=p.value.byteLength;if(size>limit){await reader.cancel();throw Error('JOURNAL_SIZE');}chunks.push(p.value);}}finally{reader.releaseLock();}
  const raw=Buffer.concat(chunks);if(raw.length<300)throw Error('JOURNAL_BODY');
- return {html:decodePublicTextBytes(raw,ct),bodySha256:sha(raw),bodyBytes:raw.length};
+ return {html:decodeJournalHtml(raw,ct),bodySha256:sha(raw),bodyBytes:raw.length};
 }
