@@ -17,7 +17,7 @@ function paragraphs(html){
  .replace(/[\r\n]+/g,' ').replace(/<\/?(?:p|div|td|th|tr|h[1-6]|li|table|blockquote|center|br|hr)\b[^>]*>/gi,'\n').replace(/<[^>]+>/g,'').split('\n').map(x=>fold(decode(x))).filter(Boolean);
 }
 function daySuffix(n){return n+(n%100>=11&&n%100<=13?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th')}
-function blocksFor(html,date,day){
+export function blocksFor(html,date,day){
  const label=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date));
  const prefix='Journal of the House - '+daySuffix(day)+' Day - '+label+' - Top of Page ';
  const blocks=[];let page=0,headers=0;
@@ -33,7 +33,7 @@ function blocksFor(html,date,day){
 }
 const namePattern=/^(?:Spk\. )?[A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.)?$/u;
 const affirmative=/^Those who voted in the affirmative were:$/i,negative=/^Those who voted in the negative were:$/i;
-function readNames(blocks,from,n){
+export function readNames(blocks,from,n){
  const out=[];for(let i=from;i<from+n;i++){const b=blocks[i];if(!b||!namePattern.test(b.s))return null;out.push(b.s);}
  return new Set(out.map(x=>x.toLowerCase())).size===n?out:null;
 }
@@ -90,7 +90,7 @@ export function matchJournal(html,date,day,targets){
  });
  return {headers,parsedTargetKindRolls:rolls.length,results};
 }
-async function capture(url,budget){
+export async function capture(url,budget){
  const r=await fetch(url,{redirect:'error',credentials:'omit',cache:'no-store',headers:{accept:'text/html','user-agent':'VotePredict/2.0 bounded historical journal crossmatch'},signal:AbortSignal.timeout(10000)});
  const ct=r.headers.get('content-type')??'';if(r.status!==200||r.url!==url||!r.body||!ct.includes('text/html')){await r.body?.cancel();throw Error('HTTP_OR_MIME')}
  const max=Math.min(MAX_PAGE,MAX_TOTAL-budget.bytes);
