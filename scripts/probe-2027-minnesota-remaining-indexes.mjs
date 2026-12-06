@@ -12,7 +12,7 @@ const normId=s=>String(s).toUpperCase().replace(/\s+/g,'').replace(/^([HS][CR])0
 const nameKey=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function check(x,c){if(!x)throw Error(c)}
 function dayIso(s){const d=new Date(s+' UTC');check(!Number.isNaN(+d),'DATE_INVALID');const iso=d.toISOString().slice(0,10);const label=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(d);check(label===s,'DATE_WEEKDAY');return iso}
-export function parseJournalIndex(html,session){
+export function parseJournalIndex(html,session,{isolateConflicts=false}={}){
  const links=[...html.matchAll(/<a\b[^>]*?\shref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))[^>]*>([\s\S]*?)<\/a>/gi)];
  const journalLinks=links.flatMap(m=>{
   const label=clean(m[4]);if(!/^(HTML|PDF)$/i.test(label))return [];
@@ -36,8 +36,24 @@ export function parseJournalIndex(html,session){
   check(n>0&&n<=200,'LEGISLATIVE_DAY');
   entries.push({session,date,day:n,htmlUrl:a.url,pdfUrl:pair?.url??null});
  }
- check(new Set(entries.map(e=>e.date)).size===entries.length&&new Set(entries.map(e=>e.day)).size===entries.length&&new Set(entries.map(e=>e.htmlUrl)).size===entries.length,'INDEX_DUPLICATE');
- return{entries,exceptions,links:journalLinks.length};
+ if(!isolateConflicts){
+  check(new Set(entries.map(e=>e.date)).size===entries.length&&new Set(entries.map(e=>e.day)).size===entries.length&&new Set(entries.map(e=>e.htmlUrl)).size===entries.length,'INDEX_DUPLICATE');
+  return{entries,exceptions,links:journalLinks.length};
+ }
+ const unique=[],seen=new Set;
+ for(const e of entries){
+  const key=JSON.stringify(e);
+  if(seen.has(key)){exceptions.push({...e,reason:'DUPLICATE_IDENTICAL_ENTRY'});continue;}
+  seen.add(key);unique.push(e);
+ }
+ const dates=new Map,days=new Map,urls=new Map;
+ for(const e of unique){for(const [m,k] of [[dates,e.date],[days,e.day],[urls,e.htmlUrl]])m.set(k,(m.get(k)??0)+1);}
+ const accepted=[];
+ for(const e of unique){
+  const conflicts=[...(dates.get(e.date)>1?['date']:[]),...(days.get(e.day)>1?['day']:[]),...(urls.get(e.htmlUrl)>1?['htmlUrl']:[])];
+  if(conflicts.length)exceptions.push({...e,reason:'CONFLICTING_INDEX_ENTRY',conflicts});else accepted.push(e);
+ }
+ return{entries:accepted,exceptions,links:journalLinks.length};
 }
 function readNames(html){return [...html.matchAll(/<td(?:\s[^>]*)?>([^<]*)/gi)].map(m=>clean(m[1])).filter(Boolean)}
 export function parseResolutionPanels(html,session,id,people,members){
@@ -114,7 +130,7 @@ async function main(){
    const dates=new Map;for(const r of rows.filter(r=>r.eventKey.split(':')[0]===s.key))dates.set(r.date,(dates.get(r.date)??0)+1);
    const url=HOST+'/Journals/'+s.key;
    try{
-    const raw=await capture(url,budget,'text/html'),parsed=parseJournalIndex(new TextDecoder('utf-8',{fatal:true}).decode(raw),s.key);
+    const raw=await capture(url,budget,'text/html'),parsed=parseJournalIndex(new TextDecoder('utf-8',{fatal:true}).decode(raw),s.key,{isolateConflicts:true});
     const targets=[...dates].map(([date,count])=>({date,count,journal:parsed.entries.find(e=>e.date===date)??null}));const count=targets.filter(t=>t.journal).reduce((a,t)=>a+t.count,0);matched+=count;unmatched+=[...dates.values()].reduce((a,n)=>a+n,0)-count;sources++;
     console.log('MNINDEX_SOURCE '+JSON.stringify({session:s.key,label:s.label,members:s.members,sourceUrl:url,bodySha256:sha(raw),bodyBytes:raw.length,...parsed,targets,rawBodyRetained:false,servingEligible:false}));
    }catch(e){holds++;unmatched+=[...dates.values()].reduce((a,n)=>a+n,0);console.log('MNINDEX_HOLD '+JSON.stringify({session:s.key,sourceUrl:url,targets:[...dates].map(([date,count])=>({date,count})),state:/^[A-Z_]+$/.test(e.message)?e.message:'SOURCE_OR_PARSE_UNAVAILABLE'}))}
