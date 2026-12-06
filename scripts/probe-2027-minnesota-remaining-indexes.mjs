@@ -13,10 +13,10 @@ const nameKey=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase(
 function check(x,c){if(!x)throw Error(c)}
 function dayIso(s){const d=new Date(s+' UTC');check(!Number.isNaN(+d),'DATE_INVALID');const iso=d.toISOString().slice(0,10);const label=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(d);check(label===s,'DATE_WEEKDAY');return iso}
 export function parseJournalIndex(html,session){
- const links=[...html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
+ const links=[...html.matchAll(/<a\b[^>]*?\shref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))[^>]*>([\s\S]*?)<\/a>/gi)];
  const journalLinks=links.flatMap(m=>{
-  const label=clean(m[2]);if(!/^(HTML|PDF)$/i.test(label))return [];
-  const href=new URL(decode(m[1]),HOST);
+  const label=clean(m[4]);if(!/^(HTML|PDF)$/i.test(label))return [];
+  let href;try{href=new URL(decode(m[1]??m[2]??m[3]),HOST)}catch{return [];}
   if(!['www.house.mn.gov','house.leg.state.mn.us','www.house.leg.state.mn.us'].includes(href.hostname)||href.protocol!=='https:'||href.username||href.password||href.search||href.hash||!/^\/cco\/journals\/[a-z0-9-]+\/[a-z0-9_.-]+\.(?:htm|html|pdf)$/i.test(href.pathname))return [];
   return [{label:label.toUpperCase(),url:href.href,index:m.index,end:m.index+m[0].length}];
  });
@@ -103,6 +103,12 @@ async function main(){
   const added=extra.sources.flatMap(s=>s.extras.filter(x=>x.choice&&x.dedupStatus==='no_matching_prior_or_discovered_tuple').map(x=>({...x,eventKey:x.panelEventKey})));
   const rows=[...base.priorReconciliation,...discovery.flatMap(m=>m.shards.flatMap(s=>s.records.filter(r=>r.target.kind==='mn').flatMap(r=>r.records))),...base.missingLocatorExceptions,...added];
   check(rows.length===3042&&new Set(rows.map(r=>r.lrlId+':'+r.eventKey)).size===3042,'CHOICE_SCOPE');
+  const resolution=read('2027-minnesota-excluded-resolution-discovery-20261206.json');
+  check(resolution.ownerIssue===1697&&resolution.sources.length===9,'RESOLUTION_DISCOVERY_SCOPE');
+  const resolutionRows=resolution.sources.flatMap(s=>s.panels.flatMap(p=>p.dispositions.filter(d=>d.choice).map(d=>({eventKey:p.eventKey,date:p.date,lrlId:d.lrlId}))));
+  check(resolutionRows.length===16,'RESOLUTION_CHOICE_COUNT');
+  rows.push(...resolutionRows);
+  check(rows.length===3058&&new Set(rows.map(r=>r.lrlId+':'+r.eventKey)).size===3058,'UPDATED_CHOICE_SCOPE');
   let matched=0,unmatched=0,sources=0,holds=0;
   for(const s of inventory.sessions){
    const dates=new Map;for(const r of rows.filter(r=>r.eventKey.split(':')[0]===s.key))dates.set(r.date,(dates.get(r.date)??0)+1);
@@ -113,7 +119,7 @@ async function main(){
     console.log('MNINDEX_SOURCE '+JSON.stringify({session:s.key,label:s.label,members:s.members,sourceUrl:url,bodySha256:sha(raw),bodyBytes:raw.length,...parsed,targets,rawBodyRetained:false,servingEligible:false}));
    }catch(e){holds++;unmatched+=[...dates.values()].reduce((a,n)=>a+n,0);console.log('MNINDEX_HOLD '+JSON.stringify({session:s.key,sourceUrl:url,targets:[...dates].map(([date,count])=>({date,count})),state:/^[A-Z_]+$/.test(e.message)?e.message:'SOURCE_OR_PARSE_UNAVAILABLE'}))}
   }
-  console.log('MNINDEX_SUMMARY '+JSON.stringify({sessions:14,sources,holds,choices:3042,matchedDateChoices:matched,unmatchedDateChoices:unmatched,requests:budget.requests,bytes:budget.bytes,rawBodiesRetained:0,newVotesInserted:0}));check(sources+holds===14&&matched+unmatched===3042,'ACCOUNTING');
+  console.log('MNINDEX_SUMMARY '+JSON.stringify({sessions:14,sources,holds,choices:3058,matchedDateChoices:matched,unmatchedDateChoices:unmatched,requests:budget.requests,bytes:budget.bytes,rawBodiesRetained:0,newVotesInserted:0}));check(sources+holds===14&&matched+unmatched===3058,'ACCOUNTING');
  }else{
   const targets=inventory.sessions.filter(s=>Object.keys(s.excludedResolutionCounts).length);check(targets.length===9,'RESOLUTION_SCOPE');
   let completed=0,indexHolds=0,detailHolds=0,named=0,unlisted=0,panelHolds=0;
