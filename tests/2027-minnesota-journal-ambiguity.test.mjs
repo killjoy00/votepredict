@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {canonicalRoster} from '../scripts/probe-2027-minnesota-journal-recovery.mjs';
+import {canonicalRoster,extractRolls,htmlSegments} from '../scripts/probe-2027-minnesota-journal-recovery.mjs';
 import {actionKind,compatible,selectParity,ambiguityQueue,parseFrozenPanel,applyRecoveredDetailPins,alternateRosterCandidates} from '../scripts/probe-2027-minnesota-journal-ambiguity.mjs';
 const target={eventKey:'257:HF5:2021-04-22:15:1',lrlId:'15496',bill:'HF5',detailPage:'15',detailDate:'2021-04-22',choice:'yea',yeas:2,nays:1};
 const digest=canonicalRoster(['Munson','Spk. Hortman'],['Cantrell']);
@@ -47,4 +47,16 @@ test('plain and nested amendments with identical full rosters remain distinct',(
  assert.equal(selectParity(target,{...panel,description:'H.F. NO. 5 Amendment'},[nested]).match,null);
  const unanchored={...plain,bill:null};assert.equal(selectParity(target,{...panel,description:'Amendment'},[unanchored]).match,null);
  assert.equal(alternateRosterCandidates(target,{...panel,description:'Amendment'},[unanchored]).total,1);
+});
+
+test('initial punctuation does not erase actor identity or the explicit bill anchor',()=>{
+ const date='2020-08-12',day=1,head='<p>Journal of the House - 1st Day - Wednesday, August 12, 2020 - Top of Page 15</p>';
+ const lines=['Hansen, R. moved to amend the Scott amendment to H. F. No. 5, as follows:','The question was taken on the Hansen, R., amendment to the Scott amendment, and the roll was called. There were 2 yeas and 1 nays as follows:','Those who voted in the affirmative were:','Hortman','Munson','Those who voted in the negative were:','Cantrell','The motion prevailed and the amendment to the amendment was adopted.'];
+ const r=extractRolls(htmlSegments(head+lines.map(x=>'<p>'+x+'</p>').join(''),date,day)).rolls;
+ assert.equal(r.length,1);assert.equal(r[0].bill,'HF5');assert.match(r[0].billAnchor.text,/Hansen, R\./);
+ const panel={description:'H.F. NO. 5 Amendment to Scott Amendment',amendment:'Hansen, R',canonicalRosterSha256:digest};
+ assert.equal(selectParity(target,panel,r).match.rollId,r[0].rollId);
+ assert.equal(selectParity(target,{...panel,amendment:'Hansen, S.'},r).match,null);
+ assert.equal(selectParity(target,{...panel,amendment:'Hansen'},r).match,null);
+ assert.equal(extractRolls(htmlSegments(head+lines.slice(1).map(x=>'<p>'+x+'</p>').join(''),date,day)).rolls[0].bill,null);
 });
