@@ -51,14 +51,15 @@ export function actionKind(text){
  if(/concur/.test(s))return 'concur';
  return null;
 }
-function actorFor(q){return /\bon the ([A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.)?) (?:motion|amendment)\b/u.exec(q)?.[1]??null}
+const actorIdentity=s=>s?.toLowerCase().replace(/\.(?=\s|$)/g,'').trim()??null;
+function actorFor(q){return /\bon the ([A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.)?),? (?:motion|amendment)\b/u.exec(q)?.[1]??null}
 function moverFromDescription(p){
  // Publisher amendment cells end in the author name; motion labels often
  // explicitly name their mover. Never guess a name from the bill title.
  const m=/\b([A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.)?) (?:motion|amendment)\b/u.exec(p.description);
- if(m)return m[1].toLowerCase();
- const a=/^(?:[HS]\d+[A-Z]\d+\s+)?([A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.)?)$/u.exec(p.amendment);
- return a?.[1]?.toLowerCase()??null;
+ if(m)return actorIdentity(m[1]);
+ const a=/^(?:[HS]\d+[A-Z]\d+\s+)?([A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.?)?)$/u.exec(p.amendment);
+ return actorIdentity(a?.[1]);
 }
 // Plain amendments and amendments to an amendment are distinct questions even
 // when the same members and tally appear on both panels.
@@ -70,7 +71,7 @@ export function compatible(panel,roll){
  const qkind=actionKind(roll.question),akind=actionKind(roll.billAnchor?.text??'');
  let actual=qkind??akind;
  if(qkind==='amendment'&&akind&&akind!=='amendment'&&akind!=='passage')actual=qkind;
- const mover=moverFromDescription(panel),actor=actorFor(roll.question)?.toLowerCase()??null;
+ const mover=moverFromDescription(panel),actor=actorIdentity(actorFor(roll.question));
  const expectedNested=expected==='amendment'&&nestedAmendment(panel.description);
  const actualNested=actual==='amendment'&&nestedAmendment(roll.question+' '+roll.outcome);
  const nestedCompatible=expected!=='amendment'||expectedNested===actualNested;
