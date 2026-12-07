@@ -2,6 +2,7 @@
 // No IO, credentials, serving/admission, or changes to the approved locator.
 import { createHash } from 'node:crypto';
 import { ORGANIZATION_LEADS } from './2027-gambling-finance-schedule-review.js';
+import { classifyFinanceScheduleHeading } from './2027-gambling-finance-schedule-classification.js';
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -11,8 +12,8 @@ const anchor = (s: string) => ORGANIZATION_LEADS.find(o => {
     n === name + ' registration ' + o.registration ||
     n === name + ' registration number ' + o.registration;
 });
-const heading = (s: string) => /^(?:schedule\s*a[- ]?1\b.*contributions?|contributions?\s+(?:received|from)\b)/i.test(s.trim());
-const otherHeading = (s: string) => /^(?:schedule\s*b[- ]?\d*\b|disbursements?\b|expenditures?\b|independent expenditures?\b)/i.test(s.trim());
+const heading = (s: string) => classifyFinanceScheduleHeading(s)?.kind === 'contribution_received';
+const otherHeading = (s: string) => { const hint=classifyFinanceScheduleHeading(s); return (hint!==null&&hint.kind!=='contribution_received') || /^(?:schedule\s*b[- ]?\d*\b|disbursements?\b|expenditures?\b|independent expenditures?\b|refunds?\b|transfers?\b|contributions? made\b)/i.test(s.trim()); };
 const dateToken = '(?:\\d{1,2}/\\d{1,2}/\\d{4}|\\d{4}-\\d{2}-\\d{2})';
 const moneyToken = '\\$?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d{2})?';
 const rowPattern = new RegExp('^\\s*(' + dateToken + ')\\s+(' + moneyToken + ')\\s+(' + moneyToken + ')\\s+(' + moneyToken + ')\\s*$');
