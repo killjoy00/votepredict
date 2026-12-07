@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "2027-mn-broad-replay-reconciliation-v1",
+  "ownerIssue": 1697,
+  "sourceCommit": "80340788285e2600ebd72558862577064df44f10",
+  "runId": 47879844473,
+  "workflowJobs": 21,
+  "testsPassedPerJob": 17,
+  "knownCandidateKeys": 3042,
+  "baselineChoicesReconciled": 533,
+  "previousProductionReadback": {
+    "retainedOriginals": 44,
+    "receiptBackedChoices": 181,
+    "refreshed": false
+  },
+  "resultPaths": [
+    "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+    "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-02.json",
+    "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-03.json"
+  ],
+  "queuePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-queue-20261207.json",
+  "ledgerPath": "docs/evaluation/source-proof/2027-minnesota-candidate-evidence-ledger-20261206.json",
+  "stagingPaths": [
+    "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15393-20261207.json",
+    "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15496-20261207.json",
+    "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15524-20261207.json"
+  ],
+  "promotions": {
+    "total": 101,
+    "fromHold": 28,
+    "fromSingleParser": 73,
+    "perMember": {
+      "15393": {
+        "fromHold": 25,
+        "fromSingle": 17
+      },
+      "15496": {
+        "fromHold": 3,
+        "fromSingle": 36
+      },
+      "15524": {
+        "fromHold": 0,
+        "fromSingle": 20
+      }
+    }
+  },
+  "unpromotedReasons": {
+    "NO_STRICT_MATCH:NO_FULL_ROSTER_MATCH": 25,
+    "ADDITIONAL_MACHINE_CANDIDATE:QUESTION_KIND_OR_ACTOR_UNRESOLVED": 58,
+    "NO_STRICT_MATCH:PAGE_OR_BILL_CONTEXT_UNRESOLVED": 135,
+    "NO_STRICT_MATCH:ROSTER_ON_OTHER_PAGE": 15,
+    "NO_STRICT_MATCH:OTHER_KNOWN_TUPLE_COMPETITOR": 1,
+    "NO_STRICT_MATCH:QUESTION_KIND_OR_ACTOR_UNRESOLVED": 2,
+    "ADDITIONAL_MACHINE_CANDIDATE:DETAIL_IDENTITY_TUPLE": 17,
+    "NO_STRICT_MATCH:DETAIL_IDENTITY_TUPLE": 3
+  },
+  "ledgerSummary": {
+    "uniqueKnownKeys": 3042,
+    "totals": {
+      "DUAL_PARSER": 1392,
+      "HOLD": 943,
+      "SINGLE_PARSER": 547,
+      "FULL_ROSTER_AND_QUESTION": 121,
+      "TARGETED_OR_MANUAL": 38,
+      "OFFICIAL_CONFLICT": 1
+    },
+    "perMember": {
+      "15393": {
+        "total": 1026,
+        "tiers": {
+          "DUAL_PARSER": 473,
+          "HOLD": 341,
+          "SINGLE_PARSER": 165,
+          "FULL_ROSTER_AND_QUESTION": 47
+        }
+      },
+      "15496": {
+        "total": 1379,
+        "tiers": {
+          "DUAL_PARSER": 635,
+          "FULL_ROSTER_AND_QUESTION": 54,
+          "SINGLE_PARSER": 265,
+          "HOLD": 387,
+          "TARGETED_OR_MANUAL": 37,
+          "OFFICIAL_CONFLICT": 1
+        }
+      },
+      "15524": {
+        "total": 637,
+        "tiers": {
+          "SINGLE_PARSER": 117,
+          "DUAL_PARSER": 284,
+          "FULL_ROSTER_AND_QUESTION": 20,
+          "HOLD": 215,
+          "TARGETED_OR_MANUAL": 1
+        }
+      }
+    },
+    "heldReasons": {
+      "NO_STRICT_MATCH": 181,
+      "PDF_SIZE": 631,
+      "PARSED": 109,
+      "PARSED,PARSED": 12,
+      "AMBIGUITY_REMAINS": 2,
+      "PARSED,NO_INDEXED_PDF": 2,
+      "NO_VALID_HTML_HEADERS,PARSED": 6
+    },
+    "remainingHeldSourceCount": 30,
+    "broadReplay": {
+      "runId": 47879844473,
+      "targets": 357,
+      "fullRosterAndQuestion": 101,
+      "fromHold": 28,
+      "fromSingleParser": 73,
+      "notPromoted": 256,
+      "remainingByPriorStatusAndReason": {
+        "NO_STRICT_MATCH:NO_FULL_ROSTER_MATCH": 25,
+        "ADDITIONAL_MACHINE_CANDIDATE:QUESTION_KIND_OR_ACTOR_UNRESOLVED": 58,
+        "NO_STRICT_MATCH:PAGE_OR_BILL_CONTEXT_UNRESOLVED": 135,
+        "NO_STRICT_MATCH:ROSTER_ON_OTHER_PAGE": 15,
+        "NO_STRICT_MATCH:OTHER_KNOWN_TUPLE_COMPETITOR": 1,
+        "NO_STRICT_MATCH:QUESTION_KIND_OR_ACTOR_UNRESOLVED": 2,
+        "ADDITIONAL_MACHINE_CANDIDATE:DETAIL_IDENTITY_TUPLE": 17,
+        "NO_STRICT_MATCH:DETAIL_IDENTITY_TUPLE": 3
+      }
+    }
+  },
+  "limits": [
+    "No protected original retrieval, production writes, admission, merge, model or release. All packets remain non-serving.",
+    "28 promoted records retain NO_STRICT_MATCH as historical input reason; current exact match validated against roster, choice, bill, tallies and both source pins.",
+    "75 prior single-parser rows did not pass this replay; 17 detail-identity holds require explicit recheck; earlier evidence remains weak and cannot serve.",
+    "SF4062 remains conflicting; PDF addendum corroborates journal tally, not parity with detail. 30 oversized journal holds, two targeted appeals and 14 discovery leads remain separate.",
+    "Baseline 44 receipts/181 choices are prior readback only."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
