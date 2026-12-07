@@ -60,6 +60,9 @@ function moverFromDescription(p){
  const a=/^(?:[HS]\d+[A-Z]\d+\s+)?([A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.)?)$/u.exec(p.amendment);
  return a?.[1]?.toLowerCase()??null;
 }
+// Plain amendments and amendments to an amendment are distinct questions even
+// when the same members and tally appear on both panels.
+const nestedAmendment=s=>/\bamendment to\b[^.?!]{0,100}\bamendment\b/i.test(s);
 export function compatible(panel,roll){
  const expected=actionKind(panel.description+' '+panel.amendment);
  // Question controls appeal, passage and amendment. Generic named motions
@@ -68,7 +71,16 @@ export function compatible(panel,roll){
  let actual=qkind??akind;
  if(qkind==='amendment'&&akind&&akind!=='amendment'&&akind!=='passage')actual=qkind;
  const mover=moverFromDescription(panel),actor=actorFor(roll.question)?.toLowerCase()??null;
- return {expected,actual,mover,actor,match:!!expected&&expected===actual&&(!mover||mover===actor||expected==='appeal')};
+ const expectedNested=expected==='amendment'&&nestedAmendment(panel.description);
+ const actualNested=actual==='amendment'&&nestedAmendment(roll.question+' '+roll.outcome);
+ const nestedCompatible=expected!=='amendment'||expectedNested===actualNested;
+ return {expected,actual,mover,actor,expectedNested,actualNested,match:!!expected&&expected===actual&&nestedCompatible&&(!mover||mover===actor||expected==='appeal')};
+}
+// Diagnostic candidates only. A matching roster outside strict context or
+// locator is never promoted; expose it for explicit subsequent review.
+export function alternateRosterCandidates(t,panel,rolls){
+ const matching=rolls.filter(r=>r.yeas===t.yeas&&r.nays===t.nays&&r.choices[t.lrlId]===t.choice&&r.canonicalRosterSha256===panel.canonicalRosterSha256&&(!t.detailPage||(+t.detailPage>=r.firstPrintedPage-1&&+t.detailPage<=r.lastPrintedPage+1)));
+ return {total:matching.length,rows:matching.slice(0,20).map(r=>({...r,semantic:compatible(panel,r)})),truncated:matching.length>20};
 }
 export function selectParity(t,panel,rolls){
  const tuple=rolls.filter(r=>r.bill===t.bill&&r.yeas===t.yeas&&r.nays===t.nays&&r.choices[t.lrlId]===t.choice&&(!t.detailPage||(+t.detailPage>=r.firstPrintedPage&&+t.detailPage<=r.lastPrintedPage)));
@@ -124,7 +136,7 @@ async function main(){
      }
      const d=detailCache.get(u);check(d.bodySha256===t.detailBodySha256&&(!t.pinProvenance||d.bodyBytes===t.detailBodyBytes),'DETAIL_PIN_DRIFT');
      const panel=parseFrozenPanel(d.html,t),parity=selectParity(t,panel,rolls);
-     rows.push({eventKey:t.eventKey,lrlId:t.lrlId,bill:t.bill,choice:t.choice,yeas:t.yeas,nays:t.nays,detailDate:t.detailDate,detailPage:t.detailPage,detailSourceUrl:u,detailBodySha256:d.bodySha256,detailBodyBytes:d.bodyBytes,journalSourceUrl:j.htmlUrl,journalBodySha256:j.pin.bodySha256,journalBodyBytes:j.pin.bodyBytes,legislativeDate:j.date,priorStatus:t.status,pinProvenance:t.pinProvenance??null,panel,parity,status:parity.match?'UNIQUE_FULL_ROSTER_AND_QUESTION_KIND':'AMBIGUITY_REMAINS',originalRetained:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0});
+     rows.push({eventKey:t.eventKey,lrlId:t.lrlId,bill:t.bill,choice:t.choice,yeas:t.yeas,nays:t.nays,detailDate:t.detailDate,detailPage:t.detailPage,detailSourceUrl:u,detailBodySha256:d.bodySha256,detailBodyBytes:d.bodyBytes,journalSourceUrl:j.htmlUrl,journalBodySha256:j.pin.bodySha256,journalBodyBytes:j.pin.bodyBytes,legislativeDate:j.date,priorStatus:t.status,pinProvenance:t.pinProvenance??null,panel,parity,alternateRosterCandidates:parity.match?null:alternateRosterCandidates(t,panel,rolls),status:parity.match?'UNIQUE_FULL_ROSTER_AND_QUESTION_KIND':'AMBIGUITY_REMAINS',originalRetained:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0});
     }catch(e){rows.push({eventKey:t.eventKey,lrlId:t.lrlId,status:'DETAIL_HOLD',reason:/^[A-Z_]+$/.test(e.message)?e.message:'DETAIL_UNAVAILABLE',detailSourceUrl:t.detailSourceUrl,journalSourceUrl:j.htmlUrl,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0})}
    }
    // A single journal roll cannot resolve two separate keys for the same
