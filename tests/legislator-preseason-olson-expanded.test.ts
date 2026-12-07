@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DEFAULT_OLSON_FILTERS,filterOlsonDecisions,OLSON_PAGE_SIZE,type OlsonDecision} from '../src/legislators/preseason-olson-decisions.js';
+import {olsonHandoffDigest,reviewExpandedOlsonHandoff,type OlsonHandoff} from '../src/legislators/preseason-olson-expanded.js';
+const base:OlsonDecision={key:'example',kind:'floor',date:'2011-01-12',bill:'HB123',choice:'yea',action:'Passage',question:'Third reading and passage',outcome:'Passed',roll:1,yeas:100,nays:0,journalNumber:1,firstPrintedPage:20,lastPrintedPage:21,sourceUrl:'https://example.org/journal.pdf',firstPdfPage:20,bodySha256:'a'.repeat(64),receiptSha:'b'.repeat(64),method:'Fixture'};
+test('full-term browser pagination is bounded and filters named decisions, not implied choices',()=>{
+ const rows:OlsonDecision[]=Array.from({length:1756},(_,i)=>({...base,key:'fixture-'+i,roll:i+1,kind:i<1504?'floor':'committee',date:i%2?'2011-01-12':'2012-01-12',choice:i===1755?'nay':'yea',committee:i>=1504?'Tax Policy':undefined,bill:i===1755?null:base.bill}));
+ const first=filterOlsonDecisions(rows,DEFAULT_OLSON_FILTERS,1);
+ assert.equal(first.total,1756);assert.equal(first.records.length,OLSON_PAGE_SIZE);assert.equal(first.pages,71);
+ const last=filterOlsonDecisions(rows,DEFAULT_OLSON_FILTERS,999);
+ assert.equal(last.current,71);assert.equal(last.records.length,6);
+ const committee=filterOlsonDecisions(rows,{...DEFAULT_OLSON_FILTERS,kind:'committee'},1);
+ assert.equal(committee.total,252);assert.ok(committee.records.every(x=>x.kind==='committee'));
+ const negative=filterOlsonDecisions(rows,{...DEFAULT_OLSON_FILTERS,query:'tax policy',choice:'nay',year:'2011'},71);
+ assert.equal(negative.total,1);assert.equal(negative.current,1);assert.equal(negative.records[0].bill,null);
+ assert.equal(filterOlsonDecisions(rows,{...DEFAULT_OLSON_FILTERS,query:'not a bill'},1).total,0);
+ assert.equal(new Set(Array.from({length:71},(_,i)=>filterOlsonDecisions(rows,DEFAULT_OLSON_FILTERS,i+1).records).flat().map(r=>r.key)).size,1756);
+});
+test('expanded draft cannot self-authorize or enter the production profile',()=>{
+ const untrusted:OlsonHandoff={index:{originalRetained:true,servingEligible:false},floor:[{},{},{},{}],committee:{},nonchoices:{}};
+ assert.equal(reviewExpandedOlsonHandoff(untrusted,undefined,[]).state,'not_approved');
+ assert.equal(reviewExpandedOlsonHandoff(untrusted,'a'.repeat(64),[]).state,'not_approved');
+ assert.equal(reviewExpandedOlsonHandoff(untrusted,olsonHandoffDigest(untrusted),[]).state,'invalid');
+ assert.deepEqual(reviewExpandedOlsonHandoff(untrusted,undefined,[]).decisions,[]);
+ const page=readFileSync('src/app/dashboard/legislators/preseason/[lrlId]/page.tsx','utf8');
+ assert.doesNotMatch(page,/reviewExpandedOlsonHandoff|preseason-olson-expanded|2027-olson-profile-integration/);
+ assert.match(page,/OlsonDecisionBrowser records=\{recovered\.michiganChoices\.map/);
+ assert.ok(page.indexOf('await requireOwner()')<page.indexOf('<OlsonDecisionBrowser'));
+});
