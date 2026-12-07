@@ -84,7 +84,7 @@ export function ambiguityQueue(){
  const routes=new Map(buildQueue().targets.map(x=>[x.htmlUrl,x]));
  const journals=new Map;
  for(const row of rows){const j=routes.get(row.journalSourceUrl);check(j&&j.targets.some(t=>key(t)===key(row)),'TARGET_SCOPE');if(!journals.has(j.htmlUrl))journals.set(j.htmlUrl,{...j,targets:[],allKnown:j.targets,pin:{bodySha256:row.journalBodySha256,bodyBytes:row.journalBodyBytes}});journals.get(j.htmlUrl).targets.push(row)}
- check(rows.length===22&&journals.size===12&&new Set(rows.map(t=>t.detailSourceUrl)).size===12&&rows.every(t=>/^[a-f0-9]{64}$/.test(t.detailBodySha256??'')),'FROZEN_SCOPE');
+ check(rows.length===22&&journals.size===12&&new Set(rows.map(t=>t.detailSourceUrl)).size===12&&rows.filter(t=>/^[a-f0-9]{64}$/.test(t.detailBodySha256??'')).length===13,'FROZEN_SCOPE');
  return [...journals.values()].sort((a,b)=>a.htmlUrl.localeCompare(b.htmlUrl));
 }
 async function main(){
@@ -99,6 +99,7 @@ async function main(){
    const {rolls}=extractRolls(htmlSegments(html,j.date,j.day));
    for(const t of j.targets){
     try{
+     check(/^[a-f0-9]{64}$/.test(t.detailBodySha256??''),'DETAIL_PIN_MISSING');
      const u=t.detailSourceUrl;check(/^https:\/\/www\.house\.mn\.gov\/Votes\/Details\?SessionKey=(?:239|246|257|299)&BillNumber=[HS]F\d+$/.test(u),'DETAIL_URL_SCOPE');
      if(!detailCache.has(u)){
       check(Date.now()-start<180000&&requests<29,'BUDGET');requests++;
