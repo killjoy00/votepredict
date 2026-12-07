@@ -153,17 +153,17 @@
     "tax_revenue_regulation": {
       "incoming": {
         "n": 51,
-        "proposal_specific_evidence": 1,
-        "package_context_only": 2,
+        "proposal_specific_evidence": 3,
+        "package_context_only": 1,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 48,
+        "reviewed_unknown_in_bounded_screen": 47,
         "withSportsSharedReference": 2,
         "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
-        "proposal_specific_evidence": 49,
-        "package_context_only": 47,
+        "proposal_specific_evidence": 50,
+        "package_context_only": 46,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 54,
         "withSportsSharedReference": 76,
@@ -895,6 +895,314 @@
       "productionAdmissionVerified": false,
       "servingEligible": false,
       "modelWeight": 0
+    },
+    {
+      "id": "standalone-2019-HF293-author-12269",
+      "lrlId": "12269",
+      "name": "Leon M. Lillie",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269",
+      "date": "2019-02-07",
+      "session": "2019-2020",
+      "chamber": "house",
+      "seatAtAction": null,
+      "bill": "HF293",
+      "version": "As introduced",
+      "exactQuestion": "Author added Lillie; House Journal p.257.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_tax_rate_proposal_only",
+      "outcome": "Authorship only; no named vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "Introduced version adjusts combined net receipts tax rates for lawful gambling under section 297E.02 subdivision 6; lowers four marginal percentage rates from 9/18/27/36 to 6/12/18/24 while retaining the printed bracket base amounts. This is authorship before March 7 amended committee report; no attribution of the subsequent amendment.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/HF/293/?body=House",
+          "locator": "Official author list and dated House action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/HF/293/versions/0/",
+          "locator": "As-introduced text; operative sections."
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; exact historical name joined to frozen LRL identity. Historical seat null where not independently assigned. Original receipt/alias verification and admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2019-HF293-author-15496",
+      "lrlId": "15496",
+      "name": "Jeremy Munson",
+      "cohort": "incoming",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
+      "date": "2019-02-18",
+      "session": "2019-2020",
+      "chamber": "house",
+      "seatAtAction": "house:23B",
+      "bill": "HF293",
+      "version": "As introduced",
+      "exactQuestion": "Author added Munson; House Journal p.409.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_tax_rate_proposal_only",
+      "outcome": "Authorship only; no named vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "Introduced version adjusts combined net receipts tax rates for lawful gambling under section 297E.02 subdivision 6; lowers four marginal percentage rates from 9/18/27/36 to 6/12/18/24 while retaining the printed bracket base amounts. This is authorship before March 7 amended committee report; no attribution of the subsequent amendment.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/HF/293/?body=House",
+          "locator": "Official author list and dated House action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/HF/293/versions/0/",
+          "locator": "As-introduced text; operative sections."
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; exact historical name joined to frozen LRL identity. Historical seat null where not independently assigned. Original receipt/alias verification and admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2019-HF310-author-15496",
+      "lrlId": "15496",
+      "name": "Jeremy Munson",
+      "cohort": "incoming",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
+      "date": "2019-02-14",
+      "session": "2019-2020",
+      "chamber": "house",
+      "seatAtAction": "house:23B",
+      "bill": "HF310",
+      "version": "As introduced",
+      "exactQuestion": "Author added Munson; House Journal p.373.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_audit_and_reporting_proposal_only",
+      "outcome": "Authorship only; no named vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "Remove mandatory annual financial audit for chapter 349 organizations with lawful gambling receipts over $750,000; preserve commissioner-triggered audits for specified noncompliance and annual certified inventory and cash count; change related charity reporting provisions. Not elimination of all audit requirements.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/HF/310/?body=House&list=open",
+          "locator": "Official author list and dated House action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/HF/310/versions/0/",
+          "locator": "As-introduced text; operative sections."
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; exact historical name joined to frozen LRL identity. Historical seat null where not independently assigned. Original receipt/alias verification and admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2021-HF143-author-15350",
+      "lrlId": "15350",
+      "name": "Glenn H. Gruenhagen",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15350",
+      "date": "2021-01-19",
+      "session": "2021-2022",
+      "chamber": "house",
+      "seatAtAction": null,
+      "bill": "HF143",
+      "version": "As introduced",
+      "exactQuestion": "Gruenhagen listed at introduction; House Journal p.149.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_audit_and_reporting_proposal_only",
+      "outcome": "Authorship only; no named vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "Reintroduced proposal removing mandatory annual financial audit for chapter 349 organizations above $750,000 in lawful gambling receipts, retaining commissioner-triggered audits for enumerated causes and annual certified inventory and cash count; related charity reporting provisions. Distinct bill and session, same narrow policy family as 2019 HF310, not an additional independent policy dimension.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/143/?body=House",
+          "locator": "Official author list and dated House action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/143/versions/0/",
+          "locator": "As-introduced text; operative sections."
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; exact historical name joined to frozen LRL identity. Historical seat null where not independently assigned. Original receipt/alias verification and admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2021-HF143-author-15496",
+      "lrlId": "15496",
+      "name": "Jeremy Munson",
+      "cohort": "incoming",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
+      "date": "2021-02-15",
+      "session": "2021-2022",
+      "chamber": "house",
+      "seatAtAction": "house:23B",
+      "bill": "HF143",
+      "version": "As introduced",
+      "exactQuestion": "Author added Munson; House Journal p.445.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_audit_and_reporting_proposal_only",
+      "outcome": "Authorship only; no named vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "Reintroduced proposal removing mandatory annual financial audit for chapter 349 organizations above $750,000 in lawful gambling receipts, retaining commissioner-triggered audits for enumerated causes and annual certified inventory and cash count; related charity reporting provisions. Distinct bill and session, same narrow policy family as 2019 HF310, not an additional independent policy dimension.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/143/?body=House",
+          "locator": "Official author list and dated House action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/143/versions/0/",
+          "locator": "As-introduced text; operative sections."
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; exact historical name joined to frozen LRL identity. Historical seat null where not independently assigned. Original receipt/alias verification and admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2013-HF1613-author-15393",
+      "lrlId": "15393",
+      "name": "Zachary Dorholt",
+      "cohort": "incoming",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15393",
+      "date": "2013-03-18",
+      "session": "2013-2014",
+      "chamber": "house",
+      "seatAtAction": "house:14B",
+      "bill": "HF1613",
+      "version": "As introduced",
+      "exactQuestion": "Dorholt listed at introduction; printed introduction dated March 18 2013.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_bingo_location_tax_exemption_only",
+      "outcome": "Authorship only; no named vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "Introduced section 1(d) exempts organizations conducting lawful gambling at a location where bingo is the primary business from the combined net receipts tax in section 297E.02 subdivision 6. Not a general exemption for all lawful gambling. No attribution of any subsequent proposed amendment.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2013/0/HF/1613/?body=House",
+          "locator": "Official author list and dated House action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2013/0/HF/1613/versions/0/",
+          "locator": "As-introduced text; operative sections."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2013/0/HF/1613/versions/0/pdf/",
+          "locator": "Printed pp.1–2; March 18 author header and p.2 lines 2.21–2.22 (images reviewed)."
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; exact historical name joined to frozen LRL identity. Historical seat null where not independently assigned. Original receipt/alias verification and admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2024-HF5479-author-15396",
+      "lrlId": "15396",
+      "name": "Peter Fischer",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15396",
+      "date": "2024-05-18",
+      "session": "2023-2024",
+      "chamber": "house",
+      "seatAtAction": null,
+      "bill": "HF5479",
+      "version": "As introduced",
+      "exactQuestion": "Fischer sole listed author at introduction.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_racetrack_wagering_restrictions_only",
+      "outcome": "Authorship only; no named vote or passage inferred.",
+      "topics": [
+        "racing"
+      ],
+      "scope": "Introduced sections 1–7 define live/simulcast racing and historical horse racing, restrict advance-deposit and pari-mutuel betting, prohibit historical horse racing and other unauthorized gaming at licensed racetracks, and limit Racing Commission authority. Exact racetrack proposal only; no generalized casino or tribal position.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/5479/",
+          "locator": "Official author list and dated House action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/5479/versions/0/",
+          "locator": "As-introduced text; operative sections."
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; exact historical name joined to frozen LRL identity. Historical seat null where not independently assigned. Original receipt/alias verification and admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2026-HF4912-author-15523",
+      "lrlId": "15523",
+      "name": "Brad Tabke",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15523",
+      "date": "2026-04-09",
+      "session": "2025-2026",
+      "chamber": "house",
+      "seatAtAction": null,
+      "bill": "HF4912",
+      "version": "As introduced",
+      "exactQuestion": "Tabke listed at introduction with Witte.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_racing_revenue_appropriation_only",
+      "outcome": "Authorship only; no named vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "Introduced section 1(e) appropriates $2 million annually beginning FY2027 from general-fund revenue attributable to electronic pull-tabs to the Minnesota Racing Commission for Minnesota-bred Thoroughbred purses and breeder/owner support. Not a position on electronic game design, expansion, or sports betting. Companion SF5045 already reviewed; deduplicate shared Revisor 26-08322 text but preserve separate author action.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4912/",
+          "locator": "Official author list and dated House action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4912/versions/0/",
+          "locator": "As-introduced text; operative sections."
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; exact historical name joined to frozen LRL identity. Historical seat null where not independently assigned. Original receipt/alias verification and admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
     }
   ],
   "sourceExceptions": [
@@ -957,7 +1265,7 @@
       "id": "HF4410-minutes",
       "family": "online_emerging",
       "source": "https://www.house.mn.gov/Committees/minutes/94004/101663",
-      "details": "March 25 2026 minutes place action under HF4410 heading but motion/presentation/testimony text refers to HF4472. Revisor HF4410 status confirms April 7 rereferral only. Committee report PDF inaccessible to image review; no named roll or substantive position inferred. Seventh pass: official status corroborates April 7 re-referral; separate HF4472 school-survey proposal confirms the literal bill-number conflict is material. No independent named choice or substantive inference.",
+      "details": "March 25 2026 minutes place action under HF4410 heading but motion/presentation/testimony text refers to HF4472. Revisor HF4410 status confirms April 7 rereferral only. Committee report PDF inaccessible to image review; no named roll or substantive position inferred. Seventh pass: official status corroborates April 7 re-referral; separate HF4472 school-survey proposal confirms the literal bill-number conflict is material. No independent named choice or substantive inference. Eighth pass: official hearing index identifies HF4410 but does not resolve the contradictory motion text; alternate committee-report publisher URLs still inaccessible. No named choice recovered.",
       "reportUrl": "https://www.house.leg.state.mn.us/comm/docs/Nv-aZzaBMkiJzkWXk9C5LQ.pdf",
       "disposition": "ambiguous_bill_number_procedure_only"
     },
@@ -1030,7 +1338,7 @@
       "id": "HF733-rerefer-missing-nay",
       "family": "electronic_pulltabs",
       "disposition": "hold_unprinted_member_choice",
-      "details": "One nay missing from signed and HTML committee minutes; 10 named choices reconciled, no inference for 11th.",
+      "details": "One nay missing from signed and HTML committee minutes; 10 named choices reconciled, no inference for 11th. Eighth pass: official HTML minutes again enumerate six ayes and four nays while reporting 6–5; separate linked roll sheet is for the preceding tabling motion, not the re-referral question. Preserve the 10 printed choices only; no inferred eleventh choice.",
       "sources": [
         {
           "url": "https://www.house.mn.gov/Committees/minutes/94021/101098",
@@ -1227,6 +1535,62 @@
         {
           "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/756/",
           "locator": "Authors, actions, introduced version"
+        }
+      ]
+    },
+    {
+      "id": "eighth-pass-authorship-original-receipts",
+      "family": "tax_revenue_regulation_racing",
+      "disposition": "publisher_author_actions_and_introduced_text_reviewed_original_receipt_pending",
+      "details": "Eight new bill-author events across six bills; four incoming events across two identities. Preserve exact version/date, treat HF310 and HF143 as distinct historical actions on a repeated proposal; deduplicate SF5045/HF4912 companion text while preserving separate author action. Original body hash/receipt/alias validation pending. Historical Theis surname in HF1613 and HF143 not joined to incoming Geri Theis; no matching full-name historical identity established.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/HF/293/",
+          "locator": "Official authors, action dates, introduction."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/HF/310/",
+          "locator": "Official authors, action dates, introduction."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/143/",
+          "locator": "Official authors, action dates, introduction."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2013/0/HF/1613/",
+          "locator": "Official authors, action dates, introduction."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/5479/",
+          "locator": "Official authors, action dates, introduction."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4912/",
+          "locator": "Official authors, action dates, introduction."
+        }
+      ]
+    },
+    {
+      "id": "eighth-pass-standalone-safeguards-screen",
+      "family": "safeguards",
+      "disposition": "bounded_screen_no_new_projected_identity_match",
+      "details": "2013 HF1405 initial problem-gambling funding bill publisher status and original page reviewed; no roster author join. Companion SF1302 text located but official author/action status not recovered; do not assign sponsor. 2011 HF171 casino ATM restrictions first appear in later version, not introduced version; do not infer authorship of later clause. Other retrieved sports/omnibus leads excluded from standalone direction. This is a bounded proposal screen, not a complete historical legislative census.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2013/0/HF/1405/",
+          "locator": "Authors/status and as-introduced appropriation."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2013/0/HF/1405/versions/0/pdf/",
+          "locator": "Original p.1 image reviewed."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2013/0/SF/1302/versions/0/",
+          "locator": "Companion introduced text; author status unresolved."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/87/2011/0/HF/171/",
+          "locator": "Compare introduced and later versions; no direction assigned."
         }
       ]
     }
@@ -5228,8 +5592,15 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2013-HF1613-author-15393",
+              "choice": "listed_author"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -6217,6 +6588,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2021-HF143-author-15350",
+              "choice": "listed_author"
             }
           ]
         },
@@ -7460,7 +7836,7 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "cross_agent_vote",
@@ -7480,7 +7856,24 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2019-HF293-author-15496",
+              "choice": "listed_author"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2019-HF310-author-15496",
+              "choice": "listed_author"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2021-HF143-author-15496",
+              "choice": "listed_author"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -13711,6 +14104,11 @@
               "type": "reconciled_roll",
               "ref": "V3",
               "choice": "yea"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2024-HF5479-author-15396",
+              "choice": "listed_author"
             }
           ],
           "presentPosition": "unknown"
@@ -13954,6 +14352,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2019-HF293-author-12269",
+              "choice": "listed_author"
             }
           ],
           "package": [
@@ -16638,7 +17041,7 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "sponsorship",
@@ -16658,7 +17061,14 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2026-HF4912-author-15523",
+              "choice": "listed_author"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -21372,9 +21782,66 @@
       "retentionVerified": false,
       "productionAdmission": false,
       "fullCIExecuted": false
+    },
+    "eighthPass": {
+      "newAuthorshipEvents": 8,
+      "newAuthorshipBills": 6,
+      "distinctMembers": 6,
+      "incomingAuthorshipEvents": 4,
+      "incomingIdentities": 2,
+      "directCoverageDelta": {
+        "tribal_exclusivity": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "racing": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "charitable": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "electronic_pulltabs": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "casino_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "online_emerging": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "tax_revenue_regulation": {
+          "incoming": 2,
+          "returning": 1
+        },
+        "safeguards": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "general_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "lottery": {
+          "incoming": 0,
+          "returning": 0
+        }
+      },
+      "sourceScreens": [
+        "HF1405/SF1302 standalone treatment appropriation: no verified roster author join; HF171 later version ATM clause not assigned to initial authors.",
+        "HF733 missing nay and HF4410 ambiguous minutes remain held after publisher follow-up.",
+        "SF2219 37-choice hold unchanged; no competing archive operation."
+      ],
+      "retentionVerified": false,
+      "productionAdmission": false,
+      "fullCIExecuted": false
     }
   },
-  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission. Seventh pass: reconcile H1938A3 exact question with A13 already adopted; add one named amendment event and 13 projected votes, supersede prior Norris scope hold without duplicating choice. Retain A23-0111 alternative URL only after alias/receipt preflight, along with A13, A3 and minutes. Distinguish sponsorship events for six bills from roll choices; deduplicate companion text and avoid attributing later amendments to initial authors. Social-game exception is exact proposal only, not general position. No promotion of other held choices or present-position inference.",
+  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission. Seventh pass: reconcile H1938A3 exact question with A13 already adopted; add one named amendment event and 13 projected votes, supersede prior Norris scope hold without duplicating choice. Retain A23-0111 alternative URL only after alias/receipt preflight, along with A13, A3 and minutes. Distinguish sponsorship events for six bills from roll choices; deduplicate companion text and avoid attributing later amendments to initial authors. Social-game exception is exact proposal only, not general position. No promotion of other held choices or present-position inference. Eighth pass: preserve separate dated authorship actions (especially incoming Dorholt and Munson) on exact introduced proposals; tax/audit authorship maps to regulation, not a generalized charity expansion stance. Preserve repeated-session audit bills as two events but not independent topics. No surname-only Theis join. SF5045/HF4912 shared original text subject to alias preflight, distinct author actions. Do not promote held safeguards, HF733, HF4410, or SF2219 choices. All present positions unknown.",
   "newQuestionEvidence": [
     {
       "id": "standalone-2026-SF4515-passage",
