@@ -102,10 +102,10 @@
       },
       "returning": {
         "n": 150,
-        "proposal_specific_evidence": 85,
+        "proposal_specific_evidence": 86,
         "package_context_only": 2,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 63,
+        "reviewed_unknown_in_bounded_screen": 62,
         "withSportsSharedReference": 0,
         "withUnresolvedLead": 0
       }
@@ -162,10 +162,10 @@
       },
       "returning": {
         "n": 150,
-        "proposal_specific_evidence": 47,
-        "package_context_only": 48,
+        "proposal_specific_evidence": 49,
+        "package_context_only": 47,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 55,
+        "reviewed_unknown_in_bounded_screen": 54,
         "withSportsSharedReference": 76,
         "withUnresolvedLead": 0
       }
@@ -202,10 +202,10 @@
       },
       "returning": {
         "n": 150,
-        "proposal_specific_evidence": 1,
+        "proposal_specific_evidence": 4,
         "package_context_only": 3,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 146,
+        "reviewed_unknown_in_bounded_screen": 143,
         "withSportsSharedReference": 0,
         "withUnresolvedLead": 0
       }
@@ -545,6 +545,356 @@
       "productionAdmissionVerified": false,
       "servingEligible": false,
       "modelWeight": 0
+    },
+    {
+      "id": "standalone-2025-HF357-author-15601",
+      "lrlId": "15601",
+      "name": "Bobbie V. Harder",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15601",
+      "date": "2025-02-13",
+      "session": "2025-2026",
+      "chamber": "house",
+      "seatAtAction": null,
+      "bill": "HF357",
+      "version": "As introduced",
+      "exactQuestion": "Listed author at introduction.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_social_game_exception_only",
+      "outcome": "Authorship only; no member vote or passage inferred.",
+      "topics": [
+        "general_expansion"
+      ],
+      "scope": "Narrow social-game exception for hasenpfeffer under section 609.761 subdivision 3; existing prize/financial-benefit limits remain. Not commercial or tribal casino expansion, not general gambling authorization.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/357/",
+          "locator": "Official authors and dated introduction/added-author action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/357/versions/0/",
+          "locator": "As-introduced Revisor text, operative section."
+        }
+      ],
+      "sourceReview": "Official publisher bill status and as-introduced text reviewed; crossmatched frozen LRL identity. Historical district not assigned. Retention, alias preflight and canonical admission pending. No current or general policy position inferred.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2025-HF357-author-15646",
+      "lrlId": "15646",
+      "name": "Terry M. Stier",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15646",
+      "date": "2025-02-13",
+      "session": "2025-2026",
+      "chamber": "house",
+      "seatAtAction": null,
+      "bill": "HF357",
+      "version": "As introduced",
+      "exactQuestion": "Listed author at introduction.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_social_game_exception_only",
+      "outcome": "Authorship only; no member vote or passage inferred.",
+      "topics": [
+        "general_expansion"
+      ],
+      "scope": "Narrow social-game exception for hasenpfeffer under section 609.761 subdivision 3; existing prize/financial-benefit limits remain. Not commercial or tribal casino expansion, not general gambling authorization.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/357/",
+          "locator": "Official authors and dated introduction/added-author action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/357/versions/0/",
+          "locator": "As-introduced Revisor text, operative section."
+        }
+      ],
+      "sourceReview": "Official publisher bill status and as-introduced text reviewed; crossmatched frozen LRL identity. Historical district not assigned. Retention, alias preflight and canonical admission pending. No current or general policy position inferred.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2025-HF357-author-15523",
+      "lrlId": "15523",
+      "name": "Brad Tabke",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15523",
+      "date": "2025-03-06",
+      "session": "2025-2026",
+      "chamber": "house",
+      "seatAtAction": null,
+      "bill": "HF357",
+      "version": "As introduced",
+      "exactQuestion": "Listed author added to bill on March 6 2025.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_social_game_exception_only",
+      "outcome": "Authorship only; no member vote or passage inferred.",
+      "topics": [
+        "general_expansion"
+      ],
+      "scope": "Narrow social-game exception for hasenpfeffer under section 609.761 subdivision 3; existing prize/financial-benefit limits remain. Not commercial or tribal casino expansion, not general gambling authorization.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/357/",
+          "locator": "Official authors and dated introduction/added-author action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/357/versions/0/",
+          "locator": "As-introduced Revisor text, operative section."
+        }
+      ],
+      "sourceReview": "Official publisher bill status and as-introduced text reviewed; crossmatched frozen LRL identity. Historical district not assigned. Retention, alias preflight and canonical admission pending. No current or general policy position inferred.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2021-SF267-author-15487",
+      "lrlId": "15487",
+      "name": "Mark W. Koran",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15487",
+      "date": "2021-01-25",
+      "session": "2021-2022",
+      "chamber": "senate",
+      "seatAtAction": null,
+      "bill": "SF267",
+      "version": "As introduced",
+      "exactQuestion": "Listed author at introduction.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_equipment_licensing_proposal_only",
+      "outcome": "Authorship only; no member vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "Lawful-gambling equipment sale/lease restrictions involving licensed distributors, removing exception for electronic pull-tab and bingo software. Regulation only; no tax-rate, game authorization or current position inferred.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/267/",
+          "locator": "Official authors and dated introduction/added-author action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/267/versions/0/",
+          "locator": "As-introduced Revisor text, operative section."
+        }
+      ],
+      "sourceReview": "Official publisher bill status and as-introduced text reviewed; crossmatched frozen LRL identity. Historical district not assigned. Retention, alias preflight and canonical admission pending. No current or general policy position inferred.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2021-SF267-author-15381",
+      "lrlId": "15381",
+      "name": "John A. Hoffman",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+      "date": "2021-01-25",
+      "session": "2021-2022",
+      "chamber": "senate",
+      "seatAtAction": null,
+      "bill": "SF267",
+      "version": "As introduced",
+      "exactQuestion": "Listed author at introduction.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_equipment_licensing_proposal_only",
+      "outcome": "Authorship only; no member vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "Lawful-gambling equipment sale/lease restrictions involving licensed distributors, removing exception for electronic pull-tab and bingo software. Regulation only; no tax-rate, game authorization or current position inferred.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/267/",
+          "locator": "Official authors and dated introduction/added-author action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/267/versions/0/",
+          "locator": "As-introduced Revisor text, operative section."
+        }
+      ],
+      "sourceReview": "Official publisher bill status and as-introduced text reviewed; crossmatched frozen LRL identity. Historical district not assigned. Retention, alias preflight and canonical admission pending. No current or general policy position inferred.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2024-SF4853-author-15564",
+      "lrlId": "15564",
+      "name": "Aric Putnam",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15564",
+      "date": "2024-03-11",
+      "session": "2023-2024",
+      "chamber": "senate",
+      "seatAtAction": null,
+      "bill": "SF4853",
+      "version": "As introduced",
+      "exactQuestion": "Listed author at introduction.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_compliance_deadline_extension_only",
+      "outcome": "Authorship only; no member vote or passage inferred.",
+      "topics": [
+        "electronic_pulltabs"
+      ],
+      "scope": "Extend removal deadline for nonconforming electronic games from December 31 2024 to December 31 2026 under 2023 chapter 64 article 13 section 15. Not repeal of restrictions or support for all games. Companion HF4588 same Revisor 24-06654; preflight shared text.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/SF/4853/",
+          "locator": "Official authors and dated introduction/added-author action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/SF/4853/versions/0/",
+          "locator": "As-introduced Revisor text, operative section."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2023/0/Session%2BLaw/Chapter/64/",
+          "locator": "Article 13 section 15 underlying transition rule"
+        }
+      ],
+      "sourceReview": "Official publisher bill status and as-introduced text reviewed; crossmatched frozen LRL identity. Historical district not assigned. Retention, alias preflight and canonical admission pending. No current or general policy position inferred.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2024-HF4588-author-15609",
+      "lrlId": "15609",
+      "name": "Matt Norris",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15609",
+      "date": "2024-03-04",
+      "session": "2023-2024",
+      "chamber": "house",
+      "seatAtAction": null,
+      "bill": "HF4588",
+      "version": "As introduced",
+      "exactQuestion": "Listed author at introduction.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_compliance_deadline_extension_only",
+      "outcome": "Authorship only; no member vote or passage inferred.",
+      "topics": [
+        "electronic_pulltabs"
+      ],
+      "scope": "Extend removal deadline for nonconforming electronic games from December 31 2024 to December 31 2026 under 2023 chapter 64 article 13 section 15. Not repeal of restrictions or support for all games. Companion SF4853 same Revisor 24-06654; preflight shared text.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/4588/",
+          "locator": "Official authors and dated introduction/added-author action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/4588/versions/0/",
+          "locator": "As-introduced Revisor text, operative section."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2023/0/Session%2BLaw/Chapter/64/",
+          "locator": "Article 13 section 15 underlying transition rule"
+        }
+      ],
+      "sourceReview": "Official publisher bill status and as-introduced text reviewed; crossmatched frozen LRL identity. Historical district not assigned. Retention, alias preflight and canonical admission pending. No current or general policy position inferred.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2021-HF897-author-15527",
+      "lrlId": "15527",
+      "name": "John Huot",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15527",
+      "date": "2021-02-08",
+      "session": "2021-2022",
+      "chamber": "house",
+      "seatAtAction": null,
+      "bill": "HF897",
+      "version": "As introduced",
+      "exactQuestion": "Listed author at introduction.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_board_governance_proposal_only",
+      "outcome": "Authorship only; no member vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "As-introduced Gambling Control Board membership continuation after expiration of term, until successor appointed and qualified. Do not attribute subsequent first-engrossment raffle/card changes to original sponsorship. Companion SF756 same Revisor 21-02421.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/897/",
+          "locator": "Official authors and dated introduction/added-author action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/897/versions/0/",
+          "locator": "As-introduced Revisor text, operative section."
+        }
+      ],
+      "sourceReview": "Official publisher bill status and as-introduced text reviewed; crossmatched frozen LRL identity. Historical district not assigned. Retention, alias preflight and canonical admission pending. No current or general policy position inferred.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2021-SF756-author-15487",
+      "lrlId": "15487",
+      "name": "Mark W. Koran",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15487",
+      "date": "2021-02-08",
+      "session": "2021-2022",
+      "chamber": "senate",
+      "seatAtAction": null,
+      "bill": "SF756",
+      "version": "As introduced",
+      "exactQuestion": "Listed author at introduction.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_specific_board_governance_proposal_only",
+      "outcome": "Authorship only; no member vote or passage inferred.",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "scope": "As-introduced Gambling Control Board membership continuation after expiration of term, until successor appointed and qualified. Companion HF897 same Revisor 21-02421; no attribution of later version's provisions.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/756/",
+          "locator": "Official authors and dated introduction/added-author action."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/756/versions/0/",
+          "locator": "As-introduced Revisor text, operative section."
+        }
+      ],
+      "sourceReview": "Official publisher bill status and as-introduced text reviewed; crossmatched frozen LRL identity. Historical district not assigned. Retention, alias preflight and canonical admission pending. No current or general policy position inferred.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
     }
   ],
   "sourceExceptions": [
@@ -576,14 +926,38 @@
     {
       "id": "HF1938-A3",
       "family": "electronic_pulltabs",
-      "disposition": "hold_exact_base_scope",
-      "details": "H1938A3 named choice exists in baseline committee follow-up; base A23-0111 inaccessible; no new promotion."
+      "disposition": "publisher_exact_amended_scope_and_named_roll_reconciled_original_receipt_pending",
+      "details": "Publisher HTML and PDF minutes, A3 and exact A23-0111 base pages, and preceding A13 changes visually reviewed. Full named roster attendance disambiguates Anderson, Olsons, Lee and Smith. Crossmatch to frozen LRL identities; historical district not independently verified in this pass. Source alias/retention and admission pending. Supersedes prior Norris A3 exact_proposal_scope_hold; deduplicate that lead. Separate 12–8 referral remains procedural only. Delete provisions limiting lawful games/features to chapter-authorized ones, requiring manual activation of each electronic pull-tab ticket and separate row reveals, testing-laboratory certification, and defining manual activation with visual-impairment accommodation. H1938A13 was adopted before A3; it restored the old facsimile wording and removed the proposed new paper-ticket design/gameplay/prize-structure requirement, and added effective dates for games approved after June 30 2024. Do NOT attribute a vote on the already-removed design/gameplay language, on each deleted provision separately, on the full tax bill, or on general/current gambling expansion. Yea favors deleting the amended sections as a group; nay opposes their deletion.",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/Committees/minutes/93024/100459",
+          "locator": "April 19 2023 Taxes Committee attendance and separate H1938A3 motion, 8 ayes, 12 nays, Davids excused; A23-0111 and H1938A13 adopted first."
+        },
+        {
+          "url": "https://www.house.mn.gov/comm/docs/YMyEUxPWCUCfjACzSNzquw.pdf",
+          "locator": "Official minutes PDF pp.1–2, images reviewed; named attendance and H1938A3 roll."
+        },
+        {
+          "url": "https://www.house.mn.gov/comm/docs/JWkK2l63akKBwD2xkwgt3A.pdf",
+          "locator": "A23-0111 dated 04/17/23 10:20 am, printed/PDF pp.251–252, Article 12 sections 13–15, images reviewed. Prior inaccessible meeting URL I8eWgvhPskaHStk0ZWMInw.pdf is an alias candidate only; no byte identity claimed."
+        },
+        {
+          "url": "https://www.house.mn.gov/comm/docs/cx5F9lz4HEaLJmYZVGd1qw.pdf",
+          "locator": "H1938A13 dated 04/19/23 08:13 am, p.8 lines 8.17–8.27, image reviewed: restores old facsimile language, deletes new design/gameplay/prize wording, adds effective dates to sections 13–15 for games approved after June 30 2024."
+        },
+        {
+          "url": "https://www.house.mn.gov/comm/docs/KIjOiUDJ80yAA6IBESwBTg.pdf",
+          "locator": "H1938A3 p.1 lines 1.1–1.6, image reviewed; delete sections 13, 14 and 15 and renumber."
+        }
+      ],
+      "matchedProjectedChoices": 13,
+      "namedChoiceReference": "standalone-2023-HF1938-A3"
     },
     {
       "id": "HF4410-minutes",
       "family": "online_emerging",
       "source": "https://www.house.mn.gov/Committees/minutes/94004/101663",
-      "details": "March 25 2026 minutes place action under HF4410 heading but motion/presentation/testimony text refers to HF4472. Revisor HF4410 status confirms April 7 rereferral only. Committee report PDF inaccessible to image review; no named roll or substantive position inferred.",
+      "details": "March 25 2026 minutes place action under HF4410 heading but motion/presentation/testimony text refers to HF4472. Revisor HF4410 status confirms April 7 rereferral only. Committee report PDF inaccessible to image review; no named roll or substantive position inferred. Seventh pass: official status corroborates April 7 re-referral; separate HF4472 school-survey proposal confirms the literal bill-number conflict is material. No independent named choice or substantive inference.",
       "reportUrl": "https://www.house.leg.state.mn.us/comm/docs/Nv-aZzaBMkiJzkWXk9C5LQ.pdf",
       "disposition": "ambiguous_bill_number_procedure_only"
     },
@@ -637,13 +1011,13 @@
     {
       "id": "tribal-standalone",
       "family": "tribal_exclusivity",
-      "details": "All existing references in this topic are sports-exclusive licensing proposals or package context. No separate tribal gaming position established by this bounded pass. A52 Cohasset casino author review has no projected member-linked sponsorship row; no inference. Sixth pass: HF2795 2012 amended passage/repassage includes tribal simulcast agreements, but this is not an independent tribal exclusivity or casino authorization question. Add as exact-bill package context only; 16 matched returning identities across chambers.",
+      "details": "All existing references in this topic are sports-exclusive licensing proposals or package context. No separate tribal gaming position established by this bounded pass. A52 Cohasset casino author review has no projected member-linked sponsorship row; no inference. Sixth pass: HF2795 2012 amended passage/repassage includes tribal simulcast agreements, but this is not an independent tribal exclusivity or casino authorization question. Add as exact-bill package context only; 16 matched returning identities across chambers. Seventh pass: Cohasset SF3086 2023 status identifies Eichorn; no exact frozen-roster authorship joined. No new standalone tribal authorization question.",
       "disposition": "reviewed_unknown_all_roster_standalone"
     },
     {
       "id": "online-casino",
       "family": "online_emerging",
-      "details": "Sweepstakes, prediction markets, fantasy contests, loot boxes and online casino authorization are distinct products. Existing evidence does not establish a standalone iCasino authorization position. Further proposal-level primary source review remains open. New loot-box sponsorships and SF4515 A-3 mover concern distinct emerging products, not online-casino authorization.",
+      "details": "Sweepstakes, prediction markets, fantasy contests, loot boxes and online casino authorization are distinct products. Existing evidence does not establish a standalone iCasino authorization position. Further proposal-level primary source review remains open. New loot-box sponsorships and SF4515 A-3 mover concern distinct emerging products, not online-casino authorization. Seventh pass: 2009 HF2370 investigation-approval restriction authors Garofalo, Brown and Hosch did not join the frozen roster; not an iCasino authorization proposal. No new standalone iCasino authorization finding.",
       "disposition": "reviewed_unknown_specific_product"
     },
     {
@@ -821,6 +1195,38 @@
         {
           "url": "https://www.mnsenate.gov/journals/2011-2012/20120329096.pdf",
           "locator": "Printed pp.5293–5294"
+        }
+      ]
+    },
+    {
+      "id": "seventh-pass-standalone-authorship-original-receipts",
+      "family": "electronic_pulltabs_tax_revenue_regulation_general_expansion",
+      "disposition": "publisher_author_actions_and_introduced_text_reviewed_original_receipt_pending",
+      "details": "Nine matched authorship events across six bills. Shared Revisor identifiers for HF4588/SF4853 and HF897/SF756 require deduplication; preserve distinct author actions. Narrow social-game exception counts as specific proposal evidence only; no broad expansion stance. No exact archive readback or new retention.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/357/",
+          "locator": "Authors, actions, introduced version"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/267/",
+          "locator": "Authors, actions, introduced version"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/SF/4853/",
+          "locator": "Authors, actions, introduced version"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/4588/",
+          "locator": "Authors, actions, introduced version"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/897/",
+          "locator": "Authors, actions, introduced version"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/756/",
+          "locator": "Authors, actions, introduced version"
         }
       ]
     }
@@ -1845,6 +2251,11 @@
               "type": "reconciled_roll",
               "ref": "V20",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
+              "choice": "yea"
             }
           ],
           "package": [
@@ -2207,6 +2618,11 @@
             {
               "type": "reconciled_roll",
               "ref": "V20",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
               "choice": "yea"
             }
           ],
@@ -4910,8 +5326,15 @@
           "presentPosition": "unknown"
         },
         "electronic_pulltabs": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2024-SF4853-author-15564",
+              "choice": "listed_author"
+            }
+          ]
         },
         "casino_expansion": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -5614,8 +6037,15 @@
           "presentPosition": "unknown"
         },
         "general_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2025-HF357-author-15601",
+              "choice": "listed_author"
+            }
+          ]
         },
         "lottery": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -6817,6 +7247,11 @@
               "type": "reconciled_roll",
               "ref": "V20",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
+              "choice": "yea"
             }
           ],
           "package": [
@@ -6952,8 +7387,15 @@
           "presentPosition": "unknown"
         },
         "general_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2025-HF357-author-15646",
+              "choice": "listed_author"
+            }
+          ]
         },
         "lottery": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -7839,6 +8281,11 @@
             {
               "type": "reconciled_roll",
               "ref": "V20",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
               "choice": "nay"
             }
           ],
@@ -8981,7 +9428,7 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
@@ -9009,7 +9456,19 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2021-SF267-author-15487",
+              "choice": "listed_author"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2021-SF756-author-15487",
+              "choice": "listed_author"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -10291,6 +10750,16 @@
               "type": "reconciled_roll",
               "ref": "V20",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
+              "choice": "nay"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2024-HF4588-author-15609",
+              "choice": "listed_author"
             }
           ],
           "package": [
@@ -10944,6 +11413,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2021-SF267-author-15381",
+              "choice": "listed_author"
             }
           ]
         },
@@ -13982,6 +14456,11 @@
               "type": "reconciled_roll",
               "ref": "V20",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
+              "choice": "nay"
             }
           ],
           "package": [
@@ -15186,6 +15665,11 @@
               "type": "reconciled_roll",
               "ref": "V20",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
+              "choice": "nay"
             }
           ],
           "package": [
@@ -15366,6 +15850,11 @@
             {
               "type": "reconciled_roll",
               "ref": "V20",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
               "choice": "nay"
             }
           ],
@@ -16176,8 +16665,15 @@
           "presentPosition": "unknown"
         },
         "general_expansion": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "proposal_specific_evidence",
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2025-HF357-author-15523",
+              "choice": "listed_author"
+            }
+          ]
         },
         "lottery": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -16757,7 +17253,7 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "proposal_specific_evidence",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -16775,7 +17271,14 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2021-HF897-author-15527",
+              "choice": "listed_author"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -17024,6 +17527,11 @@
               "type": "representative_statement",
               "ref": "statement:0",
               "choice": "opposed"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
+              "choice": "yea"
             }
           ],
           "package": [
@@ -17687,6 +18195,11 @@
             {
               "type": "reconciled_roll",
               "ref": "V20",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
               "choice": "nay"
             }
           ],
@@ -18729,6 +19242,11 @@
               "type": "reconciled_roll",
               "ref": "V20",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
+              "choice": "nay"
             }
           ],
           "package": [
@@ -19408,6 +19926,11 @@
             {
               "type": "reconciled_roll",
               "ref": "V20",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
               "choice": "nay"
             }
           ],
@@ -20173,6 +20696,11 @@
               "type": "reconciled_roll",
               "ref": "V20",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2023-HF1938-A3",
+              "choice": "nay"
             }
           ],
           "package": [
@@ -20774,9 +21302,79 @@
       "originalRetentionVerified": false,
       "fullCIExecuted": false,
       "sourceScreen": "Targeted publisher searches for standalone compact/casino/online authorization and safeguards returned existing sports packages, historical proposals already screened, and SF1753 companion HF1935 (Albright, not projected); no new independent iCasino authorization or standalone safeguards claim."
+    },
+    "seventhPass": {
+      "namedQuestion": "standalone-2023-HF1938-A3",
+      "namedVotes": 20,
+      "excused": 1,
+      "matchedProjectedVotes": 13,
+      "newAuthorshipEvents": 9,
+      "newAuthorshipBills": 6,
+      "distinctMatchedMembers": 20,
+      "newTopicLinks": 22,
+      "directCoverageDelta": {
+        "tribal_exclusivity": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "racing": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "charitable": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "electronic_pulltabs": {
+          "incoming": 0,
+          "returning": 1
+        },
+        "casino_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "online_emerging": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "tax_revenue_regulation": {
+          "incoming": 0,
+          "returning": 2
+        },
+        "safeguards": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "general_expansion": {
+          "incoming": 0,
+          "returning": 3
+        },
+        "lottery": {
+          "incoming": 0,
+          "returning": 0
+        }
+      },
+      "scopeCorrection": "H1938A13 restored preexisting facsimile language and removed proposed design/gameplay/prize-structure language before A3, so final A3 classification excludes that language.",
+      "sourceScreens": [
+        {
+          "topic": "incoming",
+          "details": "Prior baseline individually screens 51; this pass targeted follow-up leads, not a new exhaustive 51-person screen. Braxton Seifert video locator found (https://vimeo.com/1181611136) but no relevant verified transcript or video-content review; remain unknown. Amáda Márquez Simula questionnaire expansion item unanswered; no position inferred. Ford and McKee local leads belong to #1697. No new incoming standalone evidence."
+        },
+        {
+          "topic": "tribal/casino/online",
+          "details": "Bounded follow-up found no additional exact roster-joined standalone authorization; Cohasset SF3086 (2023) and HF2370 (2009) author screens nonmatches, sports and omnibus context not used as standalone."
+        },
+        {
+          "topic": "SF2219",
+          "details": "Existing fingerprinted original/37-member hold unchanged; no operator response found at this check. No new protected acquisition."
+        }
+      ],
+      "retentionVerified": false,
+      "productionAdmission": false,
+      "fullCIExecuted": false
     }
   },
-  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission.",
+  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission. Seventh pass: reconcile H1938A3 exact question with A13 already adopted; add one named amendment event and 13 projected votes, supersede prior Norris scope hold without duplicating choice. Retain A23-0111 alternative URL only after alias/receipt preflight, along with A13, A3 and minutes. Distinguish sponsorship events for six bills from roll choices; deduplicate companion text and avoid attributing later amendments to initial authors. Social-game exception is exact proposal only, not general position. No promotion of other held choices or present-position inference.",
   "newQuestionEvidence": [
     {
       "id": "standalone-2026-SF4515-passage",
@@ -27457,6 +28055,255 @@
       "productionAdmissionVerified": false,
       "servingEligible": false,
       "modelWeight": 0
+    },
+    {
+      "id": "standalone-2023-HF1938-A3",
+      "session": "2023-2024",
+      "chamber": "house",
+      "bill": "HF1938",
+      "date": "2023-04-19",
+      "version": "A23-0111 as amended by adopted H1938A13; subsequent H1938A3 deletion motion",
+      "exactQuestion": "Adopt H1938A3, deleting Article 12 sections 13–15 of A23-0111 as amended by H1938A13",
+      "evidenceType": "new_publisher_roll",
+      "outcome": "failed",
+      "scope": "Delete provisions limiting lawful games/features to chapter-authorized ones, requiring manual activation of each electronic pull-tab ticket and separate row reveals, testing-laboratory certification, and defining manual activation with visual-impairment accommodation. H1938A13 was adopted before A3; it restored the old facsimile wording and removed the proposed new paper-ticket design/gameplay/prize-structure requirement, and added effective dates for games approved after June 30 2024. Do NOT attribute a vote on the already-removed design/gameplay language, on each deleted provision separately, on the full tax bill, or on general/current gambling expansion. Yea favors deleting the amended sections as a group; nay opposes their deletion.",
+      "topics": [
+        "electronic_pulltabs"
+      ],
+      "packageTopics": [],
+      "classification": "exact_standalone_amendment_question",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/Committees/minutes/93024/100459",
+          "locator": "April 19 2023 Taxes Committee attendance and separate H1938A3 motion, 8 ayes, 12 nays, Davids excused; A23-0111 and H1938A13 adopted first."
+        },
+        {
+          "url": "https://www.house.mn.gov/comm/docs/YMyEUxPWCUCfjACzSNzquw.pdf",
+          "locator": "Official minutes PDF pp.1–2, images reviewed; named attendance and H1938A3 roll."
+        },
+        {
+          "url": "https://www.house.mn.gov/comm/docs/JWkK2l63akKBwD2xkwgt3A.pdf",
+          "locator": "A23-0111 dated 04/17/23 10:20 am, printed/PDF pp.251–252, Article 12 sections 13–15, images reviewed. Prior inaccessible meeting URL I8eWgvhPskaHStk0ZWMInw.pdf is an alias candidate only; no byte identity claimed."
+        },
+        {
+          "url": "https://www.house.mn.gov/comm/docs/cx5F9lz4HEaLJmYZVGd1qw.pdf",
+          "locator": "H1938A13 dated 04/19/23 08:13 am, p.8 lines 8.17–8.27, image reviewed: restores old facsimile language, deletes new design/gameplay/prize wording, adds effective dates to sections 13–15 for games approved after June 30 2024."
+        },
+        {
+          "url": "https://www.house.mn.gov/comm/docs/KIjOiUDJ80yAA6IBESwBTg.pdf",
+          "locator": "H1938A3 p.1 lines 1.1–1.6, image reviewed; delete sections 13, 14 and 15 and renumber."
+        }
+      ],
+      "tally": {
+        "yea": 8,
+        "nay": 12,
+        "excused": 1
+      },
+      "namedYeaList": [
+        "Anderson",
+        "Joy",
+        "Koznick",
+        "Olson, B.",
+        "Robbins",
+        "Swedzinski",
+        "Wiener",
+        "Witte"
+      ],
+      "namedNayList": [
+        "Gomez",
+        "Norris",
+        "Agbaje",
+        "Brand",
+        "Elkins",
+        "Howard",
+        "Lee",
+        "Lislegard",
+        "Olson, L.",
+        "Pinto",
+        "Smith",
+        "Youakim"
+      ],
+      "namedExcusedList": [
+        "Davids"
+      ],
+      "choices": [
+        {
+          "lrlId": "15591",
+          "name": "Jim Joy",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15591",
+          "printedName": "Joy",
+          "seatAtAction": null,
+          "choice": "yea",
+          "castBy": null,
+          "classification": "yea_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15436",
+          "name": "Jon Koznick",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15436",
+          "printedName": "Koznick",
+          "seatAtAction": null,
+          "choice": "yea",
+          "castBy": null,
+          "classification": "yea_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15544",
+          "name": "Bjorn Olson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15544",
+          "printedName": "Olson, B.",
+          "seatAtAction": null,
+          "choice": "yea",
+          "castBy": null,
+          "classification": "yea_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15593",
+          "name": "Mike Wiener",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15593",
+          "printedName": "Wiener",
+          "seatAtAction": null,
+          "choice": "yea",
+          "castBy": null,
+          "classification": "yea_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15531",
+          "name": "Aisha Gomez",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15531",
+          "printedName": "Gomez",
+          "seatAtAction": null,
+          "choice": "nay",
+          "castBy": null,
+          "classification": "nay_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15609",
+          "name": "Matt Norris",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15609",
+          "printedName": "Norris",
+          "seatAtAction": null,
+          "choice": "nay",
+          "castBy": null,
+          "classification": "nay_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15551",
+          "name": "Esther Agbaje",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15551",
+          "printedName": "Agbaje",
+          "seatAtAction": null,
+          "choice": "nay",
+          "castBy": null,
+          "classification": "nay_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15517",
+          "name": "Steve Elkins",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15517",
+          "printedName": "Elkins",
+          "seatAtAction": null,
+          "choice": "nay",
+          "castBy": null,
+          "classification": "nay_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15518",
+          "name": "Michael Howard",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15518",
+          "printedName": "Howard",
+          "seatAtAction": null,
+          "choice": "nay",
+          "castBy": null,
+          "classification": "nay_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15576",
+          "name": "Liz Lee",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15576",
+          "printedName": "Lee",
+          "seatAtAction": null,
+          "choice": "nay",
+          "castBy": null,
+          "classification": "nay_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15444",
+          "name": "Dave Pinto",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15444",
+          "printedName": "Pinto",
+          "seatAtAction": null,
+          "choice": "nay",
+          "castBy": null,
+          "classification": "nay_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15606",
+          "name": "Andrew Smith",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15606",
+          "printedName": "Smith",
+          "seatAtAction": null,
+          "choice": "nay",
+          "castBy": null,
+          "classification": "nay_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        },
+        {
+          "lrlId": "15450",
+          "name": "Cheryl Youakim",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15450",
+          "printedName": "Youakim",
+          "seatAtAction": null,
+          "choice": "nay",
+          "castBy": null,
+          "classification": "nay_on_deletion_of_amended_sections_only",
+          "identityBasis": "Exact full name in April 19 2023 House Taxes Committee attendance and named H1938A3 roll, joined to frozen LRL identity. Historical district not assigned."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Anderson",
+        "Robbins",
+        "Swedzinski",
+        "Witte",
+        "Brand",
+        "Lislegard",
+        "Olson, L."
+      ],
+      "excusedProjectedIdentity": {
+        "printedName": "Davids",
+        "lrlId": "10123",
+        "disposition": "excused; no vote assigned"
+      },
+      "sourceReview": "Publisher HTML and PDF minutes, A3 and exact A23-0111 base pages, and preceding A13 changes visually reviewed. Full named roster attendance disambiguates Anderson, Olsons, Lee and Smith. Crossmatch to frozen LRL identities; historical district not independently verified in this pass. Source alias/retention and admission pending. Supersedes prior Norris A3 exact_proposal_scope_hold; deduplicate that lead. Separate 12–8 referral remains procedural only.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
     }
   ],
   "crossAgentReuse": {
@@ -27547,6 +28394,9 @@
         "lrlId": "15701",
         "disposition": "Reuse Olson owner closeout references for SB1077 (raffle eligibility), HB5546 (horse racing), SB109 (casino ATM cash benefits) and HB5009 roll 145 procedural appeal; do not duplicate or count as admitted standalone direct evidence before owner receipt verification.",
         "archiveQueue": "https://github.com/killjoy00/votepredict/blob/olson-source-verification-1697-20261206/docs/evaluation/source-proof/2027-olson-profile-integration-index-20261206.json"
+      },
+      "seventhPass": {
+        "disposition": "Reuse existing #1697 SF151 Munson intake key 257:SF151:2021-04-29:6895:1; historical lane reports it indexed. Not a second member record or new retention assertion."
       }
     }
   }
