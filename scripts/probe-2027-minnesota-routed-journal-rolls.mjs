@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {blocksFor,readNames,capture} from './probe-2027-minnesota-targeted-journal-questions.mjs';
+import {blocksFor,capture} from './probe-2027-minnesota-targeted-journal-questions.mjs';
 const sha=v=>createHash('sha256').update(v).digest('hex');
 const check=(x,e)=>{if(!x)throw Error(e)};
 const people={'15393':'Dorholt','15496':'Munson','15524':'Cantrell'};
@@ -10,6 +10,22 @@ const key=x=>x.lrlId+':'+x.eventKey;
 const dir='docs/evaluation/source-proof/';
 const read=n=>JSON.parse(readFileSync(dir+n,'utf8'));
 const normalize=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+// Older House journals use compound initials (e.g. Ward, J.A.) and literal
+// "* * *" separators around printed-page headings. Accept those exact forms,
+// not arbitrary skipped paragraphs. Keep complete counts and disjoint rosters.
+const rosterName=/^(?:Spk\. )?[A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, (?:[A-Z]\. ?){1,3})?$/u;
+function skipPageMarkers(blocks,i){
+ let k=0;while(blocks[i]?.s==='* * *'&&k<2){i++;k++}return i;
+}
+function readRoster(blocks,i,n){
+ const names=[];
+ for(let k=0;k<n;k++){
+  i=skipPageMarkers(blocks,i);
+  const v=blocks[i]?.s;if(!v||!rosterName.test(v))return null;
+  names.push(v);i++;
+ }
+ return {names,next:skipPageMarkers(blocks,i)};
+}
 const billRefs=s=>[...new Set([...s.matchAll(/\b([HS])\s*\.\s*F\s*\.\s*No\.?\s*(\d{1,5})\b/gi)].map(m=>m[1].toUpperCase()+'F'+Number(m[2])))];
 const questionPattern=/^((?:The|the) (?:question|vote) (?:was taken|recurred) on .+? and the roll was called\.)\s*(?:There were (\d{1,3}) yeas and (\d{1,3}) nays as follows:)?$/i;
 const countPattern=/^There were (\d{1,3}) yeas and (\d{1,3}) nays as follows:$/i;
@@ -32,7 +48,7 @@ function billContext(question,between,excused){
   if(!actor||(!question.toLowerCase().includes(actor.toLowerCase())&&!/Shall the decision of .+ stand as the judgment of the House\?/i.test(question)))return null;
   if(/Shall the decision of /i.test(question)&&!between.slice(between.indexOf(last)).some(x=>/\bappealed the decision\b/i.test(x.s)))return null;
  }
- if(anchors.slice(anchors.indexOf(last)).some(x=>billRefs(x.s)[0]!==id))return null;
+ if(between.slice(between.indexOf(last)+1).some(x=>billRefs(x.s).some(ref=>ref!==id)))return null;
  return {bill:id,method:'local_explicit_bill_anchor',anchor:{page:last.page,text:last.s.slice(0,800),textSha256:sha(last.s)}};
 }
 export function parseRoutedRolls(blocks){
@@ -49,10 +65,12 @@ export function parseRoutedRolls(blocks){
    const c=countPattern.exec(blocks[++j]?.s??'');if(!c)continue;yeas=+c[1];nays=+c[2];
   }
   if(yeas+nays<1||yeas+nays>134)continue;stages.tallied++;
-  if(!/^Those who voted in the affirmative were:$/i.test(blocks[j+1]?.s??''))continue;
-  const yes=readNames(blocks,j+2,yeas);if(!yes)continue;
-  let next=j+2+yeas;if(/^Those who voted in the negative were:$/i.test(blocks[next]?.s??''))next++;else if(nays)continue;
-  const no=readNames(blocks,next,nays);if(!no)continue;next+=nays;
+  const affirmativeAt=skipPageMarkers(blocks,j+1);
+  if(!/^Those who voted in the affirmative were:$/i.test(blocks[affirmativeAt]?.s??''))continue;
+  const y=readRoster(blocks,affirmativeAt+1,yeas);if(!y)continue;
+  let next=y.next;if(/^Those who voted in the negative were:$/i.test(blocks[next]?.s??''))next++;else if(nays)continue;
+  const n=readRoster(blocks,next,nays);if(!n)continue;next=n.next;
+  const yes=y.names,no=n.names;
   if(new Set([...yes,...no].map(normalize)).size!==yeas+nays)continue;stages.fullRoster++;
   const outcome=blocks[next]?.s??'';previousBoundary=next+1;
   if(!explicitDisposition.test(outcome))continue;stages.explicitDisposition++;
