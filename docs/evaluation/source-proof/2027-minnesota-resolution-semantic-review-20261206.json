@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "2027-minnesota-resolution-semantic-review-v1",
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-06",
+  "summary": {
+    "namedCandidates": 16,
+    "manualJournalMatches": 4,
+    "remaining": 12
+  },
+  "rows": [
+    {
+      "session": "252",
+      "nativeId": "HC0002",
+      "eventKey": "252:HC2:2020-06-12:30:1",
+      "bill": "HC2",
+      "date": "2020-06-12",
+      "journalPage": "30",
+      "yeas": 61,
+      "nays": 73,
+      "publisherDescription": "H. C. R. No. 2 Daudt Motion to Adopt",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "manual_journal_semantic_match",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HC0002",
+      "bodySha256": "c07d2af43894cc14a20fc69a206d9ee02512a516b56c459ec2586c5d67ab3bff",
+      "bodyBytes": 87474,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": [],
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm",
+      "journalDesignation": "House Concurrent Resolution No. 2",
+      "journalPrintedPages": [
+        30,
+        30
+      ],
+      "question": "Daudt motion to adopt the resolution",
+      "outcome": "Motion failed; resolution not adopted",
+      "textNavigation": {
+        "questionLine": 3269,
+        "contextLine": 3260,
+        "namedChoiceLine": 3352,
+        "dispositionLine": 3552
+      },
+      "journalBodySha256": null,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "session": "252",
+      "nativeId": "HC0002",
+      "eventKey": "252:HC2:2020-06-12:30:1",
+      "bill": "HC2",
+      "date": "2020-06-12",
+      "journalPage": "30",
+      "yeas": 61,
+      "nays": 73,
+      "publisherDescription": "H. C. R. No. 2 Daudt Motion to Adopt",
+      "publisherAmendment": "",
+      "lrlId": "15524",
+      "memberName": "Hunter Cantrell",
+      "historicalDistrict": "56A",
+      "historicalParty": "DFL",
+      "choice": "nay",
+      "status": "manual_journal_semantic_match",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HC0002",
+      "bodySha256": "c07d2af43894cc14a20fc69a206d9ee02512a516b56c459ec2586c5d67ab3bff",
+      "bodyBytes": 87474,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": [],
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm",
+      "journalDesignation": "House Concurrent Resolution No. 2",
+      "journalPrintedPages": [
+        30,
+        30
+      ],
+      "question": "Daudt motion to adopt the resolution",
+      "outcome": "Motion failed; resolution not adopted",
+      "textNavigation": {
+        "questionLine": 3269,
+        "contextLine": 3260,
+        "namedChoiceLine": 3416,
+        "dispositionLine": 3552
+      },
+      "journalBodySha256": null,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "session": "257",
+      "nativeId": "HR0001",
+      "eventKey": "257:HR1:2021-01-25:204:1",
+      "bill": "HR1",
+      "date": "2021-01-25",
+      "journalPage": "204",
+      "yeas": 64,
+      "nays": 68,
+      "publisherDescription": "H.R. NO. 1 MOTIONS AND RESOLUTIONS Oral Amendment",
+      "publisherAmendment": "Neu Brindley",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "manual_journal_semantic_match",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HR0001",
+      "bodySha256": "7ea49942bc6adf538f663682a05caa411fec116d1dbc2b1f5f85285845f32c15",
+      "bodyBytes": 93156,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": [],
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0125007.htm",
+      "journalDesignation": "House Resolution No. 1",
+      "journalPrintedPages": [
+        204,
+        204
+      ],
+      "question": "Neu Brindley amendment to replace democracy with Constitutional Republic",
+      "outcome": "Motion failed; amendment not adopted",
+      "textNavigation": {
+        "questionLine": 1662,
+        "contextLine": 1645,
+        "namedChoiceLine": 1751,
+        "dispositionLine": 1937
+      },
+      "journalBodySha256": null,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "session": "299",
+      "nativeId": "HC0001",
+      "eventKey": "299:HC1:2021-06-14:11:1",
+      "bill": "HC1",
+      "date": "2021-06-14",
+      "journalPage": "11",
+      "yeas": 64,
+      "nays": 68,
+      "publisherDescription": "H.C.R. NO. 1 MOTIONS AND RESOLUTIONS Daudt motion Suspension of Rules",
+      "publisherAmendment": "",
+      "lrlId": "15496",
+      "memberName": "Jeremy Munson",
+      "historicalDistrict": "23B",
+      "historicalParty": "R",
+      "choice": "yea",
+      "status": "manual_journal_semantic_match",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HC0001",
+      "bodySha256": "73bf6be2306a430544525ff6ebd2fd6083767a20dd446771435ebecdd19755ae",
+      "bodyBytes": 87493,
+      "semanticReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "aliasCandidates": [],
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0614001.htm",
+      "journalDesignation": "House Concurrent Resolution No. 1",
+      "journalPrintedPages": [
+        11,
+        12
+      ],
+      "question": "Daudt motion to suspend rules to consider and place resolution upon adoption",
+      "outcome": "Motion failed; resolution referred to Rules and Legislative Administration",
+      "textNavigation": {
+        "questionLine": 776,
+        "contextLine": 769,
+        "namedChoiceLine": 869,
+        "dispositionLine": 1057
+      },
+      "journalBodySha256": null,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    }
+  ],
+  "remaining": [
+    {
+      "lrlId": "15496",
+      "eventKey": "249:HC10:2020-04-28:7292:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15524",
+      "eventKey": "249:HC10:2020-04-28:7292:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "253:HR1:2020-07-20:187:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15524",
+      "eventKey": "253:HR1:2020-07-20:187:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "254:HC1:2020-08-12:15:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15524",
+      "eventKey": "254:HC1:2020-08-12:15:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "255:HC1:2020-09-11:no-journal:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15524",
+      "eventKey": "255:HC1:2020-09-11:no-journal:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "256:HC1:2020-10-12:13:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15524",
+      "eventKey": "256:HC1:2020-10-12:13:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "259:HC1:2020-12-14:23:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    },
+    {
+      "lrlId": "15524",
+      "eventKey": "259:HC1:2020-12-14:23:1",
+      "reason": "Further journal semantics review needed; public web HTML lookup inaccessible for these six journal routes, not source unavailability"
+    }
+  ],
+  "limitations": [
+    "Publisher text review only; native HC keys preserved even when journal uses House Concurrent Resolution designation. No original bytes or receipts retained.",
+    "No inference of vote from unlisted disposition; no production admission."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
