@@ -96,7 +96,7 @@ function context(q,prior,excused){
  if(direct.length===1)return {bill:direct[0],method:'explicit_question_or_excusal_reference',anchor:excused.find(x=>billRefs(x.s).includes(direct[0]))??null};
  if(direct.length>1)return null;
  const passage=/\b(?:passage|repassage) of the bill\b/i.test(q);
- const actor=/\bon the ([A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.)?) (?:motion|amendment)\b/u.exec(q)?.[1];
+ const actor=/\bon the ([A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, [A-Z]\.)?),? (?:motion|amendment)\b/u.exec(q)?.[1];
  const appeal=/Shall the decision of .+ stand as the judgment of the House\?/i.test(q);
  for(let i=prior.length-1;i>=0;i--){
   const x=prior[i],refs=billRefs(x.s);if(!refs.length)continue;
