@@ -1,0 +1,61 @@
+// #1696 keyless validation for the exact bounded retained-original queue.
+import {ORGANIZATION_LEADS,buildGamblingFinanceScanPlan} from './2027-gambling-finance-schedule-review.js';
+type HistoricalLocator={reportVersionId:string;page:number;transactionLine:number;originalSha256:string;transactionLineSha256:string;sourceUrl:string;amendment:number;layout:string;status:string};
+type HistoricalTarget={legacyRowKey:string;lrlId:string;filerRegistration:string;counterpartyRegistration:string;date:string;amountCents:number;requiredReview:string;locators:HistoricalLocator[]};
+export type HistoricalPage={originalSha256:string;page:number;reportVersionIds:string[];sourceUrls:string[];targets:HistoricalTarget[]};
+type Queue={schemaVersion:string;source:{commit:string;path:string;blob:string};currentShards:Array<{shard:number;reports:number;bytes:number;lrlIds:string[]}>;historicalPages:HistoricalPage[]};
+const digest=(s:string)=>/^[0-9a-f]{64}$/.test(s);
+const ids=new Set<string>(ORGANIZATION_LEADS.map(x=>x.registration));
+export const QUEUE_PATH='docs/evaluation/source-proof/2027-gambling-finance-execution-queue-20261207.json';
+export function validateExecutionQueue(raw:string,rosterRaw:string,auditRaw:string){
+ if(typeof raw!=='string'||raw.length>300_000)throw Error('FINANCE_EXEC_QUEUE_SIZE');
+ const q=JSON.parse(raw) as Queue;
+ if(q.schemaVersion!=='2027-gambling-finance-execution-queue-v1'||
+ q.source.commit!=='80c0ce001d4e2285f811fafb97ec44e1d2842a1c'||q.source.blob!=='a583687bb9b2968a85d80e8ed68006449be0a851'||
+ q.source.path!=='docs/evaluation/source-proof/2027-gambling-finance-operator-handoff-20261206.json'||
+ !Array.isArray(q.historicalPages)||q.historicalPages.length!==69||!Array.isArray(q.currentShards)||q.currentShards.length!==11)throw Error('FINANCE_EXEC_QUEUE');
+ const current=buildGamblingFinanceScanPlan(rosterRaw,auditRaw);
+ const roster=new Set(current.flat().map(t=>t.lrlId));
+ for(let i=0;i<current.length;i++){
+  const actual=current[i],pin=q.currentShards[i];
+  if(pin.shard!==i+1||pin.reports!==actual.length||pin.bytes!==actual.reduce((n,x)=>n+x.bytes,0)||
+   JSON.stringify(pin.lrlIds)!==JSON.stringify(actual.map(t=>t.lrlId)))throw Error('FINANCE_EXEC_CURRENT_PIN');
+ }
+ const pageKeys=new Set<string>(),targetKeys=new Set<string>();
+ const byDigest=new Map<string,HistoricalPage[]>(); let strict=0,geometry=0;
+ for(const p of q.historicalPages){
+  const pageKey=p.originalSha256+':'+p.page;
+  if(!digest(p.originalSha256)||!Number.isInteger(p.page)||p.page<1||p.page>200||pageKeys.has(pageKey)||
+   !Array.isArray(p.reportVersionIds)||!p.reportVersionIds.length||p.reportVersionIds.length>10||
+   new Set(p.reportVersionIds).size!==p.reportVersionIds.length||!Array.isArray(p.targets)||!p.targets.length||p.targets.length>20)throw Error('FINANCE_EXEC_PAGE');
+  pageKeys.add(pageKey);
+  const a=byDigest.get(p.originalSha256)??[];a.push(p);byDigest.set(p.originalSha256,a);
+  const usedVersions=new Set<string>(),usedUrls=new Set<string>();
+  for(const t of p.targets){
+   if(!digest(t.legacyRowKey)||targetKeys.has(t.legacyRowKey)||!roster.has(t.lrlId)||!/^\d{4,8}$/.test(t.filerRegistration)||
+    !ids.has(t.counterpartyRegistration)||!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||
+    !Number.isSafeInteger(t.amountCents)||t.amountCents<=0||!Array.isArray(t.locators)||!t.locators.length||t.locators.length>10)throw Error('FINANCE_EXEC_TARGET');
+   targetKeys.add(t.legacyRowKey);
+   if(t.requiredReview==='legacy_column_geometry_hold')geometry++;
+   else if(t.requiredReview==='strict_retained_page_text_match_visual_pending')strict++;
+   else throw Error('FINANCE_EXEC_REVIEW');
+   for(const l of t.locators){
+    const m=/^(\d{4,8}):(\d{2}):pcc:(E|C|YE):0:(0|[1-9]\d*)$/.exec(l.reportVersionId);
+    if(!m||m[1]!==t.filerRegistration||m[2]!==t.date.slice(2,4)||l.amendment!==Number(m[4])||
+     l.page!==p.page||l.originalSha256!==p.originalSha256||!digest(l.transactionLineSha256)||
+     !Number.isInteger(l.transactionLine)||l.transactionLine<1||l.transactionLine>10000)throw Error('FINANCE_EXEC_LOCATOR');
+    const u=new URL(l.sourceUrl);
+    const params={do:'viewPDF',downloadpdf:'false',year:m[2],type:'pcc',period:m[3],se:'0',regnum:m[1],amend:m[4]};
+    if(u.origin!=='https://cfb.mn.gov'||u.pathname!=='/rptViewer/Main.php'||u.hash||u.username||u.password||
+     [...u.searchParams.keys()].length!==8||Object.entries(params).some(([k,v])=>u.searchParams.get(k)!==v))throw Error('FINANCE_EXEC_SOURCE');
+    usedVersions.add(l.reportVersionId);usedUrls.add(l.sourceUrl);
+   }
+  }
+  if(JSON.stringify([...usedVersions].sort())!==JSON.stringify([...p.reportVersionIds].sort())||
+    JSON.stringify([...usedUrls].sort())!==JSON.stringify([...p.sourceUrls].sort()))throw Error('FINANCE_EXEC_PAGE_PINS');
+ }
+ if(byDigest.size!==59||targetKeys.size!==90||strict!==52||geometry!==38)throw Error('FINANCE_EXEC_TOTALS');
+ const groups=[...byDigest.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([sha,pages])=>({sha,pages}));
+ const historical=Array.from({length:3},(_,i)=>groups.slice(i*20,(i+1)*20));
+ return {current,historical,summary:{currentReports:201,currentShards:11,historicalOriginals:59,historicalPages:69,historicalTargets:90,strict,geometry,readOnly:true,verifiedTransactions:0,visualCertifications:0}};
+}

@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {Pool} from 'pg';
+import {reviewFinanceContributionBlocks} from '../src/evidence/2027-gambling-finance-transaction-candidates.js';
 import {buildGamblingFinanceScanPlan,locateFinanceScheduleLeads,verifyFinanceScanOriginal,type BlobRow} from '../src/evidence/2027-gambling-finance-schedule-review.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {ARCHIVE_PROJECT,assertArchiveConnection} from '../src/operations/2027-preseason-existing-neon-archive.js';
@@ -11,7 +12,7 @@ async function main(){
  if(process.argv.length===3&&process.argv[2]==='--plan'){
   console.log(JSON.stringify({reports:shards.flat().length,shards:shards.map((s,i)=>({shard:i+1,reports:s.length,bytes:s.reduce((n,t)=>n+t.bytes,0)})),source:'existing shared originals only',readOnly:true,automaticExecution:false,verifiedTransactions:0}));return;
  }
- // Not wired into any workflow. Explicit owner-approved execution context
+ // Explicit owner-approved execution context (protected workflow proposal)
  // only; never run on a PR or acquire another report from a publisher.
  if(process.argv.length!==4||process.argv[2]!=='--scan'||!/^(?:[1-9]|10|11)$/.test(process.argv[3])||process.env.VERCEL||
  process.env.GITHUB_EVENT_NAME==='pull_request'||process.env.GITHUB_EVENT_NAME==='pull_request_target'||
@@ -33,7 +34,7 @@ async function main(){
     const rows=(await client.query<BlobRow>('SELECT sha256,media_type,body FROM evidence_content_blobs WHERE sha256=ANY($1::text[])',[ [t.reviewSha256,t.validationSha256,t.originalSha256] ])).rows;
     const raw=verifyFinanceScanOriginal(t,rows);
     const text=execFileSync('pdftotext',['-layout','-','-'],{input:raw,encoding:'utf8',timeout:6000,maxBuffer:2_000_000,stdio:['pipe','pipe','ignore']});
-    results.push({lrlId:t.lrlId,registration:t.registration,originalSha256:t.originalSha256,...locateFinanceScheduleLeads(text)});
+    results.push({lrlId:t.lrlId,registration:t.registration,originalSha256:t.originalSha256,...locateFinanceScheduleLeads(text),reportUrl:t.reportUrl,contributionBlockReview:reviewFinanceContributionBlocks(text)});
    }
    await client.query('ROLLBACK');
    console.log(JSON.stringify({shard:Number(process.argv[3]),reports:results.length,readOnly:true,verifiedTransactions:0,results}));
