@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import { pool } from '@/lib/db';
 import { archiveParams, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_URL, isIncoming,
-  PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, groupPolicyObservations, type ArchiveRow } from '@/legislators/preseason-preview';
+  PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, groupPolicyObservations, countPoliciesWithoutClearPosition, type ArchiveRow } from '@/legislators/preseason-preview';
 import { historicalVotes,HISTORICAL_VOTES_SQL,historicalVoteParams,type HistoricalRow } from '@/legislators/preseason-historical-votes';
 import {GOVERNMENT_ORIGINALS_SQL,governmentOriginalParams,reviewGovernmentOriginals,type GovernmentOriginalRow} from '@/legislators/preseason-government-originals';
 import { lookupPreseasonHistoryLink } from '@/legislators/preseason-history-link';
@@ -104,7 +104,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                 <div className={preview.metrics}>
                   <div><span>Reviewed statements</span><strong>{archive.policies.length}</strong><small>Separate source statements</small></div>
                   <div><span>Topics covered</span><strong>{new Set(archive.policies.map(p=>p.topic)).size}</strong><small>Distinct topics</small></div>
-                  <div><span>No clear position</span><strong>{archive.policies.filter(p=>p.nonDirectional).length}</strong><small>Mixed or general statements</small></div>
+                  <div><span>No clear position</span><strong>{countPoliciesWithoutClearPosition(archive.policies)}</strong><small>Mixed, general or undecided statements</small></div>
                 </div>
                 {groupPolicyObservations(archive.policies).map(group=>(
                   <section key={group.kind} className={preview.records}>

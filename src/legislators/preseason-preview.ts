@@ -174,6 +174,10 @@ function archivedAttribution(member:ProjectedMember,row:ArchiveRow,v:Obj,receipt
     v.identityAndAttribution==='candidate_campaign_and_projected_seat_binding_verified';
   return {ok:contextual||platform,home:undefined};
 }
+/** Count explicitly undecided responses without changing their archived labels. */
+export function countPoliciesWithoutClearPosition(items:readonly Pick<PolicyItem,'nonDirectional'|'direction'>[]){
+  return items.filter(item=>item.nonDirectional||item.direction==='undecided').length;
+}
 export function groupPolicyObservations(items:readonly PolicyItem[]){
   return (Object.keys(POLICY_SOURCE_LABELS) as PolicySourceKind[]).map(kind=>{
     const rows=items.filter(x=>x.sourceKind===kind).sort((a,b)=>a.topic.localeCompare(b.topic)||a.source.localeCompare(b.source)||a.key.localeCompare(b.key));

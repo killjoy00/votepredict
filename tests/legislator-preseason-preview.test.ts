@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { ROSTER_SHA,TYPES,previewRoster,filterPreview,isIncoming,districtFor,reviewPreviewArchive,groupPolicyObservations,type ArchiveRow } from '../src/legislators/preseason-preview.js';
+import { ROSTER_SHA,TYPES,previewRoster,filterPreview,isIncoming,districtFor,reviewPreviewArchive,groupPolicyObservations,countPoliciesWithoutClearPosition,type ArchiveRow } from '../src/legislators/preseason-preview.js';
 
 test('pinned preview uses all 201 unique seats and exactly 51 incoming identities, no activation',()=>{
   assert.equal(createHash('sha256').update(readFileSync('docs/evaluation/source-proof/2027-preseason-roster-20261126.json')).digest('hex'),ROSTER_SHA);
@@ -85,6 +85,29 @@ test('verified housing answers retain the question locator, qualification and no
   for(const bad of [row({...housingValidation,batch:'other'},{...housingRow,value:{...housingValidation,batch:'other'}}),{...housingRow,prior_value:{...housingPrior,statements:[{...housingStatement,questionNumber:9}]}},{...housingRow,prior_value:{...housingPrior,sourceKind:'candidate_campaign_page'}}]){
     assert.equal(reviewPreviewArchive(member,[bad]).policies.length,0);
   }
+});
+test('profile counts explicitly undecided supported responses without rewriting labels or conditional directions',()=>{
+  const undecidedStatement={...housingStatement,direction:'undecided',directionalCandidate:true};
+  const undecidedValidation={...housingValidation,validations:[{...housingValidation.validations[0],direction:'undecided',status:'supported',clarification:null}]};
+  const result=reviewPreviewArchive(member,[row(undecidedValidation,{...housingRow,value:undecidedValidation,prior_value:{...housingPrior,statements:[undecidedStatement]}})]);
+  assert.equal(result.held,0);
+  assert.equal(result.policies.length,1);
+  const undecided=result.policies[0];
+  assert.equal(undecided.direction,'undecided');
+  assert.equal(undecided.nonDirectional,false);
+  assert.equal(undecided.reviewStatus,'supported');
+  assert.equal(countPoliciesWithoutClearPosition([undecided]),1);
+  assert.equal(countPoliciesWithoutClearPosition([
+    undecided,
+    {...undecided,nonDirectional:true,direction:'conflicting_context'},
+    {...undecided,nonDirectional:true},
+    {...undecided,direction:'open_to_discussion'},
+    {...undecided,direction:'conditional_support'},
+    {...undecided,direction:'supports_grants'},
+  ]),3);
+  const page=readFileSync('src/app/dashboard/legislators/preseason/[lrlId]/page.tsx','utf8');
+  assert.ok(page.includes('countPoliciesWithoutClearPosition(archive.policies)'));
+  assert.ok(page.includes("item.nonDirectional?'No clear position':label(item.direction)"));
 });
 test('duplicate exact validations of one prior review do not inflate policy counts',()=>{
   const result=reviewPreviewArchive(member,[housingRow,{...housingRow,sha256:'f'.repeat(64)}]);
