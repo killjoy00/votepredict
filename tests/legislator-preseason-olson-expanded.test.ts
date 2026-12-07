@@ -87,7 +87,7 @@ test('full-size handoff needs approved digest and independently verified origina
  const {handoff,proofs,committeeSource,floorSource,nonchoiceRows}=fullFixture();
  const digest=olsonHandoffDigest(handoff);
  const result=reviewExpandedOlsonHandoff(handoff,digest,proofs);
- assert.equal(result.state,'ready',result.reason);assert.equal(result.floorReviewed,1504);assert.equal(result.committeeReviewed,252);
+ assert.equal(result.state,'ready',result.reason??'full-size handoff must validate');assert.equal(result.floorReviewed,1504);assert.equal(result.committeeReviewed,252);
  assert.equal(result.decisions.length,1756);assert.equal(result.withheld,0);assert.equal(result.nonchoiceMarkers,28);
  const keys=new Set(result.decisions.map(r=>r.key));assert.equal(keys.size,1756);assert.ok(nonchoiceRows.every(r=>!keys.has(r.eventKey)));
  const adverse=result.decisions.find(r=>r.action==='Adverse committee report')!;
@@ -112,7 +112,7 @@ test('approved full-size fixture still fails closed on identity, duplicate keys,
    const x=structuredClone(handoff);patch(x);
    assert.equal(reviewExpandedOlsonHandoff(x,digest,proofs).state,'not_approved');
    const r=reviewExpandedOlsonHandoff(x,olsonHandoffDigest(x),proofs);
-   assert.equal(r.state,'invalid',r.reason);assert.equal(r.decisions.length,0);
+   assert.equal(r.state,'invalid',r.reason??'mutated handoff must be rejected');assert.equal(r.decisions.length,0);
  };
  mutate(x=>{x.floor[0].rows[0].lrlId='999';});
  mutate(x=>{x.floor[0].rows[1].eventKey=x.floor[0].rows[0].eventKey;});
