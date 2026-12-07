@@ -66,12 +66,16 @@ export function reviewExpandedOlsonHandoff(handoff:OlsonHandoff,approvedDigest:s
  const index=obj(handoff.index),summary=obj(index?.summary);
  if(!index||!envelope(index)||!summary||summary.admittedChoices!==0||!Array.isArray(index.journals)||index.journals.length!==188||
  summary.journalInventory!==188||summary.identityValidatedJournals!==187||summary.indexedAdministrativeAppendices!==1||
- summary.unresolvedFloorMarkers!==0||summary.unresolvedCommitteeQuestionBlocks!==0)return empty('invalid','Index scope or unresolved questions');
- const journals=new Map<string,Journal>(),journalIdentities=new Set<string>();
+ summary.unresolvedFloorMarkers!==0||summary.unresolvedCommitteeQuestionBlocks!==0||summary.unavailableJournals!==0||
+ summary.pinnedFloorChoices!==216||summary.additionalFloorChoices!==1288||summary.committeeActionDatesSeparatelyStated!==0)return empty('invalid','Index scope or unresolved questions');
+ const journals=new Map<string,Journal>(),journalIdentities=new Set<string>();let administrative=0;
  for(const raw of index.journals){
   const j=readJournal(raw);if(!j||journals.has(j.sourceUrl)||journalIdentities.has(j.date.slice(0,4)+':'+j.journalNumber))return empty('invalid','Invalid or duplicate journal');
   journals.set(j.sourceUrl,j);journalIdentities.add(j.date.slice(0,4)+':'+j.journalNumber);
+  if(obj(raw)?.sourceState==='indexed_administrative_appendix_no_named_markers')administrative++;
  }
+ if(administrative!==1||[...journals.values()].filter(j=>j.date.startsWith('2011-')).length!==104||
+ [...journals.values()].filter(j=>j.date.startsWith('2012-')).length!==84)return empty('invalid','Journal index accounting mismatch');
  const floors=handoff.floor.map((p,i)=>readPart(p,i)),committee=readPart(handoff.committee),nonchoices=readPart(handoff.nonchoices);
  if(floors.some(p=>!p)||!committee||!nonchoices)return empty('invalid','Manifest part or identity mismatch');
  const floor=floors.flatMap(p=>p??[]);

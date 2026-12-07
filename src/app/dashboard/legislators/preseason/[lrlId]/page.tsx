@@ -209,7 +209,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               <p>Historical district 55 · Republican · 2011–12. These are historical questions, not 2027 positions.</p>
               {recovered.michiganReviewUnavailable?<p>Michigan question review is temporarily unavailable.</p>:<p>{recovered.michiganChoices.length} of {recovered.michiganReviewedCount} reviewed individual floor choices linked to exact retained originals.{recovered.michiganWithheld?' '+recovered.michiganWithheld+' reviewed choice(s) withheld pending source or provenance checks.':''} This is a bounded review, not complete legislative service.</p>}
               <OlsonDecisionBrowser records={recovered.michiganChoices.map(v=>({
-                key:v.key,kind:'floor',date:v.date,bill:v.bill,choice:v.choice,action:v.questionKind,
+                key:v.key,kind:'floor',date:v.date,bill:v.bill,choice:v.choice as 'yea'|'nay',action:v.questionKind,
                 question:v.question,topic:v.topic,outcome:v.outcome,roll:v.roll,yeas:v.yeas,nays:v.nays,
                 journalNumber:v.journalNumber,firstPrintedPage:v.firstPrintedPage,lastPrintedPage:v.lastPrintedPage,
                 sourceUrl:v.sourceUrl,firstPdfPage:v.firstPdfPage,bodySha256:v.bodySha256,receiptSha:v.receiptSha,
