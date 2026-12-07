@@ -1,4 +1,4 @@
-# One-shot keyless source review, remove after terminal readback. No secrets or deployment.
+# Final bounded rerun for legacy formatting and stricter contextual matching. Remove after terminal readback.
 name: 1697 Minnesota bounded routed journal crossmatch
 on:
   pull_request:
