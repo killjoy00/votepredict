@@ -158,7 +158,7 @@ export function matchRecovery(rolls,targets){
   const {choices,contextTail,...evidence}=r;return {...base,...evidence,status:'RECOVERY_MACHINE_MATCH',independentSemanticReviewRequired:true};
  });
 }
-async function fetchPdf(url,budget){
+export async function fetchPdf(url,budget){
  check(budget.requests<29&&Date.now()-budget.started<180000,'BUDGET');budget.requests++;
  const r=await fetch(url,{redirect:'error',credentials:'omit',cache:'no-store',headers:{accept:'application/pdf','user-agent':'VotePredict/2.0 bounded historical journal recovery'},signal:AbortSignal.timeout(10000)});
  if(r.status!==200||r.url!==url||!r.body||r.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/pdf'){await r.body?.cancel();throw Error('PDF_HTTP_MIME')}
@@ -168,7 +168,7 @@ async function fetchPdf(url,budget){
  try{for(;;){const p=await reader.read();if(p.done)break;n+=p.value.length;budget.bytes+=p.value.length;if(n>max){await reader.cancel();throw Error('PDF_SIZE')}chunks.push(p.value)}}finally{reader.releaseLock()}
  const raw=Buffer.concat(chunks);check(raw.length>=300&&raw.subarray(0,5).toString('ascii')==='%PDF-','PDF_SIGNATURE');return raw;
 }
-function readPdf(raw,date,day){
+export function readPdf(raw,date,day){
  let temp;
  try{
   temp=mkdtempSync(join(tmpdir(),'mn-1697-recovery-'));const file=join(temp,'source.pdf');writeFileSync(file,raw,{mode:0o600});
