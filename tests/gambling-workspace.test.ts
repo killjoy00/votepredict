@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {inSection,pageOf,positionLabel,sectionOf,workspaceHref,gamingFinanceLead,projectedHistory} from '../src/gambling/workspace-filters.js';
+import {isHeldSf3414Question,gamblingQuestionLabel,statementDirection,SF3414_HOLD_NOTICE} from '../src/gambling/evidence-display.js';
 test('workspace destinations keep existing topic classification and literal text leads separate',()=>{
  assert.equal(inSection({topic:'sports_betting',tribal_phrase:null},'tribal'),false);
  assert.equal(inSection({topic:'sports_betting',tribal_phrase:'tribal gaming'},'tribal'),true);
@@ -60,4 +61,33 @@ test('gambling pages use the shared app header and disable expensive navigation 
  assert.match(page,/tabIndex=\{0\} role="region" aria-label="Scrollable research table"/);
  assert.match(page,/Inspect version/);
  assert.match(readFileSync('src/app/dashboard/gambling/workspace.module.css','utf8'),/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+});
+
+test('display holds only the exact unresolved SF3414 session/date, preserves separate question and statement types',()=>{
+ assert.equal(isHeldSf3414Question('SF3414','2025-2026','2025-04-23'),true);
+ assert.equal(isHeldSf3414Question('SF3414','2023-2024','2025-04-23'),false);
+ assert.equal(isHeldSf3414Question('SF3414','2025-2026','2025-04-24'),false);
+ assert.equal(isHeldSf3414Question('SF757','2025-2026','2025-04-23'),false);
+ assert.match(SF3414_HOLD_NOTICE,/15–50/);
+ assert.equal(gamblingQuestionLabel('motion',false),'Procedural question');
+ assert.equal(gamblingQuestionLabel('amendment',false),'Amendment question');
+ assert.equal(gamblingQuestionLabel('passage',true),'Passage question');
+ assert.equal(gamblingQuestionLabel('other',false),'Recorded question (other)');
+ assert.equal(statementDirection('direct_statement','official','supports'),'supports');
+ for(const kind of ['vote','sponsorship','campaign_finance','district_context'])assert.equal(statementDirection(kind,'official','supports'),undefined);
+ assert.equal(statementDirection('direct_statement','secondary','opposes'),undefined);
+ assert.equal(statementDirection('direct_statement','official','neutral'),undefined);
+});
+test('gambling pages do not duplicate hard-coded named lists or present held questions as verified choices',()=>{
+ const page=readFileSync('src/app/dashboard/gambling/page.tsx','utf8');
+ const profile=readFileSync('src/app/dashboard/legislators/[legislatorId]/gambling/page.tsx','utf8');
+ const intel=readFileSync('src/gambling/intelligence.ts','utf8');
+ assert.doesNotMatch(page,/v\.(?:yesNames|noNames)/);
+ assert.doesNotMatch(profile,/getSf3414OsbProceduralVote|osbProcedural/);
+ assert.match(page,/Withheld: source review/);
+ assert.match(page,/statementDirection\(e.kind,e.quality,e.stance\)/);
+ assert.match(profile,/held\?'HELD'/);
+ assert.match(profile,/vote\.motionText/);
+ assert.match(intel,/!isHeldSf3414Question\(vote.identifier,vote.sessionSlug,vote.occurredOn\)/);
+ assert.match(intel,/ve\.motion_text/);
 });
