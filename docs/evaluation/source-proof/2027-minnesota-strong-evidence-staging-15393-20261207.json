@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2027-mn-strong-evidence-staging-v1",
   "ownerIssue": 1697,
-  "sourceCommit": "80340788285e2600ebd72558862577064df44f10",
+  "sourceCommit": "c8c996f63bcb4409ac256f0e6f2966eb3b1a9a4b",
   "member": {
     "lrlId": "15393",
     "name": "Zachary Dorholt",
@@ -1732,6 +1732,26 @@
       "url": "https://www.house.mn.gov/cco/journals/2013-14/J0909001.htm",
       "sha256": "139576e6d9e0b9d785fb6a9ff5870d7855b62c3dc38e2ee291530955faef5e76",
       "bytes": 169655
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2454",
+      "sha256": "f67ae46677e808f4b191aa922180aaf0d6f89f896ef6dc617efc4aaf05942c40",
+      "bytes": 87448
+    },
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2013-14/J0303065.htm",
+      "sha256": "6a0115ea5a6ce8cdeabdd9f0e6229ae421a9e146aaa8a49e66e358940601b30b",
+      "bytes": 838945
+    },
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2013-14/J0319072.htm",
+      "sha256": "33303479a6c738efa9cd814d66b0ee725f17a367af39381ca007a5457f524646",
+      "bytes": 642127
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF0729",
+      "sha256": "e33749fb3c176b7510a43d0ae1ec418d0c28d82564eea6408b5a76eea8c3a0b1",
+      "bytes": 194296
     }
   ],
   "rows": [
@@ -5113,6 +5133,31 @@
       "modelWeight": 0
     },
     {
+      "key": "15393:239:HF2281:2014-04-09:9756:2",
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "bill": "HF2281",
+      "detailDate": "2014-04-09",
+      "legislativeDate": "2014-04-09",
+      "detailPage": "9756",
+      "choice": "yea",
+      "yeas": 96,
+      "nays": 33,
+      "firstPrintedPage": 9756,
+      "lastPrintedPage": 9757,
+      "question": "The question was taken on the Zellers motion and the roll was called.",
+      "outcome": "The motion prevailed.",
+      "detailSource": 78,
+      "journalSource": 79,
+      "namedListSha256": "ba9eed96ce4491261230eed860c848906a675972e6e8a8a131ed044fb8912537",
+      "journalContextSha256": "67dd8024585a6c0868274f69cf6d9ea5514d9cad2c39c18a1bc24ab4a8721f36",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-frozen-procedural-motion-review-20261207.json",
+      "detailPinRecovered": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
       "key": "15393:239:HF2281:2014-04-09:9758:3",
       "tier": "DUAL_PARSER",
       "bill": "HF2281",
@@ -5788,6 +5833,31 @@
       "modelWeight": 0
     },
     {
+      "key": "15393:239:HF2408:2014-03-19:7255:1",
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "bill": "HF2408",
+      "detailDate": "2014-03-19",
+      "legislativeDate": "2014-03-19",
+      "detailPage": "7255",
+      "choice": "yea",
+      "yeas": 120,
+      "nays": 10,
+      "firstPrintedPage": 7255,
+      "lastPrintedPage": 7255,
+      "question": "The question was taken on the Hamilton motion and the roll was called.",
+      "outcome": "The motion prevailed.",
+      "detailSource": 66,
+      "journalSource": 346,
+      "namedListSha256": "abfe67f1fddd14529900c35889c647f2d6e5ff4bb80da19c1f22f50dc21e574f",
+      "journalContextSha256": "01c4ced4ff57778bd37cd07f4f09049606cf6355e3040388eba902adc07df641",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-frozen-procedural-motion-review-20261207.json",
+      "detailPinRecovered": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
       "key": "15393:239:HF2408:2014-04-02:8955:3",
       "tier": "DUAL_PARSER",
       "bill": "HF2408",
@@ -5856,6 +5926,31 @@
       "namedListSha256": "5de70ea853470fecf23655e6bc5762c2a816bf20296639df1b3090631d9885fb",
       "journalContextSha256": "7178589924cc329226e01ba2a4d99d7127d3676f8b1089c434498aedfaca5abf",
       "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-02.json",
+      "detailPinRecovered": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15393:239:HF2454:2014-03-03:6758:1",
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "bill": "HF2454",
+      "detailDate": "2014-03-03",
+      "legislativeDate": "2014-03-03",
+      "detailPage": "6758",
+      "choice": "nay",
+      "yeas": 59,
+      "nays": 69,
+      "firstPrintedPage": 6758,
+      "lastPrintedPage": 6758,
+      "question": "The question was taken on the Davids motion and the roll was called.",
+      "outcome": "The motion did not prevail.",
+      "detailSource": 344,
+      "journalSource": 345,
+      "namedListSha256": "de7d343c0c289bb7bf5ee9635e64654b3521fad345c3e02c409633a6cc37e6dc",
+      "journalContextSha256": "81afe03410a05f787e58576b6becc4aa85cc6688dfef816d421fbcf81b3c8348",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-frozen-procedural-motion-review-20261207.json",
       "detailPinRecovered": false,
       "originalsVerifiedForAdmission": false,
       "servingEligible": false,
@@ -9884,6 +9979,31 @@
       "namedListSha256": "847503b605acff7d1c04fc65f572ae8deb9d94430f2155c9d2a2a37075bbb141",
       "journalContextSha256": "ae6b365d520e893b8227dd3693822886648e231c4ac547e5141bcea3d470bd3c",
       "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-01.json",
+      "detailPinRecovered": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15393:239:HF729:2013-04-10:2032:1",
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "bill": "HF729",
+      "detailDate": "2013-04-10",
+      "legislativeDate": "2013-04-10",
+      "detailPage": "2032",
+      "choice": "nay",
+      "yeas": 60,
+      "nays": 70,
+      "firstPrintedPage": 2032,
+      "lastPrintedPage": 2032,
+      "question": "The question was taken on the Daudt motion and the roll was called.",
+      "outcome": "The motion did not prevail.",
+      "detailSource": 347,
+      "journalSource": 94,
+      "namedListSha256": "e126a0160cb01c0b96a25030afcf18314216d06c6a50254df99cf41e4489dc7b",
+      "journalContextSha256": "527ec398f7eeece2d37aa616b2681d0b024ebc5b6a68e92960d36f6b7c3d6aec",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-frozen-procedural-motion-review-20261207.json",
       "detailPinRecovered": false,
       "originalsVerifiedForAdmission": false,
       "servingEligible": false,
@@ -14745,11 +14865,11 @@
   "canonicalWriteAllowed": false,
   "modelWeight": 0,
   "summary": {
-    "rows": 520,
+    "rows": 524,
     "dualParser": 473,
-    "exactRosterQuestion": 47,
-    "uniqueSourcePins": 344,
+    "exactRosterQuestion": 51,
+    "uniqueSourcePins": 348,
     "sourcePinsWithoutByteLength": 0
   },
-  "priorStagingSourceCommit": "268b482f413388639d4a89fd7bc1bef6f4d9c9f2"
+  "priorStagingSourceCommit": "80340788285e2600ebd72558862577064df44f10"
 }

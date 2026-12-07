@@ -8,8 +8,8 @@
     "totals": {
       "DUAL_PARSER": 1392,
       "HOLD": 943,
-      "SINGLE_PARSER": 547,
-      "FULL_ROSTER_AND_QUESTION": 121,
+      "SINGLE_PARSER": 492,
+      "FULL_ROSTER_AND_QUESTION": 176,
       "TARGETED_OR_MANUAL": 38,
       "OFFICIAL_CONFLICT": 1
     },
@@ -19,16 +19,16 @@
         "tiers": {
           "DUAL_PARSER": 473,
           "HOLD": 341,
-          "SINGLE_PARSER": 165,
-          "FULL_ROSTER_AND_QUESTION": 47
+          "SINGLE_PARSER": 161,
+          "FULL_ROSTER_AND_QUESTION": 51
         }
       },
       "15496": {
         "total": 1379,
         "tiers": {
           "DUAL_PARSER": 635,
-          "FULL_ROSTER_AND_QUESTION": 54,
-          "SINGLE_PARSER": 265,
+          "FULL_ROSTER_AND_QUESTION": 83,
+          "SINGLE_PARSER": 236,
           "HOLD": 387,
           "TARGETED_OR_MANUAL": 37,
           "OFFICIAL_CONFLICT": 1
@@ -37,9 +37,9 @@
       "15524": {
         "total": 637,
         "tiers": {
-          "SINGLE_PARSER": 117,
+          "SINGLE_PARSER": 95,
           "DUAL_PARSER": 284,
-          "FULL_ROSTER_AND_QUESTION": 20,
+          "FULL_ROSTER_AND_QUESTION": 42,
           "HOLD": 215,
           "TARGETED_OR_MANUAL": 1
         }
@@ -72,6 +72,18 @@
         "ADDITIONAL_MACHINE_CANDIDATE:DETAIL_IDENTITY_TUPLE": 17,
         "NO_STRICT_MATCH:DETAIL_IDENTITY_TUPLE": 3
       }
+    },
+    "frozenProceduralReview": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-frozen-procedural-motion-review-20261207.json",
+      "targets": 60,
+      "matched": 55,
+      "held": 5,
+      "classification": {
+        "RECALL": 2,
+        "CONSTITUTIONAL_URGENCY_AND_SUSPENSION": 50,
+        "COMMITTEE_REPORT_LAYOVER": 1,
+        "RULE_SUSPENSION": 2
+      }
     }
   },
   "sourceFiles": [
@@ -97,9 +109,10 @@
     "docs/evaluation/source-proof/2027-minnesota-recurrence-context-review-20261207.json",
     "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
     "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-02.json",
-    "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-03.json"
+    "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-03.json",
+    "docs/evaluation/source-proof/2027-minnesota-frozen-procedural-motion-review-20261207.json"
   ],
-  "tierRules": "Official material conflict overrides other matches; unique exact full-roster+motion match, then dual parser, then single parser, then targeted/manual evidence, then hold. All references remain available even when lower ranked. A higher evidence tier is not serving approval. Four final manual PDF routes and 16 HF5 alias canonical keys are counted once. Source holds remain in evidence even if a manual review supplies semantic context. Recovered-pin replay supersedes the previous DETAIL_PIN_MISSING disposition for nine exact keys: four unique full-roster-and-question matches, three unresolved ambiguities and two colliding matches; older hold evidence remains available but does not determine current disposition. Nested versus plain amendments and exact initial punctuation reviews supersede three additional holds, leaving six unresolved targeted keys; all 14 previous exact roster matches replayed without drift. Latest targeted dispositions, not historical hold tags, determine current hold counts. Broad frozen roster replay (run 47879844473) adds 101 unique exact full-roster/question corroborations (28 prior holds, 73 single-parser); successful rows may retain a historical reason field from the input. Current status, exact match and complete source pins determine promotion. Unsuccessful replays remain unpromoted; earlier single-parser evidence is explicitly non-serving, with latest replay disposition attached. No conflict overwritten.",
+  "tierRules": "Official material conflict overrides other matches; unique exact full-roster+motion match, then dual parser, then single parser, then targeted/manual evidence, then hold. All references remain available even when lower ranked. A higher evidence tier is not serving approval. Four final manual PDF routes and 16 HF5 alias canonical keys are counted once. Source holds remain in evidence even if a manual review supplies semantic context. Recovered-pin replay supersedes the previous DETAIL_PIN_MISSING disposition for nine exact keys: four unique full-roster-and-question matches, three unresolved ambiguities and two colliding matches; older hold evidence remains available but does not determine current disposition. Nested versus plain amendments and exact initial punctuation reviews supersede three additional holds, leaving six unresolved targeted keys; all 14 previous exact roster matches replayed without drift. Latest targeted dispositions, not historical hold tags, determine current hold counts. Broad frozen roster replay (run 47879844473) adds 101 unique exact full-roster/question corroborations (28 prior holds, 73 single-parser); successful rows may retain a historical reason field from the input. Current status, exact match and complete source pins determine promotion. Unsuccessful replays remain unpromoted; earlier single-parser evidence is explicitly non-serving, with latest replay disposition attached. No conflict overwritten. Offline frozen procedural motion review: 55 previous weak rows have unique full roster, exact named vote, bill, tally, page, explicit motion and source pins, agreeing with the independent prior journal question/outcome/context/roll. Retain source spelling conflicts and nonunique candidates as holds in review; no relaxed matching or serving admission.",
   "servingEligible": false,
   "canonicalWriteAllowed": false,
   "modelWeight": 0,
@@ -2886,7 +2899,7 @@
     },
     {
       "key": "15393:239:HF2281:2014-04-09:9756:2",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 0,
@@ -2896,6 +2909,11 @@
           "file": 20,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2013-14/J0409086.htm"
@@ -3510,7 +3528,7 @@
     },
     {
       "key": "15393:239:HF2408:2014-03-19:7255:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 0,
@@ -3520,6 +3538,11 @@
           "file": 20,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "RECALL"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2013-14/J0319072.htm"
@@ -3588,7 +3611,7 @@
     },
     {
       "key": "15393:239:HF2454:2014-03-03:6758:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 0,
@@ -3598,6 +3621,11 @@
           "file": 20,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "RECALL"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2013-14/J0303065.htm"
@@ -7665,7 +7693,7 @@
     },
     {
       "key": "15393:239:HF729:2013-04-10:2032:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 0,
@@ -7675,6 +7703,11 @@
           "file": 20,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "COMMITTEE_REPORT_LAYOVER"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2013-14/J0410033.htm"
@@ -13484,7 +13517,7 @@
     },
     {
       "key": "15496:246:HF3272:2018-03-01:7190:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 1,
@@ -13494,6 +13527,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0301066.htm"
@@ -18231,7 +18269,7 @@
     },
     {
       "key": "15496:249:HF2815:2019-04-04:1843:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 2,
@@ -18241,6 +18279,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0404032.htm"
@@ -19018,7 +19061,7 @@
     },
     {
       "key": "15496:249:HF4606:2020-05-13:8570:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -19028,6 +19071,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0513093.htm"
@@ -19045,7 +19093,7 @@
     },
     {
       "key": "15496:249:HF4648:2020-05-12:8380:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -19055,6 +19103,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0512092.htm"
@@ -21049,7 +21102,7 @@
     },
     {
       "key": "15496:249:SF761:2019-03-20:1514:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 2,
@@ -21059,6 +21112,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "RULE_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0320024.htm"
@@ -21996,7 +22054,7 @@
     },
     {
       "key": "15496:252:HF105:2020-06-18:199:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22006,6 +22064,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0618005.htm"
@@ -22034,7 +22097,7 @@
     },
     {
       "key": "15496:252:HF11:2020-06-12:31:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22044,6 +22107,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm"
@@ -22094,7 +22162,7 @@
     },
     {
       "key": "15496:252:HF37:2020-06-12:24:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22104,6 +22172,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm"
@@ -22132,7 +22205,7 @@
     },
     {
       "key": "15496:252:HF5:2020-06-12:23:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22146,6 +22219,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm"
@@ -22178,7 +22256,7 @@
     },
     {
       "key": "15496:252:HF65:2020-06-12:26:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22188,6 +22266,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm"
@@ -22209,7 +22292,7 @@
     },
     {
       "key": "15496:252:SF104:2020-06-18:200:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22219,6 +22302,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0618005.htm"
@@ -22291,7 +22379,7 @@
     },
     {
       "key": "15496:252:SF15:2020-06-17:111:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22301,6 +22389,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm"
@@ -22318,7 +22411,7 @@
     },
     {
       "key": "15496:252:SF45:2020-06-17:112:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22328,6 +22421,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm"
@@ -22345,7 +22443,7 @@
     },
     {
       "key": "15496:252:SF47:2020-06-17:109:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22355,6 +22453,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm"
@@ -22442,7 +22545,7 @@
     },
     {
       "key": "15496:253:SF4:2020-07-20:340:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22452,6 +22555,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm"
@@ -22489,7 +22597,7 @@
     },
     {
       "key": "15496:254:HF2:2020-08-12:10:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22499,6 +22607,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0812001.htm"
@@ -22516,7 +22629,7 @@
     },
     {
       "key": "15496:254:SF1:2020-08-12:13:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22526,6 +22639,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0812001.htm"
@@ -22675,7 +22793,7 @@
     },
     {
       "key": "15496:256:HF15:2020-10-12:15:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22685,6 +22803,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1012001.htm"
@@ -22706,7 +22829,7 @@
     },
     {
       "key": "15496:256:SF27:2020-10-14:42:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22716,6 +22839,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1014003.htm"
@@ -22733,7 +22861,7 @@
     },
     {
       "key": "15496:256:SF5:2020-10-12:17:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22743,6 +22871,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1012001.htm"
@@ -22764,7 +22897,7 @@
     },
     {
       "key": "15496:257:HF1051:2021-02-11:411:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -22774,6 +22907,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0211013.htm"
@@ -24285,7 +24423,7 @@
     },
     {
       "key": "15496:257:HF2253:2021-03-25:1368:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -24295,6 +24433,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0325031.htm"
@@ -24312,7 +24455,7 @@
     },
     {
       "key": "15496:257:HF2267:2021-03-17:1208:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -24322,6 +24465,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0317026.htm"
@@ -25319,7 +25467,7 @@
     },
     {
       "key": "15496:257:HF4060:2022-03-07:8021:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -25329,6 +25477,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0307074.htm"
@@ -26259,7 +26412,7 @@
     },
     {
       "key": "15496:257:SF192:2021-01-28:254:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -26269,6 +26422,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0128008.htm"
@@ -26350,7 +26508,7 @@
     },
     {
       "key": "15496:257:SF263:2021-03-15:1171:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -26360,6 +26518,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0315025.htm"
@@ -27913,7 +28076,7 @@
     },
     {
       "key": "15496:258:HF19:2020-11-12:8:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -27923,6 +28086,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1112001.htm"
@@ -27949,7 +28117,7 @@
     },
     {
       "key": "15496:259:HF19:2020-12-14:8:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -27959,6 +28127,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm"
@@ -27993,7 +28166,7 @@
     },
     {
       "key": "15496:259:SF31:2020-12-14:17:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -28003,6 +28176,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm"
@@ -32277,7 +32455,7 @@
     },
     {
       "key": "15524:249:HF2815:2019-04-04:1843:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 2,
@@ -32287,6 +32465,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0404032.htm"
@@ -33108,7 +33291,7 @@
     },
     {
       "key": "15524:249:HF4606:2020-05-13:8570:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -33118,6 +33301,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0513093.htm"
@@ -33146,7 +33334,7 @@
     },
     {
       "key": "15524:249:HF4648:2020-05-12:8380:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -33156,6 +33344,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0512092.htm"
@@ -35189,7 +35382,7 @@
     },
     {
       "key": "15524:249:SF761:2019-03-20:1514:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 2,
@@ -35199,6 +35392,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "RULE_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0320024.htm"
@@ -36147,7 +36345,7 @@
     },
     {
       "key": "15524:252:HF105:2020-06-18:199:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36157,6 +36355,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0618005.htm"
@@ -36185,7 +36388,7 @@
     },
     {
       "key": "15524:252:HF11:2020-06-12:31:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36195,6 +36398,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm"
@@ -36245,7 +36453,7 @@
     },
     {
       "key": "15524:252:HF37:2020-06-12:24:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36255,6 +36463,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm"
@@ -36283,7 +36496,7 @@
     },
     {
       "key": "15524:252:HF5:2020-06-12:23:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36297,6 +36510,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm"
@@ -36329,7 +36547,7 @@
     },
     {
       "key": "15524:252:HF65:2020-06-12:26:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36339,6 +36557,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm"
@@ -36360,7 +36583,7 @@
     },
     {
       "key": "15524:252:SF104:2020-06-18:200:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36370,6 +36593,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0618005.htm"
@@ -36442,7 +36670,7 @@
     },
     {
       "key": "15524:252:SF15:2020-06-17:111:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36452,6 +36680,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm"
@@ -36469,7 +36702,7 @@
     },
     {
       "key": "15524:252:SF45:2020-06-17:112:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36479,6 +36712,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm"
@@ -36496,7 +36734,7 @@
     },
     {
       "key": "15524:252:SF47:2020-06-17:109:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36506,6 +36744,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm"
@@ -36593,7 +36836,7 @@
     },
     {
       "key": "15524:253:SF4:2020-07-20:340:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36603,6 +36846,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm"
@@ -36640,7 +36888,7 @@
     },
     {
       "key": "15524:254:HF2:2020-08-12:10:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36650,6 +36898,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0812001.htm"
@@ -36667,7 +36920,7 @@
     },
     {
       "key": "15524:254:SF1:2020-08-12:13:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36677,6 +36930,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0812001.htm"
@@ -36826,7 +37084,7 @@
     },
     {
       "key": "15524:256:HF15:2020-10-12:15:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36836,6 +37094,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1012001.htm"
@@ -36857,7 +37120,7 @@
     },
     {
       "key": "15524:256:SF27:2020-10-14:42:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36867,6 +37130,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1014003.htm"
@@ -36884,7 +37152,7 @@
     },
     {
       "key": "15524:256:SF5:2020-10-12:17:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36894,6 +37162,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1012001.htm"
@@ -36915,7 +37188,7 @@
     },
     {
       "key": "15524:258:HF19:2020-11-12:8:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36925,6 +37198,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1112001.htm"
@@ -36951,7 +37229,7 @@
     },
     {
       "key": "15524:259:HF19:2020-12-14:8:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -36961,6 +37239,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm"
@@ -36995,7 +37278,7 @@
     },
     {
       "key": "15524:259:SF31:2020-12-14:17:1",
-      "tier": "SINGLE_PARSER",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -37005,6 +37288,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED"
+        },
+        {
+          "file": 23,
+          "status": "EXACT_ROSTER_EXPLICIT_PROCEDURAL_MOTION",
+          "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm"
@@ -37021,5 +37309,5 @@
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm"
     }
   ],
-  "priorLedgerCommit": "80340788285e2600ebd72558862577064df44f10"
+  "priorLedgerCommit": "c8c996f63bcb4409ac256f0e6f2966eb3b1a9a4b"
 }
