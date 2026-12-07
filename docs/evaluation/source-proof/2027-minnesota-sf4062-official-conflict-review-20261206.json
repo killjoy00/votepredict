@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "2027-minnesota-sf4062-official-conflict-review-v1",
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-06",
+  "eventKey": "257:SF4062:2022-04-28:12416:3",
+  "lrlId": "15496",
+  "detailDate": "2022-04-28",
+  "bill": "SF4062",
+  "choice": "nay",
+  "detail": {
+    "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4062",
+    "bodySha256": "a04c814ddcc8a9d993af550218475a2fe49e6d654aef25f8c5097964eedfd75b",
+    "printedPage": 12416,
+    "tally": {
+      "yeas": 68,
+      "nays": 62
+    },
+    "namedListCounts": {
+      "yeas": 68,
+      "nays": 62
+    },
+    "duplicateAcrossLists": [],
+    "namedChoice": "nay",
+    "navigation": {
+      "summary": [
+        338,
+        350
+      ],
+      "affirmative": [
+        352,
+        366
+      ],
+      "negative": [
+        367,
+        380
+      ],
+      "officialJournalDisclaimer": 350
+    }
+  },
+  "journal": {
+    "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0428098.htm",
+    "legislativeDate": "2022-04-28",
+    "day": 98,
+    "printedPages": [
+      12416,
+      12417
+    ],
+    "statedTally": {
+      "yeas": 67,
+      "nays": 63
+    },
+    "namedListCounts": {
+      "yeas": 68,
+      "nays": 63
+    },
+    "duplicateAcrossLists": [
+      "Sandstede"
+    ],
+    "namedChoice": "nay",
+    "normalizedQuestion": "Whether the decision of Speaker pro tempore Wolgamott on the point of order should stand",
+    "underlyingContext": "Igo offered an amendment to SF4062; Her raised a point of order under rule 3.21; the chair ruled the amendment out of order; Igo appealed.",
+    "outcome": "Chair's ruling stood",
+    "navigation": {
+      "context": [
+        31311,
+        31322
+      ],
+      "question": 31334,
+      "affirmative": [
+        31338,
+        31478
+      ],
+      "negative": [
+        31482,
+        31609
+      ],
+      "munson": 31564,
+      "disposition": 31615
+    },
+    "bodySha256": null
+  },
+  "manualSetComparison": {
+    "normalization": "Removed only journal speaker honorific, preserving surname and initials; manually transcribed visible publisher lists and compared sets.",
+    "detailYeaOnly": [
+      "Davids"
+    ],
+    "journalYeaOnly": [
+      "Sandstede"
+    ],
+    "journalNayOnly": [
+      "Davids"
+    ],
+    "detailNayOnly": [],
+    "detailCrossListDuplicates": [],
+    "journalCrossListDuplicates": [
+      "Sandstede"
+    ]
+  },
+  "finding": "The official journal is explicitly designated by the detail page as the official record. Its stated tally is independently confirmed but the published roster has an internal contradiction. Exact question, named Munson choice and disposition corroborated; do not silently repair roster/tally, infer another member's true choice, overwrite the original detail or admit this key.",
+  "status": "QUESTION_CHOICE_OUTCOME_CONFIRMED_TALLY_AND_ROSTER_CONFLICT_HELD",
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "archiveOperatorAction": "Retain both exact original sources and seek official correction or independently inspect journal PDF/approved correction before resolving the tally and duplicate member."
+}
