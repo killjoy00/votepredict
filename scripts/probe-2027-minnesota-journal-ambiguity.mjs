@@ -78,18 +78,35 @@ export function selectParity(t,panel,rolls){
  // A matching tally alone or unique nearest page does not settle an ambiguity.
  return {tupleCount:tuple.length,rosterMatchCount:parity.length,semanticMatchCount:semantic.length,match:semantic.length===1?semantic[0]:null,alternatives:parity.map(r=>({rollId:r.rollId,firstPrintedPage:r.firstPrintedPage,lastPrintedPage:r.lastPrintedPage,question:r.question,outcome:r.outcome,billAnchor:r.billAnchor,semantic:compatible(panel,r)}))};
 }
-export function ambiguityQueue(){
+export function applyRecoveredDetailPins(rows,crosswalk){
+ check(crosswalk.schemaVersion==='2027-mn-detail-pin-provenance-crosswalk-v1'&&crosswalk.ownerIssue===1697&&crosswalk.sourceCommit==='d0f15693ee8dff18f2ca521d27e213fdcb06f448'&&crosswalk.servingEligible===false&&crosswalk.canonicalWriteAllowed===false,'RECOVERED_PIN_MANIFEST');
+ const recovered=crosswalk.ambiguityHoldRows;
+ check(Array.isArray(recovered)&&recovered.length===9&&new Set(recovered.map(p=>p.key)).size===9,'RECOVERED_PIN_COUNT');
+ const pins=new Map(recovered.map(p=>[p.key,p])),used=new Set;
+ const result=rows.map(t=>{
+  if(/^[a-f0-9]{64}$/.test(t.detailBodySha256??'')){check(!pins.has(key(t)),'EXISTING_PIN_OVERRIDE');return t}
+  const p=pins.get(key(t));
+  check(p&&p.status==='HISTORICAL_PIN_RECOVERED_REPLAY_AND_SEMANTIC_HOLD'&&p.servingEligible===false&&p.canonicalWriteAllowed===false&&p.detailSourceUrl===t.detailSourceUrl&&p.journalSourceUrl===t.journalSourceUrl&&p.detailDate===t.detailDate&&(p.detailPage??null)===(t.detailPage??null)&&p.choice===t.choice&&p.yeas===t.yeas&&p.nays===t.nays&&/^[a-f0-9]{64}$/.test(p.detailBodySha256)&&Number.isInteger(p.detailBodyBytes)&&p.detailBodyBytes>0,'RECOVERED_PIN_TUPLE');
+  used.add(key(t));
+  return {...t,detailBodySha256:p.detailBodySha256,detailBodyBytes:p.detailBodyBytes,pinProvenance:'2027-minnesota-detail-pin-provenance-crosswalk-20261207.json'};
+ });
+ check(used.size===9,'RECOVERED_PIN_USAGE');return result;
+}
+export function ambiguityQueue(useRecoveredPins=false){
  const idx=read('2027-minnesota-journal-corroboration-index-20261206.json'),parts=idx.files.flatMap(f=>JSON.parse(readFileSync(f.path,'utf8')).shards);
- const all=parts.flatMap(x=>x.rows),rows=all.filter(x=>['AMBIGUOUS','PRIOR_MATCH_NOT_CORROBORATED','PARSER_DISAGREEMENT'].includes(x.status));
+ const all=parts.flatMap(x=>x.rows),frozen=all.filter(x=>['AMBIGUOUS','PRIOR_MATCH_NOT_CORROBORATED','PARSER_DISAGREEMENT'].includes(x.status));
+ check(frozen.length===22&&frozen.filter(t=>/^[a-f0-9]{64}$/.test(t.detailBodySha256??'')).length===13,'FROZEN_SCOPE');
+ const rows=useRecoveredPins?applyRecoveredDetailPins(frozen,read('2027-minnesota-detail-pin-provenance-crosswalk-20261207.json')):frozen;
  const routes=new Map(buildQueue().targets.map(x=>[x.htmlUrl,x]));
  const journals=new Map;
  for(const row of rows){const j=routes.get(row.journalSourceUrl);check(j&&j.targets.some(t=>key(t)===key(row)),'TARGET_SCOPE');if(!journals.has(j.htmlUrl))journals.set(j.htmlUrl,{...j,targets:[],allKnown:j.targets,pin:{bodySha256:row.journalBodySha256,bodyBytes:row.journalBodyBytes}});journals.get(j.htmlUrl).targets.push(row)}
- check(rows.length===22&&journals.size===12&&new Set(rows.map(t=>t.detailSourceUrl)).size===12&&rows.filter(t=>/^[a-f0-9]{64}$/.test(t.detailBodySha256??'')).length===13,'FROZEN_SCOPE');
+ check(rows.length===22&&journals.size===12&&new Set(rows.map(t=>t.detailSourceUrl)).size===12&&rows.filter(t=>/^[a-f0-9]{64}$/.test(t.detailBodySha256??'')).length===(useRecoveredPins?22:13),'FROZEN_SCOPE');
  return [...journals.values()].sort((a,b)=>a.htmlUrl.localeCompare(b.htmlUrl));
 }
 async function main(){
- check(process.argv.length===3&&process.env.GITHUB_REPOSITORY==='killjoy00/votepredict'&&process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_HEAD_REF==='evidence/1697-mn-source-verification-checkpoint'&&process.env.GITHUB_RUN_ATTEMPT==='1'&&/^\d+$/.test(process.env.GITHUB_RUN_ID??'')&&!process.env.NEON_API_KEY&&!process.env.DATABASE_URL&&!process.env.NEON_DATABASE_URL,'KEYLESS_GATE');
- const queue=ambiguityQueue(),shard=Number(process.argv[2]);check(shard===0||shard===1,'SHARD_SCOPE');const jobs=queue.slice(shard*6,shard*6+6),budget={bytes:0},start=Date.now(),detailCache=new Map;
+ const useRecoveredPins=process.argv[3]==='--recovered-pins';
+ check((process.argv.length===3||process.argv.length===4&&useRecoveredPins)&&process.env.GITHUB_REPOSITORY==='killjoy00/votepredict'&&process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_HEAD_REF==='evidence/1697-mn-source-verification-checkpoint'&&process.env.GITHUB_RUN_ATTEMPT==='1'&&/^\d+$/.test(process.env.GITHUB_RUN_ID??'')&&!process.env.NEON_API_KEY&&!process.env.DATABASE_URL&&!process.env.NEON_DATABASE_URL,'KEYLESS_GATE');
+ const queue=ambiguityQueue(useRecoveredPins),shard=Number(process.argv[2]);check(shard===0||shard===1,'SHARD_SCOPE');const jobs=queue.slice(shard*6,shard*6+6),budget={bytes:0},start=Date.now(),detailCache=new Map;
  let targetCount=0,matched=0,requests=0;
  for(const j of jobs){
   const rows=[];targetCount+=j.targets.length;
@@ -105,9 +122,9 @@ async function main(){
       check(Date.now()-start<180000&&requests<29,'BUDGET');requests++;
       const a=await capture(u,budget);detailCache.set(u,{html:a.html,bodySha256:sha(a.raw),bodyBytes:a.raw.length});
      }
-     const d=detailCache.get(u);check(d.bodySha256===t.detailBodySha256,'DETAIL_PIN_DRIFT');
+     const d=detailCache.get(u);check(d.bodySha256===t.detailBodySha256&&(!t.pinProvenance||d.bodyBytes===t.detailBodyBytes),'DETAIL_PIN_DRIFT');
      const panel=parseFrozenPanel(d.html,t),parity=selectParity(t,panel,rolls);
-     rows.push({eventKey:t.eventKey,lrlId:t.lrlId,bill:t.bill,choice:t.choice,yeas:t.yeas,nays:t.nays,detailDate:t.detailDate,detailPage:t.detailPage,detailSourceUrl:u,detailBodySha256:d.bodySha256,detailBodyBytes:d.bodyBytes,journalSourceUrl:j.htmlUrl,journalBodySha256:j.pin.bodySha256,journalBodyBytes:j.pin.bodyBytes,legislativeDate:j.date,priorStatus:t.status,panel,parity,status:parity.match?'UNIQUE_FULL_ROSTER_AND_QUESTION_KIND':'AMBIGUITY_REMAINS',originalRetained:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0});
+     rows.push({eventKey:t.eventKey,lrlId:t.lrlId,bill:t.bill,choice:t.choice,yeas:t.yeas,nays:t.nays,detailDate:t.detailDate,detailPage:t.detailPage,detailSourceUrl:u,detailBodySha256:d.bodySha256,detailBodyBytes:d.bodyBytes,journalSourceUrl:j.htmlUrl,journalBodySha256:j.pin.bodySha256,journalBodyBytes:j.pin.bodyBytes,legislativeDate:j.date,priorStatus:t.status,pinProvenance:t.pinProvenance??null,panel,parity,status:parity.match?'UNIQUE_FULL_ROSTER_AND_QUESTION_KIND':'AMBIGUITY_REMAINS',originalRetained:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0});
     }catch(e){rows.push({eventKey:t.eventKey,lrlId:t.lrlId,status:'DETAIL_HOLD',reason:/^[A-Z_]+$/.test(e.message)?e.message:'DETAIL_UNAVAILABLE',detailSourceUrl:t.detailSourceUrl,journalSourceUrl:j.htmlUrl,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0})}
    }
    // A single journal roll cannot resolve two separate keys for the same
