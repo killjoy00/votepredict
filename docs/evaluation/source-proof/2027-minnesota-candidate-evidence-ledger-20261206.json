@@ -7,9 +7,9 @@
     "uniqueKnownKeys": 3042,
     "totals": {
       "DUAL_PARSER": 1392,
-      "HOLD": 978,
+      "HOLD": 975,
       "SINGLE_PARSER": 620,
-      "FULL_ROSTER_AND_QUESTION": 13,
+      "FULL_ROSTER_AND_QUESTION": 16,
       "TARGETED_OR_MANUAL": 38,
       "OFFICIAL_CONFLICT": 1
     },
@@ -18,19 +18,19 @@
         "total": 1026,
         "tiers": {
           "DUAL_PARSER": 473,
-          "HOLD": 368,
+          "HOLD": 367,
           "SINGLE_PARSER": 182,
-          "FULL_ROSTER_AND_QUESTION": 3
+          "FULL_ROSTER_AND_QUESTION": 4
         }
       },
       "15496": {
         "total": 1379,
         "tiers": {
           "DUAL_PARSER": 635,
-          "HOLD": 395,
+          "HOLD": 393,
           "SINGLE_PARSER": 301,
+          "FULL_ROSTER_AND_QUESTION": 12,
           "TARGETED_OR_MANUAL": 37,
-          "FULL_ROSTER_AND_QUESTION": 10,
           "OFFICIAL_CONFLICT": 1
         }
       },
@@ -49,10 +49,9 @@
       "PDF_SIZE": 631,
       "PARSED": 109,
       "PARSED,PARSED": 12,
-      "AMBIGUITY_REMAINS": 7,
+      "AMBIGUITY_REMAINS": 6,
       "PARSED,NO_INDEXED_PDF": 2,
-      "NO_VALID_HTML_HEADERS,PARSED": 6,
-      "COLLIDING_MATCH": 2
+      "NO_VALID_HTML_HEADERS,PARSED": 6
     },
     "remainingHeldSourceCount": 30
   },
@@ -73,9 +72,11 @@
     "docs/evaluation/source-proof/2027-minnesota-final-journal-route-review-20261206.json",
     "docs/evaluation/source-proof/2027-minnesota-sf4062-official-conflict-review-20261206.json",
     "docs/evaluation/source-proof/2027-minnesota-journal-ambiguity-review-20261206.json",
-    "docs/evaluation/source-proof/2027-minnesota-recovered-pin-replay-20261207.json"
+    "docs/evaluation/source-proof/2027-minnesota-recovered-pin-replay-20261207.json",
+    "docs/evaluation/source-proof/2027-minnesota-nested-question-review-20261207.json",
+    "docs/evaluation/source-proof/2027-minnesota-initial-punctuation-review-20261207.json"
   ],
-  "tierRules": "Official material conflict overrides other matches; unique exact full-roster+motion match, then dual parser, then single parser, then targeted/manual evidence, then hold. All references remain available even when lower ranked. A higher evidence tier is not serving approval. Four final manual PDF routes and 16 HF5 alias canonical keys are counted once. Source holds remain in evidence even if a manual review supplies semantic context. Recovered-pin replay supersedes the previous DETAIL_PIN_MISSING disposition for nine exact keys: four unique full-roster-and-question matches, three unresolved ambiguities and two colliding matches; older hold evidence remains available but does not determine current disposition.",
+  "tierRules": "Official material conflict overrides other matches; unique exact full-roster+motion match, then dual parser, then single parser, then targeted/manual evidence, then hold. All references remain available even when lower ranked. A higher evidence tier is not serving approval. Four final manual PDF routes and 16 HF5 alias canonical keys are counted once. Source holds remain in evidence even if a manual review supplies semantic context. Recovered-pin replay supersedes the previous DETAIL_PIN_MISSING disposition for nine exact keys: four unique full-roster-and-question matches, three unresolved ambiguities and two colliding matches; older hold evidence remains available but does not determine current disposition. Nested versus plain amendments and exact initial punctuation reviews supersede three additional holds, leaving six unresolved targeted keys; all 14 previous exact roster matches replayed without drift. Latest targeted dispositions, not historical hold tags, determine current hold counts.",
   "servingEligible": false,
   "canonicalWriteAllowed": false,
   "modelWeight": 0,
@@ -1884,6 +1885,14 @@
         {
           "file": 16,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2013-14/J0428092.htm"
@@ -1903,6 +1912,14 @@
         },
         {
           "file": 16,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
@@ -3251,6 +3268,16 @@
           "file": 16,
           "status": "AMBIGUITY_REMAINS",
           "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 17,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 18,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2013-14/J0505097.htm"
@@ -3270,6 +3297,16 @@
         },
         {
           "file": 16,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 17,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 18,
           "status": "AMBIGUITY_REMAINS",
           "reason": "AMBIGUITY_REMAINS"
         }
@@ -5656,13 +5693,21 @@
         {
           "file": 16,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2013-14/J0225018.htm"
     },
     {
       "key": "15393:239:HF321:2013-02-25:465:7",
-      "tier": "HOLD",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 0,
@@ -5677,6 +5722,15 @@
           "file": 16,
           "status": "AMBIGUITY_REMAINS",
           "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 17,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2013-14/J0225018.htm"
@@ -6228,6 +6282,16 @@
         },
         {
           "file": 16,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 17,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 18,
           "status": "AMBIGUITY_REMAINS",
           "reason": "AMBIGUITY_REMAINS"
         }
@@ -11826,6 +11890,16 @@
           "file": 16,
           "status": "AMBIGUITY_REMAINS",
           "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 17,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 18,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm"
@@ -13401,7 +13475,7 @@
     },
     {
       "key": "15496:246:HF4404:2018-05-14:no-journal:1",
-      "tier": "HOLD",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 1,
@@ -13417,6 +13491,14 @@
           "file": 16,
           "status": "COLLIDING_MATCH",
           "reason": "COLLIDING_MATCH"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm"
@@ -13439,6 +13521,16 @@
           "file": 16,
           "status": "COLLIDING_MATCH",
           "reason": "COLLIDING_MATCH"
+        },
+        {
+          "file": 17,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 18,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm"
@@ -13459,6 +13551,16 @@
         },
         {
           "file": 16,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 17,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 18,
           "status": "AMBIGUITY_REMAINS",
           "reason": "AMBIGUITY_REMAINS"
         }
@@ -22012,6 +22114,14 @@
         {
           "file": 16,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0417041.htm"
@@ -22031,6 +22141,14 @@
         },
         {
           "file": 16,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
@@ -22710,6 +22828,14 @@
         {
           "file": 16,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm"
@@ -22730,6 +22856,14 @@
         },
         {
           "file": 16,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
@@ -23239,7 +23373,7 @@
     },
     {
       "key": "15496:257:HF2900:2022-02-24:7893:2",
-      "tier": "HOLD",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -23255,6 +23389,15 @@
           "file": 16,
           "status": "AMBIGUITY_REMAINS",
           "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 17,
+          "status": "AMBIGUITY_REMAINS",
+          "reason": "AMBIGUITY_REMAINS"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0224070.htm"
@@ -24601,6 +24744,14 @@
         {
           "file": 16,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0515058.htm"
@@ -24621,6 +24772,14 @@
         },
         {
           "file": 16,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
@@ -27124,6 +27283,14 @@
         {
           "file": 16,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0621007.htm"
@@ -27143,6 +27310,14 @@
         },
         {
           "file": 16,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
@@ -27373,6 +27548,14 @@
         {
           "file": 16,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0619006.htm"
@@ -27392,6 +27575,14 @@
         },
         {
           "file": 16,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 17,
+          "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
+        },
+        {
+          "file": 18,
           "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND"
         }
       ],
@@ -35107,5 +35298,5 @@
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm"
     }
   ],
-  "priorLedgerCommit": "d0f15693ee8dff18f2ca521d27e213fdcb06f448"
+  "priorLedgerCommit": "7eb2fe06da9f0c4235955fd665b70ed26d89fc62"
 }
