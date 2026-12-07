@@ -18,6 +18,12 @@ const decode=s=>s.replace(/&(?:nbsp|ensp|emsp|thinsp);/gi,' ').replace(/&shy;/gi
 const people={'15393':'Dorholt','15496':'Munson','15524':'Cantrell'};
 const name=/^(?:Spk\. )?[A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, (?:[A-Z]\. ?){1,3})?$/u;
 const normalName=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+export function canonicalRoster(yes,no){
+ const normal=s=>fold(s).replace(/^Spk\. /i,'').toLowerCase().replace(/\s+/g,' ').replace(/\.\s+/g,'.').trim();
+ const y=yes.map(normal).sort(),n=no.map(normal).sort();
+ if(new Set([...y,...n]).size!==yes.length+no.length)return null;
+ return sha(JSON.stringify([y,n]));
+}
 function paragraphs(html){
  check(html.length>0&&html.length<=4194304,'HTML_LAYOUT_CAP');
  return html.replace(/<!--[\s\S]*?-->/g,'').replace(/<(head|script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/[\r\n]+/g,' ').replace(/<\/?(?:p|div|td|th|tr|h[1-6]|li|table|blockquote|center|br|hr)\b[^>]*>/gi,'\n').replace(/<[^>]+>/g,'').split('\n').map(x=>fold(decode(x))).filter(Boolean);
@@ -138,7 +144,7 @@ export function extractRolls(parsed){
    const ctx=context(q,prior,excused);if(ctx)stages.explicitContext++;
    const choices=Object.fromEntries(Object.entries(people).map(([id,s])=>[id,y.names.includes(s)?'yea':n.names.includes(s)?'nay':null]));
    const local=prior.slice(-12).filter(x=>x.s.length<=1200).map(x=>({page:x.page,text:x.s}));
-   rolls.push({rollId:seg.id+':'+qidx,firstPrintedPage:pages[0],lastPrintedPage:pages[1],question:q,outcome,yeas,nays,choices,bill:ctx?.bill??null,contextMethod:ctx?.method??null,billAnchor:ctx?.anchor??null,contextTail:local,namedListSha256:sha(JSON.stringify([y.names,n.names])),journalContextSha256:sha(a.slice(qidx,end+1).map(x=>x.page+':'+x.s).join('\n'))});
+   rolls.push({rollId:seg.id+':'+qidx,firstPrintedPage:pages[0],lastPrintedPage:pages[1],question:q,outcome,yeas,nays,choices,bill:ctx?.bill??null,contextMethod:ctx?.method??null,billAnchor:ctx?.anchor??null,contextTail:local,namedListSha256:sha(JSON.stringify([y.names,n.names])),canonicalRosterSha256:canonicalRoster(y.names,n.names),journalContextSha256:sha(a.slice(qidx,end+1).map(x=>x.page+':'+x.s).join('\n'))});
   }
  }
  return {rolls,stages};
