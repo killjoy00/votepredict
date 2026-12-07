@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "2027-minnesota-final-journal-route-review-v1",
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-06",
+  "previous": "docs/evaluation/source-proof/2027-minnesota-journal-routing-supplement-20261206.json",
+  "summary": {
+    "knownCandidates": 3042,
+    "routed": 3042,
+    "unrouted": 0,
+    "additionalManualPdfMatches": 4
+  },
+  "source": "https://www.house.mn.gov/cco/journals/2021-22/J0630016.pdf",
+  "legislativeDate": "2021-06-30",
+  "detailDate": "2021-07-01",
+  "dateNote": "Printed page 811 records the motion to continue in session after midnight. Keep distinct civil detail and legislative dates; do not infer exact time for individual votes.",
+  "rows": [
+    {
+      "lrlId": "15496",
+      "eventKey": "299:HF9:2021-07-01:811:13",
+      "bill": "HF9",
+      "detailDate": "2021-07-01",
+      "detailPage": "811",
+      "choice": "yea",
+      "yeas": 73,
+      "nays": 59,
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0009",
+      "bodySha256": "874beee38e6e01245031d02602e46508e80a1ba77392f714282471306f0ef8f0",
+      "routeState": "manual_official_pdf_page_and_named_choice_match",
+      "journal": {
+        "date": "2021-06-30",
+        "day": 16,
+        "pdfUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0630016.pdf",
+        "printedPages": [
+          811,
+          812
+        ],
+        "pdfPageIndices": [
+          28,
+          29
+        ]
+      },
+      "question": "Winkler amendment",
+      "disposition": "Amendment adopted",
+      "textNavigation": {
+        "questionLine": 2502,
+        "namedChoiceLine": 2554,
+        "dispositionLine": 2638
+      },
+      "reviewMethod": "visual_and_text",
+      "originalRetained": false,
+      "sourceBodySha256": null,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "299:HF9:2021-07-01:814:14",
+      "bill": "HF9",
+      "detailDate": "2021-07-01",
+      "detailPage": "814",
+      "choice": "yea",
+      "yeas": 119,
+      "nays": 1,
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0009",
+      "bodySha256": "874beee38e6e01245031d02602e46508e80a1ba77392f714282471306f0ef8f0",
+      "routeState": "manual_official_pdf_page_and_named_choice_match",
+      "journal": {
+        "date": "2021-06-30",
+        "day": 16,
+        "pdfUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0630016.pdf",
+        "printedPages": [
+          814,
+          814
+        ],
+        "pdfPageIndices": [
+          31,
+          31
+        ]
+      },
+      "question": "Drazkowski et al. amendment",
+      "disposition": "Amendment adopted",
+      "textNavigation": {
+        "questionLine": 2700,
+        "namedChoiceLine": 2780,
+        "dispositionLine": 2824
+      },
+      "reviewMethod": "text_only_screenshot_unavailable",
+      "originalRetained": false,
+      "sourceBodySha256": null,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "299:HF9:2021-07-01:814:15",
+      "bill": "HF9",
+      "detailDate": "2021-07-01",
+      "detailPage": "814",
+      "choice": "nay",
+      "yeas": 56,
+      "nays": 73,
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0009",
+      "bodySha256": "874beee38e6e01245031d02602e46508e80a1ba77392f714282471306f0ef8f0",
+      "routeState": "manual_official_pdf_page_and_named_choice_match",
+      "journal": {
+        "date": "2021-06-30",
+        "day": 16,
+        "pdfUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0630016.pdf",
+        "printedPages": [
+          814,
+          815
+        ],
+        "pdfPageIndices": [
+          31,
+          32
+        ]
+      },
+      "question": "Neu Brindley motion to reconsider third reading",
+      "disposition": "Motion failed",
+      "textNavigation": {
+        "questionLine": 2830,
+        "namedChoiceLine": 2939,
+        "dispositionLine": 2963
+      },
+      "reviewMethod": "text_only_screenshot_unavailable",
+      "originalRetained": false,
+      "sourceBodySha256": null,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "299:HF9:2021-07-01:816:16",
+      "bill": "HF9",
+      "detailDate": "2021-07-01",
+      "detailPage": "816",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 55,
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0009",
+      "bodySha256": "874beee38e6e01245031d02602e46508e80a1ba77392f714282471306f0ef8f0",
+      "routeState": "manual_official_pdf_page_and_named_choice_match",
+      "journal": {
+        "date": "2021-06-30",
+        "day": 16,
+        "pdfUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0630016.pdf",
+        "printedPages": [
+          816,
+          816
+        ],
+        "pdfPageIndices": [
+          33,
+          33
+        ]
+      },
+      "question": "Final passage of HF9 as amended",
+      "disposition": "Bill passed as amended",
+      "textNavigation": {
+        "questionLine": 3009,
+        "namedChoiceLine": 3116,
+        "dispositionLine": 3137
+      },
+      "reviewMethod": "text_only_screenshot_unavailable",
+      "originalRetained": false,
+      "sourceBodySha256": null,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    }
+  ],
+  "limitations": [
+    "PDF publisher text crosschecked against pinned detail tuples; visual review pages 811 and 812 available; screenshot endpoint returned errors for pages 814–816, reviewed from extracted text only.",
+    "No original PDF bytes or hash retained in this lane; archive operator must retain and independently verify original.",
+    "No production admission or claim of complete semantic review for other routed rows."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
