@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {canonicalRoster} from '../scripts/probe-2027-minnesota-journal-recovery.mjs';
+import {actionKind,compatible,selectParity,ambiguityQueue,parseFrozenPanel} from '../scripts/probe-2027-minnesota-journal-ambiguity.mjs';
+const target={eventKey:'257:HF5:2021-04-22:15:1',lrlId:'15496',bill:'HF5',detailPage:'15',detailDate:'2021-04-22',choice:'yea',yeas:2,nays:1};
+const digest=canonicalRoster(['Munson','Spk. Hortman'],['Cantrell']);
+test('speaker title and ordering normalization only, retain cross-side uniqueness',()=>{
+ assert.equal(digest,canonicalRoster(['Hortman','Munson'],['Cantrell']));
+ assert.equal(canonicalRoster(['Hortman'],['Spk. Hortman']),null);
+ assert.notEqual(digest,canonicalRoster(['Munson','Cantrell'],['Hortman']));
+});
+test('strict detail panel checks key, ordinal, exact description and full roster',()=>{
+ const html='<div class="collapsible-panel"><tbody><tr><td>HF5</td><td>H.F. No. 5<br>Passage</td><td></td><td>2</td><td>1</td><td>15</td><td>04/22/2021</td></tr></tbody><div class="panel-content"><h3>H.F. No. 5</h3>Passage<h3>2 YEA and 1 Nay</h3>Date: 04/22/2021 Journal Page 15 - <table>Those who voted in the affirmative were:<td>Hortman</td><td>Munson</td></table><table>Those who voted in the negative were:<td>Cantrell</td></table></div>';
+ const p=parseFrozenPanel(html,target);assert.equal(p.canonicalRosterSha256,digest);assert.equal(p.description,'H.F. No. 5 Passage');
+ assert.throws(()=>parseFrozenPanel(html,{...target,detailPage:'16'}),/DETAIL_IDENTITY_TUPLE/);
+ assert.throws(()=>parseFrozenPanel(html,{...target,choice:'nay'}),/NAMED_CHOICE/);
+});
+test('publisher kind and full roster separate two same-tally questions',()=>{
+ const base={rollId:'a',bill:'HF5',yeas:2,nays:1,choices:{'15496':'yea'},firstPrintedPage:15,lastPrintedPage:16,canonicalRosterSha256:digest,question:'The question was taken on the passage of the bill and the roll was called.',outcome:'The bill was passed.'};
+ const second={...base,rollId:'b',question:'The question was taken on the Winkler motion and the roll was called.',billAnchor:{text:'Winkler moved that the rules of the House be so far suspended so that H. F. No. 5 be placed upon its final passage.'}};
+ const p={description:'H.F. No. 5 Passage',amendment:'',canonicalRosterSha256:digest};
+ assert.equal(selectParity(target,p,[base,second]).match.rollId,'a');
+ assert.equal(selectParity(target,p,[base,{...base,rollId:'c'}]).match,null);
+ assert.equal(selectParity(target,{...p,canonicalRosterSha256:'different'},[base]).match,null);
+ assert.equal(actionKind(second.billAnchor.text),'suspend');
+ assert.equal(compatible({description:'Daudt motion - Suspension of Rules',amendment:''},second).match,false);
+});
+test('frozen 22 unresolved keys across 12 journals',()=>{const q=ambiguityQueue();assert.equal(q.length,12);assert.equal(q.reduce((s,j)=>s+j.targets.length,0),22)});
