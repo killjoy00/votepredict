@@ -67,7 +67,7 @@ test('bare codes, mixed titles, instructions, ambiguous refunds, and contradicto
 test('A1 parser cannot classify outgoing, refund or mixed heading rows as contributions received',()=>{
   const org='Prairie Island Indian Community PAC (30555)';
   const body=[org,'Date Cash In kind Total','01/13/2025 250 0 250'].join('\n');
-  for(const h of ['Schedule A1 - Contributions made','Schedule B1 - Contributions made','Refunds received','Schedule A1 - Contributions received\nTransfers made']) {
+  for(const h of ['Schedule A1 - Contributions made','Schedule B1 - Contributions made','Refunds received','Schedule A1 - Contributions received\nTransfers made','Schedule A1 - Contributions received\nSchedule A1 - Contributions made','Schedule A1 - Contributions received\nSchedule A1','Schedule A1 - Contributions received\nContribution refunds']) {
     assert.equal(review(h+'\n'+body).candidates.length,0,h);
   }
 });
