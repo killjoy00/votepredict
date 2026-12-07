@@ -134,18 +134,18 @@
       "incoming": {
         "n": 51,
         "proposal_specific_evidence": 1,
-        "package_context_only": 0,
+        "package_context_only": 1,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 50,
+        "reviewed_unknown_in_bounded_screen": 49,
         "withSportsSharedReference": 0,
         "withUnresolvedLead": 0
       },
       "returning": {
         "n": 150,
         "proposal_specific_evidence": 55,
-        "package_context_only": 12,
+        "package_context_only": 14,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 83,
+        "reviewed_unknown_in_bounded_screen": 81,
         "withSportsSharedReference": 19,
         "withUnresolvedLead": 0
       }
@@ -214,18 +214,18 @@
       "incoming": {
         "n": 51,
         "proposal_specific_evidence": 2,
-        "package_context_only": 0,
+        "package_context_only": 1,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 49,
+        "reviewed_unknown_in_bounded_screen": 48,
         "withSportsSharedReference": 0,
         "withUnresolvedLead": 1
       },
       "returning": {
         "n": 150,
         "proposal_specific_evidence": 79,
-        "package_context_only": 0,
+        "package_context_only": 1,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 71,
+        "reviewed_unknown_in_bounded_screen": 70,
         "withSportsSharedReference": 0,
         "withUnresolvedLead": 0
       }
@@ -1398,6 +1398,45 @@
       "productionAdmissionVerified": false,
       "servingEligible": false,
       "modelWeight": 0
+    },
+    {
+      "id": "standalone-2014-SF2642-Davids-lottery-amendment-motion",
+      "lrlId": "10123",
+      "name": "Gregory M. Davids",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+      "date": "2014-05-06",
+      "session": "2013-2014",
+      "chamber": "house",
+      "seatAtAction": "house:28B",
+      "bill": "SF2642",
+      "version": "Second engrossment as amended on House floor; Davids proposed amendment as subsequently amended by himself",
+      "exactQuestion": "Davids moved a restriction on state lottery website and petroleum-dispenser sales; moved to extend restriction to ATMs and add effective-date provision.",
+      "evidenceType": "amendment_motion",
+      "choice": "moved_amendment",
+      "classification": "supportive_of_moving_specific_state_lottery_sales_restriction_only",
+      "outcome": "Amendment to amendment adopted without named roll; underlying Davids amendment as amended ruled out of order under House rule 4.03, not adopted; no individual vote inferred.",
+      "topics": [
+        "lottery",
+        "online_emerging"
+      ],
+      "scope": "Exact historical motion for state lottery sales-channel restrictions; not private online casino, commercial casino expansion, generalized gambling opposition or current position.",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf",
+          "locator": "printed pp.10193–10194 (PDF pp.37–38), amendment, amendment to amendment and point-of-order disposition; images reviewed"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2014/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "p.XIII, Greg Davids, 28B; image reviewed"
+        }
+      ],
+      "sourceReview": "Official journal images and historical roster verified. Original receipt and admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
     }
   ],
   "sourceExceptions": [
@@ -1858,6 +1897,12 @@
       "family": "tax_revenue_regulation_safeguards_online_emerging",
       "disposition": "one_authorship_reconciled_other_screens_no_new_standalone_matches",
       "details": "2019 SF437/HF294 and SF845/HF2219 equipment/prize sales-tax exemption proposals screened; only Davids matched on HF2219. SF437/SF845 Senate and HF294 House author lists did not join. 2021 gambling funding reporting enacted through HF2128 omnibus Chapter 30 article 11; no separate member choice recovered. SF2642 2014 online lottery and lawful gambling bill located as further proposal family lead; not an iCasino legalization measure. No new safeguards or standalone online casino authorization found. Additional SF2642 review not performed in this pass."
+    },
+    {
+      "id": "SF2642-2014-original-retention-preflight",
+      "family": "charitable_lottery_online_emerging",
+      "disposition": "publisher_named_rolls_and_motion_reconciled_receipts_pending",
+      "details": "Four named passage rolls and Davids restriction motion visually verified. May 6 underlying Davids amendment ruled out of order. May 16 version differs; veto May 30. No independent electronic roll corroboration. Reuse historical voting owner keys for Dorholt when available. Deduplicate four journals, 2014 roster and bill versions/status; no production admission."
     }
   ],
   "rows": [
@@ -2463,6 +2508,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -2473,6 +2528,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -2501,6 +2566,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -2515,6 +2590,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ],
@@ -2573,6 +2658,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -5283,6 +5378,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -5305,7 +5410,19 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
+          ]
         },
         "casino_expansion": {
           "status": "proposal_specific_evidence",
@@ -5332,6 +5449,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -5373,6 +5500,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -5405,6 +5542,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -5487,6 +5634,18 @@
               "ref": "standalone-2013-SF1006-house-passage",
               "choice": "yea"
             }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
           ]
         },
         "electronic_pulltabs": {
@@ -5509,6 +5668,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -5524,8 +5693,20 @@
           ]
         },
         "online_emerging": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
+          ]
         },
         "tax_revenue_regulation": {
           "status": "proposal_specific_evidence",
@@ -5564,6 +5745,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -5589,6 +5780,18 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-house-passage",
+              "choice": "yea"
+            }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -5701,6 +5904,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -5711,6 +5924,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -5763,6 +5986,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-Pappas-amendment",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -5797,6 +6030,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2003-HF646-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ],
@@ -5880,6 +6123,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2003-HF646-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -6101,6 +6354,18 @@
               "ref": "standalone-2013-SF1006-house-passage",
               "choice": "yea"
             }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
           ]
         },
         "electronic_pulltabs": {
@@ -6111,6 +6376,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -6119,8 +6394,20 @@
           "presentPosition": "unknown"
         },
         "online_emerging": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
+          ]
         },
         "tax_revenue_regulation": {
           "status": "proposal_specific_evidence",
@@ -6136,6 +6423,18 @@
               "ref": "standalone-2013-SF1006-house-passage",
               "choice": "yea"
             }
+          ],
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
           ]
         },
         "safeguards": {
@@ -6147,8 +6446,20 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -7088,6 +7399,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -7099,6 +7420,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -7133,6 +7464,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -7158,6 +7499,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -7225,6 +7576,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -8884,6 +9245,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -8902,6 +9273,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -8923,6 +9304,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -8969,6 +9360,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -9001,6 +9402,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -9089,6 +9500,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -9106,6 +9527,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -9128,6 +9559,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -9174,6 +9615,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -9206,6 +9657,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -9734,6 +10195,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -9751,6 +10222,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "HF2000-2024-04-30-A31",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ],
@@ -9791,6 +10272,11 @@
               "type": "sponsorship",
               "ref": "A24",
               "choice": "listed_author"
+            },
+            {
+              "type": "amendment_motion",
+              "ref": "standalone-2014-SF2642-Davids-lottery-amendment-motion",
+              "choice": "moved_amendment"
             }
           ],
           "sportsShared": [
@@ -9805,6 +10291,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -9878,6 +10374,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2003-HF646-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -9945,6 +10451,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2021-SF151-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "amendment_motion",
+              "ref": "standalone-2014-SF2642-Davids-lottery-amendment-motion",
+              "choice": "moved_amendment"
             }
           ],
           "presentPosition": "unknown",
@@ -9957,6 +10468,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2003-HF646-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -10817,6 +11338,11 @@
               "type": "sponsorship",
               "ref": "A51",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown"
@@ -10841,6 +11367,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -10856,8 +11387,15 @@
           ]
         },
         "online_emerging": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
+          ]
         },
         "tax_revenue_regulation": {
           "status": "proposal_specific_evidence",
@@ -10875,6 +11413,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ],
@@ -10915,8 +11458,15 @@
           "presentPosition": "unknown"
         },
         "lottery": {
-          "status": "reviewed_unknown_in_bounded_screen",
-          "presentPosition": "unknown"
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
+          ]
         }
       }
     },
@@ -10968,6 +11518,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -10980,7 +11540,19 @@
               "choice": "yea"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
+            }
+          ]
         },
         "casino_expansion": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -10993,6 +11565,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -11018,6 +11600,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -11051,6 +11643,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -11605,6 +12207,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -11622,6 +12229,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -11644,6 +12256,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -11670,6 +12287,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -11722,6 +12344,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -12391,6 +13018,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -12408,7 +13045,19 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "package": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
+            }
+          ]
         },
         "casino_expansion": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -12439,6 +13088,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-Pappas-amendment",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -12468,6 +13127,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ],
@@ -12534,6 +13203,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -12721,6 +13400,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -12731,6 +13420,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -12764,6 +13463,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-Pappas-amendment",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -12783,6 +13492,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ],
@@ -12854,6 +13573,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -14265,6 +14994,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -14275,6 +15009,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -14330,6 +15069,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-Pappas-amendment",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -14360,6 +15104,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -14444,6 +15193,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -15069,6 +15823,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -15086,6 +15850,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -15115,6 +15889,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -15155,6 +15939,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -15200,6 +15994,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -15269,6 +16073,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -15286,6 +16100,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -15309,6 +16133,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -15323,6 +16157,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ],
@@ -15381,6 +16225,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -15469,6 +16323,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -15486,6 +16350,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -15508,6 +16382,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -15559,6 +16443,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -15596,6 +16490,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -16287,6 +17191,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -16297,6 +17211,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -16354,6 +17278,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-Pappas-amendment",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -16388,6 +17322,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2003-HF646-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ],
@@ -16481,6 +17425,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2003-HF646-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -18158,6 +19112,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -18175,6 +19139,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -18209,6 +19183,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -18255,6 +19239,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -18294,6 +19288,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -20211,6 +21215,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown",
@@ -20249,6 +21258,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -20289,6 +21303,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-Pappas-amendment",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -20336,6 +21355,11 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown"
@@ -20374,6 +21398,11 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -20905,6 +21934,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown",
@@ -20948,6 +21987,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -21003,6 +22052,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-Pappas-amendment",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -21055,6 +22114,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-SF2391-Jungbauer-racino-substitute",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ],
           "sportsShared": [
@@ -21149,6 +22218,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -22127,6 +23206,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -22137,6 +23226,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -22177,6 +23276,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -22201,6 +23310,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2012-HF2795-house-repassage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ],
@@ -22240,6 +23359,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-house-conference",
               "choice": "yea"
             }
           ]
@@ -22942,6 +24071,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -22952,6 +24091,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2013-SF1006-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -22985,6 +24134,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-Pappas-amendment",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
+              "choice": "yea"
             }
           ]
         },
@@ -22999,6 +24158,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ],
@@ -23065,6 +24234,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF229-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-initial",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2014-SF2642-senate-conference",
               "choice": "yea"
             }
           ]
@@ -24235,9 +25414,267 @@
       "retentionVerified": false,
       "productionAdmission": false,
       "fullCIExecuted": false
+    },
+    "thirteenthPass": {
+      "date": "2026-12-07",
+      "newQuestionRecords": 4,
+      "matchedProjectedChoices": 44,
+      "distinctMembers": 24,
+      "distinctIncomingMembers": 1,
+      "publisherNamedChoices": 375,
+      "newAmendmentMotionRecords": 1,
+      "directCoverageDelta": {
+        "tribal_exclusivity": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "racing": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "charitable": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "electronic_pulltabs": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "casino_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "online_emerging": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "tax_revenue_regulation": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "safeguards": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "general_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "lottery": {
+          "incoming": 0,
+          "returning": 0
+        }
+      },
+      "packageOnlyCoverageDelta": {
+        "tribal_exclusivity": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "racing": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "charitable": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "electronic_pulltabs": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "casino_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "online_emerging": {
+          "incoming": 1,
+          "returning": 2
+        },
+        "tax_revenue_regulation": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "safeguards": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "general_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "lottery": {
+          "incoming": 1,
+          "returning": 1
+        }
+      },
+      "structuralChecks": [
+        {
+          "name": "standalone-2014-SF2642-senate-initial complete disjoint tallies",
+          "pass": true
+        },
+        {
+          "name": "standalone-2014-SF2642-senate-initial exact roster joins",
+          "pass": true
+        },
+        {
+          "name": "standalone-2014-SF2642-house-initial complete disjoint tallies",
+          "pass": true
+        },
+        {
+          "name": "standalone-2014-SF2642-house-initial exact roster joins",
+          "pass": true
+        },
+        {
+          "name": "standalone-2014-SF2642-senate-conference complete disjoint tallies",
+          "pass": true
+        },
+        {
+          "name": "standalone-2014-SF2642-senate-conference exact roster joins",
+          "pass": true
+        },
+        {
+          "name": "standalone-2014-SF2642-house-conference complete disjoint tallies",
+          "pass": true
+        },
+        {
+          "name": "standalone-2014-SF2642-house-conference exact roster joins",
+          "pass": true
+        },
+        {
+          "name": "tribal_exclusivity/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "tribal_exclusivity/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "racing/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "racing/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "charitable/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "charitable/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "electronic_pulltabs/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "electronic_pulltabs/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "casino_expansion/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "casino_expansion/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "online_emerging/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "online_emerging/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "tax_revenue_regulation/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "tax_revenue_regulation/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "safeguards/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "safeguards/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "general_expansion/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "general_expansion/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "lottery/incoming coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "lottery/returning coverage partitions",
+          "pass": true
+        },
+        {
+          "name": "201 unique identities",
+          "pass": true
+        },
+        {
+          "name": "51 incoming and 150 returning",
+          "pass": true
+        },
+        {
+          "name": "2010 present positions unknown",
+          "pass": true
+        },
+        {
+          "name": "44 exact member-votes and 24 distinct",
+          "pass": true
+        },
+        {
+          "name": "375 published choices",
+          "pass": true
+        },
+        {
+          "name": "prior events and member records preserved",
+          "pass": true
+        },
+        {
+          "name": "prior refs preserved",
+          "pass": true
+        },
+        {
+          "name": "all new evidence non-serving",
+          "pass": true
+        },
+        {
+          "name": "prior exceptions preserved",
+          "pass": true
+        },
+        {
+          "name": "37 racing holds unchanged",
+          "pass": true
+        },
+        {
+          "name": "unique event IDs",
+          "pass": true
+        },
+        {
+          "name": "exact new package and direct refs",
+          "pass": true
+        }
+      ],
+      "retentionVerified": false,
+      "productionAdmission": false,
+      "fullCIExecuted": false
     }
   },
-  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission. Seventh pass: reconcile H1938A3 exact question with A13 already adopted; add one named amendment event and 13 projected votes, supersede prior Norris scope hold without duplicating choice. Retain A23-0111 alternative URL only after alias/receipt preflight, along with A13, A3 and minutes. Distinguish sponsorship events for six bills from roll choices; deduplicate companion text and avoid attributing later amendments to initial authors. Social-game exception is exact proposal only, not general position. No promotion of other held choices or present-position inference. Eighth pass: preserve separate dated authorship actions (especially incoming Dorholt and Munson) on exact introduced proposals; tax/audit authorship maps to regulation, not a generalized charity expansion stance. Preserve repeated-session audit bills as two events but not independent topics. No surname-only Theis join. SF5045/HF4912 shared original text subject to alias preflight, distinct author actions. Do not promote held safeguards, HF733, HF4410, or SF2219 choices. All present positions unknown. Ninth pass: integrate the three distinct HF646 (2003) House questions only after journal/identity/receipt preflight. Olson amendment is direct narrow conditional tribal agreement evidence; final dedicated conditional racino passage is direct casino evidence, not separate constituent endorsement. Failed Kahn/Sieben exact coupled revenue question is separate. Reuse one journal original and do not infer Senate passage, current positions or iCasino authorization. Tenth pass: SF45 special-session House final passage is direct exact dedicated charitable gambling and regulatory relief bill only; reuse existing incoming #1697 keys rather than duplicate. Do not infer named Senate choices from aggregate 67-0 or conflate regular SF512 with special SF45. SF512 2019 introduced paddlewheel authorship is not later COVID substitute authorship. HF1352 author is direct exact racino proposal only. Preserve all remaining holds and no present-position inference. Eleventh pass: both 2020 Senate final-passage rolls now publisher-named verified; use exact journal page images and Rule 40 cast-by attribution. Regular SF512 is second engrossment, not original paddlewheel version; special SF45 is introduced text. Preserve the distinct action dates but linked proposal family; no independent constituent or current positions. Reuse 2020 roster original and archive alias preflight. Koran SF45 authorship is separate from passage; do not infer a separate dated House sponsorship from the Senate status page. No protected operations. Twelfth pass: link both SF1006 2013 whole-bill passage questions (Senate 60–0; House 120–4) only after normal original/identity preflight; House electronic detail unavailable, no dual-publisher corroboration. Electronic pull-tab reporting is package context. Deduplicate prior source aliases and coordinate Dorholt with #1697. Davids HF2219 2019 introduced equipment tax bill is separate authorship, not position on safeguards. #1735 Olson event-key crosswalk is for reuse only; no duplicate or promotion before receipts. All prior holds remain.",
+  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission. Seventh pass: reconcile H1938A3 exact question with A13 already adopted; add one named amendment event and 13 projected votes, supersede prior Norris scope hold without duplicating choice. Retain A23-0111 alternative URL only after alias/receipt preflight, along with A13, A3 and minutes. Distinguish sponsorship events for six bills from roll choices; deduplicate companion text and avoid attributing later amendments to initial authors. Social-game exception is exact proposal only, not general position. No promotion of other held choices or present-position inference. Eighth pass: preserve separate dated authorship actions (especially incoming Dorholt and Munson) on exact introduced proposals; tax/audit authorship maps to regulation, not a generalized charity expansion stance. Preserve repeated-session audit bills as two events but not independent topics. No surname-only Theis join. SF5045/HF4912 shared original text subject to alias preflight, distinct author actions. Do not promote held safeguards, HF733, HF4410, or SF2219 choices. All present positions unknown. Ninth pass: integrate the three distinct HF646 (2003) House questions only after journal/identity/receipt preflight. Olson amendment is direct narrow conditional tribal agreement evidence; final dedicated conditional racino passage is direct casino evidence, not separate constituent endorsement. Failed Kahn/Sieben exact coupled revenue question is separate. Reuse one journal original and do not infer Senate passage, current positions or iCasino authorization. Tenth pass: SF45 special-session House final passage is direct exact dedicated charitable gambling and regulatory relief bill only; reuse existing incoming #1697 keys rather than duplicate. Do not infer named Senate choices from aggregate 67-0 or conflate regular SF512 with special SF45. SF512 2019 introduced paddlewheel authorship is not later COVID substitute authorship. HF1352 author is direct exact racino proposal only. Preserve all remaining holds and no present-position inference. Eleventh pass: both 2020 Senate final-passage rolls now publisher-named verified; use exact journal page images and Rule 40 cast-by attribution. Regular SF512 is second engrossment, not original paddlewheel version; special SF45 is introduced text. Preserve the distinct action dates but linked proposal family; no independent constituent or current positions. Reuse 2020 roster original and archive alias preflight. Koran SF45 authorship is separate from passage; do not infer a separate dated House sponsorship from the Senate status page. No protected operations. Twelfth pass: link both SF1006 2013 whole-bill passage questions (Senate 60–0; House 120–4) only after normal original/identity preflight; House electronic detail unavailable, no dual-publisher corroboration. Electronic pull-tab reporting is package context. Deduplicate prior source aliases and coordinate Dorholt with #1697. Davids HF2219 2019 introduced equipment tax bill is separate authorship, not position on safeguards. #1735 Olson event-key crosswalk is for reuse only; no duplicate or promotion before receipts. All prior holds remain. Thirteenth pass: add four distinct SF2642 whole-bill package roll events, no independent topic direction. Keep Davids narrow state-lottery channel amendment motion separate with out-of-order disposition. Preserve Latz initial nay and conference yea and other changes as version-specific choices, not current conflict. Reuse Dorholt historical owner keys if indexed; no duplicate acquisition. Original receipt/alias check and admission remain operator-owned.",
   "newQuestionEvidence": [
     {
       "id": "standalone-2026-SF4515-passage",
@@ -34471,6 +35908,1468 @@
         "Wiklund"
       ],
       "sourceReview": "Publisher journal page images, Revisor status and engrossed text, and official historical roster page images verified. House electronic detail returned no votes, so not a second corroborating named list. Official journal controls. No original retention or production admission verified.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2014-SF2642-senate-initial",
+      "session": "2013-2014",
+      "chamber": "senate",
+      "bill": "SF2642",
+      "date": "2014-04-25",
+      "version": "Second engrossment April 25 after Chamberlain amendment",
+      "exactQuestion": "Third-reading passage of SF2642 as amended",
+      "outcome": "Passed 55–2; later vetoed 2014-05-30",
+      "scope": "Dedicated gambling package: lawful-gambling administration, game/prize changes and lottery website/petroleum-device restrictions; no separate clause vote.",
+      "topics": [],
+      "packageTopics": [
+        "charitable",
+        "electronic_pulltabs",
+        "tax_revenue_regulation",
+        "lottery",
+        "online_emerging"
+      ],
+      "classification": "exact_whole_bill_package_context_only",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2013-2014/20140425091.pdf",
+          "locator": "printed pp.8296–8297 (PDF pp.12–13), final passage after Chamberlain amendment; images reviewed"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2014/0/SF/2642/",
+          "locator": "Official version history, passage and repassage tallies, May 30 veto"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2014/0/SF/2642/versions/2/",
+          "locator": "Second engrossment, especially sec.25; House floor changes controlled by journal"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2014/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "Printed pp.IX–XII (PDF pp.9–12), Senate roster; images reviewed"
+        }
+      ],
+      "evidenceType": "new_publisher_roll",
+      "tally": {
+        "yea": 55,
+        "nay": 2
+      },
+      "namedYeaList": [
+        "Anderson",
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Cohen",
+        "Dahle",
+        "Dahms",
+        "Dibble",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Fischbach",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hawj",
+        "Hoffman",
+        "Housley",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Koenen",
+        "Limmer",
+        "Lourey",
+        "Metzen",
+        "Miller",
+        "Nelson",
+        "Ortman",
+        "Osmek",
+        "Pappas",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Sheran",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Torres Ray",
+        "Westrom",
+        "Wiger",
+        "Wiklund"
+      ],
+      "namedNayList": [
+        "Latz",
+        "Tomassoni"
+      ],
+      "choices": [
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "senate:12",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Anderson",
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Cohen",
+        "Dahle",
+        "Dahms",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Fischbach",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Koenen",
+        "Limmer",
+        "Lourey",
+        "Metzen",
+        "Miller",
+        "Nelson",
+        "Ortman",
+        "Osmek",
+        "Pappas",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Sheran",
+        "Sieben",
+        "Skoe",
+        "Sparks",
+        "Stumpf",
+        "Thompson",
+        "Torres Ray",
+        "Wiger",
+        "Wiklund",
+        "Tomassoni"
+      ],
+      "sourceReview": "Official journal images, bill status and full-name 2014 roster reviewed. No independent electronic named corroboration, retained originals or admission verified.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2014-SF2642-house-initial",
+      "session": "2013-2014",
+      "chamber": "house",
+      "bill": "SF2642",
+      "date": "2014-05-06",
+      "version": "Second engrossment as amended on House floor May 6, NOT third engrossment",
+      "exactQuestion": "Third-reading passage of SF2642 as amended",
+      "outcome": "Passed 116–13; later vetoed 2014-05-30",
+      "scope": "House amended lawful-gambling and lottery restriction package; Davids amendment ruled out of order before passage. Exact whole-bill vote only.",
+      "topics": [],
+      "packageTopics": [
+        "charitable",
+        "electronic_pulltabs",
+        "tax_revenue_regulation",
+        "lottery",
+        "online_emerging"
+      ],
+      "classification": "exact_whole_bill_package_context_only",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf",
+          "locator": "printed pp.10194–10195 (PDF pp.38–39), named passage after floor changes; images reviewed"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2014/0/SF/2642/",
+          "locator": "Official version history, passage and repassage tallies, May 30 veto"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2014/0/SF/2642/versions/2/",
+          "locator": "Second engrossment, especially sec.25; House floor changes controlled by journal"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2014/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "Printed pp.XIII–XVII (PDF pp.13–17), House roster; images reviewed"
+        }
+      ],
+      "evidenceType": "new_publisher_roll",
+      "tally": {
+        "yea": 116,
+        "nay": 13
+      },
+      "namedYeaList": [
+        "Albright",
+        "Anderson, P.",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Bernardy",
+        "Bly",
+        "Brynaert",
+        "Carlson",
+        "Clark",
+        "Cornish",
+        "Daudt",
+        "Davids",
+        "Davnie",
+        "Dean, M.",
+        "Dehn, R.",
+        "Dill",
+        "Dorholt",
+        "Erhardt",
+        "Erickson, R.",
+        "Erickson, S.",
+        "Fabian",
+        "Falk",
+        "Faust",
+        "Fischer",
+        "Freiberg",
+        "Fritz",
+        "Garofalo",
+        "Green",
+        "Gunther",
+        "Hackbarth",
+        "Halverson",
+        "Hamilton",
+        "Hansen",
+        "Hausman",
+        "Hilstrom",
+        "Hoppe",
+        "Hornstein",
+        "Hortman",
+        "Howe",
+        "Huntley",
+        "Isaacson",
+        "Johnson, B.",
+        "Johnson, C.",
+        "Johnson, S.",
+        "Kahn",
+        "Kelly",
+        "Kieffer",
+        "Kiel",
+        "Kresha",
+        "Laine",
+        "Lenczewski",
+        "Lesch",
+        "Liebling",
+        "Lien",
+        "Lillie",
+        "Loeffler",
+        "Lohmer",
+        "Loon",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "Masin",
+        "McNamar",
+        "McNamara",
+        "Melin",
+        "Metsa",
+        "Moran",
+        "Morgan",
+        "Mullery",
+        "Murphy, E.",
+        "Murphy, M.",
+        "Myhra",
+        "Nelson",
+        "Newberger",
+        "Newton",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "O'Neill",
+        "Pelowski",
+        "Peppin",
+        "Persell",
+        "Petersburg",
+        "Poppe",
+        "Radinovich",
+        "Rosenthal",
+        "Runbeck",
+        "Sanders",
+        "Savick",
+        "Sawatzky",
+        "Schoen",
+        "Schomacker",
+        "Selcer",
+        "Simon",
+        "Simonson",
+        "Slocum",
+        "Sundin",
+        "Swedzinski",
+        "Theis",
+        "Torkelson",
+        "Uglem",
+        "Urdahl",
+        "Wagenius",
+        "Ward, J.A.",
+        "Ward, J.E.",
+        "Wills",
+        "Winkler",
+        "Woodard",
+        "Yarusso",
+        "Zellers",
+        "Zerwas",
+        "Spk. Thissen"
+      ],
+      "namedNayList": [
+        "Abeler",
+        "Anderson, M.",
+        "Benson, M.",
+        "Dettmer",
+        "Drazkowski",
+        "Franson",
+        "Gruenhagen",
+        "Hertaus",
+        "Leidiger",
+        "Mack",
+        "Paymar",
+        "Pugh",
+        "Quam"
+      ],
+      "choices": [
+        {
+          "lrlId": "15393",
+          "name": "Zachary Dorholt",
+          "cohort": "incoming",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15393",
+          "printedName": "Dorholt",
+          "seatAtAction": "house:14B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15396",
+          "name": "Peter Fischer",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15396",
+          "printedName": "Fischer",
+          "seatAtAction": "house:43A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347",
+          "printedName": "Franson",
+          "seatAtAction": "house:8B",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15398",
+          "name": "Mike Freiberg",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15398",
+          "printedName": "Freiberg",
+          "seatAtAction": "house:45B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15395",
+          "printedName": "Green",
+          "seatAtAction": "house:2B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn H. Gruenhagen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15350",
+          "printedName": "Gruenhagen",
+          "seatAtAction": "house:18B",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "12282",
+          "name": "Rick Hansen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12282",
+          "printedName": "Hansen",
+          "seatAtAction": "house:52A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "12268",
+          "name": "Tina Liebling",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12268",
+          "printedName": "Liebling",
+          "seatAtAction": "house:26A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "12269",
+          "name": "Leon M. Lillie",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269",
+          "printedName": "Lillie",
+          "seatAtAction": "house:43B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15284",
+          "printedName": "Murphy, E.",
+          "seatAtAction": "house:64A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15366",
+          "name": "Duane Quam II",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15366",
+          "printedName": "Quam",
+          "seatAtAction": "house:25A",
+          "choice": "nay",
+          "castBy": null,
+          "classification": "opposed_to_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15301",
+          "name": "Paul H. Anderson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301",
+          "printedName": "Anderson, P.",
+          "seatAtAction": "house:12B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "10123",
+          "name": "Gregory M. Davids",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "printedName": "Davids",
+          "seatAtAction": "house:28B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15409",
+          "name": "Marion Rarick",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15409",
+          "printedName": "O'Neill",
+          "seatAtAction": "house:29B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Albright",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Bernardy",
+        "Bly",
+        "Brynaert",
+        "Carlson",
+        "Clark",
+        "Cornish",
+        "Daudt",
+        "Davnie",
+        "Dean, M.",
+        "Dehn, R.",
+        "Dill",
+        "Erhardt",
+        "Erickson, R.",
+        "Erickson, S.",
+        "Fabian",
+        "Falk",
+        "Faust",
+        "Fritz",
+        "Garofalo",
+        "Gunther",
+        "Hackbarth",
+        "Halverson",
+        "Hamilton",
+        "Hausman",
+        "Hilstrom",
+        "Hoppe",
+        "Hornstein",
+        "Hortman",
+        "Howe",
+        "Huntley",
+        "Isaacson",
+        "Johnson, B.",
+        "Johnson, C.",
+        "Johnson, S.",
+        "Kahn",
+        "Kelly",
+        "Kieffer",
+        "Kiel",
+        "Kresha",
+        "Laine",
+        "Lenczewski",
+        "Lesch",
+        "Lien",
+        "Loeffler",
+        "Lohmer",
+        "Loon",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "Masin",
+        "McNamar",
+        "McNamara",
+        "Melin",
+        "Metsa",
+        "Moran",
+        "Morgan",
+        "Mullery",
+        "Murphy, M.",
+        "Myhra",
+        "Nelson",
+        "Newberger",
+        "Newton",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "Pelowski",
+        "Peppin",
+        "Persell",
+        "Petersburg",
+        "Poppe",
+        "Radinovich",
+        "Rosenthal",
+        "Runbeck",
+        "Sanders",
+        "Savick",
+        "Sawatzky",
+        "Schoen",
+        "Schomacker",
+        "Selcer",
+        "Simon",
+        "Simonson",
+        "Slocum",
+        "Sundin",
+        "Swedzinski",
+        "Theis",
+        "Torkelson",
+        "Uglem",
+        "Urdahl",
+        "Wagenius",
+        "Ward, J.A.",
+        "Ward, J.E.",
+        "Wills",
+        "Winkler",
+        "Woodard",
+        "Yarusso",
+        "Zellers",
+        "Zerwas",
+        "Spk. Thissen",
+        "Abeler",
+        "Anderson, M.",
+        "Benson, M.",
+        "Dettmer",
+        "Drazkowski",
+        "Hertaus",
+        "Leidiger",
+        "Mack",
+        "Paymar",
+        "Pugh"
+      ],
+      "sourceReview": "Official journal images, bill status and full-name 2014 roster reviewed. No independent electronic named corroboration, retained originals or admission verified.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2014-SF2642-senate-conference",
+      "session": "2013-2014",
+      "chamber": "senate",
+      "bill": "SF2642",
+      "date": "2014-05-16",
+      "version": "Third engrossment May 16 conference version",
+      "exactQuestion": "Third-reading repassage of SF2642 as amended by conference committee",
+      "outcome": "Passed 56–5; later vetoed 2014-05-30",
+      "scope": "Lawful-gambling package; secs.25 and 27 restrict state lottery casino-style games and suspend specified online instant-win and self-service sales, joint lottery exception; not private iCasino authorization. Veto May 30.",
+      "topics": [],
+      "packageTopics": [
+        "charitable",
+        "electronic_pulltabs",
+        "tax_revenue_regulation",
+        "lottery",
+        "online_emerging"
+      ],
+      "classification": "exact_whole_bill_package_context_only",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2013-2014/20140516106.pdf",
+          "locator": "printed p.9711 (PDF p.43), named conference repassage; image reviewed"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2014/0/SF/2642/",
+          "locator": "Official version history, passage and repassage tallies, May 30 veto"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2014/0/SF/2642/versions/3/",
+          "locator": "Third engrossment, especially secs.25–27"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2014/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "Printed pp.IX–XII (PDF pp.9–12), Senate roster; images reviewed"
+        }
+      ],
+      "evidenceType": "new_publisher_roll",
+      "tally": {
+        "yea": 56,
+        "nay": 5
+      },
+      "namedYeaList": [
+        "Anderson",
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Champion",
+        "Clausen",
+        "Cohen",
+        "Dahle",
+        "Dibble",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hawj",
+        "Hayden",
+        "Hoffman",
+        "Housley",
+        "Ingebrigtsen",
+        "Jensen",
+        "Kent",
+        "Koenen",
+        "Latz",
+        "Limmer",
+        "Lourey",
+        "Marty",
+        "Metzen",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Reinert",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Sheran",
+        "Sieben",
+        "Skoe",
+        "Thompson",
+        "Torres Ray",
+        "Weber",
+        "Westrom",
+        "Wiger",
+        "Wiklund"
+      ],
+      "namedNayList": [
+        "Dahms",
+        "Pappas",
+        "Senjem",
+        "Sparks",
+        "Tomassoni"
+      ],
+      "choices": [
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "printedName": "Champion",
+          "seatAtAction": "senate:59",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:66",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "senate:12",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Anderson",
+        "Bakk",
+        "Benson",
+        "Bonoff",
+        "Brown",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Cohen",
+        "Dahle",
+        "Dziedzic",
+        "Eaton",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goodwin",
+        "Hall",
+        "Hayden",
+        "Ingebrigtsen",
+        "Jensen",
+        "Kent",
+        "Koenen",
+        "Limmer",
+        "Lourey",
+        "Metzen",
+        "Nelson",
+        "Newman",
+        "Nienow",
+        "Ortman",
+        "Osmek",
+        "Pederson, J.",
+        "Petersen, B.",
+        "Pratt",
+        "Reinert",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Saxhaug",
+        "Scalze",
+        "Schmit",
+        "Sheran",
+        "Sieben",
+        "Skoe",
+        "Thompson",
+        "Torres Ray",
+        "Weber",
+        "Wiger",
+        "Wiklund",
+        "Dahms",
+        "Pappas",
+        "Senjem",
+        "Sparks",
+        "Tomassoni"
+      ],
+      "sourceReview": "Official journal images, bill status and full-name 2014 roster reviewed. No independent electronic named corroboration, retained originals or admission verified.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2014-SF2642-house-conference",
+      "session": "2013-2014",
+      "chamber": "house",
+      "bill": "SF2642",
+      "date": "2014-05-16",
+      "version": "Third engrossment May 16 conference version",
+      "exactQuestion": "Third-reading repassage of SF2642 as amended by conference committee",
+      "outcome": "Passed 126–2; later vetoed 2014-05-30",
+      "scope": "Same conference package as Senate; state lottery only, not private iCasino authorization. Veto May 30.",
+      "topics": [],
+      "packageTopics": [
+        "charitable",
+        "electronic_pulltabs",
+        "tax_revenue_regulation",
+        "lottery",
+        "online_emerging"
+      ],
+      "classification": "exact_whole_bill_package_context_only",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/cco/journals/2013-14/J0516106.pdf",
+          "locator": "printed pp.11210–11211 (PDF pp.34–35), named conference repassage; images reviewed; Selcer excused"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2014/0/SF/2642/",
+          "locator": "Official version history, passage and repassage tallies, May 30 veto"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/88/2014/0/SF/2642/versions/3/",
+          "locator": "Third engrossment, especially secs.25–27"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2014/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "Printed pp.XIII–XVII (PDF pp.13–17), House roster; images reviewed"
+        }
+      ],
+      "evidenceType": "new_publisher_roll",
+      "tally": {
+        "yea": 126,
+        "nay": 2
+      },
+      "namedYeaList": [
+        "Albright",
+        "Allen",
+        "Anderson, M.",
+        "Anderson, P.",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Benson, M.",
+        "Bernardy",
+        "Bly",
+        "Brynaert",
+        "Carlson",
+        "Clark",
+        "Cornish",
+        "Daudt",
+        "Davids",
+        "Davnie",
+        "Dean, M.",
+        "Dehn, R.",
+        "Dettmer",
+        "Dill",
+        "Dorholt",
+        "Drazkowski",
+        "Erhardt",
+        "Erickson, R.",
+        "Erickson, S.",
+        "Fabian",
+        "Falk",
+        "Faust",
+        "Fischer",
+        "FitzSimmons",
+        "Franson",
+        "Freiberg",
+        "Fritz",
+        "Garofalo",
+        "Green",
+        "Gruenhagen",
+        "Gunther",
+        "Hamilton",
+        "Hansen",
+        "Hausman",
+        "Hertaus",
+        "Hilstrom",
+        "Holberg",
+        "Hoppe",
+        "Hornstein",
+        "Hortman",
+        "Howe",
+        "Huntley",
+        "Isaacson",
+        "Johnson, B.",
+        "Johnson, C.",
+        "Johnson, S.",
+        "Kahn",
+        "Kelly",
+        "Kiel",
+        "Kresha",
+        "Laine",
+        "Leidiger",
+        "Lenczewski",
+        "Lesch",
+        "Liebling",
+        "Lien",
+        "Lillie",
+        "Loeffler",
+        "Lohmer",
+        "Loon",
+        "Mack",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "Masin",
+        "McDonald",
+        "McNamar",
+        "McNamara",
+        "Melin",
+        "Metsa",
+        "Moran",
+        "Morgan",
+        "Mullery",
+        "Murphy, E.",
+        "Murphy, M.",
+        "Myhra",
+        "Nelson",
+        "Newberger",
+        "Newton",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "O'Neill",
+        "Pelowski",
+        "Persell",
+        "Petersburg",
+        "Poppe",
+        "Pugh",
+        "Quam",
+        "Radinovich",
+        "Rosenthal",
+        "Runbeck",
+        "Sanders",
+        "Savick",
+        "Sawatzky",
+        "Schoen",
+        "Schomacker",
+        "Scott",
+        "Simon",
+        "Simonson",
+        "Slocum",
+        "Sundin",
+        "Swedzinski",
+        "Theis",
+        "Torkelson",
+        "Uglem",
+        "Wagenius",
+        "Ward, J.A.",
+        "Ward, J.E.",
+        "Wills",
+        "Winkler",
+        "Woodard",
+        "Yarusso",
+        "Zellers",
+        "Zerwas",
+        "Spk. Thissen"
+      ],
+      "namedNayList": [
+        "Hackbarth",
+        "Peppin"
+      ],
+      "choices": [
+        {
+          "lrlId": "15393",
+          "name": "Zachary Dorholt",
+          "cohort": "incoming",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15393",
+          "printedName": "Dorholt",
+          "seatAtAction": "house:14B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15396",
+          "name": "Peter Fischer",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15396",
+          "printedName": "Fischer",
+          "seatAtAction": "house:43A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347",
+          "printedName": "Franson",
+          "seatAtAction": "house:8B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15398",
+          "name": "Mike Freiberg",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15398",
+          "printedName": "Freiberg",
+          "seatAtAction": "house:45B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15395",
+          "printedName": "Green",
+          "seatAtAction": "house:2B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn H. Gruenhagen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15350",
+          "printedName": "Gruenhagen",
+          "seatAtAction": "house:18B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "12282",
+          "name": "Rick Hansen",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12282",
+          "printedName": "Hansen",
+          "seatAtAction": "house:52A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "12268",
+          "name": "Tina Liebling",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12268",
+          "printedName": "Liebling",
+          "seatAtAction": "house:26A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "12269",
+          "name": "Leon M. Lillie",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269",
+          "printedName": "Lillie",
+          "seatAtAction": "house:43B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15360",
+          "name": "Joe McDonald",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15360",
+          "printedName": "McDonald",
+          "seatAtAction": "house:29A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15284",
+          "printedName": "Murphy, E.",
+          "seatAtAction": "house:64A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15366",
+          "name": "Duane Quam II",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15366",
+          "printedName": "Quam",
+          "seatAtAction": "house:25A",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15314",
+          "name": "Peggy Scott",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15314",
+          "printedName": "Scott",
+          "seatAtAction": "house:35B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15301",
+          "name": "Paul H. Anderson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301",
+          "printedName": "Anderson, P.",
+          "seatAtAction": "house:12B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "10123",
+          "name": "Gregory M. Davids",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "printedName": "Davids",
+          "seatAtAction": "house:28B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        },
+        {
+          "lrlId": "15409",
+          "name": "Marion Rarick",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15409",
+          "printedName": "O'Neill",
+          "seatAtAction": "house:29B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_whole_bill_package_only",
+          "identityBasis": "2014 official session-law full-name roster and historical district reconciled to existing pinned 2013/2015 LRL identity; no surname-only or absence inference."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Albright",
+        "Allen",
+        "Anderson, M.",
+        "Anderson, S.",
+        "Anzelc",
+        "Atkins",
+        "Barrett",
+        "Beard",
+        "Benson, J.",
+        "Benson, M.",
+        "Bernardy",
+        "Bly",
+        "Brynaert",
+        "Carlson",
+        "Clark",
+        "Cornish",
+        "Daudt",
+        "Davnie",
+        "Dean, M.",
+        "Dehn, R.",
+        "Dettmer",
+        "Dill",
+        "Drazkowski",
+        "Erhardt",
+        "Erickson, R.",
+        "Erickson, S.",
+        "Fabian",
+        "Falk",
+        "Faust",
+        "FitzSimmons",
+        "Fritz",
+        "Garofalo",
+        "Gunther",
+        "Hamilton",
+        "Hausman",
+        "Hertaus",
+        "Hilstrom",
+        "Holberg",
+        "Hoppe",
+        "Hornstein",
+        "Hortman",
+        "Howe",
+        "Huntley",
+        "Isaacson",
+        "Johnson, B.",
+        "Johnson, C.",
+        "Johnson, S.",
+        "Kahn",
+        "Kelly",
+        "Kiel",
+        "Kresha",
+        "Laine",
+        "Leidiger",
+        "Lenczewski",
+        "Lesch",
+        "Lien",
+        "Loeffler",
+        "Lohmer",
+        "Loon",
+        "Mack",
+        "Mahoney",
+        "Mariani",
+        "Marquart",
+        "Masin",
+        "McNamar",
+        "McNamara",
+        "Melin",
+        "Metsa",
+        "Moran",
+        "Morgan",
+        "Mullery",
+        "Murphy, M.",
+        "Myhra",
+        "Nelson",
+        "Newberger",
+        "Newton",
+        "Nornes",
+        "Norton",
+        "O'Driscoll",
+        "Pelowski",
+        "Persell",
+        "Petersburg",
+        "Poppe",
+        "Pugh",
+        "Radinovich",
+        "Rosenthal",
+        "Runbeck",
+        "Sanders",
+        "Savick",
+        "Sawatzky",
+        "Schoen",
+        "Schomacker",
+        "Simon",
+        "Simonson",
+        "Slocum",
+        "Sundin",
+        "Swedzinski",
+        "Theis",
+        "Torkelson",
+        "Uglem",
+        "Wagenius",
+        "Ward, J.A.",
+        "Ward, J.E.",
+        "Wills",
+        "Winkler",
+        "Woodard",
+        "Yarusso",
+        "Zellers",
+        "Zerwas",
+        "Spk. Thissen",
+        "Hackbarth",
+        "Peppin"
+      ],
+      "sourceReview": "Official journal images, bill status and full-name 2014 roster reviewed. No independent electronic named corroboration, retained originals or admission verified.",
       "namedVoteVerified": true,
       "originalRetentionVerified": false,
       "productionAdmissionVerified": false,
