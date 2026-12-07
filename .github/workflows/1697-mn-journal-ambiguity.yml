@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   reconcile:
-    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1697-mn-source-verification-checkpoint' && github.event.pull_request.number == 1734 && github.run_attempt == 1 && github.event.before == 'fec40ce8652b14224c45e84d046c785c2db1d000'
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1697-mn-source-verification-checkpoint' && github.event.pull_request.number == 1734 && github.run_attempt == 1 && github.event.before == '2b5fe9f02c6b66ed5a4fc233cd0019a16de4122c'
     strategy:
       fail-fast: false
       max-parallel: 2
