@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {canonicalRoster} from '../scripts/probe-2027-minnesota-journal-recovery.mjs';
-import {actionKind,compatible,selectParity,ambiguityQueue,parseFrozenPanel} from '../scripts/probe-2027-minnesota-journal-ambiguity.mjs';
+import {actionKind,compatible,selectParity,ambiguityQueue,parseFrozenPanel,applyRecoveredDetailPins} from '../scripts/probe-2027-minnesota-journal-ambiguity.mjs';
 const target={eventKey:'257:HF5:2021-04-22:15:1',lrlId:'15496',bill:'HF5',detailPage:'15',detailDate:'2021-04-22',choice:'yea',yeas:2,nays:1};
 const digest=canonicalRoster(['Munson','Spk. Hortman'],['Cantrell']);
 test('speaker title and ordering normalization only, retain cross-side uniqueness',()=>{
@@ -26,3 +27,13 @@ test('publisher kind and full roster separate two same-tally questions',()=>{
  assert.equal(compatible({description:'Daudt motion - Suspension of Rules',amendment:''},second).match,false);
 });
 test('frozen 22 unresolved keys across 12 journals',()=>{const q=ambiguityQueue();assert.equal(q.length,12);assert.equal(q.reduce((s,j)=>s+j.targets.length,0),22)});
+
+test('all nine missing pins resolve from the frozen provenance crosswalk without changing the vote identities',()=>{
+ const frozen=ambiguityQueue().flatMap(j=>j.targets),filled=ambiguityQueue(true).flatMap(j=>j.targets);
+ assert.equal(frozen.length,22);assert.equal(filled.length,22);
+ assert.equal(filled.filter(t=>t.pinProvenance).length,9);
+ for(const t of filled){const original=frozen.find(x=>x.eventKey===t.eventKey&&x.lrlId===t.lrlId);assert.ok(original);for(const field of ['eventKey','lrlId','bill','detailPage','detailDate','choice','yeas','nays','detailSourceUrl','journalSourceUrl'])assert.equal(t[field],original[field]);assert.match(t.detailBodySha256,/^[a-f0-9]{64}$/);if(t.pinProvenance)assert.ok(t.detailBodyBytes>0);else assert.equal(t.detailBodySha256,original.detailBodySha256)}
+ const crosswalk=JSON.parse(readFileSync('docs/evaluation/source-proof/2027-minnesota-detail-pin-provenance-crosswalk-20261207.json','utf8'));
+ const corrupted=structuredClone(crosswalk);corrupted.ambiguityHoldRows[0].choice=corrupted.ambiguityHoldRows[0].choice==='yea'?'nay':'yea';
+ assert.throws(()=>applyRecoveredDetailPins(frozen,corrupted),/RECOVERED_PIN_TUPLE/);
+});
