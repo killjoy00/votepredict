@@ -162,8 +162,8 @@
       },
       "returning": {
         "n": 150,
-        "proposal_specific_evidence": 69,
-        "package_context_only": 39,
+        "proposal_specific_evidence": 74,
+        "package_context_only": 34,
         "unresolved_source_lead": 0,
         "reviewed_unknown_in_bounded_screen": 42,
         "withSportsSharedReference": 76,
@@ -1317,6 +1317,49 @@
       "productionAdmissionVerified": false,
       "servingEligible": false,
       "modelWeight": 0
+    },
+    {
+      "id": "standalone-2020-1-SF45-author-15487",
+      "lrlId": "15487",
+      "name": "Mark W. Koran",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15487",
+      "date": "2020-06-12",
+      "session": "2020 first special session",
+      "chamber": "senate",
+      "seatAtAction": "senate:32",
+      "bill": "SF45",
+      "version": "As introduced",
+      "exactQuestion": "Koran sole listed Senate author at introduction June 12, 2020.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "authorship_of_exact_temporary_charitable_gambling_relief_bill_only",
+      "outcome": "Authorship only; distinct from June 15 passage.",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "scope": "Dedicated lawful-gambling COVID relief and oversight bill: annual electronic audit reporting, emergency loans, temporary expenditure/credit and licensing rules, permit changes and other temporary rules. Exact whole-bill evidence for charitable gambling and regulation only; no constituent rate, safeguards, sports, permanent expansion, or current position inferred.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2020/1/SF/45/",
+          "locator": "Sole Senate author; dated first reading June 12."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2020/1/SF/45/versions/0/",
+          "locator": "Introduced §§1–8."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2020/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "Printed p.XI, Koran district 32."
+        }
+      ],
+      "sourceReview": "Official status, exact introduced text and historical roster reviewed; no original receipt or admission verified.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
     }
   ],
   "sourceExceptions": [
@@ -1717,8 +1760,42 @@
     {
       "id": "tenth-pass-SF45-and-SF512-senate",
       "family": "charitable_tax_revenue_regulation",
-      "disposition": "house_named_passage_reconciled_senate_aggregate_only_receipt_pending",
-      "details": "2020 special-session SF45 House named 131-0, 44 projected choices, including two existing #1697 keys; 87 unassigned. Senate SF45 June 15 67-0 and regular-session SF512 May 15 67-0 are distinct aggregate leads; named Senate rolls not verified, no inferred unanimous member choices. Deduplicate SF45 journal/electronic roll/roster original and check #1697 receipts. SF512 introduced 2019 paddlewheel authorship distinct from May 2020 COVID substitute. No protected acquisition."
+      "disposition": "both_senate_named_passages_and_house_named_passage_reconciled_original_receipt_pending",
+      "details": "2020 special-session SF45 House named 131-0, 44 projected choices, including two existing #1697 keys; 87 unassigned. Senate SF45 June 15 67-0 and regular-session SF512 May 15 67-0 are distinct aggregate leads; named Senate rolls not verified, no inferred unanimous member choices. Deduplicate SF45 journal/electronic roll/roster original and check #1697 receipts. SF512 introduced 2019 paddlewheel authorship distinct from May 2020 COVID substitute. No protected acquisition. Eleventh pass resolves named Senate lists: SF512 May 15 printed p.7055 after adopted Kiffmeyer amendment and SF45 June 15 printed p.51; both 67-0, 15 exact returning identity joins each, 52 nonassigned names each. Rule 40 cast-by records separately preserved (23 and 13 respectively). No additional incoming match. Koran sole Senate author SF45, separate from introduced 2019 paddlewheel authorship and 2020 votes. Closely related questions; do not weight as independent policy dimensions. Reuse 2020 historical roster original; deduplicate all receipt aliases. No independent archive or admission certification.",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2019-2020/20200515095.pdf",
+          "locator": "Printed pp.7054–7055 (PDF pp.8–9), Kiffmeyer amendment, adoption, separate final passage and named Rule 40 votes; both images inspected."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/SF/512/versions/2/",
+          "locator": "Second engrossment, §§1–8."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/SF/512/",
+          "locator": "May 15 Senate amended passage 67-0 and House referral; see SF45 first special session."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2020/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "Printed pp.IX–XII (PDF pp.9–12), official full-name Senate roster for regular and first special session, all four page images reviewed."
+        },
+        {
+          "url": "https://www.senate.mn/journals/2019-2020/2020061502_ss1.pdf",
+          "locator": "Printed p.51 (PDF p.17), named 67-0 final passage and separate Rule 40 cast-by attribution; image inspected."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2020/1/SF/45/versions/0/",
+          "locator": "Introduced §§1–8."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2020/1/SF/45/",
+          "locator": "June 15 passage p.51 67-0; June 17 House 131-0; June 23 approval."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2020/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "Printed pp.IX–XII (PDF pp.9–12), official full-name Senate roster for regular and first special session, all four page images reviewed."
+        }
+      ]
     },
     {
       "id": "tenth-pass-HF1352-authorship",
@@ -1991,6 +2068,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -2014,7 +2101,7 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
@@ -2022,7 +2109,19 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -4914,6 +5013,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown",
@@ -4982,6 +5091,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-house-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
               "choice": "yea"
             }
           ]
@@ -5470,6 +5589,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "package": [
@@ -5575,6 +5704,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2003-HF646-Kahn-Sieben-revenue-amendment",
               "choice": "nay"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -6458,6 +6597,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown"
@@ -6487,7 +6636,7 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
@@ -6495,7 +6644,19 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -7120,6 +7281,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -7160,7 +7331,7 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
@@ -7190,7 +7361,19 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -7382,6 +7565,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown"
@@ -7411,7 +7604,7 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
@@ -7424,7 +7617,19 @@
               "choice": "listed_author"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -9873,6 +10078,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2026-SF4515-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -9901,7 +10116,7 @@
           "presentPosition": "unknown"
         },
         "tax_revenue_regulation": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "package": [
             {
               "type": "reconciled_roll",
@@ -9909,7 +10124,19 @@
               "choice": "nay"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "safeguards": {
           "status": "reviewed_unknown_in_bounded_screen",
@@ -10203,6 +10430,21 @@
               "type": "sponsorship",
               "ref": "standalone-2019-SF512-author-15487",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2020-1-SF45-author-15487",
+              "choice": "listed_author"
             }
           ],
           "presentPosition": "unknown"
@@ -10277,6 +10519,21 @@
             {
               "type": "sponsorship",
               "ref": "standalone-2021-SF756-author-15487",
+              "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2020-1-SF45-author-15487",
               "choice": "listed_author"
             }
           ]
@@ -11900,6 +12157,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown",
@@ -12005,6 +12272,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
               "choice": "yea"
             }
           ]
@@ -12205,6 +12482,16 @@
               "type": "sponsorship",
               "ref": "standalone-2019-SF512-author-15381",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown",
@@ -12282,6 +12569,16 @@
               "type": "sponsorship",
               "ref": "standalone-2021-SF267-author-15381",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -13713,6 +14010,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-SF1754-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "package": [
@@ -13827,6 +14134,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
               "choice": "yea"
             }
           ]
@@ -15647,6 +15964,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-SF1754-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "package": [
@@ -15761,6 +16088,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2003-HF646-Kahn-Sieben-revenue-amendment",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
               "choice": "yea"
             }
           ]
@@ -19552,6 +19889,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-SF1754-house-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -19605,6 +19952,16 @@
               "type": "sponsorship",
               "ref": "A42",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "package": [
@@ -20214,6 +20571,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2012-SF1754-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -20286,6 +20653,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
               "choice": "yea"
             }
           ],
@@ -22156,6 +22533,16 @@
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
               "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
+              "choice": "yea"
             }
           ],
           "presentPosition": "unknown",
@@ -22229,6 +22616,16 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2015-SF634-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-SF512-senate-passage",
+              "choice": "yea"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2020-1-SF45-senate-passage",
               "choice": "yea"
             }
           ]
@@ -23058,9 +23455,193 @@
       "retentionVerified": false,
       "productionAdmission": false,
       "fullCIExecuted": false
+    },
+    "eleventhPass": {
+      "date": "2026-12-07",
+      "newQuestionRecords": 2,
+      "matchedProjectedChoices": 30,
+      "distinctReturningMembers": 15,
+      "distinctIncomingMembers": 0,
+      "newAuthorshipRecords": 1,
+      "publisherNamedChoices": 134,
+      "rule40NamedAssignments": [
+        23,
+        13
+      ],
+      "directCoverageDelta": {
+        "tribal_exclusivity": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "racing": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "charitable": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "electronic_pulltabs": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "casino_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "online_emerging": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "tax_revenue_regulation": {
+          "incoming": 0,
+          "returning": 5
+        },
+        "safeguards": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "general_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "lottery": {
+          "incoming": 0,
+          "returning": 0
+        }
+      },
+      "structuralChecks": [
+        {
+          "name": "201 unique identities",
+          "pass": true
+        },
+        {
+          "name": "51/150 cohort denominator",
+          "pass": true
+        },
+        {
+          "name": "2010 cells and every present position unknown",
+          "pass": true
+        },
+        {
+          "name": "tribal_exclusivity/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "tribal_exclusivity/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "racing/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "racing/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "charitable/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "charitable/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "electronic_pulltabs/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "electronic_pulltabs/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "casino_expansion/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "casino_expansion/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "online_emerging/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "online_emerging/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "tax_revenue_regulation/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "tax_revenue_regulation/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "safeguards/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "safeguards/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "general_expansion/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "general_expansion/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "lottery/incoming coverage",
+          "pass": true
+        },
+        {
+          "name": "lottery/returning coverage",
+          "pass": true
+        },
+        {
+          "name": "134 printed choices and 30 matched records",
+          "pass": true
+        },
+        {
+          "name": "Rule 40 exact attribution",
+          "pass": true
+        },
+        {
+          "name": "Prior question and author records unchanged",
+          "pass": true
+        },
+        {
+          "name": "Prior references preserved",
+          "pass": true
+        },
+        {
+          "name": "Exact new references",
+          "pass": true
+        },
+        {
+          "name": "No production/retention/model flags",
+          "pass": true
+        },
+        {
+          "name": "No prior source exception removed",
+          "pass": true
+        },
+        {
+          "name": "37 racing named-choice holds unchanged",
+          "pass": true
+        }
+      ],
+      "retentionVerified": false,
+      "productionAdmission": false,
+      "fullCIExecuted": false
     }
   },
-  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission. Seventh pass: reconcile H1938A3 exact question with A13 already adopted; add one named amendment event and 13 projected votes, supersede prior Norris scope hold without duplicating choice. Retain A23-0111 alternative URL only after alias/receipt preflight, along with A13, A3 and minutes. Distinguish sponsorship events for six bills from roll choices; deduplicate companion text and avoid attributing later amendments to initial authors. Social-game exception is exact proposal only, not general position. No promotion of other held choices or present-position inference. Eighth pass: preserve separate dated authorship actions (especially incoming Dorholt and Munson) on exact introduced proposals; tax/audit authorship maps to regulation, not a generalized charity expansion stance. Preserve repeated-session audit bills as two events but not independent topics. No surname-only Theis join. SF5045/HF4912 shared original text subject to alias preflight, distinct author actions. Do not promote held safeguards, HF733, HF4410, or SF2219 choices. All present positions unknown. Ninth pass: integrate the three distinct HF646 (2003) House questions only after journal/identity/receipt preflight. Olson amendment is direct narrow conditional tribal agreement evidence; final dedicated conditional racino passage is direct casino evidence, not separate constituent endorsement. Failed Kahn/Sieben exact coupled revenue question is separate. Reuse one journal original and do not infer Senate passage, current positions or iCasino authorization. Tenth pass: SF45 special-session House final passage is direct exact dedicated charitable gambling and regulatory relief bill only; reuse existing incoming #1697 keys rather than duplicate. Do not infer named Senate choices from aggregate 67-0 or conflate regular SF512 with special SF45. SF512 2019 introduced paddlewheel authorship is not later COVID substitute authorship. HF1352 author is direct exact racino proposal only. Preserve all remaining holds and no present-position inference.",
+  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission. Seventh pass: reconcile H1938A3 exact question with A13 already adopted; add one named amendment event and 13 projected votes, supersede prior Norris scope hold without duplicating choice. Retain A23-0111 alternative URL only after alias/receipt preflight, along with A13, A3 and minutes. Distinguish sponsorship events for six bills from roll choices; deduplicate companion text and avoid attributing later amendments to initial authors. Social-game exception is exact proposal only, not general position. No promotion of other held choices or present-position inference. Eighth pass: preserve separate dated authorship actions (especially incoming Dorholt and Munson) on exact introduced proposals; tax/audit authorship maps to regulation, not a generalized charity expansion stance. Preserve repeated-session audit bills as two events but not independent topics. No surname-only Theis join. SF5045/HF4912 shared original text subject to alias preflight, distinct author actions. Do not promote held safeguards, HF733, HF4410, or SF2219 choices. All present positions unknown. Ninth pass: integrate the three distinct HF646 (2003) House questions only after journal/identity/receipt preflight. Olson amendment is direct narrow conditional tribal agreement evidence; final dedicated conditional racino passage is direct casino evidence, not separate constituent endorsement. Failed Kahn/Sieben exact coupled revenue question is separate. Reuse one journal original and do not infer Senate passage, current positions or iCasino authorization. Tenth pass: SF45 special-session House final passage is direct exact dedicated charitable gambling and regulatory relief bill only; reuse existing incoming #1697 keys rather than duplicate. Do not infer named Senate choices from aggregate 67-0 or conflate regular SF512 with special SF45. SF512 2019 introduced paddlewheel authorship is not later COVID substitute authorship. HF1352 author is direct exact racino proposal only. Preserve all remaining holds and no present-position inference. Eleventh pass: both 2020 Senate final-passage rolls now publisher-named verified; use exact journal page images and Rule 40 cast-by attribution. Regular SF512 is second engrossment, not original paddlewheel version; special SF45 is introduced text. Preserve the distinct action dates but linked proposal family; no independent constituent or current positions. Reuse 2020 roster original and archive alias preflight. Koran SF45 authorship is separate from passage; do not infer a separate dated House sponsorship from the Senate status page. No protected operations.",
   "newQuestionEvidence": [
     {
       "id": "standalone-2026-SF4515-passage",
@@ -31843,6 +32424,750 @@
         "Spk. Hortman"
       ],
       "sourceReview": "Official House journal, electronic vote, Revisor status/text, and official historical roster reviewed. Two incoming choices reuse #1697 pinned candidate keys. No original receipt or production admission verified.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2020-SF512-senate-passage",
+      "bill": "SF512",
+      "date": "2020-05-15",
+      "session": "2019-2020",
+      "version": "Second engrossment, May 15 2020; first engrossment as amended by adopted Kiffmeyer annual-audit amendment; not 2019 introduced paddlewheel bill",
+      "exactQuestion": "Third-reading passage of SF512 as amended",
+      "outcome": "Passed Senate 67-0; no regular-session House passage established; see special-session SF45",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2019-2020/20200515095.pdf",
+          "locator": "Printed pp.7054–7055 (PDF pp.8–9), Kiffmeyer amendment, adoption, separate final passage and named Rule 40 votes; both images inspected."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/SF/512/versions/2/",
+          "locator": "Second engrossment, §§1–8."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2019/0/SF/512/",
+          "locator": "May 15 Senate amended passage 67-0 and House referral; see SF45 first special session."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2020/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "Printed pp.IX–XII (PDF pp.9–12), official full-name Senate roster for regular and first special session, all four page images reviewed."
+        }
+      ],
+      "rule40CastBy": {
+        "Anderson, B.": "Gazelka",
+        "Dahms": "Gazelka",
+        "Hall": "Gazelka",
+        "Ingebrigtsen": "Gazelka",
+        "Lang": "Gazelka",
+        "Nelson": "Gazelka",
+        "Osmek": "Gazelka",
+        "Ruud": "Gazelka",
+        "Senjem": "Gazelka",
+        "Carlson": "Kent",
+        "Clausen": "Kent",
+        "Dziedzic": "Kent",
+        "Eaton": "Kent",
+        "Isaacson": "Kent",
+        "Klein": "Kent",
+        "Laine": "Kent",
+        "Latz": "Kent",
+        "Marty": "Kent",
+        "Newton": "Kent",
+        "Rest": "Kent",
+        "Sparks": "Kent",
+        "Torres Ray": "Kent",
+        "Wiklund": "Kent"
+      },
+      "chamber": "senate",
+      "evidenceType": "new_publisher_roll",
+      "classification": "exact_standalone_final_passage",
+      "scope": "Dedicated lawful-gambling COVID relief and oversight bill: annual electronic audit reporting, emergency loans, temporary expenditure/credit and licensing rules, permit changes and other temporary rules. Exact whole-bill evidence for charitable gambling and regulation only; no constituent rate, safeguards, sports, permanent expansion, or current position inferred. SF512 and SF45 represent closely related legislative actions, not independent policy dimensions.",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "packageTopics": [],
+      "tally": {
+        "yea": 67,
+        "nay": 0
+      },
+      "namedYeaList": [
+        "Abeler",
+        "Anderson, B.",
+        "Anderson, P.",
+        "Bakk",
+        "Benson",
+        "Bigham",
+        "Carlson",
+        "Chamberlain",
+        "Champion",
+        "Clausen",
+        "Cohen",
+        "Cwodzinski",
+        "Dahms",
+        "Dibble",
+        "Draheim",
+        "Dziedzic",
+        "Eaton",
+        "Eichorn",
+        "Eken",
+        "Franzen",
+        "Frentz",
+        "Gazelka",
+        "Goggin",
+        "Hall",
+        "Hawj",
+        "Hayden",
+        "Hoffman",
+        "Housley",
+        "Howe",
+        "Ingebrigtsen",
+        "Isaacson",
+        "Jasinski",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Klein",
+        "Koran",
+        "Laine",
+        "Lang",
+        "Latz",
+        "Limmer",
+        "Little",
+        "Marty",
+        "Mathews",
+        "Miller",
+        "Nelson",
+        "Newman",
+        "Newton",
+        "Osmek",
+        "Pappas",
+        "Pratt",
+        "Rarick",
+        "Relph",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Senjem",
+        "Simonson",
+        "Sparks",
+        "Tomassoni",
+        "Torres Ray",
+        "Utke",
+        "Weber",
+        "Westrom",
+        "Wiger",
+        "Wiklund"
+      ],
+      "namedNayList": [],
+      "choices": [
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "printedName": "Champion",
+          "seatAtAction": "senate:59",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15481",
+          "printedName": "Frentz",
+          "seatAtAction": "senate:19",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15483",
+          "printedName": "Jasinski",
+          "seatAtAction": "senate:24",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15485",
+          "printedName": "Johnson",
+          "seatAtAction": "senate:1",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15487",
+          "printedName": "Koran",
+          "seatAtAction": "senate:32",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15489",
+          "printedName": "Lang",
+          "seatAtAction": "senate:17",
+          "choice": "yea",
+          "castBy": "Gazelka",
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "yea",
+          "castBy": "Kent",
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:66",
+          "choice": "yea",
+          "castBy": "Kent",
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15491",
+          "name": "Andrew Mathews",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15491",
+          "printedName": "Mathews",
+          "seatAtAction": "senate:15",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15445",
+          "printedName": "Rarick",
+          "seatAtAction": "senate:11",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "senate:12",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Abeler",
+        "Anderson, B.",
+        "Anderson, P.",
+        "Bakk",
+        "Benson",
+        "Bigham",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Cohen",
+        "Cwodzinski",
+        "Dahms",
+        "Draheim",
+        "Dziedzic",
+        "Eaton",
+        "Eichorn",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goggin",
+        "Hall",
+        "Hayden",
+        "Howe",
+        "Ingebrigtsen",
+        "Isaacson",
+        "Jensen",
+        "Kent",
+        "Kiffmeyer",
+        "Klein",
+        "Laine",
+        "Limmer",
+        "Little",
+        "Miller",
+        "Nelson",
+        "Newman",
+        "Newton",
+        "Osmek",
+        "Pappas",
+        "Pratt",
+        "Relph",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Senjem",
+        "Simonson",
+        "Sparks",
+        "Tomassoni",
+        "Torres Ray",
+        "Utke",
+        "Weber",
+        "Wiger",
+        "Wiklund"
+      ],
+      "sourceReview": "Official Senate journal text and relevant images, Revisor version/status, and 2020 Senate roster images reviewed; no retained-original/alias or production receipt independently certified.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2020-1-SF45-senate-passage",
+      "bill": "SF45",
+      "date": "2020-06-15",
+      "session": "2020 first special session",
+      "version": "As introduced June 12 2020; no amendments before passage",
+      "exactQuestion": "Third-reading final passage of SF45, separate from suspension of rules",
+      "outcome": "Passed Senate 67-0; subsequent House passage June 17 and Chapter 6 approved June 23",
+      "sources": [
+        {
+          "url": "https://www.senate.mn/journals/2019-2020/2020061502_ss1.pdf",
+          "locator": "Printed p.51 (PDF p.17), named 67-0 final passage and separate Rule 40 cast-by attribution; image inspected."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2020/1/SF/45/versions/0/",
+          "locator": "Introduced §§1–8."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/91/2020/1/SF/45/",
+          "locator": "June 15 passage p.51 67-0; June 17 House 131-0; June 23 approval."
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/2020/0/Session%2BLaw/Preface/0/pdf/",
+          "locator": "Printed pp.IX–XII (PDF pp.9–12), official full-name Senate roster for regular and first special session, all four page images reviewed."
+        }
+      ],
+      "rule40CastBy": {
+        "Hall": "Jasinski",
+        "Nelson": "Jasinski",
+        "Senjem": "Jasinski",
+        "Carlson": "Kent",
+        "Clausen": "Kent",
+        "Eaton": "Kent",
+        "Laine": "Kent",
+        "Latz": "Kent",
+        "Newton": "Kent",
+        "Pappas": "Kent",
+        "Rest": "Kent",
+        "Sparks": "Kent",
+        "Wiklund": "Kent"
+      },
+      "chamber": "senate",
+      "evidenceType": "new_publisher_roll",
+      "classification": "exact_standalone_final_passage",
+      "scope": "Dedicated lawful-gambling COVID relief and oversight bill: annual electronic audit reporting, emergency loans, temporary expenditure/credit and licensing rules, permit changes and other temporary rules. Exact whole-bill evidence for charitable gambling and regulation only; no constituent rate, safeguards, sports, permanent expansion, or current position inferred. SF512 and SF45 represent closely related legislative actions, not independent policy dimensions.",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "packageTopics": [],
+      "tally": {
+        "yea": 67,
+        "nay": 0
+      },
+      "namedYeaList": [
+        "Abeler",
+        "Anderson, B.",
+        "Anderson, P.",
+        "Bakk",
+        "Benson",
+        "Bigham",
+        "Carlson",
+        "Chamberlain",
+        "Champion",
+        "Clausen",
+        "Cohen",
+        "Cwodzinski",
+        "Dahms",
+        "Dibble",
+        "Draheim",
+        "Dziedzic",
+        "Eaton",
+        "Eichorn",
+        "Eken",
+        "Franzen",
+        "Frentz",
+        "Gazelka",
+        "Goggin",
+        "Hall",
+        "Hawj",
+        "Hayden",
+        "Hoffman",
+        "Housley",
+        "Howe",
+        "Ingebrigtsen",
+        "Isaacson",
+        "Jasinski",
+        "Jensen",
+        "Johnson",
+        "Kent",
+        "Kiffmeyer",
+        "Klein",
+        "Koran",
+        "Laine",
+        "Lang",
+        "Latz",
+        "Limmer",
+        "Little",
+        "Marty",
+        "Mathews",
+        "Miller",
+        "Nelson",
+        "Newman",
+        "Newton",
+        "Osmek",
+        "Pappas",
+        "Pratt",
+        "Rarick",
+        "Relph",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Senjem",
+        "Simonson",
+        "Sparks",
+        "Tomassoni",
+        "Torres Ray",
+        "Utke",
+        "Weber",
+        "Westrom",
+        "Wiger",
+        "Wiklund"
+      ],
+      "namedNayList": [],
+      "choices": [
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "printedName": "Champion",
+          "seatAtAction": "senate:59",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:61",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15481",
+          "printedName": "Frentz",
+          "seatAtAction": "senate:19",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15380",
+          "printedName": "Hawj",
+          "seatAtAction": "senate:67",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15381",
+          "printedName": "Hoffman",
+          "seatAtAction": "senate:36",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382",
+          "printedName": "Housley",
+          "seatAtAction": "senate:39",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15483",
+          "printedName": "Jasinski",
+          "seatAtAction": "senate:24",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15485",
+          "printedName": "Johnson",
+          "seatAtAction": "senate:1",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15487",
+          "printedName": "Koran",
+          "seatAtAction": "senate:32",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15489",
+          "printedName": "Lang",
+          "seatAtAction": "senate:17",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10772",
+          "printedName": "Latz",
+          "seatAtAction": "senate:46",
+          "choice": "yea",
+          "castBy": "Kent",
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:66",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15491",
+          "name": "Andrew Mathews",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15491",
+          "printedName": "Mathews",
+          "seatAtAction": "senate:15",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15445",
+          "printedName": "Rarick",
+          "seatAtAction": "senate:11",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "printedName": "Westrom",
+          "seatAtAction": "senate:12",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_temporary_charitable_gambling_relief_bill_passage_only",
+          "identityBasis": "2020 official session-law Senate roster full name and district, printed pp.IX–XII, crossmatched to frozen LRL identity; preserve named proxy attribution."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Abeler",
+        "Anderson, B.",
+        "Anderson, P.",
+        "Bakk",
+        "Benson",
+        "Bigham",
+        "Carlson",
+        "Chamberlain",
+        "Clausen",
+        "Cohen",
+        "Cwodzinski",
+        "Dahms",
+        "Draheim",
+        "Dziedzic",
+        "Eaton",
+        "Eichorn",
+        "Eken",
+        "Franzen",
+        "Gazelka",
+        "Goggin",
+        "Hall",
+        "Hayden",
+        "Howe",
+        "Ingebrigtsen",
+        "Isaacson",
+        "Jensen",
+        "Kent",
+        "Kiffmeyer",
+        "Klein",
+        "Laine",
+        "Limmer",
+        "Little",
+        "Miller",
+        "Nelson",
+        "Newman",
+        "Newton",
+        "Osmek",
+        "Pappas",
+        "Pratt",
+        "Relph",
+        "Rest",
+        "Rosen",
+        "Ruud",
+        "Senjem",
+        "Simonson",
+        "Sparks",
+        "Tomassoni",
+        "Torres Ray",
+        "Utke",
+        "Weber",
+        "Wiger",
+        "Wiklund"
+      ],
+      "sourceReview": "Official Senate journal text and relevant images, Revisor version/status, and 2020 Senate roster images reviewed; no retained-original/alias or production receipt independently certified.",
       "namedVoteVerified": true,
       "originalRetentionVerified": false,
       "productionAdmissionVerified": false,
