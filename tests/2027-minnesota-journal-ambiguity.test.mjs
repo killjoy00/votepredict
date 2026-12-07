@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {canonicalRoster} from '../scripts/probe-2027-minnesota-journal-recovery.mjs';
-import {actionKind,compatible,selectParity,ambiguityQueue,parseFrozenPanel,applyRecoveredDetailPins} from '../scripts/probe-2027-minnesota-journal-ambiguity.mjs';
+import {actionKind,compatible,selectParity,ambiguityQueue,parseFrozenPanel,applyRecoveredDetailPins,alternateRosterCandidates} from '../scripts/probe-2027-minnesota-journal-ambiguity.mjs';
 const target={eventKey:'257:HF5:2021-04-22:15:1',lrlId:'15496',bill:'HF5',detailPage:'15',detailDate:'2021-04-22',choice:'yea',yeas:2,nays:1};
 const digest=canonicalRoster(['Munson','Spk. Hortman'],['Cantrell']);
 test('speaker title and ordering normalization only, retain cross-side uniqueness',()=>{
@@ -36,4 +36,15 @@ test('all nine missing pins resolve from the frozen provenance crosswalk without
  const crosswalk=JSON.parse(readFileSync('docs/evaluation/source-proof/2027-minnesota-detail-pin-provenance-crosswalk-20261207.json','utf8'));
  const corrupted=structuredClone(crosswalk);corrupted.ambiguityHoldRows[0].choice=corrupted.ambiguityHoldRows[0].choice==='yea'?'nay':'yea';
  assert.throws(()=>applyRecoveredDetailPins(frozen,corrupted),/RECOVERED_PIN_TUPLE/);
+});
+
+test('plain and nested amendments with identical full rosters remain distinct',()=>{
+ const nested={rollId:'nested',bill:'HF5',yeas:2,nays:1,choices:{'15496':'yea'},firstPrintedPage:15,lastPrintedPage:15,canonicalRosterSha256:digest,question:'The question was taken on the Hortman amendment to the Grossell amendment and the roll was called.',outcome:'The motion prevailed and the amendment to the amendment was adopted.'};
+ const plain={...nested,rollId:'plain',question:'The question was taken on the Grossell amendment and the roll was called.',outcome:'The motion prevailed and the amendment was adopted.'};
+ const panel={description:'H.F. NO. 5 Amendment to Amendment',amendment:'',canonicalRosterSha256:digest};
+ assert.equal(selectParity(target,panel,[nested,plain]).match.rollId,'nested');
+ assert.equal(selectParity(target,{...panel,description:'H.F. NO. 5 Amendment'},[nested,plain]).match.rollId,'plain');
+ assert.equal(selectParity(target,{...panel,description:'H.F. NO. 5 Amendment'},[nested]).match,null);
+ const unanchored={...plain,bill:null};assert.equal(selectParity(target,{...panel,description:'Amendment'},[unanchored]).match,null);
+ assert.equal(alternateRosterCandidates(target,{...panel,description:'Amendment'},[unanchored]).total,1);
 });
