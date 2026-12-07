@@ -1,0 +1,29 @@
+# Single parent-gated, public-source-only diagnostic.
+name: 1697 Minnesota nested question review
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/1697-mn-nested-question-review.yml'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1697-mn-source-verification-checkpoint' && github.event.pull_request.number == 1734 && github.run_attempt == 1 && github.event.before == '3f830f83bdd0281097c9972f91cc7dc93ed62806'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node --test tests/2027-minnesota-journal-ambiguity.test.mjs tests/2027-minnesota-journal-recovery.test.mjs tests/2027-minnesota-journal-corroboration.test.mjs
+      - run: node scripts/probe-2027-minnesota-journal-ambiguity.mjs ${{ matrix.shard }} --recovered-pins
