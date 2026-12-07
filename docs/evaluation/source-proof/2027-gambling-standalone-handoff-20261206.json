@@ -182,10 +182,10 @@
       },
       "returning": {
         "n": 150,
-        "proposal_specific_evidence": 6,
-        "package_context_only": 4,
+        "proposal_specific_evidence": 8,
+        "package_context_only": 3,
         "unresolved_source_lead": 0,
-        "reviewed_unknown_in_bounded_screen": 140,
+        "reviewed_unknown_in_bounded_screen": 139,
         "withSportsSharedReference": 67,
         "withUnresolvedLead": 0
       }
@@ -1437,6 +1437,212 @@
       "productionAdmissionVerified": false,
       "servingEligible": false,
       "modelWeight": 0
+    },
+    {
+      "lrlId": "10403",
+      "name": "John J. Marty",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+      "id": "standalone-1997-SF1615-author-10403",
+      "date": "1997-03-20",
+      "session": "1997-1998",
+      "chamber": "senate",
+      "seatAtAction": "senate:54",
+      "bill": "SF1615",
+      "version": "Introduced version",
+      "exactQuestion": "Listed as author of SF1615 in official Senate introduction/status record.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "supportive_of_specific_safeguard_proposal_only",
+      "outcome": "Introduction and first reading; sponsorship only, not a floor vote.",
+      "topics": [
+        "safeguards"
+      ],
+      "scope": "Problem gambling program transfer to health department, with prevention, education, treatment and funding provisions; requests tribal contributions. No separate inference about tribal exclusivity, gambling expansion or present position.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/80/1997/0/SF/1615/",
+          "locator": "Official authors and introduction date"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/80/1997/0/SF/1615/versions/0/",
+          "locator": "Introduced bill text"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "locator": "Historical Senate district 54 and service for relevant session"
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; historical LRL identity verified; retention/admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "10403",
+      "name": "John J. Marty",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+      "id": "standalone-2001-SF1824-author-10403",
+      "date": "2001-03-19",
+      "session": "2001-2002",
+      "chamber": "senate",
+      "seatAtAction": "senate:54",
+      "bill": "SF1824",
+      "version": "Introduced version",
+      "exactQuestion": "Listed as author of SF1824 in official Senate introduction/status record.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "supportive_of_specific_safeguard_proposal_only",
+      "outcome": "Introduction and first reading; sponsorship only, not a floor vote.",
+      "topics": [
+        "safeguards"
+      ],
+      "scope": "Compulsive gambling prevention and treatment program funding from lottery prize funds and other available contributions. Support for specific prevention/treatment funding proposal, not general tax or gambling expansion.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/82/2001/0/SF/1824/",
+          "locator": "Official authors and introduction date"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/82/2001/0/SF/1824/versions/0/",
+          "locator": "Introduced bill text"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "locator": "Historical Senate district 54 and service for relevant session"
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; historical LRL identity verified; retention/admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "10403",
+      "name": "John J. Marty",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+      "id": "standalone-2005-SF930-author-10403",
+      "date": "2005-02-14",
+      "session": "2005-2006",
+      "chamber": "senate",
+      "seatAtAction": "senate:54",
+      "bill": "SF930",
+      "version": "Introduced version",
+      "exactQuestion": "Listed as author of SF930 in official Senate introduction/status record.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "supportive_of_specific_safeguard_proposal_only",
+      "outcome": "Introduction and first reading; sponsorship only, not a floor vote.",
+      "topics": [
+        "safeguards"
+      ],
+      "scope": "Northstar Problem Gambling Alliance funding of $150,000 per fiscal year in FY2006–07; half contingent on matching funds. Introduced version only; no inference from later amendments.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/84/2005/0/SF/930/",
+          "locator": "Official authors and introduction date"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/84/2005/0/SF/930/versions/0/",
+          "locator": "Introduced bill text"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "locator": "Historical Senate district 54 and service for relevant session"
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; historical LRL identity verified; retention/admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "10403",
+      "name": "John J. Marty",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+      "id": "standalone-2007-SF1033-author-10403",
+      "date": "2007-02-19",
+      "session": "2007-2008",
+      "chamber": "senate",
+      "seatAtAction": "senate:54",
+      "bill": "SF1033",
+      "version": "Introduced version",
+      "exactQuestion": "Listed as author of SF1033 in official Senate introduction/status record.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "supportive_of_specific_safeguard_proposal_only",
+      "outcome": "Introduction and first reading; sponsorship only, not a floor vote.",
+      "topics": [
+        "safeguards"
+      ],
+      "scope": "Compulsive gambling education, treatment, assessment and study of social and economic costs, with funding provisions. Introduced safeguard proposal only, not a general gambling position.",
+      "sources": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/85/2007/0/SF/1033/",
+          "locator": "Official authors and introduction date"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/85/2007/0/SF/1033/versions/0/",
+          "locator": "Introduced bill text"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "locator": "Historical Senate district 54 and service for relevant session"
+        }
+      ],
+      "sourceReview": "Official publisher status and introduced text reviewed; historical LRL identity verified; retention/admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "lrlId": "10123",
+      "name": "Gregory M. Davids",
+      "cohort": "returning",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+      "id": "standalone-2004-HF3139-author-10123",
+      "date": "2004-03-25",
+      "session": "2003-2004",
+      "chamber": "house",
+      "seatAtAction": "house:31B",
+      "bill": "HF3139",
+      "version": "First reading, official journal title only",
+      "exactQuestion": "Listed with Westerberg, Beard and Buesgens as introducing HF3139.",
+      "evidenceType": "sponsorship",
+      "choice": "listed_author",
+      "classification": "supportive_of_specific_safeguard_disclosure_proposal_only",
+      "outcome": "Read first time and referred to Governmental Operations and Veterans Affairs Policy.",
+      "topics": [
+        "safeguards"
+      ],
+      "scope": "Proposal to require gambling establishments to acknowledge that state funds pay for the statewide compulsive gambling telephone number. No inference about creation of helpline, broader display obligations, or other gambling policies; full introduced version not retrieved.",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/cco/journals/2003-04/J0325079.htm",
+          "locator": "Printed p.5784, introduction, author names and exact bill title"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "locator": "Historical House district 31B and service"
+        }
+      ],
+      "sourceReview": "Official journal HTML author/title directly verified; full introduced text and separate bill status not recovered; narrow title-level classification only; retention/admission pending.",
+      "namedVoteVerified": false,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
     }
   ],
   "sourceExceptions": [
@@ -1903,6 +2109,12 @@
       "family": "charitable_lottery_online_emerging",
       "disposition": "publisher_named_rolls_and_motion_reconciled_receipts_pending",
       "details": "Four named passage rolls and Davids restriction motion visually verified. May 6 underlying Davids amendment ruled out of order. May 16 version differs; veto May 30. No independent electronic roll corroboration. Reuse historical voting owner keys for Dorholt when available. Deduplicate four journals, 2014 roster and bill versions/status; no production admission."
+    },
+    {
+      "id": "safeguards-1995-2007-retention-preflight",
+      "family": "safeguards",
+      "disposition": "publisher_specific_safeguard_evidence_reviewed_partial_source_holds",
+      "details": "1995 SF91 House and 2006 SF930 Senate initial named rolls reconciled; 1995 SF91 Senate initial/repassage aggregate only and 2006 SF930 House passage/repassage named rolls not yet recovered; no individual choices inferred. HF3139 2004 introduction and named authors verified in journal; full version/status not retrieved, retain narrow title-level evidence only. Four Marty introduced Senate bill texts/status checked. HF1935 2021 House introduction confirms Albright; no frozen roster join; later author/status unresolved, no new admission. No independent electronic roll corroboration, original retention, protected archive run or canonical admission."
     }
   ],
   "rows": [
@@ -10401,7 +10613,7 @@
           "presentPosition": "unknown"
         },
         "safeguards": {
-          "status": "package_context_only",
+          "status": "proposal_specific_evidence",
           "sportsShared": [
             {
               "type": "reconciled_roll",
@@ -10419,6 +10631,18 @@
             {
               "type": "new_publisher_roll",
               "ref": "standalone-2003-HF646-house-passage",
+              "choice": "yea"
+            }
+          ],
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2004-HF3139-author-10123",
+              "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-1995-SF91-house-passage",
               "choice": "yea"
             }
           ]
@@ -15148,7 +15372,7 @@
           ]
         },
         "safeguards": {
-          "status": "reviewed_unknown_in_bounded_screen",
+          "status": "proposal_specific_evidence",
           "sportsShared": [
             {
               "type": "representative_statement",
@@ -15156,7 +15380,34 @@
               "choice": "supportive"
             }
           ],
-          "presentPosition": "unknown"
+          "presentPosition": "unknown",
+          "direct": [
+            {
+              "type": "sponsorship",
+              "ref": "standalone-1997-SF1615-author-10403",
+              "choice": "listed_author"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2001-SF1824-author-10403",
+              "choice": "listed_author"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2005-SF930-author-10403",
+              "choice": "listed_author"
+            },
+            {
+              "type": "sponsorship",
+              "ref": "standalone-2007-SF1033-author-10403",
+              "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2006-SF930-senate-passage",
+              "choice": "yea"
+            }
+          ]
         },
         "general_expansion": {
           "status": "package_context_only",
@@ -22180,6 +22431,11 @@
               "type": "sponsorship",
               "ref": "standalone-2018-SF4042-author-10142",
               "choice": "listed_author"
+            },
+            {
+              "type": "new_publisher_roll",
+              "ref": "standalone-2006-SF930-senate-passage",
+              "choice": "yea"
             }
           ]
         },
@@ -25672,9 +25928,218 @@
       "retentionVerified": false,
       "productionAdmission": false,
       "fullCIExecuted": false
+    },
+    "fourteenthPass": {
+      "date": "2026-12-07",
+      "newQuestionRecords": 2,
+      "matchedProjectedChoices": 3,
+      "distinctMembers": 3,
+      "distinctIncomingMembers": 0,
+      "publisherNamedChoices": 192,
+      "newSponsorshipRecords": 5,
+      "newMemberTopicRefs": 8,
+      "directCoverageDelta": {
+        "tribal_exclusivity": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "racing": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "charitable": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "electronic_pulltabs": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "casino_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "online_emerging": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "tax_revenue_regulation": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "safeguards": {
+          "incoming": 0,
+          "returning": 2
+        },
+        "general_expansion": {
+          "incoming": 0,
+          "returning": 0
+        },
+        "lottery": {
+          "incoming": 0,
+          "returning": 0
+        }
+      },
+      "structuralChecks": [
+        {
+          "name": "standalone-1995-SF91-house-passage complete disjoint tallies",
+          "pass": true
+        },
+        {
+          "name": "standalone-1995-SF91-house-passage exact roster joins",
+          "pass": true
+        },
+        {
+          "name": "standalone-2006-SF930-senate-passage complete disjoint tallies",
+          "pass": true
+        },
+        {
+          "name": "standalone-2006-SF930-senate-passage exact roster joins",
+          "pass": true
+        },
+        {
+          "name": "tribal_exclusivity/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "tribal_exclusivity/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "racing/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "racing/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "charitable/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "charitable/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "electronic_pulltabs/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "electronic_pulltabs/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "casino_expansion/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "casino_expansion/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "online_emerging/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "online_emerging/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "tax_revenue_regulation/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "tax_revenue_regulation/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "safeguards/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "safeguards/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "general_expansion/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "general_expansion/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "lottery/incoming coverage partition",
+          "pass": true
+        },
+        {
+          "name": "lottery/returning coverage partition",
+          "pass": true
+        },
+        {
+          "name": "201 unique identities",
+          "pass": true
+        },
+        {
+          "name": "51 incoming and 150 returning",
+          "pass": true
+        },
+        {
+          "name": "2010 present positions unknown",
+          "pass": true
+        },
+        {
+          "name": "three member-votes across three distinct members",
+          "pass": true
+        },
+        {
+          "name": "five unique sponsorship records",
+          "pass": true
+        },
+        {
+          "name": "prior events preserved",
+          "pass": true
+        },
+        {
+          "name": "prior refs preserved",
+          "pass": true
+        },
+        {
+          "name": "all new evidence non-serving",
+          "pass": true
+        },
+        {
+          "name": "prior exceptions preserved",
+          "pass": true
+        },
+        {
+          "name": "racing holds unchanged",
+          "pass": true
+        },
+        {
+          "name": "unique evidence IDs",
+          "pass": true
+        },
+        {
+          "name": "exact eight new direct references",
+          "pass": true
+        },
+        {
+          "name": "only safeguard coverage changed",
+          "pass": true
+        },
+        {
+          "name": "safeguard direct coverage +2 returning",
+          "pass": true
+        }
+      ],
+      "retentionVerified": false,
+      "productionAdmission": false,
+      "fullCIExecuted": false
     }
   },
-  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission. Seventh pass: reconcile H1938A3 exact question with A13 already adopted; add one named amendment event and 13 projected votes, supersede prior Norris scope hold without duplicating choice. Retain A23-0111 alternative URL only after alias/receipt preflight, along with A13, A3 and minutes. Distinguish sponsorship events for six bills from roll choices; deduplicate companion text and avoid attributing later amendments to initial authors. Social-game exception is exact proposal only, not general position. No promotion of other held choices or present-position inference. Eighth pass: preserve separate dated authorship actions (especially incoming Dorholt and Munson) on exact introduced proposals; tax/audit authorship maps to regulation, not a generalized charity expansion stance. Preserve repeated-session audit bills as two events but not independent topics. No surname-only Theis join. SF5045/HF4912 shared original text subject to alias preflight, distinct author actions. Do not promote held safeguards, HF733, HF4410, or SF2219 choices. All present positions unknown. Ninth pass: integrate the three distinct HF646 (2003) House questions only after journal/identity/receipt preflight. Olson amendment is direct narrow conditional tribal agreement evidence; final dedicated conditional racino passage is direct casino evidence, not separate constituent endorsement. Failed Kahn/Sieben exact coupled revenue question is separate. Reuse one journal original and do not infer Senate passage, current positions or iCasino authorization. Tenth pass: SF45 special-session House final passage is direct exact dedicated charitable gambling and regulatory relief bill only; reuse existing incoming #1697 keys rather than duplicate. Do not infer named Senate choices from aggregate 67-0 or conflate regular SF512 with special SF45. SF512 2019 introduced paddlewheel authorship is not later COVID substitute authorship. HF1352 author is direct exact racino proposal only. Preserve all remaining holds and no present-position inference. Eleventh pass: both 2020 Senate final-passage rolls now publisher-named verified; use exact journal page images and Rule 40 cast-by attribution. Regular SF512 is second engrossment, not original paddlewheel version; special SF45 is introduced text. Preserve the distinct action dates but linked proposal family; no independent constituent or current positions. Reuse 2020 roster original and archive alias preflight. Koran SF45 authorship is separate from passage; do not infer a separate dated House sponsorship from the Senate status page. No protected operations. Twelfth pass: link both SF1006 2013 whole-bill passage questions (Senate 60–0; House 120–4) only after normal original/identity preflight; House electronic detail unavailable, no dual-publisher corroboration. Electronic pull-tab reporting is package context. Deduplicate prior source aliases and coordinate Dorholt with #1697. Davids HF2219 2019 introduced equipment tax bill is separate authorship, not position on safeguards. #1735 Olson event-key crosswalk is for reuse only; no duplicate or promotion before receipts. All prior holds remain. Thirteenth pass: add four distinct SF2642 whole-bill package roll events, no independent topic direction. Keep Davids narrow state-lottery channel amendment motion separate with out-of-order disposition. Preserve Latz initial nay and conference yea and other changes as version-specific choices, not current conflict. Reuse Dorholt historical owner keys if indexed; no duplicate acquisition. Original receipt/alias check and admission remain operator-owned.",
+  "mergeInstructions": "Owner may integrate the Greenman motion into existing amendmentMotionReviews and member refs after exact receipt/identity reconciliation; use the scope overlay to distinguish shared sports from standalone evidence without deleting existing refs. Preserve original source queue; route the two new Greenman source URLs through normal deduplication. Do not merge this handoff into serving schema or trigger protected operations. Second pass: integrate grouped SF4515 final roll and Dibble A-3 motion separately, HF733 procedural questions separately, and historical loot-box author rows only after normal source/identity/version admission checks. Reuse sports and historical owner handoffs; source alias/receipt preflight required for new URLs; no protected archive activation. Third pass: add SF151 as distinct Senate/House passage events under same proposal/version, reusing #1697 intake for any incoming historical choice. Do not infer a broader expansion stance or recode current position; keep historical owner additional candidate rows separate pending receipt verification. Fourth pass: add distinct SF634 and SF229 House passage events only after normal receipt/alias verification; the same May 14 journal is shared across both questions, retain once. SF634 direct references apply to lawful-gambling whole-bill passage, regulation not tax stance. SF229 is package-only across its constituent topics. Senate choices remain held; no standalone casino/online casino inference. Fifth pass: Senate SF634/SF229 passage, SF229 two distinct amendment rolls and separate tabling procedure reference one May 7 journal; retain once after alias preflight. Do not map the Pappas amendment to iCasino authorization or current sports views. Use #1697 Olson owner closeout references without duplicating records. Sixth pass: retain question-specific HF2795 initial versus amended Senate passage versus House repassage; original medication vote is context only. Tribal simulcast and card-club changes in amended votes are package context, not tribal exclusivity or independent casino authorization. Preserve SF2391 Jungbauer substitute as package-only amendment, not final passage. SF1754 both chambers are specific lawful-purpose spending changes. Deduplicate same-date journal originals and run source preflight. No new admission. Seventh pass: reconcile H1938A3 exact question with A13 already adopted; add one named amendment event and 13 projected votes, supersede prior Norris scope hold without duplicating choice. Retain A23-0111 alternative URL only after alias/receipt preflight, along with A13, A3 and minutes. Distinguish sponsorship events for six bills from roll choices; deduplicate companion text and avoid attributing later amendments to initial authors. Social-game exception is exact proposal only, not general position. No promotion of other held choices or present-position inference. Eighth pass: preserve separate dated authorship actions (especially incoming Dorholt and Munson) on exact introduced proposals; tax/audit authorship maps to regulation, not a generalized charity expansion stance. Preserve repeated-session audit bills as two events but not independent topics. No surname-only Theis join. SF5045/HF4912 shared original text subject to alias preflight, distinct author actions. Do not promote held safeguards, HF733, HF4410, or SF2219 choices. All present positions unknown. Ninth pass: integrate the three distinct HF646 (2003) House questions only after journal/identity/receipt preflight. Olson amendment is direct narrow conditional tribal agreement evidence; final dedicated conditional racino passage is direct casino evidence, not separate constituent endorsement. Failed Kahn/Sieben exact coupled revenue question is separate. Reuse one journal original and do not infer Senate passage, current positions or iCasino authorization. Tenth pass: SF45 special-session House final passage is direct exact dedicated charitable gambling and regulatory relief bill only; reuse existing incoming #1697 keys rather than duplicate. Do not infer named Senate choices from aggregate 67-0 or conflate regular SF512 with special SF45. SF512 2019 introduced paddlewheel authorship is not later COVID substitute authorship. HF1352 author is direct exact racino proposal only. Preserve all remaining holds and no present-position inference. Eleventh pass: both 2020 Senate final-passage rolls now publisher-named verified; use exact journal page images and Rule 40 cast-by attribution. Regular SF512 is second engrossment, not original paddlewheel version; special SF45 is introduced text. Preserve the distinct action dates but linked proposal family; no independent constituent or current positions. Reuse 2020 roster original and archive alias preflight. Koran SF45 authorship is separate from passage; do not infer a separate dated House sponsorship from the Senate status page. No protected operations. Twelfth pass: link both SF1006 2013 whole-bill passage questions (Senate 60–0; House 120–4) only after normal original/identity preflight; House electronic detail unavailable, no dual-publisher corroboration. Electronic pull-tab reporting is package context. Deduplicate prior source aliases and coordinate Dorholt with #1697. Davids HF2219 2019 introduced equipment tax bill is separate authorship, not position on safeguards. #1735 Olson event-key crosswalk is for reuse only; no duplicate or promotion before receipts. All prior holds remain. Thirteenth pass: add four distinct SF2642 whole-bill package roll events, no independent topic direction. Keep Davids narrow state-lottery channel amendment motion separate with out-of-order disposition. Preserve Latz initial nay and conference yea and other changes as version-specific choices, not current conflict. Reuse Dorholt historical owner keys if indexed; no duplicate acquisition. Original receipt/alias check and admission remain operator-owned.\nPass 14: merge seven new publisher-specific safeguard proposal records (five sponsorships and two named rolls) only after receipt/identity/alias checks. Reuse original source keys; retain HF3139 title-only scope and outstanding roll holds; no present-position inference or model change.",
   "newQuestionEvidence": [
     {
       "id": "standalone-2026-SF4515-passage",
@@ -37370,6 +37835,532 @@
         "Peppin"
       ],
       "sourceReview": "Official journal images, bill status and full-name 2014 roster reviewed. No independent electronic named corroboration, retained originals or admission verified.",
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-1995-SF91-house-passage",
+      "session": "1995-1996",
+      "chamber": "house",
+      "bill": "SF91",
+      "date": "1995-04-13",
+      "version": "House third reading and final passage",
+      "exactQuestion": "Passage of SF91 providing eligibility to participate as a provider in the state compulsive gambling program",
+      "outcome": "Passed 128–0",
+      "scope": "Eligibility change for treatment providers; not expansion or restriction of gambling itself.",
+      "sources": [
+        {
+          "url": "https://www.house.mn.gov/cco/journals/1995-96/41395040.htm",
+          "locator": "Printed pp.2048–2049, full roll and title in official journal HTML"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/79/1995/0/SF/91/",
+          "locator": "Official status and aggregate tallies"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/laws/1995/0/86/",
+          "locator": "Enacted chapter 86; provider eligibility text"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "locator": "Historical House service district 31B"
+        }
+      ],
+      "sourceReview": "Official journal HTML complete named roll and status reviewed; no independent electronic roll or retained original verified.",
+      "topics": [
+        "safeguards"
+      ],
+      "packageTopics": [],
+      "classification": "exact_standalone_safeguard_passage",
+      "evidenceType": "new_publisher_roll",
+      "tally": {
+        "yea": 128,
+        "nay": 0
+      },
+      "namedYeaList": [
+        "Abrams",
+        "Frerichs",
+        "Kraus",
+        "Onnen",
+        "Solberg",
+        "Anderson, B.",
+        "Garcia",
+        "Krinkie",
+        "Opatz",
+        "Stanek",
+        "Bakk",
+        "Girard",
+        "Larsen",
+        "Orenstein",
+        "Sviggum",
+        "Bertram",
+        "Goodno",
+        "Leighton",
+        "Orfield",
+        "Swenson, D.",
+        "Bettermann",
+        "Greenfield",
+        "Leppik",
+        "Osskopp",
+        "Swenson, H.",
+        "Bishop",
+        "Greiling",
+        "Lieder",
+        "Osthoff",
+        "Sykora",
+        "Boudreau",
+        "Haas",
+        "Lindner",
+        "Ostrom",
+        "Tomassoni",
+        "Bradley",
+        "Hackbarth",
+        "Long",
+        "Otremba",
+        "Tompkins",
+        "Broecker",
+        "Harder",
+        "Lourey",
+        "Ozment",
+        "Trimble",
+        "Brown",
+        "Hasskamp",
+        "Luther",
+        "Paulsen",
+        "Tuma",
+        "Carlson",
+        "Holsten",
+        "Lynch",
+        "Pawlenty",
+        "Tunheim",
+        "Carruthers",
+        "Hugoson",
+        "Macklin",
+        "Pellow",
+        "Van Dellen",
+        "Clark",
+        "Huntley",
+        "Mahon",
+        "Pelowski",
+        "Van Engen",
+        "Commers",
+        "Jaros",
+        "Mares",
+        "Perlt",
+        "Vickerman",
+        "Cooper",
+        "Jefferson",
+        "Mariani",
+        "Peterson",
+        "Wagenius",
+        "Daggett",
+        "Jennings",
+        "Marko",
+        "Pugh",
+        "Warkentin",
+        "Dauner",
+        "Johnson, A.",
+        "McCollum",
+        "Rest",
+        "Weaver",
+        "Davids",
+        "Johnson, R.",
+        "McElroy",
+        "Rhodes",
+        "Wejcman",
+        "Dehler",
+        "Johnson, V.",
+        "McGuire",
+        "Rice",
+        "Wenzel",
+        "Delmont",
+        "Kahn",
+        "Milbert",
+        "Rostberg",
+        "Winter",
+        "Dempsey",
+        "Kalis",
+        "Molnau",
+        "Sarna",
+        "Wolf",
+        "Dorn",
+        "Kelley",
+        "Mulder",
+        "Schumacher",
+        "Worke",
+        "Entenza",
+        "Kinkel",
+        "Murphy",
+        "Seagren",
+        "Workman",
+        "Erhardt",
+        "Knight",
+        "Ness",
+        "Simoneau",
+        "Sp.Anderson,I",
+        "Farrell",
+        "Knoblach",
+        "Olson, E.",
+        "Skoglund",
+        "Finseth",
+        "Koppendrayer",
+        "Olson, M.",
+        "Smith"
+      ],
+      "namedNayList": [],
+      "choices": [
+        {
+          "lrlId": "10123",
+          "name": "Gregory M. Davids",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "printedName": "Davids",
+          "seatAtAction": "house:31B",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_safeguard_proposal_only",
+          "identityBasis": "Historical LRL chamber, district and term reconciled to frozen projected member; surname-only or absence inference prohibited."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Abrams",
+        "Frerichs",
+        "Kraus",
+        "Onnen",
+        "Solberg",
+        "Anderson, B.",
+        "Garcia",
+        "Krinkie",
+        "Opatz",
+        "Stanek",
+        "Bakk",
+        "Girard",
+        "Larsen",
+        "Orenstein",
+        "Sviggum",
+        "Bertram",
+        "Goodno",
+        "Leighton",
+        "Orfield",
+        "Swenson, D.",
+        "Bettermann",
+        "Greenfield",
+        "Leppik",
+        "Osskopp",
+        "Swenson, H.",
+        "Bishop",
+        "Greiling",
+        "Lieder",
+        "Osthoff",
+        "Sykora",
+        "Boudreau",
+        "Haas",
+        "Lindner",
+        "Ostrom",
+        "Tomassoni",
+        "Bradley",
+        "Hackbarth",
+        "Long",
+        "Otremba",
+        "Tompkins",
+        "Broecker",
+        "Harder",
+        "Lourey",
+        "Ozment",
+        "Trimble",
+        "Brown",
+        "Hasskamp",
+        "Luther",
+        "Paulsen",
+        "Tuma",
+        "Carlson",
+        "Holsten",
+        "Lynch",
+        "Pawlenty",
+        "Tunheim",
+        "Carruthers",
+        "Hugoson",
+        "Macklin",
+        "Pellow",
+        "Van Dellen",
+        "Clark",
+        "Huntley",
+        "Mahon",
+        "Pelowski",
+        "Van Engen",
+        "Commers",
+        "Jaros",
+        "Mares",
+        "Perlt",
+        "Vickerman",
+        "Cooper",
+        "Jefferson",
+        "Mariani",
+        "Peterson",
+        "Wagenius",
+        "Daggett",
+        "Jennings",
+        "Marko",
+        "Pugh",
+        "Warkentin",
+        "Dauner",
+        "Johnson, A.",
+        "McCollum",
+        "Rest",
+        "Weaver",
+        "Johnson, R.",
+        "McElroy",
+        "Rhodes",
+        "Wejcman",
+        "Dehler",
+        "Johnson, V.",
+        "McGuire",
+        "Rice",
+        "Wenzel",
+        "Delmont",
+        "Kahn",
+        "Milbert",
+        "Rostberg",
+        "Winter",
+        "Dempsey",
+        "Kalis",
+        "Molnau",
+        "Sarna",
+        "Wolf",
+        "Dorn",
+        "Kelley",
+        "Mulder",
+        "Schumacher",
+        "Worke",
+        "Entenza",
+        "Kinkel",
+        "Murphy",
+        "Seagren",
+        "Workman",
+        "Erhardt",
+        "Knight",
+        "Ness",
+        "Simoneau",
+        "Sp.Anderson,I",
+        "Farrell",
+        "Knoblach",
+        "Olson, E.",
+        "Skoglund",
+        "Finseth",
+        "Koppendrayer",
+        "Olson, M.",
+        "Smith"
+      ],
+      "namedVoteVerified": true,
+      "originalRetentionVerified": false,
+      "productionAdmissionVerified": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "id": "standalone-2006-SF930-senate-passage",
+      "session": "2005-2006",
+      "chamber": "senate",
+      "bill": "SF930",
+      "date": "2006-04-27",
+      "version": "First engrossment, Senate third reading",
+      "exactQuestion": "Final Senate passage of SF930, problem gambling program grant appropriation",
+      "outcome": "Passed 62–2; Hann lottery advertising amendment ruled not germane before vote.",
+      "scope": "Exact problem gambling grant appropriation only; not a vote on the excluded lottery advertising amendment, other gambling policies or current position.",
+      "sources": [
+        {
+          "url": "https://www.mnsenate.gov/journals/2005-2006/20060427097.pdf",
+          "locator": "Printed pp.4996–4997 (PDF pp.8–9), complete roll and outcome; page images reviewed"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/84/2005/0/SF/930/",
+          "locator": "Official action history and aggregate tally"
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/84/2005/0/SF/930/versions/1/",
+          "locator": "First engrossment"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "locator": "Historical Senate district 54"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "locator": "Historical Senate district 60"
+        }
+      ],
+      "sourceReview": "Official journal PDF roll pages visually verified and official status checked; independent electronic roll and original retention/admission not verified.",
+      "topics": [
+        "safeguards"
+      ],
+      "packageTopics": [],
+      "classification": "exact_standalone_safeguard_passage",
+      "evidenceType": "new_publisher_roll",
+      "tally": {
+        "yea": 62,
+        "nay": 2
+      },
+      "namedYeaList": [
+        "Anderson",
+        "Bachmann",
+        "Bakk",
+        "Belanger",
+        "Berglin",
+        "Betzold",
+        "Bonoff",
+        "Chaudhary",
+        "Clark",
+        "Cohen",
+        "Day",
+        "Dibble",
+        "Fischbach",
+        "Foley",
+        "Frederickson",
+        "Hann",
+        "Higgins",
+        "Hottinger",
+        "Johnson, D.E.",
+        "Johnson, D.J.",
+        "Jungbauer",
+        "Kelley",
+        "Kierlin",
+        "Kiscaden",
+        "Koch",
+        "Koering",
+        "Kubly",
+        "Langseth",
+        "Larson",
+        "LeClair",
+        "Limmer",
+        "Lourey",
+        "Marko",
+        "Marty",
+        "McGinn",
+        "Metzen",
+        "Michel",
+        "Murphy",
+        "Neuville",
+        "Nienow",
+        "Ortman",
+        "Pappas",
+        "Pariseau",
+        "Pogemiller",
+        "Ranum",
+        "Reiter",
+        "Rest",
+        "Robling",
+        "Rosen",
+        "Ruud",
+        "Sams",
+        "Saxhaug",
+        "Scheid",
+        "Senjem",
+        "Skoe",
+        "Skoglund",
+        "Sparks",
+        "Stumpf",
+        "Tomassoni",
+        "Vickerman",
+        "Wergin",
+        "Wiger"
+      ],
+      "namedNayList": [
+        "Gerlach",
+        "Solon"
+      ],
+      "choices": [
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10403",
+          "printedName": "Marty",
+          "seatAtAction": "senate:54",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_safeguard_proposal_only",
+          "identityBasis": "Historical LRL chamber, district and term reconciled to frozen projected member; surname-only or absence inference prohibited."
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "cohort": "returning",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10142",
+          "printedName": "Dibble",
+          "seatAtAction": "senate:60",
+          "choice": "yea",
+          "castBy": null,
+          "classification": "supportive_of_exact_safeguard_proposal_only",
+          "identityBasis": "Historical LRL chamber, district and term reconciled to frozen projected member; surname-only or absence inference prohibited."
+        }
+      ],
+      "nonAssignedPrintedNames": [
+        "Anderson",
+        "Bachmann",
+        "Bakk",
+        "Belanger",
+        "Berglin",
+        "Betzold",
+        "Bonoff",
+        "Chaudhary",
+        "Clark",
+        "Cohen",
+        "Day",
+        "Fischbach",
+        "Foley",
+        "Frederickson",
+        "Hann",
+        "Higgins",
+        "Hottinger",
+        "Johnson, D.E.",
+        "Johnson, D.J.",
+        "Jungbauer",
+        "Kelley",
+        "Kierlin",
+        "Kiscaden",
+        "Koch",
+        "Koering",
+        "Kubly",
+        "Langseth",
+        "Larson",
+        "LeClair",
+        "Limmer",
+        "Lourey",
+        "Marko",
+        "McGinn",
+        "Metzen",
+        "Michel",
+        "Murphy",
+        "Neuville",
+        "Nienow",
+        "Ortman",
+        "Pappas",
+        "Pariseau",
+        "Pogemiller",
+        "Ranum",
+        "Reiter",
+        "Rest",
+        "Robling",
+        "Rosen",
+        "Ruud",
+        "Sams",
+        "Saxhaug",
+        "Scheid",
+        "Senjem",
+        "Skoe",
+        "Skoglund",
+        "Sparks",
+        "Stumpf",
+        "Tomassoni",
+        "Vickerman",
+        "Wergin",
+        "Wiger",
+        "Gerlach",
+        "Solon"
+      ],
       "namedVoteVerified": true,
       "originalRetentionVerified": false,
       "productionAdmissionVerified": false,
