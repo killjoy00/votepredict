@@ -11,6 +11,8 @@ import { educationOriginalHref } from '@/legislators/preseason-education-origina
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
 import OlsonDecisionBrowser from '../olson-decision-browser';
+import MinnesotaVoteBrowser from '../minnesota-vote-browser';
+import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay} from '@/legislators/preseason-minnesota-display';
 
 export const dynamic='force-dynamic';
 const money=(v:number|undefined)=>v===undefined?'Not verified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100);
@@ -172,23 +174,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                   <div><span>Reviewed prior votes</span><strong>{history.votes.length}</strong><small>Sampled prior sessions only</small></div>
                   <div><span>Recorded Yes / No</span><strong>{history.votes.filter(v=>v.choice==='yea').length} / {history.votes.filter(v=>v.choice==='nay').length}</strong><small>Not a voting rate or a forecast</small></div>
                 </div>
-                {Array.from(new Set(history.votes.map(v=>v.priorSession))).map(session=>(
-                  <details className={preview.record} key={session}>
-                    <summary><strong>House {session}</strong> · {history.votes.filter(v=>v.priorSession===session).length} named records</summary>
-                    <div className={preview.records}>{history.votes.filter(v=>v.priorSession===session).map(v=>(
-                      <article key={v.key} className={preview.record}>
-                        <h3>{v.billIdentifier} · {v.choice==='yea'?'Yes':'No'}</h3>
-                        <p className={preview.note}>{v.occurredOn} · Prior district {v.priorDistrict} · Printed name {v.sourceName} · Journal page {v.journalPage} · Printed tally {v.yeaCount} Yes / {v.nayCount} No</p>
-                        <p className={preview.note}>Question, action type and outcome not independently verified. Do not infer passage or a policy position from this named choice.</p>
-                        <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Open official historical roll call ↗</a> · <a href={v.identityUrl} target="_blank" rel="noreferrer">LRL prior-service identity ↗</a></p>
-                        <details className={preview.note}><summary>Source verification details</summary>
-                          <p>Earlier observed source checksum: <code>{v.bodySha}</code></p><p>Observed {v.observedAt}</p>
-                          <p>Document checksum: <code>{v.documentSha}</code></p><p>Review checksum: <code>{v.reviewSha}</code></p><p>Collection checksum: <code>{v.manifestSha}</code></p>
-                        </details>
-                      </article>
-                    ))}</div>
-                  </details>
-                ))}
+                <MinnesotaVoteBrowser records={sampledMinnesotaDisplay(history.votes)} evidenceKind="sampled"/>
               </>
             )}
             {history?.held?<p className={preview.note}>{history.held} historical record(s) excluded by source or duplicate checks.</p>:null}
@@ -200,11 +186,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
             {!recovered?<p>Original verification is temporarily unavailable.</p>:<>
               <p>{recovered.choices.length} existing named Minnesota House choices replayed against {recovered.houseDocuments} retained source document(s). These can overlap the sampled historical records above; do not add the counts. Zero reviewed choices does not mean no prior service.</p>
               <p className={preview.note}>Named choice, date and printed tally matched. Exact motion text, substantive topic and outcome require further review; no forecasting use.</p>
-              {recovered.choices.map(v=><details className={preview.record} key={v.key}><summary><strong>{v.bill} · {v.choice==='yea'?'Yes':'No'}</strong> · {v.date}</summary>
-                <p>{v.session} · Minnesota House {v.district} · Historical party {v.party} · Journal page {v.page} · Printed tally {v.yeas} Yes / {v.nays} No</p>
-                <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Official roll call ↗</a> · {v.exactByteMatch?'Original matches earlier checksum':'Publisher response changed; named choice replay matched'}</p>
-                <p className={preview.note}>Original SHA-256: <code>{v.bodySha}</code> · Receipt SHA-256: <code>{v.receiptSha}</code></p>
-              </details>)}
+              <MinnesotaVoteBrowser records={recoveredMinnesotaDisplay(recovered.choices)} evidenceKind="recovered"/>
               {member.lrlId==='15701'?<><h3>Reviewed Michigan House votes</h3>
               <p>Historical district 55 · Republican · 2011–12. These are historical questions, not 2027 positions.</p>
               {recovered.michiganReviewUnavailable?<p>Michigan question review is temporarily unavailable.</p>:<p>{recovered.michiganChoices.length} of {recovered.michiganReviewedCount} reviewed individual floor choices linked to exact retained originals.{recovered.michiganWithheld?' '+recovered.michiganWithheld+' reviewed choice(s) withheld pending source or provenance checks.':''} This is a bounded review, not complete legislative service.</p>}
