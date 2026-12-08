@@ -6,6 +6,8 @@ import { getProductionReadiness } from '@/operations/readiness';
 import { listResolutionQueue } from '@/operations/resolution';
 import { getLeakageSafeProductionScorecard } from '@/operations/safe-scorecard';
 import { OutcomeResolutionQueue } from './operations-desk';
+import { getProspectiveServingResults } from '@/operations/prospective-serving-results';
+import { ProspectiveServingResults } from './prospective-serving-results';
 import { ProductionReadinessPanel } from './production-readiness-panel';
 
 export const dynamic = 'force-dynamic';
@@ -30,14 +32,15 @@ function shortHash(value: string) {
 
 export default async function OperationsPage() {
   const user = await requireOwner();
-  const [health, floorScorecard, queue, introductionResult, readiness] = await Promise.all([
+  const [health, floorScorecard, queue, introductionResult, readiness, prospectiveServingResults] = await Promise.all([
     getOperationalHealth(),
     getLeakageSafeProductionScorecard(user.id),
-    listResolutionQueue(user.id),
+    listResolutionQueue(user.id, true),
     getIntroductionServingScorecard()
       .then((scorecard) => ({ scorecard, error: null as string | null }))
       .catch((error) => ({ scorecard: null, error: error instanceof Error ? error.message : 'Introduction scorecard failed.' })),
     getProductionReadiness(),
+    getProspectiveServingResults(),
   ]);
   const introduction = introductionResult.scorecard;
   const memberModel = getServingMemberModelStatus();
@@ -121,6 +124,7 @@ export default async function OperationsPage() {
           <div className="panel-heading"><div><span className="kicker">Official outcomes</span><h2>Link official votes</h2></div><span>{queue.length} open</span></div>
           <p className="panel-copy">Select the official passage vote to score each forecast.</p>
           <OutcomeResolutionQueue rows={queue} />
+          <ProspectiveServingResults rows={prospectiveServingResults} />
         </section>
 
         <section className="panel">

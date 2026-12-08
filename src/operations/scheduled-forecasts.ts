@@ -44,6 +44,7 @@ export async function runScheduledForecasts(limit = 10, dependencies = { updateF
     try {
       const candidates = await dependencies.listSafeOutcomeCandidates(schedule.forecast_id, schedule.owner_user_id);
       let resolutionId: string | undefined;
+      if (candidates.length > 1) throw new Error('AMBIGUOUS_OUTCOME: multiple official passage candidates require independent reconciliation');
       if (candidates.length === 1) {
         await dependencies.resolveSafeForecastOutcome({ forecastId: schedule.forecast_id, ownerUserId: schedule.owner_user_id, voteEventId: candidates[0].id });
         const resolution = await pool.query<{ id: string }>('SELECT id FROM forecast_resolutions WHERE forecast_id = $1', [schedule.forecast_id]);

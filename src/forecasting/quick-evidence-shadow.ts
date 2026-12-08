@@ -371,6 +371,7 @@ async function loadAvailability(membershipIds: readonly string[], asOf: string):
        WHERE ei.membership_id = ANY($1::uuid[])
          AND ei.created_at <= $2::timestamptz
          AND sd.fetched_at <= $2::timestamptz
+         AND (ei.published_at IS NULL OR ei.published_at <= $2::timestamptz)
          AND ${supersessionAsOfSql('$2')}
     )
     SELECT membership_id::text,
@@ -665,6 +666,7 @@ async function loadPriorVotes(
       LEFT JOIN vote_events ve
         ON ve.id=mv.vote_event_id
        AND ve.occurred_on < $3::timestamptz::date
+       AND EXISTS (SELECT 1 FROM source_documents sd WHERE sd.id=ve.source_document_id AND sd.fetched_at <= $3::timestamptz)
       LEFT JOIN bill_scope bs ON bs.id=ve.bill_id
      GROUP BY tm.id`, [membershipIds, billId, asOf]);
   return new Map(result.rows.map((row) => [row.membership_id, row]));

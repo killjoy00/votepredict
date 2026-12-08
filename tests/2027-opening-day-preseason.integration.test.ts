@@ -445,7 +445,10 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const { executeQuickRuntimeForecast } = await import('../src/forecasting/quick-runtime.js');
     const { retainedTargetTextAsOf } = await import('../src/forecasting/runtime-bill-text.js');
     const { getQuickEvidenceProspectiveScorecard } = await import('../src/operations/quick-evidence-prospective-scorecard.js');
-    const { resolveSafeForecastOutcome } = await import('../src/operations/safe-resolution.js');
+    const { resolveSafeForecastOutcome, listSafeOutcomeCandidates, ownerOperationsForecastOwner } = await import('../src/operations/safe-resolution.js');
+    const { listResolutionQueue } = await import('../src/operations/resolution.js');
+    const { getProspectiveServingResults } = await import('../src/operations/prospective-serving-results.js');
+    const { capturePartyOnlyComparator, scorePartyOnlyComparator } = await import('../src/evaluation/party-only-prospective.js');
     const priorSession = (await db.query<{id: string}>("SELECT id FROM legislative_sessions WHERE slug='2025-2026'")).rows[0].id;
     const chamber = target.originating_chamber_id;
     const firstText = ('Section 1. School districts shall establish a teacher education grant program. ' +
@@ -513,6 +516,23 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     };
     // The real Quick runtime uses retained text and dated historical support,
     // not stubbed probabilities or an external model/API.
+    // All clocks below are explicitly synthetic. Avoid depending on the date CI runs.
+    await db.query("UPDATE forecasts SET created_at='2027-01-20T12:00:00Z' WHERE id=$1",[request.forecastId]);
+    const evidenceMember=(await db.query<{id:string}>('SELECT id FROM memberships WHERE session_id=$1 AND chamber_id=$2 ORDER BY district LIMIT 1',[target.session_id,chamber])).rows[0].id;
+    const addEvidence=async (key:string,fetched:string,published:string,created:string)=>{
+      const source=(await db.query<{id:string}>(`
+        INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256)
+        SELECT jurisdiction_id,$1,$2,'member_primary_article',$3,$4,$5 FROM legislative_sessions WHERE id=$1 RETURNING id`,
+        [target.session_id,chamber,'https://fixture.invalid/evidence/'+key,fetched,createHash('sha256').update(key).digest('hex')])).rows[0].id;
+      await db.query(`INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,published_at,
+        source_quality,relevance,freshness,extraction_method,confidence,metadata,created_at)
+        VALUES($1,$2,$3,'direct_statement','supports',$4,$5,'member_primary','direct','current','synthetic',1,
+          '{"quickEvidenceCandidate":true,"sourceVerified":true}'::jsonb,$6)`,[source,target.id,evidenceMember,key,published,created]);
+    };
+    await addEvidence('valid','2027-01-25T12:00:00Z','2027-01-24T12:00:00Z','2027-01-25T12:00:00Z');
+    await addEvidence('late-publication','2027-01-25T12:00:00Z','2027-02-02T12:00:00Z','2027-01-25T12:00:00Z');
+    await addEvidence('late-fetch','2027-02-02T12:00:00Z','2027-01-24T12:00:00Z','2027-01-25T12:00:00Z');
+    await addEvidence('late-admission','2027-01-25T12:00:00Z','2027-01-24T12:00:00Z','2027-02-02T12:00:00Z');
     const first = await executeQuickRuntimeForecast(request);
     assert.equal(first.revisionNumber,1);
     assert.equal(first.modelVersion,'member-eb-v1.2-decay180');
@@ -535,6 +555,19 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const sealedFirst = await sealedRevision(first.revisionId);
     assert.equal(sealedFirst.revision.bill_version_id,version1.id);
     assert.equal(JSON.parse(sealedFirst.revision.manifest_json).target.textSha256,hash1);
+    const evidenceShadow=(sealed:Awaited<ReturnType<typeof sealedRevision>>)=>sealed.members.find(row=>row.membership_id===evidenceMember).context.find((item:Record<string,unknown>)=>item.kind==='quick_evidence_shadow');
+    assert.equal(evidenceShadow(sealedFirst).features.directSupport,1);
+    assert.equal(evidenceShadow(sealedFirst).features.memberPrimaryItems,1);
+    const comparatorFor=(revisionId:string,sealed:Awaited<ReturnType<typeof sealedRevision>>,capturedAt:string)=>capturePartyOnlyComparator({revisionId,manifestJson:sealed.revision.manifest_json,manifestSha256:sealed.revision.manifest_sha256,membershipIds:sealed.members.map(row=>row.membership_id),capturedAt});
+    const firstComparator=comparatorFor(first.revisionId,sealedFirst,'2027-02-01T12:01:00Z');
+    assert.equal(firstComparator.members.length,134);
+    assert.equal(firstComparator.servesTraffic,false);
+    assert.throws(()=>capturePartyOnlyComparator({revisionId:first.revisionId,manifestJson:sealedFirst.revision.manifest_json,manifestSha256:'bad',membershipIds:sealedFirst.members.map(row=>row.membership_id),capturedAt:'2027-02-01T12:01:00Z'}),/digest mismatch/);
+    assert.equal(await ownerOperationsForecastOwner(request.forecastId,'fixture-owner'),'system:prospective-evidence-v1');
+    assert.equal((await listResolutionQueue('fixture-owner')).length,0);
+    assert.equal((await listResolutionQueue('fixture-owner',true)).find(row=>row.forecastId===request.forecastId)?.candidateVotes,0);
+    assert.deepEqual(await listSafeOutcomeCandidates(request.forecastId,'system:prospective-evidence-v1'),[]);
+    assert.deepEqual(await getProspectiveServingResults(),[]);
     assert.equal((await getQuickEvidenceProspectiveScorecard(db)).cohort.resolvedForecastsInScope,0);
 
     // Ingest a later official engrossment and retain distinct content.
@@ -556,15 +589,63 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const sealedSecond = await sealedRevision(second.revisionId);
     assert.equal(sealedSecond.revision.bill_version_id,version2.id);
     assert.equal(JSON.parse(sealedSecond.revision.manifest_json).target.textSha256,hash2);
+    assert.equal(evidenceShadow(sealedSecond).features.directSupport,4);
+    assert.equal(evidenceShadow(sealedSecond).features.memberPrimaryItems,4);
+    const comparator=comparatorFor(second.revisionId,sealedSecond,'2027-02-03T12:01:00Z');
+    assert.equal(comparator.members.length,134);
+    assert.deepEqual(comparatorFor(first.revisionId,sealedFirst,'2027-02-01T12:01:00Z'),firstComparator);
     assert.deepEqual(await sealedRevision(first.revisionId),sealedFirst,
       'a later official version and revision must not rewrite the first revision, inputs or evidence');
 
     // Make a synthetic recorded final roll call only after the valid revisions.
+    const owner='system:prospective-evidence-v1';
+    const resolve=(voteEventId:string)=>resolveSafeForecastOutcome({forecastId:request.forecastId,ownerUserId:owner,voteEventId});
+    await assert.rejects(resolve(historicalVote),/official matching passage/);
     const outcome = await makeVote(target.session_id,target.id,'synthetic-2027-passage','2027-02-05',78);
-    await resolveSafeForecastOutcome({forecastId:request.forecastId,ownerUserId:'system:prospective-evidence-v1',voteEventId:outcome});
+    await assert.rejects(makeVote(target.session_id,target.id,'synthetic-2027-passage','2027-02-05',78),/duplicate key/);
+    const ambiguous=await makeVote(target.session_id,target.id,'synthetic-2027-ambiguous','2027-02-05',78);
+    assert.equal((await listSafeOutcomeCandidates(request.forecastId,owner)).length,2);
+    assert.equal((await listResolutionQueue('fixture-owner',true)).find(row=>row.forecastId===request.forecastId)?.candidateVotes,2);
+    await assert.rejects(resolve(outcome),/Multiple official passage candidates/);
+    assert.equal((await db.query('SELECT id FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows.length,0);
+    // Only the disposable fixture removes its artificial ambiguity; real
+    // canonical correction requires the independent review/admission owner.
+    await db.query('DELETE FROM vote_events WHERE id=$1',[ambiguous]);
+    assert.deepEqual((await listSafeOutcomeCandidates(request.forecastId,owner)).map(row=>row.id),[outcome]);
+    await Promise.all([resolve(outcome),resolve(outcome)]);
+    const readResolution=async()=>(await db.query('SELECT * FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows;
+    const resolvedOnce=await readResolution();
+    assert.equal(resolvedOnce.length,1);
+    await resolve(outcome);
+    assert.deepEqual(await readResolution(),resolvedOnce);
+    await assert.rejects(resolve(historicalVote),/already linked/);
+    assert.deepEqual(await readResolution(),resolvedOnce);
+    assert.equal((await listResolutionQueue('fixture-owner',true)).some(row=>row.forecastId===request.forecastId),false);
+    const servingResults=await getProspectiveServingResults();
+    assert.equal(servingResults.length,1);
+    assert.equal(servingResults[0].revisionId,second.revisionId);
+    assert.equal(servingResults[0].memberResolved,134);
+    const {createElement}=await import('react');
+    const {renderToStaticMarkup}=await import('react-dom/server');
+    const {ProspectiveServingResults}=await import('../src/app/dashboard/operations/prospective-serving-results.js');
+    const markup=renderToStaticMarkup(createElement(ProspectiveServingResults,{rows:servingResults}));
+    assert.match(markup,/134 scored/);
+    assert.match(markup,/r2 · Quick/);
+    assert.match(markup,/sealed primary experimental comparison/);
+    const pairRows=(await db.query<{membership_id:string;choice:'yea'|'nay'}>(`SELECT membership_id::text,choice FROM member_votes WHERE vote_event_id=$1 AND choice IN ('yea','nay') ORDER BY membership_id`,[outcome])).rows;
+    const pairs=pairRows.map(row=>({membershipId:row.membership_id,outcome:row.choice==='yea'?1 as const:0 as const}));
+    const comparatorScore=scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:'2027-02-05',actualPassed:true,actualYes:78,pairs});
+    assert.equal(comparatorScore.memberOutcomes,134);
+    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:first.revisionId,occurredOn:'2027-02-05',actualPassed:true,actualYes:78,pairs}),/lineage mismatch/);
+    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:'2027-02-03',actualPassed:true,actualYes:78,pairs}),/strictly before/);
+    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:'2027-02-05',actualPassed:true,actualYes:78,pairs:[...pairs,pairs[0]]}),/Invalid paired/);
     const scorecard = await getQuickEvidenceProspectiveScorecard(db);
     assert.equal(scorecard.cohort.selectedStrictlyPreVoteCases,1);
     assert.equal(scorecard.minimums.memberOutcomes.observed,134);
+    assert.equal(scorecard.minimums.membersWithAppliedDirectionalEvidence.observed,1);
+    const repeatedScorecard=await getQuickEvidenceProspectiveScorecard(db);
+    assert.deepEqual(repeatedScorecard.cohort,scorecard.cohort);
+    assert.deepEqual(repeatedScorecard.minimums,scorecard.minimums);
     assert.equal(scorecard.primaryScoringAllowed,false);
     assert.equal(scorecard.metrics,null);
     assert.equal((await db.query<{enabled:boolean}>('SELECT enabled FROM forecast_schedules WHERE forecast_id=$1',[request.forecastId])).rows[0].enabled,false);
