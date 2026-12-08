@@ -1,0 +1,403 @@
+{
+  "schemaVersion": "2027-mn-event-specific-page-boundary-replay-v1",
+  "ownerIssue": 1697,
+  "sourceHead": "06397231e2c27553cff27f45315f02c03aa50da4",
+  "workflowRunId": "48076929711",
+  "jobId": "147514282888",
+  "scope": "Four exact event-specific printed-page exceptions, no general page tolerance or key changes. All six exact source fingerprints matched. Retention and admission remain separate.",
+  "summary": {
+    "targets": 4,
+    "requests": 6,
+    "bytes": 1927581,
+    "matched": 4,
+    "held": 0,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0,
+    "servingEligible": false,
+    "regressionTestsPassed": 2,
+    "newStrongCandidates": 4
+  },
+  "priorPinManifest": {
+    "path": "docs/evaluation/source-proof/2027-minnesota-baseline-exception-semantic-supplement-20261207.json",
+    "blobSha": "4eeabf8dd131c2a2d7343ffbd2d9065a671e15b8"
+  },
+  "rows": [
+    {
+      "lrlId": "15496",
+      "eventKey": "249:HF2542:2019-05-06:5610:11",
+      "bill": "HF2542",
+      "detailDate": "2019-05-06",
+      "detailPage": "5610",
+      "choice": "nay",
+      "yeas": 85,
+      "nays": 48,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2542",
+      "detailBodySha256": "7081ed0d69e6bdef2e613a4118aff0b9549fe3ea33bf4951c65cbac51d3aeaff",
+      "detailBodyBytes": 146246,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm",
+      "journalBodySha256": "b9f4cd0a5b4b04ebcb8f649145aab5674ab2dd92cad72174a6ae56f5e66a981e",
+      "journalBodyBytes": 740693,
+      "legislativeDate": "2019-05-06",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 11,
+        "description": "H.F. NO. 2542 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "e1256f589ed4761496c4294378af5c188ad4d6ca841044cfa02a1c54c1246c1d",
+        "namedListSha256": "d05056d8242cb641bd9d950e34239917c9c629af33b502d6d821c6a16a623482"
+      },
+      "status": "EXACT_EVENT_SPECIFIC_PAGE_BOUNDARY",
+      "legacyDetailPage": "5610",
+      "actualJournalPage": 5611,
+      "match": {
+        "rollId": "0:1975",
+        "firstPrintedPage": 5611,
+        "lastPrintedPage": 5611,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "yeas": 85,
+        "nays": 48,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": "yea"
+        },
+        "bill": "HF2542",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 5610,
+          "text": "H. F. No. 2542, A bill for an act relating to housing; modifying the Minnesota Bond Allocation Act relating to housing bonds; modifying manufactured home park lot rentals and sales; modifying Housing Finance Agency tax credit allocations; allowing for expungement of certain eviction cases; mandating certain terms in residential lease agreements; classifying certain eviction data; expanding housing improvement areas; amending Minnesota Statutes 2018, sections 326B.815, subdivision 1; 327.31, by adding a subdivision; 327B.041; 327C.01, by adding a subdivision; 327C.095, subdivisions 1, 2, 3, 4, 6, 7, 9, 11, 12, 13, by adding a subdivision; 428A.11, subdivisions 4, 6; 462A.05, by adding a subdivision; 462A.2035, subdivisions 1a, 1b; 462A.222, subdivision 3; 474A.02, by adding subdivisions; 474A.03, subdivision 1; 474A.04, subdivision 1a; 474A.061, subdivisions 1, 2a, 2b, 2c, 4, by adding subdivisions; 474A.062; 474A.091, subdivisions 1, 2, 3, 5, by adding a subdivision; 474A.131, subdivis",
+          "textSha256": "fe281e45908282a9cff196f9514c1026f12dcad563f6654eab45bec84c544099"
+        },
+        "contextTail": [
+          {
+            "page": 5610,
+            "text": "The Speaker called Halverson to the Chair."
+          },
+          {
+            "page": 5610,
+            "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "8c1bee6c5accf10cfa835889fd969e8b92945caa2d69b80ce889b968333cced9",
+        "canonicalRosterSha256": "e1256f589ed4761496c4294378af5c188ad4d6ca841044cfa02a1c54c1246c1d",
+        "journalContextSha256": "877f95a7cc372841b4468a165b28fc3234a78d6303c3de3b1a1e4f73d732969e"
+      },
+      "fullRosterAnywhere": 1,
+      "competitorKeys": []
+    },
+    {
+      "lrlId": "15524",
+      "eventKey": "249:HF2542:2019-05-06:5610:11",
+      "bill": "HF2542",
+      "detailDate": "2019-05-06",
+      "detailPage": "5610",
+      "choice": "yea",
+      "yeas": 85,
+      "nays": 48,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2542",
+      "detailBodySha256": "7081ed0d69e6bdef2e613a4118aff0b9549fe3ea33bf4951c65cbac51d3aeaff",
+      "detailBodyBytes": 146246,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm",
+      "journalBodySha256": "b9f4cd0a5b4b04ebcb8f649145aab5674ab2dd92cad72174a6ae56f5e66a981e",
+      "journalBodyBytes": 740693,
+      "legislativeDate": "2019-05-06",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 11,
+        "description": "H.F. NO. 2542 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "e1256f589ed4761496c4294378af5c188ad4d6ca841044cfa02a1c54c1246c1d",
+        "namedListSha256": "d05056d8242cb641bd9d950e34239917c9c629af33b502d6d821c6a16a623482"
+      },
+      "status": "EXACT_EVENT_SPECIFIC_PAGE_BOUNDARY",
+      "legacyDetailPage": "5610",
+      "actualJournalPage": 5611,
+      "match": {
+        "rollId": "0:1975",
+        "firstPrintedPage": 5611,
+        "lastPrintedPage": 5611,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "yeas": 85,
+        "nays": 48,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": "yea"
+        },
+        "bill": "HF2542",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 5610,
+          "text": "H. F. No. 2542, A bill for an act relating to housing; modifying the Minnesota Bond Allocation Act relating to housing bonds; modifying manufactured home park lot rentals and sales; modifying Housing Finance Agency tax credit allocations; allowing for expungement of certain eviction cases; mandating certain terms in residential lease agreements; classifying certain eviction data; expanding housing improvement areas; amending Minnesota Statutes 2018, sections 326B.815, subdivision 1; 327.31, by adding a subdivision; 327B.041; 327C.01, by adding a subdivision; 327C.095, subdivisions 1, 2, 3, 4, 6, 7, 9, 11, 12, 13, by adding a subdivision; 428A.11, subdivisions 4, 6; 462A.05, by adding a subdivision; 462A.2035, subdivisions 1a, 1b; 462A.222, subdivision 3; 474A.02, by adding subdivisions; 474A.03, subdivision 1; 474A.04, subdivision 1a; 474A.061, subdivisions 1, 2a, 2b, 2c, 4, by adding subdivisions; 474A.062; 474A.091, subdivisions 1, 2, 3, 5, by adding a subdivision; 474A.131, subdivis",
+          "textSha256": "fe281e45908282a9cff196f9514c1026f12dcad563f6654eab45bec84c544099"
+        },
+        "contextTail": [
+          {
+            "page": 5610,
+            "text": "The Speaker called Halverson to the Chair."
+          },
+          {
+            "page": 5610,
+            "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "8c1bee6c5accf10cfa835889fd969e8b92945caa2d69b80ce889b968333cced9",
+        "canonicalRosterSha256": "e1256f589ed4761496c4294378af5c188ad4d6ca841044cfa02a1c54c1246c1d",
+        "journalContextSha256": "877f95a7cc372841b4468a165b28fc3234a78d6303c3de3b1a1e4f73d732969e"
+      },
+      "fullRosterAnywhere": 1,
+      "competitorKeys": []
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "257:HF2725:2022-05-22:13343:2",
+      "bill": "HF2725",
+      "detailDate": "2022-05-22",
+      "detailPage": "13343",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 60,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2725",
+      "detailBodySha256": "39625a6d57b31966ecbdea91a7fcbfb614d94e85e4ec2b0dc69276cf3a77fcd5",
+      "detailBodyBytes": 93368,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0522115.htm",
+      "journalBodySha256": "40d580b848905b03c99edb0c020389632dca8df2ab7c63e063750c2761847b78",
+      "journalBodyBytes": 350081,
+      "legislativeDate": "2022-05-22",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 2725 MESSAGES FROM THE SENATE Repassage, as amended by the Senate",
+        "amendment": "",
+        "canonicalRosterSha256": "5d8d66ab2b3e6cd038200a3b410881770c18dea6185a401ced1d13cf8e4c2940",
+        "namedListSha256": "ec7d9983d14cd3289095db2305f87deb96622334ca301ffeacf1b5ae8434bb6c"
+      },
+      "status": "EXACT_EVENT_SPECIFIC_PAGE_BOUNDARY",
+      "legacyDetailPage": "13343",
+      "actualJournalPage": 13344,
+      "match": {
+        "rollId": "0:805",
+        "firstPrintedPage": 13344,
+        "lastPrintedPage": 13344,
+        "question": "The question was taken on the repassage of the bill and the roll was called.",
+        "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+        "yeas": 68,
+        "nays": 60,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "HF2725",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 13343,
+          "text": "H. F. No. 2725, A bill for an act relating to state government; establishing a statutory procedure to assess the competency of a defendant to stand trial; providing for contested hearings; establishing continuing supervision for certain defendants found incompetent to stand trial; establishing requirements to restore certain defendants to competency; providing for administration of medication; establishing forensic navigators; requiring forensic navigators to provide services to certain defendants; establishing dismissal plans for certain defendants found incompetent to stand trial; providing for jail-based competency restoration programs; establishing the State Competency Restoration Board and certification advisory committee; creating and modifying certain mental health provisions; creating temporary medical permits; requiring a report; appropriating money; amending Minnesota Statutes 2020, sections 144.55, subdivisions 4, 6; 144.551, by adding a subdivision; 147.01, subdivision 7; 1",
+          "textSha256": "7da8a033991e8cdcd055ea71336a1f00d7fb1e67d4a0b337784558ddcb5dc57d"
+        },
+        "contextTail": [
+          {
+            "page": 13342,
+            "text": "RECONVENED"
+          },
+          {
+            "page": 13342,
+            "text": "The House reconvened and was called to order by the Speaker."
+          },
+          {
+            "page": 13343,
+            "text": "MESSAGES FROM THE SENATE, Continued"
+          },
+          {
+            "page": 13343,
+            "text": "The following messages were received from the Senate:"
+          },
+          {
+            "page": 13343,
+            "text": "Madam Speaker:"
+          },
+          {
+            "page": 13343,
+            "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+          },
+          {
+            "page": 13343,
+            "text": "H. F. No. 2725, A bill for an act relating to judiciary; establishing a statutory procedure to assess the competency of a defendant to stand trial; providing for contested hearings; establishing continuing supervision for certain defendants found incompetent to stand trial; establishing requirements to restore certain defendants to competency; providing for administration of medication; establishing forensic navigators; requiring forensic navigators to provide services to certain defendants; establishing dismissal plans for certain defendants found incompetent to stand trial; providing for jail-based competency restoration programs; establishing the State Competency Restoration Board and certification advisory committee; requiring a report; appropriating money; amending Minnesota Statutes 2020, sections 253B.07, subdivision 2a; 480.182; proposing coding for new law in Minnesota Statutes, chapter 611."
+          },
+          {
+            "page": 13343,
+            "text": "Cal R. Ludeman, Secretary of the Senate"
+          },
+          {
+            "page": 13343,
+            "text": "CONCURRENCE AND REPASSAGE"
+          },
+          {
+            "page": 13343,
+            "text": "Edelson moved that the House concur in the Senate amendments to H. F. No. 2725 and that the bill be repassed as amended by the Senate. The motion prevailed."
+          },
+          {
+            "page": 13343,
+            "text": "The bill was read for the third time, as amended by the Senate, and placed upon its repassage."
+          }
+        ],
+        "namedListSha256": "eff1ec9568123878be42639318e1278d961469d59ee35510b173378559dad0a5",
+        "canonicalRosterSha256": "5d8d66ab2b3e6cd038200a3b410881770c18dea6185a401ced1d13cf8e4c2940",
+        "journalContextSha256": "1287caa711ec46d7ed518e5529cfe7247e66d043bad70696abecc83530eb88de"
+      },
+      "fullRosterAnywhere": 1,
+      "competitorKeys": []
+    },
+    {
+      "lrlId": "15496",
+      "eventKey": "257:SF3008:2022-05-11:13082:1",
+      "bill": "SF3008",
+      "detailDate": "2022-05-11",
+      "detailPage": "13082",
+      "choice": "nay",
+      "yeas": 85,
+      "nays": 48,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3008",
+      "detailBodySha256": "73249afc3c1aea39f919c272d960c79af454faffe8d9a9b5f479203eff289f15",
+      "detailBodyBytes": 93461,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0511107.htm",
+      "journalBodySha256": "7abcaf96027765fde252effbae47ad781e61a0e7bdc5bb28e186ac579b1146ea",
+      "journalBodyBytes": 503732,
+      "legislativeDate": "2022-05-11",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 3008 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "e4cb10b7671c4c6bbfab7c5363006d9d5a155d48b981871146eb4a3314120508",
+        "namedListSha256": "f24c62fc2d91f792bb53475d7f75ec7000c77fe0d9bb7a18ea46aef4c07d4587"
+      },
+      "status": "EXACT_EVENT_SPECIFIC_PAGE_BOUNDARY",
+      "legacyDetailPage": "13082",
+      "actualJournalPage": 13083,
+      "match": {
+        "rollId": "0:923",
+        "firstPrintedPage": 13083,
+        "lastPrintedPage": 13083,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "yeas": 85,
+        "nays": 48,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "SF3008",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 13083,
+          "text": "S. F. No. 3008, A bill for an act relating to liquor; prohibiting exclusive contracts for distillers; amending Minnesota Statutes 2020, section 340A.307, subdivisions 1, 2, 4.",
+          "textSha256": "5ffad24af4baf8e9f39dd33a3a38d1d5b154a1c68a55506a431b230d1e4a8d90"
+        },
+        "contextTail": [
+          {
+            "page": 13082,
+            "text": "\"Sec. 7. OFF-SALE LICENSE; CITY OF MADELIA."
+          },
+          {
+            "page": 13082,
+            "text": "Notwithstanding any law, ordinance, or charter provision to the contrary, the city of Madelia may issue an off‐sale license to the holder of an on-sale wine license, for off-sale of wine sold at on-sale by the establishment. All other provisions of Minnesota Statutes, chapter 340A, not inconsistent with this section, apply to the license authorized under this section."
+          },
+          {
+            "page": 13082,
+            "text": "EFFECTIVE DATE. This section is effective upon approval by the Madelia City Council and compliance with Minnesota Statutes, section 645.021.\""
+          },
+          {
+            "page": 13083,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 13083,
+            "text": "The motion did not prevail and the amendment was not adopted."
+          },
+          {
+            "page": 13083,
+            "text": "Neu Brindley moved to amend S. F. No. 3008, the first engrossment, as amended, as follows:"
+          },
+          {
+            "page": 13083,
+            "text": "Page 12, delete section 17"
+          },
+          {
+            "page": 13083,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 13083,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 13083,
+            "text": "The motion did not prevail and the amendment was not adopted."
+          },
+          {
+            "page": 13083,
+            "text": "S. F. No. 3008, A bill for an act relating to liquor; prohibiting exclusive contracts for distillers; amending Minnesota Statutes 2020, section 340A.307, subdivisions 1, 2, 4."
+          },
+          {
+            "page": 13083,
+            "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "c0e611f8e0c762af28199e36830b675516b686d0b6edb22661ac102ae1124d96",
+        "canonicalRosterSha256": "e4cb10b7671c4c6bbfab7c5363006d9d5a155d48b981871146eb4a3314120508",
+        "journalContextSha256": "a8327f26a8c3f83d51f1295bbe28954bbac842c815996b6d0353a2239b61762a"
+      },
+      "fullRosterAnywhere": 1,
+      "competitorKeys": []
+    }
+  ],
+  "checks": [
+    {
+      "key": "15496:249:HF2542:2019-05-06:5610:11",
+      "retained": true,
+      "oldTier": "HOLD",
+      "detailPage": "5610",
+      "actualJournalPage": 5611
+    },
+    {
+      "key": "15524:249:HF2542:2019-05-06:5610:11",
+      "retained": true,
+      "oldTier": "HOLD",
+      "detailPage": "5610",
+      "actualJournalPage": 5611
+    },
+    {
+      "key": "15496:257:HF2725:2022-05-22:13343:2",
+      "retained": false,
+      "oldTier": "HOLD",
+      "detailPage": "13343",
+      "actualJournalPage": 13344
+    },
+    {
+      "key": "15496:257:SF3008:2022-05-11:13082:1",
+      "retained": false,
+      "oldTier": "HOLD",
+      "detailPage": "13082",
+      "actualJournalPage": 13083
+    }
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
