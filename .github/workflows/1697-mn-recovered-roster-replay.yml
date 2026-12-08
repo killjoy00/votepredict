@@ -8,14 +8,14 @@ permissions:
   contents: read
 jobs:
   replay:
-    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1697-mn-source-verification-checkpoint' && github.event.pull_request.number == 1734 && github.run_attempt == 1 && github.event.before == 'e4efe50d158b4ca5c55ef8f32f62f32c397f8951'
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1697-mn-source-verification-checkpoint' && github.event.pull_request.number == 1734 && github.run_attempt == 1 && github.event.before == '194a444ffc3edcd9e56d04b90fc65d84a2b09d4d'
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
         with:
@@ -24,6 +24,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: command -v pdfinfo && command -v pdftotext
+      - name: Install public PDF text tools on disposable runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          command -v pdfinfo && command -v pdftotext
       - run: node --test tests/2027-minnesota-recovered-roster-replay.test.mjs tests/2027-minnesota-broad-roster-replay.test.mjs tests/2027-minnesota-journal-ambiguity.test.mjs tests/2027-minnesota-journal-recovery.test.mjs tests/2027-minnesota-journal-corroboration.test.mjs
       - run: node scripts/probe-2027-minnesota-recovered-roster-replay.mjs ${{ matrix.shard }}
