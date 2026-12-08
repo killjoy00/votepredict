@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {Pool} from 'pg';
-import {validateExecutionQueue,QUEUE_PATH} from '../src/evidence/2027-gambling-finance-execution-plan.js';
+import {validateExecutionQueue,QUEUE_PATH,assertGamblingFinanceReadOnlyApproval} from '../src/evidence/2027-gambling-finance-execution-plan.js';
 import {reviewFinanceContributionBlocks} from '../src/evidence/2027-gambling-finance-transaction-candidates.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {ARCHIVE_PROJECT,assertArchiveConnection} from '../src/operations/2027-preseason-existing-neon-archive.js';
@@ -17,13 +17,8 @@ async function main(){
   console.log(JSON.stringify({...plan.summary,historicalShardSizes:plan.historical.map(s=>({originals:s.length,pages:s.reduce((n,g)=>n+g.pages.length,0)}))}));return;
  }
  if(process.argv.length!==4||process.argv[2]!=='--replay'||!/^[1-3]$/.test(process.argv[3])||
- process.env.VERCEL||process.env.GITHUB_REPOSITORY!=='killjoy00/votepredict'||process.env.GITHUB_REF!=='refs/heads/main'||
- process.env.GITHUB_EVENT_NAME!=='push'||process.env.GITHUB_RUN_ATTEMPT!=='1'||
- process.env.GITHUB_WORKFLOW_REF!=='killjoy00/votepredict/.github/workflows/2027-gambling-finance-readonly.yml@refs/heads/main'||
- process.env.VOTEPREDICT_GAMBLING_FINANCE_READONLY!=='1'||process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT||!process.env.NEON_API_KEY)throw Error('FINANCE_REPLAY_APPROVAL');
- const event=JSON.parse(read(process.env.GITHUB_EVENT_PATH??''));
- if(event.after!==process.env.GITHUB_SHA||event.head_commit?.id!==process.env.GITHUB_SHA||event.forced||event.deleted||
- !String(event.head_commit?.message??'').split('\n').includes('VOTEPREDICT_GAMBLING_FINANCE_READONLY_V1'))throw Error('FINANCE_REPLAY_MARKER');
+ process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT||!process.env.NEON_API_KEY)throw Error('FINANCE_REPLAY_APPROVAL');
+ assertGamblingFinanceReadOnlyApproval(process.env,JSON.parse(read(process.env.GITHUB_EVENT_PATH??'')));
  const groups=plan.historical[Number(process.argv[3])-1];
  const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY,projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
  assertArchiveConnection(neon);

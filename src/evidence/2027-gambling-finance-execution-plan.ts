@@ -59,3 +59,17 @@ export function validateExecutionQueue(raw:string,rosterRaw:string,auditRaw:stri
  const historical=Array.from({length:3},(_,i)=>groups.slice(i*20,(i+1)*20));
  return {current,historical,summary:{currentReports:201,currentShards:11,historicalOriginals:59,historicalPages:69,historicalTargets:90,strict,geometry,readOnly:true,verifiedTransactions:0,visualCertifications:0}};
 }
+
+// Shared fail-closed approval check for BOTH retained-original read-only tools.
+// This checks the existing workflow identity and marker; it grants no archive
+// slot or approval. The operator must reserve the existing serialized lane.
+export function assertGamblingFinanceReadOnlyApproval(env:Record<string,string|undefined>,event:unknown){
+ const e=event as {after?:unknown;head_commit?:{id?:unknown;message?:unknown};forced?:unknown;deleted?:unknown}|null;
+ if(env.VERCEL||env.GITHUB_REPOSITORY!=='killjoy00/votepredict'||env.GITHUB_REF!=='refs/heads/main'||
+ env.GITHUB_EVENT_NAME!=='push'||env.GITHUB_RUN_ATTEMPT!=='1'||
+ env.GITHUB_WORKFLOW_REF!=='killjoy00/votepredict/.github/workflows/2027-gambling-finance-readonly.yml@refs/heads/main'||
+ env.VOTEPREDICT_GAMBLING_FINANCE_READONLY!=='1'||!/^[a-f0-9]{40}$/.test(env.GITHUB_SHA??'')||
+ !e||e.after!==env.GITHUB_SHA||e.head_commit?.id!==env.GITHUB_SHA||e.forced||e.deleted||
+ typeof e.head_commit?.message!=='string'||e.head_commit.message.split(/\r?\n/).filter(l=>l==='VOTEPREDICT_GAMBLING_FINANCE_READONLY_V1').length!==1)
+  throw Error('FINANCE_READONLY_APPROVAL');
+}

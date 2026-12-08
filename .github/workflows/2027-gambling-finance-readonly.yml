@@ -51,10 +51,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Confirm exact reviewed activation line before secrets
+      - name: Confirm exact reviewed activation line and current main before secrets
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git log -1 --format=%B | grep -Fxq VOTEPREDICT_GAMBLING_FINANCE_READONLY_V1
+          test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -64,6 +67,7 @@ jobs:
       - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
       - name: Run exact retained-original read-only shards serially
         env:
+          GH_TOKEN: ${{ github.token }}
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
           VOTEPREDICT_NEON_PROJECT_ID: ${{ vars.VOTEPREDICT_NEON_PROJECT_ID }}
           VOTEPREDICT_GAMBLING_FINANCE_READONLY: '1'
@@ -72,9 +76,11 @@ jobs:
           umask 077
           mkdir finance-readonly-output
           for n in $(seq 1 11); do
+            test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
             node --import tsx scripts/run-2027-gambling-finance-readonly.ts --scan "$n" > "finance-readonly-output/current-$n.json"
           done
           for n in $(seq 1 3); do
+            test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
             node --import tsx scripts/run-2027-gambling-finance-historical-replay.ts --replay "$n" > "finance-readonly-output/historical-$n.json"
           done
       - name: Upload scoped candidate metadata only (never PDF bytes or raw text)
