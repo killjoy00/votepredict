@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {Pool} from 'pg';
 import {BILL_DETAILS_SQL,STAGES_SQL,ROLLS_SQL,EVIDENCE_SQL,AUTHORS_SQL,VERSIONS_SQL,FORECASTS_SQL,MEMBER_VOTES_SQL,ROLES_SQL,FINANCE_SQL,EXACT_FINANCE_SQL,SHARED_GAMBLING_SQL} from '../src/gambling/workspace.js';
 import {GAMBLING_NAMED_CHOICE_HOLDS_JSON,benchmarkQuestionEligible} from '../src/gambling/evidence-display.js';
-import {BENCHMARK_VOTES_SQL} from '../src/gambling/intelligence.js';
+import {BENCHMARK_VOTES_SQL,MEMBER_PROFILE_VOTES_SQL} from '../src/gambling/intelligence.js';
 const url=process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL;
 test('all research SQL runs against migrated disposable PostgreSQL and preserves source and membership identity',{skip:!url},async()=>{
  if(!['localhost','127.0.0.1'].includes(new URL(url!).hostname))throw Error('Requires disposable local PostgreSQL');
@@ -47,7 +47,12 @@ test('all research SQL runs against migrated disposable PostgreSQL and preserves
   await c.query("UPDATE vote_events SET occurred_on='2024-05-19' WHERE id=$1",[vote]);
   const held=(await c.query(MEMBER_VOTES_SQL,[[bill],GAMBLING_NAMED_CHOICE_HOLDS_JSON])).rows;
   assert.equal(held.length,2);for(const h of held)assert.deepEqual([h.votes,h.yeas,h.nays,h.conflicts,h.held],[1,0,0,0,1]);
-  const memberIds=(await c.query<{legislator_id:string}>('SELECT legislator_id FROM memberships WHERE id=ANY($1::uuid[])',[[a,b,wrong]])).rows.map(r=>r.legislator_id);
+  const memberships=(await c.query<{id:string;legislator_id:string}>('SELECT id,legislator_id FROM memberships WHERE id=ANY($1::uuid[])',[[a,b,wrong]])).rows;
+  const memberIds=memberships.map(r=>r.legislator_id);
+  const profile=async(m:string)=>(await c.query(MEMBER_PROFILE_VOTES_SQL,[memberships.find(r=>r.id===m)!.legislator_id,[bill]])).rows;
+  assert.equal((await profile(a)).length,1);assert.equal((await profile(a))[0].choice,'yea');
+  assert.equal((await profile(b)).length,1);assert.equal((await profile(b))[0].choice,null);
+  assert.equal((await profile(wrong)).length,0);
   const benchmarkRows=async()=>(await c.query(BENCHMARK_VOTES_SQL)).rows.filter(r=>memberIds.includes(r.legislator_id));
   assert.equal((await benchmarkRows()).length,0,'procedural roll cannot enter a directional benchmark');
   await c.query('UPDATE vote_events SET is_passage=true WHERE id=$1',[vote]);

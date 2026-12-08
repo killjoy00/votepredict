@@ -68,7 +68,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
         <article><span>Stored direct-bill votes</span><strong>{directVotes.length}</strong><small>Dedicated gambling legislation; includes questions under review</small></article>
         <article><span>Stored votes on broader bills</span><strong>{embeddedVotes.length}</strong><small>Not support for every provision</small></article>
         <article><span>Public records</span><strong>{profile.publicRecord.length}</strong><small>Votes, sponsorships and sourced statements</small></article>
-        <article><span>Gaming finance matches</span><strong>{profile.gamingFinance.length}</strong><small>Keyword matches in disclosures</small></article>
+        <article><span>Gaming finance matches</span><strong>{profile.gamingFinance.length}</strong><small>Up to 12 disclosure-summary keyword leads; not verified transactions</small></article>
       </section>
 
       <div className={styles.grid}>
@@ -97,14 +97,14 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
 
           <section className={styles.panel}>
             <header className={styles.panelHeader}><div><span className={styles.kicker}>Recorded votes</span><h2>Gambling roll-call history</h2></div><span>Dedicated gambling bills shown first</span></header>
-            <p className={styles.note}>Stored roll calls include procedural questions and votes on broader bills. A recorded choice is not necessarily a vote on a gambling provision or on final passage.</p>
+            <p className={styles.note}>Each stored roll is counted once. Held, conflicting or other choices do not establish a Yes/No position. Procedural questions and votes on broader bills are not necessarily votes on a gambling provision or final passage.</p>
             {profile.votes.length > 0 ? (
               <div className={styles.voteList}>
                 {profile.votes.map((vote) => {
                   const review=reviewedGamblingQuestion(vote.identifier,vote.sessionSlug,vote.occurredOn,vote.yeaCount,vote.nayCount,vote.sourceUrl);
                   const held=review?.held??false;
                   return <article className={styles.voteRow} key={vote.voteEventId}>
-                    <span className={`${styles.choice} ${!held&&vote.choice === 'nay' ? styles.choiceNo : ''}`}>{held?'HELD':vote.choice === 'yea' ? 'YES' : 'NO'}</span>
+                    <span className={`${styles.choice} ${!held&&vote.choice === 'nay' ? styles.choiceNo : ''}`}>{held?'HELD':vote.choice === 'yea' ? 'YES' : vote.choice==='nay'?'NO':vote.choice===null?'CONFLICT':'OTHER'}</span>
                     <div className={styles.voteIdentity}>
                       <div className={styles.tags}><span>{vote.scope}</span><span>{gamblingTopicLabel(vote.topic)}</span><span>{date(vote.occurredOn)}</span><span>{review?.label??gamblingQuestionLabel(vote.voteKind,vote.isPassage)}</span></div>
                       <strong>{vote.identifier} · {vote.title}</strong>
@@ -119,7 +119,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
           </section>
 
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Views & actions</span><h2>Public records</h2></div><span>Separate statements, sponsorships and latest recorded question per bill</span></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Views & actions</span><h2>Public records</h2></div><span>Separate statements, sponsorships and latest displayable named question per bill</span></header>
             {profile.publicRecord.length > 0 ? (
               <div className={styles.recordList}>
                 {profile.publicRecord.map((record, index) => (
@@ -127,7 +127,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                     <div className={styles.tags}><span>{record.kind}</span><span>{gamblingTopicLabel(record.topic)}</span>{record.occurredOn ? <span>{date(record.occurredOn)}</span> : null}</div>
                     <strong>{record.label}</strong>
                     <p>{record.detail}</p>
-                    <a href={record.sourceUrl} target="_blank" rel="noreferrer">Open source ↗</a>
+                    {record.sourceUrl?<a href={record.sourceUrl} target="_blank" rel="noreferrer">Open source ↗</a>:<small>No source link recorded.</small>}
                   </article>
                 ))}
               </div>
@@ -183,7 +183,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                   </article>
                 ))}
               </div>
-            ) : <p className={styles.note}>No gaming-related keyword matches in available disclosure summaries.</p>}
+            ) : <p className={styles.note}>No gaming-related keyword matches in available disclosure summaries. This is not evidence that no relevant contributions exist.</p>}
             <p className={styles.note}>Finance records do not affect the alignment rating or establish policy positions.</p>
           </section>
         </aside>

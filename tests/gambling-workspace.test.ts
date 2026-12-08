@@ -123,3 +123,14 @@ test('held choice pins are shared by display and counts; procedural, conflicting
  assert.match(page,/Any non-held Yes choice/);assert.match(page,/Any non-held No choice/);assert.match(page,/m\.held/);
  const intel=readFileSync('src/gambling/intelligence.ts','utf8');assert.match(intel,/benchmarkQuestionEligible\(row.identifier/);
 });
+
+test('profile choice display and finance empty states preserve source and coverage distinctions',()=>{
+ const profile=readFileSync('src/app/dashboard/legislators/[legislatorId]/gambling/page.tsx','utf8');
+ const intel=readFileSync('src/gambling/intelligence.ts','utf8');
+ const page=readFileSync('src/app/dashboard/gambling/page.tsx','utf8');
+ assert.match(profile,/vote.choice===null\?'CONFLICT':'OTHER'/);
+ assert.match(profile,/No source link recorded/);
+ assert.match(intel,/sourceUrl: vote.sourceUrl,/);
+ assert.match(intel,/isHeldGamblingNamedChoice\(row.identifier,row.session_slug,row.occurred_on\)\?null:row.choice/);
+ assert.match(page,/this does not establish that no contributions exist/);
+});
