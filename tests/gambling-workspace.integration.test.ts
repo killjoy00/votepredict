@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Pool} from 'pg';
 import {BILL_DETAILS_SQL,STAGES_SQL,ROLLS_SQL,EVIDENCE_SQL,AUTHORS_SQL,VERSIONS_SQL,FORECASTS_SQL,MEMBER_VOTES_SQL,ROLES_SQL,FINANCE_SQL,EXACT_FINANCE_SQL,SHARED_GAMBLING_SQL} from '../src/gambling/workspace.js';
+import {GAMBLING_NAMED_CHOICE_HOLDS_JSON} from '../src/gambling/evidence-display.js';
 const url=process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL;
 test('all research SQL runs against migrated disposable PostgreSQL and preserves source and membership identity',{skip:!url},async()=>{
  if(!['localhost','127.0.0.1'].includes(new URL(url!).hostname))throw Error('Requires disposable local PostgreSQL');
@@ -31,13 +32,23 @@ test('all research SQL runs against migrated disposable PostgreSQL and preserves
   const versions=(await c.query(VERSIONS_SQL,[[bill]])).rows;
   assert.equal(versions.length,1);assert.equal(versions[0].has_text,true);assert.match(versions[0].extracts['Tax / rates'],/tax of 10 percent/i);
   const rolls=(await c.query(ROLLS_SQL,[[bill]])).rows;assert.equal(rolls[0].source_url,'https://example.org/'+key);assert.equal(rolls[0].motion,'Advance the proposal');
-  const counts=(await c.query(MEMBER_VOTES_SQL,[[bill]])).rows;assert.equal(counts.length,2);assert.equal(counts.find(r=>r.membership_id===a).votes,1);assert.equal(counts.find(r=>r.membership_id===a).yeas,1);assert.equal(counts.find(r=>r.membership_id===b).conflicts,1);
+  const counts=(await c.query(MEMBER_VOTES_SQL,[[bill],GAMBLING_NAMED_CHOICE_HOLDS_JSON])).rows;assert.equal(counts.length,2);assert.equal(counts.find(r=>r.membership_id===a).votes,1);assert.equal(counts.find(r=>r.membership_id===a).yeas,1);assert.equal(counts.find(r=>r.membership_id===b).conflicts,1);
   const shared=(await c.query(SHARED_GAMBLING_SQL,[[bill],a,b])).rows;assert.equal(shared.length,1);assert.equal(shared[0].left_choice,'yea');assert.equal(shared[0].right_choice,null);
   assert.equal((await c.query(SHARED_GAMBLING_SQL,[[bill],a,wrong])).rows.length,0);
   const old=await id("INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,source_quality,relevance,freshness,extraction_method) VALUES($1,$2,$3,'related_statement','supports','Old claim','official','high','unknown','synthetic') RETURNING id",[sd,bill,a]);
   const fresh=await id("INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,source_quality,relevance,freshness,extraction_method) VALUES($1,$2,$3,'related_statement','opposes','New claim','official','high','unknown','synthetic') RETURNING id",[sd,bill,a]);
   await c.query("INSERT INTO evidence_relationships(from_evidence_id,to_evidence_id,relation_kind) VALUES($1,$2,'supersedes')",[fresh,old]);
   const evidence=(await c.query(EVIDENCE_SQL,[[bill],[]])).rows;assert.deepEqual(evidence.map(r=>r.id),[fresh]);
+  // Same identifier and calendar day in the held session must remain counted
+  // as a stored record, but cannot leak a member's choice via aggregates.
+  await c.query("UPDATE legislative_sessions SET slug='2023-2024' WHERE id=$1",[s]);
+  await c.query("UPDATE bills SET identifier='SF2219' WHERE id=$1",[bill]);
+  await c.query("UPDATE vote_events SET occurred_on='2024-05-19' WHERE id=$1",[vote]);
+  const held=(await c.query(MEMBER_VOTES_SQL,[[bill],GAMBLING_NAMED_CHOICE_HOLDS_JSON])).rows;
+  assert.equal(held.length,2);for(const h of held)assert.deepEqual([h.votes,h.yeas,h.nays,h.conflicts,h.held],[1,0,0,0,1]);
+  await c.query("UPDATE vote_events SET occurred_on='2024-05-20' WHERE id=$1",[vote]);
+  const adjacent=(await c.query(MEMBER_VOTES_SQL,[[bill],GAMBLING_NAMED_CHOICE_HOLDS_JSON])).rows;
+  assert.deepEqual([adjacent.find(r=>r.membership_id===a).yeas,adjacent.find(r=>r.membership_id===a).held,adjacent.find(r=>r.membership_id===b).conflicts],[1,0,1]);
   await c.query(STAGES_SQL,[[bill]]);await c.query(AUTHORS_SQL,[[bill]]);await c.query(ROLES_SQL);
   await c.query(FINANCE_SQL);await c.query(EXACT_FINANCE_SQL);
   assert.equal((await c.query(FORECASTS_SQL,[key])).rows.length,0);

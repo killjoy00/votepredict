@@ -1,7 +1,7 @@
 import { loadCurrentCampaignFinanceContext } from '@/evidence/campaign-finance-store';
 import type { CampaignFinanceMemberContext } from '@/evidence/campaign-finance-snapshot';
 import { pool } from '@/lib/db';
-import {gamblingQuestionLabel,isHeldGamblingNamedChoice,reviewedGamblingQuestion} from './evidence-display';
+import {gamblingQuestionLabel,isHeldGamblingNamedChoice,reviewedGamblingQuestion,benchmarkQuestionEligible} from './evidence-display';
 import {
   classifyGamblingBill,
   gamblingTopicLabel,
@@ -159,8 +159,13 @@ type BenchmarkVoteDbRow = {
   legislator_id: string;
   benchmark_key: string;
   identifier: string;
-  choice: 'yea' | 'nay';
+  session_slug:string;
+  choice: 'yea' | 'nay' | null;
   occurred_on: string;
+  is_passage:boolean;
+  yea_count:number;
+  nay_count:number;
+  source_url:string|null;
 };
 
 type VoteDbRow = {
@@ -456,26 +461,31 @@ async function loadBenchmarkVotes(): Promise<BenchmarkVoteDbRow[]> {
         ('2025-2026', 'SF4474', 'sweepstakes-2026'),
         ('2025-2026', 'SF4511', 'prediction-markets-2026')
     )
-    SELECT DISTINCT ON (m.legislator_id, bd.benchmark_key)
-           m.legislator_id,
-           bd.benchmark_key,
-           b.identifier,
-           mv.choice,
-           ve.occurred_on::text
+    , choices AS (
+      SELECT m.legislator_id,bd.benchmark_key,b.identifier,s.slug AS session_slug,ve.id AS event_id,
+             CASE WHEN count(DISTINCT mv.choice)=1 THEN min(mv.choice) END AS choice,
+             ve.occurred_on,ve.is_passage,ve.yea_count,ve.nay_count,sd.source_url
       FROM benchmark_def bd
-      JOIN legislative_sessions s ON s.slug = bd.session_slug
-      JOIN bills b ON b.session_id = s.id AND b.identifier = bd.identifier
-      JOIN vote_events ve ON ve.bill_id = b.id
-      JOIN member_votes mv ON mv.vote_event_id = ve.id
-      JOIN memberships m ON m.id = mv.membership_id
-     WHERE mv.choice IN ('yea', 'nay')
-     ORDER BY m.legislator_id, bd.benchmark_key, ve.occurred_on DESC`);
+      JOIN legislative_sessions s ON s.slug=bd.session_slug
+      JOIN bills b ON b.session_id=s.id AND b.identifier=bd.identifier
+      JOIN vote_events ve ON ve.bill_id=b.id AND ve.session_id=s.id
+      JOIN source_documents sd ON sd.id=ve.source_document_id
+      JOIN member_votes mv ON mv.vote_event_id=ve.id
+      JOIN memberships m ON m.id=mv.membership_id AND m.session_id=ve.session_id AND m.chamber_id=ve.chamber_id
+      GROUP BY m.legislator_id,bd.benchmark_key,b.identifier,s.slug,ve.id,sd.source_url
+    ), latest AS (
+      SELECT *,dense_rank() OVER(PARTITION BY legislator_id,benchmark_key ORDER BY occurred_on DESC) AS recency
+      FROM choices
+    ), unique_latest AS (
+      SELECT *,count(*) OVER(PARTITION BY legislator_id,benchmark_key) AS same_day_events FROM latest WHERE recency=1 AND is_passage=true
+    ) SELECT legislator_id,benchmark_key,identifier,session_slug,choice,occurred_on::text,is_passage,yea_count,nay_count,source_url
+      FROM unique_latest WHERE same_day_events=1`);
   return result.rows;
 }
 
 function benchmarkVoteSignal(row: BenchmarkVoteDbRow): TribalAlignmentSignal | undefined {
   const benchmark = TRIBAL_GAMING_BENCHMARKS.find((item) => item.benchmarkKey === row.benchmark_key);
-  if (!benchmark?.preferredChoice) return undefined;
+  if (!benchmark?.preferredChoice||!benchmarkQuestionEligible(row.identifier,row.session_slug,row.occurred_on,row.yea_count,row.nay_count,row.source_url,row.is_passage,row.choice)||(row.choice!=='yea'&&row.choice!=='nay')) return undefined;
   return {
     benchmarkKey: benchmark.benchmarkKey,
     label: `${benchmark.label}: ${row.choice.toUpperCase()} vote`,
