@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 import {previewRoster,ROSTER_SHA} from '../src/legislators/preseason-preview.js';
 import {governmentOriginalParams,reviewGovernmentOriginals,reviewPinnedOlsonChoices,olsonQuestionKind,type RetainedGovernmentDocument,type GovernmentOriginalRow} from '../src/legislators/preseason-government-originals.js';
 import house from '../docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json';
+import retry from '../docs/evaluation/source-proof/2027-minnesota-failed-tranche2-exact-replay-20261206.json';
+import type {HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery';
 import pdfs from '../docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json';
 import probe from '../docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json';
 import olson from '../docs/evaluation/source-proof/2027-olson-reviewed-floor-rolls-20261205.json';
@@ -66,4 +68,31 @@ test('bounded Olson loader accepts a growing reviewed subset up to all 216 pinne
  assert.equal(olsonQuestionKind('Concur in Senate substitute S-1'),'Concurrence');
  assert.equal(olsonQuestionKind('Adopt conference report'),'Conference report');
  assert.equal(olsonQuestionKind('Shall the judgment of the Chair stand as the judgment of the House?'),'Procedural question');
+});
+
+test('only the exact 14 independently verified retry originals unlock named-choice display, never question or outcome',()=>{
+ const person=previewRoster().find(m=>m.lrlId==='15496')!;
+ const documents=[...house.receiptDocuments,...house.canonicalDocuments] as unknown as HouseRecoveryDocument[];
+ const retryRows:GovernmentOriginalRow[]=retry.sources.map((p,i)=>{
+   const d=documents.find(t=>t.url===p.sourceUrl)!;
+   return {...row,receipt_sha:(i+1).toString(16).padStart(64,'0'),value:{schemaVersion:'2027-preseason-house-original-review-v1',ownerIssue:1697,rosterSha256:ROSTER_SHA,session:d.session,sourceUrl:d.url,priorBodySha256:d.oldBodySha,priorDocumentReceiptSha256:d.receiptSha??null,bodySha256:p.bodySha256,bodyBytes:p.bodyBytes,runId:'47992950853:1',exactByteMatch:true,verifiedChoices:d.votes.map(v=>({lrlId:v.lrlId??d.lrlId,eventKey:v.eventKey,choice:v.choice,occurredOn:v.date,journalPage:v.journalPage,yeas:v.yeas,nays:v.nays,storedMotionSha256:createHash('sha256').update(v.motion).digest('hex'),historicalDistrict:v.district??d.district,historicalOffice:'Minnesota House',historicalParty:'R',priorReviewSha256:v.reviewSha??null})),rawBodyRetained:true,storedMotionParityOnly:false,motionCompatibility:{schemaVersion:'2027-house2-exact-retention-v1',proofBlob:'97518ce7717b17d558d8810246f26bc69ab6b24c',scope:'exact_original_and_named_choice_tally_only',motionParityExceptions:p.legacyComparisons.filter(c=>c.fields.includes('motionText')).length,questionAndOutcomeReviewRequired:true},exactMotionTextVerified:false,motionReviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,availableBeforeObservationProved:false}};
+ });
+ const result=reviewGovernmentOriginals(person,retryRows);
+ assert.equal(result.houseDocuments,14);
+ assert.equal(result.choices.length,183);
+ assert.equal(new Set(result.choices.map(c=>c.key)).size,183);
+ assert.ok(result.choices.every(c=>!('motion' in c)&&!('motionText' in c)&&!('voteKind' in c)&&!('outcome' in c)));
+ assert.equal(reviewGovernmentOriginals(member,retryRows).choices.length,0);
+ const first=retryRows[0];
+ const value=first.value as Record<string,unknown>;
+ const compat=value.motionCompatibility as Record<string,unknown>;
+ for(const change of [
+   {runId:'123:1'}, {bodyBytes:1}, {bodySha256:'a'.repeat(64)}, {exactByteMatch:false}, {motionCompatibility:undefined},
+   {motionCompatibility:{...compat,proofBlob:'a'.repeat(40)}}, {motionCompatibility:{...compat,motionParityExceptions:0}},
+   {motionCompatibility:{...compat,questionAndOutcomeReviewRequired:false}}, {exactMotionTextVerified:true},
+   {servingEligible:true}, {storedMotionParityOnly:true}, {verifiedChoices:[]}
+ ])assert.equal(reviewGovernmentOriginals(person,[{...first,value:{...value,...change}}]).choices.length,0);
+ for(const bad of [{...first,original_ok:false},{...first,receipt_hash_ok:false},{...first,archive_completed:false}])assert.equal(reviewGovernmentOriginals(person,[bad]).choices.length,0);
+ assert.equal(reviewGovernmentOriginals(person,[first,first]).choices.length,0);
+ assert.equal(reviewGovernmentOriginals(person,[...retryRows,first]).choices.length,149);
 });
