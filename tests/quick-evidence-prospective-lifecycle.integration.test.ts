@@ -88,7 +88,10 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
         occurred_on date NOT NULL,
         passed boolean,
         yea_count integer NOT NULL,
-        nay_count integer NOT NULL DEFAULT 0
+        nay_count integer NOT NULL DEFAULT 0,
+        source_document_id uuid,
+        motion_text text NOT NULL DEFAULT 'Synthetic passage',
+        external_key text NOT NULL DEFAULT 'synthetic-passage'
       );
       CREATE TABLE member_votes (
         vote_event_id uuid NOT NULL,
@@ -103,7 +106,8 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
         bill_id uuid,
         target_chamber_id uuid NOT NULL,
         session_id uuid NOT NULL,
-        created_at timestamptz NOT NULL
+        created_at timestamptz NOT NULL,
+        archived_at timestamptz
       );
       CREATE TABLE forecast_revisions (
         id uuid PRIMARY KEY,
@@ -202,6 +206,7 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
          '2026-09-01T09:00:00Z','Now opposes exact-bill passage',
          '{"quickEvidenceCandidate":true,"sourceVerified":true,"mechanicallyActionable":false,"evidenceSeriesKey":"member-position:alpha:hf1"}')
     `, [evidence1, evidence2, source1, source2, member1, member2, billId, priorEvidence1, priorSource1, priorMember1, priorEvidence2, priorSource2, priorEvidence3]);
+    await client.query('UPDATE evidence_items ei SET created_at=sd.fetched_at FROM source_documents sd WHERE sd.id=ei.source_document_id');
     await client.query(
       "INSERT INTO evidence_relationships(to_evidence_id,from_evidence_id,relation_kind) VALUES ($1,$2,'supersedes')",
       [priorEvidence1,priorEvidence2],

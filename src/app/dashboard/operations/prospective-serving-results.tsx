@@ -1,3 +1,4 @@
+import React from 'react';
 import type { ScorecardRevision } from '@/operations/scorecard';
 
 export function ProspectiveServingResults({rows}:{rows:readonly ScorecardRevision[]}) {

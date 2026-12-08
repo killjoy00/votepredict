@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { simulateChamber, type PassageRule } from '@/forecasting/chamber';
-import { brierScore, logLoss, binaryAccuracy } from './metrics';
+import { brierScore, logLoss, binaryAccuracy, expectedCalibrationError } from './metrics';
 
 export const PARTY_ONLY_PROSPECTIVE_VERSION='party-only-prospective-v1' as const;
 type Counts={yes:number;total:number};
@@ -49,14 +49,18 @@ export function scorePartyOnlyComparator(receipt:PartyOnlyComparatorReceipt,inpu
   if(!/^\d{4}-\d{2}-\d{2}$/.test(input.occurredOn)||new Date(receipt.capturedAt).toISOString().slice(0,10)>=input.occurredOn||new Date(receipt.forecastAsOf).toISOString().slice(0,10)>=input.occurredOn)throw Error('Comparator was not captured strictly before vote date');
   const byId=new Map(receipt.members.map(m=>[m.membershipId,m]));
   const seen=new Set<string>();
+  const byParty=new Map<string,{probability:number;outcome:0|1}[]>();
   const pairs=input.pairs.map(pair=>{
     const member=byId.get(pair.membershipId);
     if(!member||seen.has(pair.membershipId)||![0,1].includes(pair.outcome))throw Error('Invalid paired outcome identity');
     seen.add(pair.membershipId);
-    return {probability:member.probability,outcome:pair.outcome};
+    const scored={probability:member.probability,outcome:pair.outcome};
+    const party=byParty.get(member.party)??[];party.push(scored);byParty.set(member.party,party);
+    return scored;
   });
   if(!pairs.length)throw Error('No paired outcomes');
-  return {memberOutcomes:pairs.length,brier:brierScore(pairs),logLoss:logLoss(pairs),accuracy:binaryAccuracy(pairs),
+  return {memberOutcomes:pairs.length,brier:brierScore(pairs),logLoss:logLoss(pairs),accuracy:binaryAccuracy(pairs),expectedCalibrationError:expectedCalibrationError(pairs),
+    byParty:[...byParty.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([party,rows])=>({party,memberOutcomes:rows.length,brier:brierScore(rows),logLoss:logLoss(rows),accuracy:binaryAccuracy(rows),expectedCalibrationError:expectedCalibrationError(rows)})),
     passageBrier:(receipt.passageProbability-Number(input.actualPassed))**2,
     passageAccuracy:Number((receipt.passageProbability>=0.5)===input.actualPassed),
     yesAbsoluteError:Math.abs(receipt.expectedYes-input.actualYes)};
