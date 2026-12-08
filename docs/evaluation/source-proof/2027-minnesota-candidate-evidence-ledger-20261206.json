@@ -7,8 +7,8 @@
     "uniqueKnownKeys": 3042,
     "totals": {
       "DUAL_PARSER": 1392,
-      "HOLD": 943,
-      "FULL_ROSTER_AND_QUESTION": 640,
+      "HOLD": 939,
+      "FULL_ROSTER_AND_QUESTION": 644,
       "SINGLE_PARSER": 28,
       "TARGETED_OR_MANUAL": 38,
       "OFFICIAL_CONFLICT": 1
@@ -27,8 +27,8 @@
         "total": 1379,
         "tiers": {
           "DUAL_PARSER": 635,
-          "FULL_ROSTER_AND_QUESTION": 304,
-          "HOLD": 387,
+          "FULL_ROSTER_AND_QUESTION": 307,
+          "HOLD": 384,
           "SINGLE_PARSER": 15,
           "TARGETED_OR_MANUAL": 37,
           "OFFICIAL_CONFLICT": 1
@@ -39,14 +39,14 @@
         "tiers": {
           "SINGLE_PARSER": 8,
           "DUAL_PARSER": 284,
-          "FULL_ROSTER_AND_QUESTION": 129,
-          "HOLD": 215,
+          "FULL_ROSTER_AND_QUESTION": 130,
+          "HOLD": 214,
           "TARGETED_OR_MANUAL": 1
         }
       }
     },
     "heldReasons": {
-      "NO_STRICT_MATCH": 181,
+      "NO_STRICT_MATCH": 177,
       "PDF_SIZE": 631,
       "PARSED": 109,
       "PARSED,PARSED": 12,
@@ -134,6 +134,17 @@
       ],
       "newStrong": 1,
       "manualNotPromoted": 6
+    },
+    "eventSpecificPageBoundaryReplay": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-page-boundary-replay-20261208.json",
+      "runId": "48076929711",
+      "newStrong": 4,
+      "consolidatedKeys": [
+        "15496:249:HF2542:2019-05-06:5610:11",
+        "15524:249:HF2542:2019-05-06:5610:11",
+        "15496:257:HF2725:2022-05-22:13343:2",
+        "15496:257:SF3008:2022-05-11:13082:1"
+      ]
     }
   },
   "sourceFiles": [
@@ -165,9 +176,10 @@
     "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-02.json",
     "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json",
     "docs/evaluation/source-proof/2027-minnesota-recovered-roster-procedural-review-20261207.json",
-    "docs/evaluation/source-proof/2027-minnesota-baseline-exception-semantic-supplement-20261207.json"
+    "docs/evaluation/source-proof/2027-minnesota-baseline-exception-semantic-supplement-20261207.json",
+    "docs/evaluation/source-proof/2027-minnesota-page-boundary-replay-20261208.json"
   ],
-  "tierRules": "Official material conflict overrides other matches; unique exact full-roster+motion match, then dual parser, then single parser, then targeted/manual evidence, then hold. All references remain available even when lower ranked. A higher evidence tier is not serving approval. Four final manual PDF routes and 16 HF5 alias canonical keys are counted once. Source holds remain in evidence even if a manual review supplies semantic context. Recovered-pin replay supersedes the previous DETAIL_PIN_MISSING disposition for nine exact keys: four unique full-roster-and-question matches, three unresolved ambiguities and two colliding matches; older hold evidence remains available but does not determine current disposition. Nested versus plain amendments and exact initial punctuation reviews supersede three additional holds, leaving six unresolved targeted keys; all 14 previous exact roster matches replayed without drift. Latest targeted dispositions, not historical hold tags, determine current hold counts. Broad frozen roster replay (run 47879844473) adds 101 unique exact full-roster/question corroborations (28 prior holds, 73 single-parser); successful rows may retain a historical reason field from the input. Current status, exact match and complete source pins determine promotion. Unsuccessful replays remain unpromoted; earlier single-parser evidence is explicitly non-serving, with latest replay disposition attached. No conflict overwritten. Offline frozen procedural motion review: 55 previous weak rows have unique full roster, exact named vote, bill, tally, page, explicit motion and source pins, agreeing with the independent prior journal question/outcome/context/roll. Retain source spelling conflicts and nonunique candidates as holds in review; no relaxed matching or serving admission. Exact recovered-journal roster replay (47970034848) adds 440 previously single-parser keys, preserving prior question, outcome, roll/context/named-list hashes, exact detail and journal pins, full roster and uniqueness. The 32 unresolved motion semantics remain single-parser; no claim of visual PDF review or original admission. Recovered-journal procedural context review promotes 23 of 32 exact-roster candidates using explicit motion labels and previously matched question/outcome/hash, keeping nine ambiguous or insufficiently explicit cases unpromoted. No approximate name substitution or production admission. Baseline exception semantic supplement: HF2307 same-roster competitor excluded by explicit different bill, mover and page; frozen exact prior question/outcome/context and full-roster pins preserved; one supplemental key consolidated, not additive to updated ledger.",
+  "tierRules": "Official material conflict overrides other matches; unique exact full-roster+motion match, then dual parser, then single parser, then targeted/manual evidence, then hold. All references remain available even when lower ranked. A higher evidence tier is not serving approval. Four final manual PDF routes and 16 HF5 alias canonical keys are counted once. Source holds remain in evidence even if a manual review supplies semantic context. Recovered-pin replay supersedes the previous DETAIL_PIN_MISSING disposition for nine exact keys: four unique full-roster-and-question matches, three unresolved ambiguities and two colliding matches; older hold evidence remains available but does not determine current disposition. Nested versus plain amendments and exact initial punctuation reviews supersede three additional holds, leaving six unresolved targeted keys; all 14 previous exact roster matches replayed without drift. Latest targeted dispositions, not historical hold tags, determine current hold counts. Broad frozen roster replay (run 47879844473) adds 101 unique exact full-roster/question corroborations (28 prior holds, 73 single-parser); successful rows may retain a historical reason field from the input. Current status, exact match and complete source pins determine promotion. Unsuccessful replays remain unpromoted; earlier single-parser evidence is explicitly non-serving, with latest replay disposition attached. No conflict overwritten. Offline frozen procedural motion review: 55 previous weak rows have unique full roster, exact named vote, bill, tally, page, explicit motion and source pins, agreeing with the independent prior journal question/outcome/context/roll. Retain source spelling conflicts and nonunique candidates as holds in review; no relaxed matching or serving admission. Exact recovered-journal roster replay (47970034848) adds 440 previously single-parser keys, preserving prior question, outcome, roll/context/named-list hashes, exact detail and journal pins, full roster and uniqueness. The 32 unresolved motion semantics remain single-parser; no claim of visual PDF review or original admission. Recovered-journal procedural context review promotes 23 of 32 exact-roster candidates using explicit motion labels and previously matched question/outcome/hash, keeping nine ambiguous or insufficiently explicit cases unpromoted. No approximate name substitution or production admission. Baseline exception semantic supplement: HF2307 same-roster competitor excluded by explicit different bill, mover and page; frozen exact prior question/outcome/context and full-roster pins preserved; one supplemental key consolidated, not additive to updated ledger. Event-specific page-boundary replay 48076929711 promotes exactly four frozen keys after exact six-source fingerprints, unique complete roster, explicit bill anchor/context/roll/question/outcome and competitor rejection; preserve detail-page identity and actual printed journal page separately. No global adjacent-page rule.",
   "servingEligible": false,
   "canonicalWriteAllowed": false,
   "modelWeight": 0,
@@ -19264,7 +19276,7 @@
     },
     {
       "key": "15496:249:HF2542:2019-05-06:5610:11",
-      "tier": "HOLD",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 2,
@@ -19275,6 +19287,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED"
+        },
+        {
+          "file": 29,
+          "status": "EXACT_EVENT_SPECIFIC_PAGE_BOUNDARY",
+          "reason": "PINNED_ACTUAL_JOURNAL_PAGE_UNIQUE_FULL_ROSTER_QUESTION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm"
@@ -26065,7 +26082,7 @@
     },
     {
       "key": "15496:257:HF2725:2022-05-22:13343:2",
-      "tier": "HOLD",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 4,
@@ -26076,6 +26093,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED"
+        },
+        {
+          "file": 29,
+          "status": "EXACT_EVENT_SPECIFIC_PAGE_BOUNDARY",
+          "reason": "PINNED_ACTUAL_JOURNAL_PAGE_UNIQUE_FULL_ROSTER_QUESTION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0522115.htm"
@@ -28294,7 +28316,7 @@
     },
     {
       "key": "15496:257:SF3008:2022-05-11:13082:1",
-      "tier": "HOLD",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 4,
@@ -28305,6 +28327,11 @@
           "file": 22,
           "status": "HOLD",
           "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED"
+        },
+        {
+          "file": 29,
+          "status": "EXACT_EVENT_SPECIFIC_PAGE_BOUNDARY",
+          "reason": "PINNED_ACTUAL_JOURNAL_PAGE_UNIQUE_FULL_ROSTER_QUESTION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0511107.htm"
@@ -34152,7 +34179,7 @@
     },
     {
       "key": "15524:249:HF2542:2019-05-06:5610:11",
-      "tier": "HOLD",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 2,
@@ -34163,6 +34190,11 @@
           "file": 21,
           "status": "HOLD",
           "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED"
+        },
+        {
+          "file": 29,
+          "status": "EXACT_EVENT_SPECIFIC_PAGE_BOUNDARY",
+          "reason": "PINNED_ACTUAL_JOURNAL_PAGE_UNIQUE_FULL_ROSTER_QUESTION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm"
@@ -39404,5 +39436,5 @@
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm"
     }
   ],
-  "priorLedgerCommit": "2330702346ac2a304f8e9557d18ee4c2ca040baf"
+  "priorLedgerCommit": "31e6fc0aadf8bf6ba8b1b2fb375cd6bd868992b3"
 }
