@@ -193,7 +193,11 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
   const databaseName = `votepredict_preseason_${process.pid}_${Date.now()}`;
   const admin = new Pool({ connectionString: databaseUrl(integrationUrl!, 'postgres'), max: 1 });
   const rehearsalUrl = databaseUrl(integrationUrl!, databaseName);
-  let appPool: { end(): Promise<void> } | undefined;
+  let appPool: Pool | undefined;
+  const fixtureGlobal=globalThis as typeof globalThis & {votePredictPool?:Pool};
+  const previousPool=fixtureGlobal.votePredictPool;
+  const priorDatabaseUrl=process.env.DATABASE_URL;
+  const priorUnpooledUrl=process.env.DATABASE_URL_UNPOOLED;
   let restoreFetch: (() => void) | undefined;
 
   try {
@@ -205,8 +209,13 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const sourceFixture = { missingSenateDetails: 0, duplicateHouseDistrict: false, wrongBillStatus: false, hf1Engrossment: 0 };
     restoreFetch = installSyntheticMinnesotaSources(sourceFixture);
 
+    // One explicitly owned pool is shared by relative and alias imports. Never
+    // terminate another pool's idle backend during cleanup (that can raise an
+    // uncaught pg error and conceal the actual assertion failure).
+    appPool = new Pool({connectionString:rehearsalUrl});
+    fixtureGlobal.votePredictPool=appPool;
     const dbModule = await import('../src/lib/db/index.js');
-    appPool = dbModule.pool;
+    assert.equal(dbModule.pool,appPool);
     const { ensureOpeningDaySessionMetadata, probeOpeningDaySources, runOpeningDayReadiness } = await import('../src/operations/opening-day-readiness.js');
     const { ingestLrlMembershipSession } = await import('../src/operations/lrl-membership-ingest.js');
     const { syncLiveRevisorUniverse } = await import('../src/operations/live-revisor-universe.js');
@@ -533,6 +542,18 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     await addEvidence('late-publication','2027-01-25T12:00:00Z','2027-02-02T12:00:00Z','2027-01-25T12:00:00Z');
     await addEvidence('late-fetch','2027-02-02T12:00:00Z','2027-01-24T12:00:00Z','2027-01-25T12:00:00Z');
     await addEvidence('late-admission','2027-01-25T12:00:00Z','2027-01-24T12:00:00Z','2027-02-02T12:00:00Z');
+    const addAmendment=async(key:string,fetched:string)=>{
+      const source=(await db.query<{id:string}>(`INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256)
+        SELECT jurisdiction_id,$1,$2,'house_vote_detail',$3,$4,$5 FROM legislative_sessions WHERE id=$1 RETURNING id`,
+        [target.session_id,chamber,'https://fixture.invalid/amendment/'+key,fetched,createHash('sha256').update(key).digest('hex')])).rows[0].id;
+      const event=(await db.query<{id:string}>(`INSERT INTO vote_events(session_id,chamber_id,bill_id,source_document_id,external_key,vote_kind,motion_text,occurred_on,yea_count,nay_count,passed,is_passage)
+        VALUES($1,$2,$3,$4,$5,'amendment','Synthetic amendment','2027-01-28',1,0,true,false) RETURNING id`,[target.session_id,chamber,target.id,source,key])).rows[0].id;
+      await db.query(`INSERT INTO member_votes(vote_event_id,membership_id,source_member_name,normalized_member_name,choice)
+        SELECT $1,m.id,l.name,l.normalized_name,'yea' FROM memberships m JOIN legislators l ON l.id=m.legislator_id WHERE m.id=$2`,[event,evidenceMember]);
+      return event;
+    };
+    const amendment=await addAmendment('timely-amendment','2027-01-29T12:00:00Z');
+    await addAmendment('late-amendment','2027-02-02T12:00:00Z');
     const first = await executeQuickRuntimeForecast(request);
     assert.equal(first.revisionNumber,1);
     assert.equal(first.modelVersion,'member-eb-v1.2-decay180');
@@ -558,6 +579,7 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const evidenceShadow=(sealed:Awaited<ReturnType<typeof sealedRevision>>)=>sealed.members.find(row=>row.membership_id===evidenceMember).context.find((item:Record<string,unknown>)=>item.kind==='quick_evidence_shadow');
     assert.equal(evidenceShadow(sealedFirst).features.directSupport,1);
     assert.equal(evidenceShadow(sealedFirst).features.memberPrimaryItems,1);
+    assert.equal(evidenceShadow(sealedFirst).features.priorSameBillAmendmentYes,1);
     const comparatorFor=(revisionId:string,sealed:Awaited<ReturnType<typeof sealedRevision>>,capturedAt:string)=>capturePartyOnlyComparator({revisionId,manifestJson:sealed.revision.manifest_json,manifestSha256:sealed.revision.manifest_sha256,membershipIds:sealed.members.map(row=>row.membership_id),capturedAt});
     const firstComparator=comparatorFor(first.revisionId,sealedFirst,'2027-02-01T12:01:00Z');
     assert.equal(firstComparator.members.length,134);
@@ -591,6 +613,7 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.equal(JSON.parse(sealedSecond.revision.manifest_json).target.textSha256,hash2);
     assert.equal(evidenceShadow(sealedSecond).features.directSupport,4);
     assert.equal(evidenceShadow(sealedSecond).features.memberPrimaryItems,4);
+    assert.equal(evidenceShadow(sealedSecond).features.priorSameBillAmendmentYes,2);
     const comparator=comparatorFor(second.revisionId,sealedSecond,'2027-02-03T12:01:00Z');
     assert.equal(comparator.members.length,134);
     assert.deepEqual(comparatorFor(first.revisionId,sealedFirst,'2027-02-01T12:01:00Z'),firstComparator);
@@ -601,7 +624,23 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const owner='system:prospective-evidence-v1';
     const resolve=(voteEventId:string)=>resolveSafeForecastOutcome({forecastId:request.forecastId,ownerUserId:owner,voteEventId});
     await assert.rejects(resolve(historicalVote),/official matching passage/);
+    await assert.rejects(resolve(amendment),/official matching passage/);
     const outcome = await makeVote(target.session_id,target.id,'synthetic-2027-passage','2027-02-05',78);
+    const emptyForecast=(await db.query<{id:string}>(`
+      INSERT INTO forecasts(owner_user_id,target_type,target_kind,bill_id,target_chamber_id,session_id,created_at)
+      VALUES('fixture-owner','bill','house_floor_passage',$1,$2,$3,'2027-01-20T12:00:00Z') RETURNING id`,[target.id,chamber,target.session_id])).rows[0].id;
+    assert.equal(await ownerOperationsForecastOwner(emptyForecast,'fixture-owner'),'fixture-owner');
+    await assert.rejects(ownerOperationsForecastOwner(emptyForecast,'unrelated-owner'),/Forecast not found/);
+    await assert.rejects(resolveSafeForecastOutcome({forecastId:emptyForecast,ownerUserId:'fixture-owner',voteEventId:outcome}),/No strictly pre-vote/);
+    const wrongChamber=(await db.query<{id:string}>("SELECT id FROM chambers WHERE slug='senate'")).rows[0].id;
+    const insertMismatch=async(key:string,sessionId:string,chamberId:string)=>(await db.query<{id:string}>(`
+      INSERT INTO vote_events(session_id,chamber_id,bill_id,source_document_id,external_key,vote_kind,motion_text,occurred_on,yea_count,nay_count,passed,is_passage)
+      SELECT $2,$3,bill_id,source_document_id,$4,'passage','Synthetic mismatched passage','2027-02-05',78,56,true,true FROM vote_events WHERE id=$1 RETURNING id`,[outcome,sessionId,chamberId,key])).rows[0].id;
+    const crossSession=await insertMismatch('wrong-session',priorSession,chamber);
+    const crossChamber=await insertMismatch('wrong-chamber',target.session_id,wrongChamber);
+    await assert.rejects(resolve(crossSession),/official matching passage/);
+    await assert.rejects(resolve(crossChamber),/official matching passage/);
+    await db.query('DELETE FROM vote_events WHERE id=ANY($1::uuid[])',[[crossSession,crossChamber]]);
     await assert.rejects(makeVote(target.session_id,target.id,'synthetic-2027-passage','2027-02-05',78),/duplicate key/);
     const ambiguous=await makeVote(target.session_id,target.id,'synthetic-2027-ambiguous','2027-02-05',78);
     assert.equal((await listSafeOutcomeCandidates(request.forecastId,owner)).length,2);
@@ -656,12 +695,19 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.equal((await getQuickEvidenceProspectiveScorecard(db,{revealMetrics:true})).metrics?.memberOutcomes,134);
   } finally {
     restoreFetch?.();
-    await appPool?.end().catch(() => undefined);
-    await admin.query(
-      'SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()',
-      [databaseName],
-    ).catch(() => undefined);
-    await admin.query(`DROP DATABASE IF EXISTS "${databaseName}"`).catch(() => undefined);
-    await admin.end();
+    try {
+      await appPool?.end();
+      // No forced termination or swallowed cleanup error. A leaked connection
+      // is a test failure, not a reason to kill another pool's active session.
+      await admin.query(`DROP DATABASE IF EXISTS "${databaseName}"`);
+    } finally {
+      if(previousPool)fixtureGlobal.votePredictPool=previousPool;
+      else delete fixtureGlobal.votePredictPool;
+      if(priorDatabaseUrl===undefined)delete process.env.DATABASE_URL;
+      else process.env.DATABASE_URL=priorDatabaseUrl;
+      if(priorUnpooledUrl===undefined)delete process.env.DATABASE_URL_UNPOOLED;
+      else process.env.DATABASE_URL_UNPOOLED=priorUnpooledUrl;
+      await admin.end();
+    }
   }
 });
