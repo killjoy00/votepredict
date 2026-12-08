@@ -55,7 +55,9 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
       CREATE TABLE source_documents (
         id uuid PRIMARY KEY,
         source_kind text NOT NULL,
-        fetched_at timestamptz NOT NULL
+        fetched_at timestamptz NOT NULL,
+        source_url text NOT NULL DEFAULT 'https://fixture.invalid/source',
+        content_sha256 text NOT NULL DEFAULT repeat('a',64)
       );
       CREATE TABLE evidence_items (
         id uuid PRIMARY KEY,
@@ -91,12 +93,15 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
         nay_count integer NOT NULL DEFAULT 0,
         source_document_id uuid,
         motion_text text NOT NULL DEFAULT 'Synthetic passage',
-        external_key text NOT NULL DEFAULT 'synthetic-passage'
+        external_key text NOT NULL DEFAULT 'synthetic-passage',
+        created_at timestamptz NOT NULL DEFAULT '2027-01-01'
       );
       CREATE TABLE member_votes (
         vote_event_id uuid NOT NULL,
         membership_id uuid NOT NULL,
-        choice text NOT NULL
+        choice text NOT NULL,
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        created_at timestamptz NOT NULL DEFAULT '2027-01-01'
       );
       CREATE TABLE forecasts (
         id uuid PRIMARY KEY,
@@ -130,6 +135,11 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
         forecast_id uuid PRIMARY KEY,
         enabled boolean NOT NULL,
         updated_at timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE TABLE evidence_content_blobs (
+        sha256 text PRIMARY KEY,body bytea NOT NULL,media_type text NOT NULL,
+        accepted_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+        CHECK(sha256=encode(sha256(body),'hex'))
       );
       CREATE TABLE forecast_resolutions (
         id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -179,7 +189,7 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
         ($1,$3,$4,$5,'A'),($2,$3,$4,$6,'B'),($7,$8,$4,$5,'A')
     `, [member1, member2, sessionId, chamberId, legislator1, legislator2, priorMember1, priorSessionId]);
     await client.query(`
-      INSERT INTO source_documents VALUES
+      INSERT INTO source_documents(id,source_kind,fetched_at) VALUES
         ($1,'member_primary_article','2027-01-31T10:00:00Z'),
         ($2,'house_committee_minutes','2027-01-31T11:00:00Z'),
         ($3,'campaign_site','2026-06-01T10:00:00Z'),
@@ -318,6 +328,10 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
     assert.equal(capture.capturedMembers, 2);
     assert.equal(capture.changedMembers, 1);
     assert.equal(capture.membersWithDirectionalEvidence, 1);
+    const {verifyQuickEvidenceReceipt}=await import('../src/forecasting/quick-evidence-provenance.js');
+    const receipt=await verifyQuickEvidenceReceipt({query} as any,revisionId,[member1,member2]);
+    assert.equal(receipt.payload.members[0].byFeature.directSupport.length,2);
+    assert.equal(receipt.payload.members[1].byFeature.committeeRecommendsPassageAye.length,1);
 
     const captured = await client.query(`
       SELECT membership_id::text, context
@@ -329,6 +343,7 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
     assert.equal(retry?.capturedMembers,2);
     const afterRetry=await client.query(`SELECT membership_id::text,context FROM forecast_member_predictions WHERE revision_id=$1::uuid ORDER BY membership_id`,[revisionId]);
     assert.deepEqual(afterRetry.rows,captured.rows,'a retry must preserve the original complete sealed vectors');
+    assert.equal((await verifyQuickEvidenceReceipt({query} as any,revisionId,[member1,member2])).sha256,receipt.sha256);
     assert.equal(captured.rows.length, 2);
     const shadows = captured.rows.map((row) =>
       (row.context as Array<Record<string, unknown>>)
@@ -352,7 +367,7 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
       ) VALUES ($1,$2,$3,$4,true,'passage','2027-02-05',true,1,1)
     `, [voteId, sessionId, chamberId, billId]);
     await client.query(`
-      INSERT INTO member_votes VALUES
+      INSERT INTO member_votes(vote_event_id,membership_id,choice) VALUES
         ($1,$2,'yea'),($1,$3,'nay')
     `, [voteId, member1, member2]);
 
@@ -404,7 +419,7 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
 
     // Simulate a later canonical data integrity problem without mutating the
     // linked resolution or the frozen predictions.
-    await client.query("INSERT INTO member_votes VALUES($1,$2,'nay')",[voteId,member1]);
+    await client.query("INSERT INTO member_votes(vote_event_id,membership_id,choice) VALUES($1,$2,'nay')",[voteId,member1]);
     const duplicate = await getQuickEvidenceProspectiveScorecard({query} as any);
     assert.equal(duplicate.cohort.selectedStrictlyPreVoteCases,0);
     assert.equal(duplicate.cohort.exclusions[0]?.reason,'duplicate_member_outcome');

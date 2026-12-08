@@ -19,6 +19,8 @@ export interface StoredAuthorshipAction {
 export interface StoredRevisorAuthorship {
   parserVersion?: string;
   fetchedAt?: string;
+  sourceUrl?: string;
+  contentSha256?: string;
   chamber?: 'house' | 'senate';
   completeForAsOfReconstruction?: boolean;
   currentAuthors?: StoredAuthorshipResolution[];

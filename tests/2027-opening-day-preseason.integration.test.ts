@@ -580,6 +580,19 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.equal(evidenceShadow(sealedFirst).features.directSupport,1);
     assert.equal(evidenceShadow(sealedFirst).features.memberPrimaryItems,1);
     assert.equal(evidenceShadow(sealedFirst).features.priorSameBillAmendmentYes,1);
+    const {verifyQuickEvidenceReceipt,createQuickEvidenceReceipt}=await import('../src/forecasting/quick-evidence-provenance.js');
+    const receipt1=await verifyQuickEvidenceReceipt(db,first.revisionId,sealedFirst.members.map(row=>row.membership_id));
+    const memberReceipt1=receipt1.payload.members.find(row=>row.membershipId===evidenceMember)!;
+    assert.equal(memberReceipt1.byFeature.directSupport.length,1);
+    assert.equal(memberReceipt1.byFeature.directSupport[0].sourceSha256,createHash('sha256').update('valid').digest('hex'));
+    assert.equal(memberReceipt1.byFeature.priorSameBillAmendmentYes[0].voteEventId,amendment);
+    assert.equal(memberReceipt1.byFeature.priorSameBillAmendmentYes[0].sourceSha256,createHash('sha256').update('timely-amendment').digest('hex'));
+    assert.equal(Object.keys(memberReceipt1.byFeature).length,Object.keys(memberReceipt1.shadow.features).length);
+    const altered=structuredClone(receipt1.payload);
+    altered.members.find(row=>row.membershipId===evidenceMember)!.byFeature.directSupport[0].fetchedAt='2027-02-02T00:00:00Z';
+    assert.throws(()=>createQuickEvidenceReceipt(altered),/late fetch cutoff/);
+    await assert.rejects(db.query('UPDATE evidence_content_blobs SET media_type=media_type WHERE sha256=$1',[receipt1.sha256]),/append-only/);
+    await assert.rejects(verifyQuickEvidenceReceipt(db,first.revisionId,[evidenceMember]),/denominator mismatch/);
     const comparatorFor=(revisionId:string,sealed:Awaited<ReturnType<typeof sealedRevision>>,capturedAt:string)=>capturePartyOnlyComparator({revisionId,manifestJson:sealed.revision.manifest_json,manifestSha256:sealed.revision.manifest_sha256,membershipIds:sealed.members.map(row=>row.membership_id),capturedAt});
     const firstComparator=comparatorFor(first.revisionId,sealedFirst,'2027-02-01T12:01:00Z');
     assert.equal(firstComparator.members.length,134);
@@ -614,6 +627,10 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.equal(evidenceShadow(sealedSecond).features.directSupport,4);
     assert.equal(evidenceShadow(sealedSecond).features.memberPrimaryItems,4);
     assert.equal(evidenceShadow(sealedSecond).features.priorSameBillAmendmentYes,2);
+    const receipt2=await verifyQuickEvidenceReceipt(db,second.revisionId,sealedSecond.members.map(row=>row.membership_id));
+    assert.notEqual(receipt2.sha256,receipt1.sha256);
+    assert.equal(receipt2.payload.members.find(row=>row.membershipId===evidenceMember)!.byFeature.directSupport.length,4);
+    assert.deepEqual(await verifyQuickEvidenceReceipt(db,first.revisionId,sealedFirst.members.map(row=>row.membership_id)),receipt1);
     const comparator=comparatorFor(second.revisionId,sealedSecond,'2027-02-03T12:01:00Z');
     assert.equal(comparator.members.length,134);
     assert.deepEqual(comparatorFor(first.revisionId,sealedFirst,'2027-02-01T12:01:00Z'),firstComparator);
@@ -694,6 +711,8 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.equal((await db.query<{enabled:boolean}>('SELECT enabled FROM forecast_schedules WHERE forecast_id=$1',[request.forecastId])).rows[0].enabled,false);
     assert.deepEqual(await sealedRevision(first.revisionId),sealedFirst);
     assert.deepEqual(await sealedRevision(second.revisionId),sealedSecond);
+    assert.deepEqual(await verifyQuickEvidenceReceipt(db,first.revisionId,sealedFirst.members.map(row=>row.membership_id)),receipt1);
+    assert.deepEqual(await verifyQuickEvidenceReceipt(db,second.revisionId,sealedSecond.members.map(row=>row.membership_id)),receipt2);
     assert.equal((await ensureProspectiveEvidenceForecasts()).seededForecasts,0);
     // Synthetic replay metrics only: no serving or primary protocol change.
     assert.equal((await getQuickEvidenceProspectiveScorecard(db,{revealMetrics:true})).metrics?.memberOutcomes,134);
