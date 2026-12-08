@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {previewRoster,ROSTER_SHA} from '../src/legislators/preseason-preview.js';
-import {governmentOriginalParams,reviewGovernmentOriginals,type GovernmentOriginalRow} from '../src/legislators/preseason-government-originals.js';
+import {governmentOriginalParams,reviewGovernmentOriginals,reviewPinnedOlsonChoices,olsonQuestionKind,type RetainedGovernmentDocument,type GovernmentOriginalRow} from '../src/legislators/preseason-government-originals.js';
 import house from '../docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json';
 import pdfs from '../docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json';
 import probe from '../docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json';
+import olson from '../docs/evaluation/source-proof/2027-olson-reviewed-floor-rolls-20261205.json';
+import pins from '../docs/evaluation/source-proof/2027-olson-pinned-floor-choice-inventory-20261205.json';
 const member=previewRoster().find(m=>m.lrlId==='15393')!;
 const d=house.receiptDocuments.find(d=>d.votes.length===1&&d.votes[0].lrlId===member.lrlId)!;
 const row:GovernmentOriginalRow={receipt_sha:'c'.repeat(64),media_type:'application/vnd.votepredict.2027-preseason-house-original-review+json',receipt_hash_ok:true,original_ok:true,archive_completed:true,value:{schemaVersion:'2027-preseason-house-original-review-v1',ownerIssue:1697,rosterSha256:ROSTER_SHA,session:d.session,sourceUrl:d.url,priorBodySha256:d.oldBodySha,priorDocumentReceiptSha256:d.receiptSha,bodySha256:d.oldBodySha,bodyBytes:d.oldBodyBytes,runId:'123:1',exactByteMatch:true,verifiedChoices:d.votes.map(v=>({lrlId:v.lrlId,eventKey:v.eventKey,choice:v.choice,occurredOn:v.date,journalPage:v.journalPage,yeas:v.yeas,nays:v.nays,storedMotionSha256:createHash('sha256').update(v.motion).digest('hex'),historicalDistrict:v.district,historicalOffice:'Minnesota House',historicalParty:'DFL',priorReviewSha256:v.reviewSha})),rawBodyRetained:true,storedMotionParityOnly:true,exactMotionTextVerified:false,motionReviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,availableBeforeObservationProved:false}};
@@ -19,4 +21,49 @@ test('retained local source is not a named vote; exact member and archive requir
  const source=pdfs.sources.find(s=>s.lrlId==='15668')!;const person=previewRoster().find(m=>m.lrlId===source.lrlId)!;
  const r:GovernmentOriginalRow={...row,media_type:'application/vnd.votepredict.2027-preseason-source-review+json',value:{schemaVersion:'2027-preseason-source-review-v1',session:'2027-2028',rosterSha256:ROSTER_SHA,lrlId:source.lrlId,seat:source.seat,sourceUrl:source.url,sourceKind:'historical_government_document_pdf',publisher:source.publisher,bodySha256:probe.results.find(r=>r.sourceUrl===source.url)?.bodySha256,bodyBytes:probe.results.find(r=>r.sourceUrl===source.url)?.bodyBytes,runId:'123:1',rawBodyRetained:true,reviewRequired:true,identityNameMentioned:true,claimedPublicationAt:null,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0}};
  assert.equal(reviewGovernmentOriginals(person,[r]).documents.length,1);assert.equal(reviewGovernmentOriginals(person,[r]).choices.length,0);assert.equal(reviewGovernmentOriginals(member,[r]).documents.length,0);
+});
+
+test('reviewed Olson floor choices require exact retained source receipts, identity and terminal proof',()=>{
+ const person=previewRoster().find(m=>m.lrlId==='15701')!;
+ const sources=[...new Set(olson.reviewed.map(v=>v.sourceUrl))].map(url=>pdfs.sources.find(s=>s.url===url)!);
+ const rows:GovernmentOriginalRow[]=sources.map(s=>{const p=probe.results.find(x=>x.sourceUrl===s.url)!;return {...row,media_type:'application/vnd.votepredict.2027-preseason-source-review+json',value:{schemaVersion:'2027-preseason-source-review-v1',session:'2027-2028',rosterSha256:ROSTER_SHA,lrlId:s.lrlId,seat:s.seat,sourceUrl:s.url,sourceKind:'historical_government_document_pdf',publisher:s.publisher,bodySha256:p.bodySha256,bodyBytes:p.bodyBytes,runId:'123:1',rawBodyRetained:true,reviewRequired:true,identityNameMentioned:true,claimedPublicationAt:null,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0}};});
+ assert.equal(sources.length,new Set(olson.reviewed.map(v=>v.sourceUrl)).size);
+ const result=reviewGovernmentOriginals(person,rows);
+ assert.equal(result.michiganChoices.length,olson.reviewed.length);
+ assert.equal(result.michiganWithheld,0);
+ assert.ok(result.michiganChoices.every(v=>Number.isInteger(v.journalNumber)));
+ assert.equal(result.michiganReviewUnavailable,false);
+ assert.equal(reviewGovernmentOriginals(person,[]).michiganChoices.length,0);
+ assert.equal(reviewGovernmentOriginals(member,rows).michiganChoices.length,0);
+ for(const bad of rows.map(r=>({...r,original_ok:false})))assert.equal(reviewGovernmentOriginals(person,[bad]).michiganChoices.length,0);
+ assert.equal(reviewGovernmentOriginals(person,[{...rows[0],archive_completed:false}]).michiganChoices.length,0);
+ assert.equal(reviewGovernmentOriginals(person,[rows[0],rows[0]]).michiganChoices.length,0);
+ assert.equal(reviewGovernmentOriginals(person,[{...rows[0],value:{...(rows[0].value as object),bodySha256:'a'.repeat(64)}}]).michiganChoices.length,0);
+ assert.equal(reviewGovernmentOriginals(person,[rows[0]]).michiganChoices.length,olson.reviewed.filter(v=>v.sourceUrl===sources[0].url).length);
+});
+
+test('bounded Olson loader accepts a growing reviewed subset up to all 216 pinned choices and rejects altered proofs',()=>{
+ const retained=new Map<string,RetainedGovernmentDocument>(pins.journals.map(j=>[j.sourceUrl,{sourceUrl:j.sourceUrl,publisher:'Fixture',pages:[],purpose:'Fixture',bodySha:j.bodySha256,receiptSha:'d'.repeat(64)}]));
+ // Test-only semantic labels: the source owner supplies actual reviewed questions.
+ const reviewed=pins.journals.flatMap(j=>j.records.map(v=>({...olson.reviewed[0],...v,
+   date:j.journal.date,journalNumber:j.journal.number,sourceUrl:j.sourceUrl,bodySha256:j.bodySha256,bodyBytes:j.bodyBytes,
+   bill:v.billHint??'HB1',question:'Fixture question',topic:'Fixture topic',outcome:'Fixture outcome'})));
+ assert.equal(reviewed.length,216);
+ const manifest={...olson,reviewed};
+ const result=reviewPinnedOlsonChoices(manifest,retained);
+ assert.equal(result.choices.length,216);
+ assert.equal(result.withheld,0);
+ assert.equal(result.unavailable,false);
+ const first=reviewed[0];
+ const alter=(row:typeof first)=>reviewPinnedOlsonChoices({...manifest,reviewed:[row,...reviewed.slice(1)]},retained);
+ for(const bad of [{...first,yeas:first.yeas+1},{...first,firstPdfPage:first.firstPdfPage+1},{...first,journalNumber:first.journalNumber+1},{...first,questionContextSha256:'a'.repeat(64)}]){
+   assert.equal(alter(bad).choices.length,215);assert.equal(alter(bad).withheld,1);
+ }
+ assert.equal(reviewPinnedOlsonChoices({...manifest,reviewed:[first,first]},retained).unavailable,true);
+ assert.equal(reviewPinnedOlsonChoices({...manifest,servingEligible:true},retained).unavailable,true);
+ assert.equal(reviewPinnedOlsonChoices(manifest,new Map()).withheld,216);
+ assert.equal(olsonQuestionKind('Third reading and passage'),'Passage');
+ assert.equal(olsonQuestionKind('Concur in Senate substitute S-1'),'Concurrence');
+ assert.equal(olsonQuestionKind('Adopt conference report'),'Conference report');
+ assert.equal(olsonQuestionKind('Shall the judgment of the Chair stand as the judgment of the House?'),'Procedural question');
 });

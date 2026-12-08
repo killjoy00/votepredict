@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { ROSTER_SHA,TYPES,previewRoster,filterPreview,isIncoming,districtFor,reviewPreviewArchive,groupPolicyObservations,type ArchiveRow } from '../src/legislators/preseason-preview.js';
+import { ROSTER_SHA,TYPES,previewRoster,filterPreview,isIncoming,districtFor,reviewPreviewArchive,groupPolicyObservations,countPoliciesWithoutClearPosition,type ArchiveRow } from '../src/legislators/preseason-preview.js';
 
 test('pinned preview uses all 201 unique seats and exactly 51 incoming identities, no activation',()=>{
   assert.equal(createHash('sha256').update(readFileSync('docs/evaluation/source-proof/2027-preseason-roster-20261126.json')).digest('hex'),ROSTER_SHA);
@@ -86,6 +86,29 @@ test('verified housing answers retain the question locator, qualification and no
     assert.equal(reviewPreviewArchive(member,[bad]).policies.length,0);
   }
 });
+test('profile counts explicitly undecided supported responses without rewriting labels or conditional directions',()=>{
+  const undecidedStatement={...housingStatement,direction:'undecided',directionalCandidate:true};
+  const undecidedValidation={...housingValidation,validations:[{...housingValidation.validations[0],direction:'undecided',status:'supported',clarification:null}]};
+  const result=reviewPreviewArchive(member,[row(undecidedValidation,{...housingRow,value:undecidedValidation,prior_value:{...housingPrior,statements:[undecidedStatement]}})]);
+  assert.equal(result.held,0);
+  assert.equal(result.policies.length,1);
+  const undecided=result.policies[0];
+  assert.equal(undecided.direction,'undecided');
+  assert.equal(undecided.nonDirectional,false);
+  assert.equal(undecided.reviewStatus,'supported');
+  assert.equal(countPoliciesWithoutClearPosition([undecided]),1);
+  assert.equal(countPoliciesWithoutClearPosition([
+    undecided,
+    {...undecided,nonDirectional:true,direction:'conflicting_context'},
+    {...undecided,nonDirectional:true},
+    {...undecided,direction:'open_to_discussion'},
+    {...undecided,direction:'conditional_support'},
+    {...undecided,direction:'supports_grants'},
+  ]),3);
+  const page=readFileSync('src/app/dashboard/legislators/preseason/[lrlId]/page.tsx','utf8');
+  assert.ok(page.includes('countPoliciesWithoutClearPosition(archive.policies)'));
+  assert.ok(page.includes("item.nonDirectional?'No clear position':label(item.direction)"));
+});
 test('duplicate exact validations of one prior review do not inflate policy counts',()=>{
   const result=reviewPreviewArchive(member,[housingRow,{...housingRow,sha256:'f'.repeat(64)}]);
   assert.equal(result.policies.length,0);assert.equal(result.held,2);
@@ -128,4 +151,13 @@ test('exact education PDF review displays candidate text only for pinned member,
  assert.equal(reviewPreviewArchive(m,[valid]).policies[0].sourceKind,'published_candidate_questionnaire');
  for(const bad of [row({...v,reviewMethod:'unreviewed'},{receipt_value:edReceipt}),row({...v,sourceRunId:'1:1'},{receipt_value:edReceipt}),row({...v,statements:[{...v.statements[0],pageNumber:2}]},{receipt_value:edReceipt}),row(v,{receipt_value:{...edReceipt,identityNameMentioned:false}}),row(v,{receipt_value:edReceipt,original_present:false})])assert.equal(reviewPreviewArchive(m,[bad]).policies.length,0);
  assert.equal(reviewPreviewArchive(m,[valid,{...valid,sha256:'f'.repeat(64)}]).policies.length,0);
+});
+
+test('finance labels only report versions corroborated by amendment index and filed report name',()=>{
+ const review=(reference:Record<string,unknown>)=>reviewPreviewArchive(member,[row({...originalFinance,reference:{...originalFinance.reference,...reference}},{media_type:TYPES.finance})]).finances[0];
+ assert.equal(review({amendment:0,reportName:'2026 Pre-General Report'}).filingVersion,'2026 Pre-General Report');
+ assert.equal(review({amendment:3,reportName:'2026 Pre-General Report - Amendment #3'}).filingVersion,'2026 Pre-General Report - Amendment #3');
+ for(const reference of [{},{amendment:1,reportName:'2026 Pre-General Report'},{amendment:-1,reportName:'2026 Pre-General Report - Amendment #-1'},{amendment:'2',reportName:'2026 Pre-General Report - Amendment #2'}]){
+   const result=review(reference);assert.equal(result.filingVersion,undefined);assert.equal(result.receiptsCents,1000);
+ }
 });

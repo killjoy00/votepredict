@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import type {PoolClient} from 'pg';
 import {normalizeMemberName,parseHouseVoteDetailHtml} from '@/sources/minnesota/house-votes';
-import {PRESEASON_LIMITS,type PreseasonBudget,PRESEASON_EVENT_TYPE,governmentArchiveTerminalEvent} from './2027-preseason-evidence-archive';
+import {PRESEASON_LIMITS,type PreseasonBudget,PRESEASON_EVENT_TYPE,governmentArchiveTerminalEvent,assertArchiveDailySlot} from './2027-preseason-evidence-archive';
 import {storeBlob} from './2027-daily-collection';
 
 const ROSTER_SHA='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
@@ -129,8 +129,7 @@ export async function archiveGovernmentHouseBatch(client:Pick<PoolClient,'query'
  if(targets.length<1||targets.length>PRESEASON_LIMITS.sources||captured.length+failures.length!==targets.length||new Set([...captured.map(x=>x.target.url),...failures.map(x=>x.sourceUrl)]).size!==targets.length)throw Error('HOUSE_ORIGINAL_BATCH_SCOPE');
  const expected=new Set(targets.map(t=>t.url));
  if(expected.size!==targets.length||captured.some(x=>!expected.has(x.target.url)||!targets.some(t=>t===x.target))||failures.some(x=>!expected.has(x.sourceUrl)))throw Error('HOUSE_ORIGINAL_BATCH_MEMBERSHIP');
- const starts=(await client.query<{count:number}>("SELECT count(*)::int AS count FROM evidence_content_blobs WHERE media_type=$1 AND accepted_at>=($2::date::timestamp AT TIME ZONE 'America/Chicago') AND accepted_at<(($2::date+1)::timestamp AT TIME ZONE 'America/Chicago') AND convert_from(body,'UTF8')::jsonb->>'state'='started'",[PRESEASON_EVENT_TYPE,day])).rows[0]?.count;
- if(starts!==0)throw Error('One preseason archive batch per day');
+ await assertArchiveDailySlot(client,batch,day);
  const prior=(await client.query<{url:string}>("SELECT DISTINCT convert_from(body,'UTF8')::jsonb->>'sourceUrl' AS url FROM evidence_content_blobs WHERE media_type=$1 LIMIT 1001",[HOUSE_ORIGINAL_TYPE])).rows;
  if(prior.length>1000)throw Error('HOUSE_ORIGINAL_PRIOR_BOUND');
  const existing=new Set(prior.map(x=>x.url));
