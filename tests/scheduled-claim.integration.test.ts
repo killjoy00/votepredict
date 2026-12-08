@@ -35,7 +35,8 @@ test('concurrent workers cannot double-claim an overdue forecast; resolved and r
   assert.equal((await a.query("SELECT next_run_at>now() as advanced FROM forecast_schedules WHERE forecast_id='due'")).rows[0].advanced,true);
   assert.equal((await a.query("SELECT count(*)::int as count FROM forecast_snapshot_runs WHERE forecast_id='due'")).rows[0].count,1);
   t.mock.method(appPool,'query',a.query.bind(a));
-  t.mock.method(appPool,'connect',async()=>({query:a.query.bind(a),release(){}}) as Awaited<ReturnType<typeof appPool.connect>>);
+  // A deliberately narrow transaction-client double; the test owns and releases a.
+  t.mock.method(appPool,'connect',async()=>({query:a.query.bind(a),release(){}}));
   assert.equal((await listSafeOutcomeCandidates('due','owner')).length,1);
   await assert.rejects(resolveSafeForecastOutcome({forecastId:'due',ownerUserId:'owner',voteEventId:'unknown'}));
   await a.query("UPDATE forecasts SET target_kind='enactment' WHERE id='due'");
