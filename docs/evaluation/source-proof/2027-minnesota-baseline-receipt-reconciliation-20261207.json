@@ -3,19 +3,19 @@
   "ownerIssue": 1697,
   "sourceHead": "1d340d72a83bba413cd0422f851ca10dd7c432ed",
   "observedAt": "2026-12-08T05:22:58.858Z",
-  "scope": "Read-only source-owner primary receipt and exact tuple reconciliation. Supersedes previous original retention checkpoint only; prior evidence ledger plus explicit one-row strong supplement remains non-serving. Not independent #1698 final signoff.",
+  "scope": "Read-only source-owner primary receipt and exact tuple reconciliation. Supersedes previous original retention checkpoint only; prior evidence ledger plus explicit one-row strong supplement remains non-serving. Not independent #1698 final signoff. Semantic counts updated with four exact public-source replays on Dec 8, without refreshing production receipt data; observedAt still denotes the original read-only receipt snapshot.",
   "summary": {
     "baseline": 533,
     "retainedChoices": 364,
-    "strong": 356,
-    "retainedAndStrong": 218,
+    "strong": 360,
+    "retainedAndStrong": 220,
     "originalsRetained": 58,
     "originalsPending": 121,
     "choicesPendingOriginal": 169,
-    "strongPendingOriginal": 138,
-    "retainedPendingStrong": 146,
+    "strongPendingOriginal": 140,
+    "retainedPendingStrong": 144,
     "pendingStrongSources": 110,
-    "remainingStrongAcceptance": 177
+    "remainingStrongAcceptance": 173
   },
   "perMember": {
     "15393": {
@@ -27,14 +27,14 @@
     "15496": {
       "baseline": 459,
       "retainedChoices": 290,
-      "strong": 302,
-      "retainedAndStrong": 164
+      "strong": 305,
+      "retainedAndStrong": 165
     },
     "15524": {
       "baseline": 54,
       "retainedChoices": 54,
-      "strong": 38,
-      "retainedAndStrong": 38
+      "strong": 39,
+      "retainedAndStrong": 39
     }
   },
   "rows": [
@@ -1143,7 +1143,8 @@
         "15496:257:HF2725:2022-05-22:13343:2"
       ],
       "strongKeys": [
-        "15496:257:HF2725:2022-05-11:13064:1"
+        "15496:257:HF2725:2022-05-11:13064:1",
+        "15496:257:HF2725:2022-05-22:13343:2"
       ],
       "disposition": "PENDING_OPERATOR_RETENTION",
       "servingEligible": false
@@ -1899,7 +1900,8 @@
         "15496:257:SF3008:2022-05-20:13262:2"
       ],
       "strongKeys": [
-        "15496:257:SF3008:2022-05-20:13262:2"
+        "15496:257:SF3008:2022-05-20:13262:2",
+        "15496:257:SF3008:2022-05-11:13082:1"
       ],
       "disposition": "PENDING_OPERATOR_RETENTION",
       "servingEligible": false
@@ -2456,7 +2458,9 @@
         "15496:249:HF2542:2019-05-06:5608:9",
         "15524:249:HF2542:2019-05-06:5608:9",
         "15496:249:HF2542:2019-05-06:5610:10",
-        "15524:249:HF2542:2019-05-06:5610:10"
+        "15524:249:HF2542:2019-05-06:5610:10",
+        "15496:249:HF2542:2019-05-06:5610:11",
+        "15524:249:HF2542:2019-05-06:5610:11"
       ],
       "disposition": "REUSE_VERIFIED_ORIGINAL_RECEIPT",
       "servingEligible": false
@@ -3465,5 +3469,6 @@
   ],
   "servingEligible": false,
   "canonicalWriteAllowed": false,
-  "modelWeight": 0
+  "modelWeight": 0,
+  "semanticSourceHead": "31e6fc0aadf8bf6ba8b1b2fb375cd6bd868992b3"
 }
