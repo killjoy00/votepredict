@@ -46,7 +46,7 @@
     }
   },
   "limitations": [
-    "Public text renderer available for five journal routes; direct original byte retrieval failed (DNS). Two attempted journal URLs were inaccessible to public text tool. These are retrieval-environment limits, not proof of unavailable official sources.",
+    "Public text renderer available for six journal routes; direct original byte retrieval failed (DNS). Two attempted journal URLs were inaccessible to public text tool. These are retrieval-environment limits, not proof of unavailable official sources.",
     "HF1951 detail text could not be reopened; prior frozen detail fingerprint and tuple retained. HF1507 and HF2542 detail text reopened; other review rows use prior frozen detail tuple. No current source-byte hashes fabricated.",
     "Do not weaken exact bill/roster/choice/tally/page/digest constraints, raise existing limits, admit or duplicate votes, or use approximate page matching without explicit event-specific source context. Source-size exceptions remain open."
   ],
