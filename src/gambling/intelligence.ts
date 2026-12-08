@@ -1,7 +1,7 @@
 import { loadCurrentCampaignFinanceContext } from '@/evidence/campaign-finance-store';
 import type { CampaignFinanceMemberContext } from '@/evidence/campaign-finance-snapshot';
 import { pool } from '@/lib/db';
-import {gamblingQuestionLabel,isHeldSf3414Question} from './evidence-display';
+import {gamblingQuestionLabel,isHeldGamblingNamedChoice,reviewedGamblingQuestion} from './evidence-display';
 import {
   classifyGamblingBill,
   gamblingTopicLabel,
@@ -559,18 +559,21 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
 function publicVoteRecords(votes: readonly GamblingVoteRecord[]): GamblingPublicRecord[] {
   const latestByBill = new Map<string, GamblingVoteRecord>();
   for (const vote of votes) {
-    // Do not promote the currently held SF3414 individual choices into
+    // Do not promote currently held individual choices into
     // the proposal summary. Canonical stored votes remain unchanged.
-    if (!isHeldSf3414Question(vote.identifier,vote.sessionSlug,vote.occurredOn)&&!latestByBill.has(vote.billId)) latestByBill.set(vote.billId, vote);
+    if (!isHeldGamblingNamedChoice(vote.identifier,vote.sessionSlug,vote.occurredOn)&&!latestByBill.has(vote.billId)) latestByBill.set(vote.billId, vote);
   }
-  return [...latestByBill.values()].map((vote) => ({
+  return [...latestByBill.values()].map((vote) => {
+    const review=reviewedGamblingQuestion(vote.identifier,vote.sessionSlug,vote.occurredOn,vote.yeaCount,vote.nayCount,vote.sourceUrl);
+    return ({
     kind: 'vote' as const,
     topic: vote.topic,
-    label: `${vote.choice === 'yea' ? 'Voted Yes' : 'Voted No'} on ${vote.identifier} — ${gamblingQuestionLabel(vote.voteKind,vote.isPassage)}`,
-    detail: `${vote.title} (${vote.sessionSlug}; ${vote.chamberName}, ${vote.occurredOn}; stored tally ${vote.yeaCount}-${vote.nayCount}). ${vote.motionText??'Exact question text not recorded.'} ${vote.scope==='embedded'?'Broader bill; this choice does not establish a position on each provision.':'This is a recorded question, not a general policy stance.'}`,
+    label: `${vote.choice === 'yea' ? 'Voted Yes' : 'Voted No'} on ${vote.identifier} — ${review?.label??gamblingQuestionLabel(vote.voteKind,vote.isPassage)}`,
+    detail: `${vote.title} (${vote.sessionSlug}; ${vote.chamberName}, ${vote.occurredOn}; stored tally ${vote.yeaCount}-${vote.nayCount}). ${review?.description??vote.motionText??'Exact question text not recorded.'} ${review?.note??''} ${vote.scope==='embedded'?'Broader bill; this choice does not establish a position on each provision.':'This is a recorded question, not a general policy stance.'}`,
     sourceUrl: vote.sourceUrl ?? 'https://www.leg.mn.gov/',
     occurredOn: vote.occurredOn,
-  }));
+  });
+  });
 }
 
 function topicSummary(topic: GamblingTopic, records: readonly GamblingPublicRecord[]): string {
