@@ -1,0 +1,3151 @@
+{
+  "schemaVersion": "2027-gambling-finance-execution-queue-v1",
+  "source": {
+    "commit": "80c0ce001d4e2285f811fafb97ec44e1d2842a1c",
+    "path": "docs/evaluation/source-proof/2027-gambling-finance-operator-handoff-20261206.json",
+    "blob": "a583687bb9b2968a85d80e8ed68006449be0a851"
+  },
+  "scope": "Existing retained originals only. Machine replay is not visual or transaction certification.",
+  "currentShards": [
+    {
+      "shard": 1,
+      "reports": 20,
+      "bytes": 722973,
+      "lrlIds": [
+        "15538",
+        "15631",
+        "15485",
+        "15629",
+        "15458",
+        "15395",
+        "15623",
+        "15656",
+        "15577",
+        "15657",
+        "15591",
+        "15703",
+        "15592",
+        "15658",
+        "15593",
+        "15594",
+        "15435",
+        "15651",
+        "15540",
+        "15648"
+      ]
+    },
+    {
+      "shard": 2,
+      "reports": 20,
+      "bytes": 690281,
+      "lrlIds": [
+        "15579",
+        "15636",
+        "15595",
+        "15537",
+        "15428",
+        "15596",
+        "15541",
+        "15659",
+        "15597",
+        "15580",
+        "15660",
+        "15534",
+        "15445",
+        "15301",
+        "15347",
+        "10709",
+        "15661",
+        "15662",
+        "15687",
+        "15663"
+      ]
+    },
+    {
+      "shard": 3,
+      "reports": 20,
+      "bytes": 665104,
+      "lrlIds": [
+        "15393",
+        "15564",
+        "15664",
+        "15665",
+        "15688",
+        "15647",
+        "15429",
+        "15489",
+        "15600",
+        "15601",
+        "15350",
+        "15666",
+        "15542",
+        "15481",
+        "15627",
+        "15645",
+        "15483",
+        "15602",
+        "15667",
+        "15603"
+      ]
+    },
+    {
+      "shard": 4,
+      "reports": 20,
+      "bytes": 671149,
+      "lrlIds": [
+        "15668",
+        "15604",
+        "15689",
+        "15544",
+        "15646",
+        "15496",
+        "15669",
+        "15561",
+        "15560",
+        "15366",
+        "12268",
+        "15702",
+        "15605",
+        "15606",
+        "15545",
+        "15670",
+        "10123",
+        "15690",
+        "15500",
+        "15626"
+      ]
+    },
+    {
+      "shard": 5,
+      "reports": 20,
+      "bytes": 643270,
+      "lrlIds": [
+        "15491",
+        "15632",
+        "15643",
+        "15487",
+        "15360",
+        "15409",
+        "15653",
+        "15607",
+        "15671",
+        "15438",
+        "15608",
+        "15314",
+        "15455",
+        "15476",
+        "15609",
+        "15691",
+        "15672",
+        "15611",
+        "15382",
+        "15673"
+      ]
+    },
+    {
+      "shard": 6,
+      "reports": 20,
+      "bytes": 877914,
+      "lrlIds": [
+        "15652",
+        "15381",
+        "15507",
+        "15640",
+        "15692",
+        "15674",
+        "15614",
+        "15582",
+        "15675",
+        "15505",
+        "15693",
+        "15634",
+        "15510",
+        "15583",
+        "15676",
+        "15677",
+        "15466",
+        "15678",
+        "15650",
+        "10403"
+      ]
+    },
+    {
+      "shard": 7,
+      "reports": 20,
+      "bytes": 829605,
+      "lrlIds": [
+        "15679",
+        "15680",
+        "15584",
+        "15617",
+        "15512",
+        "15585",
+        "15681",
+        "15682",
+        "15398",
+        "15396",
+        "12269",
+        "15694",
+        "15618",
+        "15513",
+        "15555",
+        "15619",
+        "15450",
+        "10772",
+        "15655",
+        "15621"
+      ]
+    },
+    {
+      "shard": 8,
+      "reports": 20,
+      "bytes": 802959,
+      "lrlIds": [
+        "15620",
+        "15441",
+        "15622",
+        "15556",
+        "15630",
+        "15515",
+        "15695",
+        "15633",
+        "15517",
+        "15696",
+        "15518",
+        "15567",
+        "15697",
+        "15683",
+        "15625",
+        "15549",
+        "15568",
+        "12282",
+        "15698",
+        "15523"
+      ]
+    },
+    {
+      "shard": 9,
+      "reports": 20,
+      "bytes": 719135,
+      "lrlIds": [
+        "15684",
+        "15701",
+        "15563",
+        "15524",
+        "15557",
+        "15526",
+        "15527",
+        "15473",
+        "15436",
+        "15685",
+        "15558",
+        "15571",
+        "15642",
+        "15699",
+        "15468",
+        "15551",
+        "15317",
+        "15535",
+        "15528",
+        "15649"
+      ]
+    },
+    {
+      "shard": 10,
+      "reports": 20,
+      "bytes": 662195,
+      "lrlIds": [
+        "15638",
+        "15529",
+        "10142",
+        "15531",
+        "15639",
+        "15559",
+        "15572",
+        "15552",
+        "15588",
+        "15654",
+        "15444",
+        "15284",
+        "15573",
+        "15686",
+        "15700",
+        "15575",
+        "15553",
+        "15589",
+        "15576",
+        "15533"
+      ]
+    },
+    {
+      "shard": 11,
+      "reports": 1,
+      "bytes": 49546,
+      "lrlIds": [
+        "15380"
+      ]
+    }
+  ],
+  "historicalPages": [
+    {
+      "originalSha256": "10c86325b356ce19662125a1facd8e23d9b57182e7ebf0b77596f4baffe44e7e",
+      "page": 7,
+      "reportVersionIds": [
+        "17876:22:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17876&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "2a0e2bac6a2cd45a2411493d99f8afc80a63fd2ed413e3d23dbcb2ebae106c1d",
+          "lrlId": "15491",
+          "filerRegistration": "17876",
+          "counterpartyRegistration": "40550",
+          "date": "2022-10-24",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17876:22:pcc:YE:0:0",
+              "page": 7,
+              "transactionLine": 56,
+              "originalSha256": "10c86325b356ce19662125a1facd8e23d9b57182e7ebf0b77596f4baffe44e7e",
+              "transactionLineSha256": "90dfa01210a87b55c5b91da02ae8814b4cce61824986073b7d2200ea33b39e59",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "9ec604bae705fb128371e4560dfa74b82f0faf5b8a80aadc91039df07e3ebdc2",
+          "lrlId": "15491",
+          "filerRegistration": "17876",
+          "counterpartyRegistration": "30555",
+          "date": "2022-09-02",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17876:22:pcc:YE:0:0",
+              "page": 7,
+              "transactionLine": 45,
+              "originalSha256": "10c86325b356ce19662125a1facd8e23d9b57182e7ebf0b77596f4baffe44e7e",
+              "transactionLineSha256": "94a68bdcd0c42a2831e02004db1caf14c87695f8e3c2f69c5966d20da3c41f56",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "be88bfce1ef91bced5c06a1bceeba3dd39443abfe4dd412c6b00c95590e62fc8",
+          "lrlId": "15491",
+          "filerRegistration": "17876",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-28",
+          "amountCents": 20000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17876:22:pcc:YE:0:0",
+              "page": 7,
+              "transactionLine": 55,
+              "originalSha256": "10c86325b356ce19662125a1facd8e23d9b57182e7ebf0b77596f4baffe44e7e",
+              "transactionLineSha256": "6c73dcb5e7b67332fedf43a2b8872b4cfbec6fd206880dafe7b42e5bbc82f6d6",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "1947e81e20785d446ce9a4ffb19d09cfcd68f4cd5cf5e04ac0609eb407eff5c2",
+      "page": 5,
+      "reportVersionIds": [
+        "18500:22:pcc:E:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18500&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "5c97b21d591018112a0b62c9cb041acc1ab79b1ca9fcc081571e390eda55b298",
+          "lrlId": "15466",
+          "filerRegistration": "18500",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-19",
+          "amountCents": 50000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18500:22:pcc:E:0:0",
+              "page": 5,
+              "transactionLine": 23,
+              "originalSha256": "1947e81e20785d446ce9a4ffb19d09cfcd68f4cd5cf5e04ac0609eb407eff5c2",
+              "transactionLineSha256": "3585f9da2d3eb7469f8070269abca6c378b7bd9a73759bfb0e19edf067f25a80",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18500&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "f420db183b57e2eb5033e028c8c6f43d148bb39559396ae2cc56bd42dc343766",
+          "lrlId": "15466",
+          "filerRegistration": "18500",
+          "counterpartyRegistration": "40550",
+          "date": "2022-09-30",
+          "amountCents": 50000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18500:22:pcc:E:0:0",
+              "page": 5,
+              "transactionLine": 24,
+              "originalSha256": "1947e81e20785d446ce9a4ffb19d09cfcd68f4cd5cf5e04ac0609eb407eff5c2",
+              "transactionLineSha256": "277ffba924a13fddf72b4a9bd60454d6945121b9aa23098d8b287663c4ed9491",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18500&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "fa538eff330e6589f1b988ca40ef16c05625ea7b80998ccb33bee4dcdc4d0c79",
+          "lrlId": "15466",
+          "filerRegistration": "18500",
+          "counterpartyRegistration": "40889",
+          "date": "2022-08-19",
+          "amountCents": 100000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18500:22:pcc:E:0:0",
+              "page": 5,
+              "transactionLine": 8,
+              "originalSha256": "1947e81e20785d446ce9a4ffb19d09cfcd68f4cd5cf5e04ac0609eb407eff5c2",
+              "transactionLineSha256": "924e08a165b03616645cd4fb2db9f1e0ddea2792144ad0e56a008d8d85d3f518",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18500&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "3026c2c3b1138c8bed607c3affc847fe47001a3a361d5bf94c1ab293d6433329",
+      "page": 8,
+      "reportVersionIds": [
+        "17964:22:pcc:E:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=17964&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "924f529df8beda5872e0a3d9e2b6f2e2556720de1b7ae4e1281502e7aea35c84",
+          "lrlId": "15483",
+          "filerRegistration": "17964",
+          "counterpartyRegistration": "30555",
+          "date": "2022-09-27",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17964:22:pcc:E:0:1",
+              "page": 8,
+              "transactionLine": 48,
+              "originalSha256": "3026c2c3b1138c8bed607c3affc847fe47001a3a361d5bf94c1ab293d6433329",
+              "transactionLineSha256": "88d7d8da114809c909a273ee2268ab91b58104bbc58e975ae51a0e0587c1211d",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=17964&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "db66b8302d265ee6d290e6b2893463b509139e6778306e1209c6f3a775770b3e",
+          "lrlId": "15483",
+          "filerRegistration": "17964",
+          "counterpartyRegistration": "40550",
+          "date": "2022-10-21",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17964:22:pcc:E:0:1",
+              "page": 8,
+              "transactionLine": 59,
+              "originalSha256": "3026c2c3b1138c8bed607c3affc847fe47001a3a361d5bf94c1ab293d6433329",
+              "transactionLineSha256": "fcf9c1f1af7b7e43e28e7a18c7e044780eb922f757ea0fffb6cd9be55304d750",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=17964&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "f5a0a99f21d076de367a83fb4ef40b6956b48c8436231bf5b45fcc6d2e9cd25c",
+          "lrlId": "15483",
+          "filerRegistration": "17964",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-27",
+          "amountCents": 20000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17964:22:pcc:E:0:1",
+              "page": 8,
+              "transactionLine": 58,
+              "originalSha256": "3026c2c3b1138c8bed607c3affc847fe47001a3a361d5bf94c1ab293d6433329",
+              "transactionLineSha256": "df420351e753ca4766dd0829d78f6497386dca3810084a2a65ef8d870c8bfbc8",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=17964&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "5031498687dd07702148b0b1c1f3a8d2120f721d88c89737d3af5eb7d43ad9b4",
+      "page": 8,
+      "reportVersionIds": [
+        "17481:22:pcc:YE:0:2"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17481&amend=2"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "6a68adb353e747c4a3094fce66883ae733f1d7dbb3d727fcafd46b5560bc9d0b",
+          "lrlId": "15380",
+          "filerRegistration": "17481",
+          "counterpartyRegistration": "30555",
+          "date": "2022-10-06",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17481:22:pcc:YE:0:2",
+              "page": 8,
+              "transactionLine": 54,
+              "originalSha256": "5031498687dd07702148b0b1c1f3a8d2120f721d88c89737d3af5eb7d43ad9b4",
+              "transactionLineSha256": "d9857878593750c63e8f1f34f8291451662ed8c16773ff6377dc39fea99e702e",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17481&amend=2",
+              "amendment": 2,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "6cf29e459526bc597c38bd9746ae923ade9b84cbb14d9b5954c555f4ebccad8d",
+          "lrlId": "15380",
+          "filerRegistration": "17481",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-17",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17481:22:pcc:YE:0:2",
+              "page": 8,
+              "transactionLine": 59,
+              "originalSha256": "5031498687dd07702148b0b1c1f3a8d2120f721d88c89737d3af5eb7d43ad9b4",
+              "transactionLineSha256": "a104c959793f9589c1e13f89b83c43ddcef7bf9d4a392aac9a5a2c8979ef1239",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17481&amend=2",
+              "amendment": 2,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "b3f1ca7664f8ea7ed99731a9206aa3fd98343f2e051797f4e7ba7205b0a0d58c",
+          "lrlId": "15380",
+          "filerRegistration": "17481",
+          "counterpartyRegistration": "40550",
+          "date": "2022-10-31",
+          "amountCents": 20000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17481:22:pcc:YE:0:2",
+              "page": 8,
+              "transactionLine": 60,
+              "originalSha256": "5031498687dd07702148b0b1c1f3a8d2120f721d88c89737d3af5eb7d43ad9b4",
+              "transactionLineSha256": "b1f20e07b4c2738f1e9b434f731f132704556251951ec9448bcf5dddfb2af06d",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17481&amend=2",
+              "amendment": 2,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "bf1afa3e8212cae22ebc3274921d02fef352af28625b1b2fae089f0aebab26d7",
+      "page": 6,
+      "reportVersionIds": [
+        "16553:22:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=16553&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "0bb630eaa820b084bbb1a94122a06024fd579b6251c1de5a08456d5a79ba4eb6",
+          "lrlId": "10772",
+          "filerRegistration": "16553",
+          "counterpartyRegistration": "40550",
+          "date": "2022-10-15",
+          "amountCents": 20000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "16553:22:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 60,
+              "originalSha256": "bf1afa3e8212cae22ebc3274921d02fef352af28625b1b2fae089f0aebab26d7",
+              "transactionLineSha256": "4c4e7f4e7a57d87b23447ac77b1b3a4ade2d9a4697daaa1f7b7210fd08c409bd",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=16553&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "1e1f1a54b1b8f5324546e3312160805d207324491c6c54ef8f5513bc5e89e803",
+          "lrlId": "10772",
+          "filerRegistration": "16553",
+          "counterpartyRegistration": "30555",
+          "date": "2022-10-03",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "16553:22:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 49,
+              "originalSha256": "bf1afa3e8212cae22ebc3274921d02fef352af28625b1b2fae089f0aebab26d7",
+              "transactionLineSha256": "9c497850638fdea883c38650ecead58354d8e3c55a65bd9bd73754b3bf17289b",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=16553&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "27a4fb67cb655c6878ce89abe73d735cd31ba25d710e1c0517c61c1926719d8c",
+          "lrlId": "10772",
+          "filerRegistration": "16553",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-21",
+          "amountCents": 20000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "16553:22:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 59,
+              "originalSha256": "bf1afa3e8212cae22ebc3274921d02fef352af28625b1b2fae089f0aebab26d7",
+              "transactionLineSha256": "1f81b345d1525a318888458917dd48ae8b015ddd68990a85ad3f020957455390",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=16553&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "0f7b13e637e9c086a577fd1e2ca18b3402b75eba3fd0c8406e61add7e80ea7e8",
+      "page": 8,
+      "reportVersionIds": [
+        "17994:22:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17994&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "83aee91db294e2dfd7072fca5cc882ec3d654069c0a9685beb272cc649849dbd",
+          "lrlId": "15489",
+          "filerRegistration": "17994",
+          "counterpartyRegistration": "40550",
+          "date": "2022-10-28",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17994:22:pcc:YE:0:1",
+              "page": 8,
+              "transactionLine": 28,
+              "originalSha256": "0f7b13e637e9c086a577fd1e2ca18b3402b75eba3fd0c8406e61add7e80ea7e8",
+              "transactionLineSha256": "df0d1bea9ce01f73b32db0fb1107a5775c1c0a069739c6a291b0baaacff3c1fd",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17994&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "d66aebdd4146dd9e80886d044c21ea2ec404f96826588ca1ea58b55710dddfe7",
+          "lrlId": "15489",
+          "filerRegistration": "17994",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-25",
+          "amountCents": 20000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17994:22:pcc:YE:0:1",
+              "page": 8,
+              "transactionLine": 27,
+              "originalSha256": "0f7b13e637e9c086a577fd1e2ca18b3402b75eba3fd0c8406e61add7e80ea7e8",
+              "transactionLineSha256": "f76fb231336d412ff4767f7de1893f72586d3efc36a345001012bbb955ead7b6",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17994&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "12bc5d4e699c6438b903115d0a440e1b3125570e02f39f6afc68c08b0b3e3331",
+      "page": 5,
+      "reportVersionIds": [
+        "18500:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18500&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "851e55ee21468492b88c2cc0e24f7cbcd0e87ee82a463f7b2bd3fde949661683",
+          "lrlId": "15466",
+          "filerRegistration": "18500",
+          "counterpartyRegistration": "30555",
+          "date": "2025-08-08",
+          "amountCents": 100000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18500:25:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 18,
+              "originalSha256": "12bc5d4e699c6438b903115d0a440e1b3125570e02f39f6afc68c08b0b3e3331",
+              "transactionLineSha256": "637a4d3a329d34842a683f09222090a13c17b489c587fe2da8a86c98e459773c",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "cc4c6bd0ee4c30e89415d5367d99ea7f2d8446dda6f984710447f9339e854990",
+          "lrlId": "15466",
+          "filerRegistration": "18500",
+          "counterpartyRegistration": "40550",
+          "date": "2025-01-09",
+          "amountCents": 100000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18500:25:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 22,
+              "originalSha256": "12bc5d4e699c6438b903115d0a440e1b3125570e02f39f6afc68c08b0b3e3331",
+              "transactionLineSha256": "2787a03baac344ce7e1aca92458cc0816ca5b284b5501d728348332875e23897",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "2409575ab5385102bdf670551ed194803cbc7c99aa5649d77aeee1c48996d888",
+      "page": 6,
+      "reportVersionIds": [
+        "18011:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18011&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "c5c42d8966b522f189f424084f691001654bc3881796f774df3b7af3dd5b5449",
+          "lrlId": "15485",
+          "filerRegistration": "18011",
+          "counterpartyRegistration": "30750",
+          "date": "2025-10-21",
+          "amountCents": 50000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18011:25:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 7,
+              "originalSha256": "2409575ab5385102bdf670551ed194803cbc7c99aa5649d77aeee1c48996d888",
+              "transactionLineSha256": "373e7bcce41b30287715d80450e0901cab87091a78b99137d00de59279ac3129",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18011&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "d4faf5a0c231b4d5a070aae3809940384461213a4f1ada0fd413264802e7a2c0",
+          "lrlId": "15485",
+          "filerRegistration": "18011",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-10",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18011:25:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 6,
+              "originalSha256": "2409575ab5385102bdf670551ed194803cbc7c99aa5649d77aeee1c48996d888",
+              "transactionLineSha256": "fd13b126a4da804a49b676861cb15ac2f122b897ed43511f0de5d4992af65f9a",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18011&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "28933033b1435c55178bec6c24840550742e16c4d19d0393b6a831d33bbf2ef4",
+      "page": 13,
+      "reportVersionIds": [
+        "18430:22:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18430&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "affd5214929f7bb7aeb415ef4506b67a95ba11c387e8555d424798e10d1e2bf1",
+          "lrlId": "15564",
+          "filerRegistration": "18430",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-05",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18430:22:pcc:YE:0:1",
+              "page": 13,
+              "transactionLine": 40,
+              "originalSha256": "28933033b1435c55178bec6c24840550742e16c4d19d0393b6a831d33bbf2ef4",
+              "transactionLineSha256": "5d3fc512c8bb0b48d98873d4b0a9e13bdd4d9cb3ab9bd0f29f357673486c3050",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18430&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "fccd90a687fc10836ca8b0a1d956d7dbc382bab2afb4983e36cd64f40d99a325",
+          "lrlId": "15564",
+          "filerRegistration": "18430",
+          "counterpartyRegistration": "40550",
+          "date": "2022-10-17",
+          "amountCents": 20000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18430:22:pcc:YE:0:1",
+              "page": 13,
+              "transactionLine": 41,
+              "originalSha256": "28933033b1435c55178bec6c24840550742e16c4d19d0393b6a831d33bbf2ef4",
+              "transactionLineSha256": "25c568a5d6fe71575b23f2a816ec8a76c4d3dc8fa6a8d80a08821835960aa0a4",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18430&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "37a918b0f6088f5136c912ab6ca1fbfb6ed234955df75be7a27862aa3cef90b8",
+      "page": 8,
+      "reportVersionIds": [
+        "15667:22:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=15667&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "9e53c60b59d828b2ee1cea31ae4c543b2736aece4bd4143a2987c71c0b0284dc",
+          "lrlId": "10142",
+          "filerRegistration": "15667",
+          "counterpartyRegistration": "40550",
+          "date": "2022-10-19",
+          "amountCents": 20000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "15667:22:pcc:YE:0:0",
+              "page": 8,
+              "transactionLine": 6,
+              "originalSha256": "37a918b0f6088f5136c912ab6ca1fbfb6ed234955df75be7a27862aa3cef90b8",
+              "transactionLineSha256": "613f5b7a4a463ec7e777c7d917395205c260e3e82ec2c89702e0c136e418289d",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=15667&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "bbcc343f6f29b8090f87b5eb8855888638c2fca8c6019af6a87a7f39a8ecae2c",
+          "lrlId": "10142",
+          "filerRegistration": "15667",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-02",
+          "amountCents": 20000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "15667:22:pcc:YE:0:0",
+              "page": 8,
+              "transactionLine": 5,
+              "originalSha256": "37a918b0f6088f5136c912ab6ca1fbfb6ed234955df75be7a27862aa3cef90b8",
+              "transactionLineSha256": "352ef947b2355d81f4a30ed929f68840826b9c620542fb0d011142205aafd739",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=15667&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "507853de8b6905cb5193452c91599137ad131975ba74ae1e6399a44788057aab",
+      "page": 7,
+      "reportVersionIds": [
+        "18406:22:pcc:E:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18406&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "4b04bf00f43bf287152f18225eaa37c966dcd8f3bcd6d3943092d6b6287eda1f",
+          "lrlId": "15445",
+          "filerRegistration": "18406",
+          "counterpartyRegistration": "30315",
+          "date": "2022-08-12",
+          "amountCents": 50000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18406:22:pcc:E:0:0",
+              "page": 7,
+              "transactionLine": 28,
+              "originalSha256": "507853de8b6905cb5193452c91599137ad131975ba74ae1e6399a44788057aab",
+              "transactionLineSha256": "137b958d4ad94b1118adedcad07cb20fbfe0a89e0046c5523a115ecf7caf5a40",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18406&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "ceb74b65495d3fbb8ef463b3d6ab499919b6ae021d10f78b4fd7b3a478b20cff",
+          "lrlId": "15445",
+          "filerRegistration": "18406",
+          "counterpartyRegistration": "30563",
+          "date": "2022-09-20",
+          "amountCents": 50000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18406:22:pcc:E:0:0",
+              "page": 7,
+              "transactionLine": 18,
+              "originalSha256": "507853de8b6905cb5193452c91599137ad131975ba74ae1e6399a44788057aab",
+              "transactionLineSha256": "63a7b3d7e13c5633621dbc4d6116cb602fcdceb4a69ace5432b964d9e35f2de5",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18406&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "5e31efa540f282ea44015e1cb7d2aa0def018b134d70186a766a036ff229203e",
+      "page": 5,
+      "reportVersionIds": [
+        "17481:25:pcc:YE:0:2"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17481&amend=2"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "3166938a62f2a968695ee70bd8cc7636355141aacd6d2189bdc3456df87129f4",
+          "lrlId": "15380",
+          "filerRegistration": "17481",
+          "counterpartyRegistration": "30750",
+          "date": "2025-11-17",
+          "amountCents": 30000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17481:25:pcc:YE:0:2",
+              "page": 5,
+              "transactionLine": 6,
+              "originalSha256": "5e31efa540f282ea44015e1cb7d2aa0def018b134d70186a766a036ff229203e",
+              "transactionLineSha256": "5a89afa8a3ea04661494b9aae0a2e8423ebda1f69796ab014219fe807a0a3a88",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17481&amend=2",
+              "amendment": 2,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "38e1624c7d57e3ad764b8150a8dd5f1ec01ae52eaffb911a6e901e2ebced63d9",
+          "lrlId": "15380",
+          "filerRegistration": "17481",
+          "counterpartyRegistration": "30555",
+          "date": "2025-09-16",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17481:25:pcc:YE:0:2",
+              "page": 5,
+              "transactionLine": 22,
+              "originalSha256": "5e31efa540f282ea44015e1cb7d2aa0def018b134d70186a766a036ff229203e",
+              "transactionLineSha256": "923d868fcd463b78237d42c97f5b421ea50a0a881335311eac12c82095eb0956",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17481&amend=2",
+              "amendment": 2,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "8a23f55091aa10134bba9d2cfcbdcee2bfff892780815bd4bc73f3c28bd66915",
+      "page": 5,
+      "reportVersionIds": [
+        "17994:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17994&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "89ef8f0251a7c1d86c698437cb0350ea1eb7b55dd27c98fedcd516c533df914b",
+          "lrlId": "15489",
+          "filerRegistration": "17994",
+          "counterpartyRegistration": "30750",
+          "date": "2025-12-29",
+          "amountCents": 50000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17994:25:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 14,
+              "originalSha256": "8a23f55091aa10134bba9d2cfcbdcee2bfff892780815bd4bc73f3c28bd66915",
+              "transactionLineSha256": "a2bb7307bc773b775565c13e93129d0a03bc6c456201f18607436ec201c252bf",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17994&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "b56cf381c191e9a362eebe22e5741dee30bbdfcfbe248caf093401a439ca50b5",
+          "lrlId": "15489",
+          "filerRegistration": "17994",
+          "counterpartyRegistration": "30555",
+          "date": "2025-11-01",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17994:25:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 22,
+              "originalSha256": "8a23f55091aa10134bba9d2cfcbdcee2bfff892780815bd4bc73f3c28bd66915",
+              "transactionLineSha256": "51286aaf4689af85926cf6fe239175d6560b5945ce8582dfb5958e8b66569aa0",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17994&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "a039173fc3fe7451358826d6dacde5d8a535bc2aed1a1824f65aa95926c2e256",
+      "page": 4,
+      "reportVersionIds": [
+        "18864:24:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18864&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "0f0615fb011f5cd38b15a5b06fb044f3c157193dc275c37363625c2be63745c7",
+          "lrlId": "15455",
+          "filerRegistration": "18864",
+          "counterpartyRegistration": "30555",
+          "date": "2024-12-26",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18864:24:pcc:YE:0:0",
+              "page": 4,
+              "transactionLine": 10,
+              "originalSha256": "a039173fc3fe7451358826d6dacde5d8a535bc2aed1a1824f65aa95926c2e256",
+              "transactionLineSha256": "9834559530d9eab8bf38501c3f20ce5886b26552503ac828e310a0d7d55a29a2",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18864&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "3ac205a53e3858e28458d3ddf4d9c1336cb615caed93cf90077f5ae105df0575",
+          "lrlId": "15455",
+          "filerRegistration": "18864",
+          "counterpartyRegistration": "40550",
+          "date": "2024-02-09",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18864:24:pcc:YE:0:0",
+              "page": 4,
+              "transactionLine": 14,
+              "originalSha256": "a039173fc3fe7451358826d6dacde5d8a535bc2aed1a1824f65aa95926c2e256",
+              "transactionLineSha256": "4d302e8d7d4910e92d7532ab93bc74acc87a7d25e19f8fcd5b2779cc58cc25db",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18864&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "b03462fc7ac658f80b0dbecf511b16aef4039e151c9c5f1b5237f562a3f4586e",
+      "page": 20,
+      "reportVersionIds": [
+        "18443:22:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18443&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "40b8583cec07f97cbadf201a242695b77bd84bdb3640b78dd55a0ca1a67a122f",
+          "lrlId": "15284",
+          "filerRegistration": "18443",
+          "counterpartyRegistration": "40550",
+          "date": "2022-10-31",
+          "amountCents": 50000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18443:22:pcc:YE:0:0",
+              "page": 20,
+              "transactionLine": 11,
+              "originalSha256": "b03462fc7ac658f80b0dbecf511b16aef4039e151c9c5f1b5237f562a3f4586e",
+              "transactionLineSha256": "8e6cee2cc2b06788fbe4e3a2058f2db40cd1adc4613dcdf998d2beb104756795",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_review_required"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "df47bcf98e5b85f8310108434cdba12032a94ed2607e7e33f06df56d281edce3",
+          "lrlId": "15284",
+          "filerRegistration": "18443",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-28",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18443:22:pcc:YE:0:0",
+              "page": 20,
+              "transactionLine": 10,
+              "originalSha256": "b03462fc7ac658f80b0dbecf511b16aef4039e151c9c5f1b5237f562a3f4586e",
+              "transactionLineSha256": "5bc0d900950780e519406809a8cd7f3ed774ae4fa1a1cea5f94c990423a57fa1",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_review_required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "page": 10,
+      "reportVersionIds": [
+        "18781:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "c5c712a82f27d9e1409b5809ee241d8f9aaf31f3e6b47bff385df8ebedc3851f",
+          "lrlId": "15582",
+          "filerRegistration": "18781",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-13",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18781:25:pcc:YE:0:0",
+              "page": 10,
+              "transactionLine": 10,
+              "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+              "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        },
+        {
+          "legacyRowKey": "f218bdb2dfe0d3511aa5edd03e29c6f0260f85b665f27d14754bbbf553ee850c",
+          "lrlId": "15582",
+          "filerRegistration": "18781",
+          "counterpartyRegistration": "30750",
+          "date": "2025-12-13",
+          "amountCents": 30000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18781:25:pcc:YE:0:0",
+              "page": 10,
+              "transactionLine": 11,
+              "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+              "transactionLineSha256": "e56d4d7a0280bff0bfb9ad88b4c9c9dfa66ac89dc84b255fdf5cdc889b62d6ff",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+      "page": 5,
+      "reportVersionIds": [
+        "18509:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18509&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "8d1bde348d7ad1d20a3ab445d472e78c1f04d1d80dee82eb47f9faced298a784",
+          "lrlId": "15558",
+          "filerRegistration": "18509",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-13",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18509:25:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 12,
+              "originalSha256": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+              "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18509&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+      "page": 6,
+      "reportVersionIds": [
+        "18509:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18509&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "d92cedce8a63dad87d775304f422e6146ef562b0a915138f3fb0878d3d0de34b",
+          "lrlId": "15558",
+          "filerRegistration": "18509",
+          "counterpartyRegistration": "30555",
+          "date": "2025-10-14",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18509:25:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 34,
+              "originalSha256": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+              "transactionLineSha256": "fa751b4409ddc712ac25b0900392f49eb8329814f9fcb21ce7869f62f729220c",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18509&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "0889e673535a0aba5b53dc26d5904db3cfab48f87e822552557f47b78bfa0330",
+      "page": 7,
+      "reportVersionIds": [
+        "17964:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17964&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "13b84ec086d649ae3249c6b1fc4db798c9158293f5dbd1c5568cde8b9fd1ad64",
+          "lrlId": "15483",
+          "filerRegistration": "17964",
+          "counterpartyRegistration": "30555",
+          "date": "2025-09-02",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17964:25:pcc:YE:0:0",
+              "page": 7,
+              "transactionLine": 46,
+              "originalSha256": "0889e673535a0aba5b53dc26d5904db3cfab48f87e822552557f47b78bfa0330",
+              "transactionLineSha256": "8e695e3a00669f6b0ea098802f0176331ce33e2db4686e67c9fb92016c98d4fe",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17964&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "091afce8b5f92056f18e43c189551c8abce28f9e36576d5ef5dcbc850c429eaf",
+      "page": 12,
+      "reportVersionIds": [
+        "18466:22:pcc:E:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18466&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "66bcfede383540c6a0b34e87bb0a16ea1689d7d0e162aa12edea6b1ae98b944f",
+          "lrlId": "15557",
+          "filerRegistration": "18466",
+          "counterpartyRegistration": "40550",
+          "date": "2022-10-24",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18466:22:pcc:E:0:1",
+              "page": 12,
+              "transactionLine": 30,
+              "originalSha256": "091afce8b5f92056f18e43c189551c8abce28f9e36576d5ef5dcbc850c429eaf",
+              "transactionLineSha256": "90dfa01210a87b55c5b91da02ae8814b4cce61824986073b7d2200ea33b39e59",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18466&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "0cdec511931015c56ab569ce01ae9f4730dbe17e138fdb5a0fb18af22ee049cb",
+      "page": 5,
+      "reportVersionIds": [
+        "17964:23:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17964&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "0771c76d3a64aa7db29c11a718f9955057032f61f3080c151ac30f0594298958",
+          "lrlId": "15483",
+          "filerRegistration": "17964",
+          "counterpartyRegistration": "30555",
+          "date": "2023-10-10",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17964:23:pcc:YE:0:1",
+              "page": 5,
+              "transactionLine": 34,
+              "originalSha256": "0cdec511931015c56ab569ce01ae9f4730dbe17e138fdb5a0fb18af22ee049cb",
+              "transactionLineSha256": "39395a1f2ef77612de854bb4b0b776f6eb71e45a86dc2f8e44297fac2ab53d24",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17964&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "0cf5ee7d69580bb9c7100a0353f2660c84f8778863792407c373b40b929389e3",
+      "page": 5,
+      "reportVersionIds": [
+        "18406:21:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18406&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "9cefd44c756f5fcc988e35e8770803c19fa5a66b2580591725965d82bd5f6101",
+          "lrlId": "15445",
+          "filerRegistration": "18406",
+          "counterpartyRegistration": "30555",
+          "date": "2021-12-10",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18406:21:pcc:YE:0:1",
+              "page": 5,
+              "transactionLine": 62,
+              "originalSha256": "0cf5ee7d69580bb9c7100a0353f2660c84f8778863792407c373b40b929389e3",
+              "transactionLineSha256": "87b4625f9d11a45ca9e80671e8361a802d1661d3c10cfcddab14a4b0b27e3f74",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18406&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "13e19ac659823d4ee24ae2fc5db57576dea7891f950ce24849b13e75775de0c9",
+      "page": 5,
+      "reportVersionIds": [
+        "18406:23:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18406&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "28c029fe63a2b8626d3fe1a8d63fc60344638fb4b570ae2cf90e26cba2302647",
+          "lrlId": "15445",
+          "filerRegistration": "18406",
+          "counterpartyRegistration": "30555",
+          "date": "2023-09-07",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18406:23:pcc:YE:0:1",
+              "page": 5,
+              "transactionLine": 36,
+              "originalSha256": "13e19ac659823d4ee24ae2fc5db57576dea7891f950ce24849b13e75775de0c9",
+              "transactionLineSha256": "18a1d132af11defeb52067ac6b06600d0fea0a5648a3e7827be58acbcb9f74e2",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18406&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "1711800673cde07c81a95b34c72cab8dbe2b815cb81754d98020392acb17ed26",
+      "page": 9,
+      "reportVersionIds": [
+        "17919:25:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17919&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "2853788d13aa9ca1b6c8eccd15ddc465c883f5c0adcf9363eb1c2617ac507706",
+          "lrlId": "15481",
+          "filerRegistration": "17919",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-06",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17919:25:pcc:YE:0:1",
+              "page": 9,
+              "transactionLine": 10,
+              "originalSha256": "1711800673cde07c81a95b34c72cab8dbe2b815cb81754d98020392acb17ed26",
+              "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17919&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "1711800673cde07c81a95b34c72cab8dbe2b815cb81754d98020392acb17ed26",
+      "page": 10,
+      "reportVersionIds": [
+        "17919:25:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17919&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "e39f7b7dc1ef0c1acd66ac85296da0721de6bba1b65af0fc841aaf3e394c0606",
+          "lrlId": "15481",
+          "filerRegistration": "17919",
+          "counterpartyRegistration": "40550",
+          "date": "2025-01-13",
+          "amountCents": 100000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17919:25:pcc:YE:0:1",
+              "page": 10,
+              "transactionLine": 42,
+              "originalSha256": "1711800673cde07c81a95b34c72cab8dbe2b815cb81754d98020392acb17ed26",
+              "transactionLineSha256": "69458aed0898b97b279437818cbe8a02ade3c7dab6489f03a59382d20a5cfb32",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17919&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+      "page": 8,
+      "reportVersionIds": [
+        "17319:25:pcc:YE:0:1",
+        "17319:25:pcc:YE:0:2",
+        "17319:25:pcc:YE:0:3"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=1",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=2",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=3"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "e4f0375d7c62e7922f55dac4cb8ed92dc340678a468ec5793bb72eb76031ef9b",
+          "lrlId": "15381",
+          "filerRegistration": "17319",
+          "counterpartyRegistration": "30750",
+          "date": "2025-12-30",
+          "amountCents": 30000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17319:25:pcc:YE:0:1",
+              "page": 8,
+              "transactionLine": 12,
+              "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+              "transactionLineSha256": "a5413b029fd49e027601b6bf61446ae77aab509b4d2435b87ca1754a8ee6e4c4",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            },
+            {
+              "reportVersionId": "17319:25:pcc:YE:0:2",
+              "page": 8,
+              "transactionLine": 12,
+              "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+              "transactionLineSha256": "a5413b029fd49e027601b6bf61446ae77aab509b4d2435b87ca1754a8ee6e4c4",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=2",
+              "amendment": 2,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            },
+            {
+              "reportVersionId": "17319:25:pcc:YE:0:3",
+              "page": 8,
+              "transactionLine": 12,
+              "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+              "transactionLineSha256": "a5413b029fd49e027601b6bf61446ae77aab509b4d2435b87ca1754a8ee6e4c4",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=3",
+              "amendment": 3,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+      "page": 9,
+      "reportVersionIds": [
+        "17319:25:pcc:YE:0:1",
+        "17319:25:pcc:YE:0:2",
+        "17319:25:pcc:YE:0:3"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=1",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=2",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=3"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "38af94a0c677e2be04234892d4481c4218c05c9a4eff14c0a3519760f99c4fd8",
+          "lrlId": "15381",
+          "filerRegistration": "17319",
+          "counterpartyRegistration": "30555",
+          "date": "2025-12-23",
+          "amountCents": 50000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17319:25:pcc:YE:0:1",
+              "page": 9,
+              "transactionLine": 40,
+              "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+              "transactionLineSha256": "37382959e081ad4817f8a7494afad0470e622983115929db8c20e31ffc16ed30",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            },
+            {
+              "reportVersionId": "17319:25:pcc:YE:0:2",
+              "page": 9,
+              "transactionLine": 40,
+              "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+              "transactionLineSha256": "37382959e081ad4817f8a7494afad0470e622983115929db8c20e31ffc16ed30",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=2",
+              "amendment": 2,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            },
+            {
+              "reportVersionId": "17319:25:pcc:YE:0:3",
+              "page": 9,
+              "transactionLine": 40,
+              "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+              "transactionLineSha256": "37382959e081ad4817f8a7494afad0470e622983115929db8c20e31ffc16ed30",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17319&amend=3",
+              "amendment": 3,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+      "page": 10,
+      "reportVersionIds": [
+        "18443:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18443&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "158ae463f8b48351a9712b317a3b556aba2b80a01c3ff7b7f73ee6bf0fe551d9",
+          "lrlId": "15284",
+          "filerRegistration": "18443",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-13",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18443:25:pcc:YE:0:0",
+              "page": 10,
+              "transactionLine": 10,
+              "originalSha256": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+              "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+      "page": 11,
+      "reportVersionIds": [
+        "18443:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18443&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "35a12badb6a071c5f5d72b44e01eceeb7a5446ae6dab1025660e33486bd8cb25",
+          "lrlId": "15284",
+          "filerRegistration": "18443",
+          "counterpartyRegistration": "40550",
+          "date": "2025-01-13",
+          "amountCents": 100000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18443:25:pcc:YE:0:0",
+              "page": 11,
+              "transactionLine": 16,
+              "originalSha256": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+              "transactionLineSha256": "69458aed0898b97b279437818cbe8a02ade3c7dab6489f03a59382d20a5cfb32",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18443&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "1d7c8256005e28d720c9dcdf4a8af7132d54ed1590230006f1a201d81e7df6ca",
+      "page": 9,
+      "reportVersionIds": [
+        "17919:21:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=17919&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "75debf086653b974ed34f9457a1c5c83f1b4a7a636ee4bf4dc7023d0bb58c3e1",
+          "lrlId": "15481",
+          "filerRegistration": "17919",
+          "counterpartyRegistration": "30555",
+          "date": "2021-09-24",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17919:21:pcc:YE:0:1",
+              "page": 9,
+              "transactionLine": 15,
+              "originalSha256": "1d7c8256005e28d720c9dcdf4a8af7132d54ed1590230006f1a201d81e7df6ca",
+              "transactionLineSha256": "d54e6440fce0d166ff84f2f4430998222d9b186f890b441a36508ce5f96dfb5c",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=17919&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "2f4132b47cfb59490a4f8831ccb88f44cf8b6d79842a9d9296a1148bbeef60af",
+      "page": 5,
+      "reportVersionIds": [
+        "17876:21:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=17876&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "7fd51abc4650b01d137a9586951dd36cc6389c06b37acdffdb1c74c888f24728",
+          "lrlId": "15491",
+          "filerRegistration": "17876",
+          "counterpartyRegistration": "30555",
+          "date": "2021-11-02",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17876:21:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 64,
+              "originalSha256": "2f4132b47cfb59490a4f8831ccb88f44cf8b6d79842a9d9296a1148bbeef60af",
+              "transactionLineSha256": "675dc6c2858581372bae0cb6b7de4edf19a2d8316c6d8b3d512f46622f03a1d3",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "34022e5691aca08f318436ecbc30a1b3e2d5a32c2ad11a19ee0d64fb77443aba",
+      "page": 5,
+      "reportVersionIds": [
+        "17994:23:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17994&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "4314461ac1a97889cdb900d9cf7a42228d03c0f20eb2e3ea61756acf8c60237e",
+          "lrlId": "15489",
+          "filerRegistration": "17994",
+          "counterpartyRegistration": "30555",
+          "date": "2023-11-30",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17994:23:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 48,
+              "originalSha256": "34022e5691aca08f318436ecbc30a1b3e2d5a32c2ad11a19ee0d64fb77443aba",
+              "transactionLineSha256": "d1e208f0f49cc8a623a7ef0d9302d40513bfbb4bcd1834e6e94751fc4cc27a86",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17994&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "35a1a6897c8c3c2481469f09cfe52bb52ea5446fbe6d9a881bcb899d6a5010df",
+      "page": 5,
+      "reportVersionIds": [
+        "18500:23:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18500&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "492d860cae0111b88512be1f64a84d3e9ef3d2bf432f67985ebfeaeb4d57cb95",
+          "lrlId": "15466",
+          "filerRegistration": "18500",
+          "counterpartyRegistration": "30555",
+          "date": "2023-08-11",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18500:23:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 26,
+              "originalSha256": "35a1a6897c8c3c2481469f09cfe52bb52ea5446fbe6d9a881bcb899d6a5010df",
+              "transactionLineSha256": "313c4ff360ecbe95b451783a4ec14b4a943a15f4b007c04f487090cf608b5e87",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "35a913b6f384b12e80565087153f04d6244a022607cd0635345191c33cd2a315",
+      "page": 6,
+      "reportVersionIds": [
+        "17893:22:pcc:E:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=17893&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "c21a54be13b91c59712f9fc04c7e272d2d3072c09d4e10f416dd9c6ebe329f54",
+          "lrlId": "15487",
+          "filerRegistration": "17893",
+          "counterpartyRegistration": "30555",
+          "date": "2022-09-07",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17893:22:pcc:E:0:0",
+              "page": 6,
+              "transactionLine": 32,
+              "originalSha256": "35a913b6f384b12e80565087153f04d6244a022607cd0635345191c33cd2a315",
+              "transactionLineSha256": "1e0f5c77a8aff4506365afc65d100afe6c6fbf3a4d3bfab2ad326ab62386371b",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=17893&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "37a918b0f6088f5136c912ab6ca1fbfb6ed234955df75be7a27862aa3cef90b8",
+      "page": 7,
+      "reportVersionIds": [
+        "15667:22:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=15667&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "d18b5e6356b7b07d1707aecb67a4d2bfa00e691588db192a42b9b143c8555df9",
+          "lrlId": "10142",
+          "filerRegistration": "15667",
+          "counterpartyRegistration": "30555",
+          "date": "2022-09-27",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "15667:22:pcc:YE:0:0",
+              "page": 7,
+              "transactionLine": 60,
+              "originalSha256": "37a918b0f6088f5136c912ab6ca1fbfb6ed234955df75be7a27862aa3cef90b8",
+              "transactionLineSha256": "88d7d8da114809c909a273ee2268ab91b58104bbc58e975ae51a0e0587c1211d",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=15667&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+      "page": 7,
+      "reportVersionIds": [
+        "18457:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18457&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "950f45ff5de0a874febd3b9814c15b2e3d92ff7dbe4f696aaa48ae09260c82d1",
+          "lrlId": "15556",
+          "filerRegistration": "18457",
+          "counterpartyRegistration": "30750",
+          "date": "2025-12-12",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18457:25:pcc:YE:0:0",
+              "page": 7,
+              "transactionLine": 11,
+              "originalSha256": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+              "transactionLineSha256": "7440993f34fd858cda81e95c036c0d55eb5303c4d3b93acee60df0511ecc649f",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18457&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+      "page": 8,
+      "reportVersionIds": [
+        "18457:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18457&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "a0077a90e5e03b540852450a6f749ac2036aa0826a0417958194c940fc5e9b01",
+          "lrlId": "15556",
+          "filerRegistration": "18457",
+          "counterpartyRegistration": "30555",
+          "date": "2025-12-12",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18457:25:pcc:YE:0:0",
+              "page": 8,
+              "transactionLine": 8,
+              "originalSha256": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+              "transactionLineSha256": "7440993f34fd858cda81e95c036c0d55eb5303c4d3b93acee60df0511ecc649f",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18457&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "4226aff77725379f506eb46143dd2e76ee12468a772dcac30dfc2be9295684fa",
+      "page": 5,
+      "reportVersionIds": [
+        "18500:21:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18500&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "7acb13708470ca31059238d9170cebb9723bdd5b386513c03aacd81b9a240c83",
+          "lrlId": "15466",
+          "filerRegistration": "18500",
+          "counterpartyRegistration": "30555",
+          "date": "2021-08-20",
+          "amountCents": 100000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18500:21:pcc:YE:0:1",
+              "page": 5,
+              "transactionLine": 13,
+              "originalSha256": "4226aff77725379f506eb46143dd2e76ee12468a772dcac30dfc2be9295684fa",
+              "transactionLineSha256": "af7cb8554d13cc0cfd81326c1848e33e84a130613176a6881e688e1150dbc54c",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18500&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "4374e972aaa5f852d7830ec260d74a4fa85b1e8287f86a6a47355acdaf64781a",
+      "page": 6,
+      "reportVersionIds": [
+        "17316:22:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17316&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "db29bd9e3630fc2c57b8216b58bb2405384a38d1ee64b908f18ed5471c7c3d6e",
+          "lrlId": "15317",
+          "filerRegistration": "17316",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-01",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17316:22:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 53,
+              "originalSha256": "4374e972aaa5f852d7830ec260d74a4fa85b1e8287f86a6a47355acdaf64781a",
+              "transactionLineSha256": "7f1d790811ea39a0f4824b11958d1b36ccf086e4f1b275774758785dbc8dff81",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17316&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "4aa3b2a6ede6f508a5d56cb2ec6de79dc7a4881fee72bffd33864f7a09200a98",
+      "page": 10,
+      "reportVersionIds": [
+        "18430:25:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18430&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "0025481b7c1c3b0d987242ea78b77d2047a175f25733dbaa677f66e2568ecf36",
+          "lrlId": "15564",
+          "filerRegistration": "18430",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-06",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18430:25:pcc:YE:0:1",
+              "page": 10,
+              "transactionLine": 10,
+              "originalSha256": "4aa3b2a6ede6f508a5d56cb2ec6de79dc7a4881fee72bffd33864f7a09200a98",
+              "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18430&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "4ae2061c73e2c30e9bb92575c8de5eec72288d9aa3c599df36c060ea13a48225",
+      "page": 6,
+      "reportVersionIds": [
+        "18466:23:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18466&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "6a9c911ed41bc8af47418c00ce5801945c0b55f1da692006b4b30794e5a74941",
+          "lrlId": "15557",
+          "filerRegistration": "18466",
+          "counterpartyRegistration": "30555",
+          "date": "2023-12-21",
+          "amountCents": 50000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18466:23:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 32,
+              "originalSha256": "4ae2061c73e2c30e9bb92575c8de5eec72288d9aa3c599df36c060ea13a48225",
+              "transactionLineSha256": "589216b6330cbee4631bd35a0e6fb304ea787dce50566ba47e813ff1db30f77e",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18466&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "4e7a0157bd2c14fedc2de6033d4e93c47e7d871f94c8a6ac079b65b77ca34306",
+      "page": 7,
+      "reportVersionIds": [
+        "17319:22:pcc:C:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=C&se=0&regnum=17319&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "92f3957959208b292256809f77efc4f3a98dca1db412161b40e8166ecb69b78d",
+          "lrlId": "15381",
+          "filerRegistration": "17319",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-28",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "17319:22:pcc:C:0:0",
+              "page": 7,
+              "transactionLine": 44,
+              "originalSha256": "4e7a0157bd2c14fedc2de6033d4e93c47e7d871f94c8a6ac079b65b77ca34306",
+              "transactionLineSha256": "5bc0d900950780e519406809a8cd7f3ed774ae4fa1a1cea5f94c990423a57fa1",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=C&se=0&regnum=17319&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "507853de8b6905cb5193452c91599137ad131975ba74ae1e6399a44788057aab",
+      "page": 8,
+      "reportVersionIds": [
+        "18406:22:pcc:E:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18406&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "92623da298d5d815c8ea93d1cdd7dcce4185e4ced7fc333f3e6f28c03a1fd753",
+          "lrlId": "15445",
+          "filerRegistration": "18406",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-26",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18406:22:pcc:E:0:0",
+              "page": 8,
+              "transactionLine": 20,
+              "originalSha256": "507853de8b6905cb5193452c91599137ad131975ba74ae1e6399a44788057aab",
+              "transactionLineSha256": "c2773e6a8474c677f6952c4ec61877fa5d74074f567234e9da6999885cd490ea",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=E&se=0&regnum=18406&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "5817d4434ed85acc4e8d27eee6a61a7e39b605476dd88681a90b43ab1fabba99",
+      "page": 5,
+      "reportVersionIds": [
+        "18901:24:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18901&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "364d0e2ee10739ee2e6f877581f78eceebbc0e84b88eba442707a92a5685f4b7",
+          "lrlId": "15545",
+          "filerRegistration": "18901",
+          "counterpartyRegistration": "40550",
+          "date": "2024-01-30",
+          "amountCents": 30000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18901:24:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 14,
+              "originalSha256": "5817d4434ed85acc4e8d27eee6a61a7e39b605476dd88681a90b43ab1fabba99",
+              "transactionLineSha256": "54322b54c3cd867f8fb42f36de090707f2e256a0c0e2b88a886d0cf725271d2d",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18901&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "5a0d539bb648521f900ff15b70e1f7d6c58f1dc8cdd97033a8d68261ecc10519",
+      "page": 22,
+      "reportVersionIds": [
+        "18749:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18749&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "d23abd616d4a3055531606734c53fd36ade54169dd60851b5a06739d76b55595",
+          "lrlId": "15541",
+          "filerRegistration": "18749",
+          "counterpartyRegistration": "30555",
+          "date": "2025-08-26",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18749:25:pcc:YE:0:0",
+              "page": 22,
+              "transactionLine": 50,
+              "originalSha256": "5a0d539bb648521f900ff15b70e1f7d6c58f1dc8cdd97033a8d68261ecc10519",
+              "transactionLineSha256": "d762c5f78a4b4eceed541e12a44bd4bbe1278322507a42b9fccbb75e22096379",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18749&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "5ab3556b0f95923c1206704b7471c2649bb9b94495d829d7fe2a1501fbf9f268",
+      "page": 8,
+      "reportVersionIds": [
+        "18845:25:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18845&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "4f0e7f6b31e92901dad0394d4894e25048833ebc73c57a2fd06281dfc8c02030",
+          "lrlId": "15584",
+          "filerRegistration": "18845",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-13",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18845:25:pcc:YE:0:1",
+              "page": 8,
+              "transactionLine": 12,
+              "originalSha256": "5ab3556b0f95923c1206704b7471c2649bb9b94495d829d7fe2a1501fbf9f268",
+              "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18845&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "5ab3556b0f95923c1206704b7471c2649bb9b94495d829d7fe2a1501fbf9f268",
+      "page": 9,
+      "reportVersionIds": [
+        "18845:25:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18845&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "b526e9c0efee531c962d6970d700c85305d0eabbd9373da53d276da788853ae9",
+          "lrlId": "15584",
+          "filerRegistration": "18845",
+          "counterpartyRegistration": "30555",
+          "date": "2025-08-11",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18845:25:pcc:YE:0:1",
+              "page": 9,
+              "transactionLine": 48,
+              "originalSha256": "5ab3556b0f95923c1206704b7471c2649bb9b94495d829d7fe2a1501fbf9f268",
+              "transactionLineSha256": "eb4fe95d081f2e988aa0e3e67191f79039953f5ecf8d4e6b30d7ac6cc8b16231",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18845&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "6165f48be169ecc772d3eea7c3f39ca66c5aea665df8a5d114f3886d4289692d",
+      "page": 5,
+      "reportVersionIds": [
+        "18901:23:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18901&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "f117a4c335d43d6f9397ba084f81064157e866ea64107ddfeeb24c5f7d323e9e",
+          "lrlId": "15545",
+          "filerRegistration": "18901",
+          "counterpartyRegistration": "30555",
+          "date": "2023-08-15",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18901:23:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 30,
+              "originalSha256": "6165f48be169ecc772d3eea7c3f39ca66c5aea665df8a5d114f3886d4289692d",
+              "transactionLineSha256": "9346f37c18eec215c472e46204b7f9b18e1ec23f52f9e411461d470b95be9c48",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18901&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "6b510f01e25cd20a5a2c22d722e14e4a349a40056365b251ca34bbb9e05c9fd2",
+      "page": 4,
+      "reportVersionIds": [
+        "18500:24:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18500&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "dba4ed6022bc31088f4d3a424482560afde7b17c3be4fe6939452e1eb56bd9c6",
+          "lrlId": "15466",
+          "filerRegistration": "18500",
+          "counterpartyRegistration": "40550",
+          "date": "2024-01-09",
+          "amountCents": 100000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18500:24:pcc:YE:0:0",
+              "page": 4,
+              "transactionLine": 6,
+              "originalSha256": "6b510f01e25cd20a5a2c22d722e14e4a349a40056365b251ca34bbb9e05c9fd2",
+              "transactionLineSha256": "17df0aadbc1ea99c096764ab26c84064ecc47d284fb52c18a27fa96e6913f8c6",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18500&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "6f66f7a3855eee6f794bbc88930439288bb00c800607fed631d80dffa89f5f91",
+      "page": 6,
+      "reportVersionIds": [
+        "18406:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18406&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "ccf7f025c1f9f2e6642849d9aed13599f38c6c1cd9e6e9a2b9153b781ae83f95",
+          "lrlId": "15445",
+          "filerRegistration": "18406",
+          "counterpartyRegistration": "30555",
+          "date": "2025-08-10",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18406:25:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 8,
+              "originalSha256": "6f66f7a3855eee6f794bbc88930439288bb00c800607fed631d80dffa89f5f91",
+              "transactionLineSha256": "2825e9ef99b67e7b47f5f0b7a0bd0604c7e5dc7b9bbcd4e78fdf8ac34e40b9da",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18406&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "711c3bfb7fc6fccc08f45a29c3f34bb13e4ecf0f061ecef0784f75df526ed4f0",
+      "page": 7,
+      "reportVersionIds": [
+        "17373:25:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17373&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "fc522286eba8521d03e00007c7410d3e8f0470ab3985f0484e35ab96fe6039ca",
+          "lrlId": "10709",
+          "filerRegistration": "17373",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-13",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17373:25:pcc:YE:0:1",
+              "page": 7,
+              "transactionLine": 6,
+              "originalSha256": "711c3bfb7fc6fccc08f45a29c3f34bb13e4ecf0f061ecef0784f75df526ed4f0",
+              "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17373&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "790efeadbdf12f23e170ad92d0b2beee186eea01d51c6c83763c2ea8d1b361e5",
+      "page": 5,
+      "reportVersionIds": [
+        "17876:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17876&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "beb665f7e09927acf015367e153bce650535c0efb2b303a67f25e6ac87620e73",
+          "lrlId": "15491",
+          "filerRegistration": "17876",
+          "counterpartyRegistration": "30555",
+          "date": "2025-09-12",
+          "amountCents": 100000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17876:25:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 34,
+              "originalSha256": "790efeadbdf12f23e170ad92d0b2beee186eea01d51c6c83763c2ea8d1b361e5",
+              "transactionLineSha256": "b9dfbdffaef833b21e14fe75b6159180cbcd54b109d355ac36cc798866f3e8d7",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "80c2a7006334699eb3b6f6815fc4fec2a6e8ba1191f0b967430d697587470b69",
+      "page": 7,
+      "reportVersionIds": [
+        "18453:22:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18453&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "674f33c63b2dc4e326468c8874703dac624ffce8c1761469ccf5733e6b32b7ac",
+          "lrlId": "15555",
+          "filerRegistration": "18453",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-23",
+          "amountCents": 30000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "18453:22:pcc:YE:0:1",
+              "page": 7,
+              "transactionLine": 18,
+              "originalSha256": "80c2a7006334699eb3b6f6815fc4fec2a6e8ba1191f0b967430d697587470b69",
+              "transactionLineSha256": "0aa862a1ecf596c80bd6754db3d4fa1861eb0738ffe3f585c483ebda2bdac416",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18453&amend=1",
+              "amendment": 1,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+      "page": 5,
+      "reportVersionIds": [
+        "16964:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16964&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "76deb0ca24a753b7613860633a2ec6bfc39c374182436040fc03350ca5c4f021",
+          "lrlId": "15382",
+          "filerRegistration": "16964",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-06",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "16964:25:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 10,
+              "originalSha256": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+              "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16964&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+      "page": 6,
+      "reportVersionIds": [
+        "16964:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16964&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "62775f15876ce35b10c49c7bb12bd2096ae0b4211c634441e0cb3cdbbe9e1e10",
+          "lrlId": "15382",
+          "filerRegistration": "16964",
+          "counterpartyRegistration": "30555",
+          "date": "2025-08-08",
+          "amountCents": 50000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "16964:25:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 38,
+              "originalSha256": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+              "transactionLineSha256": "a3a9573bb487378a1064ce1bceb6006c6926398227e22b5babce3d564587a8a8",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16964&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "838b0d8f3acc9e155ad1f5e26f4293b95eb2f65aeea38665b87db7b3103e3a73",
+      "page": 5,
+      "reportVersionIds": [
+        "18766:24:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18766&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "0265f676e8eca69fa14f60fe87a7cf32f6a285391be948d10b4e633e42e23f4d",
+          "lrlId": "15589",
+          "filerRegistration": "18766",
+          "counterpartyRegistration": "40550",
+          "date": "2024-02-07",
+          "amountCents": 30000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18766:24:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 14,
+              "originalSha256": "838b0d8f3acc9e155ad1f5e26f4293b95eb2f65aeea38665b87db7b3103e3a73",
+              "transactionLineSha256": "821b591e9a0b7bf748a987c1e3289e1c418e5b6c153f349f9bf8c00ce823fa8e",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18766&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "86dbd944d4b51c1fbeb740d5724e5c5e391b5214645d5e0c1464541124b4fec2",
+      "page": 4,
+      "reportVersionIds": [
+        "18724:24:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18724&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "4e317f3a7ae2bbe135915f149e9896fa45006584802c8f8ee66f5deb61d5fb94",
+          "lrlId": "15473",
+          "filerRegistration": "18724",
+          "counterpartyRegistration": "40550",
+          "date": "2024-01-02",
+          "amountCents": 30000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18724:24:pcc:YE:0:1",
+              "page": 4,
+              "transactionLine": 6,
+              "originalSha256": "86dbd944d4b51c1fbeb740d5724e5c5e391b5214645d5e0c1464541124b4fec2",
+              "transactionLineSha256": "769c15928491c6b8e09342c696941be8a9671f0b0acecefddf60401e181b4e28",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18724&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "strict_retained_page_text_match_visual_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "8e16d9d1c5dee2fdc964093ba77d782b37909444e4e5cf281535fc00d17996aa",
+      "page": 7,
+      "reportVersionIds": [
+        "18730:24:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18730&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "4ccac267e6c8e18267570995a52a41501075e776fc5d0e62cf2639a528a80ea6",
+          "lrlId": "15588",
+          "filerRegistration": "18730",
+          "counterpartyRegistration": "40550",
+          "date": "2024-01-09",
+          "amountCents": 30000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18730:24:pcc:YE:0:0",
+              "page": 7,
+              "transactionLine": 6,
+              "originalSha256": "8e16d9d1c5dee2fdc964093ba77d782b37909444e4e5cf281535fc00d17996aa",
+              "transactionLineSha256": "0be9ea0ac97033e4767eb61a0744360b3106bf379455fd8b6c7d083adef161a5",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18730&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "9ba91d36c1d93cea99c78e74dc06160ac35406532c8b01c25ef8e7242dfe85e2",
+      "page": 18,
+      "reportVersionIds": [
+        "16553:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16553&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "65a6c3594c800ec61942aae26d47f9402e7a7dfa77a00556aaf71b66231a955c",
+          "lrlId": "10772",
+          "filerRegistration": "16553",
+          "counterpartyRegistration": "30750",
+          "date": "2025-01-10",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "16553:25:pcc:YE:0:0",
+              "page": 18,
+              "transactionLine": 14,
+              "originalSha256": "9ba91d36c1d93cea99c78e74dc06160ac35406532c8b01c25ef8e7242dfe85e2",
+              "transactionLineSha256": "fd13b126a4da804a49b676861cb15ac2f122b897ed43511f0de5d4992af65f9a",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=16553&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "a1ef15b9cd2523cb825fd385b39ce4f5541b844b1fb1589d324d16b735e459ce",
+      "page": 5,
+      "reportVersionIds": [
+        "17994:24:pcc:YE:0:2"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=17994&amend=2"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "fd5eecddaa595044f2f47d9f7c09ee224c88ab1b5bfac1b1d7978ac51da43289",
+          "lrlId": "15489",
+          "filerRegistration": "17994",
+          "counterpartyRegistration": "40550",
+          "date": "2024-01-09",
+          "amountCents": 30000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17994:24:pcc:YE:0:2",
+              "page": 5,
+              "transactionLine": 6,
+              "originalSha256": "a1ef15b9cd2523cb825fd385b39ce4f5541b844b1fb1589d324d16b735e459ce",
+              "transactionLineSha256": "0be9ea0ac97033e4767eb61a0744360b3106bf379455fd8b6c7d083adef161a5",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=17994&amend=2",
+              "amendment": 2,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "a50b396fef8c8151891e780b137fef75d1875f6b601dc56bddedf2f3124c0c37",
+      "page": 7,
+      "reportVersionIds": [
+        "18453:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18453&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "769a4cfb5e50b71077462091e6b0a1979a94c9a9307ecc66973380c06a651002",
+          "lrlId": "15555",
+          "filerRegistration": "18453",
+          "counterpartyRegistration": "30750",
+          "date": "2025-11-30",
+          "amountCents": 30000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18453:25:pcc:YE:0:0",
+              "page": 7,
+              "transactionLine": 14,
+              "originalSha256": "a50b396fef8c8151891e780b137fef75d1875f6b601dc56bddedf2f3124c0c37",
+              "transactionLineSha256": "2db299ca895a582d0305eb6819d5ffeab8cbb52cbc0bce2691a48e2d441616c2",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18453&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "aa5ced650d6f6418631e91a1fc733526b974cb43645c8cd468dffc50157492ba",
+      "page": 6,
+      "reportVersionIds": [
+        "18901:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18901&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "f8bad67b4f9ad4c3cb4027becf5e99728f54ddce9705fa04a8d3518efacfb9bb",
+          "lrlId": "15545",
+          "filerRegistration": "18901",
+          "counterpartyRegistration": "30555",
+          "date": "2025-08-11",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18901:25:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 32,
+              "originalSha256": "aa5ced650d6f6418631e91a1fc733526b974cb43645c8cd468dffc50157492ba",
+              "transactionLineSha256": "eb4fe95d081f2e988aa0e3e67191f79039953f5ecf8d4e6b30d7ac6cc8b16231",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18901&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "bcbbcddae6e5d3933e391180c67766add40e3857d76e149f935913e5466e0793",
+      "page": 5,
+      "reportVersionIds": [
+        "16553:21:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=16553&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "3f4ae50f9f0fe80a8daa8b0c1886e336641a9230f1cbde9a257ceefe638756cb",
+          "lrlId": "10772",
+          "filerRegistration": "16553",
+          "counterpartyRegistration": "30555",
+          "date": "2021-09-18",
+          "amountCents": 25000,
+          "requiredReview": "legacy_column_geometry_hold",
+          "locators": [
+            {
+              "reportVersionId": "16553:21:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 48,
+              "originalSha256": "bcbbcddae6e5d3933e391180c67766add40e3857d76e149f935913e5466e0793",
+              "transactionLineSha256": "a8f0adcd66187633fcdc2fdaccc558e6d881ef36c4fb5dc205648465692abb83",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=16553&amend=0",
+              "amendment": 0,
+              "layout": "legacy_total_cash_date",
+              "status": "legacy_column_geometry_hold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "page": 11,
+      "reportVersionIds": [
+        "18781:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "880103deb648c59de5b44624cb26e6e030f9af1677b3b87a5bb82db8ec69e8e8",
+          "lrlId": "15582",
+          "filerRegistration": "18781",
+          "counterpartyRegistration": "30555",
+          "date": "2025-08-11",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18781:25:pcc:YE:0:0",
+              "page": 11,
+              "transactionLine": 40,
+              "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+              "transactionLineSha256": "eb4fe95d081f2e988aa0e3e67191f79039953f5ecf8d4e6b30d7ac6cc8b16231",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "cfb52940dbe605169700d6c5f51a499431b0e558a2011cdf81f37fde79c73c4d",
+      "page": 8,
+      "reportVersionIds": [
+        "17919:22:pcc:YE:0:1"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17919&amend=1"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "8411fa6e3eda219340dd5c9d5ffc3687dd7868c6fd74c9507be4a97a03ab6eb7",
+          "lrlId": "15481",
+          "filerRegistration": "17919",
+          "counterpartyRegistration": "40550",
+          "date": "2022-01-25",
+          "amountCents": 50000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17919:22:pcc:YE:0:1",
+              "page": 8,
+              "transactionLine": 14,
+              "originalSha256": "cfb52940dbe605169700d6c5f51a499431b0e558a2011cdf81f37fde79c73c4d",
+              "transactionLineSha256": "cf1e56322e6ff10a850ad0cfe3023fd3b9a9ddae466d9348c3c5639d6cf15149",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=17919&amend=1",
+              "amendment": 1,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "d5f6a617494b7f145964435c303fc3d6c88b7244592ee0099728826fb576313f",
+      "page": 5,
+      "reportVersionIds": [
+        "17876:23:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17876&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "a4ffeba6d5ed9ff2bce2d530405070eca2e0702788971d764c9c7eb6f88567ea",
+          "lrlId": "15491",
+          "filerRegistration": "17876",
+          "counterpartyRegistration": "30555",
+          "date": "2023-09-18",
+          "amountCents": 50000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17876:23:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 30,
+              "originalSha256": "d5f6a617494b7f145964435c303fc3d6c88b7244592ee0099728826fb576313f",
+              "transactionLineSha256": "ebf19b7d0f90f2ad4f2a1f811075f5982f42e8a11a66b9be30451fa7378978a7",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=17876&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "d68d399d233441e3b58e700e2726d6bf8c6c8701d8e142bdf72be950a037e87d",
+      "page": 6,
+      "reportVersionIds": [
+        "18781:23:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18781&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "464493cd751fcd8351838d0bd97f3d9e28535bd4ddf6f002bd2a0827a42fd592",
+          "lrlId": "15582",
+          "filerRegistration": "18781",
+          "counterpartyRegistration": "30555",
+          "date": "2023-10-05",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18781:23:pcc:YE:0:0",
+              "page": 6,
+              "transactionLine": 36,
+              "originalSha256": "d68d399d233441e3b58e700e2726d6bf8c6c8701d8e142bdf72be950a037e87d",
+              "transactionLineSha256": "b2970225232ba838581f54fe47f885043fb51288389a264b7894eecb2f54e747",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=23&type=pcc&period=YE&se=0&regnum=18781&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "e8f72f00e84068e6a16637679feb307f3982fabffff63f21244f33fc5d4fb74d",
+      "page": 5,
+      "reportVersionIds": [
+        "17893:25:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17893&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "2a21521ce613d95b1a513b2447577b9ecb2ba331901bde7c2703f117e8d907dc",
+          "lrlId": "15487",
+          "filerRegistration": "17893",
+          "counterpartyRegistration": "30555",
+          "date": "2025-09-15",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "17893:25:pcc:YE:0:0",
+              "page": 5,
+              "transactionLine": 30,
+              "originalSha256": "e8f72f00e84068e6a16637679feb307f3982fabffff63f21244f33fc5d4fb74d",
+              "transactionLineSha256": "671ac1b7a5d143e43e98f030f95cded4aeeb2c27d482ef462d3512c6a6f7550e",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=17893&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalSha256": "fd94133ad1f7fd4d8f5cd8862c10be434498627f6bc7de958575c190d40aeeb4",
+      "page": 7,
+      "reportVersionIds": [
+        "18777:24:pcc:YE:0:0"
+      ],
+      "sourceUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18777&amend=0"
+      ],
+      "targets": [
+        {
+          "legacyRowKey": "2aa053fb379781ea0c9a6b74171f8a168a415780d1634d925c79953958e7e5c3",
+          "lrlId": "15438",
+          "filerRegistration": "18777",
+          "counterpartyRegistration": "30555",
+          "date": "2024-10-11",
+          "amountCents": 25000,
+          "requiredReview": "strict_retained_page_text_match_visual_pending",
+          "locators": [
+            {
+              "reportVersionId": "18777:24:pcc:YE:0:0",
+              "page": 7,
+              "transactionLine": 18,
+              "originalSha256": "fd94133ad1f7fd4d8f5cd8862c10be434498627f6bc7de958575c190d40aeeb4",
+              "transactionLineSha256": "55b735c0ad0a77f86ab4a6200be5ded0a6b5b928ae2c27098e3a2f6b65e11014",
+              "sourceUrl": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=24&type=pcc&period=YE&se=0&regnum=18777&amend=0",
+              "amendment": 0,
+              "layout": "date_cash_in_kind_total",
+              "status": "retained_page_text_and_unique_legacy_key_match_visual_review_pending"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
