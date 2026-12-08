@@ -6,7 +6,7 @@ import {discoverExistingVotePredictNeonConnection} from '../src/operations/senat
 import {storeBlob} from '../src/operations/2027-daily-collection.js';
 import {buildFullPreseasonInventory,buildPolicyCloseoutTargets,assertPolicyCloseoutUnretained,selectApprovedArchiveBatch,ARCHIVE_BATCHES} from '../src/operations/2027-preseason-original-inventory.js';
 import {buildEducationTargets,fetchEducationPdf,EDUCATION_KIND} from '../src/operations/2027-preseason-education-questionnaires.js';
-import {parseHouseRecoveryManifest,selectGovernmentHouseBatch,fetchHouseOriginal,archiveGovernmentHouseBatch,GOVERNMENT_HOUSE_BATCHES,type HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery.js';
+import {parseHouseRecoveryManifest,selectGovernmentHouseBatch,fetchHouseOriginal,archiveGovernmentHouseBatch,GOVERNMENT_HOUSE_BATCHES,parseHouse2RetryProof,HOUSE2_RETRY_MARKER,type HouseRetryPin,type HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery.js';
 import {buildGovernmentPdfTargets,selectGovernmentPdfTargets,assertGovernmentPdfCapture,fetchGovernmentPdf,GOVERNMENT_PDF_KIND,GOVERNMENT_PDF_BATCH} from '../src/operations/2027-preseason-government-pdfs.js';
 import {buildStateDiscoveryShards} from '../src/operations/2027-preseason-state-vote-discovery.js';
 import {parseStateOriginalPlan,selectStateOriginalBatch,captureStateOriginal,archiveStateOriginalBatch,type StateOriginalPin} from '../src/operations/2027-preseason-state-original-archive.js';
@@ -52,14 +52,15 @@ async function assertCanonicalRecoveryBaseline(db:Pool,targets:HouseRecoveryDocu
   await client.query('ROLLBACK');
  }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
 }
-async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[number],day:string,runId:string,assertExactMain:()=>Promise<void>){
+async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[number],day:string,runId:string,assertExactMain:()=>Promise<void>,retryPins?:ReadonlyMap<string,HouseRetryPin>){
  archiveStage='HOUSE_CAPTURE';
  const targets=governmentInventory[batch];
  const budget={started:Date.now()-(PRESEASON_LIMITS.runMs-180000),bytes:0,requests:0};
  const captured:Array<{target:HouseRecoveryDocument;data:Awaited<ReturnType<typeof fetchHouseOriginal>>}>=[];
  const failures:Array<{sourceUrl:string;state:string}>=[];
  for(const target of targets){
-  try{captured.push({target,data:await fetchHouseOriginal(target,budget)});}
+  if(retryPins&&!retryPins.has(target.url)){failures.push({sourceUrl:target.url,state:'previously_archived'});continue;}
+  try{captured.push({target,data:await fetchHouseOriginal(target,budget,fetch,retryPins?.get(target.url))});}
   catch(e){const m=e instanceof Error?e.message:'';failures.push({sourceUrl:target.url,state:/^HOUSE_ORIGINAL_[A-Z0-9_]+$/.test(m)?m:/timeout|aborted/i.test(m)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED'});}
  }
  const reasons:Record<string,number>={};
@@ -76,7 +77,7 @@ async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[n
   archiveStage='HOUSE_BASELINE';
   await assertCanonicalRecoveryBaseline(db,targets);
   archiveStage='HOUSE_RESTRICTED_TRANSACTION';
-  const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{archiveStage='HOUSE_EXACT_MAIN';await assertExactMain();archiveStage='HOUSE_TRANSACTION';return archiveGovernmentHouseBatch(client,batch,targets,day,runId,captured,failures,budget);});
+  const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{archiveStage='HOUSE_EXACT_MAIN';await assertExactMain();archiveStage='HOUSE_TRANSACTION';return archiveGovernmentHouseBatch(client,batch,targets,day,runId,captured,failures,budget,retryPins);});
   archiveStage='HOUSE_COMMITTED';
   console.log('PRESEASON_HOUSE_ORIGINAL_SUMMARY '+JSON.stringify(result.summary));
   for(const row of result.rows)console.log('PRESEASON_HOUSE_ORIGINAL_RECEIPT '+JSON.stringify(row));
@@ -100,7 +101,13 @@ async function main(){
   await assertExactMain();
   if(process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT)throw Error('Configured VotePredict project mismatch');
   if(stateOriginalBatch){await runStateOriginalArchive(stateOriginalBatch,day,runId,assertExactMain);return;}
-  if(governmentBatch){await runGovernmentHouseArchive(governmentBatch,day,runId,assertExactMain);return;}
+  if(governmentBatch){
+    const message=(event.head_commit as {message?:unknown}|undefined)?.message;
+    const retry=typeof message==='string'&&message.split(/\r?\n/).filter(line=>line===HOUSE2_RETRY_MARKER).length===1;
+    if((governmentBatch==='government-house-2')!==retry)throw Error('HOUSE_RETRY_APPROVAL');
+    const pins=retry?parseHouse2RetryProof(read('2027-minnesota-failed-tranche2-exact-replay-20261206.json'),governmentInventory['government-house-2']):undefined;
+    await runGovernmentHouseArchive(governmentBatch,day,runId,assertExactMain,pins);return;
+   }
   const batch=selectApprovedArchiveBatch(process.env.GITHUB_EVENT_NAME,event),targets=inventory[batch];
   if(batch==='policy-closeout-1'&&day<'2026-12-03')throw Error('Policy closeout next-day gate');
   if(batch===GOVERNMENT_PDF_BATCH&&day<'2026-12-06')throw Error('Government PDF next-day gate');

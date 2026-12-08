@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "2027-gambling-original-source-queue-v1",
+  "ownerIssue": 1696,
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "reviewedOn": "2026-12-02",
+  "batch": "gambling-original-1",
+  "status": "bounded_source_acquisition_queue_not_production_approval",
+  "acquisitionConstraints": {
+    "maxSources": 29,
+    "maxBodyBytes": 2097152,
+    "maxBatchBytes": 33554432,
+    "sharedDailyArchiveCap": 1,
+    "noConcurrentProtectedWrites": true,
+    "priorReadOnlyPreflight": "exact URL and retained original hash; no acquisition attempted",
+    "schedule": "after #1706 terminal readback, #1701 policy-closeout-1 priority Dec 3 and #1697 existing reserved government-document batch, explicit fresh coordination required"
+  },
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "sourceReceiptOnly": true,
+  "semanticReviewRequired": true,
+  "sources": [
+    {
+      "id": "G01",
+      "url": "https://www.am1100theflag.com/news/minnesota-senate-candidate-austin-peterson-focuses-on-affordability-economic-development-and-political-balance-in-district-4-race/",
+      "format": "html",
+      "reviewRefs": [
+        "statement:15703:0"
+      ],
+      "contextAnchors": [
+        "Austin Peterson",
+        "casino"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G02",
+      "url": "https://ivoterguide.com/candidate/94145/race/34384/election/1498",
+      "format": "html",
+      "reviewRefs": [
+        "statement:15659:0"
+      ],
+      "contextAnchors": [
+        "Mark Striemer",
+        "I support the expansion of gambling in my state.",
+        "Strongly Disagree"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G03",
+      "url": "https://weststpaulreader.com/2026/09/23/2026-election-minnesota-senate-district-65/",
+      "format": "html",
+      "reviewRefs": [
+        "statement:15700:0",
+        "statement:15700:1"
+      ],
+      "contextAnchors": [
+        "Robyn Gulley",
+        "Only at the existing tribal casinos."
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G04",
+      "url": "https://weststpaulreader.com/2026/09/25/2026-election-minnesota-house-district-52b/",
+      "format": "html",
+      "reviewRefs": [
+        "statement:15625:0"
+      ],
+      "contextAnchors": [
+        "Bianca",
+        "Virnig",
+        "Do you support legalizing sports betting?"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G05",
+      "url": "https://weststpaulreader.com/2026/10/01/2026-election-minnesota-senate-district-52/",
+      "format": "html",
+      "reviewRefs": [
+        "statement:15549:0"
+      ],
+      "contextAnchors": [
+        "Liz Reyer",
+        "Do you support legalizing sports betting?"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G06",
+      "url": "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-house-district-53a/",
+      "format": "html",
+      "reviewRefs": [
+        "statement:15568:0"
+      ],
+      "contextAnchors": [
+        "Mary Frances Clardy",
+        "Do you support legalizing sports betting?"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G07",
+      "url": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_SF757_TALMN_Testimony.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "statement:15693:1",
+        "statement:15693:2"
+      ],
+      "contextAnchors": [
+        "Janigo"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G08",
+      "url": "https://www.house.mn.gov/comm/docs/ZxjEtt9PkkiD9D97pyMAiA.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "statement:15693:3"
+      ],
+      "contextAnchors": [
+        "Janigo"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G09",
+      "url": "https://www.house.mn.gov/cco/journals/2023-24/J0518118.htm",
+      "format": "html",
+      "reviewRefs": [
+        "V3"
+      ],
+      "contextAnchors": [
+        "SF 2219",
+        "17964"
+      ],
+      "priorMetadataCount": 1,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G10",
+      "url": "https://www.house.mn.gov/cco/journals/2023-24/J0517117.htm",
+      "format": "html",
+      "reviewRefs": [
+        "V3"
+      ],
+      "contextAnchors": [
+        "16844",
+        "historical horse racing"
+      ],
+      "priorMetadataCount": 1,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G11",
+      "url": "https://www.senate.mn/journals/2021-2022/20220503101.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "V4"
+      ],
+      "contextAnchors": [],
+      "expectedBodySha256": "77572b5937abc3d37e077192c1baef184ea4c6933b0bb1e5cb4267c2e69c27c8",
+      "expectedBodyBytes": 1936691,
+      "priorMetadataCount": 2,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G12",
+      "url": "https://www.senate.mn/journals/2025-2026/20260323051.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "V15"
+      ],
+      "contextAnchors": [],
+      "expectedBodySha256": "71ca17ce411eea0d42cc2a009cb3fe4aab2d43c3ab4f2a4ba684b23dd32ae5c9",
+      "expectedBodyBytes": 1330251,
+      "priorMetadataCount": 2,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G13",
+      "url": "https://www.senate.mn/journals/2025-2026/20260430067.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "V16",
+        "V17"
+      ],
+      "contextAnchors": [],
+      "expectedBodySha256": "7de79be65ec512a0114b705e094e8ba8f55fef82ea4c4cefa4bb33473d616eb7",
+      "expectedBodyBytes": 1233706,
+      "priorMetadataCount": 2,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G14",
+      "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "V18"
+      ],
+      "contextAnchors": [
+        "1949"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G15",
+      "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A110-Amendment.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "V18"
+      ],
+      "contextAnchors": [
+        "SCS1949A110"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G16",
+      "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A104-Amendment.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "V18"
+      ],
+      "contextAnchors": [
+        "SCS1949A104"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G17",
+      "url": "https://www.revisor.mn.gov/bills/93/2023/0/SF/1949/versions/5/",
+      "format": "html",
+      "reviewRefs": [
+        "V18"
+      ],
+      "contextAnchors": [
+        "sports betting"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G18",
+      "url": "https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250213/finstlocalgov_20250213_Minutes.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "V19"
+      ],
+      "contextAnchors": [
+        "757"
+      ],
+      "priorMetadataCount": 1,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G19",
+      "url": "https://www.house.mn.gov/committees/minutes/93022/100769",
+      "format": "html",
+      "reviewRefs": [
+        "HF2000-2024-03-21-A21"
+      ],
+      "contextAnchors": [
+        "HF2000",
+        "A21"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G20",
+      "url": "https://www.house.mn.gov/Committees/minutes/93024/100928",
+      "format": "html",
+      "reviewRefs": [
+        "HF2000-2024-04-30-A28",
+        "HF2000-2024-04-30-A31",
+        "HF2000-2024-04-30-A33"
+      ],
+      "contextAnchors": [
+        "HF2000",
+        "A31",
+        "A33"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G21",
+      "url": "https://www.house.mn.gov/comm/docs/_CD6IscbgkWOeh5ypRWXkQ.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "HF2000-2024-03-21-A21"
+      ],
+      "contextAnchors": [
+        "H2000A21"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G22",
+      "url": "https://www.house.mn.gov/comm/docs/3awxKaF-qk2xwN8NYPWpYw.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "HF2000-2024-04-30-A28"
+      ],
+      "contextAnchors": [
+        "H2000A28"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G23",
+      "url": "https://www.house.mn.gov/comm/docs/ijeKCeXaSU_25gzk3PA-uw.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "HF2000-2024-04-30-A31"
+      ],
+      "contextAnchors": [
+        "H2000A31"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G24",
+      "url": "https://www.house.mn.gov/comm/docs/HAr0KS176EWNRpmPuxKM4w.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "HF2000-2024-04-30-A33"
+      ],
+      "contextAnchors": [
+        "H2000A33"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G25",
+      "url": "https://www.house.mn.gov/comm/docs/Y9HpehdoO0q-GHYkDKqIzw.pdf",
+      "format": "pdf",
+      "reviewRefs": [
+        "HF2000-2024-04-30-A28",
+        "HF2000-2024-04-30-A31",
+        "HF2000-2024-04-30-A33"
+      ],
+      "contextAnchors": [
+        "H2000A32"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G26",
+      "url": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/2/",
+      "format": "html",
+      "reviewRefs": [
+        "HF2000-2024-03-21-A21"
+      ],
+      "contextAnchors": [
+        "sports betting"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G27",
+      "url": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/3/",
+      "format": "html",
+      "reviewRefs": [
+        "HF2000-2024-04-30-A28",
+        "HF2000-2024-04-30-A31",
+        "HF2000-2024-04-30-A33"
+      ],
+      "contextAnchors": [
+        "sports betting"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G28",
+      "url": "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/versions/0/",
+      "format": "html",
+      "reviewRefs": [
+        "V1",
+        "V4"
+      ],
+      "contextAnchors": [
+        "breeder"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    },
+    {
+      "id": "G29",
+      "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/versions/6/",
+      "format": "html",
+      "reviewRefs": [
+        "V2"
+      ],
+      "contextAnchors": [
+        "sports betting"
+      ],
+      "priorMetadataCount": 0,
+      "sharedOriginalRetainedAtPreflight": false
+    }
+  ],
+  "excluded": [
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3545",
+      "reason": "#1697 owns House original recovery, no duplicate acquisition"
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778",
+      "reason": "#1697 owns House original recovery, no duplicate acquisition"
+    },
+    {
+      "url": "https://ivoterguide.com/candidate/93739/race/34461/election/1498",
+      "reason": "#1701 owns Bertschinger original, no duplicate acquisition"
+    },
+    {
+      "url": "https://www.senate.mn/journals/2023-2024/20240519119.pdf",
+      "reason": "28283947 bytes exceeds existing 2 MiB per-document cap; do not truncate or bypass; alternative official source or separate reviewed bounded existing historical recovery required"
+    },
+    {
+      "url": "https://www.sos.mn.gov/media/2791/mn-precincts.json",
+      "reason": "catalog lists 6239 KB, exceeds current body cap; no unverified district assignment"
+    }
+  ],
+  "qualification": "Acquire exact published bytes into existing shared append-only evidence archive only; context anchors do not prove choices or attribution. Known SHA/size must match. No new votes, statements, current positions or models from acquisition alone; reconcile exact publisher artifacts, dates, named choices, prior changes and identities before admission."
+}

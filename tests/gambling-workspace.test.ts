@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {inSection,pageOf,positionLabel,sectionOf,workspaceHref,gamingFinanceLead,projectedHistory} from '../src/gambling/workspace-filters.js';
-import {isHeldSf3414Question,gamblingQuestionLabel,statementDirection,SF3414_HOLD_NOTICE} from '../src/gambling/evidence-display.js';
+import {isHeldSf3414Question,gamblingQuestionLabel,statementDirection,SF3414_HOLD_NOTICE,isHeldGamblingNamedChoice,reviewedGamblingQuestion} from '../src/gambling/evidence-display.js';
 test('workspace destinations keep existing topic classification and literal text leads separate',()=>{
  assert.equal(inSection({topic:'sports_betting',tribal_phrase:null},'tribal'),false);
  assert.equal(inSection({topic:'sports_betting',tribal_phrase:'tribal gaming'},'tribal'),true);
@@ -88,6 +88,24 @@ test('gambling pages do not duplicate hard-coded named lists or present held que
  assert.match(page,/statementDirection\(e.kind,e.quality,e.stance\)/);
  assert.match(profile,/held\?'HELD'/);
  assert.match(profile,/vote\.motionText/);
- assert.match(intel,/!isHeldSf3414Question\(vote.identifier,vote.sessionSlug,vote.occurredOn\)/);
+ assert.match(intel,/!isHeldGamblingNamedChoice\(vote.identifier,vote.sessionSlug,vote.occurredOn\)/);
  assert.match(intel,/ve\.motion_text/);
+});
+
+test('consolidated sports and racing source dispositions do not mislabel amendments or release held named lists',()=>{
+ const hf='https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220519/Fin_20220519_minutes.pdf';
+ const sf='https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250213/finstlocalgov_20250213_Minutes.pdf';
+ const racing='https://www.senate.mn/journals/2023-2024/20240519119.pdf';
+ assert.equal(reviewedGamblingQuestion('HF778','2021-2022','2022-05-19',4,6,hf)?.label,'Procedural question');
+ assert.equal(reviewedGamblingQuestion('HF778','2021-2022','2022-05-19',5,4,hf),undefined);
+ assert.equal(reviewedGamblingQuestion('HF778','2021-2022','2022-05-19',4,6,'https://example.com/other'),undefined);
+ assert.match(reviewedGamblingQuestion('SF757','2025-2026','2025-02-13',6,6,sf)?.description??'',/re-referred/);
+ assert.equal(isHeldGamblingNamedChoice('SF2219','2023-2024','2024-05-19'),true);
+ assert.equal(isHeldGamblingNamedChoice('SF2219','2023-2024','2024-05-18'),false);
+ assert.equal(isHeldGamblingNamedChoice('SF2219','2025-2026','2024-05-19'),false);
+ assert.equal(reviewedGamblingQuestion('SF2219','2023-2024','2024-05-19',36,25,racing)?.label,'Passage question — named list held');
+ assert.equal(reviewedGamblingQuestion('SF2219','2023-2024','2024-05-19',24,36,racing)?.label,'Procedural question — named list held');
+ assert.equal(reviewedGamblingQuestion('SF2219','2023-2024','2024-05-19',24,36,racing)?.held,true);
+ assert.equal(reviewedGamblingQuestion('SF2219','2023-2024','2024-05-19',0,0)?.held,true);
+ assert.equal(reviewedGamblingQuestion('SF3414','2025-2026','2025-04-23',15,50)?.held,true);
 });
