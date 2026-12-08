@@ -92,7 +92,7 @@ export const MEMBER_VOTES_SQL=`WITH distinct_choices AS (
  count(*) FILTER(WHERE choice='yea')::int AS yeas,count(*) FILTER(WHERE choice='nay')::int AS nays,
  count(*) FILTER(WHERE choice IS NULL)::int AS conflicts
  FROM distinct_choices GROUP BY membership_id`;
-export type SharedGamblingVote={id:string;bill_id:string;occurred_on:string;motion:string;source_url:string;left_choice:string|null;right_choice:string|null};
+export type SharedGamblingVote={id:string;bill_id:string;occurred_on:string;motion:string;source_url:string;yeas:number;nays:number;left_choice:string|null;right_choice:string|null};
 export const SHARED_GAMBLING_SQL=`WITH choices AS (
  SELECT mv.membership_id,ve.id AS event_id,CASE WHEN count(DISTINCT mv.choice)=1 THEN min(mv.choice) END AS choice
  FROM member_votes mv JOIN vote_events ve ON ve.id=mv.vote_event_id
@@ -100,7 +100,7 @@ export const SHARED_GAMBLING_SQL=`WITH choices AS (
  JOIN bills b ON b.id=ve.bill_id AND b.session_id=ve.session_id
  WHERE mv.membership_id IN ($2::uuid,$3::uuid) AND $2::uuid<>$3::uuid AND ve.bill_id=ANY($1::uuid[])
  GROUP BY mv.membership_id,ve.id
- ) SELECT ve.id,ve.bill_id,ve.occurred_on::text,ve.motion_text AS motion,sd.source_url,a.choice AS left_choice,z.choice AS right_choice
+ ) SELECT ve.id,ve.bill_id,ve.occurred_on::text,ve.motion_text AS motion,sd.source_url,ve.yea_count AS yeas,ve.nay_count AS nays,a.choice AS left_choice,z.choice AS right_choice
  FROM choices a JOIN choices z ON z.event_id=a.event_id AND z.membership_id=$3
  JOIN vote_events ve ON ve.id=a.event_id JOIN source_documents sd ON sd.id=ve.source_document_id
  WHERE a.membership_id=$2 ORDER BY ve.occurred_on DESC,ve.id`;

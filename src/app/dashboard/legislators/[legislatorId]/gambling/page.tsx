@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import { loadLegislatorGamblingProfile } from '@/gambling/intelligence';
-import {gamblingQuestionLabel,isHeldSf3414Question,SF3414_HOLD_NOTICE} from '@/gambling/evidence-display';
+import {gamblingQuestionLabel,isHeldSf3414Question,isHeldSf2219Question,reviewedGamblingQuestion,SF3414_HOLD_NOTICE,SF2219_HOLD_NOTICE} from '@/gambling/evidence-display';
 import { gamblingTopicLabel } from '@/gambling/policy';
 import styles from './gambling-profile.module.css';
 
@@ -35,6 +35,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
   const directVotes = profile.votes.filter((vote) => vote.scope === 'direct');
   const embeddedVotes = profile.votes.filter((vote) => vote.scope === 'embedded');
   const heldQuestions=profile.votes.filter(v=>isHeldSf3414Question(v.identifier,v.sessionSlug,v.occurredOn));
+  const heldRacingQuestions=profile.votes.filter(v=>isHeldSf2219Question(v.identifier,v.sessionSlug,v.occurredOn));
 
   return (
     <main className={styles.shell}>
@@ -78,6 +79,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
             <Link prefetch={false} href="/dashboard/gambling?view=sports&session=2025-2026">View aggregate procedural milestone →</Link>
           </section>:null}
 
+          {heldRacingQuestions.length?<section className={styles.panel}><header className={styles.panelHeader}><div><span className={styles.kicker}>Source review hold</span><h2>2024 historical horse racing questions</h2></div><span>SF2219 · May 19, 2024</span></header><p className={styles.note}>{SF2219_HOLD_NOTICE}</p></section>:null}
           <section className={styles.panel}>
             <header className={styles.panelHeader}><div><span className={styles.kicker}>Public record</span><h2>Evidence by gambling topic</h2></div><span>Statements, sponsorships and recorded questions</span></header>
             {profile.topicSummaries.length > 0 ? (
@@ -99,14 +101,15 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
             {profile.votes.length > 0 ? (
               <div className={styles.voteList}>
                 {profile.votes.map((vote) => {
-                  const held=isHeldSf3414Question(vote.identifier,vote.sessionSlug,vote.occurredOn);
+                  const review=reviewedGamblingQuestion(vote.identifier,vote.sessionSlug,vote.occurredOn,vote.yeaCount,vote.nayCount,vote.sourceUrl);
+                  const held=review?.held??false;
                   return <article className={styles.voteRow} key={vote.voteEventId}>
                     <span className={`${styles.choice} ${!held&&vote.choice === 'nay' ? styles.choiceNo : ''}`}>{held?'HELD':vote.choice === 'yea' ? 'YES' : 'NO'}</span>
                     <div className={styles.voteIdentity}>
-                      <div className={styles.tags}><span>{vote.scope}</span><span>{gamblingTopicLabel(vote.topic)}</span><span>{date(vote.occurredOn)}</span><span>{held?'Named choice under review':gamblingQuestionLabel(vote.voteKind,vote.isPassage)}</span></div>
+                      <div className={styles.tags}><span>{vote.scope}</span><span>{gamblingTopicLabel(vote.topic)}</span><span>{date(vote.occurredOn)}</span><span>{review?.label??gamblingQuestionLabel(vote.voteKind,vote.isPassage)}</span></div>
                       <strong>{vote.identifier} · {vote.title}</strong>
                       <small>{vote.sessionSlug} · {vote.chamberName} · Stored tally {vote.yeaCount}-{vote.nayCount}</small>
-                      <small>{held?'Exact question and individual attribution subject to source review.':vote.motionText??'Exact question text not recorded.'}</small>
+                      <small>{review?.description??vote.motionText??'Exact question text not recorded.'}</small>{review?<small>{review.note}</small>:null}
                     </div>
                     {vote.sourceUrl ? <a href={vote.sourceUrl} target="_blank" rel="noreferrer">Roll-call source ↗</a> : null}
                   </article>;

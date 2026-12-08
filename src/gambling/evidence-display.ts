@@ -17,3 +17,32 @@ export function statementDirection(kind:string,quality:string,stance:string|null
  return ['related_statement','direct_statement','member_statement'].includes(kind)&&
  ['official','member_primary'].includes(quality)&&['supports','opposes'].includes(stance??'')?stance:undefined;
 }
+
+// #1703 exact reviewed question corrections. These are presentation-only
+// dispositions of stored rolls, not new canonical records or admission.
+export const SF2219_HOLD_NOTICE='The May 19, 2024 SF2219 passage and motion-to-table named lists remain under source review. The bill version and aggregate questions were reviewed; individual choices are withheld. A procedural choice is not a position on horse racing.';
+export function isHeldSf2219Question(identifier:string,session:string,date:string){
+ return identifier==='SF2219'&&session==='2023-2024'&&date.slice(0,10)==='2024-05-19';
+}
+export function isHeldGamblingNamedChoice(identifier:string,session:string,date:string){
+ return isHeldSf3414Question(identifier,session,date)||isHeldSf2219Question(identifier,session,date);
+}
+type QuestionReview={label:string;description:string;held:boolean;note:string};
+export function reviewedGamblingQuestion(identifier:string,session:string,date:string,yeas:number,nays:number,sourceUrl?:string|null):QuestionReview|undefined{
+ const day=date.slice(0,10);
+ if(isHeldSf3414Question(identifier,session,date))return {
+  label:'Question under source review',
+  description:yeas===15&&nays===50?'Motion to withdraw and re-refer SF3414 (failed); named choices unverified':'Stored SF3414 roll — exact question review pending',
+  held:true,note:SF3414_HOLD_NOTICE};
+ if(isHeldSf2219Question(identifier,session,date)){
+  const knownSource=sourceUrl==='https://www.senate.mn/journals/2023-2024/20240519119.pdf';
+  return {label:knownSource&&yeas===36&&nays===25?'Passage question — named list held':knownSource&&yeas===24&&nays===36?'Procedural question — named list held':'Question under source review',
+   description:knownSource&&yeas===36&&nays===25?'Passage of SF2219, historical horse racing prohibition':knownSource&&yeas===24&&nays===36?'Motion to table SF2219 (failed)':'Stored SF2219 roll — exact named list review pending',
+   held:true,note:SF2219_HOLD_NOTICE};
+ }
+ if(identifier==='HF778'&&session==='2021-2022'&&day==='2022-05-19'&&yeas===4&&nays===6&&sourceUrl==='https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220519/Fin_20220519_minutes.pdf')
+  return {label:'Procedural question',description:'Motion to withdraw amended HF778 from Finance and re-refer to State Government Finance and Policy and Elections (failed)',held:false,note:'Signed minutes distinguish this roll from the separately adopted voice amendments. Stored choices are historical records; no new original admission or legalization position established.'};
+ if(identifier==='SF757'&&session==='2025-2026'&&day==='2025-02-13'&&yeas===6&&nays===6&&sourceUrl==='https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250213/finstlocalgov_20250213_Minutes.pdf')
+  return {label:'Procedural question',description:'Motion to recommend amended SF757 pass and be re-referred (failed)',held:false,note:'The official committee minutes distinguish this tied recommendation from the separate A13 adoption. Do not infer a named vote on A13 or a legalization position.'};
+ return undefined;
+}
