@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {parseHouseRecoveryManifest,selectGovernmentHouseBatch,verifyHouseOriginal,fetchHouseOriginal,GOVERNMENT_HOUSE_BATCHES,type HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery.js';
+import {parseHouseRecoveryManifest,selectGovernmentHouseBatch,verifyHouseOriginal,fetchHouseOriginal,GOVERNMENT_HOUSE_BATCHES,parseHouse2RetryProof,assertPinnedHouseRetryMotion, type HouseRetryPin,type HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery.js';
 
 const manifest=readFileSync('docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json','utf8');
 const sha=(raw:Buffer)=>createHash('sha256').update(raw).digest('hex');
@@ -45,4 +45,29 @@ test('bounded fetch rejects nonmatching URL, media, or status before admitting b
  const wrongUrl=async()=>new Response(html.toString(),{headers:{'content-type':'text/html'}});
  await assert.rejects(fetchHouseOriginal(fixture,budget,wrongUrl as typeof fetch),/HTTP_OR_MIME/);
  assert.equal(budget.requests,1);
+});
+
+test('pin the exact 14 prior failures and 183 named choices; preserve 15 successful sources',()=>{
+ const raw=readFileSync('docs/evaluation/source-proof/2027-minnesota-failed-tranche2-exact-replay-20261206.json','utf8');
+ const targets=parseHouseRecoveryManifest(manifest)['government-house-2'];
+ const pins=parseHouse2RetryProof(raw,targets);
+ assert.equal(pins.size,14);assert.equal(targets.filter(t=>!pins.has(t.url)).length,15);
+ assert.equal([...pins.values()].reduce((n,p)=>n+p.comparisons.size,0),183);
+ assert.equal([...pins.values()].flatMap(p=>[...p.comparisons.values()]).filter(c=>c.fields.includes('motionText')).length,48);
+ assert.throws(()=>parseHouse2RetryProof(raw+' ',targets),/PROOF_PIN/);
+ assert.throws(()=>parseHouse2RetryProof(raw,parseHouseRecoveryManifest(manifest)['government-house-3']),/SOURCE_PIN/);
+});
+test('exact pinned motion mismatch allows only original named/tally parity, rejects unpinned field or byte drift',()=>{
+ const prior=structuredClone(fixture);
+ prior.votes[0].motion='legacy contaminated text';
+ const v=prior.votes[0],current=fixture.votes[0].motion;
+ const cmp={eventKey:v.eventKey,fields:['motionText'],priorMotionSha256:sha(Buffer.from(v.motion)),currentMotionSha256:sha(Buffer.from(current)),priorMotionLength:v.motion.length,currentMotionLength:current.length};
+ const pin:HouseRetryPin={sourceUrl:prior.url,bodySha256:prior.oldBodySha,bodyBytes:html.length,legacyParsedEvents:1,comparisons:new Map([[v.eventKey,cmp]])};
+ assert.equal(assertPinnedHouseRetryMotion(pin,v,{motionText:current,voteKind:v.voteKind}),true);
+ assert.throws(()=>verifyHouseOriginal(prior,html),/MOTION_MISMATCH/);
+ const proof=verifyHouseOriginal(prior,html,pin);
+ assert.equal(proof.motionParityExceptions,1);assert.equal(proof.exactByteMatch,true);assert.equal(proof.verifiedChoices,1);
+ assert.throws(()=>verifyHouseOriginal(prior,Buffer.concat([html,Buffer.from('<!-- drift -->')]),pin),/SIZE_MISMATCH|BODY_PIN/);
+ assert.throws(()=>assertPinnedHouseRetryMotion(pin,v,{motionText:current+' extra',voteKind:v.voteKind}),/MOTION_PIN/);
+ assert.throws(()=>assertPinnedHouseRetryMotion(pin,v,{motionText:current,voteKind:'other'}),/MOTION_PIN/);
 });
