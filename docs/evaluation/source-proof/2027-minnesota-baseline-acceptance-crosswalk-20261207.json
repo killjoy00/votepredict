@@ -15,13 +15,13 @@
     "priorReceiptChoices": 181,
     "missingPriorReceiptSources": 135,
     "missingPriorReceiptChoices": 352,
-    "strong": 356,
-    "strongPendingOriginalReceipt": 218,
+    "strong": 360,
+    "strongPendingOriginalReceipt": 220,
     "strongPendingOriginalSources": 118,
     "tiers": {
       "DUAL_PARSER": 254,
-      "FULL_ROSTER_AND_QUESTION": 102,
-      "HOLD": 144,
+      "FULL_ROSTER_AND_QUESTION": 106,
+      "HOLD": 140,
       "TARGETED_OR_MANUAL": 31,
       "SINGLE_PARSER": 1,
       "OFFICIAL_CONFLICT": 1
@@ -43,26 +43,26 @@
       "baseline": 459,
       "priorReceipt": 107,
       "tiers": {
-        "HOLD": 124,
+        "HOLD": 121,
         "DUAL_PARSER": 218,
-        "FULL_ROSTER_AND_QUESTION": 84,
+        "FULL_ROSTER_AND_QUESTION": 87,
         "TARGETED_OR_MANUAL": 31,
         "SINGLE_PARSER": 1,
         "OFFICIAL_CONFLICT": 1
       },
-      "pendingStrong": 218,
-      "retainedStrong": 84
+      "pendingStrong": 220,
+      "retainedStrong": 85
     },
     "15524": {
       "baseline": 54,
       "priorReceipt": 54,
       "tiers": {
         "DUAL_PARSER": 26,
-        "FULL_ROSTER_AND_QUESTION": 12,
-        "HOLD": 16
+        "FULL_ROSTER_AND_QUESTION": 13,
+        "HOLD": 15
       },
       "pendingStrong": 0,
-      "retainedStrong": 38
+      "retainedStrong": 39
     }
   },
   "sources": [
@@ -3291,17 +3291,23 @@
         },
         {
           "key": "15496:257:HF2725:2022-05-22:13343:2",
-          "tier": "HOLD",
+          "tier": "FULL_ROSTER_AND_QUESTION",
           "choice": "nay",
           "yeas": 68,
           "nays": 60,
-          "journal": null
+          "journal": {
+            "url": "https://www.house.mn.gov/cco/journals/2021-22/J0522115.htm",
+            "sha256": "40d580b848905b03c99edb0c020389632dca8df2ab7c63e063750c2761847b78",
+            "bytes": 350081,
+            "firstPrintedPage": 13344,
+            "lastPrintedPage": 13344
+          }
         }
       ],
       "priorReceiptCheckpointRefreshed": false,
-      "strongChoices": 1,
-      "unresolvedChoices": 1,
-      "action": "PRIORITIZE_APPROVED_ORIGINAL_RETENTION_AND_JOURNAL_PARITY"
+      "strongChoices": 2,
+      "unresolvedChoices": 0,
+      "action": "RETAIN_ORIGINAL_IN_APPROVED_QUEUE"
     },
     {
       "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2746",
@@ -4775,11 +4781,17 @@
       "rows": [
         {
           "key": "15496:257:SF3008:2022-05-11:13082:1",
-          "tier": "HOLD",
+          "tier": "FULL_ROSTER_AND_QUESTION",
           "choice": "nay",
           "yeas": 85,
           "nays": 48,
-          "journal": null
+          "journal": {
+            "url": "https://www.house.mn.gov/cco/journals/2021-22/J0511107.htm",
+            "sha256": "7abcaf96027765fde252effbae47ad781e61a0e7bdc5bb28e186ac579b1146ea",
+            "bytes": 503732,
+            "firstPrintedPage": 13083,
+            "lastPrintedPage": 13083
+          }
         },
         {
           "key": "15496:257:SF3008:2022-05-20:13262:2",
@@ -4797,9 +4809,9 @@
         }
       ],
       "priorReceiptCheckpointRefreshed": false,
-      "strongChoices": 1,
-      "unresolvedChoices": 1,
-      "action": "PRIORITIZE_APPROVED_ORIGINAL_RETENTION_AND_JOURNAL_PARITY"
+      "strongChoices": 2,
+      "unresolvedChoices": 0,
+      "action": "RETAIN_ORIGINAL_IN_APPROVED_QUEUE"
     },
     {
       "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3107",
@@ -6506,24 +6518,36 @@
         },
         {
           "key": "15496:249:HF2542:2019-05-06:5610:11",
-          "tier": "HOLD",
+          "tier": "FULL_ROSTER_AND_QUESTION",
           "choice": "nay",
           "yeas": 85,
           "nays": 48,
-          "journal": null
+          "journal": {
+            "url": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm",
+            "sha256": "b9f4cd0a5b4b04ebcb8f649145aab5674ab2dd92cad72174a6ae56f5e66a981e",
+            "bytes": 740693,
+            "firstPrintedPage": 5611,
+            "lastPrintedPage": 5611
+          }
         },
         {
           "key": "15524:249:HF2542:2019-05-06:5610:11",
-          "tier": "HOLD",
+          "tier": "FULL_ROSTER_AND_QUESTION",
           "choice": "yea",
           "yeas": 85,
           "nays": 48,
-          "journal": null
+          "journal": {
+            "url": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm",
+            "sha256": "b9f4cd0a5b4b04ebcb8f649145aab5674ab2dd92cad72174a6ae56f5e66a981e",
+            "bytes": 740693,
+            "firstPrintedPage": 5611,
+            "lastPrintedPage": 5611
+          }
         }
       ],
       "priorReceiptCheckpointRefreshed": false,
-      "strongChoices": 20,
-      "unresolvedChoices": 2,
+      "strongChoices": 22,
+      "unresolvedChoices": 0,
       "action": "RECONCILE_EXISTING_RECEIPT_AND_JOURNAL_NOT_REACQUIRE"
     },
     {
@@ -11463,9 +11487,21 @@
       "nays": 48,
       "detailDate": "2019-05-06",
       "detailPage": "5610",
-      "tier": "HOLD",
-      "stagedJournal": null,
-      "stagedDetail": null,
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "stagedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm",
+        "sha256": "b9f4cd0a5b4b04ebcb8f649145aab5674ab2dd92cad72174a6ae56f5e66a981e",
+        "bytes": 740693,
+        "firstPrintedPage": 5611,
+        "lastPrintedPage": 5611,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to."
+      },
+      "stagedDetail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2542",
+        "sha256": "7081ed0d69e6bdef2e613a4118aff0b9549fe3ea33bf4951c65cbac51d3aeaff",
+        "bytes": 146246
+      },
       "originalRetentionCheckpoint": "PRIOR_RECEIPT_RECORDED_NOT_REFRESHED",
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -11482,9 +11518,21 @@
       "nays": 48,
       "detailDate": "2019-05-06",
       "detailPage": "5610",
-      "tier": "HOLD",
-      "stagedJournal": null,
-      "stagedDetail": null,
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "stagedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm",
+        "sha256": "b9f4cd0a5b4b04ebcb8f649145aab5674ab2dd92cad72174a6ae56f5e66a981e",
+        "bytes": 740693,
+        "firstPrintedPage": 5611,
+        "lastPrintedPage": 5611,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to."
+      },
+      "stagedDetail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2542",
+        "sha256": "7081ed0d69e6bdef2e613a4118aff0b9549fe3ea33bf4951c65cbac51d3aeaff",
+        "bytes": 146246
+      },
       "originalRetentionCheckpoint": "PRIOR_RECEIPT_RECORDED_NOT_REFRESHED",
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -17251,9 +17299,21 @@
       "nays": 60,
       "detailDate": "2022-05-22",
       "detailPage": "13343",
-      "tier": "HOLD",
-      "stagedJournal": null,
-      "stagedDetail": null,
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "stagedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0522115.htm",
+        "sha256": "40d580b848905b03c99edb0c020389632dca8df2ab7c63e063750c2761847b78",
+        "bytes": 350081,
+        "firstPrintedPage": 13344,
+        "lastPrintedPage": 13344,
+        "question": "The question was taken on the repassage of the bill and the roll was called.",
+        "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to."
+      },
+      "stagedDetail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2725",
+        "sha256": "39625a6d57b31966ecbdea91a7fcbfb614d94e85e4ec2b0dc69276cf3a77fcd5",
+        "bytes": 93368
+      },
       "originalRetentionCheckpoint": "NO_PRIOR_RECEIPT",
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -22351,9 +22411,21 @@
       "nays": 48,
       "detailDate": "2022-05-11",
       "detailPage": "13082",
-      "tier": "HOLD",
-      "stagedJournal": null,
-      "stagedDetail": null,
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "stagedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0511107.htm",
+        "sha256": "7abcaf96027765fde252effbae47ad781e61a0e7bdc5bb28e186ac579b1146ea",
+        "bytes": 503732,
+        "firstPrintedPage": 13083,
+        "lastPrintedPage": 13083,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to."
+      },
+      "stagedDetail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3008",
+        "sha256": "73249afc3c1aea39f919c272d960c79af454faffe8d9a9b5f479203eff289f15",
+        "bytes": 93461
+      },
       "originalRetentionCheckpoint": "NO_PRIOR_RECEIPT",
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -23559,5 +23631,10 @@
     "key": "15496:257:HF2307:2021-03-18:1253:1",
     "priorReceiptCheckpointUnchanged": true,
     "latestReceiptReconciliation": "docs/evaluation/source-proof/2027-minnesota-baseline-receipt-reconciliation-20261207.json"
+  },
+  "eventSpecificPageBoundaryReplay": {
+    "path": "docs/evaluation/source-proof/2027-minnesota-page-boundary-replay-20261208.json",
+    "newStrong": 4,
+    "priorReceiptCheckpointUnchanged": true
   }
 }
