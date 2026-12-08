@@ -169,3 +169,7 @@ New [Dec 7 offline replay](https://github.com/killjoy00/votepredict/blob/a16ced5
 | Final audit | #1698/#1705 | Need independent fresh checks of admitted records and actual displayed data; refresh matrix, exceptions, inventory and issue decision only after gates pass |
 
 Official SD4/term/oath gates are date-bound and separate from preseason evidence status. No live forecasting, P8/#310 resumption, broader Senate remediation or unrelated dependency upgrades authorized. No new independent acquisition requested; wait for owner-specific handoffs, not open-ended research.
+
+### Final original-receipt recheck, Dec 7 Chicago
+
+Additional primary read-only repeatable-read transaction at 2026-12-08T05:15:12.919Z (explicit rollback; zero advisory locks): all 44 exact Minnesota crosswalk receipt hashes independently joined matching source URL, original bytes/size and digest; all nine Olson retained journal pins independently joined valid original PDF signatures/hash/size, identity-bound receipt and terminal archive-event proof (9/9 each). No additional retained/admitted records or visual re-review inferred. Both lanes remain blocked for their previously documented outstanding scope.
