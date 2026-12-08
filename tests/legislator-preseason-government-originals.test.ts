@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {readGovernmentOriginal,selectGovernmentOriginal,verifiedGovernmentBody} from '../src/legislators/preseason-government-original-access.js';
+import {governmentOriginalHref} from '../src/legislators/preseason-original-link.js';
 import {previewRoster,ROSTER_SHA} from '../src/legislators/preseason-preview.js';
 import {governmentOriginalParams,reviewGovernmentOriginals,reviewPinnedOlsonChoices,olsonQuestionKind,type RetainedGovernmentDocument,type GovernmentOriginalRow} from '../src/legislators/preseason-government-originals.js';
 import house from '../docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json';
@@ -95,4 +98,43 @@ test('only the exact 14 independently verified retry originals unlock named-choi
  for(const bad of [{...first,original_ok:false},{...first,receipt_hash_ok:false},{...first,archive_completed:false}])assert.equal(reviewGovernmentOriginals(person,[bad]).choices.length,0);
  assert.equal(reviewGovernmentOriginals(person,[first,first]).choices.length,0);
  assert.equal(reviewGovernmentOriginals(person,[...retryRows,first]).choices.length,149);
+});
+
+test('historical original download is scoped to reviewed member, source, receipt and exact bytes',async()=>{
+ const body=Buffer.from('<html>Disposable changed-response fixture</html>');
+ const bodySha=createHash('sha256').update(body).digest('hex');
+ const fixture:GovernmentOriginalRow={...row,value:{...(row.value as object),bodySha256:bodySha,bodyBytes:body.length,exactByteMatch:false}};
+ const selection=selectGovernmentOriginal(member,d.url,fixture.receipt_sha,[fixture]);assert.ok(selection);
+ assert.deepEqual(verifiedGovernmentBody(selection,[{sha256:bodySha,body,media_type:'application/octet-stream'}]),body);
+ for(const rows of [[],[fixture,fixture],[{...fixture,archive_completed:false}],[{...fixture,original_ok:false}],[{...fixture,receipt_hash_ok:false}]])
+  assert.equal(selectGovernmentOriginal(member,d.url,fixture.receipt_sha,rows),undefined);
+ assert.equal(selectGovernmentOriginal(member,d.url,'a'.repeat(64),[fixture]),undefined);
+ assert.equal(selectGovernmentOriginal(member,d.url+'?other',fixture.receipt_sha,[fixture]),undefined);
+ assert.equal(selectGovernmentOriginal(previewRoster().find(m=>m.lrlId==='15496')!,d.url,fixture.receipt_sha,[fixture]),undefined);
+ assert.equal(verifiedGovernmentBody(selection,[{sha256:bodySha,body:Buffer.alloc(body.length),media_type:'application/octet-stream'}]),undefined);
+ assert.equal(verifiedGovernmentBody(selection,[{sha256:bodySha,body,media_type:'text/html'}]),undefined);
+ const pdf=Buffer.from('%PDF-1.7\n'+'x'.repeat(350)),pdfSha=createHash('sha256').update(pdf).digest('hex');
+ assert.deepEqual(verifiedGovernmentBody({...selection,bodySha:pdfSha,bytes:pdf.length,mediaType:'application/pdf'},[{sha256:pdfSha,media_type:'application/pdf',body:pdf}]),pdf);
+ assert.equal(verifiedGovernmentBody({...selection,mediaType:'application/pdf'},[{sha256:bodySha,media_type:'application/pdf',body}]),undefined);
+ const sql:string[]=[];let released=false;
+ const pool={connect:async()=>({query:async(q:string,args?:unknown[])=>{
+  sql.push(q);
+  if(q.startsWith('BEGIN')||q.startsWith('SET LOCAL')||q==='ROLLBACK')return {rows:[]};
+  if(args?.[0]===fixture.receipt_sha)return {rows:[{source_url:d.url}]};
+  if(Array.isArray(args?.[0]))return {rows:[fixture]};
+  if(args?.[0]===bodySha)return {rows:[{sha256:bodySha,body,media_type:'application/octet-stream'}]};
+  throw Error('unexpected query');
+ },release:()=>{released=true;}})} as unknown as Parameters<typeof readGovernmentOriginal>[0];
+ assert.equal(await readGovernmentOriginal(pool,'../other',fixture.receipt_sha),undefined);
+ assert.equal(await readGovernmentOriginal(pool,member.lrlId,'not-a-digest'),undefined);
+ assert.equal(sql.length,0);
+ assert.deepEqual((await readGovernmentOriginal(pool,member.lrlId,fixture.receipt_sha))?.body,body);
+ assert.equal(sql[0],'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');assert.equal(sql.at(-1),'ROLLBACK');assert.equal(released,true);
+ assert.equal(governmentOriginalHref(member.lrlId,fixture.receipt_sha),'/api/legislators/preseason/'+member.lrlId+'/government-original/'+fixture.receipt_sha);
+ assert.equal(governmentOriginalHref('../other',fixture.receipt_sha),undefined);
+ assert.equal(governmentOriginalHref(member.lrlId,'../original'),undefined);
+ const route=readFileSync('src/app/api/legislators/preseason/[lrlId]/government-original/[receiptSha]/route.ts','utf8');
+ assert.ok(route.indexOf('await requireOwner()')<route.indexOf('await readGovernmentOriginal'));
+ assert.match(route,/private, no-store/);assert.match(route,/attachment; filename/);assert.match(route,/\.html\.txt/);
+ assert.doesNotMatch(route,/fetch\s*\(/);
 });
