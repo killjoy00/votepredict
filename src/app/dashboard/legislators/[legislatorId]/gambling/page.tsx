@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import { loadLegislatorGamblingProfile } from '@/gambling/intelligence';
-import { getSf3414OsbProceduralVote } from '@/gambling/osb-procedural';
+import {gamblingQuestionLabel,isHeldSf3414Question,isHeldSf2219Question,reviewedGamblingQuestion,SF3414_HOLD_NOTICE,SF2219_HOLD_NOTICE} from '@/gambling/evidence-display';
 import { gamblingTopicLabel } from '@/gambling/policy';
 import styles from './gambling-profile.module.css';
 
@@ -34,7 +34,8 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
   const alignment = profile.tribalGamingAlignment;
   const directVotes = profile.votes.filter((vote) => vote.scope === 'direct');
   const embeddedVotes = profile.votes.filter((vote) => vote.scope === 'embedded');
-  const osbProcedural = getSf3414OsbProceduralVote(profile.name);
+  const heldQuestions=profile.votes.filter(v=>isHeldSf3414Question(v.identifier,v.sessionSlug,v.occurredOn));
+  const heldRacingQuestions=profile.votes.filter(v=>isHeldSf2219Question(v.identifier,v.sessionSlug,v.occurredOn));
 
   return (
     <main className={styles.shell}>
@@ -64,44 +65,23 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
       </section>
 
       <section className={styles.metrics}>
-        <article><span>Direct gambling votes</span><strong>{directVotes.length}</strong><small>Dedicated gambling legislation</small></article>
-        <article><span>Votes on broader bills</span><strong>{embeddedVotes.length}</strong><small>Bills containing gambling provisions</small></article>
-        <article><span>Public records</span><strong>{profile.publicRecord.length + (osbProcedural ? 1 : 0)}</strong><small>Votes, sponsorships and sourced statements</small></article>
+        <article><span>Stored direct-bill votes</span><strong>{directVotes.length}</strong><small>Dedicated gambling legislation; includes questions under review</small></article>
+        <article><span>Stored votes on broader bills</span><strong>{embeddedVotes.length}</strong><small>Not support for every provision</small></article>
+        <article><span>Public records</span><strong>{profile.publicRecord.length}</strong><small>Votes, sponsorships and sourced statements</small></article>
         <article><span>Gaming finance matches</span><strong>{profile.gamingFinance.length}</strong><small>Keyword matches in disclosures</small></article>
       </section>
 
       <div className={styles.grid}>
         <div className={styles.mainStack}>
-          {osbProcedural ? (
-            <section className={styles.panel}>
-              <header className={styles.panelHeader}>
-                <div><span className={styles.kicker}>Procedural vote</span><h2>2025 Senate sports betting motion</h2></div>
-                <span>SF3414 · Apr 23, 2025 · motion failed 15–50</span>
-              </header>
-              <div className={styles.voteList}>
-                <article className={styles.voteRow}>
-                  <span className={`${styles.choice} ${osbProcedural.choice === 'nay' ? styles.choiceNo : ''}`}>{osbProcedural.choice === 'yea' ? 'YES' : 'NO'}</span>
-                  <div className={styles.voteIdentity}>
-                    <div className={styles.tags}>
-                      <span>procedural</span>
-                      <span>sports betting</span>
-                      <span>{date(osbProcedural.occurredOn)}</span>
-                      {osbProcedural.supportsOsb ? <span>Voted to advance this proposal</span> : <span>not a vote against legalization</span>}
-                    </div>
-                    <strong>{osbProcedural.identifier} · motion to advance the sports-betting bill</strong>
-                    <small>{osbProcedural.motion} · Senate tally {osbProcedural.tally}</small>
-                  </div>
-                  <a href={osbProcedural.journalUrl} target="_blank" rel="noreferrer">Journal ↗</a>
-                </article>
-              </div>
-              <p className={styles.note}>
-                This records a vote to advance SF3414 to another committee, not a vote on final passage. Neither choice establishes support or opposition to sports betting legalization generally.
-              </p>
-            </section>
-          ) : null}
+          {heldQuestions.length?<section className={styles.panel}>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Source review hold</span><h2>2025 Senate sports betting motion</h2></div><span>SF3414 · Apr 23, 2025</span></header>
+            <p className={styles.note}>{SF3414_HOLD_NOTICE}</p>
+            <Link prefetch={false} href="/dashboard/gambling?view=sports&session=2025-2026">View aggregate procedural milestone →</Link>
+          </section>:null}
 
+          {heldRacingQuestions.length?<section className={styles.panel}><header className={styles.panelHeader}><div><span className={styles.kicker}>Source review hold</span><h2>2024 historical horse racing questions</h2></div><span>SF2219 · May 19, 2024</span></header><p className={styles.note}>{SF2219_HOLD_NOTICE}</p></section>:null}
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Public record</span><h2>Position by gambling topic</h2></div><span>Documented positions on specific proposals</span></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Public record</span><h2>Evidence by gambling topic</h2></div><span>Statements, sponsorships and recorded questions</span></header>
             {profile.topicSummaries.length > 0 ? (
               <div className={styles.topicGrid}>
                 {profile.topicSummaries.map((topic) => (
@@ -117,25 +97,29 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
 
           <section className={styles.panel}>
             <header className={styles.panelHeader}><div><span className={styles.kicker}>Recorded votes</span><h2>Gambling roll-call history</h2></div><span>Dedicated gambling bills shown first</span></header>
+            <p className={styles.note}>Stored roll calls include procedural questions and votes on broader bills. A recorded choice is not necessarily a vote on a gambling provision or on final passage.</p>
             {profile.votes.length > 0 ? (
               <div className={styles.voteList}>
-                {profile.votes.map((vote) => (
-                  <article className={styles.voteRow} key={vote.voteEventId}>
-                    <span className={`${styles.choice} ${vote.choice === 'nay' ? styles.choiceNo : ''}`}>{vote.choice === 'yea' ? 'YES' : 'NO'}</span>
+                {profile.votes.map((vote) => {
+                  const review=reviewedGamblingQuestion(vote.identifier,vote.sessionSlug,vote.occurredOn,vote.yeaCount,vote.nayCount,vote.sourceUrl);
+                  const held=review?.held??false;
+                  return <article className={styles.voteRow} key={vote.voteEventId}>
+                    <span className={`${styles.choice} ${!held&&vote.choice === 'nay' ? styles.choiceNo : ''}`}>{held?'HELD':vote.choice === 'yea' ? 'YES' : 'NO'}</span>
                     <div className={styles.voteIdentity}>
-                      <div className={styles.tags}><span>{vote.scope}</span><span>{gamblingTopicLabel(vote.topic)}</span><span>{date(vote.occurredOn)}</span></div>
+                      <div className={styles.tags}><span>{vote.scope}</span><span>{gamblingTopicLabel(vote.topic)}</span><span>{date(vote.occurredOn)}</span><span>{review?.label??gamblingQuestionLabel(vote.voteKind,vote.isPassage)}</span></div>
                       <strong>{vote.identifier} · {vote.title}</strong>
-                      <small>{vote.chamberName} · {vote.yeaCount}-{vote.nayCount} · {recordKind(vote.voteKind)}</small>
+                      <small>{vote.sessionSlug} · {vote.chamberName} · Stored tally {vote.yeaCount}-{vote.nayCount}</small>
+                      <small>{review?.description??vote.motionText??'Exact question text not recorded.'}</small>{review?<small>{review.note}</small>:null}
                     </div>
                     {vote.sourceUrl ? <a href={vote.sourceUrl} target="_blank" rel="noreferrer">Roll-call source ↗</a> : null}
-                  </article>
-                ))}
+                  </article>;
+                })}
               </div>
             ) : <p className={styles.note}>No direct or embedded gambling roll-call votes are recorded for this legislator.</p>}
           </section>
 
           <section className={styles.panel}>
-            <header className={styles.panelHeader}><div><span className={styles.kicker}>Views & actions</span><h2>Public positions</h2></div><span>Official votes, sponsorships and statements</span></header>
+            <header className={styles.panelHeader}><div><span className={styles.kicker}>Views & actions</span><h2>Public records</h2></div><span>Separate statements, sponsorships and latest recorded question per bill</span></header>
             {profile.publicRecord.length > 0 ? (
               <div className={styles.recordList}>
                 {profile.publicRecord.map((record, index) => (
@@ -147,7 +131,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                   </article>
                 ))}
               </div>
-            ) : <p className={styles.note}>No sourced positions available.</p>}
+            ) : <p className={styles.note}>No sourced public records available. This does not establish a policy position.</p>}
           </section>
 
           <section className={styles.panel}>

@@ -123,3 +123,20 @@ Official [2026 Minn. Stat. 204C.40 subds. 1–2](https://www.revisor.mn.gov/stat
 The Revisor's current navigation points to the [Senate member index](https://www.mnsenate.gov/members/index.php), which still requires JavaScript and did not yield a readable members-elect roster. The [Senate journal index](https://www.mnsenate.gov/journals/journal_list.html) is accessible, but currently only through the 2026 regular session. The index states daily journals are normally published the following day: check January 12 and again **January 13 onward** for first-day oath/qualification records, retaining dates and page locators. This is a publication checkpoint, not a guarantee of publication. Repeated full LRL 95th directory requests in the public browser remain inaccessible; no fresh all-member detail receipts claimed.
 
 No change to the 201-row differences report or frozen cohort. No new protected acquisition, database access, source-original admission, activation, or forecast work.
+
+
+### December 8 — 08:06 Central pre-canvass checkpoint
+
+Observed official [SOS recount schedule](https://www.sos.mn.gov/elections-voting/election-results/2026/2026-general-election-results/2026-state-recounts/) and [November 30 update](https://www.sos.mn.gov/about-the-office/news-room/first-results-from-recount-in-congressional-district-1-now-available/): board meeting remains scheduled today at 2 p.m. in the Minnesota Senate Building; no final adjudicated recount result available at this observation. The [statewide SD4 recount page](https://electionresults.sos.mn.gov/Results/Recount/Index?ersElectionId=201&recountId=62&scenario=RecountStatewide) retains the November 25 10:03 a.m. update, 68/68 precincts, Peterson 18,143 / Kupec 18,138, all other ballots 358, **unofficial**. The [county breakdown](https://electionresults.sos.mn.gov/Results/Recount/Index?ersElectionId=201&recountId=62&scenario=RecountCounty) corroborates the sum:
+
+| County | Precincts | Peterson recount (unofficial) | Kupec recount (unofficial) | Other |
+|---|---:|---:|---:|---:|
+| Becker | 17/17 | 6,381 | 3,586 | 98 |
+| Clay | 51/51 | 11,762 | 14,552 | 260 |
+| Total | 68/68 | 18,143 | 18,138 | 358 |
+
+SOS reports 31 challenged ballots; the final board adjudication is still needed. No identity change, no new confirmed oath, and no change to the frozen 201-row differences CSV. Current disposition: 201 projected, 200 final winner dispositions, one pending final recount, zero actual 2027 oaths verified, no new activation asserted. This checkpoint is a dated observation, not a retained original certificate.
+
+Post-canvass: compare actual final board declaration and tallies against the above; retain the source locator, publication time, final status and signed original hash if available. If final declaration is unavailable, retain the pending status, not the unofficial five-vote margin as certified. Follow the exact alternate identity crosswalk above and notify #1693/#1701/#1697/#1696/#1698/#1685 only if the identity actually changes. December 15 onward certificate, January 4 term, January 12/13 oath and source checks remain open.
+
+Integration: current main `f3f90fb7563c6fe856695235abf169d2362c26ea` was compared at blob level to both changed files from the original #1732 base; neither overlaps. Working branch reconciled without modifying main. #1741 separately carries the tested disposable fixture correction and broader readiness runbook. #1730 holds the reserved protected finance/historical window; do not merge #1732 or trigger any protected action until the lane is explicitly handed back. The #287 owner coordinates evidence and activation readiness, not an independent production activation. The [#732 handoff](https://github.com/killjoy00/votepredict/issues/732#issuecomment-7519309731) and #1741 activation record specify named operator, exact approval, independently verified seat ledger and pre/post-write readback. No change to production data or serving models.

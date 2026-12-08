@@ -1,6 +1,7 @@
 import { loadCurrentCampaignFinanceContext } from '@/evidence/campaign-finance-store';
 import type { CampaignFinanceMemberContext } from '@/evidence/campaign-finance-snapshot';
 import { pool } from '@/lib/db';
+import {gamblingQuestionLabel,isHeldGamblingNamedChoice,reviewedGamblingQuestion} from './evidence-display';
 import {
   classifyGamblingBill,
   gamblingTopicLabel,
@@ -39,6 +40,7 @@ export interface GamblingVoteRecord {
   occurredOn: string;
   chamberName: string;
   voteKind: string;
+  motionText?: string;
   isPassage: boolean;
   choice: 'yea' | 'nay';
   yeaCount: number;
@@ -171,6 +173,7 @@ type VoteDbRow = {
   occurred_on: string;
   chamber_name: string;
   vote_kind: string;
+  motion_text: string;
   is_passage: boolean;
   choice: 'yea' | 'nay';
   yea_count: number;
@@ -511,6 +514,7 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
            ve.occurred_on::text,
            c.name AS chamber_name,
            ve.vote_kind,
+           ve.motion_text,
            ve.is_passage,
            mv.choice,
            ve.yea_count,
@@ -526,7 +530,7 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
      WHERE m.legislator_id = $1
        AND ve.bill_id = ANY($2::uuid[])
        AND mv.choice IN ('yea', 'nay')
-     ORDER BY ve.occurred_on DESC, b.identifier`, [legislatorId, billIds]);
+     ORDER BY ve.occurred_on DESC, b.identifier, ve.id`, [legislatorId, billIds]);
   return result.rows.flatMap((row) => {
     const bill = byId.get(row.bill_id);
     if (!bill) return [];
@@ -542,6 +546,7 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
       occurredOn: row.occurred_on,
       chamberName: row.chamber_name,
       voteKind: row.vote_kind,
+      motionText: row.motion_text,
       isPassage: row.is_passage,
       choice: row.choice,
       yeaCount: row.yea_count,
@@ -554,16 +559,21 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
 function publicVoteRecords(votes: readonly GamblingVoteRecord[]): GamblingPublicRecord[] {
   const latestByBill = new Map<string, GamblingVoteRecord>();
   for (const vote of votes) {
-    if (!latestByBill.has(vote.billId)) latestByBill.set(vote.billId, vote);
+    // Do not promote currently held individual choices into
+    // the proposal summary. Canonical stored votes remain unchanged.
+    if (!isHeldGamblingNamedChoice(vote.identifier,vote.sessionSlug,vote.occurredOn)&&!latestByBill.has(vote.billId)) latestByBill.set(vote.billId, vote);
   }
-  return [...latestByBill.values()].map((vote) => ({
+  return [...latestByBill.values()].map((vote) => {
+    const review=reviewedGamblingQuestion(vote.identifier,vote.sessionSlug,vote.occurredOn,vote.yeaCount,vote.nayCount,vote.sourceUrl);
+    return ({
     kind: 'vote' as const,
     topic: vote.topic,
-    label: `${vote.choice === 'yea' ? 'Voted Yes' : 'Voted No'} on ${vote.identifier}`,
-    detail: `${vote.title} (${vote.chamberName}, ${vote.occurredOn}; chamber tally ${vote.yeaCount}-${vote.nayCount}).`,
+    label: `${vote.choice === 'yea' ? 'Voted Yes' : 'Voted No'} on ${vote.identifier} — ${review?.label??gamblingQuestionLabel(vote.voteKind,vote.isPassage)}`,
+    detail: `${vote.title} (${vote.sessionSlug}; ${vote.chamberName}, ${vote.occurredOn}; stored tally ${vote.yeaCount}-${vote.nayCount}). ${review?.description??vote.motionText??'Exact question text not recorded.'} ${review?.note??''} ${vote.scope==='embedded'?'Broader bill; this choice does not establish a position on each provision.':'This is a recorded question, not a general policy stance.'}`,
     sourceUrl: vote.sourceUrl ?? 'https://www.leg.mn.gov/',
     occurredOn: vote.occurredOn,
-  }));
+  });
+  });
 }
 
 function topicSummary(topic: GamblingTopic, records: readonly GamblingPublicRecord[]): string {
