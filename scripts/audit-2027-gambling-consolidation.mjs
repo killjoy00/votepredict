@@ -37,11 +37,21 @@ function consolidate(input,pins,paths) {
   const r=link.record;require(!r.lrlId||r.lrlId===member.lrlId,"wrong member "+x.ref);
   if(r.choices){const choice=r.choices.filter(q=>q.lrlId===member.lrlId);require(choice.length===1&&choice[0].choice===x.choice,"wrong named choice "+member.lrlId+":"+x.ref)}
   require(r.sourceUrl||r.source_url||r.sources,"no source "+x.ref);
-  let d=r.date??r.introducedOn??r.publishedDate??r.publicationDate??null;
-  // A publication year or vague time is not an exact action date.
-  if(typeof d!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d))d=null;
+  let d=null,dateKind=null;
+  if(x.type==="sponsorship"&&link.origin==="baseline"){
+   const authors=member.proposalSpecificSponsorshipReview.filter(a=>a.ref===x.ref);
+   require(authors.length===1,"sponsorship identity/date binding "+member.lrlId+":"+x.ref);
+   d=authors[0].authorAddedOn??null;dateKind="author_action_date";
+  }else if(x.ref.startsWith("statement:")){
+   d=r.publishedDate??r.publicationDate??null;dateKind="published_date";
+  }else{
+   d=r.date??null;dateKind="action_date";
+  }
+  // Do not substitute the introduction date for a member's unknown authorship date.
+  if(typeof d!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d)){d=null;dateKind=null}
   const recency=d?(d<"2018-01-01"?"pre_2018":d<"2023-01-01"?"2018_2022":"2023_2026"):"undated";
-  return {ref:x.ref,choice:x.choice,type:x.type,origin:link.origin,proposal:x.proposal??r.bill??r.identifier??r.questionId??r.proposal??null,date:d,recency};
+  const recordKey=r.id?link.origin+":"+r.id:r.questionId?"baseline:"+r.questionId:link.origin+":"+member.lrlId+":"+x.ref;
+  return {ref:x.ref,choice:x.choice,type:x.type,origin:link.origin,recordKey,proposal:x.proposal??r.bill??r.identifier??r.questionId??r.proposal??null,session:r.session??r.slug??r.sessionKey??null,date:d,dateKind,recency};
  };
  const rows=[],uniqueMemberRefs=new Map;let mergedDuplicates=0,sharedRouted=0,conditionalCount=0;
  const categories=["direct","package","leads","procedural","motionContext","sharedContext"];
@@ -76,6 +86,10 @@ function consolidate(input,pins,paths) {
    }
    for(const field of ["direct","package","leads"])for(const old of m.issueEvidenceMatrix[topic][field]){const found=refs.get(old.ref);require(found&&found.choice===old.choice,"lost baseline ref "+m.lrlId+":"+topic+":"+old.ref)}
    for(const ref of conditional)require(refs.has(ref),"conditional ref not in cell");
+   for(const prior of cr.cells[topic]?.directDates??[]){
+    const r=refs.get(prior.ref);
+    require(r&&r.category==="direct"&&r.date===prior.date&&r.dateKind===prior.dateKind,"standalone date drift "+m.lrlId+":"+topic+":"+prior.ref);
+   }
    const entries=[...refs.values()].sort((x,y)=>x.ref.localeCompare(y.ref));
    const counts=Object.fromEntries(categories.map(k=>[k,entries.filter(x=>x.category===k).length]));
    const status=counts.direct?"direct_proposal_evidence":counts.package?"package_context_only":counts.leads?"unresolved_source_lead":counts.procedural||counts.motionContext||counts.sharedContext?"context_only":"reviewed_unknown";
@@ -97,8 +111,8 @@ function consolidate(input,pins,paths) {
  const groups={all:rows,incoming:rows.filter(r=>r.cohort==="incoming"),returning:rows.filter(r=>r.cohort==="returning"),house:rows.filter(r=>r.seat.startsWith("house:")),senate:rows.filter(r=>r.seat.startsWith("senate:")),DFL:rows.filter(r=>r.party==="DFL"),R:rows.filter(r=>r.party==="R")};
  const coverage=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,summarize(v)]));
  const proposalCoverage={};
- for(const r of rows)for(const [topic,cell] of Object.entries(r.cells))for(const e of cell.refs){const key=e.proposal??e.ref;const a=proposalCoverage[key]??={members:new Set,refs:new Set,topics:new Set,directMembers:new Set};a.members.add(r.lrlId);a.refs.add(r.lrlId+":"+e.ref);a.topics.add(topic);if(e.category==="direct")a.directMembers.add(r.lrlId)}
- const proposals=Object.fromEntries(Object.entries(proposalCoverage).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,{members:v.members.size,distinctMemberReferences:v.refs.size,directMembers:v.directMembers.size,topics:[...v.topics].sort()}]));
+ for(const r of rows)for(const [topic,cell] of Object.entries(r.cells))for(const e of cell.refs){const key=e.recordKey;const a=proposalCoverage[key]??={proposal:e.proposal,session:e.session,members:new Set,refs:new Set,topics:new Set,directMembers:new Set};a.members.add(r.lrlId);a.refs.add(r.lrlId+":"+e.ref);a.topics.add(topic);if(e.category==="direct")a.directMembers.add(r.lrlId)}
+ const proposals=Object.fromEntries(Object.entries(proposalCoverage).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,{proposal:v.proposal,session:v.session,members:v.members.size,distinctMemberReferences:v.refs.size,directMembers:v.directMembers.size,topics:[...v.topics].sort()}]));
  require(u.historicalOwner.currentStrongKeys===2031||u.historicalOwner.currentStrongKeys?.length===2031,"historical supplement checkpoint");
  return {schema:"2027-gambling-consolidated-reference-audit-v1",date:"2026-12-07",issue:1696,scope:"Reference-only integrated audit for operator/admission and independent verification. Not a serving evidence store, not a claim of production admission, current stance or exhaustive search. Exact record/choice/source bodies remain in pinned input files or the shared original archive.",inputs:Object.fromEntries(Object.entries(paths).map(([k,path])=>[k,{path,blob:pins[k]}])),denominator:{members:201,incoming:51,returning:150,topics:13,cells:2613,distinctMemberReferences:uniqueMemberRefs.size,duplicateTopicLinksCollapsed:mergedDuplicates,sharedContextOnlyLinks:sharedRouted,conditionalOrConflictingFlags:conditionalCount},coverage,proposalCoverage:proposals,exceptions:{sports:s.exceptions.map(e=>({refs:e.refs??[],qualification:e.qualification})),standalone:c.exceptionRegister,finance:f.exceptions,historical:{minnesota:u.historicalOwner.existingCrosswalk,olson:c.crossAgentReconciliation.olson.records},policy:c.crossAgentReconciliation.policy},rows,productionAdmissionVerified:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
 }
