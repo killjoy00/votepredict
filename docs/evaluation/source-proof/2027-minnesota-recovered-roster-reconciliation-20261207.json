@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "2027-mn-recovered-roster-reconciliation-v1",
+  "ownerIssue": 1697,
+  "sourceCommit": "740cb933fccc13fd480dcc365b79d6647dcec3b7",
+  "runId": 47970034848,
+  "priorFailedRun": {
+    "id": 47939545732,
+    "reason": "All 16 jobs stopped before tests/source retrieval because runner lacked pdfinfo/pdftotext.",
+    "fixCommit": "740cb933fccc13fd480dcc365b79d6647dcec3b7"
+  },
+  "workflowJobs": 16,
+  "testsPassedPerJob": 19,
+  "summary": {
+    "runId": 47970034848,
+    "targets": 472,
+    "matched": 440,
+    "held": 32,
+    "byMember": {
+      "15393": 142,
+      "15496": 214,
+      "15524": 84
+    },
+    "holdReasons": {
+      "QUESTION_KIND_OR_ACTOR_UNRESOLVED": 32
+    },
+    "matchedRecoveredPins": 55,
+    "sourceFormats": {
+      "pdf": 365,
+      "html": 75
+    }
+  },
+  "ledgerSummary": {
+    "uniqueKnownKeys": 3042,
+    "totals": {
+      "DUAL_PARSER": 1392,
+      "HOLD": 943,
+      "FULL_ROSTER_AND_QUESTION": 616,
+      "SINGLE_PARSER": 52,
+      "TARGETED_OR_MANUAL": 38,
+      "OFFICIAL_CONFLICT": 1
+    },
+    "perMember": {
+      "15393": {
+        "total": 1026,
+        "tiers": {
+          "DUAL_PARSER": 473,
+          "HOLD": 341,
+          "FULL_ROSTER_AND_QUESTION": 193,
+          "SINGLE_PARSER": 19
+        }
+      },
+      "15496": {
+        "total": 1379,
+        "tiers": {
+          "DUAL_PARSER": 635,
+          "FULL_ROSTER_AND_QUESTION": 297,
+          "HOLD": 387,
+          "SINGLE_PARSER": 22,
+          "TARGETED_OR_MANUAL": 37,
+          "OFFICIAL_CONFLICT": 1
+        }
+      },
+      "15524": {
+        "total": 637,
+        "tiers": {
+          "SINGLE_PARSER": 11,
+          "DUAL_PARSER": 284,
+          "FULL_ROSTER_AND_QUESTION": 126,
+          "HOLD": 215,
+          "TARGETED_OR_MANUAL": 1
+        }
+      }
+    },
+    "heldReasons": {
+      "NO_STRICT_MATCH": 181,
+      "PDF_SIZE": 631,
+      "PARSED": 109,
+      "PARSED,PARSED": 12,
+      "AMBIGUITY_REMAINS": 2,
+      "PARSED,NO_INDEXED_PDF": 2,
+      "NO_VALID_HTML_HEADERS,PARSED": 6
+    },
+    "remainingHeldSourceCount": 30,
+    "broadReplay": {
+      "runId": 47879844473,
+      "targets": 357,
+      "fullRosterAndQuestion": 101,
+      "fromHold": 28,
+      "fromSingleParser": 73,
+      "notPromoted": 256,
+      "remainingByPriorStatusAndReason": {
+        "NO_STRICT_MATCH:NO_FULL_ROSTER_MATCH": 25,
+        "ADDITIONAL_MACHINE_CANDIDATE:QUESTION_KIND_OR_ACTOR_UNRESOLVED": 58,
+        "NO_STRICT_MATCH:PAGE_OR_BILL_CONTEXT_UNRESOLVED": 135,
+        "NO_STRICT_MATCH:ROSTER_ON_OTHER_PAGE": 15,
+        "NO_STRICT_MATCH:OTHER_KNOWN_TUPLE_COMPETITOR": 1,
+        "NO_STRICT_MATCH:QUESTION_KIND_OR_ACTOR_UNRESOLVED": 2,
+        "ADDITIONAL_MACHINE_CANDIDATE:DETAIL_IDENTITY_TUPLE": 17,
+        "NO_STRICT_MATCH:DETAIL_IDENTITY_TUPLE": 3
+      }
+    },
+    "frozenProceduralReview": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-frozen-procedural-motion-review-20261207.json",
+      "targets": 60,
+      "matched": 55,
+      "held": 5,
+      "classification": {
+        "RECALL": 2,
+        "CONSTITUTIONAL_URGENCY_AND_SUSPENSION": 50,
+        "COMMITTEE_REPORT_LAYOVER": 1,
+        "RULE_SUSPENSION": 2
+      }
+    },
+    "recoveredRosterReplay": {
+      "runId": 47970034848,
+      "targets": 472,
+      "matched": 440,
+      "held": 32,
+      "byMember": {
+        "15393": 142,
+        "15496": 214,
+        "15524": 84
+      },
+      "holdReasons": {
+        "QUESTION_KIND_OR_ACTOR_UNRESOLVED": 32
+      },
+      "matchedRecoveredPins": 55,
+      "sourceFormats": {
+        "pdf": 365,
+        "html": 75
+      }
+    }
+  },
+  "queuePath": "docs/evaluation/source-proof/2027-minnesota-recovered-journal-roster-queue-20261207.json",
+  "resultPaths": [
+    "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-01.json",
+    "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-02.json",
+    "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json"
+  ],
+  "stagingPaths": [
+    "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15393-20261207.json",
+    "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15496-20261207.json",
+    "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15524-20261207.json"
+  ],
+  "limitations": [
+    "No new production receipt or admission. Last independent production checkpoint remains 44 originals / 181 baseline choices.",
+    "PDF text-layout replay is not visual review.",
+    "All 32 unpromoted rows remain weaker positives; do not treat workflow success as a vote match.",
+    "No change to oversized-source limits, source eligibility, forecasts or protected execution."
+  ],
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
