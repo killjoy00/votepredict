@@ -1,0 +1,1304 @@
+{
+  "schemaVersion": "2027-mn-baseline-exception-semantic-supplement-v1",
+  "ownerIssue": 1697,
+  "sourceHead": "6d005fac164a331c4cd8ad375d9f1cfa6c2730d7",
+  "scope": "Additive verification supplement, no rewrite of frozen ledger/staging or serving changes. One candidate satisfies prior exact-source and full-roster evidence plus event-specific semantic review; use explicit supplement with base ledger rather than count twice. Remaining six new manual matches are not promoted. Web text line locators are transient; printed page is durable.",
+  "summary": {
+    "baseline": 533,
+    "baseStrong": 355,
+    "strongSupplement": 1,
+    "effectiveStrong": 356,
+    "baselineStillPendingStrong": 177,
+    "baseBroaderStrong": 2031,
+    "effectiveBroaderStrong": 2032,
+    "baseBroaderKnown": 3042,
+    "newManualReviewed": 7,
+    "newManualNotStrong": 6,
+    "priorManualReviewed": 9,
+    "fullRosterContextRoutes": 13,
+    "ordinalCorrectionRoutes": 4
+  },
+  "strongSupplement": [
+    {
+      "key": "15496:257:HF2307:2021-03-18:1253:1",
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "bill": "HF2307",
+      "detailDate": "2021-03-18",
+      "legislativeDate": "2021-03-18",
+      "detailPage": "1253",
+      "choice": "yea",
+      "yeas": 63,
+      "nays": 69,
+      "firstPrintedPage": 1253,
+      "lastPrintedPage": 1253,
+      "question": "The question was taken on the Garofalo motion and the roll was called.",
+      "outcome": "The motion did not prevail.",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2307",
+        "sha256": "f53f746eae10389e0f9e1366f671ea9ed6cc5a7bdf146df0b7f2e88f052c23af",
+        "bytes": 87575
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0318027.htm",
+        "sha256": "a734aba8a3a0872bd5a7de5ca4e567af4a902e810f15247cab5bd449ae5ec459",
+        "bytes": 744739
+      },
+      "namedListSha256": "0027d7679eb61f9440e1350437f97fcae898f5a9389c13d2ad6b006c391ef137",
+      "journalContextSha256": "5f6ea909ad1f4791c0574402f85a2be58ab7e2c59a9755266f3919c1b6658aaa",
+      "canonicalRosterSha256": "c19cfaf56356499f27e86cd89b6ad574a305176ef59a4ba69cd802a7d24fc2a1",
+      "sourceEvidencePaths": [
+        "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-04.json",
+        "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-03.json"
+      ],
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    }
+  ],
+  "manualRows": [
+    {
+      "key": "15496:257:HF2307:2021-03-18:1253:1",
+      "question": "Declare constitutional urgency and suspend House rules for immediate readings and final consideration of HF2307",
+      "outcome": "Motion failed; referred to Taxes",
+      "pages": [
+        1253,
+        1253
+      ],
+      "choice": "yea",
+      "yeas": 63,
+      "nays": 69,
+      "textLocators": {
+        "motion": 2110,
+        "question": 2122,
+        "affirmativeList": 2123,
+        "member": 2207,
+        "outcome": 2399,
+        "referral": 2405,
+        "competingMotion": 2699,
+        "competingQuestion": 2718
+      },
+      "distinction": "The other same-roster roll is Daudt's motion on SCR5 at printed page 1258, not the Garofalo motion on HF2307. Different explicit bill, mover and question; page 1253 is unique.",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2307",
+      "expectedDetailSha256": "f53f746eae10389e0f9e1366f671ea9ed6cc5a7bdf146df0b7f2e88f052c23af",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0318027.htm",
+      "priorTier": "SINGLE_PARSER",
+      "priorReason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED",
+      "frozenReplay": {
+        "journalSha256": "a734aba8a3a0872bd5a7de5ca4e567af4a902e810f15247cab5bd449ae5ec459",
+        "journalBytes": 744739,
+        "detailSha256": "f53f746eae10389e0f9e1366f671ea9ed6cc5a7bdf146df0b7f2e88f052c23af",
+        "detailBytes": 87575,
+        "panel": {
+          "ordinal": 1,
+          "description": "H.F. NO. 2307 FIRST READING OF HOUSE FILES Garofalo motion Declare an Urgency Suspension of Rules",
+          "amendment": "",
+          "canonicalRosterSha256": "c19cfaf56356499f27e86cd89b6ad574a305176ef59a4ba69cd802a7d24fc2a1",
+          "namedListSha256": "44e8609973fd8ec90ea09c601253cf489ab9e46e3504c8b16ddef33848190b59"
+        },
+        "diag": {
+          "tupleCount": 1,
+          "rosterMatchCount": 1,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 2,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:715",
+              "bill": "HF2307",
+              "firstPrintedPage": 1253,
+              "lastPrintedPage": 1253,
+              "question": "The question was taken on the Garofalo motion and the roll was called.",
+              "outcome": "The motion did not prevail.",
+              "billAnchor": {
+                "page": 1253,
+                "text": "Pursuant to Article IV, Section 19, of the Constitution of the state of Minnesota, Garofalo moved that the rule therein be suspended and an urgency be declared and that the rules of the House be so far suspended so that H. F. No. 2307 be given its second and third readings and be placed upon its final passage.",
+                "textSha256": "fa421bf414537ceb83197eff70e3518b4946ee638c9550ed94c9105f26922cb3"
+              },
+              "canonicalRosterSha256": "c19cfaf56356499f27e86cd89b6ad574a305176ef59a4ba69cd802a7d24fc2a1",
+              "journalContextSha256": "5f6ea909ad1f4791c0574402f85a2be58ab7e2c59a9755266f3919c1b6658aaa",
+              "semantic": {
+                "expected": "suspend",
+                "actual": "urgency",
+                "mover": "files garofalo",
+                "actor": "garofalo",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "ordinalCrosswalk": null,
+      "disposition": "STRONG_SUPPLEMENT_CANDIDATE",
+      "sourceBytesRetrievedThisTurn": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:249:SF3560:2020-05-16:8736:2",
+      "question": "Recurring question on the Garofalo amendment as amended",
+      "outcome": "Amendment as amended adopted",
+      "pages": [
+        8736,
+        8736
+      ],
+      "choice": "nay",
+      "yeas": 81,
+      "nays": 53,
+      "textLocators": {
+        "billContext": 5327,
+        "question": 5851,
+        "negativeList": 6022,
+        "member": 6089,
+        "outcome": 6135
+      },
+      "distinction": "Prior nested amendment is distinct; explicit same-bill context on preceding pages.",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF3560",
+      "expectedDetailSha256": "95de90d653e4e83bc3f49e0b4c27f0417d534579c95eb08a75f493fbbdda32c6",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0516096.htm",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "frozenReplay": {
+        "journalSha256": "ef3ba12b05f2b0c76b5fee61f46c023dc5c8f6a3744efe059ffd6308b23fd3e1",
+        "journalBytes": 1089541,
+        "detailSha256": "95de90d653e4e83bc3f49e0b4c27f0417d534579c95eb08a75f493fbbdda32c6",
+        "detailBytes": 99434,
+        "panel": {
+          "ordinal": 2,
+          "description": "CALENDAR FOR THE DAY Garofalo Amend As Amended S3560 Amend the Garofalo amendment as amended",
+          "amendment": "Garofalo",
+          "canonicalRosterSha256": "662e50266d2818e8b7a327a4b1e6bcffec42171af4a5b378c542353afab13e4e",
+          "namedListSha256": "458d91d9926bcf374c07c8999d68f8cede8077a7af3c6c7891faa7c6ee573bf7"
+        },
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:2224",
+              "bill": null,
+              "firstPrintedPage": 8736,
+              "lastPrintedPage": 8736,
+              "question": "The question recurred on the Garofalo amendment, as amended, and the roll was called.",
+              "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "662e50266d2818e8b7a327a4b1e6bcffec42171af4a5b378c542353afab13e4e",
+              "journalContextSha256": "16eba27146e011ef1f109dc18ace2cb88d8e1ab94ec07203fdff11df6ec8b70c",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "garofalo",
+                "actor": "garofalo",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "ordinalCrosswalk": null,
+      "disposition": "MANUAL_CORROBORATED_REPLAY_PENDING",
+      "sourceBytesRetrievedThisTurn": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15524:249:SF3560:2020-05-16:8736:2",
+      "question": "Recurring question on the Garofalo amendment as amended",
+      "outcome": "Amendment as amended adopted",
+      "pages": [
+        8736,
+        8736
+      ],
+      "choice": "yea",
+      "yeas": 81,
+      "nays": 53,
+      "textLocators": {
+        "billContext": 5327,
+        "question": 5851,
+        "affirmativeList": 5855,
+        "member": 5877,
+        "outcome": 6135
+      },
+      "distinction": "Same roll as Munson but separate member choice.",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF3560",
+      "expectedDetailSha256": "95de90d653e4e83bc3f49e0b4c27f0417d534579c95eb08a75f493fbbdda32c6",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0516096.htm",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "frozenReplay": {
+        "journalSha256": "ef3ba12b05f2b0c76b5fee61f46c023dc5c8f6a3744efe059ffd6308b23fd3e1",
+        "journalBytes": 1089541,
+        "detailSha256": "95de90d653e4e83bc3f49e0b4c27f0417d534579c95eb08a75f493fbbdda32c6",
+        "detailBytes": 99434,
+        "panel": {
+          "ordinal": 2,
+          "description": "CALENDAR FOR THE DAY Garofalo Amend As Amended S3560 Amend the Garofalo amendment as amended",
+          "amendment": "Garofalo",
+          "canonicalRosterSha256": "662e50266d2818e8b7a327a4b1e6bcffec42171af4a5b378c542353afab13e4e",
+          "namedListSha256": "458d91d9926bcf374c07c8999d68f8cede8077a7af3c6c7891faa7c6ee573bf7"
+        },
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:2224",
+              "bill": null,
+              "firstPrintedPage": 8736,
+              "lastPrintedPage": 8736,
+              "question": "The question recurred on the Garofalo amendment, as amended, and the roll was called.",
+              "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "662e50266d2818e8b7a327a4b1e6bcffec42171af4a5b378c542353afab13e4e",
+              "journalContextSha256": "16eba27146e011ef1f109dc18ace2cb88d8e1ab94ec07203fdff11df6ec8b70c",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "garofalo",
+                "actor": "garofalo",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "ordinalCrosswalk": null,
+      "disposition": "MANUAL_CORROBORATED_REPLAY_PENDING",
+      "sourceBytesRetrievedThisTurn": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF2677:2022-03-14:8193:3",
+      "question": "Recurring Neu Brindley motion to suspend rules and recall SF2677 for readings and final consideration",
+      "outcome": "Motion failed",
+      "pages": [
+        8193,
+        8193
+      ],
+      "choice": "yea",
+      "yeas": 66,
+      "nays": 67,
+      "textLocators": {
+        "motion": 7052,
+        "interveningRecessMotion": 7064,
+        "question": 7358,
+        "affirmativeList": 7362,
+        "member": 7447,
+        "outcome": 7640
+      },
+      "distinction": "Earlier Garofalo recess motion was 64–69, not this 66–67 recall motion.",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+      "expectedDetailSha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "frozenReplay": {
+        "journalSha256": "2b8f2a01aaa3378bc09293b14ffc5940234103f60a5e94357ee3cea8f590ee65",
+        "journalBytes": 1172412,
+        "detailSha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+        "detailBytes": 123069,
+        "panel": {
+          "ordinal": 3,
+          "description": "S.F. NO. 2677 MOTIONS AND RESOLUTIONS Neu Brindley motion - Suspension of Rules",
+          "amendment": "",
+          "canonicalRosterSha256": "3d51f51b9178f769442f2f3e6d01ad790a44d7d2a680aaf74232f48c90fbe91a",
+          "namedListSha256": "77134a74a72b448f9b3f0a6af31e28be5167795850943ff9b2e4bdbc268c8610"
+        },
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:2492",
+              "bill": null,
+              "firstPrintedPage": 8193,
+              "lastPrintedPage": 8193,
+              "question": "The question recurred on the Neu Brindley motion and the roll was called.",
+              "outcome": "The motion did not prevail.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "3d51f51b9178f769442f2f3e6d01ad790a44d7d2a680aaf74232f48c90fbe91a",
+              "journalContextSha256": "f277b5a3331236166d8c11010c34355c7d3ff716486e703eabc1c167c32c51c5",
+              "semantic": {
+                "expected": "suspend",
+                "actual": null,
+                "mover": "neu brindley",
+                "actor": "neu brindley",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "ordinalCrosswalk": null,
+      "disposition": "MANUAL_CORROBORATED_REPLAY_PENDING",
+      "sourceBytesRetrievedThisTurn": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF3008:2022-05-11:13082:1",
+      "question": "Passage of SF3008 as amended",
+      "outcome": "Passed as amended; title agreed to",
+      "pages": [
+        13083,
+        13083
+      ],
+      "choice": "nay",
+      "yeas": 85,
+      "nays": 48,
+      "textLocators": {
+        "bill": 2547,
+        "thirdReading": 2553,
+        "question": 2554,
+        "negativeList": 2733,
+        "member": 2794,
+        "outcome": 2836
+      },
+      "distinction": "Official detail page 13082 and journal roll page 13083 are separate locator fields; event-specific discrepancy requires pinned review, not global page tolerance.",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3008",
+      "expectedDetailSha256": "73249afc3c1aea39f919c272d960c79af454faffe8d9a9b5f479203eff289f15",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0511107.htm",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "frozenReplay": {
+        "journalSha256": "7abcaf96027765fde252effbae47ad781e61a0e7bdc5bb28e186ac579b1146ea",
+        "journalBytes": 503732,
+        "detailSha256": "73249afc3c1aea39f919c272d960c79af454faffe8d9a9b5f479203eff289f15",
+        "detailBytes": 93461,
+        "panel": {
+          "ordinal": 1,
+          "description": "S.F. NO. 3008 CALENDAR FOR THE DAY Passage, as amended",
+          "amendment": "",
+          "canonicalRosterSha256": "e4cb10b7671c4c6bbfab7c5363006d9d5a155d48b981871146eb4a3314120508",
+          "namedListSha256": "f24c62fc2d91f792bb53475d7f75ec7000c77fe0d9bb7a18ea46aef4c07d4587"
+        },
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:923",
+              "bill": "SF3008",
+              "firstPrintedPage": 13083,
+              "lastPrintedPage": 13083,
+              "question": "The question was taken on the passage of the bill and the roll was called.",
+              "outcome": "The bill was passed, as amended, and its title agreed to.",
+              "billAnchor": {
+                "page": 13083,
+                "text": "S. F. No. 3008, A bill for an act relating to liquor; prohibiting exclusive contracts for distillers; amending Minnesota Statutes 2020, section 340A.307, subdivisions 1, 2, 4.",
+                "textSha256": "5ffad24af4baf8e9f39dd33a3a38d1d5b154a1c68a55506a431b230d1e4a8d90"
+              },
+              "canonicalRosterSha256": "e4cb10b7671c4c6bbfab7c5363006d9d5a155d48b981871146eb4a3314120508",
+              "journalContextSha256": "a8327f26a8c3f83d51f1295bbe28954bbac842c815996b6d0353a2239b61762a",
+              "semantic": {
+                "expected": "passage",
+                "actual": "passage",
+                "mover": null,
+                "actor": null,
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "ordinalCrosswalk": null,
+      "disposition": "MANUAL_CORROBORATED_REPLAY_PENDING",
+      "sourceBytesRetrievedThisTurn": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF445:2021-02-10:376:1",
+      "question": "Adopt Ways and Means majority report relating to HF445",
+      "outcome": "Majority report adopted",
+      "pages": [
+        376,
+        376
+      ],
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 62,
+      "textLocators": {
+        "priorMinorityMotion": 752,
+        "question": 1075,
+        "negativeList": 1221,
+        "member": 1307,
+        "outcome": 1352
+      },
+      "distinction": "Distinct from earlier minority-report lay-on-table motion on page 375; frozen ordinal crosswalk maps legacy ordinal 1 to panel 2.",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+      "expectedDetailSha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0210012.htm",
+      "priorTier": "HOLD",
+      "priorReason": "DETAIL_IDENTITY_TUPLE",
+      "frozenReplay": {
+        "journalSha256": "7397cf8e95fe0962866ff45f9175ab8e468eef6098403e727fe2e4a45325d6a4",
+        "journalBytes": 377135,
+        "detailSha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+        "detailBytes": null,
+        "panel": null,
+        "diag": null
+      },
+      "ordinalCrosswalk": {
+        "lrlId": "15496",
+        "legacyEventKey": "257:HF445:2021-02-10:376:1",
+        "panelEventKey": "257:HF445:2021-02-10:376:2",
+        "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+        "bill": "HF445",
+        "date": "2021-02-10",
+        "journalPage": "376",
+        "choice": "nay",
+        "yeas": 70,
+        "nays": 62,
+        "status": "unique_exact_tuple_panel_ordinal_crosswalk",
+        "candidatePanelKeys": [],
+        "publisherDescription": [
+          "H.F. NO. 445",
+          "REPORTS OF STANDING COMMITTEES AND DIVISIONS",
+          "Adoption"
+        ],
+        "publisherAmendment": [],
+        "publisherHeading": "H.F. NO. 445",
+        "oldMotion": "REPORTS OF STANDING COMMITTEES AND DIVISIONS Adoption",
+        "questionAndOutcomeVerified": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "bodySha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+        "bodyBytes": 105301,
+        "sourceKeyCrosswalkVerified": true,
+        "semanticReviewRequired": true
+      },
+      "disposition": "MANUAL_CORROBORATED_REPLAY_PENDING",
+      "sourceBytesRetrievedThisTurn": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF445:2021-02-18:519:3",
+      "question": "Passage of HF445 as amended",
+      "outcome": "Not passed as amended; subsequently reconsidered and laid on table",
+      "pages": [
+        519,
+        520
+      ],
+      "choice": "nay",
+      "yeas": 62,
+      "nays": 72,
+      "textLocators": {
+        "question": 4889,
+        "member": 5115,
+        "nextPage": 5123,
+        "outcome": 5178,
+        "reconsideration": 5188,
+        "table": 5198
+      },
+      "distinction": "Legacy ordinal 3 maps to panel 4; subsequent unnumbered motions are not this vote.",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+      "expectedDetailSha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0218016.htm",
+      "priorTier": "HOLD",
+      "priorReason": "DETAIL_IDENTITY_TUPLE",
+      "frozenReplay": {
+        "journalSha256": "861ec4bceba59077dd76bec8b38f72b3b8a9ca15a20c0556d3c4cb66d9363c0f",
+        "journalBytes": 725479,
+        "detailSha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+        "detailBytes": null,
+        "panel": null,
+        "diag": null
+      },
+      "ordinalCrosswalk": {
+        "lrlId": "15496",
+        "legacyEventKey": "257:HF445:2021-02-18:519:3",
+        "panelEventKey": "257:HF445:2021-02-18:519:4",
+        "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+        "bill": "HF445",
+        "date": "2021-02-18",
+        "journalPage": "519",
+        "choice": "nay",
+        "yeas": 62,
+        "nays": 72,
+        "status": "unique_exact_tuple_panel_ordinal_crosswalk",
+        "candidatePanelKeys": [],
+        "publisherDescription": [
+          "H.F. NO. 445",
+          "MOTIONS AND RESOLUTIONS",
+          "Passage, as amended"
+        ],
+        "publisherAmendment": [],
+        "publisherHeading": "H.F. NO. 445",
+        "oldMotion": "MOTIONS AND RESOLUTIONS Passage, as amended",
+        "questionAndOutcomeVerified": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "bodySha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+        "bodyBytes": 105301,
+        "sourceKeyCrosswalkVerified": true,
+        "semanticReviewRequired": true
+      },
+      "disposition": "MANUAL_CORROBORATED_REPLAY_PENDING",
+      "sourceBytesRetrievedThisTurn": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    }
+  ],
+  "replayRoutes": [
+    {
+      "key": "15393:239:HF1951:2014-04-10:9772:2",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "9772",
+      "expectedDetailSha256": "d0da783b332105b75f30a490b909a86d3834f26598b7dfc5605d247708ef8ea7",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1951",
+      "detailBytes": 111141,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0410087.htm",
+      "journalSha256": "6b85c1ec3763a093c43ca8bdf22b21a8bdbab3e6c5b19138cb115c795ef5ff35",
+      "journalBytes": 985683,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 1951 CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "RA14-249 O'Driscoll",
+        "canonicalRosterSha256": "a3819e232952b6f7ec02205b6bd7323074048e6a46cc38277c5521bd359000a6",
+        "namedListSha256": "91379d935de3e11fbe926127ccb855e33a6788b4ab305a8eec4a19b2fa226419"
+      },
+      "alternate": {
+        "rollId": "0:1441",
+        "bill": null,
+        "firstPrintedPage": 9772,
+        "lastPrintedPage": 9773,
+        "question": "The question was taken on the amendment to the amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+        "billAnchor": null,
+        "canonicalRosterSha256": "a3819e232952b6f7ec02205b6bd7323074048e6a46cc38277c5521bd359000a6",
+        "journalContextSha256": "74fc64f9fcc3c73b88d5d8532215a02c5cdfeba2f86457fa3bf7a6c7ccbf7010",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": null,
+          "actor": null,
+          "expectedNested": true,
+          "actualNested": true,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": true,
+      "newManual": false
+    },
+    {
+      "key": "15496:249:HF2542:2019-05-06:5610:11",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "5610",
+      "expectedDetailSha256": "7081ed0d69e6bdef2e613a4118aff0b9549fe3ea33bf4951c65cbac51d3aeaff",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2542",
+      "detailBytes": 146246,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm",
+      "journalSha256": "b9f4cd0a5b4b04ebcb8f649145aab5674ab2dd92cad72174a6ae56f5e66a981e",
+      "journalBytes": 740693,
+      "panel": {
+        "ordinal": 11,
+        "description": "H.F. NO. 2542 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "e1256f589ed4761496c4294378af5c188ad4d6ca841044cfa02a1c54c1246c1d",
+        "namedListSha256": "d05056d8242cb641bd9d950e34239917c9c629af33b502d6d821c6a16a623482"
+      },
+      "alternate": {
+        "rollId": "0:1975",
+        "bill": "HF2542",
+        "firstPrintedPage": 5611,
+        "lastPrintedPage": 5611,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "billAnchor": {
+          "page": 5610,
+          "text": "H. F. No. 2542, A bill for an act relating to housing; modifying the Minnesota Bond Allocation Act relating to housing bonds; modifying manufactured home park lot rentals and sales; modifying Housing Finance Agency tax credit allocations; allowing for expungement of certain eviction cases; mandating certain terms in residential lease agreements; classifying certain eviction data; expanding housing improvement areas; amending Minnesota Statutes 2018, sections 326B.815, subdivision 1; 327.31, by adding a subdivision; 327B.041; 327C.01, by adding a subdivision; 327C.095, subdivisions 1, 2, 3, 4, 6, 7, 9, 11, 12, 13, by adding a subdivision; 428A.11, subdivisions 4, 6; 462A.05, by adding a subdivision; 462A.2035, subdivisions 1a, 1b; 462A.222, subdivision 3; 474A.02, by adding subdivisions; 474A.03, subdivision 1; 474A.04, subdivision 1a; 474A.061, subdivisions 1, 2a, 2b, 2c, 4, by adding subdivisions; 474A.062; 474A.091, subdivisions 1, 2, 3, 5, by adding a subdivision; 474A.131, subdivis",
+          "textSha256": "fe281e45908282a9cff196f9514c1026f12dcad563f6654eab45bec84c544099"
+        },
+        "canonicalRosterSha256": "e1256f589ed4761496c4294378af5c188ad4d6ca841044cfa02a1c54c1246c1d",
+        "journalContextSha256": "877f95a7cc372841b4468a165b28fc3234a78d6303c3de3b1a1e4f73d732969e",
+        "semantic": {
+          "expected": "passage",
+          "actual": "passage",
+          "mover": null,
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": true,
+      "newManual": false
+    },
+    {
+      "key": "15524:249:HF2542:2019-05-06:5610:11",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "5610",
+      "expectedDetailSha256": "7081ed0d69e6bdef2e613a4118aff0b9549fe3ea33bf4951c65cbac51d3aeaff",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2542",
+      "detailBytes": 146246,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm",
+      "journalSha256": "b9f4cd0a5b4b04ebcb8f649145aab5674ab2dd92cad72174a6ae56f5e66a981e",
+      "journalBytes": 740693,
+      "panel": {
+        "ordinal": 11,
+        "description": "H.F. NO. 2542 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "e1256f589ed4761496c4294378af5c188ad4d6ca841044cfa02a1c54c1246c1d",
+        "namedListSha256": "d05056d8242cb641bd9d950e34239917c9c629af33b502d6d821c6a16a623482"
+      },
+      "alternate": {
+        "rollId": "0:1975",
+        "bill": "HF2542",
+        "firstPrintedPage": 5611,
+        "lastPrintedPage": 5611,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "billAnchor": {
+          "page": 5610,
+          "text": "H. F. No. 2542, A bill for an act relating to housing; modifying the Minnesota Bond Allocation Act relating to housing bonds; modifying manufactured home park lot rentals and sales; modifying Housing Finance Agency tax credit allocations; allowing for expungement of certain eviction cases; mandating certain terms in residential lease agreements; classifying certain eviction data; expanding housing improvement areas; amending Minnesota Statutes 2018, sections 326B.815, subdivision 1; 327.31, by adding a subdivision; 327B.041; 327C.01, by adding a subdivision; 327C.095, subdivisions 1, 2, 3, 4, 6, 7, 9, 11, 12, 13, by adding a subdivision; 428A.11, subdivisions 4, 6; 462A.05, by adding a subdivision; 462A.2035, subdivisions 1a, 1b; 462A.222, subdivision 3; 474A.02, by adding subdivisions; 474A.03, subdivision 1; 474A.04, subdivision 1a; 474A.061, subdivisions 1, 2a, 2b, 2c, 4, by adding subdivisions; 474A.062; 474A.091, subdivisions 1, 2, 3, 5, by adding a subdivision; 474A.131, subdivis",
+          "textSha256": "fe281e45908282a9cff196f9514c1026f12dcad563f6654eab45bec84c544099"
+        },
+        "canonicalRosterSha256": "e1256f589ed4761496c4294378af5c188ad4d6ca841044cfa02a1c54c1246c1d",
+        "journalContextSha256": "877f95a7cc372841b4468a165b28fc3234a78d6303c3de3b1a1e4f73d732969e",
+        "semantic": {
+          "expected": "passage",
+          "actual": "passage",
+          "mover": null,
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": true,
+      "newManual": false
+    },
+    {
+      "key": "15496:249:SF3560:2020-05-16:8736:2",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "8736",
+      "expectedDetailSha256": "95de90d653e4e83bc3f49e0b4c27f0417d534579c95eb08a75f493fbbdda32c6",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF3560",
+      "detailBytes": 99434,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0516096.htm",
+      "journalSha256": "ef3ba12b05f2b0c76b5fee61f46c023dc5c8f6a3744efe059ffd6308b23fd3e1",
+      "journalBytes": 1089541,
+      "panel": {
+        "ordinal": 2,
+        "description": "CALENDAR FOR THE DAY Garofalo Amend As Amended S3560 Amend the Garofalo amendment as amended",
+        "amendment": "Garofalo",
+        "canonicalRosterSha256": "662e50266d2818e8b7a327a4b1e6bcffec42171af4a5b378c542353afab13e4e",
+        "namedListSha256": "458d91d9926bcf374c07c8999d68f8cede8077a7af3c6c7891faa7c6ee573bf7"
+      },
+      "alternate": {
+        "rollId": "0:2224",
+        "bill": null,
+        "firstPrintedPage": 8736,
+        "lastPrintedPage": 8736,
+        "question": "The question recurred on the Garofalo amendment, as amended, and the roll was called.",
+        "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+        "billAnchor": null,
+        "canonicalRosterSha256": "662e50266d2818e8b7a327a4b1e6bcffec42171af4a5b378c542353afab13e4e",
+        "journalContextSha256": "16eba27146e011ef1f109dc18ace2cb88d8e1ab94ec07203fdff11df6ec8b70c",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": "garofalo",
+          "actor": "garofalo",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": false,
+      "newManual": true
+    },
+    {
+      "key": "15524:249:SF3560:2020-05-16:8736:2",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "8736",
+      "expectedDetailSha256": "95de90d653e4e83bc3f49e0b4c27f0417d534579c95eb08a75f493fbbdda32c6",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF3560",
+      "detailBytes": 99434,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0516096.htm",
+      "journalSha256": "ef3ba12b05f2b0c76b5fee61f46c023dc5c8f6a3744efe059ffd6308b23fd3e1",
+      "journalBytes": 1089541,
+      "panel": {
+        "ordinal": 2,
+        "description": "CALENDAR FOR THE DAY Garofalo Amend As Amended S3560 Amend the Garofalo amendment as amended",
+        "amendment": "Garofalo",
+        "canonicalRosterSha256": "662e50266d2818e8b7a327a4b1e6bcffec42171af4a5b378c542353afab13e4e",
+        "namedListSha256": "458d91d9926bcf374c07c8999d68f8cede8077a7af3c6c7891faa7c6ee573bf7"
+      },
+      "alternate": {
+        "rollId": "0:2224",
+        "bill": null,
+        "firstPrintedPage": 8736,
+        "lastPrintedPage": 8736,
+        "question": "The question recurred on the Garofalo amendment, as amended, and the roll was called.",
+        "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+        "billAnchor": null,
+        "canonicalRosterSha256": "662e50266d2818e8b7a327a4b1e6bcffec42171af4a5b378c542353afab13e4e",
+        "journalContextSha256": "16eba27146e011ef1f109dc18ace2cb88d8e1ab94ec07203fdff11df6ec8b70c",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": "garofalo",
+          "actor": "garofalo",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": false,
+      "newManual": true
+    },
+    {
+      "key": "15496:257:HF445:2021-02-10:376:1",
+      "route": "EXACT_LEGACY_TO_PANEL_ORDINAL",
+      "legacyPage": "376",
+      "expectedDetailSha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+      "detailBytes": 105301,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0210012.htm",
+      "journalSha256": "7397cf8e95fe0962866ff45f9175ab8e468eef6098403e727fe2e4a45325d6a4",
+      "journalBytes": 377135,
+      "ordinalCrosswalk": {
+        "lrlId": "15496",
+        "legacyEventKey": "257:HF445:2021-02-10:376:1",
+        "panelEventKey": "257:HF445:2021-02-10:376:2",
+        "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+        "bill": "HF445",
+        "date": "2021-02-10",
+        "journalPage": "376",
+        "choice": "nay",
+        "yeas": 70,
+        "nays": 62,
+        "status": "unique_exact_tuple_panel_ordinal_crosswalk",
+        "candidatePanelKeys": [],
+        "publisherDescription": [
+          "H.F. NO. 445",
+          "REPORTS OF STANDING COMMITTEES AND DIVISIONS",
+          "Adoption"
+        ],
+        "publisherAmendment": [],
+        "publisherHeading": "H.F. NO. 445",
+        "oldMotion": "REPORTS OF STANDING COMMITTEES AND DIVISIONS Adoption",
+        "questionAndOutcomeVerified": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "bodySha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+        "bodyBytes": 105301,
+        "sourceKeyCrosswalkVerified": true,
+        "semanticReviewRequired": true
+      },
+      "newManual": true
+    },
+    {
+      "key": "15496:257:HF445:2021-02-18:519:3",
+      "route": "EXACT_LEGACY_TO_PANEL_ORDINAL",
+      "legacyPage": "519",
+      "expectedDetailSha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+      "detailBytes": 105301,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0218016.htm",
+      "journalSha256": "861ec4bceba59077dd76bec8b38f72b3b8a9ca15a20c0556d3c4cb66d9363c0f",
+      "journalBytes": 725479,
+      "ordinalCrosswalk": {
+        "lrlId": "15496",
+        "legacyEventKey": "257:HF445:2021-02-18:519:3",
+        "panelEventKey": "257:HF445:2021-02-18:519:4",
+        "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+        "bill": "HF445",
+        "date": "2021-02-18",
+        "journalPage": "519",
+        "choice": "nay",
+        "yeas": 62,
+        "nays": 72,
+        "status": "unique_exact_tuple_panel_ordinal_crosswalk",
+        "candidatePanelKeys": [],
+        "publisherDescription": [
+          "H.F. NO. 445",
+          "MOTIONS AND RESOLUTIONS",
+          "Passage, as amended"
+        ],
+        "publisherAmendment": [],
+        "publisherHeading": "H.F. NO. 445",
+        "oldMotion": "MOTIONS AND RESOLUTIONS Passage, as amended",
+        "questionAndOutcomeVerified": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "bodySha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+        "bodyBytes": 105301,
+        "sourceKeyCrosswalkVerified": true,
+        "semanticReviewRequired": true
+      },
+      "newManual": true
+    },
+    {
+      "key": "15496:257:HF2128:2021-04-26:6772:1",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "6772",
+      "expectedDetailSha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBytes": 281995,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+      "journalSha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+      "journalBytes": 1825615,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2128 CALENDAR FOR THE DAY Amendment First Portion",
+        "amendment": "Liebling",
+        "canonicalRosterSha256": "c3f16851c4b83ffcb12439622e2941b28330a6c618ba43814666606652f6d6ec",
+        "namedListSha256": "ff521e62f60856864e7d03f05fe543a0bad1e02c898592dd89627e92459b9273"
+      },
+      "alternate": {
+        "rollId": "0:272",
+        "bill": null,
+        "firstPrintedPage": 6772,
+        "lastPrintedPage": 6772,
+        "question": "The question was taken on the first portion of the Liebling amendment and the roll was called.",
+        "outcome": "The motion prevailed and the first portion of the Liebling amendment was adopted.",
+        "billAnchor": null,
+        "canonicalRosterSha256": "c3f16851c4b83ffcb12439622e2941b28330a6c618ba43814666606652f6d6ec",
+        "journalContextSha256": "9e645239c8be0316cde81a9f8f1cca3367e99fe1d3f43547970d036c7405c159",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": "liebling",
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": false
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": true,
+      "newManual": false
+    },
+    {
+      "key": "15496:257:HF2128:2021-04-26:6828:31",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "6828",
+      "expectedDetailSha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBytes": 281995,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+      "journalSha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+      "journalBytes": 1825615,
+      "panel": {
+        "ordinal": 31,
+        "description": "H.F. NO. 2128 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Albright",
+        "canonicalRosterSha256": "b116a90c98eddd685d2f86ad95c9c2edee4a706307b4e407f1be070e600d0c71",
+        "namedListSha256": "30cb59b48f6845c53412de9135b21ff3f1bd978425fa6b4be77a7bfa551dd880"
+      },
+      "alternate": {
+        "rollId": "0:4996",
+        "bill": null,
+        "firstPrintedPage": 6828,
+        "lastPrintedPage": 6828,
+        "question": "The question recurred on the Albright amendment, as amended, and the roll was called.",
+        "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+        "billAnchor": null,
+        "canonicalRosterSha256": "b116a90c98eddd685d2f86ad95c9c2edee4a706307b4e407f1be070e600d0c71",
+        "journalContextSha256": "664c0055781460acc8bf459e10e4cf0c295e8221161ade5fec6a03bbf01d50d5",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": "albright",
+          "actor": "albright",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": true,
+      "newManual": false
+    },
+    {
+      "key": "15496:257:HF2307:2021-03-18:1253:1",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "1253",
+      "expectedDetailSha256": "f53f746eae10389e0f9e1366f671ea9ed6cc5a7bdf146df0b7f2e88f052c23af",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2307",
+      "detailBytes": 87575,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0318027.htm",
+      "journalSha256": "a734aba8a3a0872bd5a7de5ca4e567af4a902e810f15247cab5bd449ae5ec459",
+      "journalBytes": 744739,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2307 FIRST READING OF HOUSE FILES Garofalo motion Declare an Urgency Suspension of Rules",
+        "amendment": "",
+        "canonicalRosterSha256": "c19cfaf56356499f27e86cd89b6ad574a305176ef59a4ba69cd802a7d24fc2a1",
+        "namedListSha256": "44e8609973fd8ec90ea09c601253cf489ab9e46e3504c8b16ddef33848190b59"
+      },
+      "alternate": {
+        "rollId": "0:715",
+        "bill": "HF2307",
+        "firstPrintedPage": 1253,
+        "lastPrintedPage": 1253,
+        "question": "The question was taken on the Garofalo motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "billAnchor": {
+          "page": 1253,
+          "text": "Pursuant to Article IV, Section 19, of the Constitution of the state of Minnesota, Garofalo moved that the rule therein be suspended and an urgency be declared and that the rules of the House be so far suspended so that H. F. No. 2307 be given its second and third readings and be placed upon its final passage.",
+          "textSha256": "fa421bf414537ceb83197eff70e3518b4946ee638c9550ed94c9105f26922cb3"
+        },
+        "canonicalRosterSha256": "c19cfaf56356499f27e86cd89b6ad574a305176ef59a4ba69cd802a7d24fc2a1",
+        "journalContextSha256": "5f6ea909ad1f4791c0574402f85a2be58ab7e2c59a9755266f3919c1b6658aaa",
+        "semantic": {
+          "expected": "suspend",
+          "actual": "urgency",
+          "mover": "files garofalo",
+          "actor": "garofalo",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": false
+        }
+      },
+      "fullRosterAnywhere": 2,
+      "priorManual": false,
+      "newManual": true
+    },
+    {
+      "key": "15496:257:HF2725:2022-05-22:13343:2",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "13343",
+      "expectedDetailSha256": "39625a6d57b31966ecbdea91a7fcbfb614d94e85e4ec2b0dc69276cf3a77fcd5",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2725",
+      "detailBytes": 93368,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0522115.htm",
+      "journalSha256": "40d580b848905b03c99edb0c020389632dca8df2ab7c63e063750c2761847b78",
+      "journalBytes": 350081,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 2725 MESSAGES FROM THE SENATE Repassage, as amended by the Senate",
+        "amendment": "",
+        "canonicalRosterSha256": "5d8d66ab2b3e6cd038200a3b410881770c18dea6185a401ced1d13cf8e4c2940",
+        "namedListSha256": "ec7d9983d14cd3289095db2305f87deb96622334ca301ffeacf1b5ae8434bb6c"
+      },
+      "alternate": {
+        "rollId": "0:805",
+        "bill": "HF2725",
+        "firstPrintedPage": 13344,
+        "lastPrintedPage": 13344,
+        "question": "The question was taken on the repassage of the bill and the roll was called.",
+        "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+        "billAnchor": {
+          "page": 13343,
+          "text": "H. F. No. 2725, A bill for an act relating to state government; establishing a statutory procedure to assess the competency of a defendant to stand trial; providing for contested hearings; establishing continuing supervision for certain defendants found incompetent to stand trial; establishing requirements to restore certain defendants to competency; providing for administration of medication; establishing forensic navigators; requiring forensic navigators to provide services to certain defendants; establishing dismissal plans for certain defendants found incompetent to stand trial; providing for jail-based competency restoration programs; establishing the State Competency Restoration Board and certification advisory committee; creating and modifying certain mental health provisions; creating temporary medical permits; requiring a report; appropriating money; amending Minnesota Statutes 2020, sections 144.55, subdivisions 4, 6; 144.551, by adding a subdivision; 147.01, subdivision 7; 1",
+          "textSha256": "7da8a033991e8cdcd055ea71336a1f00d7fb1e67d4a0b337784558ddcb5dc57d"
+        },
+        "canonicalRosterSha256": "5d8d66ab2b3e6cd038200a3b410881770c18dea6185a401ced1d13cf8e4c2940",
+        "journalContextSha256": "1287caa711ec46d7ed518e5529cfe7247e66d043bad70696abecc83530eb88de",
+        "semantic": {
+          "expected": "repassage",
+          "actual": "repassage",
+          "mover": null,
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": true,
+      "newManual": false
+    },
+    {
+      "key": "15496:257:HF3035:2022-03-03:7988:2",
+      "route": "EXACT_LEGACY_TO_PANEL_ORDINAL",
+      "legacyPage": "7988",
+      "expectedDetailSha256": "ba6fd5f01a474f4f9452e738171b7ea277d37007be6bd3ce9a654c0b4294041e",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3035",
+      "detailBytes": 123240,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0303073.htm",
+      "journalSha256": "e7d12f640816d7c083265b78d4c7b6bba31ca50e9d33f48759840f26e6849ad6",
+      "journalBytes": 793022,
+      "ordinalCrosswalk": {
+        "lrlId": "15496",
+        "legacyEventKey": "257:HF3035:2022-03-03:7988:2",
+        "panelEventKey": "257:HF3035:2022-03-03:7988:5",
+        "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3035",
+        "bill": "HF3035",
+        "date": "2022-03-03",
+        "journalPage": "7988",
+        "choice": "yea",
+        "yeas": 132,
+        "nays": 0,
+        "status": "unique_exact_tuple_panel_ordinal_crosswalk",
+        "candidatePanelKeys": [],
+        "publisherDescription": [
+          "H.F. NO. 3035",
+          "CALENDAR FOR THE DAY",
+          "Amendment as amended"
+        ],
+        "publisherAmendment": [
+          "H3035A4",
+          "Petersburg"
+        ],
+        "publisherHeading": "H.F. NO. 3035",
+        "oldMotion": "CALENDAR FOR THE DAY Amendment as amended",
+        "questionAndOutcomeVerified": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "bodySha256": "ba6fd5f01a474f4f9452e738171b7ea277d37007be6bd3ce9a654c0b4294041e",
+        "bodyBytes": 123240,
+        "sourceKeyCrosswalkVerified": true,
+        "semanticReviewRequired": true
+      },
+      "newManual": false
+    },
+    {
+      "key": "15496:257:HF3035:2022-03-03:7988:3",
+      "route": "EXACT_LEGACY_TO_PANEL_ORDINAL",
+      "legacyPage": "7988",
+      "expectedDetailSha256": "ba6fd5f01a474f4f9452e738171b7ea277d37007be6bd3ce9a654c0b4294041e",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3035",
+      "detailBytes": 123240,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0303073.htm",
+      "journalSha256": "e7d12f640816d7c083265b78d4c7b6bba31ca50e9d33f48759840f26e6849ad6",
+      "journalBytes": 793022,
+      "ordinalCrosswalk": {
+        "lrlId": "15496",
+        "legacyEventKey": "257:HF3035:2022-03-03:7988:3",
+        "panelEventKey": "257:HF3035:2022-03-03:7988:6",
+        "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3035",
+        "bill": "HF3035",
+        "date": "2022-03-03",
+        "journalPage": "7988",
+        "choice": "yea",
+        "yeas": 129,
+        "nays": 1,
+        "status": "unique_exact_tuple_panel_ordinal_crosswalk",
+        "candidatePanelKeys": [],
+        "publisherDescription": [
+          "H.F. NO. 3035",
+          "CALENDAR FOR THE DAY",
+          "Passage"
+        ],
+        "publisherAmendment": [],
+        "publisherHeading": "H.F. NO. 3035",
+        "oldMotion": "CALENDAR FOR THE DAY Passage",
+        "questionAndOutcomeVerified": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "bodySha256": "ba6fd5f01a474f4f9452e738171b7ea277d37007be6bd3ce9a654c0b4294041e",
+        "bodyBytes": 123240,
+        "sourceKeyCrosswalkVerified": true,
+        "semanticReviewRequired": true
+      },
+      "newManual": false
+    },
+    {
+      "key": "15496:257:HF3394:2022-05-19:13203:1",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "13203",
+      "expectedDetailSha256": "0b49f74447072f5e4262f3d587c0856f1e83b531e9bb545124a63f0652a91f9e",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3394",
+      "detailBytes": 87438,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0519112.htm",
+      "journalSha256": "c1ee38874e39b8d0914c5c64b8c4e2efb236a0eb99de257ee825fbb1fdc6fc2f",
+      "journalBytes": 307961,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 3394 CALENDAR FOR THE DAY Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "9d52e448159eede0ba70755753e536d4df9789c5d5fe8d1288e4e9dae509b33d",
+        "namedListSha256": "97e2e377f7623d24d0f5356d62db6e688089a70d3db4e47a2cc2e1a18f61660c"
+      },
+      "alternate": {
+        "rollId": "0:499",
+        "bill": null,
+        "firstPrintedPage": 13203,
+        "lastPrintedPage": 13204,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed and its title agreed to.",
+        "billAnchor": null,
+        "canonicalRosterSha256": "9d52e448159eede0ba70755753e536d4df9789c5d5fe8d1288e4e9dae509b33d",
+        "journalContextSha256": "07d53ad3ab0522beb8b14a673a305ab1f7498182e3b36a4ad17fcaa6b46d5fd2",
+        "semantic": {
+          "expected": "passage",
+          "actual": "passage",
+          "mover": null,
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": true,
+      "newManual": false
+    },
+    {
+      "key": "15496:257:SF2677:2022-03-14:8193:3",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "8193",
+      "expectedDetailSha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+      "detailBytes": 123069,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
+      "journalSha256": "2b8f2a01aaa3378bc09293b14ffc5940234103f60a5e94357ee3cea8f590ee65",
+      "journalBytes": 1172412,
+      "panel": {
+        "ordinal": 3,
+        "description": "S.F. NO. 2677 MOTIONS AND RESOLUTIONS Neu Brindley motion - Suspension of Rules",
+        "amendment": "",
+        "canonicalRosterSha256": "3d51f51b9178f769442f2f3e6d01ad790a44d7d2a680aaf74232f48c90fbe91a",
+        "namedListSha256": "77134a74a72b448f9b3f0a6af31e28be5167795850943ff9b2e4bdbc268c8610"
+      },
+      "alternate": {
+        "rollId": "0:2492",
+        "bill": null,
+        "firstPrintedPage": 8193,
+        "lastPrintedPage": 8193,
+        "question": "The question recurred on the Neu Brindley motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "billAnchor": null,
+        "canonicalRosterSha256": "3d51f51b9178f769442f2f3e6d01ad790a44d7d2a680aaf74232f48c90fbe91a",
+        "journalContextSha256": "f277b5a3331236166d8c11010c34355c7d3ff716486e703eabc1c167c32c51c5",
+        "semantic": {
+          "expected": "suspend",
+          "actual": null,
+          "mover": "neu brindley",
+          "actor": "neu brindley",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": false
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": false,
+      "newManual": true
+    },
+    {
+      "key": "15496:257:SF3008:2022-05-11:13082:1",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "13082",
+      "expectedDetailSha256": "73249afc3c1aea39f919c272d960c79af454faffe8d9a9b5f479203eff289f15",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3008",
+      "detailBytes": 93461,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0511107.htm",
+      "journalSha256": "7abcaf96027765fde252effbae47ad781e61a0e7bdc5bb28e186ac579b1146ea",
+      "journalBytes": 503732,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 3008 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "e4cb10b7671c4c6bbfab7c5363006d9d5a155d48b981871146eb4a3314120508",
+        "namedListSha256": "f24c62fc2d91f792bb53475d7f75ec7000c77fe0d9bb7a18ea46aef4c07d4587"
+      },
+      "alternate": {
+        "rollId": "0:923",
+        "bill": "SF3008",
+        "firstPrintedPage": 13083,
+        "lastPrintedPage": 13083,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "billAnchor": {
+          "page": 13083,
+          "text": "S. F. No. 3008, A bill for an act relating to liquor; prohibiting exclusive contracts for distillers; amending Minnesota Statutes 2020, section 340A.307, subdivisions 1, 2, 4.",
+          "textSha256": "5ffad24af4baf8e9f39dd33a3a38d1d5b154a1c68a55506a431b230d1e4a8d90"
+        },
+        "canonicalRosterSha256": "e4cb10b7671c4c6bbfab7c5363006d9d5a155d48b981871146eb4a3314120508",
+        "journalContextSha256": "a8327f26a8c3f83d51f1295bbe28954bbac842c815996b6d0353a2239b61762a",
+        "semantic": {
+          "expected": "passage",
+          "actual": "passage",
+          "mover": null,
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": false,
+      "newManual": true
+    },
+    {
+      "key": "15496:257:SF3472:2022-03-24:8441:1",
+      "route": "EVENT_SPECIFIC_FULL_ROSTER_CONTEXT",
+      "legacyPage": "8441",
+      "expectedDetailSha256": "5a9d2cf0058dff98b246fcab8d893085ae4e1af91aa3a065932a196948d88d8f",
+      "detailUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3472",
+      "detailBytes": 122587,
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0324082.htm",
+      "journalSha256": "5fd49e7e13a3bb64a65fef59e849b971416fbfb1cf692bdb1666739c64715877",
+      "journalBytes": 944515,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 3472 CALENDAR FOR THE DAY Amendment",
+        "amendment": "DEA3717 Stephenson",
+        "canonicalRosterSha256": "2a7744409db14b2c5a0bbc219e8db5ad47be20f442f6ae53da713541ea316ec5",
+        "namedListSha256": "29376bb301e19f74bd2c16295f622472509cd49183be68ae8b2afc0699ef2b7c"
+      },
+      "alternate": {
+        "rollId": "0:1221",
+        "bill": null,
+        "firstPrintedPage": 8441,
+        "lastPrintedPage": 8442,
+        "question": "The question was taken on the Stephenson amendment and the roll was called.",
+        "outcome": "The motion prevailed and the amendment was adopted.",
+        "billAnchor": null,
+        "canonicalRosterSha256": "2a7744409db14b2c5a0bbc219e8db5ad47be20f442f6ae53da713541ea316ec5",
+        "journalContextSha256": "f3bd1f4a4f2f67edc2dbe94cfbeb8ddc3e15d4d5662a8e3351f288cadde8e6c8",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": null,
+          "actor": "stephenson",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "fullRosterAnywhere": 1,
+      "priorManual": false,
+      "newManual": false
+    }
+  ],
+  "limitations": [
+    "Prior exact byte replays, not newly retrieved source bytes. No production receipt refresh in this turn. The previously observed 44 Minnesota and nine Michigan originals are a prior checkpoint.",
+    "No generic relaxation of page, roster, date, ordinal or question criteria. Other page-context/ordinal cases require full journal named-list proof, explicit event boundary and exact replay. SF3472 official text renderer failed; keep it held.",
+    "This file is an additive non-serving supplement; consolidate it into the existing 3,042-key ledger and member packet only through readback-verified reconciliation."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
