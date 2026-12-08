@@ -191,11 +191,13 @@ async function scoreRevision(resolution: ResolutionRow, revisionId: string): Pro
     actual_choice: string | null;
   }>(`
     SELECT p.yes_probability,
-           mv.choice AS actual_choice
+           mv.actual_choice
       FROM forecast_member_predictions p
-      LEFT JOIN member_votes mv
-        ON mv.vote_event_id = $2
-       AND mv.membership_id = p.membership_id
+      LEFT JOIN LATERAL (
+        SELECT CASE WHEN count(*)=1 THEN min(choice::text) ELSE NULL END AS actual_choice
+          FROM member_votes
+         WHERE vote_event_id=$2 AND membership_id=p.membership_id
+      ) mv ON true
      WHERE p.revision_id = $1`, [revision.id, resolution.vote_event_id]);
 
   let memberCannotPredict = 0;

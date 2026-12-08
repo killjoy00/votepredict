@@ -651,6 +651,10 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     // canonical correction requires the independent review/admission owner.
     await db.query('DELETE FROM vote_events WHERE id=$1',[ambiguous]);
     assert.deepEqual((await listSafeOutcomeCandidates(request.forecastId,owner)).map(row=>row.id),[outcome]);
+    await db.query(`INSERT INTO member_votes(vote_event_id,membership_id,source_member_name,normalized_member_name,choice) VALUES($1,$2,'Synthetic alias duplicate','synthetic alias duplicate','nay')`,[outcome,evidenceMember]);
+    await assert.rejects(resolve(outcome),/Duplicate or mismatched member outcome/);
+    assert.equal((await db.query('SELECT id FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows.length,0);
+    await db.query("DELETE FROM member_votes WHERE vote_event_id=$1 AND normalized_member_name='synthetic alias duplicate'",[outcome]);
     await Promise.all([resolve(outcome),resolve(outcome)]);
     const readResolution=async()=>(await db.query('SELECT * FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows;
     const resolvedOnce=await readResolution();

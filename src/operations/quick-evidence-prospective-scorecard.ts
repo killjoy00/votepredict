@@ -39,6 +39,7 @@ type MemberRow = {
   membership_id: string;
   serving_probability: number | null;
   actual_choice: 'yea' | 'nay' | null;
+  actual_choice_count: number;
   shadow: Record<string, unknown> | null;
 };
 
@@ -46,6 +47,7 @@ export type QuickEvidenceScoreExclusionReason =
   | 'no_strictly_prevote_quick_revision'
   | 'serving_model_mismatch'
   | 'missing_member_predictions'
+  | 'duplicate_member_outcome'
   | 'missing_quick_evidence_shadow'
   | 'invalid_shadow_probability'
   | 'base_probability_lineage_mismatch'
@@ -410,15 +412,19 @@ export async function getQuickEvidenceProspectiveScorecard(
         SELECT fmp.revision_id::text,
                fmp.membership_id::text,
                fmp.yes_probability AS serving_probability,
-               CASE WHEN mv.choice IN ('yea','nay') THEN mv.choice ELSE NULL END AS actual_choice,
+               mv.actual_choice,
+               mv.choice_count AS actual_choice_count,
                shadow.value AS shadow
           FROM forecast_member_predictions fmp
           JOIN forecast_revisions r ON r.id=fmp.revision_id
           JOIN forecasts f ON f.id=r.forecast_id
           JOIN forecast_resolutions fr ON fr.forecast_id=f.id
-          LEFT JOIN member_votes mv
-            ON mv.vote_event_id=fr.vote_event_id
-           AND mv.membership_id=fmp.membership_id
+          LEFT JOIN LATERAL (
+            SELECT CASE WHEN count(*)=1 AND min(choice::text) IN ('yea','nay') THEN min(choice::text) ELSE NULL END AS actual_choice,
+                   count(*)::int AS choice_count
+              FROM member_votes
+             WHERE vote_event_id=fr.vote_event_id AND membership_id=fmp.membership_id
+          ) mv ON true
           LEFT JOIN LATERAL (
             SELECT item.value
               FROM jsonb_array_elements(COALESCE(fmp.context,'[]'::jsonb)) item(value)
@@ -484,6 +490,10 @@ export async function getQuickEvidenceProspectiveScorecard(
     const parsedMembers: QuickEvidenceProspectiveCaseMember[] = [];
     let invalidReason: QuickEvidenceScoreExclusionReason | undefined;
     for (const member of memberRows) {
+      if (Number(member.actual_choice_count)>1) {
+        invalidReason = 'duplicate_member_outcome';
+        break;
+      }
       if (!member.shadow) {
         invalidReason = 'missing_quick_evidence_shadow';
         break;

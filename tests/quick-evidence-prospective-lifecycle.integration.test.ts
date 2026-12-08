@@ -402,6 +402,15 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
     );
     assert.equal(schedule.rows[0].enabled, false);
 
+    // Simulate a later canonical data integrity problem without mutating the
+    // linked resolution or the frozen predictions.
+    await client.query("INSERT INTO member_votes VALUES($1,$2,'nay')",[voteId,member1]);
+    const duplicate = await getQuickEvidenceProspectiveScorecard({query} as any);
+    assert.equal(duplicate.cohort.selectedStrictlyPreVoteCases,0);
+    assert.equal(duplicate.cohort.exclusions[0]?.reason,'duplicate_member_outcome');
+    assert.equal(duplicate.minimums.memberOutcomes.observed,0);
+    await client.query("DELETE FROM member_votes WHERE vote_event_id=$1 AND membership_id=$2 AND choice='nay'",[voteId,member1]);
+
     // A missing shadow on the latest eligible pre-vote revision is an explicit
     // exclusion; do not fall back to a more convenient earlier revision.
     const missing = (await client.query<{id:string}>(`INSERT INTO forecast_revisions(id,forecast_id,revision_number,research_mode,model_version,generated_at,metadata)

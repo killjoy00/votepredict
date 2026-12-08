@@ -85,6 +85,18 @@ export async function resolveSafeForecastOutcome(input: {
     if (prospective && matching.length!==1) {
       throw new ScorecardError('INVALID_OUTCOME','Multiple official passage candidates require independent reconciliation before resolving the prospective forecast.');
     }
+    // Alias collisions must not turn one member into two outcomes. A mapped
+    // membership from another session/chamber is not an official member choice.
+    const invalidMembers = await client.query(`
+      SELECT mv.membership_id
+        FROM member_votes mv
+        JOIN vote_events ve ON ve.id=mv.vote_event_id
+        LEFT JOIN memberships m ON m.id=mv.membership_id
+       WHERE mv.vote_event_id=$1 AND mv.membership_id IS NOT NULL
+       GROUP BY mv.membership_id
+      HAVING count(*)>1 OR bool_or(m.id IS NULL OR m.session_id<>ve.session_id OR m.chamber_id<>ve.chamber_id)
+       LIMIT 1`,[input.voteEventId]);
+    if (invalidMembers.rows.length) throw new ScorecardError('INVALID_OUTCOME','Duplicate or mismatched member outcome requires independent reconciliation.');
     const preVote = await client.query(`
       SELECT id FROM forecast_revisions WHERE forecast_id=$1
        AND generated_at::date < $2::date
