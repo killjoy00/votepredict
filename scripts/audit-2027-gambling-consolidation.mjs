@@ -8,7 +8,8 @@ const paths={
   "standalone": "docs/evaluation/source-proof/2027-gambling-standalone-handoff-20261206.json",
   "closeout": "docs/evaluation/source-proof/2027-gambling-standalone-closeout-20261207.json",
   "supplement": "docs/evaluation/source-proof/2027-gambling-standalone-closeout-supplement-20261207.json",
-  "finance": "docs/evaluation/source-proof/2027-gambling-finance-member-coverage-preflight-20261207.json"
+  "finance": "docs/evaluation/source-proof/2027-gambling-finance-member-coverage-preflight-20261207.json",
+  "originalQueue": "docs/evaluation/source-proof/2027-gambling-original-source-queue-20261202.json"
 };
 const pins={
   "baseline": "5e751d46dbc247a4d9278c30a871abe409b6ca86",
@@ -16,10 +17,11 @@ const pins={
   "standalone": "0f78bb90160c04f5134e20fe44a98454e9cd98c5",
   "closeout": "02c8ad45b490f645633addf0649ffbd065d9eb38",
   "supplement": "63d187368544070e2eea50f75c3195d76abf17e4",
-  "finance": "aac8fd624577df8d63b0bd9d183c6d8b3aa722ea"
+  "finance": "aac8fd624577df8d63b0bd9d183c6d8b3aa722ea",
+  "originalQueue": "538dd96209f470d6b2b38e51f938eef24d3d3896"
 };
 function consolidate(input,pins,paths) {
- const {baseline:b,sports:s,standalone:t,closeout:c,supplement:u,finance:f}=input;
+ const {baseline:b,sports:s,standalone:t,closeout:c,supplement:u,finance:f,originalQueue:q}=input;
  const require=(cond,msg)=>{if(!cond)throw Error(msg)};
  const index=(xs,key="lrlId")=>{let m=new Map;for(const x of xs){require(x[key]&&!m.has(x[key]),"duplicate/missing "+key+" "+x[key]);m.set(x[key],x)}return m};
  const bs=index(b.members),sp=index(s.rows),st=index(t.rows),fin=index(f.members),rec=index(c.recencyByIdentity);
@@ -114,7 +116,31 @@ function consolidate(input,pins,paths) {
  for(const r of rows)for(const [topic,cell] of Object.entries(r.cells))for(const e of cell.refs){const key=e.recordKey;const a=proposalCoverage[key]??={proposal:e.proposal,session:e.session,members:new Set,refs:new Set,topics:new Set,directMembers:new Set};a.members.add(r.lrlId);a.refs.add(r.lrlId+":"+e.ref);a.topics.add(topic);if(e.category==="direct")a.directMembers.add(r.lrlId)}
  const proposals=Object.fromEntries(Object.entries(proposalCoverage).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,{proposal:v.proposal,session:v.session,members:v.members.size,distinctMemberReferences:v.refs.size,directMembers:v.directMembers.size,topics:[...v.topics].sort()}]));
  require(u.historicalOwner.currentStrongKeys===2031||u.historicalOwner.currentStrongKeys?.length===2031,"historical supplement checkpoint");
- return {schema:"2027-gambling-consolidated-reference-audit-v1",date:"2026-12-07",issue:1696,scope:"Reference-only integrated audit for operator/admission and independent verification. Not a serving evidence store, not a claim of production admission, current stance or exhaustive search. Exact record/choice/source bodies remain in pinned input files or the shared original archive.",inputs:Object.fromEntries(Object.entries(paths).map(([k,path])=>[k,{path,blob:pins[k]}])),denominator:{members:201,incoming:51,returning:150,topics:13,cells:2613,distinctMemberReferences:uniqueMemberRefs.size,duplicateTopicLinksCollapsed:mergedDuplicates,sharedContextOnlyLinks:sharedRouted,conditionalOrConflictingFlags:conditionalCount},coverage,proposalCoverage:proposals,exceptions:{sports:s.exceptions.map(e=>({refs:e.refs??[],qualification:e.qualification})),standalone:c.exceptionRegister,finance:f.exceptions,historical:{minnesota:u.historicalOwner.existingCrosswalk,olson:c.crossAgentReconciliation.olson.records},policy:c.crossAgentReconciliation.policy},rows,productionAdmissionVerified:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
+ const routeGroups=new Map,urlGroup=new Map;
+ const ordered=xs=>[...new Set(xs)].sort();
+ const addRoute=(key,urls,refs,lane,prior=null)=>{
+  require(typeof key==="string"&&urls.length>0&&urls.every(url=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://"))),"invalid route "+key);
+  const linked=ordered(urls.map(url=>urlGroup.get(url)).filter(Boolean));
+  require(linked.length<=1,"ambiguous route groups "+key);
+  if(lane==="baseline")require(!linked.length&&!routeGroups.has(key),"baseline alias collision "+key);
+  const canonical=linked[0]??key;
+  require(linked.length||!routeGroups.has(canonical),"route group key collision "+key);
+  const g=routeGroups.get(canonical)??{key:canonical,urls:[],references:[],lanes:[],baselineDisposition:null,firstBatchIds:[],governmentRefs:[],exclusions:[]};
+  if(prior){g.baselineDisposition=prior.disposition;g.firstBatchIds=prior.firstBatchIds;g.governmentRefs=prior.governmentRefs;g.exclusions=prior.exclusions;}
+  g.urls=ordered([...g.urls,...urls]);g.references=ordered([...g.references,...refs]);g.lanes=ordered([...g.lanes,lane]);
+  routeGroups.set(canonical,g);for(const url of g.urls)urlGroup.set(url,canonical);
+ };
+ for(const r of b.retentionFollowupInventory.rows)addRoute(r.key,r.urls,r.references,"baseline",r);
+ const baselineGroups=routeGroups.size;
+ for(const r of s.sourceQueue.rows)addRoute(r.key,r.urls,r.references,"sports");
+ const newSportsGroups=routeGroups.size-baselineGroups;
+ for(const r of c.sourceRouting.exactUrlsInNewEvidence)addRoute(r.url,[r.url],r.eventRefs,"standalone");
+ const newStandaloneGroups=routeGroups.size-baselineGroups-newSportsGroups;
+ require(q.sources.length===29&&new Set(q.sources.map(r=>r.id)).size===29&&new Set(q.sources.map(r=>r.url)).size===29,"frozen first batch denominator");
+ for(const r of q.sources){const g=routeGroups.get(urlGroup.get(r.url));require(g&&g.firstBatchIds.includes(r.id),"frozen first batch route mismatch "+r.id);}
+ require(baselineGroups===231&&newSportsGroups===12&&newStandaloneGroups===134&&urlGroup.size===379,"source route census mismatch");
+ const sourceRouting={qualification:"Exact URL/group reconciliation only; prior dispositions are historical, not current receipt proof. No new alias equivalence, acquisition permission, admission or schedule. #1730 alone performs fresh receipt/hash/alias checks and controls protected execution.",baselineGroups,newSportsGroups,newStandaloneGroups,totalGroups:routeGroups.size,distinctExactUrls:urlGroup.size,frozenFirstBatch:29,additionalGroupsRequiringOperatorPreflight:newSportsGroups+newStandaloneGroups,rows:[...routeGroups.values()].sort((a,b)=>a.key.localeCompare(b.key))};
+ return {schema:"2027-gambling-consolidated-reference-audit-v1",date:"2026-12-07",issue:1696,scope:"Reference-only integrated audit for operator/admission and independent verification. Not a serving evidence store, not a claim of production admission, current stance or exhaustive search. Exact record/choice/source bodies remain in pinned input files or the shared original archive.",inputs:Object.fromEntries(Object.entries(paths).map(([k,path])=>[k,{path,blob:pins[k]}])),denominator:{members:201,incoming:51,returning:150,topics:13,cells:2613,distinctMemberReferences:uniqueMemberRefs.size,duplicateTopicLinksCollapsed:mergedDuplicates,sharedContextOnlyLinks:sharedRouted,conditionalOrConflictingFlags:conditionalCount},coverage,proposalCoverage:proposals,sourceRouting,exceptions:{sports:s.exceptions.map(e=>({refs:e.refs??[],qualification:e.qualification})),standalone:c.exceptionRegister,finance:f.exceptions,historical:{minnesota:u.historicalOwner.existingCrosswalk,olson:c.crossAgentReconciliation.olson.records},policy:c.crossAgentReconciliation.policy},rows,productionAdmissionVerified:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
 }
 const inputs=Object.fromEntries(Object.entries(paths).map(([k,path])=>{
  const raw=readFileSync(path);
