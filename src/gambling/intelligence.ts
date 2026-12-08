@@ -452,8 +452,7 @@ async function loadCurrentMembers(): Promise<CurrentMemberDbRow[]> {
   return result.rows;
 }
 
-async function loadBenchmarkVotes(): Promise<BenchmarkVoteDbRow[]> {
-  const result = await pool.query<BenchmarkVoteDbRow>(`
+export const BENCHMARK_VOTES_SQL=`
     WITH benchmark_def(session_slug, identifier, benchmark_key) AS (
       VALUES
         ('2021-2022', 'HF778', 'sports-betting-2022'),
@@ -479,7 +478,9 @@ async function loadBenchmarkVotes(): Promise<BenchmarkVoteDbRow[]> {
     ), unique_latest AS (
       SELECT *,count(*) OVER(PARTITION BY legislator_id,benchmark_key) AS same_day_events FROM latest WHERE recency=1 AND is_passage=true
     ) SELECT legislator_id,benchmark_key,identifier,session_slug,choice,occurred_on::text,is_passage,yea_count,nay_count,source_url
-      FROM unique_latest WHERE same_day_events=1`);
+      FROM unique_latest WHERE same_day_events=1`;
+async function loadBenchmarkVotes(): Promise<BenchmarkVoteDbRow[]> {
+  const result = await pool.query<BenchmarkVoteDbRow>(BENCHMARK_VOTES_SQL);
   return result.rows;
 }
 
