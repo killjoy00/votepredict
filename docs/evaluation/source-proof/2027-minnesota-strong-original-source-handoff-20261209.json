@@ -2,7 +2,7 @@
   "schemaVersion": "2027-mn-strong-original-source-handoff-v1",
   "ownerIssue": 1697,
   "preparedOn": "2026-12-09",
-  "sourceHead": "6fba24f88ec69a0413ae9b7521c6d266811f6c64",
+  "sourceHead": "b23dbf87a4d46a98f81bc4191419903179fc71a4",
   "existingOperatorHead": "a83fef477f1cf29e11be701d972ddbd75706c3a8",
   "inputs": [
     "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15393-20261207.json",
@@ -14,23 +14,24 @@
     "docs/evaluation/source-proof/2027-state-original-acquisition-plan-20261205.json",
     "docs/evaluation/source-proof/2027-minnesota-tranche2-motion-exception-reconciliation-20261208.json",
     "docs/evaluation/source-proof/2027-preseason-supplemental-original-review-20261208.json",
-    "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json"
+    "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json",
+    "docs/evaluation/source-proof/2027-minnesota-procedural-context-replay-20261209.json"
   ],
   "scope": "Exact two-original source mapping of every strong staged Minnesota choice. Source preparation only; existing receipts are dated evidence, no new protected readback or acquisition. All new groups are review-only, never selectors. Original receipt does not establish semantic or canonical admission. A reused body is not a verified named-choice receipt for additional keys.",
   "summary": {
     "knownCandidates": 3042,
-    "strong": 2039,
+    "strong": 2044,
     "baselineStrong": 363,
     "journalPins": 228,
     "journalBytes": 203474069,
     "journalDispositions": {
       "NEW_OPERATOR_REVIEW_PIN": {
         "sources": 147,
-        "choices": 1335
+        "choices": 1338
       },
       "REUSE_1746_REVIEW_QUEUE": {
         "sources": 81,
-        "choices": 704
+        "choices": 706
       }
     },
     "detailPins": 806,
@@ -38,7 +39,7 @@
     "detailDispositions": {
       "REUSE_FROZEN_BATCH_PIN": {
         "sources": 649,
-        "choices": 1671
+        "choices": 1676
       },
       "REUSE_VERIFIED_DETAIL_BODY": {
         "sources": 47,
@@ -50,8 +51,8 @@
       }
     },
     "baselineReceiptStrong": 223,
-    "weak": 63,
-    "holds": 939,
+    "weak": 60,
+    "holds": 937,
     "officialConflicts": 1,
     "motionStrong": 19,
     "motionHolds": 28,
@@ -141,7 +142,7 @@
       "reviewGroup": 3,
       "sourceCount": 29,
       "bodyBytes": 25842224,
-      "referencedChoiceCount": 218,
+      "referencedChoiceCount": 220,
       "sourceUrls": [
         "https://www.house.mn.gov/cco/journals/2019-20/J0404032.htm",
         "https://www.house.mn.gov/cco/journals/2013-14/J0515057.pdf",
@@ -178,7 +179,7 @@
       "reviewGroup": 4,
       "sourceCount": 29,
       "bodyBytes": 27938690,
-      "referencedChoiceCount": 121,
+      "referencedChoiceCount": 122,
       "sourceUrls": [
         "https://www.house.mn.gov/cco/journals/2019-20/J0128007.htm",
         "https://www.house.mn.gov/cco/journals/2019-20/J0511091.htm",
@@ -1610,6 +1611,7 @@
         "15393:239:HF681:2013-05-01:4180:2",
         "15393:239:HF681:2013-05-01:4180:3",
         "15393:239:HF947:2013-05-01:4175:1",
+        "15393:239:SF887:2013-05-01:4173:1",
         "15393:239:SF887:2013-05-01:4174:2"
       ],
       "baselineChoiceKeys": [],
@@ -2324,6 +2326,7 @@
         "15496:246:HF1975:2018-03-19:7554:1",
         "15496:246:HF2636:2018-03-19:7554:1",
         "15496:246:HF3158:2018-03-19:7555:1",
+        "15496:246:SF3133:2018-03-19:7539:1",
         "15496:246:SF3133:2018-03-19:7543:2",
         "15496:246:SF3133:2018-03-19:7553:5"
       ],
@@ -2796,6 +2799,7 @@
       "choiceKeys": [
         "15496:246:HF3232:2018-05-18:no-journal:2",
         "15496:246:HF3763:2018-05-18:no-journal:2",
+        "15496:246:HF4133:2018-05-18:no-journal:3",
         "15496:246:HF4133:2018-05-18:no-journal:4",
         "15496:246:SF2578:2018-05-18:no-journal:2",
         "15496:246:SF2809:2018-05-18:no-journal:2",
@@ -4262,6 +4266,7 @@
         "15496:249:HF4415:2020-05-17:8944:3",
         "15496:249:HF4601:2020-05-17:8779:2",
         "15496:249:SF13:2020-05-17:8941:2",
+        "15496:249:SF2898:2020-05-17:8750:1",
         "15496:249:SF2898:2020-05-17:8751:2",
         "15496:249:SF3204:2020-05-17:8781:1",
         "15496:249:SF3258:2020-05-17:8755:1",
@@ -4277,6 +4282,7 @@
         "15524:249:HF4415:2020-05-17:8944:3",
         "15524:249:HF4601:2020-05-17:8779:2",
         "15524:249:SF13:2020-05-17:8941:2",
+        "15524:249:SF2898:2020-05-17:8750:1",
         "15524:249:SF2898:2020-05-17:8751:2",
         "15524:249:SF3204:2020-05-17:8781:1",
         "15524:249:SF3258:2020-05-17:8755:1",
@@ -11166,6 +11172,7 @@
       "bodySha256": "3eae263990c11e88d88bb8ce7c9825b031bc68cbe8febff047b10ae1776b16a1",
       "bodyBytes": 93259,
       "choiceKeys": [
+        "15393:239:SF887:2013-05-01:4173:1",
         "15393:239:SF887:2013-05-01:4174:2"
       ],
       "baselineChoiceKeys": [],
@@ -13571,6 +13578,7 @@
       "choiceKeys": [
         "15496:246:HF4133:2018-05-14:no-journal:1",
         "15496:246:HF4133:2018-05-14:no-journal:2",
+        "15496:246:HF4133:2018-05-18:no-journal:3",
         "15496:246:HF4133:2018-05-18:no-journal:4"
       ],
       "baselineChoiceKeys": [],
@@ -14136,6 +14144,7 @@
       "bodySha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
       "bodyBytes": 116589,
       "choiceKeys": [
+        "15496:246:SF3133:2018-03-19:7539:1",
         "15496:246:SF3133:2018-03-19:7543:2",
         "15496:246:SF3133:2018-03-19:7553:5"
       ],
@@ -17711,7 +17720,9 @@
       "bodySha256": "c899b52e993f2cf12dace7f2603feea7e2d98d3312f0bb0a6fe77a72f80dfe23",
       "bodyBytes": 93323,
       "choiceKeys": [
+        "15496:249:SF2898:2020-05-17:8750:1",
         "15496:249:SF2898:2020-05-17:8751:2",
+        "15524:249:SF2898:2020-05-17:8750:1",
         "15524:249:SF2898:2020-05-17:8751:2"
       ],
       "baselineChoiceKeys": [],
@@ -22900,7 +22911,8 @@
     "Reuse #1746 exact journal pins; do not reacquire or enqueue them a second time. A fresh read-only operator receipt check is required for every source before execution.",
     "Additional detail and journal pins require separately reviewed operator plan; preserve exact versions and existing queue.",
     "Strong candidate membership is not an authorization to admit a row. Require both originals, tuple-level review and independent admission clearance.",
-    "28 legacy motion corrections lack strong journal proof on five routes outside the current cap; SF4062 official conflict remains excluded. Three newly staged motion keys reuse existing pins; no new source groups or receipt claims."
+    "28 legacy motion corrections lack strong journal proof on five routes outside the current cap; SF4062 official conflict remains excluded. Three newly staged motion keys reuse existing pins; no new source groups or receipt claims.",
+    "Five further exact event-specific procedural choices reuse existing source pins and frozen groups; no additional unique acquisition, receipt claim or admission."
   ],
   "reviewRequired": true,
   "activationAllowed": false,

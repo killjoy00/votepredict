@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2027-mn-strong-evidence-staging-v1",
   "ownerIssue": 1697,
-  "sourceCommit": "31e6fc0aadf8bf6ba8b1b2fb375cd6bd868992b3",
+  "sourceCommit": "b23dbf87a4d46a98f81bc4191419903179fc71a4",
   "member": {
     "lrlId": "15524",
     "name": "Hunter Cantrell",
@@ -8586,6 +8586,32 @@
       "modelWeight": 0
     },
     {
+      "key": "15524:249:SF2898:2020-05-17:8750:1",
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "bill": "SF2898",
+      "detailDate": "2020-05-17",
+      "legislativeDate": "2020-05-17",
+      "detailPage": "8750",
+      "choice": "yea",
+      "yeas": 128,
+      "nays": 3,
+      "firstPrintedPage": 8750,
+      "lastPrintedPage": 8750,
+      "question": "The question was taken on the Winkler motion and the roll was called.",
+      "outcome": "The motion prevailed.",
+      "detailSource": 257,
+      "journalSource": 255,
+      "namedListSha256": "3cca67deb1e22178532ec92760df048214d2fdf2ae6bf3eb2737577585992695",
+      "journalContextSha256": "e1415d00ae3ce9f41628a940729f37f6e1831c971c8011bc9c6ca1bddeb196e1",
+      "canonicalRosterSha256": "74065a2a446eed6e4b51a45125b7072d9d713abafbcea6584399ecb25b5dc7ac",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-procedural-context-replay-20261209.json",
+      "detailPinRecovered": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
       "key": "15524:249:SF2898:2020-05-17:8751:2",
       "tier": "FULL_ROSTER_AND_QUESTION",
       "bill": "SF2898",
@@ -12084,9 +12110,9 @@
   "canonicalWriteAllowed": false,
   "modelWeight": 0,
   "summary": {
-    "rows": 414,
+    "rows": 415,
     "dualParser": 284,
-    "exactRosterQuestion": 130,
+    "exactRosterQuestion": 131,
     "uniqueSourcePins": 278,
     "sourcePinsWithoutByteLength": 0
   },

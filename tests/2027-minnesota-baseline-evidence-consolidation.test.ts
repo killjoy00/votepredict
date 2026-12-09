@@ -108,3 +108,9 @@ test('three exact motion replay promotions reuse prior pins and remain non-servi
  safe(motionReplay);assert.equal(motionReplay.rows.length,3);const strongKeys=new Set(ledger.rows.filter((r:any)=>strong(r.tier)).map((r:any)=>r.key));
  for(const r of motionReplay.rows){safe(r);assert.ok(strongKeys.has(r.key));assert.equal(r.status,'EXACT_FULL_ROSTER_AND_PINNED_PROCEDURAL_QUESTION');assert.equal(r.originalsVerifiedForAdmission,false);const s=receipt.rows.find((x:any)=>x.keys.includes(r.key));assert.ok(s?.receipt?.checked);assert.equal(s.bodySha256,r.detailBodySha256);assert.ok(s.strongKeys.includes(r.key));}
 });
+
+test('five event-specific procedural replays preserve unique full-roster and explicit question context',()=>{
+ const p=read('procedural-context-replay-20261209.json');safe(p);assert.equal(p.rows.length,5);assert.equal(p.summary.matched,5);assert.equal(p.summary.rawBodiesRetained,0);assert.equal(p.summary.newVotesInserted,0);
+ const staged=new Map<string,any>();for(const s of packets)for(const r of s.rows)staged.set(r.key,r);
+ for(const r of p.rows){safe(r);assert.equal(r.status,'EXACT_EVENT_SPECIFIC_PROCEDURAL_CONTEXT');assert.equal(r.fullRosterAnywhere,1);assert.deepEqual(r.competitorKeys,[]);assert.equal(r.match.bill,r.bill);assert.equal(r.match.canonicalRosterSha256,r.panel.canonicalRosterSha256);const m=staged.get(r.key);assert.ok(m);assert.equal(m.canonicalRosterSha256,r.match.canonicalRosterSha256);assert.equal(m.journalContextSha256,r.match.journalContextSha256);assert.equal(m.question,r.match.question);assert.equal(m.outcome,r.match.outcome);assert.equal(m.originalsVerifiedForAdmission,false);}
+});
