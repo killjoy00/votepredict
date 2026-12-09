@@ -15,6 +15,7 @@ test('preserve all named Michigan decisions, distinct event keys, and explicit n
  assert.equal(floor.length,1504);assert.equal(committee.length,252);assert.equal(nochoice.length,28);
  const keys=new Set<string>(),journals=new Map<string,any>(idx.journals.map((j:any)=>[j.sourceUrl,j]));
  assert.equal(journals.size,188);
+ for(const j of idx.journals)assert.equal(j.servingEligible,false);
  const counts=new Map<string,{floor:number;committee:number;nonchoice:number}>();
  for(const [family,rows] of [['floor',floor],['committee',committee],['nonchoice',nochoice]] as const){
   for(const row of rows){
@@ -61,6 +62,10 @@ test('archive handoff reuses existing frozen sources and explicitly holds eleven
  }
  assert.deepEqual([old,planned,supplement,pendingNamed,plannedNamed,supplementNamed,named.size],[9,168,11,155,153,2,1756]);
  assert.equal(handoff.supplement.length,11);
+ for(const row of handoff.supplement)assert.deepEqual(row,handoff.rows.find((j:any)=>j.sourceUrl===row.sourceUrl));
+ const appendix=handoff.rows.find((j:any)=>j.sourceState==='indexed_administrative_appendix_no_named_markers');
+ assert.ok(appendix);assert.equal(appendix.journalNumber,104);assert.equal(appendix.originalRetained,false);assert.equal(appendix.retentionReceipt,null);assert.deepEqual(appendix.namedKeys,[]);
+ assert.ok(!idx.archiveQueue.some((j:any)=>j.sourceUrl===appendix.sourceUrl));
  assert.equal(handoff.supplement.reduce((n:number,j:any)=>n+j.namedKeys.length,0),4);
  assert.equal(idx.archiveQueue.length,155);
  assert.deepEqual(idx.archiveQueue.map((j:any)=>j.sourceUrl).sort(),handoff.rows.filter((j:any)=>!j.originalRetained&&j.namedKeys.length).map((j:any)=>j.sourceUrl).sort());

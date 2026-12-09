@@ -3971,7 +3971,9 @@
         "printedFirstPage": 2959
       },
       "disposition": "OPERATOR_REVIEW_SUPPLEMENT_REQUIRED",
-      "namedKeys": []
+      "namedKeys": [],
+      "servingEligible": false,
+      "retentionReceipt": null
     },
     {
       "date": "2012-01-11",
@@ -7680,7 +7682,9 @@
         "printedFirstPage": 2959
       },
       "disposition": "OPERATOR_REVIEW_SUPPLEMENT_REQUIRED",
-      "namedKeys": []
+      "namedKeys": [],
+      "servingEligible": false,
+      "retentionReceipt": null
     },
     {
       "date": "2012-01-11",
