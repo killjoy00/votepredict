@@ -1,0 +1,23 @@
+name: Minnesota five-key procedural context replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/probe-2027-minnesota-procedural-context-replay.mjs
+      - .github/workflows/2027-minnesota-procedural-context-replay.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1697-mn-source-verification-checkpoint'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: command -v pdftotext && command -v pdfinfo
+      - run: node scripts/probe-2027-minnesota-procedural-context-replay.mjs
