@@ -66,7 +66,13 @@ export async function retainQuickEvidenceReceipt(db:Pick<PoolClient,'query'>,rec
   if(!stored||stored.media_type!==QUICK_EVIDENCE_PROVENANCE_MEDIA_TYPE||hash(stored.body)!==receipt.sha256||stored.body.toString('utf8')!==receipt.body)throw Error('Immutable provenance receipt readback mismatch');
 }
 export async function verifyQuickEvidenceReceipt(db:Pick<PoolClient,'query'>,revisionId:string,expectedMembershipIds:readonly string[]){
-  const rows=(await db.query<{membership_id:string;context:QuickEvidenceMemberShadow[]}>(`SELECT membership_id::text,context FROM forecast_member_predictions WHERE revision_id=$1 ORDER BY membership_id`,[revisionId])).rows;
+  const rows=(await db.query<{membership_id:string;context:QuickEvidenceMemberShadow[];forecast_id:string;bill_id:string;chamber_id:string;generated_at:Date;model_version:string}>(`
+    SELECT fmp.membership_id::text,fmp.context,r.forecast_id::text,f.bill_id::text,
+           f.target_chamber_id::text AS chamber_id,r.generated_at,r.model_version
+      FROM forecast_member_predictions fmp
+      JOIN forecast_revisions r ON r.id=fmp.revision_id
+      JOIN forecasts f ON f.id=r.forecast_id
+     WHERE fmp.revision_id=$1 ORDER BY fmp.membership_id`,[revisionId])).rows;
   if(!rows.length||rows.length!==expectedMembershipIds.length||new Set(expectedMembershipIds).size!==rows.length)throw Error('Provenance denominator mismatch');
   const ids=new Set(expectedMembershipIds);
   const members=rows.map(row=>{
@@ -80,7 +86,10 @@ export async function verifyQuickEvidenceReceipt(db:Pick<PoolClient,'query'>,rev
   const stored=(await db.query<{body:Buffer;media_type:string;accepted_at:Date}>(`SELECT body,media_type,accepted_at FROM evidence_content_blobs WHERE sha256=$1`,[sha])).rows[0];
   if(!stored||stored.media_type!==QUICK_EVIDENCE_PROVENANCE_MEDIA_TYPE||hash(stored.body)!==sha)throw Error('Missing or corrupt provenance receipt');
   const payload=JSON.parse(stored.body.toString('utf8')) as ReceiptPayload;
-  if(payload.schemaVersion!==QUICK_EVIDENCE_PROVENANCE_SCHEMA||payload.revisionId!==revisionId||payload.members.length!==members.length)throw Error('Receipt revision scope mismatch');
+  const revision=rows[0];
+  if(payload.schemaVersion!==QUICK_EVIDENCE_PROVENANCE_SCHEMA||payload.revisionId!==revisionId||payload.members.length!==members.length
+    ||payload.forecastId!==revision.forecast_id||payload.billId!==revision.bill_id||payload.chamberId!==revision.chamber_id
+    ||payload.modelVersion!==revision.model_version||date(payload.cutoff)!==revision.generated_at?.getTime())throw Error('Receipt revision scope mismatch');
   const verified=createQuickEvidenceReceipt(payload);
   if(verified.sha256!==sha)throw Error('Receipt canonical replay mismatch');
   const byId=new Map(payload.members.map(m=>[m.membershipId,m]));

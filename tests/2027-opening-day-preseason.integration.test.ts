@@ -642,7 +642,12 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const resolve=(voteEventId:string)=>resolveSafeForecastOutcome({forecastId:request.forecastId,ownerUserId:owner,voteEventId});
     await assert.rejects(resolve(historicalVote),/official matching passage/);
     await assert.rejects(resolve(amendment),/official matching passage/);
-    const outcome = await makeVote(target.session_id,target.id,'synthetic-2027-passage','2027-02-05',78);
+    // The database acceptance clock is real even when source/forecast dates
+    // are synthetic. Keep the synthetic outcome strictly later on future CI
+    // reruns too; do not override the production append-only clock.
+    const laterDate=new Date(Math.max(Date.now(),receipt2.acceptedAt.getTime())+2*86400000).toISOString().slice(0,10);
+    const outcomeOn=laterDate>'2027-02-05'?laterDate:'2027-02-05';
+    const outcome = await makeVote(target.session_id,target.id,'synthetic-2027-passage',outcomeOn,78);
     const emptyForecast=(await db.query<{id:string}>(`
       INSERT INTO forecasts(owner_user_id,target_type,target_kind,bill_id,target_chamber_id,session_id,created_at)
       VALUES('fixture-owner','bill','house_floor_passage',$1,$2,$3,'2027-01-20T12:00:00Z') RETURNING id`,[target.id,chamber,target.session_id])).rows[0].id;
@@ -652,14 +657,14 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const wrongChamber=(await db.query<{id:string}>("SELECT id FROM chambers WHERE slug='senate'")).rows[0].id;
     const insertMismatch=async(key:string,sessionId:string,chamberId:string)=>(await db.query<{id:string}>(`
       INSERT INTO vote_events(session_id,chamber_id,bill_id,source_document_id,external_key,vote_kind,motion_text,occurred_on,yea_count,nay_count,passed,is_passage)
-      SELECT $2,$3,bill_id,source_document_id,$4,'passage','Synthetic mismatched passage','2027-02-05',78,56,true,true FROM vote_events WHERE id=$1 RETURNING id`,[outcome,sessionId,chamberId,key])).rows[0].id;
+      SELECT $2,$3,bill_id,source_document_id,$4,'passage','Synthetic mismatched passage',$5::date,78,56,true,true FROM vote_events WHERE id=$1 RETURNING id`,[outcome,sessionId,chamberId,key,outcomeOn])).rows[0].id;
     const crossSession=await insertMismatch('wrong-session',priorSession,chamber);
     const crossChamber=await insertMismatch('wrong-chamber',target.session_id,wrongChamber);
     await assert.rejects(resolve(crossSession),/official matching passage/);
     await assert.rejects(resolve(crossChamber),/official matching passage/);
     await db.query('DELETE FROM vote_events WHERE id=ANY($1::uuid[])',[[crossSession,crossChamber]]);
-    await assert.rejects(makeVote(target.session_id,target.id,'synthetic-2027-passage','2027-02-05',78),/duplicate key/);
-    const ambiguous=await makeVote(target.session_id,target.id,'synthetic-2027-ambiguous','2027-02-05',78);
+    await assert.rejects(makeVote(target.session_id,target.id,'synthetic-2027-passage',outcomeOn,78),/duplicate key/);
+    const ambiguous=await makeVote(target.session_id,target.id,'synthetic-2027-ambiguous',outcomeOn,78);
     assert.equal((await listSafeOutcomeCandidates(request.forecastId,owner)).length,2);
     assert.equal((await listResolutionQueue('fixture-owner',true)).find(row=>row.forecastId===request.forecastId)?.candidateVotes,2);
     await assert.rejects(resolve(outcome),/Multiple official passage candidates/);
@@ -694,11 +699,11 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.match(markup,/sealed primary experimental comparison/);
     const pairRows=(await db.query<{membership_id:string;choice:'yea'|'nay'}>(`SELECT membership_id::text,choice FROM member_votes WHERE vote_event_id=$1 AND choice IN ('yea','nay') ORDER BY membership_id`,[outcome])).rows;
     const pairs=pairRows.map(row=>({membershipId:row.membership_id,outcome:row.choice==='yea'?1 as const:0 as const}));
-    const comparatorScore=scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:'2027-02-05',actualPassed:true,actualYes:78,pairs});
+    const comparatorScore=scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:outcomeOn,actualPassed:true,actualYes:78,pairs});
     assert.equal(comparatorScore.memberOutcomes,134);
-    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:first.revisionId,occurredOn:'2027-02-05',actualPassed:true,actualYes:78,pairs}),/lineage mismatch/);
+    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:first.revisionId,occurredOn:outcomeOn,actualPassed:true,actualYes:78,pairs}),/lineage mismatch/);
     assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:'2027-02-03',actualPassed:true,actualYes:78,pairs}),/strictly before/);
-    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:'2027-02-05',actualPassed:true,actualYes:78,pairs:[...pairs,pairs[0]]}),/Invalid paired/);
+    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:outcomeOn,actualPassed:true,actualYes:78,pairs:[...pairs,pairs[0]]}),/Invalid paired/);
     const scorecard = await getQuickEvidenceProspectiveScorecard(db);
     assert.equal(scorecard.cohort.selectedStrictlyPreVoteCases,1);
     assert.equal(scorecard.minimums.memberOutcomes.observed,134);

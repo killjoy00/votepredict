@@ -6,6 +6,7 @@ import {
   QUICK_EVIDENCE_PROSPECTIVE_SESSION,
 } from '@/forecasting/quick-evidence-shadow';
 import { PROSPECTIVE_EVIDENCE_OWNER_USER_ID } from './prospective-evidence-plan';
+import { QUICK_EVIDENCE_PROVENANCE_MEDIA_TYPE } from '@/forecasting/quick-evidence-provenance';
 import { binaryAccuracy, brierScore, expectedCalibrationError, logLoss } from '@/evaluation/metrics';
 
 export const QUICK_EVIDENCE_PROSPECTIVE_SCORECARD_SCHEMA =
@@ -28,6 +29,7 @@ type RevisionRow = {
   revision_id: string | null;
   revision_number: number | null;
   generated_at: string | null;
+  manifest_accepted_on: string | null;
   model_version: string | null;
   metadata: Record<string, unknown> | null;
   serving_passage_probability: number | null;
@@ -41,6 +43,7 @@ type MemberRow = {
   actual_choice: 'yea' | 'nay' | null;
   actual_choice_count: number;
   shadow: Record<string, unknown> | null;
+  provenance_accepted_on: string | null;
 };
 
 export type QuickEvidenceScoreExclusionReason =
@@ -51,6 +54,11 @@ export type QuickEvidenceScoreExclusionReason =
   | 'missing_quick_evidence_shadow'
   | 'invalid_shadow_probability'
   | 'base_probability_lineage_mismatch'
+  | 'shadow_cutoff_lineage_mismatch'
+  | 'missing_or_conflicting_provenance_receipt'
+  | 'late_provenance_receipt'
+  | 'missing_input_manifest'
+  | 'late_input_manifest'
   | 'unsupported_passage_rule';
 
 export interface QuickEvidenceProspectiveCaseMember {
@@ -370,6 +378,7 @@ export async function getQuickEvidenceProspectiveScorecard(
            r.id::text AS revision_id,
            r.revision_number,
            r.generated_at::text,
+           (manifest.accepted_at AT TIME ZONE 'UTC')::date::text AS manifest_accepted_on,
            r.model_version,
            r.metadata,
            r.passage_probability AS serving_passage_probability,
@@ -386,10 +395,11 @@ export async function getQuickEvidenceProspectiveScorecard(
          WHERE candidate.forecast_id=f.id
            AND candidate.research_mode='quick'
            AND candidate.generated_at IS NOT NULL
-           AND candidate.generated_at::date < ve.occurred_on
+           AND (candidate.generated_at AT TIME ZONE 'UTC')::date < ve.occurred_on
          ORDER BY candidate.generated_at DESC, candidate.revision_number DESC, candidate.id DESC
          LIMIT 1
       ) r ON true
+      LEFT JOIN forecast_input_manifests manifest ON manifest.revision_id=r.id
      WHERE f.owner_user_id=$1
        AND f.target_type='bill'
        AND s.slug=$2
@@ -414,7 +424,8 @@ export async function getQuickEvidenceProspectiveScorecard(
                fmp.yes_probability AS serving_probability,
                mv.actual_choice,
                mv.choice_count AS actual_choice_count,
-               shadow.value AS shadow
+               shadow.value AS shadow,
+               (receipt.accepted_at AT TIME ZONE 'UTC')::date::text AS provenance_accepted_on
           FROM forecast_member_predictions fmp
           JOIN forecast_revisions r ON r.id=fmp.revision_id
           JOIN forecasts f ON f.id=r.forecast_id
@@ -432,9 +443,11 @@ export async function getQuickEvidenceProspectiveScorecard(
                AND item.value->>'experiment'=$2
              LIMIT 1
           ) shadow ON true
+          LEFT JOIN evidence_content_blobs receipt
+            ON receipt.sha256=shadow.value->>'provenanceSha256' AND receipt.media_type=$3
          WHERE fmp.revision_id=ANY($1::uuid[])
          ORDER BY fmp.revision_id, fmp.membership_id
-      `, [selectedIds, QUICK_EVIDENCE_PROSPECTIVE_EXPERIMENT]);
+      `, [selectedIds, QUICK_EVIDENCE_PROSPECTIVE_EXPERIMENT, QUICK_EVIDENCE_PROVENANCE_MEDIA_TYPE]);
 
   const byRevision = new Map<string, MemberRow[]>();
   for (const member of members.rows) {
@@ -489,6 +502,7 @@ export async function getQuickEvidenceProspectiveScorecard(
 
     const parsedMembers: QuickEvidenceProspectiveCaseMember[] = [];
     let invalidReason: QuickEvidenceScoreExclusionReason | undefined;
+    let provenanceSha256: string | undefined;
     for (const member of memberRows) {
       if (Number(member.actual_choice_count)>1) {
         invalidReason = 'duplicate_member_outcome';
@@ -510,6 +524,26 @@ export async function getQuickEvidenceProspectiveScorecard(
         invalidReason = 'base_probability_lineage_mismatch';
         break;
       }
+      // A backdated revision or shadow is not a prospective capture. The
+      // append-only manifest and receipt have independent database acceptance
+      // clocks; join only receipt metadata, not the potentially large blob.
+      if (typeof member.shadow.capturedAt !== 'string'
+        || !Number.isFinite(Date.parse(row.generated_at))
+        || Date.parse(member.shadow.capturedAt) !== Date.parse(row.generated_at)) {
+        invalidReason = 'shadow_cutoff_lineage_mismatch';
+        break;
+      }
+      const pointer = member.shadow.provenanceSha256;
+      if (typeof pointer !== 'string' || !/^[a-f0-9]{64}$/.test(pointer)
+        || !member.provenance_accepted_on || (provenanceSha256 && pointer !== provenanceSha256)) {
+        invalidReason = 'missing_or_conflicting_provenance_receipt';
+        break;
+      }
+      provenanceSha256 = pointer;
+      if (member.provenance_accepted_on >= row.occurred_on) {
+        invalidReason = 'late_provenance_receipt';
+        break;
+      }
       const features = member.shadow.features;
       const directionalEvidenceItems = features && typeof features === 'object'
         ? numeric((features as Record<string, unknown>).candidateEvidenceItems)
@@ -524,6 +558,8 @@ export async function getQuickEvidenceProspectiveScorecard(
         directionalEvidenceItems,
       });
     }
+    if (!invalidReason && !row.manifest_accepted_on) invalidReason = 'missing_input_manifest';
+    if (!invalidReason && row.manifest_accepted_on && row.manifest_accepted_on >= row.occurred_on) invalidReason = 'late_input_manifest';
     if (invalidReason) {
       exclusions.push({
         forecastId: row.forecast_id,
@@ -568,7 +604,7 @@ export async function getQuickEvidenceProspectiveScorecard(
       session: QUICK_EVIDENCE_PROSPECTIVE_SESSION,
       ownerUserId: PROSPECTIVE_EVIDENCE_OWNER_USER_ID,
       servingBaseline: QUICK_EVIDENCE_BASE_MODEL_VERSION,
-      revisionSelection: 'latest strictly pre-vote Quick revision per resolved system forecast; never fall back based on shadow presence or outcome',
+      revisionSelection: 'latest strictly pre-vote Quick revision per resolved system forecast; require strictly pre-vote immutable manifest and common provenance receipt acceptance; never fall back based on shadow presence, receipt or outcome',
       automaticPromotion: false,
       productionAction: 'none',
     },

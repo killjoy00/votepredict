@@ -136,6 +136,10 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
         enabled boolean NOT NULL,
         updated_at timestamptz NOT NULL DEFAULT now()
       );
+      CREATE TABLE forecast_input_manifests (
+        revision_id uuid PRIMARY KEY,
+        accepted_at timestamptz NOT NULL
+      );
       CREATE TABLE evidence_content_blobs (
         sha256 text PRIMARY KEY,body bytea NOT NULL,media_type text NOT NULL,
         accepted_at timestamptz NOT NULL DEFAULT clock_timestamp(),
@@ -236,6 +240,7 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
         ($1,$2,1,'quick','member-eb-v1.2-decay180','2027-02-01T12:00:00Z',
          '{"passageRule":{"kind":"fixed","requiredYes":1}}',0.75,1.0)
     `, [revisionId, forecastId]);
+    await client.query("INSERT INTO forecast_input_manifests(revision_id,accepted_at) VALUES($1,'2027-02-01T12:00:00Z')",[revisionId]);
     await client.query(`
       INSERT INTO forecast_member_predictions(revision_id,membership_id,yes_probability,context) VALUES
         ($1,$2,0.55,'[]'),($1,$3,0.45,'[]')
@@ -361,6 +366,10 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
     assert.equal(member1Shadow.features.directOppose, 1, 'substantively changed prior-session statement is preserved');
     assert.equal(member1Shadow.features.conflictingDirectionalEvidence, true);
 
+    // The minimal fixture has no production immutable-table triggers. Place
+    // its synthetic acceptance clock in the synthetic timeline. The full
+    // migrated fixture separately tests the real append-only clock.
+    await client.query("UPDATE evidence_content_blobs SET accepted_at='2027-02-01T12:01:00Z' WHERE sha256=$1",[receipt.sha256]);
     await client.query(`
       INSERT INTO vote_events(
         id,session_id,chamber_id,bill_id,is_passage,vote_kind,occurred_on,passed,yea_count,nay_count
@@ -392,6 +401,24 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
     assert.equal(sealed.minimums.resolvedForecasts.observed, 1);
     assert.equal(sealed.minimums.memberOutcomes.observed, 2);
     assert.equal(sealed.minimums.membersWithAppliedDirectionalEvidence.observed, 1);
+
+    // A recorded cutoff before the vote cannot rescue late actual acceptance.
+    await client.query("UPDATE evidence_content_blobs SET accepted_at='2027-02-05T00:00:00Z' WHERE sha256=$1",[receipt.sha256]);
+    const lateReceipt=await getQuickEvidenceProspectiveScorecard({query} as any);
+    assert.equal(lateReceipt.cohort.selectedStrictlyPreVoteCases,0);
+    assert.equal(lateReceipt.cohort.exclusions[0]?.reason,'late_provenance_receipt');
+    await client.query("UPDATE evidence_content_blobs SET accepted_at='2027-02-01T12:01:00Z',media_type='application/octet-stream' WHERE sha256=$1",[receipt.sha256]);
+    const wrongReceipt=await getQuickEvidenceProspectiveScorecard({query} as any);
+    assert.equal(wrongReceipt.cohort.exclusions[0]?.reason,'missing_or_conflicting_provenance_receipt');
+    await client.query("UPDATE evidence_content_blobs SET media_type='application/vnd.votepredict.quick-evidence-source-receipt+json' WHERE sha256=$1",[receipt.sha256]);
+    await client.query("UPDATE forecast_input_manifests SET accepted_at='2027-02-05T00:00:00Z' WHERE revision_id=$1",[revisionId]);
+    const lateManifest=await getQuickEvidenceProspectiveScorecard({query} as any);
+    assert.equal(lateManifest.cohort.selectedStrictlyPreVoteCases,0);
+    assert.equal(lateManifest.cohort.exclusions[0]?.reason,'late_input_manifest');
+    await client.query("DELETE FROM forecast_input_manifests WHERE revision_id=$1",[revisionId]);
+    const missingManifest=await getQuickEvidenceProspectiveScorecard({query} as any);
+    assert.equal(missingManifest.cohort.exclusions[0]?.reason,'missing_input_manifest');
+    await client.query("INSERT INTO forecast_input_manifests(revision_id,accepted_at) VALUES($1,'2027-02-01T12:00:00Z')",[revisionId]);
 
     const rehearsal = await getQuickEvidenceProspectiveScorecard(
       { query } as any,
