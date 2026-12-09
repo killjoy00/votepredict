@@ -75,3 +75,28 @@ test('all 48 legacy motion exceptions join exact retained detail receipts and pr
  assert.equal(verified,16);assert.equal(held,31);assert.equal(conflict,1);assert.equal(kind,2);
  assert.equal(receipt.summary.originalsRetained,58);assert.equal(receipt.summary.retainedChoices,364);
 });
+
+test('every strong Minnesota key has exact deduplicated detail and journal archive routes, with no admission',()=>{
+ const m=read('strong-original-source-handoff-20261209.json');safe(m);assert.equal(m.activationAllowed,false);assert.equal(m.rawBodiesRetained,0);assert.equal(m.newVotesInserted,0);
+ const expected=new Map<string,any>();
+ for(const p of packets)for(const r of p.rows)expected.set(r.key,{detail:p.sources[r.detailSource],journal:p.sources[r.journalSource]});
+ for(const [kind,sources] of [['detail',m.details],['journal',m.journals]] as const){
+  const seen=new Set<string>(),urls=new Set<string>();
+  for(const s of sources){safe(s);assert.ok(!urls.has(s.sourceUrl));urls.add(s.sourceUrl);assert.ok(s.bodyBytes<=m.limits.bodyBytesPerSource);
+   for(const k of s.choiceKeys){assert.ok(!seen.has(k));seen.add(k);const pin=expected.get(k)?.[kind];assert.ok(pin);assert.deepEqual([s.sourceUrl,s.bodySha256,s.bodyBytes],[pin.url,pin.sha256,pin.bytes]);}
+  }
+  assert.deepEqual([...seen].sort(),[...expected.keys()].sort());
+ }
+ for(const [groups,sources] of [[m.newJournalReviewGroups,m.journals],[m.newDetailReviewGroups,m.details]] as const){
+  const pending=new Map<string,any>(sources.filter((s:any)=>s.disposition==='NEW_OPERATOR_REVIEW_PIN').map((s:any)=>[s.sourceUrl,s]));
+  const seen=new Set<string>();
+  for(const g of groups){assert.equal(g.sourceCount,g.sourceUrls.length);assert.ok(g.sourceCount<=m.limits.sourcesPerBatch);let bytes=0,choices=0;
+   for(const u of g.sourceUrls){assert.ok(!seen.has(u));seen.add(u);const s=pending.get(u);assert.ok(s);bytes+=s.bodyBytes;choices+=s.choiceKeys.length;}
+   assert.equal(g.bodyBytes,bytes);assert.equal(g.referencedChoiceCount,choices);assert.ok(bytes<=m.limits.bodyBytesPerBatch);
+  }
+  assert.equal(seen.size,pending.size);
+ }
+ assert.equal(m.summary.strong,expected.size);assert.equal(m.summary.baselineStrong,360);assert.equal(m.summary.baselineReceiptStrong,220);
+ assert.equal(m.journals.filter((s:any)=>s.disposition==='REUSE_1746_REVIEW_QUEUE').length,81);
+ assert.equal(m.motionHolds.length,32);assert.ok(m.motionHolds.every((s:any)=>!expected.has(s.key)));
+});
