@@ -1,11 +1,11 @@
 # Temporary keyless PR diagnostic. Do not merge this workflow into main.
-name: 1697 Minnesota house-3 three-source public diagnostic
+name: 1697 Minnesota house-3 held journal alias diagnostic
 on:
   pull_request:
     types: [synchronize]
     paths:
       - '.github/workflows/1697-mn-house3-public-diagnostic.yml'
-      - 'scripts/probe-2027-minnesota-house3-failures.ts'
+      - 'scripts/probe-2027-minnesota-house3-alias-journal.mjs'
 permissions:
   contents: read
 jobs:
@@ -25,5 +25,5 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci --no-fund --no-audit
       - run: node --test tests/2027-preseason-house-panel-diagnostic.test.mjs
-      - name: Diagnose only frozen three official public vote-detail URLs
-        run: node --import tsx scripts/probe-2027-minnesota-house3-failures.ts
+      - name: Compare four frozen held journal aliases
+        run: node scripts/probe-2027-minnesota-house3-alias-journal.mjs
