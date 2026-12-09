@@ -1,0 +1,28 @@
+name: Olson actual handoff compatibility review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: olson-actual-handoff-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'olson-source-verification-1697-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: d139d7d6076abfd3daa1835376d7e710b26fe8a6
+          path: integration-review
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --no-fund --no-audit --ignore-scripts
+      - run: node --import tsx scripts/review-2027-olson-actual-handoff.mjs integration-review
