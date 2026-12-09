@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-09",
+  "sourceHead": "6fba24f88ec69a0413ae9b7521c6d266811f6c64",
+  "workflowRunId": "48337903544",
+  "workflowJobId": "148423930122",
+  "scope": "Three previously unresolved motion corrections; exact frozen detail and journal bytes, canonical full roster, prior explicit procedural question and unique roll.",
+  "summary": {
+    "targets": 3,
+    "matched": 3,
+    "sourceBodies": 6,
+    "bodyBytes": 4079117,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+  },
+  "rows": [
+    {
+      "key": "15496:257:SF1098:2021-04-20:5781:2",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1098",
+      "detailBodySha256": "01b97d257dd51ed653d72c63ef2210211990e88bde0853586557961c5ce7e3fc",
+      "detailBodyBytes": 117061,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0420043.htm",
+      "journalBodySha256": "01dcc686d96b757c4ff0b9a9ac1a36e5ac5cf7dade24dba548fa11fd76b2c865",
+      "journalBodyBytes": 1743300,
+      "detailDate": "2021-04-20",
+      "detailPage": "5781",
+      "bill": "SF1098",
+      "choice": "yea",
+      "yeas": 65,
+      "nays": 67,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "status": "EXACT_FULL_ROSTER_AND_PINNED_PROCEDURAL_QUESTION",
+      "panel": {
+        "ordinal": 2,
+        "description": "Point of Order Is it the judgment of the House that the Davids point of order is well taken?",
+        "amendment": "",
+        "canonicalRosterSha256": "741eb64240f30bf0577d6b863edf99720a731c749957dfae31bd1f60d9408739",
+        "namedListSha256": "6019aa7027fc4c3912bdff3423dfded4e1c3d43a099844cb15c2ed5092d7b5bf"
+      },
+      "match": {
+        "rollId": "targeted-block:2820",
+        "kind": "point",
+        "question": "The vote was taken on the question \"Is it the judgment of the House that the Davids point of order is well taken?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the Davids point of order was not well taken and the Berg amendment was in order.",
+        "firstPrintedPage": 5781,
+        "lastPrintedPage": 5782,
+        "namedListSha256": "8c951017848b960413902467eb7a1f86d06e0cc50048d4ce0a119954d2fbb526",
+        "journalContextSha256": "66027733c272a72d24e75f9405d36a00653ed4bb6b62aacab096acd6e37f51c9",
+        "canonicalRosterSha256": "741eb64240f30bf0577d6b863edf99720a731c749957dfae31bd1f60d9408739",
+        "context": [
+          {
+            "page": 5781,
+            "text": "Davids raised a point of order pursuant to rule 3.21 that the Berg amendment was not in order."
+          },
+          {
+            "page": 5781,
+            "text": "The Speaker submitted the following question to the House: \"Is it the judgment of the House that the Davids point of order is well taken?\""
+          }
+        ]
+      },
+      "competitorKeys": []
+    },
+    {
+      "key": "15496:257:SF2677:2022-03-14:8192:2",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+      "detailBodySha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+      "detailBodyBytes": 123069,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
+      "journalBodySha256": "2b8f2a01aaa3378bc09293b14ffc5940234103f60a5e94357ee3cea8f590ee65",
+      "journalBodyBytes": 1172412,
+      "detailDate": "2022-03-14",
+      "detailPage": "8192",
+      "bill": "SF2677",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 69,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "status": "EXACT_FULL_ROSTER_AND_PINNED_PROCEDURAL_QUESTION",
+      "panel": {
+        "ordinal": 2,
+        "description": "Motion to Recess to Call of the Chair Garofalo motion",
+        "amendment": "",
+        "canonicalRosterSha256": "2b949e5a7de802bfc2d42adead8423b888b91f873a059be6181b6d3edc410c41",
+        "namedListSha256": "93ed39b31281c7975217ed126e5164cf7f965c4043437b9afd9228f88a417549"
+      },
+      "match": {
+        "rollId": "targeted-block:2355",
+        "kind": "recess",
+        "question": "The question was taken on the Garofalo motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "firstPrintedPage": 8192,
+        "lastPrintedPage": 8193,
+        "namedListSha256": "53791437d10e637e84ada6fe82b4553f8a1750498684656d9020bd862cc14f0a",
+        "journalContextSha256": "b7d40aab11d0006c0cbdb72df2837d8252611e41e250a79a064b245a57a69f7e",
+        "canonicalRosterSha256": "2b949e5a7de802bfc2d42adead8423b888b91f873a059be6181b6d3edc410c41",
+        "context": [
+          {
+            "page": 8192,
+            "text": "Garofalo moved that the House recess subject to the call of the Chair."
+          },
+          {
+            "page": 8192,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ]
+      },
+      "competitorKeys": []
+    },
+    {
+      "key": "15496:257:SF4410:2022-05-03:12673:9",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4410",
+      "detailBodySha256": "3f8a5bace72c8b8aa88b69cf4e3aefc8e8c696c0d91d73e321a849c18ca6dc66",
+      "detailBodyBytes": 146910,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+      "journalBodySha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+      "journalBodyBytes": 776365,
+      "detailDate": "2022-05-03",
+      "detailPage": "12673",
+      "bill": "SF4410",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "status": "EXACT_FULL_ROSTER_AND_PINNED_PROCEDURAL_QUESTION",
+      "panel": {
+        "ordinal": 9,
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": "",
+        "canonicalRosterSha256": "9081d8fe6ff40a2f8393a0fd6dea99a7e19986ad46312aefc897dd867054508d",
+        "namedListSha256": "aa3c762d48014571796f576e6ca564b687e28c137d4cb8d525e723c017f6abef"
+      },
+      "match": {
+        "rollId": "targeted-block:1594",
+        "kind": "appeal",
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+        "firstPrintedPage": 12673,
+        "lastPrintedPage": 12674,
+        "namedListSha256": "edf8b6caee9de9463c4b10dfb8323a6227401fc2d62e056d0273e3ea4a8e630f",
+        "journalContextSha256": "246a339bc8a52a0c37af02cbdd75f1d1905d99e6ad0666c565316f15b581a6b4",
+        "canonicalRosterSha256": "9081d8fe6ff40a2f8393a0fd6dea99a7e19986ad46312aefc897dd867054508d",
+        "context": [
+          {
+            "page": 12673,
+            "text": "Daudt appealed the decision of Speaker pro tempore Wolgamott."
+          },
+          {
+            "page": 12673,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ]
+      },
+      "competitorKeys": []
+    }
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

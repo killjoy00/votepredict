@@ -15,14 +15,14 @@
     "priorReceiptChoices": 181,
     "missingPriorReceiptSources": 135,
     "missingPriorReceiptChoices": 352,
-    "strong": 360,
-    "strongPendingOriginalReceipt": 220,
+    "strong": 363,
+    "strongPendingOriginalReceipt": 223,
     "strongPendingOriginalSources": 118,
     "tiers": {
       "DUAL_PARSER": 254,
-      "FULL_ROSTER_AND_QUESTION": 106,
+      "FULL_ROSTER_AND_QUESTION": 109,
       "HOLD": 140,
-      "TARGETED_OR_MANUAL": 31,
+      "TARGETED_OR_MANUAL": 28,
       "SINGLE_PARSER": 1,
       "OFFICIAL_CONFLICT": 1
     }
@@ -45,12 +45,12 @@
       "tiers": {
         "HOLD": 121,
         "DUAL_PARSER": 218,
-        "FULL_ROSTER_AND_QUESTION": 87,
-        "TARGETED_OR_MANUAL": 31,
+        "FULL_ROSTER_AND_QUESTION": 90,
+        "TARGETED_OR_MANUAL": 28,
         "SINGLE_PARSER": 1,
         "OFFICIAL_CONFLICT": 1
       },
-      "pendingStrong": 220,
+      "pendingStrong": 223,
       "retainedStrong": 85
     },
     "15524": {
@@ -889,11 +889,17 @@
         },
         {
           "key": "15496:257:SF4410:2022-05-03:12673:9",
-          "tier": "TARGETED_OR_MANUAL",
+          "tier": "FULL_ROSTER_AND_QUESTION",
           "choice": "nay",
           "yeas": 70,
           "nays": 63,
-          "journal": null
+          "journal": {
+            "url": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+            "sha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+            "bytes": 776365,
+            "firstPrintedPage": 12673,
+            "lastPrintedPage": 12674
+          }
         },
         {
           "key": "15496:257:SF4410:2022-05-03:12677:4",
@@ -933,8 +939,8 @@
         }
       ],
       "priorReceiptCheckpointRefreshed": false,
-      "strongChoices": 9,
-      "unresolvedChoices": 2,
+      "strongChoices": 10,
+      "unresolvedChoices": 1,
       "action": "PRIORITIZE_APPROVED_ORIGINAL_RETENTION_AND_JOURNAL_PARITY"
     },
     {
@@ -1192,11 +1198,17 @@
         },
         {
           "key": "15496:257:SF1098:2021-04-20:5781:2",
-          "tier": "TARGETED_OR_MANUAL",
+          "tier": "FULL_ROSTER_AND_QUESTION",
           "choice": "yea",
           "yeas": 65,
           "nays": 67,
-          "journal": null
+          "journal": {
+            "url": "https://www.house.mn.gov/cco/journals/2021-22/J0420043.htm",
+            "sha256": "01dcc686d96b757c4ff0b9a9ac1a36e5ac5cf7dade24dba548fa11fd76b2c865",
+            "bytes": 1743300,
+            "firstPrintedPage": 5781,
+            "lastPrintedPage": 5782
+          }
         },
         {
           "key": "15496:257:SF1098:2021-04-20:5783:3",
@@ -1256,8 +1268,8 @@
         }
       ],
       "priorReceiptCheckpointRefreshed": false,
-      "strongChoices": 5,
-      "unresolvedChoices": 1,
+      "strongChoices": 6,
+      "unresolvedChoices": 0,
       "action": "PRIORITIZE_APPROVED_ORIGINAL_RETENTION_AND_JOURNAL_PARITY"
     },
     {
@@ -1427,11 +1439,17 @@
         },
         {
           "key": "15496:257:SF2677:2022-03-14:8192:2",
-          "tier": "TARGETED_OR_MANUAL",
+          "tier": "FULL_ROSTER_AND_QUESTION",
           "choice": "yea",
           "yeas": 64,
           "nays": 69,
-          "journal": null
+          "journal": {
+            "url": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
+            "sha256": "2b8f2a01aaa3378bc09293b14ffc5940234103f60a5e94357ee3cea8f590ee65",
+            "bytes": 1172412,
+            "firstPrintedPage": 8192,
+            "lastPrintedPage": 8193
+          }
         },
         {
           "key": "15496:257:SF2677:2022-03-14:8193:3",
@@ -1493,8 +1511,8 @@
         }
       ],
       "priorReceiptCheckpointRefreshed": false,
-      "strongChoices": 4,
-      "unresolvedChoices": 3,
+      "strongChoices": 5,
+      "unresolvedChoices": 2,
       "action": "PRIORITIZE_APPROVED_ORIGINAL_RETENTION_AND_JOURNAL_PARITY"
     },
     {
@@ -21510,9 +21528,21 @@
       "nays": 67,
       "detailDate": "2021-04-20",
       "detailPage": "5781",
-      "tier": "TARGETED_OR_MANUAL",
-      "stagedJournal": null,
-      "stagedDetail": null,
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "stagedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0420043.htm",
+        "sha256": "01dcc686d96b757c4ff0b9a9ac1a36e5ac5cf7dade24dba548fa11fd76b2c865",
+        "bytes": 1743300,
+        "firstPrintedPage": 5781,
+        "lastPrintedPage": 5782,
+        "question": "The vote was taken on the question \"Is it the judgment of the House that the Davids point of order is well taken?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the Davids point of order was not well taken and the Berg amendment was in order."
+      },
+      "stagedDetail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1098",
+        "sha256": "01b97d257dd51ed653d72c63ef2210211990e88bde0853586557961c5ce7e3fc",
+        "bytes": 117061
+      },
       "originalRetentionCheckpoint": "NO_PRIOR_RECEIPT",
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -22137,9 +22167,21 @@
       "nays": 69,
       "detailDate": "2022-03-14",
       "detailPage": "8192",
-      "tier": "TARGETED_OR_MANUAL",
-      "stagedJournal": null,
-      "stagedDetail": null,
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "stagedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
+        "sha256": "2b8f2a01aaa3378bc09293b14ffc5940234103f60a5e94357ee3cea8f590ee65",
+        "bytes": 1172412,
+        "firstPrintedPage": 8192,
+        "lastPrintedPage": 8193,
+        "question": "The question was taken on the Garofalo motion and the roll was called.",
+        "outcome": "The motion did not prevail."
+      },
+      "stagedDetail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+        "sha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+        "bytes": 123069
+      },
       "originalRetentionCheckpoint": "NO_PRIOR_RECEIPT",
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -23471,9 +23513,21 @@
       "nays": 63,
       "detailDate": "2022-05-03",
       "detailPage": "12673",
-      "tier": "TARGETED_OR_MANUAL",
-      "stagedJournal": null,
-      "stagedDetail": null,
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "stagedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+        "sha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+        "bytes": 776365,
+        "firstPrintedPage": 12673,
+        "lastPrintedPage": 12674,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand."
+      },
+      "stagedDetail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4410",
+        "sha256": "3f8a5bace72c8b8aa88b69cf4e3aefc8e8c696c0d91d73e321a849c18ca6dc66",
+        "bytes": 146910
+      },
       "originalRetentionCheckpoint": "NO_PRIOR_RECEIPT",
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -23635,6 +23689,11 @@
   "eventSpecificPageBoundaryReplay": {
     "path": "docs/evaluation/source-proof/2027-minnesota-page-boundary-replay-20261208.json",
     "newStrong": 4,
+    "priorReceiptCheckpointUnchanged": true
+  },
+  "motionParityReplay": {
+    "path": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json",
+    "newStrong": 3,
     "priorReceiptCheckpointUnchanged": true
   }
 }

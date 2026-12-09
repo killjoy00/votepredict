@@ -8,9 +8,9 @@
     "totals": {
       "DUAL_PARSER": 1392,
       "HOLD": 939,
-      "FULL_ROSTER_AND_QUESTION": 644,
+      "FULL_ROSTER_AND_QUESTION": 647,
       "SINGLE_PARSER": 28,
-      "TARGETED_OR_MANUAL": 38,
+      "TARGETED_OR_MANUAL": 35,
       "OFFICIAL_CONFLICT": 1
     },
     "perMember": {
@@ -27,10 +27,10 @@
         "total": 1379,
         "tiers": {
           "DUAL_PARSER": 635,
-          "FULL_ROSTER_AND_QUESTION": 307,
+          "FULL_ROSTER_AND_QUESTION": 310,
           "HOLD": 384,
           "SINGLE_PARSER": 15,
-          "TARGETED_OR_MANUAL": 37,
+          "TARGETED_OR_MANUAL": 34,
           "OFFICIAL_CONFLICT": 1
         }
       },
@@ -145,6 +145,16 @@
         "15496:257:HF2725:2022-05-22:13343:2",
         "15496:257:SF3008:2022-05-11:13082:1"
       ]
+    },
+    "motionParityReplay": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json",
+      "runId": "48337903544",
+      "newStrong": 3,
+      "consolidatedKeys": [
+        "15496:257:SF1098:2021-04-20:5781:2",
+        "15496:257:SF2677:2022-03-14:8192:2",
+        "15496:257:SF4410:2022-05-03:12673:9"
+      ]
     }
   },
   "sourceFiles": [
@@ -177,7 +187,8 @@
     "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json",
     "docs/evaluation/source-proof/2027-minnesota-recovered-roster-procedural-review-20261207.json",
     "docs/evaluation/source-proof/2027-minnesota-baseline-exception-semantic-supplement-20261207.json",
-    "docs/evaluation/source-proof/2027-minnesota-page-boundary-replay-20261208.json"
+    "docs/evaluation/source-proof/2027-minnesota-page-boundary-replay-20261208.json",
+    "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json"
   ],
   "tierRules": "Official material conflict overrides other matches; unique exact full-roster+motion match, then dual parser, then single parser, then targeted/manual evidence, then hold. All references remain available even when lower ranked. A higher evidence tier is not serving approval. Four final manual PDF routes and 16 HF5 alias canonical keys are counted once. Source holds remain in evidence even if a manual review supplies semantic context. Recovered-pin replay supersedes the previous DETAIL_PIN_MISSING disposition for nine exact keys: four unique full-roster-and-question matches, three unresolved ambiguities and two colliding matches; older hold evidence remains available but does not determine current disposition. Nested versus plain amendments and exact initial punctuation reviews supersede three additional holds, leaving six unresolved targeted keys; all 14 previous exact roster matches replayed without drift. Latest targeted dispositions, not historical hold tags, determine current hold counts. Broad frozen roster replay (run 47879844473) adds 101 unique exact full-roster/question corroborations (28 prior holds, 73 single-parser); successful rows may retain a historical reason field from the input. Current status, exact match and complete source pins determine promotion. Unsuccessful replays remain unpromoted; earlier single-parser evidence is explicitly non-serving, with latest replay disposition attached. No conflict overwritten. Offline frozen procedural motion review: 55 previous weak rows have unique full roster, exact named vote, bill, tally, page, explicit motion and source pins, agreeing with the independent prior journal question/outcome/context/roll. Retain source spelling conflicts and nonunique candidates as holds in review; no relaxed matching or serving admission. Exact recovered-journal roster replay (47970034848) adds 440 previously single-parser keys, preserving prior question, outcome, roll/context/named-list hashes, exact detail and journal pins, full roster and uniqueness. The 32 unresolved motion semantics remain single-parser; no claim of visual PDF review or original admission. Recovered-journal procedural context review promotes 23 of 32 exact-roster candidates using explicit motion labels and previously matched question/outcome/hash, keeping nine ambiguous or insufficiently explicit cases unpromoted. No approximate name substitution or production admission. Baseline exception semantic supplement: HF2307 same-roster competitor excluded by explicit different bill, mover and page; frozen exact prior question/outcome/context and full-roster pins preserved; one supplemental key consolidated, not additive to updated ledger. Event-specific page-boundary replay 48076929711 promotes exactly four frozen keys after exact six-source fingerprints, unique complete roster, explicit bill anchor/context/roll/question/outcome and competitor rejection; preserve detail-page identity and actual printed journal page separately. No global adjacent-page rule.",
   "servingEligible": false,
@@ -27784,7 +27795,7 @@
     },
     {
       "key": "15496:257:SF1098:2021-04-20:5781:2",
-      "tier": "TARGETED_OR_MANUAL",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 4,
@@ -27794,6 +27805,10 @@
         {
           "file": 7,
           "status": "exact_page_tally_named_choice_question_outcome_crossmatch"
+        },
+        {
+          "file": 30,
+          "status": "EXACT_FULL_ROSTER_AND_PINNED_PROCEDURAL_QUESTION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0420043.htm"
@@ -28178,7 +28193,7 @@
     },
     {
       "key": "15496:257:SF2677:2022-03-14:8192:2",
-      "tier": "TARGETED_OR_MANUAL",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 3,
@@ -28188,6 +28203,10 @@
         {
           "file": 7,
           "status": "exact_page_tally_named_choice_question_outcome_crossmatch"
+        },
+        {
+          "file": 30,
+          "status": "EXACT_FULL_ROSTER_AND_PINNED_PROCEDURAL_QUESTION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm"
@@ -28845,7 +28864,7 @@
     },
     {
       "key": "15496:257:SF4410:2022-05-03:12673:9",
-      "tier": "TARGETED_OR_MANUAL",
+      "tier": "FULL_ROSTER_AND_QUESTION",
       "evidence": [
         {
           "file": 4,
@@ -28855,6 +28874,10 @@
         {
           "file": 7,
           "status": "exact_page_tally_named_choice_question_outcome_crossmatch"
+        },
+        {
+          "file": 30,
+          "status": "EXACT_FULL_ROSTER_AND_PINNED_PROCEDURAL_QUESTION"
         }
       ],
       "route": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm"
@@ -39436,5 +39459,5 @@
       "route": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm"
     }
   ],
-  "priorLedgerCommit": "31e6fc0aadf8bf6ba8b1b2fb375cd6bd868992b3"
+  "priorLedgerCommit": "6fba24f88ec69a0413ae9b7521c6d266811f6c64"
 }

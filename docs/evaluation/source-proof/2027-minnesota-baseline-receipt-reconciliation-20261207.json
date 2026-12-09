@@ -7,15 +7,15 @@
   "summary": {
     "baseline": 533,
     "retainedChoices": 364,
-    "strong": 360,
-    "retainedAndStrong": 220,
+    "strong": 363,
+    "retainedAndStrong": 223,
     "originalsRetained": 58,
     "originalsPending": 121,
     "choicesPendingOriginal": 169,
     "strongPendingOriginal": 140,
-    "retainedPendingStrong": 144,
+    "retainedPendingStrong": 141,
     "pendingStrongSources": 110,
-    "remainingStrongAcceptance": 173
+    "remainingStrongAcceptance": 170
   },
   "perMember": {
     "15393": {
@@ -27,8 +27,8 @@
     "15496": {
       "baseline": 459,
       "retainedChoices": 290,
-      "strong": 305,
-      "retainedAndStrong": 165
+      "strong": 308,
+      "retainedAndStrong": 168
     },
     "15524": {
       "baseline": 54,
@@ -200,6 +200,7 @@
         "15496:257:SF4410:2022-05-03:12671:6",
         "15496:257:SF4410:2022-05-03:12672:7",
         "15496:257:SF4410:2022-05-03:12673:8",
+        "15496:257:SF4410:2022-05-03:12673:9",
         "15496:257:SF4410:2022-05-03:12679:10",
         "15496:257:SF4410:2022-05-03:12681:11"
       ],
@@ -288,6 +289,7 @@
       ],
       "strongKeys": [
         "15496:257:SF1098:2021-04-20:5779:1",
+        "15496:257:SF1098:2021-04-20:5781:2",
         "15496:257:SF1098:2021-04-20:5783:3",
         "15496:257:SF1098:2021-04-20:5784:4",
         "15496:257:SF1098:2021-04-20:5785:5",
@@ -363,6 +365,7 @@
       ],
       "strongKeys": [
         "15496:257:SF2677:2022-03-10:8093:1",
+        "15496:257:SF2677:2022-03-14:8192:2",
         "15496:257:SF2677:2022-03-31:8732:4",
         "15496:257:SF2677:2022-04-25:11182:5",
         "15496:257:SF2677:2022-04-25:11183:6"
@@ -3470,5 +3473,5 @@
   "servingEligible": false,
   "canonicalWriteAllowed": false,
   "modelWeight": 0,
-  "semanticSourceHead": "31e6fc0aadf8bf6ba8b1b2fb375cd6bd868992b3"
+  "semanticSourceHead": "6fba24f88ec69a0413ae9b7521c6d266811f6c64"
 }

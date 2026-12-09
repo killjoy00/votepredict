@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2027-mn-tranche2-motion-exception-reconciliation-v1",
   "ownerIssue": 1697,
-  "sourceHead": "f61a8817b0b7e4e9c03653ef39a972ff7dfaf3b1",
+  "sourceHead": "6fba24f88ec69a0413ae9b7521c6d266811f6c64",
   "observedOn": "2026-12-08",
   "scope": "Read-only join of 48 legacy motion discrepancies to exact retained detail-source receipts and independently staged journal evidence. No alteration of historical source records or admission.",
   "inputs": {
@@ -24,6 +24,10 @@
     "exceptions": {
       "path": "docs/evaluation/source-proof/2027-minnesota-baseline-exception-recovery-20261207.json",
       "blobSha": "25f4c4ca9025c3eaeabac24793b7c3857d508eed"
+    },
+    "motionReplay": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json",
+      "blobSha": "1b45269e4ba2cd045b21c559849f10dd56231212"
     }
   },
   "summary": {
@@ -32,19 +36,20 @@
     "bothVoteKindCasesStrongProcedural": 2,
     "uniqueChoices": 48,
     "counts": {
-      "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL": 16,
-      "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING": 31,
+      "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL": 19,
+      "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING": 28,
       "MATERIAL_OFFICIAL_CONFLICT_HOLD": 1
     },
     "alreadyStrong": 16,
-    "newStrong": 0,
-    "stillHeld": 32
+    "newStrong": 3,
+    "stillHeld": 29
   },
   "qualification": [
     "All 48 exact detail panels have confirmed cross-panel spill in the legacy extractor. A corrected publisher label alone is not strong journal proof.",
     "16 pre-existing strong records have exact pinned journal question/outcome plus source joins, including both vote-kind discrepancies. All 16 questions are procedural speaker-ruling appeals, not substantive proposal support. This is evidence preparation, not production motion replacement.",
-    "31 records require bounded pinned journal proof; SF4062 official source tally conflict remains held. No automatic correction, deduplication of distinct events, or motion inference from tallies.",
-    "Receipts reflect the pinned 58-source checkpoint; no new archive execution. Journal original retention and production admission remain separate."
+    "28 records require bounded pinned journal proof on five routes outside the current source-size cap; SF4062 official source tally conflict remains held. No automatic correction or motion inference from tallies.",
+    "Receipts reflect the pinned 58-source checkpoint; no new archive execution. Journal original retention and production admission remain separate.",
+    "Three additional exact pinned full-roster procedural matches from December 9 are consolidated; all remain non-serving."
   ],
   "rows": [
     {
@@ -1706,14 +1711,22 @@
         "legacySpill": true,
         "disposition": "confirmed_cross_panel_spill"
       },
-      "tier": "TARGETED_OR_MANUAL",
-      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
-      "verifiedJournal": null,
-      "exception": {
-        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
-        "reason": "exact_page_tally_named_choice_question_outcome_crossmatch"
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+        "sha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+        "bytes": 776365,
+        "firstPrintedPage": 12673,
+        "lastPrintedPage": 12674,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+        "namedListSha256": "edf8b6caee9de9463c4b10dfb8323a6227401fc2d62e056d0273e3ea4a8e630f",
+        "journalContextSha256": "246a339bc8a52a0c37af02cbdd75f1d1905d99e6ad0666c565316f15b581a6b4",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json"
       },
-      "historicalClassification": null,
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
       "originalsVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -1958,14 +1971,22 @@
         "legacySpill": true,
         "disposition": "confirmed_cross_panel_spill"
       },
-      "tier": "TARGETED_OR_MANUAL",
-      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
-      "verifiedJournal": null,
-      "exception": {
-        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
-        "reason": "exact_page_tally_named_choice_question_outcome_crossmatch"
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
+        "sha256": "2b8f2a01aaa3378bc09293b14ffc5940234103f60a5e94357ee3cea8f590ee65",
+        "bytes": 1172412,
+        "firstPrintedPage": 8192,
+        "lastPrintedPage": 8193,
+        "question": "The question was taken on the Garofalo motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "namedListSha256": "53791437d10e637e84ada6fe82b4553f8a1750498684656d9020bd862cc14f0a",
+        "journalContextSha256": "b7d40aab11d0006c0cbdb72df2837d8252611e41e250a79a064b245a57a69f7e",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json"
       },
-      "historicalClassification": null,
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_RECESS",
       "originalsVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2000,14 +2021,22 @@
         "legacySpill": true,
         "disposition": "confirmed_cross_panel_spill"
       },
-      "tier": "TARGETED_OR_MANUAL",
-      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
-      "verifiedJournal": null,
-      "exception": {
-        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0420043.htm",
-        "reason": "exact_page_tally_named_choice_question_outcome_crossmatch"
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0420043.htm",
+        "sha256": "01dcc686d96b757c4ff0b9a9ac1a36e5ac5cf7dade24dba548fa11fd76b2c865",
+        "bytes": 1743300,
+        "firstPrintedPage": 5781,
+        "lastPrintedPage": 5782,
+        "question": "The vote was taken on the question \"Is it the judgment of the House that the Davids point of order is well taken?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the Davids point of order was not well taken and the Berg amendment was in order.",
+        "namedListSha256": "8c951017848b960413902467eb7a1f86d06e0cc50048d4ce0a119954d2fbb526",
+        "journalContextSha256": "66027733c272a72d24e75f9405d36a00653ed4bb6b62aacab096acd6e37f51c9",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json"
       },
-      "historicalClassification": null,
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_POINT_OF_ORDER",
       "originalsVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,

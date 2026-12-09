@@ -2,7 +2,7 @@
   "schemaVersion": "2027-mn-strong-original-source-handoff-v1",
   "ownerIssue": 1697,
   "preparedOn": "2026-12-09",
-  "sourceHead": "dbc9160fe2871eeea3ca089e6d05c17baf1526f6",
+  "sourceHead": "6fba24f88ec69a0413ae9b7521c6d266811f6c64",
   "existingOperatorHead": "a83fef477f1cf29e11be701d972ddbd75706c3a8",
   "inputs": [
     "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15393-20261207.json",
@@ -13,13 +13,14 @@
     "docs/evaluation/source-proof/2027-minnesota-baseline-receipt-reconciliation-20261207.json",
     "docs/evaluation/source-proof/2027-state-original-acquisition-plan-20261205.json",
     "docs/evaluation/source-proof/2027-minnesota-tranche2-motion-exception-reconciliation-20261208.json",
-    "docs/evaluation/source-proof/2027-preseason-supplemental-original-review-20261208.json"
+    "docs/evaluation/source-proof/2027-preseason-supplemental-original-review-20261208.json",
+    "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json"
   ],
   "scope": "Exact two-original source mapping of every strong staged Minnesota choice. Source preparation only; existing receipts are dated evidence, no new protected readback or acquisition. All new groups are review-only, never selectors. Original receipt does not establish semantic or canonical admission. A reused body is not a verified named-choice receipt for additional keys.",
   "summary": {
     "knownCandidates": 3042,
-    "strong": 2036,
-    "baselineStrong": 360,
+    "strong": 2039,
+    "baselineStrong": 363,
     "journalPins": 228,
     "journalBytes": 203474069,
     "journalDispositions": {
@@ -29,7 +30,7 @@
       },
       "REUSE_1746_REVIEW_QUEUE": {
         "sources": 81,
-        "choices": 701
+        "choices": 704
       }
     },
     "detailPins": 806,
@@ -41,19 +42,19 @@
       },
       "REUSE_VERIFIED_DETAIL_BODY": {
         "sources": 47,
-        "choices": 220
+        "choices": 223
       },
       "NEW_OPERATOR_REVIEW_PIN": {
         "sources": 110,
         "choices": 145
       }
     },
-    "baselineReceiptStrong": 220,
-    "weak": 66,
+    "baselineReceiptStrong": 223,
+    "weak": 63,
     "holds": 939,
     "officialConflicts": 1,
-    "motionStrong": 16,
-    "motionHolds": 31,
+    "motionStrong": 19,
+    "motionHolds": 28,
     "motionOfficialConflict": 1
   },
   "limits": {
@@ -4988,13 +4989,15 @@
         "15496:257:HF2353:2022-03-14:8186:1",
         "15496:257:HF2819:2022-03-14:8184:1",
         "15496:257:HF2945:2022-03-14:8185:1",
-        "15496:257:HF3249:2022-03-14:8185:1"
+        "15496:257:HF3249:2022-03-14:8185:1",
+        "15496:257:SF2677:2022-03-14:8192:2"
       ],
       "baselineChoiceKeys": [
         "15496:257:HF2353:2022-03-14:8186:1",
         "15496:257:HF2819:2022-03-14:8184:1",
         "15496:257:HF2945:2022-03-14:8185:1",
-        "15496:257:HF3249:2022-03-14:8185:1"
+        "15496:257:HF3249:2022-03-14:8185:1",
+        "15496:257:SF2677:2022-03-14:8192:2"
       ],
       "kind": "mn_corroborating_journal",
       "disposition": "REUSE_1746_REVIEW_QUEUE",
@@ -5394,6 +5397,7 @@
       "bodyBytes": 1743300,
       "choiceKeys": [
         "15496:257:SF1098:2021-04-20:5779:1",
+        "15496:257:SF1098:2021-04-20:5781:2",
         "15496:257:SF1098:2021-04-20:5783:3",
         "15496:257:SF1098:2021-04-20:5784:4",
         "15496:257:SF1098:2021-04-20:5785:5",
@@ -5401,6 +5405,7 @@
       ],
       "baselineChoiceKeys": [
         "15496:257:SF1098:2021-04-20:5779:1",
+        "15496:257:SF1098:2021-04-20:5781:2",
         "15496:257:SF1098:2021-04-20:5783:3",
         "15496:257:SF1098:2021-04-20:5784:4",
         "15496:257:SF1098:2021-04-20:5785:5",
@@ -5670,6 +5675,7 @@
         "15496:257:SF4410:2022-05-03:12671:6",
         "15496:257:SF4410:2022-05-03:12672:7",
         "15496:257:SF4410:2022-05-03:12673:8",
+        "15496:257:SF4410:2022-05-03:12673:9",
         "15496:257:SF4410:2022-05-03:12679:10",
         "15496:257:SF4410:2022-05-03:12681:11"
       ],
@@ -5681,6 +5687,7 @@
         "15496:257:SF4410:2022-05-03:12671:6",
         "15496:257:SF4410:2022-05-03:12672:7",
         "15496:257:SF4410:2022-05-03:12673:8",
+        "15496:257:SF4410:2022-05-03:12673:9",
         "15496:257:SF4410:2022-05-03:12679:10",
         "15496:257:SF4410:2022-05-03:12681:11"
       ],
@@ -21202,6 +21209,7 @@
       "bodyBytes": 117061,
       "choiceKeys": [
         "15496:257:SF1098:2021-04-20:5779:1",
+        "15496:257:SF1098:2021-04-20:5781:2",
         "15496:257:SF1098:2021-04-20:5783:3",
         "15496:257:SF1098:2021-04-20:5784:4",
         "15496:257:SF1098:2021-04-20:5785:5",
@@ -21209,6 +21217,7 @@
       ],
       "baselineChoiceKeys": [
         "15496:257:SF1098:2021-04-20:5779:1",
+        "15496:257:SF1098:2021-04-20:5781:2",
         "15496:257:SF1098:2021-04-20:5783:3",
         "15496:257:SF1098:2021-04-20:5784:4",
         "15496:257:SF1098:2021-04-20:5785:5",
@@ -21217,6 +21226,7 @@
       "kind": "mn_detail",
       "baselineVerifiedReceiptChoiceKeys": [
         "15496:257:SF1098:2021-04-20:5779:1",
+        "15496:257:SF1098:2021-04-20:5781:2",
         "15496:257:SF1098:2021-04-20:5783:3",
         "15496:257:SF1098:2021-04-20:5784:4",
         "15496:257:SF1098:2021-04-20:5785:5",
@@ -21414,12 +21424,14 @@
       "bodyBytes": 123069,
       "choiceKeys": [
         "15496:257:SF2677:2022-03-10:8093:1",
+        "15496:257:SF2677:2022-03-14:8192:2",
         "15496:257:SF2677:2022-03-31:8732:4",
         "15496:257:SF2677:2022-04-25:11182:5",
         "15496:257:SF2677:2022-04-25:11183:6"
       ],
       "baselineChoiceKeys": [
         "15496:257:SF2677:2022-03-10:8093:1",
+        "15496:257:SF2677:2022-03-14:8192:2",
         "15496:257:SF2677:2022-03-31:8732:4",
         "15496:257:SF2677:2022-04-25:11182:5",
         "15496:257:SF2677:2022-04-25:11183:6"
@@ -21427,6 +21439,7 @@
       "kind": "mn_detail",
       "baselineVerifiedReceiptChoiceKeys": [
         "15496:257:SF2677:2022-03-10:8093:1",
+        "15496:257:SF2677:2022-03-14:8192:2",
         "15496:257:SF2677:2022-03-31:8732:4",
         "15496:257:SF2677:2022-04-25:11182:5",
         "15496:257:SF2677:2022-04-25:11183:6"
@@ -21781,6 +21794,7 @@
         "15496:257:SF4410:2022-05-03:12671:6",
         "15496:257:SF4410:2022-05-03:12672:7",
         "15496:257:SF4410:2022-05-03:12673:8",
+        "15496:257:SF4410:2022-05-03:12673:9",
         "15496:257:SF4410:2022-05-03:12679:10",
         "15496:257:SF4410:2022-05-03:12681:11"
       ],
@@ -21792,6 +21806,7 @@
         "15496:257:SF4410:2022-05-03:12671:6",
         "15496:257:SF4410:2022-05-03:12672:7",
         "15496:257:SF4410:2022-05-03:12673:8",
+        "15496:257:SF4410:2022-05-03:12673:9",
         "15496:257:SF4410:2022-05-03:12679:10",
         "15496:257:SF4410:2022-05-03:12681:11"
       ],
@@ -21804,6 +21819,7 @@
         "15496:257:SF4410:2022-05-03:12671:6",
         "15496:257:SF4410:2022-05-03:12672:7",
         "15496:257:SF4410:2022-05-03:12673:8",
+        "15496:257:SF4410:2022-05-03:12673:9",
         "15496:257:SF4410:2022-05-03:12679:10",
         "15496:257:SF4410:2022-05-03:12681:11"
       ],
@@ -22719,29 +22735,6 @@
       "modelWeight": 0
     },
     {
-      "key": "15496:257:SF4410:2022-05-03:12673:9",
-      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
-      "tier": "TARGETED_OR_MANUAL",
-      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4410",
-      "detailBodySha256": "3f8a5bace72c8b8aa88b69cf4e3aefc8e8c696c0d91d73e321a849c18ca6dc66",
-      "detailBodyBytes": 146910,
-      "receiptSha256": "721cb8cf35e03e946a6acdc9e3d2d98304ff573e0334cfd761c9c4087bb7e41c",
-      "journalRoute": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
-      "exactPanel": {
-        "heading": "Appeal Ruling of the Speaker",
-        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
-        "amendment": [],
-        "legacySpill": true,
-        "disposition": "confirmed_cross_panel_spill"
-      },
-      "choice": "nay",
-      "yeas": 70,
-      "nays": 63,
-      "servingEligible": false,
-      "canonicalWriteAllowed": false,
-      "modelWeight": 0
-    },
-    {
       "key": "15496:257:SF4091:2022-05-04:12985:6",
       "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
       "tier": "TARGETED_OR_MANUAL",
@@ -22857,52 +22850,6 @@
       "modelWeight": 0
     },
     {
-      "key": "15496:257:SF2677:2022-03-14:8192:2",
-      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
-      "tier": "TARGETED_OR_MANUAL",
-      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
-      "detailBodySha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
-      "detailBodyBytes": 123069,
-      "receiptSha256": "393c0b5776d4a5b218e31a132970f22c0c8137ae4d759de5e3e3c6457ae7e86f",
-      "journalRoute": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
-      "exactPanel": {
-        "heading": "Motion to Recess to Call of the Chair",
-        "description": "Motion to Recess to Call of the Chair Garofalo motion",
-        "amendment": [],
-        "legacySpill": true,
-        "disposition": "confirmed_cross_panel_spill"
-      },
-      "choice": "yea",
-      "yeas": 64,
-      "nays": 69,
-      "servingEligible": false,
-      "canonicalWriteAllowed": false,
-      "modelWeight": 0
-    },
-    {
-      "key": "15496:257:SF1098:2021-04-20:5781:2",
-      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
-      "tier": "TARGETED_OR_MANUAL",
-      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1098",
-      "detailBodySha256": "01b97d257dd51ed653d72c63ef2210211990e88bde0853586557961c5ce7e3fc",
-      "detailBodyBytes": 117061,
-      "receiptSha256": "bc664f80f0865c64ff9a9d4c388f8bef47fa8e7200ceb1881c5f6e49b0f0ba4d",
-      "journalRoute": "https://www.house.mn.gov/cco/journals/2021-22/J0420043.htm",
-      "exactPanel": {
-        "heading": "Point of Order",
-        "description": "Point of Order Is it the judgment of the House that the Davids point of order is well taken?",
-        "amendment": [],
-        "legacySpill": true,
-        "disposition": "confirmed_cross_panel_spill"
-      },
-      "choice": "yea",
-      "yeas": 65,
-      "nays": 67,
-      "servingEligible": false,
-      "canonicalWriteAllowed": false,
-      "modelWeight": 0
-    },
-    {
       "key": "15496:257:SF4062:2022-04-28:12416:3",
       "disposition": "MATERIAL_OFFICIAL_CONFLICT_HOLD",
       "tier": "OFFICIAL_CONFLICT",
@@ -22953,7 +22900,7 @@
     "Reuse #1746 exact journal pins; do not reacquire or enqueue them a second time. A fresh read-only operator receipt check is required for every source before execution.",
     "Additional detail and journal pins require separately reviewed operator plan; preserve exact versions and existing queue.",
     "Strong candidate membership is not an authorization to admit a row. Require both originals, tuple-level review and independent admission clearance.",
-    "31 legacy motion corrections still lack strong journal proof; SF4062 official conflict remains excluded. This manifest does not upgrade any evidence tier."
+    "28 legacy motion corrections lack strong journal proof on five routes outside the current cap; SF4062 official conflict remains excluded. Three newly staged motion keys reuse existing pins; no new source groups or receipt claims."
   ],
   "reviewRequired": true,
   "activationAllowed": false,

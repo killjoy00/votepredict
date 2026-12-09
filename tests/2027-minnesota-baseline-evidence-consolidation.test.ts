@@ -12,6 +12,7 @@ const receipt=read('baseline-receipt-reconciliation-20261207.json');
 const semantic=read('baseline-exception-semantic-supplement-20261207.json');
 const motions=read('tranche2-motion-exception-reconciliation-20261208.json');
 const replay=read('failed-tranche2-exact-replay-20261206.json');
+const motionReplay=read('motion-parity-replay-20261209.json');
 const packets=['15393','15496','15524'].map(id=>read('strong-evidence-staging-'+id+'-20261207.json'));
 
 test('historical candidate ledger and member packets have one key per strong choice and complete non-serving pins',()=>{
@@ -65,14 +66,16 @@ test('all 48 legacy motion exceptions join exact retained detail receipts and pr
   if(row.disposition==='STRONG_QUESTION_CORROBORATED_LEGACY_SPILL'){
    verified++;const s=staged.get(row.key);assert.ok(s);assert.equal(s.question,row.verifiedJournal.question);assert.equal(s.outcome,row.verifiedJournal.outcome);
    assert.equal(s.namedListSha256,row.verifiedJournal.namedListSha256);assert.equal(s.journalContextSha256,row.verifiedJournal.journalContextSha256);
-   assert.equal(row.historicalClassification,'PROCEDURAL_SPEAKER_RULING_APPEAL');
+   const newMatch=motionReplay.rows.find((x:any)=>x.key===row.key);
+   if(newMatch){assert.equal(s.canonicalRosterSha256,newMatch.match.canonicalRosterSha256);assert.equal(newMatch.panel.canonicalRosterSha256,newMatch.match.canonicalRosterSha256);assert.deepEqual(newMatch.competitorKeys,[]);assert.equal(row.historicalClassification,({point:'PROCEDURAL_POINT_OF_ORDER',recess:'PROCEDURAL_RECESS',appeal:'PROCEDURAL_SPEAKER_RULING_APPEAL'} as Record<string,string>)[newMatch.match.kind]);}
+   else assert.equal(row.historicalClassification,'PROCEDURAL_SPEAKER_RULING_APPEAL');
   }else{
    assert.equal(row.verifiedJournal,null);
    if(row.disposition==='MATERIAL_OFFICIAL_CONFLICT_HOLD'){conflict++;assert.equal(row.key,'15496:257:SF4062:2022-04-28:12416:3');}
    else {held++;assert.equal(row.disposition,'EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING');}
   }
  }
- assert.equal(verified,16);assert.equal(held,31);assert.equal(conflict,1);assert.equal(kind,2);
+ assert.equal(verified,19);assert.equal(held,28);assert.equal(conflict,1);assert.equal(kind,2);
  assert.equal(receipt.summary.originalsRetained,58);assert.equal(receipt.summary.retainedChoices,364);
 });
 
@@ -96,7 +99,12 @@ test('every strong Minnesota key has exact deduplicated detail and journal archi
   }
   assert.equal(seen.size,pending.size);
  }
- assert.equal(m.summary.strong,expected.size);assert.equal(m.summary.baselineStrong,360);assert.equal(m.summary.baselineReceiptStrong,220);
+ assert.equal(m.summary.strong,expected.size);assert.equal(m.summary.baselineStrong,363);assert.equal(m.summary.baselineReceiptStrong,223);
  assert.equal(m.journals.filter((s:any)=>s.disposition==='REUSE_1746_REVIEW_QUEUE').length,81);
- assert.equal(m.motionHolds.length,32);assert.ok(m.motionHolds.every((s:any)=>!expected.has(s.key)));
+ assert.equal(m.motionHolds.length,29);assert.ok(m.motionHolds.every((s:any)=>!expected.has(s.key)));
+});
+
+test('three exact motion replay promotions reuse prior pins and remain non-serving',()=>{
+ safe(motionReplay);assert.equal(motionReplay.rows.length,3);const strongKeys=new Set(ledger.rows.filter((r:any)=>strong(r.tier)).map((r:any)=>r.key));
+ for(const r of motionReplay.rows){safe(r);assert.ok(strongKeys.has(r.key));assert.equal(r.status,'EXACT_FULL_ROSTER_AND_PINNED_PROCEDURAL_QUESTION');assert.equal(r.originalsVerifiedForAdmission,false);const s=receipt.rows.find((x:any)=>x.keys.includes(r.key));assert.ok(s?.receipt?.checked);assert.equal(s.bodySha256,r.detailBodySha256);assert.ok(s.strongKeys.includes(r.key));}
 });
