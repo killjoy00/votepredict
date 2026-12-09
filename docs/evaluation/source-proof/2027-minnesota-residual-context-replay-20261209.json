@@ -1,16 +1,42 @@
 {
   "scope": "source-owner supplemental evidence; no protected execution or admission",
-  "sourceHead": "58b9a66c207bad5d5d8d9e61d4ffa72b5287c0d5",
-  "runId": 48391164298,
-  "jobId": 148615075873,
+  "sourceHead": "8db0314e0275b462a90e776713528c50129bb8e2",
+  "runId": 48391542860,
+  "jobIds": [
+    148616446151,
+    148616446797
+  ],
   "summary": {
     "targets": 10,
     "matched": 8,
     "held": 2,
-    "requests": 17,
-    "bytes": 10542269,
-    "rawBodiesRetained": 0,
-    "newVotesInserted": 0
+    "shards": [
+      {
+        "shard": "0",
+        "targets": 5,
+        "matched": 4,
+        "held": 1,
+        "requests": 10,
+        "bytes": 6874094,
+        "rawBodiesRetained": 0,
+        "newVotesInserted": 0
+      },
+      {
+        "shard": "1",
+        "targets": 5,
+        "matched": 4,
+        "held": 1,
+        "requests": 8,
+        "bytes": 5583401,
+        "rawBodiesRetained": 0,
+        "newVotesInserted": 0
+      }
+    ],
+    "priorRunResultsIdentical": true
+  },
+  "supersededDiagnostic": {
+    "runId": 48391164298,
+    "reason": "Initial public diagnostic used 17 URLs against existing 15 URL per-shard cap. Its results were not accepted or promoted; cap restored, and exact two-shard replay supersedes it."
   },
   "rows": [
     {
