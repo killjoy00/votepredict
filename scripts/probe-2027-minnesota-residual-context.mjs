@@ -25,12 +25,13 @@ export function queue(){
 }
 async function main(){
  check(process.argv.length===2&&process.env.GITHUB_REPOSITORY==='killjoy00/votepredict'&&process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_HEAD_REF==='evidence/1697-mn-source-verification-checkpoint'&&process.env.GITHUB_RUN_ATTEMPT==='1'&&/^\d+$/.test(process.env.GITHUB_RUN_ID??'')&&!process.env.NEON_API_KEY&&!process.env.DATABASE_URL&&!process.env.NEON_DATABASE_URL&&!process.env.DATABASE_URL_UNPOOLED,'KEYLESS_GATE');
- const rows=queue(),cache=new Map,budget={bytes:0},start=Date.now(),out=[];
+ const all=queue(),cache=new Map,budget={bytes:0},start=Date.now(),out=[];
+ const shard=process.env.VOTEPREDICT_RESIDUAL_SHARD;check(shard==='0'||shard==='1','SHARD');const rows=shard==='0'?all.slice(0,5):all.slice(5);
  const urls=new Set(rows.flatMap(({p})=>[p.detailSourceUrl,p.journalSourceUrl]));
- check(urls.size<=20,'URL_COUNT');
+ check(urls.size<=15,'URL_COUNT');
  async function get(url,digest,bytes){
   check(urls.has(url)&&/^https:\/\/www\.house\.mn\.gov\/(?:Votes\/Details\?SessionKey=(?:239|299)&BillNumber=[HS]F\d+|cco\/journals\/[a-z0-9-]+\/J\d+\.htm)$/i.test(url)&&/^[a-f0-9]{64}$/.test(digest)&&bytes>0&&bytes<=2097152,'SOURCE_SCOPE');
-  if(!cache.has(url)){check(cache.size<20&&Date.now()-start<180000&&budget.bytes<33554432,'BUDGET');try{cache.set(url,{data:await capture(url,budget)})}catch(e){cache.set(url,{error:e})}}
+  if(!cache.has(url)){check(cache.size<15&&Date.now()-start<180000&&budget.bytes<33554432,'BUDGET');try{cache.set(url,{data:await capture(url,budget)})}catch(e){cache.set(url,{error:e})}}
   const v=cache.get(url);if(v.error)throw v.error;check(v.data.raw.length===bytes&&sha(v.data.raw)===digest,'SOURCE_PIN_DRIFT');return v.data.html;
  }
  for(const {p,j,t} of rows){
@@ -56,8 +57,8 @@ async function main(){
    out.push({...p,...safe,panel,match:m,status:'EXACT_PINNED_CONTEXT_CANDIDATE',competitorKeys:[],semantic,independentReviewRequired:true});
   }catch(e){out.push({...p,...safe,status:'HOLD',reason:/^[A-Z_]+$/.test(e.message)?e.message:'SOURCE_OR_PARSE_UNAVAILABLE'})}
  }
- check(out.length===10&&new Set(out.map(x=>x.key)).size===10,'ACCOUNTING');
+ check(out.length===5&&new Set(out.map(x=>x.key)).size===5,'ACCOUNTING');
  for(const x of out)console.log('MNRESIDUAL_ROW '+JSON.stringify(x));
- console.log('MNRESIDUAL_SUMMARY '+JSON.stringify({targets:10,matched:out.filter(x=>x.status==='EXACT_PINNED_CONTEXT_CANDIDATE').length,held:out.filter(x=>x.status==='HOLD').length,requests:cache.size,bytes:budget.bytes,rawBodiesRetained:0,newVotesInserted:0}));
+ console.log('MNRESIDUAL_SUMMARY '+JSON.stringify({shard,targets:5,matched:out.filter(x=>x.status==='EXACT_PINNED_CONTEXT_CANDIDATE').length,held:out.filter(x=>x.status==='HOLD').length,requests:cache.size,bytes:budget.bytes,rawBodiesRetained:0,newVotesInserted:0}));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(e=>{console.error('Residual context replay failed closed:',/^[A-Z_]+$/.test(e.message)?e.message:'ERROR');process.exitCode=1});
