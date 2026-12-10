@@ -1,0 +1,3398 @@
+{
+  "schemaVersion": 1,
+  "scope": "resolution-only replay of 16 frozen DETAIL_IDENTITY_TUPLE residual choices; no acceptance or serving change",
+  "runId": 48600963097,
+  "sourceCommit": "4158e5ac2f4454984a5738fd8796aa199935798b",
+  "jobs": [
+    149346938098,
+    149346938395
+  ],
+  "summaries": [
+    {
+      "shard": 0,
+      "targets": 10,
+      "reviewable": 10,
+      "holds": 0,
+      "requests": 10,
+      "bytes": 4255352,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "shard": 1,
+      "targets": 6,
+      "reviewable": 6,
+      "holds": 0,
+      "requests": 8,
+      "bytes": 1757329,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    }
+  ],
+  "counts": {
+    "choices": 16,
+    "events": 9,
+    "fullRosterAndExplicitContext": 16,
+    "reviewCandidates": 12,
+    "held": 4,
+    "publisherDescriptionConflict": 2,
+    "missingDetailLocator": 2
+  },
+  "rows": [
+    {
+      "key": "15496:249:HC10:2020-04-28:7292:1",
+      "bill": "HC10",
+      "date": "2020-04-28",
+      "detailPage": "7292",
+      "choice": "yea",
+      "yeas": 59,
+      "nays": 73,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HC0010",
+        "sha256": "aae37f1e28c0037de69342dd5fb16470fcc79d7ca0ddb1aaa9b8fa791ecec8f7",
+        "bytes": 87448
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0428084.htm",
+        "sha256": "b93e7d9b66ff5c88eda1694505f771f64038ce60de6936ed5ecf5c9f840fe76b",
+        "bytes": 718728
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "Lucero motion - MOTION TO SUSPEND RULES",
+        "amendment": "",
+        "canonicalRosterSha256": "2b19829c882308067a80f6d6ddb682fcdbd50d952e93075decf457390b5d24ca",
+        "namedListSha256": "5c311a201b0fcad58b3ae7ca3a9f1d4084211e0e6beef2c03d88fca966b69a79"
+      },
+      "stages": {
+        "tallies": 1,
+        "questions": 1,
+        "rosters": 1,
+        "outcomes": 1,
+        "explicitContext": 1
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:1196",
+          "firstPrintedPage": 7292,
+          "lastPrintedPage": 7292,
+          "question": "The question was taken on the Lucero motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 59,
+          "nays": 73,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC10",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 7292,
+            "text": "Lucero moved that the rules of the House be so far suspended so that House Concurrent Resolution No. 10 be recalled from the Committee on Rules and Legislative Administration and be placed upon its adoption.",
+            "textSha256": "a09eee621f364af4806cadd8b2828f85ce6bf91d21657c762226794d59f2e0af"
+          },
+          "contextTail": [
+            {
+              "page": 7291,
+              "text": "Stephenson moved that the name of Bierman be added as an author on H. F. No. 4502. The motion prevailed."
+            },
+            {
+              "page": 7291,
+              "text": "Hansen moved that the name of Hornstein be added as an author on H. F. No. 4514. The motion prevailed."
+            },
+            {
+              "page": 7291,
+              "text": "Hausman moved that the names of Bernardy and Hassan be added as authors on H. F. No. 4541. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Murphy moved that the name of Lillie be added as an author on H. F. No. 4558. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Halverson moved that the name of Layman be added as an author on H. F. No. 4562. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Nornes moved that the name of Haley be added as an author on H. F. No. 4563. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Lesch moved that the name of Moller be added as an author on H. F. No. 4571. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Sauke moved that the name of Pierson be added as an author on H. F. No. 4575. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Bahner moved that the names of Youakim and Freiberg be added as authors on H. F. No. 4576. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 7292,
+              "text": "Lucero moved that the rules of the House be so far suspended so that House Concurrent Resolution No. 10 be recalled from the Committee on Rules and Legislative Administration and be placed upon its adoption."
+            },
+            {
+              "page": 7292,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "a7d0f13cb133d60f621c9390628c1f95ac2020cc27fe93729ba394fe21622d44",
+          "canonicalRosterSha256": "2b19829c882308067a80f6d6ddb682fcdbd50d952e93075decf457390b5d24ca",
+          "journalContextSha256": "08d0d234e9fb91a7f1a17ba329db2e6698ccd1b0f24edb408a71fc61dece0c98",
+          "prior": [
+            {
+              "page": 7291,
+              "text": "Davnie moved that the name of Becker-Finn be added as an author on H. F. No. 4415. The motion prevailed.",
+              "sha256": "5509962116b999fc61dbd801f94f507d418afc442c849fa10c24a8d61c8259c8"
+            },
+            {
+              "page": 7291,
+              "text": "Lesch moved that the name of Bahner be added as an author on H. F. No. 4454. The motion prevailed.",
+              "sha256": "7af1a1ad255e27924deddd0629bad33dbff42345626a8d737786c69f3d20e7a9"
+            },
+            {
+              "page": 7291,
+              "text": "Bennett moved that the name of Backer be added as an author on H. F. No. 4494. The motion prevailed.",
+              "sha256": "6a1c3c5c4d66969adb46519c030b84328cc7a8474649c86f1664ee3ad94bd608"
+            },
+            {
+              "page": 7291,
+              "text": "Hansen moved that the name of Wagenius be added as an author on H. F. No. 4498. The motion prevailed.",
+              "sha256": "c8e1f23dce08702d539911bdc6f24f3f695af8cea72d09cbd32098804f97d96c"
+            },
+            {
+              "page": 7291,
+              "text": "Stephenson moved that the name of Bierman be added as an author on H. F. No. 4502. The motion prevailed.",
+              "sha256": "cb2b64adc737f86ec68d93d37ca133d97e97244d59b6e761c5e665bfdaaba531"
+            },
+            {
+              "page": 7291,
+              "text": "Hansen moved that the name of Hornstein be added as an author on H. F. No. 4514. The motion prevailed.",
+              "sha256": "7bf818d8f7e29b29b5dd0094a2174593d5637209f465f267657c117843875981"
+            },
+            {
+              "page": 7291,
+              "text": "Hausman moved that the names of Bernardy and Hassan be added as authors on H. F. No. 4541. The motion prevailed.",
+              "sha256": "ef517cae6a157f707031ce2acd34d3b936b29d064e0db02566891513f5694bbf"
+            },
+            {
+              "page": 7292,
+              "text": "Murphy moved that the name of Lillie be added as an author on H. F. No. 4558. The motion prevailed.",
+              "sha256": "35cc8283613ea5dd42800ad8f7db40424d61e79cdac10db6ef79f6ad5b4bc5d4"
+            },
+            {
+              "page": 7292,
+              "text": "Halverson moved that the name of Layman be added as an author on H. F. No. 4562. The motion prevailed.",
+              "sha256": "e25fc44d36b776dd29c5e8fd6c1c417892ad0ec77fcb246083a7053c75aacc8c"
+            },
+            {
+              "page": 7292,
+              "text": "Nornes moved that the name of Haley be added as an author on H. F. No. 4563. The motion prevailed.",
+              "sha256": "dec0e9fe7e8c44828bc46a7484242b963fc1ba5b01f01fc14c6a9f02288efe66"
+            },
+            {
+              "page": 7292,
+              "text": "Lesch moved that the name of Moller be added as an author on H. F. No. 4571. The motion prevailed.",
+              "sha256": "cb451deb8f64f0d00213a125b553f2f538f902c348cf6a645ab9a2d41cc5296e"
+            },
+            {
+              "page": 7292,
+              "text": "Sauke moved that the name of Pierson be added as an author on H. F. No. 4575. The motion prevailed.",
+              "sha256": "a9b9c87cf6f92a203549a3cdc94d18dadbe614a3a4c5f82f9a8b6f229fb4815f"
+            },
+            {
+              "page": 7292,
+              "text": "Bahner moved that the names of Youakim and Freiberg be added as authors on H. F. No. 4576. The motion prevailed.",
+              "sha256": "79bf9bb756cf064d7725b0c3fa8f2d0155693cfa5681fd8e3ffbe9838e7761a8"
+            },
+            {
+              "page": 7292,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 7292,
+              "text": "Lucero moved that the rules of the House be so far suspended so that House Concurrent Resolution No. 10 be recalled from the Committee on Rules and Legislative Administration and be placed upon its adoption.",
+              "sha256": "a09eee621f364af4806cadd8b2828f85ce6bf91d21657c762226794d59f2e0af"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 7292,
+          "tally": "The question was taken on the Lucero motion and the roll was called. There were 59 yeas and 73 nays as follows:",
+          "preceding": [
+            {
+              "page": 7292,
+              "text": "Bahner moved that the names of Youakim and Freiberg be added as authors on H. F. No. 4576. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 7292,
+              "text": "Lucero moved that the rules of the House be so far suspended so that House Concurrent Resolution No. 10 be recalled from the Committee on Rules and Legislative Administration and be placed upon its adoption."
+            },
+            {
+              "page": 7292,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15524:249:HC10:2020-04-28:7292:1",
+      "bill": "HC10",
+      "date": "2020-04-28",
+      "detailPage": "7292",
+      "choice": "nay",
+      "yeas": 59,
+      "nays": 73,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HC0010",
+        "sha256": "aae37f1e28c0037de69342dd5fb16470fcc79d7ca0ddb1aaa9b8fa791ecec8f7",
+        "bytes": 87448
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0428084.htm",
+        "sha256": "b93e7d9b66ff5c88eda1694505f771f64038ce60de6936ed5ecf5c9f840fe76b",
+        "bytes": 718728
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "Lucero motion - MOTION TO SUSPEND RULES",
+        "amendment": "",
+        "canonicalRosterSha256": "2b19829c882308067a80f6d6ddb682fcdbd50d952e93075decf457390b5d24ca",
+        "namedListSha256": "5c311a201b0fcad58b3ae7ca3a9f1d4084211e0e6beef2c03d88fca966b69a79"
+      },
+      "stages": {
+        "tallies": 1,
+        "questions": 1,
+        "rosters": 1,
+        "outcomes": 1,
+        "explicitContext": 1
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:1196",
+          "firstPrintedPage": 7292,
+          "lastPrintedPage": 7292,
+          "question": "The question was taken on the Lucero motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 59,
+          "nays": 73,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC10",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 7292,
+            "text": "Lucero moved that the rules of the House be so far suspended so that House Concurrent Resolution No. 10 be recalled from the Committee on Rules and Legislative Administration and be placed upon its adoption.",
+            "textSha256": "a09eee621f364af4806cadd8b2828f85ce6bf91d21657c762226794d59f2e0af"
+          },
+          "contextTail": [
+            {
+              "page": 7291,
+              "text": "Stephenson moved that the name of Bierman be added as an author on H. F. No. 4502. The motion prevailed."
+            },
+            {
+              "page": 7291,
+              "text": "Hansen moved that the name of Hornstein be added as an author on H. F. No. 4514. The motion prevailed."
+            },
+            {
+              "page": 7291,
+              "text": "Hausman moved that the names of Bernardy and Hassan be added as authors on H. F. No. 4541. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Murphy moved that the name of Lillie be added as an author on H. F. No. 4558. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Halverson moved that the name of Layman be added as an author on H. F. No. 4562. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Nornes moved that the name of Haley be added as an author on H. F. No. 4563. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Lesch moved that the name of Moller be added as an author on H. F. No. 4571. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Sauke moved that the name of Pierson be added as an author on H. F. No. 4575. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "Bahner moved that the names of Youakim and Freiberg be added as authors on H. F. No. 4576. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 7292,
+              "text": "Lucero moved that the rules of the House be so far suspended so that House Concurrent Resolution No. 10 be recalled from the Committee on Rules and Legislative Administration and be placed upon its adoption."
+            },
+            {
+              "page": 7292,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "a7d0f13cb133d60f621c9390628c1f95ac2020cc27fe93729ba394fe21622d44",
+          "canonicalRosterSha256": "2b19829c882308067a80f6d6ddb682fcdbd50d952e93075decf457390b5d24ca",
+          "journalContextSha256": "08d0d234e9fb91a7f1a17ba329db2e6698ccd1b0f24edb408a71fc61dece0c98",
+          "prior": [
+            {
+              "page": 7291,
+              "text": "Davnie moved that the name of Becker-Finn be added as an author on H. F. No. 4415. The motion prevailed.",
+              "sha256": "5509962116b999fc61dbd801f94f507d418afc442c849fa10c24a8d61c8259c8"
+            },
+            {
+              "page": 7291,
+              "text": "Lesch moved that the name of Bahner be added as an author on H. F. No. 4454. The motion prevailed.",
+              "sha256": "7af1a1ad255e27924deddd0629bad33dbff42345626a8d737786c69f3d20e7a9"
+            },
+            {
+              "page": 7291,
+              "text": "Bennett moved that the name of Backer be added as an author on H. F. No. 4494. The motion prevailed.",
+              "sha256": "6a1c3c5c4d66969adb46519c030b84328cc7a8474649c86f1664ee3ad94bd608"
+            },
+            {
+              "page": 7291,
+              "text": "Hansen moved that the name of Wagenius be added as an author on H. F. No. 4498. The motion prevailed.",
+              "sha256": "c8e1f23dce08702d539911bdc6f24f3f695af8cea72d09cbd32098804f97d96c"
+            },
+            {
+              "page": 7291,
+              "text": "Stephenson moved that the name of Bierman be added as an author on H. F. No. 4502. The motion prevailed.",
+              "sha256": "cb2b64adc737f86ec68d93d37ca133d97e97244d59b6e761c5e665bfdaaba531"
+            },
+            {
+              "page": 7291,
+              "text": "Hansen moved that the name of Hornstein be added as an author on H. F. No. 4514. The motion prevailed.",
+              "sha256": "7bf818d8f7e29b29b5dd0094a2174593d5637209f465f267657c117843875981"
+            },
+            {
+              "page": 7291,
+              "text": "Hausman moved that the names of Bernardy and Hassan be added as authors on H. F. No. 4541. The motion prevailed.",
+              "sha256": "ef517cae6a157f707031ce2acd34d3b936b29d064e0db02566891513f5694bbf"
+            },
+            {
+              "page": 7292,
+              "text": "Murphy moved that the name of Lillie be added as an author on H. F. No. 4558. The motion prevailed.",
+              "sha256": "35cc8283613ea5dd42800ad8f7db40424d61e79cdac10db6ef79f6ad5b4bc5d4"
+            },
+            {
+              "page": 7292,
+              "text": "Halverson moved that the name of Layman be added as an author on H. F. No. 4562. The motion prevailed.",
+              "sha256": "e25fc44d36b776dd29c5e8fd6c1c417892ad0ec77fcb246083a7053c75aacc8c"
+            },
+            {
+              "page": 7292,
+              "text": "Nornes moved that the name of Haley be added as an author on H. F. No. 4563. The motion prevailed.",
+              "sha256": "dec0e9fe7e8c44828bc46a7484242b963fc1ba5b01f01fc14c6a9f02288efe66"
+            },
+            {
+              "page": 7292,
+              "text": "Lesch moved that the name of Moller be added as an author on H. F. No. 4571. The motion prevailed.",
+              "sha256": "cb451deb8f64f0d00213a125b553f2f538f902c348cf6a645ab9a2d41cc5296e"
+            },
+            {
+              "page": 7292,
+              "text": "Sauke moved that the name of Pierson be added as an author on H. F. No. 4575. The motion prevailed.",
+              "sha256": "a9b9c87cf6f92a203549a3cdc94d18dadbe614a3a4c5f82f9a8b6f229fb4815f"
+            },
+            {
+              "page": 7292,
+              "text": "Bahner moved that the names of Youakim and Freiberg be added as authors on H. F. No. 4576. The motion prevailed.",
+              "sha256": "79bf9bb756cf064d7725b0c3fa8f2d0155693cfa5681fd8e3ffbe9838e7761a8"
+            },
+            {
+              "page": 7292,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 7292,
+              "text": "Lucero moved that the rules of the House be so far suspended so that House Concurrent Resolution No. 10 be recalled from the Committee on Rules and Legislative Administration and be placed upon its adoption.",
+              "sha256": "a09eee621f364af4806cadd8b2828f85ce6bf91d21657c762226794d59f2e0af"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 7292,
+          "tally": "The question was taken on the Lucero motion and the roll was called. There were 59 yeas and 73 nays as follows:",
+          "preceding": [
+            {
+              "page": 7292,
+              "text": "Bahner moved that the names of Youakim and Freiberg be added as authors on H. F. No. 4576. The motion prevailed."
+            },
+            {
+              "page": 7292,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 7292,
+              "text": "Lucero moved that the rules of the House be so far suspended so that House Concurrent Resolution No. 10 be recalled from the Committee on Rules and Legislative Administration and be placed upon its adoption."
+            },
+            {
+              "page": 7292,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15496:252:HC2:2020-06-12:30:1",
+      "bill": "HC2",
+      "date": "2020-06-12",
+      "detailPage": "30",
+      "choice": "yea",
+      "yeas": 61,
+      "nays": 73,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HC0002",
+        "sha256": "c07d2af43894cc14a20fc69a206d9ee02512a516b56c459ec2586c5d67ab3bff",
+        "bytes": 87474
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm",
+        "sha256": "e32f8505342751b0dc972331a60f2e3aeb50713ca2c8017e158242d591209572",
+        "bytes": 623854
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "H. C. R. No. 2 Daudt Motion to Adopt",
+        "amendment": "",
+        "canonicalRosterSha256": "f6adc5ab8f3e143e5918c090b543a499daa4978d4b4861abe41c2ed3ba3afcff",
+        "namedListSha256": "9d0aa0fa3ac6550c4e19867bdd94259058396ef65397cd6248e9458528f93428"
+      },
+      "stages": {
+        "tallies": 9,
+        "questions": 9,
+        "rosters": 9,
+        "outcomes": 9,
+        "explicitContext": 9
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:1277",
+          "firstPrintedPage": 30,
+          "lastPrintedPage": 30,
+          "question": "The question was taken on the Daudt motion and the roll was called.",
+          "outcome": "The motion did not prevail and House Concurrent Resolution No. 2 was not adopted.",
+          "yeas": 61,
+          "nays": 73,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 29,
+            "text": "Daudt moved that House Concurrent Resolution No. 2 be now adopted.",
+            "textSha256": "190640ae1b13861ca6ceceb41820a7cc627e9cfa1991c71c6413d048d1d1c5a5"
+          },
+          "contextTail": [
+            {
+              "page": 29,
+              "text": "SUSPENSION OF RULES"
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that the rules be so far suspended so that House Concurrent Resolution No. 2 be now considered and be placed upon its adoption. The motion prevailed."
+            },
+            {
+              "page": 29,
+              "text": "HOUSE CONCURRENT RESOLUTION No. 2"
+            },
+            {
+              "page": 29,
+              "text": "A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 29,
+              "text": "Whereas, Governor Walz signed Executive Order 20-01, a declaration of a peacetime emergency on March 13, 2020; and"
+            },
+            {
+              "page": 29,
+              "text": "Whereas, the Executive Council of the State extended that peacetime emergency for up to 30 days on March 16, 2020; and"
+            },
+            {
+              "page": 29,
+              "text": "Whereas, on May 13, 2020, by Executive Order 20-53, Governor Walz extended the peacetime public emergency declared under Executive Order 20-01 and extended in Executive Order 20-35 until June 12, 2020; and"
+            },
+            {
+              "page": 29,
+              "text": "Whereas, on June 12, 2020, by Executive Order Governor Walz extended the peacetime public emergency declared under Executive Order 20-01 and extended in Executive Orders 20-35 and 20-53; Now, Therefore,"
+            },
+            {
+              "page": 29,
+              "text": "Be It Resolved by the House of Representatives of the State of Minnesota, the Senate concurring, that the legislature exercises its authority under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b), terminating the peacetime emergency declared under Executive Order 20-01."
+            },
+            {
+              "page": 29,
+              "text": "Be It Further Resolved that the Chief Clerk of the House of Representatives is directed to prepare an enrolled copy of this resolution, to be authenticated by his signature and those of the Speaker of the House of Representatives, the Chair of the Senate Rules and Administration Committee, and the Secretary of the Senate, and transmit it to the Governor of the State of Minnesota."
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that House Concurrent Resolution No. 2 be now adopted."
+            },
+            {
+              "page": 29,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "91d98ceadd371b69468b72673227f159b74227926053d8ade6abf88fbfaaa3bd",
+          "canonicalRosterSha256": "f6adc5ab8f3e143e5918c090b543a499daa4978d4b4861abe41c2ed3ba3afcff",
+          "journalContextSha256": "0e6de4d18d4fef63de718d191def5df89cd297d34307e170872e7690f90d9985",
+          "prior": [
+            {
+              "page": 27,
+              "text": "Hornstein moved to amend H. F. No. 65 as follows:",
+              "sha256": "6205ac7d4bba228da198d5aeb06e767223dfab061c686ec5d4dc6e50607a64e2"
+            },
+            {
+              "page": 27,
+              "text": "The motion prevailed and the amendment was adopted.",
+              "sha256": "52ddc686639416b2dc17a6f2cf7a7a51434345724be95967dc4c37668dab0416"
+            },
+            {
+              "page": 27,
+              "text": "H. F. No. 65, A bill for an act relating to public safety; establishing fees for replacement license plates; amending design requirements for enhanced drivers' licenses and enhanced identification cards; amending Minnesota Statutes 2018, sections 168.012, subdivision 1c; 168.27, subdivision 16; 171.07, subdivisions 1, 3; Minnesota Statutes 2019 Supplement, section 168.12, subdivision 5.",
+              "sha256": "6ab95f2315a7706f3eed151d72d8b88d19a30b1d91bc6a5866dbb9d7c4eeec57"
+            },
+            {
+              "page": 27,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage.",
+              "sha256": "4427f84658ecc5e09c71343be13b821c1cc654de7802620b20d8217a81412c3b"
+            },
+            {
+              "page": 28,
+              "text": "The bill was passed, as amended, and its title agreed to.",
+              "sha256": "4131c591cab1ba8c9225d65debdc471002fea1893540589242b128e5fcb499ec"
+            },
+            {
+              "page": 28,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 28,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 28,
+              "text": "The concurrent resolution was referred to the Committee on Rules and Legislative Administration.",
+              "sha256": "3b36b05e20fca4062310fd09c1ac1952d273b49b397a45bcce1e9ac9ac3f1739"
+            },
+            {
+              "page": 29,
+              "text": "House Concurrent Resolution No. 2, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "ae3e432e5fc5fd4121ad513be6a8f23a668d8c634ea882e326eb2e9f4b03187a"
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that the rules be so far suspended so that House Concurrent Resolution No. 2 be now considered and be placed upon its adoption. The motion prevailed.",
+              "sha256": "00b471dee959151cdecd52a7851748ae2cec9d89129ea78be17af26cb41fd8f6"
+            },
+            {
+              "page": 29,
+              "text": "HOUSE CONCURRENT RESOLUTION No. 2",
+              "sha256": "661c66cb8ff80d81aa4eeefd51e602b441ad8d143fea5848bee0e488433ac968"
+            },
+            {
+              "page": 29,
+              "text": "A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "22dc6feb17e37c0a9d585238d0d160252aa1232cd250fda14e0e7a8bb6c9bc66"
+            },
+            {
+              "page": 29,
+              "text": "Be It Further Resolved that the Chief Clerk of the House of Representatives is directed to prepare an enrolled copy of this resolution, to be authenticated by his signature and those of the Speaker of the House of Representatives, the Chair of the Senate Rules and Administration Committee, and the Secretary of the Senate, and transmit it to the Governor of the State of Minnesota.",
+              "sha256": "d20d74d7e1a671468c18ab30428f41085b9ee1668ce866c2ad82769a94f7fa56"
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that House Concurrent Resolution No. 2 be now adopted.",
+              "sha256": "190640ae1b13861ca6ceceb41820a7cc627e9cfa1991c71c6413d048d1d1c5a5"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 30,
+          "tally": "The question was taken on the Daudt motion and the roll was called. There were 61 yeas and 73 nays as follows:",
+          "preceding": [
+            {
+              "page": 29,
+              "text": "Be It Resolved by the House of Representatives of the State of Minnesota, the Senate concurring, that the legislature exercises its authority under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b), terminating the peacetime emergency declared under Executive Order 20-01."
+            },
+            {
+              "page": 29,
+              "text": "Be It Further Resolved that the Chief Clerk of the House of Representatives is directed to prepare an enrolled copy of this resolution, to be authenticated by his signature and those of the Speaker of the House of Representatives, the Chair of the Senate Rules and Administration Committee, and the Secretary of the Senate, and transmit it to the Governor of the State of Minnesota."
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that House Concurrent Resolution No. 2 be now adopted."
+            },
+            {
+              "page": 29,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15524:252:HC2:2020-06-12:30:1",
+      "bill": "HC2",
+      "date": "2020-06-12",
+      "detailPage": "30",
+      "choice": "nay",
+      "yeas": 61,
+      "nays": 73,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HC0002",
+        "sha256": "c07d2af43894cc14a20fc69a206d9ee02512a516b56c459ec2586c5d67ab3bff",
+        "bytes": 87474
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm",
+        "sha256": "e32f8505342751b0dc972331a60f2e3aeb50713ca2c8017e158242d591209572",
+        "bytes": 623854
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "H. C. R. No. 2 Daudt Motion to Adopt",
+        "amendment": "",
+        "canonicalRosterSha256": "f6adc5ab8f3e143e5918c090b543a499daa4978d4b4861abe41c2ed3ba3afcff",
+        "namedListSha256": "9d0aa0fa3ac6550c4e19867bdd94259058396ef65397cd6248e9458528f93428"
+      },
+      "stages": {
+        "tallies": 9,
+        "questions": 9,
+        "rosters": 9,
+        "outcomes": 9,
+        "explicitContext": 9
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:1277",
+          "firstPrintedPage": 30,
+          "lastPrintedPage": 30,
+          "question": "The question was taken on the Daudt motion and the roll was called.",
+          "outcome": "The motion did not prevail and House Concurrent Resolution No. 2 was not adopted.",
+          "yeas": 61,
+          "nays": 73,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 29,
+            "text": "Daudt moved that House Concurrent Resolution No. 2 be now adopted.",
+            "textSha256": "190640ae1b13861ca6ceceb41820a7cc627e9cfa1991c71c6413d048d1d1c5a5"
+          },
+          "contextTail": [
+            {
+              "page": 29,
+              "text": "SUSPENSION OF RULES"
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that the rules be so far suspended so that House Concurrent Resolution No. 2 be now considered and be placed upon its adoption. The motion prevailed."
+            },
+            {
+              "page": 29,
+              "text": "HOUSE CONCURRENT RESOLUTION No. 2"
+            },
+            {
+              "page": 29,
+              "text": "A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 29,
+              "text": "Whereas, Governor Walz signed Executive Order 20-01, a declaration of a peacetime emergency on March 13, 2020; and"
+            },
+            {
+              "page": 29,
+              "text": "Whereas, the Executive Council of the State extended that peacetime emergency for up to 30 days on March 16, 2020; and"
+            },
+            {
+              "page": 29,
+              "text": "Whereas, on May 13, 2020, by Executive Order 20-53, Governor Walz extended the peacetime public emergency declared under Executive Order 20-01 and extended in Executive Order 20-35 until June 12, 2020; and"
+            },
+            {
+              "page": 29,
+              "text": "Whereas, on June 12, 2020, by Executive Order Governor Walz extended the peacetime public emergency declared under Executive Order 20-01 and extended in Executive Orders 20-35 and 20-53; Now, Therefore,"
+            },
+            {
+              "page": 29,
+              "text": "Be It Resolved by the House of Representatives of the State of Minnesota, the Senate concurring, that the legislature exercises its authority under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b), terminating the peacetime emergency declared under Executive Order 20-01."
+            },
+            {
+              "page": 29,
+              "text": "Be It Further Resolved that the Chief Clerk of the House of Representatives is directed to prepare an enrolled copy of this resolution, to be authenticated by his signature and those of the Speaker of the House of Representatives, the Chair of the Senate Rules and Administration Committee, and the Secretary of the Senate, and transmit it to the Governor of the State of Minnesota."
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that House Concurrent Resolution No. 2 be now adopted."
+            },
+            {
+              "page": 29,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "91d98ceadd371b69468b72673227f159b74227926053d8ade6abf88fbfaaa3bd",
+          "canonicalRosterSha256": "f6adc5ab8f3e143e5918c090b543a499daa4978d4b4861abe41c2ed3ba3afcff",
+          "journalContextSha256": "0e6de4d18d4fef63de718d191def5df89cd297d34307e170872e7690f90d9985",
+          "prior": [
+            {
+              "page": 27,
+              "text": "Hornstein moved to amend H. F. No. 65 as follows:",
+              "sha256": "6205ac7d4bba228da198d5aeb06e767223dfab061c686ec5d4dc6e50607a64e2"
+            },
+            {
+              "page": 27,
+              "text": "The motion prevailed and the amendment was adopted.",
+              "sha256": "52ddc686639416b2dc17a6f2cf7a7a51434345724be95967dc4c37668dab0416"
+            },
+            {
+              "page": 27,
+              "text": "H. F. No. 65, A bill for an act relating to public safety; establishing fees for replacement license plates; amending design requirements for enhanced drivers' licenses and enhanced identification cards; amending Minnesota Statutes 2018, sections 168.012, subdivision 1c; 168.27, subdivision 16; 171.07, subdivisions 1, 3; Minnesota Statutes 2019 Supplement, section 168.12, subdivision 5.",
+              "sha256": "6ab95f2315a7706f3eed151d72d8b88d19a30b1d91bc6a5866dbb9d7c4eeec57"
+            },
+            {
+              "page": 27,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage.",
+              "sha256": "4427f84658ecc5e09c71343be13b821c1cc654de7802620b20d8217a81412c3b"
+            },
+            {
+              "page": 28,
+              "text": "The bill was passed, as amended, and its title agreed to.",
+              "sha256": "4131c591cab1ba8c9225d65debdc471002fea1893540589242b128e5fcb499ec"
+            },
+            {
+              "page": 28,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 28,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 28,
+              "text": "The concurrent resolution was referred to the Committee on Rules and Legislative Administration.",
+              "sha256": "3b36b05e20fca4062310fd09c1ac1952d273b49b397a45bcce1e9ac9ac3f1739"
+            },
+            {
+              "page": 29,
+              "text": "House Concurrent Resolution No. 2, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "ae3e432e5fc5fd4121ad513be6a8f23a668d8c634ea882e326eb2e9f4b03187a"
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that the rules be so far suspended so that House Concurrent Resolution No. 2 be now considered and be placed upon its adoption. The motion prevailed.",
+              "sha256": "00b471dee959151cdecd52a7851748ae2cec9d89129ea78be17af26cb41fd8f6"
+            },
+            {
+              "page": 29,
+              "text": "HOUSE CONCURRENT RESOLUTION No. 2",
+              "sha256": "661c66cb8ff80d81aa4eeefd51e602b441ad8d143fea5848bee0e488433ac968"
+            },
+            {
+              "page": 29,
+              "text": "A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "22dc6feb17e37c0a9d585238d0d160252aa1232cd250fda14e0e7a8bb6c9bc66"
+            },
+            {
+              "page": 29,
+              "text": "Be It Further Resolved that the Chief Clerk of the House of Representatives is directed to prepare an enrolled copy of this resolution, to be authenticated by his signature and those of the Speaker of the House of Representatives, the Chair of the Senate Rules and Administration Committee, and the Secretary of the Senate, and transmit it to the Governor of the State of Minnesota.",
+              "sha256": "d20d74d7e1a671468c18ab30428f41085b9ee1668ce866c2ad82769a94f7fa56"
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that House Concurrent Resolution No. 2 be now adopted.",
+              "sha256": "190640ae1b13861ca6ceceb41820a7cc627e9cfa1991c71c6413d048d1d1c5a5"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 30,
+          "tally": "The question was taken on the Daudt motion and the roll was called. There were 61 yeas and 73 nays as follows:",
+          "preceding": [
+            {
+              "page": 29,
+              "text": "Be It Resolved by the House of Representatives of the State of Minnesota, the Senate concurring, that the legislature exercises its authority under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b), terminating the peacetime emergency declared under Executive Order 20-01."
+            },
+            {
+              "page": 29,
+              "text": "Be It Further Resolved that the Chief Clerk of the House of Representatives is directed to prepare an enrolled copy of this resolution, to be authenticated by his signature and those of the Speaker of the House of Representatives, the Chair of the Senate Rules and Administration Committee, and the Secretary of the Senate, and transmit it to the Governor of the State of Minnesota."
+            },
+            {
+              "page": 29,
+              "text": "Daudt moved that House Concurrent Resolution No. 2 be now adopted."
+            },
+            {
+              "page": 29,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15496:253:HR1:2020-07-20:187:1",
+      "bill": "HR1",
+      "date": "2020-07-20",
+      "detailPage": "187",
+      "choice": "nay",
+      "yeas": 82,
+      "nays": 40,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HR0001",
+        "sha256": "009af423be69e58823d11133f125c1ffcda211cea2454f00dc568721b69251c3",
+        "bytes": 87329
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm",
+        "sha256": "7e96b443d0bc9041059c54977d17b8590f787e93d34710adc1a6741d5293db0b",
+        "bytes": 1921898
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS H. R. No. 1 Richardson Motion to Adopt",
+        "amendment": "",
+        "canonicalRosterSha256": "5f0653a1698a64525c40f056bac5b484c33dfa900a6e1c5488c08869754f3daa",
+        "namedListSha256": "ec1d4fc89d877ac249fa53f242799d6a5b6fd1c010b946e6a841ff33fd5b9a4c"
+      },
+      "stages": {
+        "tallies": 7,
+        "questions": 7,
+        "rosters": 7,
+        "outcomes": 6,
+        "explicitContext": 6
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:239",
+          "firstPrintedPage": 187,
+          "lastPrintedPage": 188,
+          "question": "The question was taken on the Richardson motion and the roll was called.",
+          "outcome": "The motion prevailed and House Resolution No. 1 was adopted.",
+          "yeas": 82,
+          "nays": 40,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": "yea"
+          },
+          "bill": "HR1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 187,
+            "text": "Richardson moved that House Resolution No. 1 be now adopted.",
+            "textSha256": "3890e3f49000bcf52c8d239bbb86c0f49be218e6e70dd1beddf5436ee7e8b5e9"
+          },
+          "contextTail": [
+            {
+              "page": 186,
+              "text": "Whereas, racism is a public health crisis affecting our entire state and a comprehensive and intersectional approach is necessary to address the crisis, Now, Therefore,"
+            },
+            {
+              "page": 186,
+              "text": "Be It Resolved by the House of Representatives of the State of Minnesota that it declares racism a public health crisis; and"
+            },
+            {
+              "page": 186,
+              "text": "Be It Further Resolved, based upon this affirmation, the Minnesota House of Representatives will actively participate in the dismantling of racism by:"
+            },
+            {
+              "page": 187,
+              "text": "Collaborating with the state's law and justice agencies and the community to work to ensure public confidence that public safety is administered equitably;"
+            },
+            {
+              "page": 187,
+              "text": "Studying, evaluating, and conducting an assessment of the existing policies and practices of the Minnesota House of Representatives through an intersectional lens of racial equity, setting measurable goals to advance equity through these policies and practices;"
+            },
+            {
+              "page": 187,
+              "text": "Conducting an assessment related to all human resources, vendor selection, including reviewing internal processes and practices related to hiring, promotions, and leadership appointments;"
+            },
+            {
+              "page": 187,
+              "text": "Enhancing data-driven education efforts on understanding, addressing, and dismantling racism, and how racism affects public health, family stability, early childhood education, economic development, public safety, housing, and the delivery of human services;"
+            },
+            {
+              "page": 187,
+              "text": "Supporting local, regional, and federal initiatives that advance efforts to dismantle systemic racism, partnering with local organizations with a demonstrated track record of confronting racism, and meaningfully engaging with communities of color;"
+            },
+            {
+              "page": 187,
+              "text": "Convening a House Select Committee on Minnesota's response to addressing racism as a public health crisis to ensure House legislative efforts are analyzed through an intersectional race equity lens; and"
+            },
+            {
+              "page": 187,
+              "text": "Hereby encouraging the Governor and the Senate to also adopt resolutions affirming that racism is a public health crisis resulting in disparities in family stability, health and mental wellness, education, employment, economic development, public safety, criminal justice, and housing."
+            },
+            {
+              "page": 187,
+              "text": "Richardson moved that House Resolution No. 1 be now adopted."
+            },
+            {
+              "page": 187,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "85544066ba7d2171a4059ee65dbeccfb5966413bccfb4ad128579dfa69cc3de3",
+          "canonicalRosterSha256": "5f0653a1698a64525c40f056bac5b484c33dfa900a6e1c5488c08869754f3daa",
+          "journalContextSha256": "781ac5a2247da21c367aa49680a27508765ecc2e0450de5ba56b4abf2b564d3d",
+          "prior": [
+            {
+              "page": 182,
+              "text": "Cantrell moved that S. F. No. 12 be substituted for H. F. No. 33 and that the House File be indefinitely postponed. The motion prevailed.",
+              "sha256": "e33140f6572d79ce08a22ac17ea580de5a03a382a2e7f17f4766857f3c6ba9c9"
+            },
+            {
+              "page": 182,
+              "text": "H. F. No. 28, A bill for an act relating to economic development; providing for exceptions to certain economic development grant programs during a peacetime emergency; amending Minnesota Statutes 2018, sections 116J.8748, subdivision 3; 116J.994, subdivision 6.",
+              "sha256": "445427a9d8d87e44022df6ef49d57d7dce3b3b01340dca2079f3676179008741"
+            },
+            {
+              "page": 182,
+              "text": "Reported the same back with the following amendments:",
+              "sha256": "9ef983d6ea67ecc0d66baa3f8f6ccc1837da37bf94b1865155e0993f9d1ff397"
+            },
+            {
+              "page": 183,
+              "text": "With the recommendation that when so amended the bill be re-referred to the Committee on Ways and Means.",
+              "sha256": "10f11b2737079b380d5915cc8ed13fa2c9ec705c4055f40cdaacae5738b8cda5"
+            },
+            {
+              "page": 183,
+              "text": "Reported the same back with the following amendments:",
+              "sha256": "9ef983d6ea67ecc0d66baa3f8f6ccc1837da37bf94b1865155e0993f9d1ff397"
+            },
+            {
+              "page": 183,
+              "text": "With the recommendation that when so amended the bill be re-referred to the Committee on Commerce.",
+              "sha256": "e6c433fa7da6387ee3527de6c100537925fc46e21c46edcaf46ac6679ec46ed9"
+            },
+            {
+              "page": 184,
+              "text": "H. F. No. 96, A bill for an act relating to education; modifying classroom placement and school attendance provisions; establishing an academic achievement rating system; codifying a teacher code of ethics in statute and repealing code of ethics in rule; modifying school meal policies; modifying teacher licensure provisions; restricting contracts with school employees; amending Minnesota Statutes 2018, sections 120A.36; 120A.38; 120B.11, subdivision 2; 121A.55; 122A.09, subdivision 2; 122A.181, subdivisions 1, 3, as amended, 4; 122A.182, subdivision 3, as amended; 122A.40, subdivision 3; 122A.41, by adding a subdivision; 124D.111; Minnesota Statutes 2019",
+              "sha256": "3923fc78bcfc0c27fe0a457401ad9f13f5debd1d994932dddff56b6c53d76449"
+            },
+            {
+              "page": 185,
+              "text": "Supplement, sections 120B.36, subdivision 1; 122A.635, subdivisions 1, 2, as amended; Laws 2019, First Special Session chapter 11, article 3, section 23, subdivision 6, as amended; proposing coding for new law in Minnesota Statutes, chapters 120B; 122A; repealing Minnesota Statutes 2018, section 122A.09, subdivision 1; Minnesota Rules, part 8710.2100, subparts 1, 2.",
+              "sha256": "6eaea7d1abdc9a7b91da9d4760d0c39070c6336cfb732992ac6b9c713b065cdb"
+            },
+            {
+              "page": 185,
+              "text": "H. F. No. 98, A bill for an act relating to public safety; regulating no-knock search warrants; amending Minnesota Statutes 2018, section 626.14.",
+              "sha256": "ef84c4c259cdd2bc9a4e3a51b56dbf61d5049affd69ae3d3e785e3a99a2f8608"
+            },
+            {
+              "page": 185,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 185,
+              "text": "House Resolution No. 1 was reported to the House.",
+              "sha256": "4e713dae607fcb546c746169c929310fb89cb5d070c7cf2bbff812b436d4a482"
+            },
+            {
+              "page": 186,
+              "text": "HOUSE RESOLUTION No. 1",
+              "sha256": "b2127bf5cd8bfdbf1b3176198f3f25b87675acc9f69581942699b92982b3cd88"
+            },
+            {
+              "page": 186,
+              "text": "A House resolution declaring racism a public health crisis.",
+              "sha256": "59e7318d2d57eae2e3d9418338df41a9156bff55baeb225eff197b655bb42789"
+            },
+            {
+              "page": 187,
+              "text": "Hereby encouraging the Governor and the Senate to also adopt resolutions affirming that racism is a public health crisis resulting in disparities in family stability, health and mental wellness, education, employment, economic development, public safety, criminal justice, and housing.",
+              "sha256": "7627817bfad3760d62fb9bcf3363538d2d8f15f7d88f1af35fa8a4dbc00bc701"
+            },
+            {
+              "page": 187,
+              "text": "Richardson moved that House Resolution No. 1 be now adopted.",
+              "sha256": "3890e3f49000bcf52c8d239bbb86c0f49be218e6e70dd1beddf5436ee7e8b5e9"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 187,
+          "tally": "The question was taken on the Richardson motion and the roll was called. There were 82 yeas and 40 nays as follows:",
+          "preceding": [
+            {
+              "page": 187,
+              "text": "Convening a House Select Committee on Minnesota's response to addressing racism as a public health crisis to ensure House legislative efforts are analyzed through an intersectional race equity lens; and"
+            },
+            {
+              "page": 187,
+              "text": "Hereby encouraging the Governor and the Senate to also adopt resolutions affirming that racism is a public health crisis resulting in disparities in family stability, health and mental wellness, education, employment, economic development, public safety, criminal justice, and housing."
+            },
+            {
+              "page": 187,
+              "text": "Richardson moved that House Resolution No. 1 be now adopted."
+            },
+            {
+              "page": 187,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15524:253:HR1:2020-07-20:187:1",
+      "bill": "HR1",
+      "date": "2020-07-20",
+      "detailPage": "187",
+      "choice": "yea",
+      "yeas": 82,
+      "nays": 40,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HR0001",
+        "sha256": "009af423be69e58823d11133f125c1ffcda211cea2454f00dc568721b69251c3",
+        "bytes": 87329
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm",
+        "sha256": "7e96b443d0bc9041059c54977d17b8590f787e93d34710adc1a6741d5293db0b",
+        "bytes": 1921898
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS H. R. No. 1 Richardson Motion to Adopt",
+        "amendment": "",
+        "canonicalRosterSha256": "5f0653a1698a64525c40f056bac5b484c33dfa900a6e1c5488c08869754f3daa",
+        "namedListSha256": "ec1d4fc89d877ac249fa53f242799d6a5b6fd1c010b946e6a841ff33fd5b9a4c"
+      },
+      "stages": {
+        "tallies": 7,
+        "questions": 7,
+        "rosters": 7,
+        "outcomes": 6,
+        "explicitContext": 6
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:239",
+          "firstPrintedPage": 187,
+          "lastPrintedPage": 188,
+          "question": "The question was taken on the Richardson motion and the roll was called.",
+          "outcome": "The motion prevailed and House Resolution No. 1 was adopted.",
+          "yeas": 82,
+          "nays": 40,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": "yea"
+          },
+          "bill": "HR1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 187,
+            "text": "Richardson moved that House Resolution No. 1 be now adopted.",
+            "textSha256": "3890e3f49000bcf52c8d239bbb86c0f49be218e6e70dd1beddf5436ee7e8b5e9"
+          },
+          "contextTail": [
+            {
+              "page": 186,
+              "text": "Whereas, racism is a public health crisis affecting our entire state and a comprehensive and intersectional approach is necessary to address the crisis, Now, Therefore,"
+            },
+            {
+              "page": 186,
+              "text": "Be It Resolved by the House of Representatives of the State of Minnesota that it declares racism a public health crisis; and"
+            },
+            {
+              "page": 186,
+              "text": "Be It Further Resolved, based upon this affirmation, the Minnesota House of Representatives will actively participate in the dismantling of racism by:"
+            },
+            {
+              "page": 187,
+              "text": "Collaborating with the state's law and justice agencies and the community to work to ensure public confidence that public safety is administered equitably;"
+            },
+            {
+              "page": 187,
+              "text": "Studying, evaluating, and conducting an assessment of the existing policies and practices of the Minnesota House of Representatives through an intersectional lens of racial equity, setting measurable goals to advance equity through these policies and practices;"
+            },
+            {
+              "page": 187,
+              "text": "Conducting an assessment related to all human resources, vendor selection, including reviewing internal processes and practices related to hiring, promotions, and leadership appointments;"
+            },
+            {
+              "page": 187,
+              "text": "Enhancing data-driven education efforts on understanding, addressing, and dismantling racism, and how racism affects public health, family stability, early childhood education, economic development, public safety, housing, and the delivery of human services;"
+            },
+            {
+              "page": 187,
+              "text": "Supporting local, regional, and federal initiatives that advance efforts to dismantle systemic racism, partnering with local organizations with a demonstrated track record of confronting racism, and meaningfully engaging with communities of color;"
+            },
+            {
+              "page": 187,
+              "text": "Convening a House Select Committee on Minnesota's response to addressing racism as a public health crisis to ensure House legislative efforts are analyzed through an intersectional race equity lens; and"
+            },
+            {
+              "page": 187,
+              "text": "Hereby encouraging the Governor and the Senate to also adopt resolutions affirming that racism is a public health crisis resulting in disparities in family stability, health and mental wellness, education, employment, economic development, public safety, criminal justice, and housing."
+            },
+            {
+              "page": 187,
+              "text": "Richardson moved that House Resolution No. 1 be now adopted."
+            },
+            {
+              "page": 187,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "85544066ba7d2171a4059ee65dbeccfb5966413bccfb4ad128579dfa69cc3de3",
+          "canonicalRosterSha256": "5f0653a1698a64525c40f056bac5b484c33dfa900a6e1c5488c08869754f3daa",
+          "journalContextSha256": "781ac5a2247da21c367aa49680a27508765ecc2e0450de5ba56b4abf2b564d3d",
+          "prior": [
+            {
+              "page": 182,
+              "text": "Cantrell moved that S. F. No. 12 be substituted for H. F. No. 33 and that the House File be indefinitely postponed. The motion prevailed.",
+              "sha256": "e33140f6572d79ce08a22ac17ea580de5a03a382a2e7f17f4766857f3c6ba9c9"
+            },
+            {
+              "page": 182,
+              "text": "H. F. No. 28, A bill for an act relating to economic development; providing for exceptions to certain economic development grant programs during a peacetime emergency; amending Minnesota Statutes 2018, sections 116J.8748, subdivision 3; 116J.994, subdivision 6.",
+              "sha256": "445427a9d8d87e44022df6ef49d57d7dce3b3b01340dca2079f3676179008741"
+            },
+            {
+              "page": 182,
+              "text": "Reported the same back with the following amendments:",
+              "sha256": "9ef983d6ea67ecc0d66baa3f8f6ccc1837da37bf94b1865155e0993f9d1ff397"
+            },
+            {
+              "page": 183,
+              "text": "With the recommendation that when so amended the bill be re-referred to the Committee on Ways and Means.",
+              "sha256": "10f11b2737079b380d5915cc8ed13fa2c9ec705c4055f40cdaacae5738b8cda5"
+            },
+            {
+              "page": 183,
+              "text": "Reported the same back with the following amendments:",
+              "sha256": "9ef983d6ea67ecc0d66baa3f8f6ccc1837da37bf94b1865155e0993f9d1ff397"
+            },
+            {
+              "page": 183,
+              "text": "With the recommendation that when so amended the bill be re-referred to the Committee on Commerce.",
+              "sha256": "e6c433fa7da6387ee3527de6c100537925fc46e21c46edcaf46ac6679ec46ed9"
+            },
+            {
+              "page": 184,
+              "text": "H. F. No. 96, A bill for an act relating to education; modifying classroom placement and school attendance provisions; establishing an academic achievement rating system; codifying a teacher code of ethics in statute and repealing code of ethics in rule; modifying school meal policies; modifying teacher licensure provisions; restricting contracts with school employees; amending Minnesota Statutes 2018, sections 120A.36; 120A.38; 120B.11, subdivision 2; 121A.55; 122A.09, subdivision 2; 122A.181, subdivisions 1, 3, as amended, 4; 122A.182, subdivision 3, as amended; 122A.40, subdivision 3; 122A.41, by adding a subdivision; 124D.111; Minnesota Statutes 2019",
+              "sha256": "3923fc78bcfc0c27fe0a457401ad9f13f5debd1d994932dddff56b6c53d76449"
+            },
+            {
+              "page": 185,
+              "text": "Supplement, sections 120B.36, subdivision 1; 122A.635, subdivisions 1, 2, as amended; Laws 2019, First Special Session chapter 11, article 3, section 23, subdivision 6, as amended; proposing coding for new law in Minnesota Statutes, chapters 120B; 122A; repealing Minnesota Statutes 2018, section 122A.09, subdivision 1; Minnesota Rules, part 8710.2100, subparts 1, 2.",
+              "sha256": "6eaea7d1abdc9a7b91da9d4760d0c39070c6336cfb732992ac6b9c713b065cdb"
+            },
+            {
+              "page": 185,
+              "text": "H. F. No. 98, A bill for an act relating to public safety; regulating no-knock search warrants; amending Minnesota Statutes 2018, section 626.14.",
+              "sha256": "ef84c4c259cdd2bc9a4e3a51b56dbf61d5049affd69ae3d3e785e3a99a2f8608"
+            },
+            {
+              "page": 185,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 185,
+              "text": "House Resolution No. 1 was reported to the House.",
+              "sha256": "4e713dae607fcb546c746169c929310fb89cb5d070c7cf2bbff812b436d4a482"
+            },
+            {
+              "page": 186,
+              "text": "HOUSE RESOLUTION No. 1",
+              "sha256": "b2127bf5cd8bfdbf1b3176198f3f25b87675acc9f69581942699b92982b3cd88"
+            },
+            {
+              "page": 186,
+              "text": "A House resolution declaring racism a public health crisis.",
+              "sha256": "59e7318d2d57eae2e3d9418338df41a9156bff55baeb225eff197b655bb42789"
+            },
+            {
+              "page": 187,
+              "text": "Hereby encouraging the Governor and the Senate to also adopt resolutions affirming that racism is a public health crisis resulting in disparities in family stability, health and mental wellness, education, employment, economic development, public safety, criminal justice, and housing.",
+              "sha256": "7627817bfad3760d62fb9bcf3363538d2d8f15f7d88f1af35fa8a4dbc00bc701"
+            },
+            {
+              "page": 187,
+              "text": "Richardson moved that House Resolution No. 1 be now adopted.",
+              "sha256": "3890e3f49000bcf52c8d239bbb86c0f49be218e6e70dd1beddf5436ee7e8b5e9"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 187,
+          "tally": "The question was taken on the Richardson motion and the roll was called. There were 82 yeas and 40 nays as follows:",
+          "preceding": [
+            {
+              "page": 187,
+              "text": "Convening a House Select Committee on Minnesota's response to addressing racism as a public health crisis to ensure House legislative efforts are analyzed through an intersectional race equity lens; and"
+            },
+            {
+              "page": 187,
+              "text": "Hereby encouraging the Governor and the Senate to also adopt resolutions affirming that racism is a public health crisis resulting in disparities in family stability, health and mental wellness, education, employment, economic development, public safety, criminal justice, and housing."
+            },
+            {
+              "page": 187,
+              "text": "Richardson moved that House Resolution No. 1 be now adopted."
+            },
+            {
+              "page": 187,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15496:254:HC1:2020-08-12:15:1",
+      "bill": "HC1",
+      "date": "2020-08-12",
+      "detailPage": "15",
+      "choice": "yea",
+      "yeas": 61,
+      "nays": 71,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=254&BillNumber=HC0001",
+        "sha256": "53b75ce7229d88972893a91655b8923910cb4bbf7e2cc65ae2c1cf23282c7abd",
+        "bytes": 87500
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0812001.htm",
+        "sha256": "9b1ce212e4a7aaf0265e0b712a279cad30a0c39218a9149d71f51aedc359d254",
+        "bytes": 353873
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS H.R. No. 1 Neu Motion to Suspend the Rules",
+        "amendment": "",
+        "canonicalRosterSha256": "b3ef97e6477a8acfb8fce05d352f28fc6782f23c433dbe454e40d3b03ac16732",
+        "namedListSha256": "a8460a0caeba91cb665b369b255fc76790975196bc585adb7ae4a6d1e0275410"
+      },
+      "stages": {
+        "tallies": 5,
+        "questions": 5,
+        "rosters": 5,
+        "outcomes": 5,
+        "explicitContext": 5
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:831",
+          "firstPrintedPage": 15,
+          "lastPrintedPage": 15,
+          "question": "The question was taken on the Neu motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 61,
+          "nays": 71,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 15,
+            "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+            "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+          },
+          "contextTail": [
+            {
+              "page": 14,
+              "text": "MOTIONS AND RESOLUTIONS"
+            },
+            {
+              "page": 14,
+              "text": "Cantrell moved that the names of Brand, Moller, Acomb, Masin and Lueck be added as authors on H. F. No. 1. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Nelson, M., moved that the name of Masin be added as an author on H. F. No. 4. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Hansen moved that the names of Morrison and Fischer be added as authors on H. F. No. 19. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Hansen moved that the names of Lillie and Fischer be added as authors on H. F. No. 21. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Ecklund moved that the name of Morrison be added as an author on H. F. No. 22. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Sandstede moved that the name of Sundin be added as an author on H. F. No. 28. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Neu introduced:"
+            },
+            {
+              "page": 14,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 15,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 15,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 15,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "406c1829ebd9cfc9841f81e658be06ce1a0445c12a1304eff2878109372aa1e5",
+          "canonicalRosterSha256": "b3ef97e6477a8acfb8fce05d352f28fc6782f23c433dbe454e40d3b03ac16732",
+          "journalContextSha256": "c503a50312f86a29a7dee2db6f7356a6b5871d68e98d27222f6030db5e6b4bb4",
+          "prior": [
+            {
+              "page": 13,
+              "text": "S. F. No. 1, A bill for an act relating to human services; modifying customized living quality improvement grants; extending portions of a COVID-19 peacetime emergency modification to economic assistance program application requirements; establishing retention and public health grants; appropriating money; amending Laws 2019, First Special Session chapter 9, article 4, section 28; article 14, section 2, subdivision 27; Laws 2020, First Special Session chapter 7, section 1, subdivision 2.",
+              "sha256": "719c5e42ecbb61f3b2f5ed2b193ce6a0b023cfe501a9495e71edb3e5b9fb8a98"
+            },
+            {
+              "page": 14,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 14,
+              "text": "Cantrell moved that the names of Brand, Moller, Acomb, Masin and Lueck be added as authors on H. F. No. 1. The motion prevailed.",
+              "sha256": "6502f7ca1fb3c0c21fcb5f93984e40bf1df6d177f3a3771b877423c069ea8b07"
+            },
+            {
+              "page": 14,
+              "text": "Nelson, M., moved that the name of Masin be added as an author on H. F. No. 4. The motion prevailed.",
+              "sha256": "c7e673b2bb9015a07aba517db66f7cc0756fb8cb27230a98dcbfa36d62564060"
+            },
+            {
+              "page": 14,
+              "text": "Hansen moved that the names of Morrison and Fischer be added as authors on H. F. No. 19. The motion prevailed.",
+              "sha256": "a93540772aaa13d49036debb95f81afc466dd7a3e71bef5dea7700b32e7d6df4"
+            },
+            {
+              "page": 14,
+              "text": "Hansen moved that the names of Lillie and Fischer be added as authors on H. F. No. 21. The motion prevailed.",
+              "sha256": "1a3c11689c7ccc1fc38866d4a3f7c39b3134feed3fab0f6377196ad89413431e"
+            },
+            {
+              "page": 14,
+              "text": "Ecklund moved that the name of Morrison be added as an author on H. F. No. 22. The motion prevailed.",
+              "sha256": "c7b8148af04300bd91d16dda003c8e3b2a4fede9fcbedb531ce3136fd4d7bf18"
+            },
+            {
+              "page": 14,
+              "text": "Sandstede moved that the name of Sundin be added as an author on H. F. No. 28. The motion prevailed.",
+              "sha256": "9c1ad145ce3aa6570935ed2132e196898c51e374f6f3c6d0b3865122ec12bcfc"
+            },
+            {
+              "page": 14,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 15,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 15,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+              "sha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 15,
+          "tally": "The question was taken on the Neu motion and the roll was called. There were 61 yeas and 71 nays as follows:",
+          "preceding": [
+            {
+              "page": 14,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 15,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 15,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 15,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "HOLD_EXPLICIT_DISCREPANCY",
+      "discrepancy": "DETAIL_DESCRIPTION_HR_VS_NATIVE_HC_AND_JOURNAL_HCR",
+      "reviewRequired": true
+    },
+    {
+      "key": "15524:254:HC1:2020-08-12:15:1",
+      "bill": "HC1",
+      "date": "2020-08-12",
+      "detailPage": "15",
+      "choice": "nay",
+      "yeas": 61,
+      "nays": 71,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=254&BillNumber=HC0001",
+        "sha256": "53b75ce7229d88972893a91655b8923910cb4bbf7e2cc65ae2c1cf23282c7abd",
+        "bytes": 87500
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0812001.htm",
+        "sha256": "9b1ce212e4a7aaf0265e0b712a279cad30a0c39218a9149d71f51aedc359d254",
+        "bytes": 353873
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS H.R. No. 1 Neu Motion to Suspend the Rules",
+        "amendment": "",
+        "canonicalRosterSha256": "b3ef97e6477a8acfb8fce05d352f28fc6782f23c433dbe454e40d3b03ac16732",
+        "namedListSha256": "a8460a0caeba91cb665b369b255fc76790975196bc585adb7ae4a6d1e0275410"
+      },
+      "stages": {
+        "tallies": 5,
+        "questions": 5,
+        "rosters": 5,
+        "outcomes": 5,
+        "explicitContext": 5
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:831",
+          "firstPrintedPage": 15,
+          "lastPrintedPage": 15,
+          "question": "The question was taken on the Neu motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 61,
+          "nays": 71,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 15,
+            "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+            "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+          },
+          "contextTail": [
+            {
+              "page": 14,
+              "text": "MOTIONS AND RESOLUTIONS"
+            },
+            {
+              "page": 14,
+              "text": "Cantrell moved that the names of Brand, Moller, Acomb, Masin and Lueck be added as authors on H. F. No. 1. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Nelson, M., moved that the name of Masin be added as an author on H. F. No. 4. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Hansen moved that the names of Morrison and Fischer be added as authors on H. F. No. 19. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Hansen moved that the names of Lillie and Fischer be added as authors on H. F. No. 21. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Ecklund moved that the name of Morrison be added as an author on H. F. No. 22. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Sandstede moved that the name of Sundin be added as an author on H. F. No. 28. The motion prevailed."
+            },
+            {
+              "page": 14,
+              "text": "Neu introduced:"
+            },
+            {
+              "page": 14,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 15,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 15,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 15,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "406c1829ebd9cfc9841f81e658be06ce1a0445c12a1304eff2878109372aa1e5",
+          "canonicalRosterSha256": "b3ef97e6477a8acfb8fce05d352f28fc6782f23c433dbe454e40d3b03ac16732",
+          "journalContextSha256": "c503a50312f86a29a7dee2db6f7356a6b5871d68e98d27222f6030db5e6b4bb4",
+          "prior": [
+            {
+              "page": 13,
+              "text": "S. F. No. 1, A bill for an act relating to human services; modifying customized living quality improvement grants; extending portions of a COVID-19 peacetime emergency modification to economic assistance program application requirements; establishing retention and public health grants; appropriating money; amending Laws 2019, First Special Session chapter 9, article 4, section 28; article 14, section 2, subdivision 27; Laws 2020, First Special Session chapter 7, section 1, subdivision 2.",
+              "sha256": "719c5e42ecbb61f3b2f5ed2b193ce6a0b023cfe501a9495e71edb3e5b9fb8a98"
+            },
+            {
+              "page": 14,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 14,
+              "text": "Cantrell moved that the names of Brand, Moller, Acomb, Masin and Lueck be added as authors on H. F. No. 1. The motion prevailed.",
+              "sha256": "6502f7ca1fb3c0c21fcb5f93984e40bf1df6d177f3a3771b877423c069ea8b07"
+            },
+            {
+              "page": 14,
+              "text": "Nelson, M., moved that the name of Masin be added as an author on H. F. No. 4. The motion prevailed.",
+              "sha256": "c7e673b2bb9015a07aba517db66f7cc0756fb8cb27230a98dcbfa36d62564060"
+            },
+            {
+              "page": 14,
+              "text": "Hansen moved that the names of Morrison and Fischer be added as authors on H. F. No. 19. The motion prevailed.",
+              "sha256": "a93540772aaa13d49036debb95f81afc466dd7a3e71bef5dea7700b32e7d6df4"
+            },
+            {
+              "page": 14,
+              "text": "Hansen moved that the names of Lillie and Fischer be added as authors on H. F. No. 21. The motion prevailed.",
+              "sha256": "1a3c11689c7ccc1fc38866d4a3f7c39b3134feed3fab0f6377196ad89413431e"
+            },
+            {
+              "page": 14,
+              "text": "Ecklund moved that the name of Morrison be added as an author on H. F. No. 22. The motion prevailed.",
+              "sha256": "c7b8148af04300bd91d16dda003c8e3b2a4fede9fcbedb531ce3136fd4d7bf18"
+            },
+            {
+              "page": 14,
+              "text": "Sandstede moved that the name of Sundin be added as an author on H. F. No. 28. The motion prevailed.",
+              "sha256": "9c1ad145ce3aa6570935ed2132e196898c51e374f6f3c6d0b3865122ec12bcfc"
+            },
+            {
+              "page": 14,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 15,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 15,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+              "sha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 15,
+          "tally": "The question was taken on the Neu motion and the roll was called. There were 61 yeas and 71 nays as follows:",
+          "preceding": [
+            {
+              "page": 14,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 15,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 15,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 15,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "HOLD_EXPLICIT_DISCREPANCY",
+      "discrepancy": "DETAIL_DESCRIPTION_HR_VS_NATIVE_HC_AND_JOURNAL_HCR",
+      "reviewRequired": true
+    },
+    {
+      "key": "15496:255:HC1:2020-09-11:no-journal:1",
+      "bill": "HC1",
+      "date": "2020-09-11",
+      "detailPage": null,
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 67,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=255&BillNumber=HC0001",
+        "sha256": "9eac07edc490d2b617c9e1dcccbdbef3d96a8bc872afe6a04867060cba29942a",
+        "bytes": 87470
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0911001.htm",
+        "sha256": "8da7b461dad1d5aa12c95be12d72e602fe3fd4021ec921b1f873f51cef26a573",
+        "bytes": 199778
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "12:00 NOON FRIDAY Neu Motion to Suspend HCR1 SEPTEMBER 11, 2020",
+        "amendment": "",
+        "canonicalRosterSha256": "dcd6196c27cbfade6ab6a26f4f2784c70bbcfec206a5eef9240e2a375ddbf7be",
+        "namedListSha256": "decee69835eed41e90415bb3a520220bebcfc22fd8f49e5c6a8ae305d3f461c1"
+      },
+      "stages": {
+        "tallies": 1,
+        "questions": 1,
+        "rosters": 1,
+        "outcomes": 1,
+        "explicitContext": 1
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:280",
+          "firstPrintedPage": 13,
+          "lastPrintedPage": 13,
+          "question": "The question recurred on the Neu motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 64,
+          "nays": 67,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12,
+            "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+            "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+          },
+          "contextTail": [
+            {
+              "page": 12,
+              "text": "Ecklund moved that the names of Hansen, Becker-Finn and Lee be added as authors on H. F. No. 19. The motion prevailed."
+            },
+            {
+              "page": 12,
+              "text": "Hansen moved that the name of Becker-Finn be added as an author on H. F. No. 21. The motion prevailed."
+            },
+            {
+              "page": 12,
+              "text": "Koznick moved that the name of Haley be added as an author on H. F. No. 26. The motion prevailed."
+            },
+            {
+              "page": 12,
+              "text": "Daudt introduced:"
+            },
+            {
+              "page": 12,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 12,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 12,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 12,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 12,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 12,
+              "text": "Davids raised a point of order pursuant to \"Mason's Manual of Legislative Procedure\" and the Rules of the House relating to debate. The Speaker ruled the point of order well taken."
+            },
+            {
+              "page": 13,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 13,
+              "text": "Winkler raised a point of order relating to voting. The Speaker ruled the point of order well taken."
+            }
+          ],
+          "namedListSha256": "d4b9e0c033aefd63c9f786c1dc6f45c92f97f96c41edab5240a581aa9aeb467c",
+          "canonicalRosterSha256": "dcd6196c27cbfade6ab6a26f4f2784c70bbcfec206a5eef9240e2a375ddbf7be",
+          "journalContextSha256": "d65eb8d189775c42e61aff5cefd395879f0e2799a1f6d115523b1ab531df8f3d",
+          "prior": [
+            {
+              "page": 9,
+              "text": "H. F. No. 23, A bill for an act relating to natural resources; modifying previous appropriations for no child left inside program; amending Laws 2019, First Special Session chapter 4, article 1, section 3, subdivision 6.",
+              "sha256": "2169ba66b5da520aa5872844885eadee906ad7942f9985767b328551a3ace7dd"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 24, A bill for an act relating to environment; modifying previous appropriation from environment and natural resources trust fund; amending Laws 2018, chapter 214, article 4, section 2, subdivision 9.",
+              "sha256": "df7108b02e5073e684336b886b6b07ee9f2a09678669de6e2fc824ce5d7bd20b"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 26, A bill for an act relating to public safety; providing for certain enhancements to local public safety; authorizing grants for community safety and security programs; establishing a grant to the city of Minneapolis to build a community house; governing transit safety, fare payment compliance, administrative citations, and reporting; establishing a multijurisdictional entity dedicated to addressing crime in and around the public transit system in the metropolitan area; establishing penalties; transferring and appropriating money; amending Minnesota Statutes 2018, sections 299A.642, subdivision 4; 473.407, by adding a subdivision; 609.855, by adding a subdivision; proposing coding for new law in Minnesota Statutes, chapter 473.",
+              "sha256": "68f9cb09d49056fdd4a21f03224968ee8dc92df9742c37c0bbeca02d3077bd34"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 27, A bill for an act relating to local government; authorizing the Polk County Law Library to transfer money in fiscal reserve to Polk County for technological improvements to county courthouse; permitting addition of unorganized territory in Itasca County to Harris Township, notwithstanding the petition requirement; amending Minnesota Statutes 2018, section 134A.17.",
+              "sha256": "89c798168fa6f783b8478d6994f0d089a36d633717883660f96e81b69be57615"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 31, A bill for an act relating to data; providing that data held by law enforcement agencies regarding the person or entity that posted bail is public; requiring notice to the agency having custody of the arrested or detained person when bail or a bond is posted; amending Minnesota Statutes 2018, sections 13.82, subdivision 2; 629.53; 629.67; 629.70.",
+              "sha256": "40b18baffd97e9c56078dc67644bf9ad403eb26f1ff55a65abf7da569bcbddbb"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 32, A bill for an act relating to education; modifying teacher licensing, hiring, and dismissal; amending Minnesota Statutes 2018, sections 122A.181, subdivisions 1, 3, as amended; 122A.40, subdivision 3; 122A.41, by adding a subdivision.",
+              "sha256": "2a97dfef5ebe1c07069088697f7dad1f7d3b3f1b74dd8489e4e1895168b1052a"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 33, A bill for an act relating to education; requiring a public school to provide transportation for nonpublic students on each day the nonpublic student has an on-site instructional day during the 2020-2021 school year; amending Minnesota Statutes 2018, section 123B.84.",
+              "sha256": "508bc2bddb3ceddd69de0e87141db3b62626aa6ccdb1107dc0cb9f408b8a4f80"
+            },
+            {
+              "page": 12,
+              "text": "transfer flexibility; defining distance learning; requiring a report; amending Minnesota Statutes 2019 Supplement, section 126C.05, subdivision 1; Laws 2020, chapter 116, article 3, section 8; proposing coding for new law in Minnesota Statutes, chapter 120A.",
+              "sha256": "9561473468b1296c5fefbd3637f272ada031c34497f820bc876d2632634526ea"
+            },
+            {
+              "page": 12,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 12,
+              "text": "Ecklund moved that the names of Hansen, Becker-Finn and Lee be added as authors on H. F. No. 19. The motion prevailed.",
+              "sha256": "13839b59464512bc4c763573fee27624a042e8f6513d138f7cd846f55f0ce1fc"
+            },
+            {
+              "page": 12,
+              "text": "Hansen moved that the name of Becker-Finn be added as an author on H. F. No. 21. The motion prevailed.",
+              "sha256": "b09a958f249dedf6857177f00f021744d415e8459ab2055ebcfce6ad194f53c2"
+            },
+            {
+              "page": 12,
+              "text": "Koznick moved that the name of Haley be added as an author on H. F. No. 26. The motion prevailed.",
+              "sha256": "c93b50253d8de93b69b2d7855947eb48c387dabd493b46cf7ea05601a9d612c0"
+            },
+            {
+              "page": 12,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 12,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 12,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+              "sha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 13,
+          "tally": "The question recurred on the Neu motion and the roll was called. There were 64 yeas and 67 nays as follows:",
+          "preceding": [
+            {
+              "page": 12,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 12,
+              "text": "Davids raised a point of order pursuant to \"Mason's Manual of Legislative Procedure\" and the Rules of the House relating to debate. The Speaker ruled the point of order well taken."
+            },
+            {
+              "page": 13,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 13,
+              "text": "Winkler raised a point of order relating to voting. The Speaker ruled the point of order well taken."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "HOLD_EXPLICIT_DISCREPANCY",
+      "discrepancy": "DETAIL_LOCATOR_ABSENT_JOURNAL_PAGE_13_UNIQUE",
+      "reviewRequired": true
+    },
+    {
+      "key": "15524:255:HC1:2020-09-11:no-journal:1",
+      "bill": "HC1",
+      "date": "2020-09-11",
+      "detailPage": null,
+      "choice": "nay",
+      "yeas": 64,
+      "nays": 67,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=255&BillNumber=HC0001",
+        "sha256": "9eac07edc490d2b617c9e1dcccbdbef3d96a8bc872afe6a04867060cba29942a",
+        "bytes": 87470
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0911001.htm",
+        "sha256": "8da7b461dad1d5aa12c95be12d72e602fe3fd4021ec921b1f873f51cef26a573",
+        "bytes": 199778
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "12:00 NOON FRIDAY Neu Motion to Suspend HCR1 SEPTEMBER 11, 2020",
+        "amendment": "",
+        "canonicalRosterSha256": "dcd6196c27cbfade6ab6a26f4f2784c70bbcfec206a5eef9240e2a375ddbf7be",
+        "namedListSha256": "decee69835eed41e90415bb3a520220bebcfc22fd8f49e5c6a8ae305d3f461c1"
+      },
+      "stages": {
+        "tallies": 1,
+        "questions": 1,
+        "rosters": 1,
+        "outcomes": 1,
+        "explicitContext": 1
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:280",
+          "firstPrintedPage": 13,
+          "lastPrintedPage": 13,
+          "question": "The question recurred on the Neu motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 64,
+          "nays": 67,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12,
+            "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+            "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+          },
+          "contextTail": [
+            {
+              "page": 12,
+              "text": "Ecklund moved that the names of Hansen, Becker-Finn and Lee be added as authors on H. F. No. 19. The motion prevailed."
+            },
+            {
+              "page": 12,
+              "text": "Hansen moved that the name of Becker-Finn be added as an author on H. F. No. 21. The motion prevailed."
+            },
+            {
+              "page": 12,
+              "text": "Koznick moved that the name of Haley be added as an author on H. F. No. 26. The motion prevailed."
+            },
+            {
+              "page": 12,
+              "text": "Daudt introduced:"
+            },
+            {
+              "page": 12,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 12,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 12,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 12,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 12,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 12,
+              "text": "Davids raised a point of order pursuant to \"Mason's Manual of Legislative Procedure\" and the Rules of the House relating to debate. The Speaker ruled the point of order well taken."
+            },
+            {
+              "page": 13,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 13,
+              "text": "Winkler raised a point of order relating to voting. The Speaker ruled the point of order well taken."
+            }
+          ],
+          "namedListSha256": "d4b9e0c033aefd63c9f786c1dc6f45c92f97f96c41edab5240a581aa9aeb467c",
+          "canonicalRosterSha256": "dcd6196c27cbfade6ab6a26f4f2784c70bbcfec206a5eef9240e2a375ddbf7be",
+          "journalContextSha256": "d65eb8d189775c42e61aff5cefd395879f0e2799a1f6d115523b1ab531df8f3d",
+          "prior": [
+            {
+              "page": 9,
+              "text": "H. F. No. 23, A bill for an act relating to natural resources; modifying previous appropriations for no child left inside program; amending Laws 2019, First Special Session chapter 4, article 1, section 3, subdivision 6.",
+              "sha256": "2169ba66b5da520aa5872844885eadee906ad7942f9985767b328551a3ace7dd"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 24, A bill for an act relating to environment; modifying previous appropriation from environment and natural resources trust fund; amending Laws 2018, chapter 214, article 4, section 2, subdivision 9.",
+              "sha256": "df7108b02e5073e684336b886b6b07ee9f2a09678669de6e2fc824ce5d7bd20b"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 26, A bill for an act relating to public safety; providing for certain enhancements to local public safety; authorizing grants for community safety and security programs; establishing a grant to the city of Minneapolis to build a community house; governing transit safety, fare payment compliance, administrative citations, and reporting; establishing a multijurisdictional entity dedicated to addressing crime in and around the public transit system in the metropolitan area; establishing penalties; transferring and appropriating money; amending Minnesota Statutes 2018, sections 299A.642, subdivision 4; 473.407, by adding a subdivision; 609.855, by adding a subdivision; proposing coding for new law in Minnesota Statutes, chapter 473.",
+              "sha256": "68f9cb09d49056fdd4a21f03224968ee8dc92df9742c37c0bbeca02d3077bd34"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 27, A bill for an act relating to local government; authorizing the Polk County Law Library to transfer money in fiscal reserve to Polk County for technological improvements to county courthouse; permitting addition of unorganized territory in Itasca County to Harris Township, notwithstanding the petition requirement; amending Minnesota Statutes 2018, section 134A.17.",
+              "sha256": "89c798168fa6f783b8478d6994f0d089a36d633717883660f96e81b69be57615"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 31, A bill for an act relating to data; providing that data held by law enforcement agencies regarding the person or entity that posted bail is public; requiring notice to the agency having custody of the arrested or detained person when bail or a bond is posted; amending Minnesota Statutes 2018, sections 13.82, subdivision 2; 629.53; 629.67; 629.70.",
+              "sha256": "40b18baffd97e9c56078dc67644bf9ad403eb26f1ff55a65abf7da569bcbddbb"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 32, A bill for an act relating to education; modifying teacher licensing, hiring, and dismissal; amending Minnesota Statutes 2018, sections 122A.181, subdivisions 1, 3, as amended; 122A.40, subdivision 3; 122A.41, by adding a subdivision.",
+              "sha256": "2a97dfef5ebe1c07069088697f7dad1f7d3b3f1b74dd8489e4e1895168b1052a"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 33, A bill for an act relating to education; requiring a public school to provide transportation for nonpublic students on each day the nonpublic student has an on-site instructional day during the 2020-2021 school year; amending Minnesota Statutes 2018, section 123B.84.",
+              "sha256": "508bc2bddb3ceddd69de0e87141db3b62626aa6ccdb1107dc0cb9f408b8a4f80"
+            },
+            {
+              "page": 12,
+              "text": "transfer flexibility; defining distance learning; requiring a report; amending Minnesota Statutes 2019 Supplement, section 126C.05, subdivision 1; Laws 2020, chapter 116, article 3, section 8; proposing coding for new law in Minnesota Statutes, chapter 120A.",
+              "sha256": "9561473468b1296c5fefbd3637f272ada031c34497f820bc876d2632634526ea"
+            },
+            {
+              "page": 12,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 12,
+              "text": "Ecklund moved that the names of Hansen, Becker-Finn and Lee be added as authors on H. F. No. 19. The motion prevailed.",
+              "sha256": "13839b59464512bc4c763573fee27624a042e8f6513d138f7cd846f55f0ce1fc"
+            },
+            {
+              "page": 12,
+              "text": "Hansen moved that the name of Becker-Finn be added as an author on H. F. No. 21. The motion prevailed.",
+              "sha256": "b09a958f249dedf6857177f00f021744d415e8459ab2055ebcfce6ad194f53c2"
+            },
+            {
+              "page": 12,
+              "text": "Koznick moved that the name of Haley be added as an author on H. F. No. 26. The motion prevailed.",
+              "sha256": "c93b50253d8de93b69b2d7855947eb48c387dabd493b46cf7ea05601a9d612c0"
+            },
+            {
+              "page": 12,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 12,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 12,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+              "sha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 13,
+          "tally": "The question recurred on the Neu motion and the roll was called. There were 64 yeas and 67 nays as follows:",
+          "preceding": [
+            {
+              "page": 12,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 12,
+              "text": "Davids raised a point of order pursuant to \"Mason's Manual of Legislative Procedure\" and the Rules of the House relating to debate. The Speaker ruled the point of order well taken."
+            },
+            {
+              "page": 13,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 13,
+              "text": "Winkler raised a point of order relating to voting. The Speaker ruled the point of order well taken."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938098,
+      "decision": "HOLD_EXPLICIT_DISCREPANCY",
+      "discrepancy": "DETAIL_LOCATOR_ABSENT_JOURNAL_PAGE_13_UNIQUE",
+      "reviewRequired": true
+    },
+    {
+      "key": "15496:256:HC1:2020-10-12:13:1",
+      "bill": "HC1",
+      "date": "2020-10-12",
+      "detailPage": "13",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 69,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=256&BillNumber=HC0001",
+        "sha256": "3b90b95733e7578e8930b645d59442c07aa1d6f46dfe8fd492a2b4a8d3216c14",
+        "bytes": 87506
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J1012001.htm",
+        "sha256": "559329bfb49829fdb9c064bd655ae9d90308d49386033112e1a1def6b8562feb",
+        "bytes": 376816
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS Motion to Suspend Rules HCR1 Neu Motion",
+        "amendment": "",
+        "canonicalRosterSha256": "34dc8fb04328e1075bb31cbbace9984962a124d23b8f75e6848a40440a0493b9",
+        "namedListSha256": "534791a49c5fda75e602966e8d2a16108413d9096f392c5bd2f14541da64f00e"
+      },
+      "stages": {
+        "tallies": 5,
+        "questions": 5,
+        "rosters": 5,
+        "outcomes": 5,
+        "explicitContext": 5
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:296",
+          "firstPrintedPage": 13,
+          "lastPrintedPage": 14,
+          "question": "The question was taken on the Neu motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 64,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13,
+            "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+            "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+          },
+          "contextTail": [
+            {
+              "page": 12,
+              "text": "H. F. No. 42, A bill for an act relating to state government finance; establishing a supplemental state budget; appropriating money, transferring money, and reducing appropriations to support state government activities."
+            },
+            {
+              "page": 12,
+              "text": "The bill was read for the first time and referred to the Committee on Ways and Means."
+            },
+            {
+              "page": 13,
+              "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed."
+            },
+            {
+              "page": 13,
+              "text": "RECESS"
+            },
+            {
+              "page": 13,
+              "text": "RECONVENED"
+            },
+            {
+              "page": 13,
+              "text": "The House reconvened and was called to order by the Speaker."
+            },
+            {
+              "page": 13,
+              "text": "MOTIONS AND RESOLUTIONS"
+            },
+            {
+              "page": 13,
+              "text": "Daudt introduced:"
+            },
+            {
+              "page": 13,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 13,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 13,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 13,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "18dde0e74240b36b752aa5a3babeb8236ff1d4f7f8d288fa18b60611c24822b9",
+          "canonicalRosterSha256": "34dc8fb04328e1075bb31cbbace9984962a124d23b8f75e6848a40440a0493b9",
+          "journalContextSha256": "bbdc0e16538c5cddb8d87ff97dfa73d35a9f587e8ea2e441c89ff48527732292",
+          "prior": [
+            {
+              "page": 10,
+              "text": "H. F. No. 26, A bill for an act relating to data; providing that data held by law enforcement agencies regarding the person or entity that posted bail is public; requiring notice to the agency having custody of the arrested or detained person when bail or a bond is posted; amending Minnesota Statutes 2018, sections 13.82, subdivision 2; 629.53; 629.67; 629.70.",
+              "sha256": "035f0373e14c0cf6a2ebbc406c4e4abd7a85a17a25bc10e3ed6b124798604f35"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 27, A bill for an act relating to elections; modifying certain requirements related to investigations of suspicious activity in a voter registration application or absentee ballot application; specifying certain persons who are permitted to mail or deliver an absentee ballot on behalf of a voter; establishing a criminal penalty; establishing a voting fraud penalty assessment; amending Minnesota Statutes 2018, sections 201.275; 203B.03, subdivision 1; 203B.08, subdivision 1; proposing coding for new law in Minnesota Statutes, chapter 609.",
+              "sha256": "4e95b9982d7ba211118483c33e3168401f8947ed88b672e76051efba65b1d040"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 28, A bill for an act relating to open meetings; requiring public comments at all open meetings of public bodies, including those conducted by electronic means; amending Minnesota Statutes 2018, sections 13D.015, subdivisions 2, 4; 13D.021, subdivisions 1, 3; 35.0661, subdivision 1; 41A.0235; 41B.026; 116L.03, subdivision 8; 116M.15, subdivision 5; 116U.25; 129C.105; 134.31, subdivision 7; 176.102, subdivision 3c; 248.10; 256.482, subdivision 5b; 256.975, subdivision 2a; 256C.28, subdivision 7; 268A.02, subdivision 3; 326B.32, subdivision 7; 326B.435, subdivision 7; 326B.925, subdivision 7; 462A.041; Minnesota Statutes 2019 Supplement, section 13D.02, subdivision 1, as amended; proposing coding for new law in Minnesota Statutes, chapter 13D.",
+              "sha256": "de190d451b366eae3854b88160ee54d5deeeea5d035045880c7f06d65726fdab"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 31, A bill for an act relating to education; modifying teacher licensing, hiring, and dismissal; amending Minnesota Statutes 2018, sections 122A.181, subdivisions 1, 3, as amended; 122A.40, subdivision 3; 122A.41, by adding a subdivision.",
+              "sha256": "ae7561abb6485f63665f0d68200fee1ef89d0bc45f5121ffa3c7328df7060619"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 32, A bill for an act relating to education; requiring a public school to provide transportation for nonpublic students on each day the nonpublic student has an on-site instructional day during the 2020-2021 school year; amending Minnesota Statutes 2018, section 123B.84.",
+              "sha256": "cf18842369e024c6114dd9b065e3e660b76c440ae51f1752c02f39af5eb6de34"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 35, A bill for an act relating to education; authorizing school boards to establish and operate a safe learning plan for the 2020-2021 school year; establishing a parent-based distance learning program for the 2020‐2021 school year; modifying the school calendar for the 2020-2021 school year; extending school district fund transfer flexibility; defining distance learning; requiring a report; amending Minnesota Statutes 2019 Supplement, section 126C.05, subdivision 1; Laws 2020, chapter 116, article 3, section 8; proposing coding for new law in Minnesota Statutes, chapter 120A.",
+              "sha256": "6dfdf4e5da73eedbb6f9c251e238bd47753e0b733a13c20e3eeae7d9a1076f4b"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 36, A bill for an act relating to taxation; individual income; modifying the K-12 education expense subtraction and credit; extending the credit to tuition; increasing the subtraction and credit amounts; increasing the income phaseout for the credit; adjusting the credit and subtraction amounts and credit phaseout thresholds for inflation; amending Minnesota Statutes 2018, sections 290.0132, subdivision 4; 290.0674, subdivision 2; Minnesota Statutes 2019 Supplement, section 290.0674, subdivision 1.",
+              "sha256": "b76ffdd60d595e2eb9c2abc6fd068c8064dcad6916ddccc05ddaf59ce44cc470"
+            },
+            {
+              "page": 12,
+              "text": "H. F. No. 37, A bill for an act relating to elections; prohibiting certain methods of compensation related to absentee voting; requiring identification of individuals acting as an agent for an absentee voter; requiring identification of individuals providing assistance to a voter in a polling place; prohibiting certain activities related to voter registration and absentee voting; increasing criminal penalties; amending Minnesota Statutes 2018, sections 203B.03, by adding a subdivision; 203B.08, subdivision 1; 204C.15, subdivision 1; 211B.07; 211B.13, subdivision 1.",
+              "sha256": "e3f6ae5bd1b08611948ccbae3c5cbf464fcd212ce604e4a7a25d277e423de3be"
+            },
+            {
+              "page": 12,
+              "text": "H. F. No. 38, A bill for an act relating to environment; prohibiting consideration of greenhouse gas emissions for agricultural permits; amending Minnesota Statutes 2018, section 116.07, subdivision 4a.",
+              "sha256": "d72bafadb17a28ec7b1457d6b94fe64dc3817527736ef961d3435087dc4c8aed"
+            },
+            {
+              "page": 12,
+              "text": "H. F. No. 41, A bill for an act relating to state government; modifying the definition of holiday; amending Minnesota Statutes 2018, section 645.44, subdivision 5.",
+              "sha256": "a307b6411355c13a67136d3999d08e36651b49bbf8730fa7d0ee4dadd1703ba4"
+            },
+            {
+              "page": 13,
+              "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed.",
+              "sha256": "a469218b95ce8ed4a83c1075e19fced5a77ee6f7f46f8528ce295a4f0760b256"
+            },
+            {
+              "page": 13,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 13,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 13,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 13,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+              "sha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 13,
+          "tally": "The question was taken on the Neu motion and the roll was called. There were 64 yeas and 69 nays as follows:",
+          "preceding": [
+            {
+              "page": 13,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 13,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 13,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 13,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938395,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15524:256:HC1:2020-10-12:13:1",
+      "bill": "HC1",
+      "date": "2020-10-12",
+      "detailPage": "13",
+      "choice": "nay",
+      "yeas": 64,
+      "nays": 69,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=256&BillNumber=HC0001",
+        "sha256": "3b90b95733e7578e8930b645d59442c07aa1d6f46dfe8fd492a2b4a8d3216c14",
+        "bytes": 87506
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J1012001.htm",
+        "sha256": "559329bfb49829fdb9c064bd655ae9d90308d49386033112e1a1def6b8562feb",
+        "bytes": 376816
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS Motion to Suspend Rules HCR1 Neu Motion",
+        "amendment": "",
+        "canonicalRosterSha256": "34dc8fb04328e1075bb31cbbace9984962a124d23b8f75e6848a40440a0493b9",
+        "namedListSha256": "534791a49c5fda75e602966e8d2a16108413d9096f392c5bd2f14541da64f00e"
+      },
+      "stages": {
+        "tallies": 5,
+        "questions": 5,
+        "rosters": 5,
+        "outcomes": 5,
+        "explicitContext": 5
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:296",
+          "firstPrintedPage": 13,
+          "lastPrintedPage": 14,
+          "question": "The question was taken on the Neu motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 64,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13,
+            "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+            "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+          },
+          "contextTail": [
+            {
+              "page": 12,
+              "text": "H. F. No. 42, A bill for an act relating to state government finance; establishing a supplemental state budget; appropriating money, transferring money, and reducing appropriations to support state government activities."
+            },
+            {
+              "page": 12,
+              "text": "The bill was read for the first time and referred to the Committee on Ways and Means."
+            },
+            {
+              "page": 13,
+              "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed."
+            },
+            {
+              "page": 13,
+              "text": "RECESS"
+            },
+            {
+              "page": 13,
+              "text": "RECONVENED"
+            },
+            {
+              "page": 13,
+              "text": "The House reconvened and was called to order by the Speaker."
+            },
+            {
+              "page": 13,
+              "text": "MOTIONS AND RESOLUTIONS"
+            },
+            {
+              "page": 13,
+              "text": "Daudt introduced:"
+            },
+            {
+              "page": 13,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 13,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 13,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 13,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "18dde0e74240b36b752aa5a3babeb8236ff1d4f7f8d288fa18b60611c24822b9",
+          "canonicalRosterSha256": "34dc8fb04328e1075bb31cbbace9984962a124d23b8f75e6848a40440a0493b9",
+          "journalContextSha256": "bbdc0e16538c5cddb8d87ff97dfa73d35a9f587e8ea2e441c89ff48527732292",
+          "prior": [
+            {
+              "page": 10,
+              "text": "H. F. No. 26, A bill for an act relating to data; providing that data held by law enforcement agencies regarding the person or entity that posted bail is public; requiring notice to the agency having custody of the arrested or detained person when bail or a bond is posted; amending Minnesota Statutes 2018, sections 13.82, subdivision 2; 629.53; 629.67; 629.70.",
+              "sha256": "035f0373e14c0cf6a2ebbc406c4e4abd7a85a17a25bc10e3ed6b124798604f35"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 27, A bill for an act relating to elections; modifying certain requirements related to investigations of suspicious activity in a voter registration application or absentee ballot application; specifying certain persons who are permitted to mail or deliver an absentee ballot on behalf of a voter; establishing a criminal penalty; establishing a voting fraud penalty assessment; amending Minnesota Statutes 2018, sections 201.275; 203B.03, subdivision 1; 203B.08, subdivision 1; proposing coding for new law in Minnesota Statutes, chapter 609.",
+              "sha256": "4e95b9982d7ba211118483c33e3168401f8947ed88b672e76051efba65b1d040"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 28, A bill for an act relating to open meetings; requiring public comments at all open meetings of public bodies, including those conducted by electronic means; amending Minnesota Statutes 2018, sections 13D.015, subdivisions 2, 4; 13D.021, subdivisions 1, 3; 35.0661, subdivision 1; 41A.0235; 41B.026; 116L.03, subdivision 8; 116M.15, subdivision 5; 116U.25; 129C.105; 134.31, subdivision 7; 176.102, subdivision 3c; 248.10; 256.482, subdivision 5b; 256.975, subdivision 2a; 256C.28, subdivision 7; 268A.02, subdivision 3; 326B.32, subdivision 7; 326B.435, subdivision 7; 326B.925, subdivision 7; 462A.041; Minnesota Statutes 2019 Supplement, section 13D.02, subdivision 1, as amended; proposing coding for new law in Minnesota Statutes, chapter 13D.",
+              "sha256": "de190d451b366eae3854b88160ee54d5deeeea5d035045880c7f06d65726fdab"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 31, A bill for an act relating to education; modifying teacher licensing, hiring, and dismissal; amending Minnesota Statutes 2018, sections 122A.181, subdivisions 1, 3, as amended; 122A.40, subdivision 3; 122A.41, by adding a subdivision.",
+              "sha256": "ae7561abb6485f63665f0d68200fee1ef89d0bc45f5121ffa3c7328df7060619"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 32, A bill for an act relating to education; requiring a public school to provide transportation for nonpublic students on each day the nonpublic student has an on-site instructional day during the 2020-2021 school year; amending Minnesota Statutes 2018, section 123B.84.",
+              "sha256": "cf18842369e024c6114dd9b065e3e660b76c440ae51f1752c02f39af5eb6de34"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 35, A bill for an act relating to education; authorizing school boards to establish and operate a safe learning plan for the 2020-2021 school year; establishing a parent-based distance learning program for the 2020‐2021 school year; modifying the school calendar for the 2020-2021 school year; extending school district fund transfer flexibility; defining distance learning; requiring a report; amending Minnesota Statutes 2019 Supplement, section 126C.05, subdivision 1; Laws 2020, chapter 116, article 3, section 8; proposing coding for new law in Minnesota Statutes, chapter 120A.",
+              "sha256": "6dfdf4e5da73eedbb6f9c251e238bd47753e0b733a13c20e3eeae7d9a1076f4b"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 36, A bill for an act relating to taxation; individual income; modifying the K-12 education expense subtraction and credit; extending the credit to tuition; increasing the subtraction and credit amounts; increasing the income phaseout for the credit; adjusting the credit and subtraction amounts and credit phaseout thresholds for inflation; amending Minnesota Statutes 2018, sections 290.0132, subdivision 4; 290.0674, subdivision 2; Minnesota Statutes 2019 Supplement, section 290.0674, subdivision 1.",
+              "sha256": "b76ffdd60d595e2eb9c2abc6fd068c8064dcad6916ddccc05ddaf59ce44cc470"
+            },
+            {
+              "page": 12,
+              "text": "H. F. No. 37, A bill for an act relating to elections; prohibiting certain methods of compensation related to absentee voting; requiring identification of individuals acting as an agent for an absentee voter; requiring identification of individuals providing assistance to a voter in a polling place; prohibiting certain activities related to voter registration and absentee voting; increasing criminal penalties; amending Minnesota Statutes 2018, sections 203B.03, by adding a subdivision; 203B.08, subdivision 1; 204C.15, subdivision 1; 211B.07; 211B.13, subdivision 1.",
+              "sha256": "e3f6ae5bd1b08611948ccbae3c5cbf464fcd212ce604e4a7a25d277e423de3be"
+            },
+            {
+              "page": 12,
+              "text": "H. F. No. 38, A bill for an act relating to environment; prohibiting consideration of greenhouse gas emissions for agricultural permits; amending Minnesota Statutes 2018, section 116.07, subdivision 4a.",
+              "sha256": "d72bafadb17a28ec7b1457d6b94fe64dc3817527736ef961d3435087dc4c8aed"
+            },
+            {
+              "page": 12,
+              "text": "H. F. No. 41, A bill for an act relating to state government; modifying the definition of holiday; amending Minnesota Statutes 2018, section 645.44, subdivision 5.",
+              "sha256": "a307b6411355c13a67136d3999d08e36651b49bbf8730fa7d0ee4dadd1703ba4"
+            },
+            {
+              "page": 13,
+              "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed.",
+              "sha256": "a469218b95ce8ed4a83c1075e19fced5a77ee6f7f46f8528ce295a4f0760b256"
+            },
+            {
+              "page": 13,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 13,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 13,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 13,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+              "sha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 13,
+          "tally": "The question was taken on the Neu motion and the roll was called. There were 64 yeas and 69 nays as follows:",
+          "preceding": [
+            {
+              "page": 13,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 13,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 13,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 13,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938395,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15496:259:HC1:2020-12-14:23:1",
+      "bill": "HC1",
+      "date": "2020-12-14",
+      "detailPage": "23",
+      "choice": "yea",
+      "yeas": 62,
+      "nays": 63,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=259&BillNumber=HC0001",
+        "sha256": "2dd740d0fcdbd91883460e27918547143011b997b4d3abffe8d2213424b806d5",
+        "bytes": 87393
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm",
+        "sha256": "fbeee8c61e8e1bef6c0647591896b165f85b92ee1789d8ffc2af61dd65cf8b2f",
+        "bytes": 486624
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS H. C. R. 1 Neu motion - Suspension of Rule",
+        "amendment": "",
+        "canonicalRosterSha256": "a956ef9a0161beac1d73f14fe25daaa3e3e029eb683de4d0444f08909eb02592",
+        "namedListSha256": "635b01284147b60eb8e6e3481e8488361b7409db6b8e5b7258e9fb00db4b01b7"
+      },
+      "stages": {
+        "tallies": 7,
+        "questions": 7,
+        "rosters": 7,
+        "outcomes": 7,
+        "explicitContext": 5
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:1205",
+          "firstPrintedPage": 23,
+          "lastPrintedPage": 24,
+          "question": "The question was taken on the Neu motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 62,
+          "nays": 63,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 23,
+            "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+            "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+          },
+          "contextTail": [
+            {
+              "page": 23,
+              "text": "Howard withdrew his pending motion that an urgency be declared so that H. F. No. 7 be given its second and third readings and be placed upon its final passage."
+            },
+            {
+              "page": 23,
+              "text": "Halverson was excused between the hours of 12:25 a.m. and 2:00 a.m."
+            },
+            {
+              "page": 23,
+              "text": "Daudt introduced:"
+            },
+            {
+              "page": 23,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 23,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 23,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 23,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 23,
+              "text": "Hausman was excused for the remainder of today's session."
+            }
+          ],
+          "namedListSha256": "ba315df0e68322b8d6641c53815e779f51838e1945ea339b84418693af7dbab9",
+          "canonicalRosterSha256": "a956ef9a0161beac1d73f14fe25daaa3e3e029eb683de4d0444f08909eb02592",
+          "journalContextSha256": "c474e690cdcb34463166286f6d5f213a7f066e8406f4f8cd218a17e1d2479b49",
+          "prior": [
+            {
+              "page": 23,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 23,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 23,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+              "sha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 23,
+          "tally": "The question was taken on the Neu motion and the roll was called. There were 62 yeas and 63 nays as follows:",
+          "preceding": [
+            {
+              "page": 23,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 23,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 23,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 23,
+              "text": "Hausman was excused for the remainder of today's session."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938395,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15524:259:HC1:2020-12-14:23:1",
+      "bill": "HC1",
+      "date": "2020-12-14",
+      "detailPage": "23",
+      "choice": "nay",
+      "yeas": 62,
+      "nays": 63,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=259&BillNumber=HC0001",
+        "sha256": "2dd740d0fcdbd91883460e27918547143011b997b4d3abffe8d2213424b806d5",
+        "bytes": 87393
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J1214001.htm",
+        "sha256": "fbeee8c61e8e1bef6c0647591896b165f85b92ee1789d8ffc2af61dd65cf8b2f",
+        "bytes": 486624
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS H. C. R. 1 Neu motion - Suspension of Rule",
+        "amendment": "",
+        "canonicalRosterSha256": "a956ef9a0161beac1d73f14fe25daaa3e3e029eb683de4d0444f08909eb02592",
+        "namedListSha256": "635b01284147b60eb8e6e3481e8488361b7409db6b8e5b7258e9fb00db4b01b7"
+      },
+      "stages": {
+        "tallies": 7,
+        "questions": 7,
+        "rosters": 7,
+        "outcomes": 7,
+        "explicitContext": 5
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:1205",
+          "firstPrintedPage": 23,
+          "lastPrintedPage": 24,
+          "question": "The question was taken on the Neu motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 62,
+          "nays": 63,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": "HC1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 23,
+            "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+            "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+          },
+          "contextTail": [
+            {
+              "page": 23,
+              "text": "Howard withdrew his pending motion that an urgency be declared so that H. F. No. 7 be given its second and third readings and be placed upon its final passage."
+            },
+            {
+              "page": 23,
+              "text": "Halverson was excused between the hours of 12:25 a.m. and 2:00 a.m."
+            },
+            {
+              "page": 23,
+              "text": "Daudt introduced:"
+            },
+            {
+              "page": 23,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 23,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 23,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 23,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 23,
+              "text": "Hausman was excused for the remainder of today's session."
+            }
+          ],
+          "namedListSha256": "ba315df0e68322b8d6641c53815e779f51838e1945ea339b84418693af7dbab9",
+          "canonicalRosterSha256": "a956ef9a0161beac1d73f14fe25daaa3e3e029eb683de4d0444f08909eb02592",
+          "journalContextSha256": "c474e690cdcb34463166286f6d5f213a7f066e8406f4f8cd218a17e1d2479b49",
+          "prior": [
+            {
+              "page": 23,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 23,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 23,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+              "sha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 23,
+          "tally": "The question was taken on the Neu motion and the roll was called. There were 62 yeas and 63 nays as follows:",
+          "preceding": [
+            {
+              "page": 23,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 23,
+              "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 23,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 23,
+              "text": "Hausman was excused for the remainder of today's session."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938395,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15496:257:HR1:2021-01-25:204:1",
+      "bill": "HR1",
+      "date": "2021-01-25",
+      "detailPage": "204",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 68,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HR0001",
+        "sha256": "7ea49942bc6adf538f663682a05caa411fec116d1dbc2b1f5f85285845f32c15",
+        "bytes": 93156
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0125007.htm",
+        "sha256": "e4e8bf3d23b5f243b66e0cd1b42ee8d3645bf4825a729b8366988550439afb1a",
+        "bytes": 333400
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.R. NO. 1 MOTIONS AND RESOLUTIONS Oral Amendment",
+        "amendment": "Neu Brindley",
+        "canonicalRosterSha256": "3aea04feee23c002a0089a37c140f241f986a5039ec6f9a0f8d38c8641c4e168",
+        "namedListSha256": "d9d969096949dce8db0c8cb806eaa947db297d07e712f936e7865e5f4b84d34d"
+      },
+      "stages": {
+        "tallies": 2,
+        "questions": 2,
+        "rosters": 2,
+        "outcomes": 2,
+        "explicitContext": 1
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:505",
+          "firstPrintedPage": 204,
+          "lastPrintedPage": 204,
+          "question": "The question was taken on the Neu Brindley amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HR1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 203,
+            "text": "Neu Brindley moved to amend House Resolution No. 1, the first engrossment, as amended, as follows:",
+            "textSha256": "e32370adbcb328e212a2118312c014d1fa0e8bca5c92e36eef25b19056a92fcd"
+          },
+          "contextTail": [
+            {
+              "page": 203,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 203,
+              "text": "Winkler raised a point of order pursuant to section 101 of \"Mason's Manual of Legislative Procedure,\" relating to Debate Is Limited to the Question Before the House. The Speaker ruled the point of order well taken."
+            },
+            {
+              "page": 203,
+              "text": "Drazkowski offered an amendment to the Drazkowski amendment to House Resolution No. 1, the first engrossment."
+            },
+            {
+              "page": 203,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 203,
+              "text": "Winkler raised a point of order pursuant to rule 3.21 that the Drazkowski amendment to the Drazkowski amendment was not in order. The Speaker ruled the point of order well taken and the Drazkowski amendment to the Drazkowski amendment out of order."
+            },
+            {
+              "page": 203,
+              "text": "The question recurred on the Drazkowski amendment to House Resolution No. 1, the first engrossment. The motion did not prevail and the amendment was not adopted."
+            },
+            {
+              "page": 203,
+              "text": "Neu Brindley moved to amend House Resolution No. 1, the first engrossment, as follows:"
+            },
+            {
+              "page": 203,
+              "text": "Page 1, line 4, delete \"and the elections of the other states\""
+            },
+            {
+              "page": 203,
+              "text": "The motion prevailed and the amendment was adopted."
+            },
+            {
+              "page": 203,
+              "text": "Neu Brindley moved to amend House Resolution No. 1, the first engrossment, as amended, as follows:"
+            },
+            {
+              "page": 203,
+              "text": "Page 2, line 14, delete \"democracy\" and insert \"Constitutional Republic\""
+            },
+            {
+              "page": 203,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "41f441c05d37aa28d670a3e382c498f3d7281cc7ddcd6aede0f64223fa42bf83",
+          "canonicalRosterSha256": "3aea04feee23c002a0089a37c140f241f986a5039ec6f9a0f8d38c8641c4e168",
+          "journalContextSha256": "c781c470e13d2c3b829056b9873c714929c784fac9aa2e70d7aa3286f3cd8cad",
+          "prior": [
+            {
+              "page": 201,
+              "text": "Erickson moved that the name of Scott be added as an author on H. F. No. 261. The motion prevailed.",
+              "sha256": "f47c7a9f2062b945ced09778459dbd7eb15cbdc851ceeec1e4ccf8ad6cb81b28"
+            },
+            {
+              "page": 201,
+              "text": "Hassan moved that the name of Becker-Finn be added as an author on H. F. No. 265. The motion prevailed.",
+              "sha256": "a10328b1aa87ec30f3e4a362dd3de2e523ce8794afb6bc6df318a5b7c7f51960"
+            },
+            {
+              "page": 201,
+              "text": "Morrison moved that the names of Edelson and Moller be added as authors on H. F. No. 269. The motion prevailed.",
+              "sha256": "8617f1dd4ad5d59782e5fcc9547186a7f5aec219a6ebdb44cff4b6f1b8908dde"
+            },
+            {
+              "page": 201,
+              "text": "House Resolution No. 1, the first engrossment, was reported to the House.",
+              "sha256": "2b696c9d77da78b4d3289d63e7d518a0dc9aa70f170b944941708bad7811d6f6"
+            },
+            {
+              "page": 201,
+              "text": "HOUSE RESOLUTION No. 1",
+              "sha256": "b2127bf5cd8bfdbf1b3176198f3f25b87675acc9f69581942699b92982b3cd88"
+            },
+            {
+              "page": 201,
+              "text": "A House resolution condemning violence and violent rhetoric directed at our United States Capitol and state capitols, and affirming support for democracy, rule of law, and the certified results of Minnesota's election and the elections of the other states.",
+              "sha256": "c3fc1f21a6866a703c036c9dd95d3fa4e6e9ab72b0944bd0255b9ace025dc22c"
+            },
+            {
+              "page": 201,
+              "text": "Whereas, pursuant to the 12th Amendment to the United States Constitution, the United States Congress was gathering in joint session to certify the Electoral College results; and",
+              "sha256": "2613b1a10805e899740f999f306bb295b3f3ac0b6d6e5bf0ece38c63ea9fe612"
+            },
+            {
+              "page": 202,
+              "text": "Long moved that House Resolution No. 1 be now adopted.",
+              "sha256": "498320505f4a1ba43339386d5dbcc40a473f7e56ea798b5e2b874ca7aab5d2d3"
+            },
+            {
+              "page": 202,
+              "text": "Drazkowski moved to amend House Resolution No. 1, the first engrossment, as follows:",
+              "sha256": "f83144c241bfe694d920535ded91dd491305ec6e814d4c1541d6d4faa1d779f5"
+            },
+            {
+              "page": 203,
+              "text": "Drazkowski offered an amendment to the Drazkowski amendment to House Resolution No. 1, the first engrossment.",
+              "sha256": "5d5986001302357271d5029083eedb23aecae2d51eb9226b611504dad39481a1"
+            },
+            {
+              "page": 203,
+              "text": "Winkler raised a point of order pursuant to rule 3.21 that the Drazkowski amendment to the Drazkowski amendment was not in order. The Speaker ruled the point of order well taken and the Drazkowski amendment to the Drazkowski amendment out of order.",
+              "sha256": "150c371426477478033f376c652a1593af3a02a1878eaf7c88a4caaa580f579f"
+            },
+            {
+              "page": 203,
+              "text": "The question recurred on the Drazkowski amendment to House Resolution No. 1, the first engrossment. The motion did not prevail and the amendment was not adopted.",
+              "sha256": "0b9899e84faeb200205b195d948e653facd6ad4dc7f7c131fa76da403eec743e"
+            },
+            {
+              "page": 203,
+              "text": "Neu Brindley moved to amend House Resolution No. 1, the first engrossment, as follows:",
+              "sha256": "44a5f3182c290723672ab251e83ee8949d1e505aa01beeb332622faec7849793"
+            },
+            {
+              "page": 203,
+              "text": "The motion prevailed and the amendment was adopted.",
+              "sha256": "52ddc686639416b2dc17a6f2cf7a7a51434345724be95967dc4c37668dab0416"
+            },
+            {
+              "page": 203,
+              "text": "Neu Brindley moved to amend House Resolution No. 1, the first engrossment, as amended, as follows:",
+              "sha256": "e32370adbcb328e212a2118312c014d1fa0e8bca5c92e36eef25b19056a92fcd"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 204,
+          "tally": "The question was taken on the Neu Brindley amendment and the roll was called. There were 64 yeas and 68 nays as follows:",
+          "preceding": [
+            {
+              "page": 203,
+              "text": "The motion prevailed and the amendment was adopted."
+            },
+            {
+              "page": 203,
+              "text": "Neu Brindley moved to amend House Resolution No. 1, the first engrossment, as amended, as follows:"
+            },
+            {
+              "page": 203,
+              "text": "Page 2, line 14, delete \"democracy\" and insert \"Constitutional Republic\""
+            },
+            {
+              "page": 203,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938395,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    },
+    {
+      "key": "15496:299:HC1:2021-06-14:11:1",
+      "bill": "HC1",
+      "date": "2021-06-14",
+      "detailPage": "11",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 68,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HC0001",
+        "sha256": "73bf6be2306a430544525ff6ebd2fd6083767a20dd446771435ebecdd19755ae",
+        "bytes": 87493
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0614001.htm",
+        "sha256": "05c1dbf05acef4be19567d1d5f1d38506e6fbc242a6a1d2f7fb531f9c86f91a8",
+        "bytes": 204941
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.C.R. NO. 1 MOTIONS AND RESOLUTIONS Daudt motion Suspension of Rules",
+        "amendment": "",
+        "canonicalRosterSha256": "f66ffba4208e8b10aa0e1df7e0abcb09a08bf43aaa55f1d5bba6e9c0b4931fbc",
+        "namedListSha256": "9dbbaacf54249a6004648ebd66c20c56038ec75d4356cef5cf539fbc4cb7121a"
+      },
+      "stages": {
+        "tallies": 1,
+        "questions": 1,
+        "rosters": 1,
+        "outcomes": 1,
+        "explicitContext": 1
+      },
+      "fullRosterMatches": 1,
+      "pageMatches": 1,
+      "matches": [
+        {
+          "rollId": "0:262",
+          "firstPrintedPage": 11,
+          "lastPrintedPage": 12,
+          "question": "The question was taken on the Daudt motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 64,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HC1",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11,
+            "text": "Daudt moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+            "textSha256": "70833c46c67de722ef3ed32df8cb31e840749e4ec2017edf7ffbc7aac7533238"
+          },
+          "contextTail": [
+            {
+              "page": 11,
+              "text": "Haley introduced:"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 31, A bill for an act relating to capital investment; appropriating money for the port of Wabasha; authorizing the sale and issuance of state bonds."
+            },
+            {
+              "page": 11,
+              "text": "The bill was read for the first time and referred to the Committee on Capital Investment."
+            },
+            {
+              "page": 11,
+              "text": "Haley introduced:"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 32, A bill for an act relating to state government; establishing a COVID-19 public health disaster response; terminating the peacetime emergency declared in Executive Order No. 20-01."
+            },
+            {
+              "page": 11,
+              "text": "The bill was read for the first time and referred to the Committee on Rules and Legislative Administration."
+            },
+            {
+              "page": 11,
+              "text": "MOTIONS AND RESOLUTIONS"
+            },
+            {
+              "page": 11,
+              "text": "Daudt introduced:"
+            },
+            {
+              "page": 11,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 11,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 11,
+              "text": "Daudt moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 11,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "9e905265fab61e7fcc760c76c4c59f92ed054e0f845e495a777794092bb501c7",
+          "canonicalRosterSha256": "f66ffba4208e8b10aa0e1df7e0abcb09a08bf43aaa55f1d5bba6e9c0b4931fbc",
+          "journalContextSha256": "c17b92061f38c6db7011ae1884c9b2e5fd2bf0eb4eaea75ee6f231e50eef163a",
+          "prior": [
+            {
+              "page": 6,
+              "text": "H. F. No. 7, A bill for an act relating to higher education; providing funding and policy changes for the Office of Higher Education, Minnesota State Colleges and Universities, the University of Minnesota, and the Mayo Clinic; creating and modifying certain student aid programs; restricting limitations on student access to transcripts; modifying certain school accountability provisions; expanding the hunger-free campus designation; establishing a pilot project; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 136A.101, subdivision 5a; 136A.121, subdivisions 2, 6, 9; 136A.123, subdivision 1; 136A.125, subdivisions 2, 4; 136A.126, subdivisions 1, 4; 136A.1275; 136A.1704; 136A.1791; 136A.246, subdivisions 1, 2, 3, 4, 5, 6, 7, 8, by adding a subdivision; 136A.63, subdivision 2; 136A.645; 136A.653, subdivision 5; 136A.675; 136A.68; 136A.822, subdivision 12; 1",
+              "sha256": "fd14054c4322fe3ea994e001db5d9e9838df9ae9e605e907c5e789e19b79d765"
+            },
+            {
+              "page": 6,
+              "text": "H. F. No. 8, A bill for an act relating to agriculture; establishing a budget for the Department of Agriculture, the Board of Animal Health, the Agricultural Utilization Research Institute, and the Office of Broadband Development; creating a program and an account; requiring reports; appropriating money; amending Minnesota Statutes 2020, section 17.055, by adding a subdivision; proposing coding for new law in Minnesota Statutes, chapter 32D.",
+              "sha256": "2423c88fa33ab1623266e502a6854cc23cc6aed37c78fce2bc1a716edc2dbac9"
+            },
+            {
+              "page": 7,
+              "text": "H. F. No. 9, A bill for an act relating to taxation; providing for financing and operation of state and local government; providing conformity and nonconformity to certain federal tax law changes; modifying individual income and corporate franchise taxes, sales and use taxes, partnership taxes, special and excise taxes, property taxes, local government aids, and provisions related to local taxes, tax increment financing, public finance, and other miscellaneous taxes and tax provisions; modifying certain income tax credits and authorizing new credits; modifying and providing for partnership audits; providing for a pass-through entity tax; modifying sales tax exemptions; providing for reduction of accelerated sales tax payments; modifying vapor and tobacco tax provisions; modifying and providing certain property tax exemptions; modifying property classification provisions; modifying local ",
+              "sha256": "c98cece6a222a1c0523e7eb84ff84220e36996fcfc19cf134595f47fc1672317"
+            },
+            {
+              "page": 8,
+              "text": "H. F. No. 12, A bill for an act relating to state government; changing the deadline for the November forecast; amending Minnesota Statutes 2020, section 16A.103, subdivision 1.",
+              "sha256": "a4adcc87fedac6a150448848815828bd2915f3ef203701fabdd4b4d89439b8ed"
+            },
+            {
+              "page": 8,
+              "text": "H. F. No. 13, A bill for an act relating to state government; appropriating money from outdoor heritage, clean water, parks and trails, and arts and cultural heritage funds; modifying and extending prior appropriations; modifying restrictions on using money from outdoor heritage fund; modifying joint exercise of powers provisions; requiring reports; amending Minnesota Statutes 2020, sections 97A.056, subdivision 9; 471.59, subdivision 1; Laws 2017, chapter 91, article 2, sections 3; 5; 6; 8; Laws 2019, First Special Session chapter 2, article 2, sections 3; 4; 5; 6; 7; 8; 9; article 4, section 2, subdivision 6; Laws 2020, chapter 104, article 1, section 2, subdivision 5.",
+              "sha256": "64ca0ab398340470cb718fc554e2a6f03cc8edcf0831351eac49762840227a1a"
+            },
+            {
+              "page": 8,
+              "text": "H. F. No. 14, A bill for an act relating to capital investment; amending prior appropriations for capital improvement projects; refunding deposits to bond issuers on applications for bonding authority allocations from the 2020 housing pool; amending Laws 2020, Fifth Special Session chapter 3, article 1, sections 16, subdivisions 7, 36; 20, subdivision 5; 22, subdivisions 18, 19, 21, 23, 28, 33.",
+              "sha256": "33403d6cf4b0afc83a8c23207f16a0bd151bd5524a1bb6cb0ad05e94a072a71d"
+            },
+            {
+              "page": 9,
+              "text": "H. F. No. 19, A bill for an act relating to taxation; payment in lieu of taxes; adding parcels and modifying payment for Lake Vermilion-Soudan Underground Mine State Park; amending Minnesota Statutes 2020, section 477A.17.",
+              "sha256": "ef7868fa34d4abb9acd5ced815f10d8c83f96e7f5591dab09b15f558d5cd8059"
+            },
+            {
+              "page": 9,
+              "text": "H. F. No. 22, A bill for an act relating to state government; defining public health emergency; clarifying governor's authority to declare a peacetime emergency for a public health emergency; prohibiting adjournment during a peacetime emergency; requiring reports and public hearings; establishing a process to terminate certain orders and rules; prescribing the form of certain orders and rules; modifying vote and quorum requirements during a peacetime emergency; amending Minnesota Statutes 2020, sections 4.035, subdivision 1; 12.03, by adding a subdivision; 12.31, subdivision 2; 12.32.",
+              "sha256": "7ec365c140778fdf0753f623347d76ddb3afffc526d62ac3c2c7403c16e7cfd7"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 28, A bill for an act relating to emergency management; protecting citizen rights; specifying citizen responsibilities; establishing a civil cause of action; defining terms; requiring legislative approval to extend a declared emergency beyond five days; requiring legislative approval before certain executive orders and rules may have the force and effect of law; amending Minnesota Statutes 2020, sections 12.03, subdivision 1e, by adding subdivisions; 12.21, subdivision 3; 12.31, subdivisions 2, 3; 12.32; 12.36; 12.61, subdivision 2; proposing coding for new law in Minnesota Statutes, chapter 12; repealing Minnesota Statutes 2020, section 12.45.",
+              "sha256": "81236fcce9f3fab85c4bb4f5bffc1f277e6d4a0a9567c1a30c3669b185459576"
+            },
+            {
+              "page": 10,
+              "text": "H. F. No. 29, A bill for an act relating to public safety; providing that a person may not be denied the right to purchase, own, possess, or carry a firearm solely on the basis that the person is enrolled as a patient in the medical cannabis registry; amending Minnesota Statutes 2020, sections 624.712, by adding subdivisions; 624.713, subdivision 1; 624.714, subdivision 6; 624.7142, subdivision 1; 624.7151; proposing coding for new law in Minnesota Statutes, chapter 624.",
+              "sha256": "31ff0da1815ca2e6def9e8be238370e7eb95ca6d479a98f940509da3f0228316"
+            },
+            {
+              "page": 11,
+              "text": "H. F. No. 30, A bill for an act relating to taxation; property; requiring state to pay costs of property tax judgments against state-assessed property; appropriating money; amending Minnesota Statutes 2020, section 278.12.",
+              "sha256": "171757be1faefc1f6c22dd87b7d5315e9347d245fe08fb072b58a48ec99de28d"
+            },
+            {
+              "page": 11,
+              "text": "MOTIONS AND RESOLUTIONS",
+              "sha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78"
+            },
+            {
+              "page": 11,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b).",
+              "sha256": "0eea475335e6999d8b4b7a09c5fb8292118b9870ab9c11f596ff14d8b88efa05"
+            },
+            {
+              "page": 11,
+              "text": "MOTION TO SUSPEND RULES",
+              "sha256": "2a66d5773eee98fca51ffb4a44bc4477d276ec87e6605ce4170d9e12bd94ab71"
+            },
+            {
+              "page": 11,
+              "text": "Daudt moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+              "sha256": "70833c46c67de722ef3ed32df8cb31e840749e4ec2017edf7ffbc7aac7533238"
+            }
+          ]
+        }
+      ],
+      "tallyHints": [
+        {
+          "page": 11,
+          "tally": "The question was taken on the Daudt motion and the roll was called. There were 64 yeas and 68 nays as follows:",
+          "preceding": [
+            {
+              "page": 11,
+              "text": "House Concurrent Resolution No. 1, A House concurrent resolution relating to Minnesota's peacetime emergency; terminating the peacetime emergency pursuant to the authority granted under Minnesota Statutes, section 12.31, subdivision 2, paragraph (b)."
+            },
+            {
+              "page": 11,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 11,
+              "text": "Daudt moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption."
+            },
+            {
+              "page": 11,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ]
+        }
+      ],
+      "status": "RESOLUTION_REVIEW_REQUIRED",
+      "jobId": 149346938395,
+      "decision": "EXACT_REPLAY_REVIEW_CANDIDATE",
+      "discrepancy": null,
+      "reviewRequired": true
+    }
+  ],
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "newStrongPromotion": false
+}
