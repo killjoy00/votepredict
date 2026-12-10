@@ -98,3 +98,8 @@ The next unchanged frozen government-house-3 tranche is 29 detail URLs and 69 ex
 ## December 9 — government-house-4 preparation (unmarked)
 
 House-3 run 48336878307 terminal partial failure: 26 originals and 60 existing choices retained, three motion mismatches held (HF0445, HF1077, HF3035). Operator primary read-only rollback matched all 26 receipt/body pins and both ledger event hashes. Independent terminal review requested under #1698; no self-certification. Keep failed sources separately held pending exact replay proof, no blind retry. Prepare only the next frozen government-house-4 tranche (29 sources, 37 existing choices) from unchanged baseline blob f1aef9720af6e05e3a5eb3df6d487a042cb90376. Do not activate before independent terminal clearance, exact-head and current-main CI, fresh daily ledger, lock, receipt and competing-workflow checks. Preserve existing source and execution limits, no new admission or deployment. This preparation is unmarked.
+
+
+## December 9 Chicago — house-5 preparation (unmarked)
+
+House-4 run 48445958567 independently cleared under #1698 comment 7571445880: 29 originals, 37 existing choices, zero failures; baseline 113/179 originals and 461/533 choices. Next frozen house-5 tranche 29 sources/29 choices, manifest f1aef9720af6e05e3a5eb3df6d487a042cb90376. Require exact-head/main CI, fresh Chicago ledger, lock, receipt and competing-workflow checks before existing marked squash. No recovery retry, admission, workflow change or deployment.
