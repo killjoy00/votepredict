@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-10",
+  "diagnosticHead": "47dec0d5b9ba44090f67e13632a1bb3d9e047d31",
+  "runId": 48479395392,
+  "jobId": 148922899735,
+  "summary": {
+    "targets": 3,
+    "reviewable": 3,
+    "holds": 0,
+    "requests": 5,
+    "bytes": 2124177,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+  },
+  "rows": [
+    {
+      "key": "15496:257:HF445:2021-02-10:376:1",
+      "legacyEventKey": "257:HF445:2021-02-10:376:1",
+      "panelEventKey": "257:HF445:2021-02-10:376:2",
+      "bill": "HF445",
+      "date": "2021-02-10",
+      "detailPage": "376",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 62,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+        "sha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+        "bytes": 105301
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0210012.htm",
+        "sha256": "7397cf8e95fe0962866ff45f9175ab8e468eef6098403e727fe2e4a45325d6a4",
+        "bytes": 377135
+      },
+      "rawBodyRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 445 REPORTS OF STANDING COMMITTEES AND DIVISIONS Adoption",
+        "amendment": "",
+        "canonicalRosterSha256": "5b17218bfc256cf4adce6fd9b8b5c4907a4c8a72fdbe06d7c383a4a13ef0a1b8",
+        "namedListSha256": "cfa09ca2e55952001acd990f5f68e891d74c60de47a775e5c7feb56b292b0fc3"
+      },
+      "stages": {
+        "tallies": 2,
+        "questions": 2,
+        "rosters": 2,
+        "outcomes": 1,
+        "explicitContext": 1
+      },
+      "rosterMatches": [
+        {
+          "exactOutcome": true,
+          "chain": null,
+          "rollId": "0:409",
+          "firstPrintedPage": 376,
+          "lastPrintedPage": 376,
+          "question": "The question was taken on the adoption of the Majority Report from the Committee on Ways and Means relating to H. F. No. 445 and the roll was called.",
+          "outcome": "The Majority Report from the Committee on Ways and Means relating to H. F. No. 445 was adopted.",
+          "yeas": 70,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF445",
+          "contextMethod": "explicit_question_or_excusal_reference",
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 375,
+              "text": "The question recurred on the adoption of the Majority Report from the Committee on Ways and Means relating to H. F. No. 445."
+            },
+            {
+              "page": 375,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "64da51f5cfd081de389c3d4601d610512e7ac3432f6534612c26b778292f911c",
+          "canonicalRosterSha256": "5b17218bfc256cf4adce6fd9b8b5c4907a4c8a72fdbe06d7c383a4a13ef0a1b8",
+          "journalContextSha256": "8cbe94fa6a1c79c6dd0bd6a50132e81ed039b3c8d4540e50788eff4e05ad7ad9",
+          "semantic": {
+            "expected": null,
+            "actual": null,
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          }
+        }
+      ],
+      "pageMatchCount": 1,
+      "strictMatchCount": 1,
+      "knownCompetitors": [
+        {
+          "eventKey": "257:HF445:2021-02-10:375:1",
+          "page": "375"
+        }
+      ],
+      "status": "EXACT_EVENT_REVIEW_CANDIDATE",
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15496:257:HF445:2021-02-18:519:3",
+      "legacyEventKey": "257:HF445:2021-02-18:519:3",
+      "panelEventKey": "257:HF445:2021-02-18:519:4",
+      "bill": "HF445",
+      "date": "2021-02-18",
+      "detailPage": "519",
+      "choice": "nay",
+      "yeas": 62,
+      "nays": 72,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+        "sha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+        "bytes": 105301
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0218016.htm",
+        "sha256": "861ec4bceba59077dd76bec8b38f72b3b8a9ca15a20c0556d3c4cb66d9363c0f",
+        "bytes": 725479
+      },
+      "rawBodyRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 4,
+        "description": "H.F. NO. 445 MOTIONS AND RESOLUTIONS Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "716848b085d5f2d341fc61ae8b36132c918167cf99661441c1a923775eb4b660",
+        "namedListSha256": "58ff85439ecfe176a1848dab8e2f83d6b176ea8c6ebc73b0ed748e324e37da69"
+      },
+      "stages": {
+        "tallies": 2,
+        "questions": 2,
+        "rosters": 2,
+        "outcomes": 2,
+        "explicitContext": 2
+      },
+      "rosterMatches": [
+        {
+          "exactOutcome": true,
+          "chain": null,
+          "rollId": "0:1432",
+          "firstPrintedPage": 519,
+          "lastPrintedPage": 520,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was not passed, as amended.",
+          "yeas": 62,
+          "nays": 72,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF445",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 519,
+            "text": "H. F. No. 445, A bill for an act relating to public safety; establishing State Aid For Emergencies (SAFE) account and aid program to reimburse local governments and state agencies for expenses incurred in responding to emergencies; requiring model policy on law enforcement responses to public assemblies; transferring money to SAFE account; appropriating money; amending Minnesota Statutes 2020, section 626.8459; proposing coding for new law in Minnesota Statutes, chapters 299A; 626.",
+            "textSha256": "f1820650bc916c995ecb6609958a05e9048395b7db18b373c29b9aa0e5a843db"
+          },
+          "contextTail": [
+            {
+              "page": 519,
+              "text": "Drazkowski offered an amendment to H. F. No. 445, the second engrossment, as amended."
+            },
+            {
+              "page": 519,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 519,
+              "text": "Howard raised a point of order pursuant to rule 3.21 that the Drazkowski amendment was not in order. The Speaker ruled the point of order well taken and the Drazkowski amendment out of order."
+            },
+            {
+              "page": 519,
+              "text": "Drazkowski offered an amendment to H. F. No. 445, the second engrossment, as amended."
+            },
+            {
+              "page": 519,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 519,
+              "text": "Edelson raised a point of order pursuant to rule 3.21 that the Drazkowski amendment was not in order. The Speaker ruled the point of order well taken and the Drazkowski amendment out of order."
+            },
+            {
+              "page": 519,
+              "text": "H. F. No. 445, A bill for an act relating to public safety; establishing State Aid For Emergencies (SAFE) account and aid program to reimburse local governments and state agencies for expenses incurred in responding to emergencies; requiring model policy on law enforcement responses to public assemblies; transferring money to SAFE account; appropriating money; amending Minnesota Statutes 2020, section 626.8459; proposing coding for new law in Minnesota Statutes, chapters 299A; 626."
+            },
+            {
+              "page": 519,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "5bea27b79a49f6e9d9b8da7615e397366eb12afd1224a21e183ae25f33b5c3e1",
+          "canonicalRosterSha256": "716848b085d5f2d341fc61ae8b36132c918167cf99661441c1a923775eb4b660",
+          "journalContextSha256": "902b81a781e6ea33838415dd118a2585180b3e6e4cdcf1e8caedda1a167b5065",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "pageMatchCount": 1,
+      "strictMatchCount": 1,
+      "knownCompetitors": [],
+      "status": "EXACT_EVENT_REVIEW_CANDIDATE",
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15496:257:HF3035:2022-03-03:7988:2",
+      "legacyEventKey": "257:HF3035:2022-03-03:7988:2",
+      "panelEventKey": "257:HF3035:2022-03-03:7988:5",
+      "bill": "HF3035",
+      "date": "2022-03-03",
+      "detailPage": "7988",
+      "choice": "yea",
+      "yeas": 132,
+      "nays": 0,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3035",
+        "sha256": "ba6fd5f01a474f4f9452e738171b7ea277d37007be6bd3ce9a654c0b4294041e",
+        "bytes": 123240
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0303073.htm",
+        "sha256": "e7d12f640816d7c083265b78d4c7b6bba31ca50e9d33f48759840f26e6849ad6",
+        "bytes": 793022
+      },
+      "rawBodyRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 5,
+        "description": "H.F. NO. 3035 CALENDAR FOR THE DAY Amendment as amended",
+        "amendment": "H3035A4 Petersburg",
+        "canonicalRosterSha256": "2ae0e62611afd35a509241c999d6f37ca7e5022dcb215d275bd9f678c1bdc3b0",
+        "namedListSha256": "5085de730969c35ce945aed2f641977153d43471f6da42a29b8f4cb92102c5da"
+      },
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 8,
+        "outcomes": 8,
+        "explicitContext": 8
+      },
+      "rosterMatches": [
+        {
+          "exactOutcome": false,
+          "chain": {
+            "anchorPage": 7983,
+            "anchorText": "Petersburg moved to amend H. F. No. 3035, the first engrossment, as follows:",
+            "west": {
+              "page": 7986,
+              "s": "West moved to amend the Petersburg amendment to H. F. No. 3035, the first engrossment, as follows:"
+            },
+            "westQuestion": {
+              "page": 7987,
+              "s": "The question was taken on the West amendment to the Petersburg amendment and the roll was called. There were 132 yeas and 0 nays as follows:"
+            },
+            "westOutcome": {
+              "page": 7987,
+              "s": "The motion prevailed and the amendment to the amendment was adopted."
+            },
+            "allBillReferences": [
+              "HF3035"
+            ],
+            "proceduralQuestions": [
+              {
+                "page": 7984,
+                "text": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called. There were 70 yeas and 63 nays as follows:"
+              },
+              {
+                "page": 7985,
+                "text": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called. There were 69 yeas and 63 nays as follows:"
+              },
+              {
+                "page": 7986,
+                "text": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called. There were 70 yeas and 63 nays as follows:"
+              },
+              {
+                "page": 7987,
+                "text": "The question was taken on the West amendment to the Petersburg amendment and the roll was called. There were 132 yeas and 0 nays as follows:"
+              }
+            ],
+            "contextSha256": "34d23f25fce7104aa658a57b8a9bc243c17dd21c6e710e849581ec6858faffc5",
+            "blockCount": 579
+          },
+          "rollId": "0:1654",
+          "firstPrintedPage": 7987,
+          "lastPrintedPage": 7988,
+          "question": "The question recurred on the Petersburg amendment, as amended, and the roll was called.",
+          "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+          "yeas": 132,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF3035",
+          "contextMethod": "exact_event_specific_nested_amendment_recurrence",
+          "billAnchor": {
+            "page": 7983,
+            "text": "Petersburg moved to amend H. F. No. 3035, the first engrossment, as follows:",
+            "textSha256": "ef654a780dc709807485e7351bd362f906c770d590cda713b15aca634adfedbd"
+          },
+          "contextTail": [
+            {
+              "page": 7987,
+              "text": "Moran was excused for the remainder of today's session."
+            }
+          ],
+          "namedListSha256": "d4d7d0de35d937d19e5517ecc2b3f04dde33fe6cf6dec89554a55b748a6bbdce",
+          "canonicalRosterSha256": "2ae0e62611afd35a509241c999d6f37ca7e5022dcb215d275bd9f678c1bdc3b0",
+          "journalContextSha256": "3be5dfb0bb4ef699436a6860f013ce0870888e355768e2c9c09b0c4bbeddd8a7",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "petersburg",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "pageMatchCount": 1,
+      "strictMatchCount": 1,
+      "knownCompetitors": [
+        {
+          "eventKey": "257:HF3035:2022-03-03:7987:1",
+          "page": "7987"
+        }
+      ],
+      "status": "EXACT_EVENT_REVIEW_CANDIDATE",
+      "newStrongPromotion": false
+    }
+  ],
+  "reviewConditions": [
+    "HF445 report adoption exact source-specific question/outcome and p376 locator; p375 minority report tabling remains distinct. General question-kind matcher deliberately unchanged.",
+    "HF445 failed passage exact as-amended outcome p520; no generalized outcome rule.",
+    "HF3035 Petersburg parent-amendment recurrence has 579-block exact context hash, explicit p7983 bill anchor, intervening separate West amendment question/outcome and three appeal votes; no cross-bill reference. Distinct West roll remains separate.",
+    "Full roster, date, tally, source hash and original ordinal binding were independently replayed. These are supplemental candidates; no new strong staging, original retention, admission or canonical-key modification."
+  ],
+  "newStrongSupplementCandidates": 3,
+  "newStrongConsolidated": 0,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
