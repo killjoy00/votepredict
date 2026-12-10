@@ -260,6 +260,7 @@ async function persistVotePage(
 }
 
 async function runSession(pool: Pool | undefined, configuredSession: MinnesotaHouseSession, options: CliOptions): Promise<number> {
+  if(configuredSession.slug==='2027-2028'&&!options.dryRun)throw Error('2027 canonical writes require the independently reviewed admission path; use --dry-run for inspection');
   // A live bill's recorded votes may change; historical URL-exists skipping
   // would miss subsequent roll calls. No live scheduler is enabled here.
   if (configuredSession.slug === '2027-2028' && options.skipExisting) {

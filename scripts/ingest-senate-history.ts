@@ -228,6 +228,7 @@ async function persistJournal(
 }
 
 async function runSession(pool: Pool | undefined, session: MinnesotaHouseSession, options: Options): Promise<number> {
+  if(session.slug==='2027-2028'&&!options.dryRun)throw Error('2027 canonical writes require the independently reviewed admission path; use --dry-run for inspection');
   const allJournals = await listSenateJournalLinks(session.slug);
   const journals = options.limit ? allJournals.slice(0, options.limit) : allJournals;
   let votes = 0;
