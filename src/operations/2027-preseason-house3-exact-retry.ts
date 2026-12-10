@@ -1,7 +1,6 @@
 // #1697 source-specific, keyless verification only. Not a runner or admission path.
 import {createHash} from 'node:crypto';
-import {parseHouseVoteDetailHtml,normalizeMemberName} from '@/sources/minnesota/house-votes';
-import {verifyHouseOriginal,type HouseRecoveryDocument} from './2027-preseason-house-original-recovery';
+import type {HouseRecoveryDocument,HouseRetryPin} from './2027-preseason-house-original-recovery';
 export const HOUSE3_REPLAY_BLOB='1c10da49249a7bfa7255226fd60382a394de70ef';
 export const HOUSE3_REPLAY_RUN='48390349545';
 const pins=[
@@ -175,42 +174,43 @@ const pins=[
   }
 ] as const;
 const hash=(s:Buffer|string)=>createHash('sha256').update(s).digest('hex');
-const normalize=(s:string)=>s.replace(/\s+/g,' ').trim();
 
+function validateDocument(d:HouseRecoveryDocument){
+ const p=pins.find(p=>p.url===d.url);
+ if(!p||d.oldBodySha!==p.sha||d.receiptSha||d.lrlId!=='15496'||d.district!=='23B'||d.session!=='2021-2022'||d.namedCount!==3||d.votes.length!==3||new Set(d.votes.map(v=>v.eventKey)).size!==3)throw Error('HOUSE3_RETRY_SOURCE');
+ if(new Set(p.choices.map(c=>c.panelKey)).size!==3)throw Error('HOUSE3_RETRY_ALIAS');
+ for(const v of d.votes){
+  const c=p.choices.find(c=>c.oldKey===v.eventKey);
+  if(!c||v.url!==p.url||v.oldBodySha!==p.sha||v.sourceName!==c.member||v.choice!==c.choice||v.date!==c.date||v.journalPage!==c.page||v.yeas!==c.yeas||v.nays!==c.nays||v.voteKind!==c.kind||v.motion.length!==c.priorLength||hash(v.motion)!==c.priorMotionSha)throw Error('HOUSE3_RETRY_TUPLE');
+ }
+ return p;
+}
 export function validateHouse3RetryTargets(targets:HouseRecoveryDocument[]){
  if(targets.length!==29||new Set(targets.map(t=>t.url)).size!==29)throw Error('HOUSE3_RETRY_SCOPE');
  let aliases=0,exceptions=0,choices=0;
  for(const p of pins){
   const d=targets.find(t=>t.url===p.url);
-  if(!d||d.oldBodySha!==p.sha||d.receiptSha||d.lrlId!=='15496'||d.district!=='23B'||d.session!=='2021-2022'||d.namedCount!==3||d.votes.length!==3||new Set(d.votes.map(v=>v.eventKey)).size!==3)throw Error('HOUSE3_RETRY_SOURCE');
-  if(new Set(p.choices.map(c=>c.panelKey)).size!==3)throw Error('HOUSE3_RETRY_ALIAS');
-  for(const v of d.votes){
-   const c=p.choices.find(c=>c.oldKey===v.eventKey);
-   if(!c||v.url!==p.url||v.oldBodySha!==p.sha||v.sourceName!==c.member||v.choice!==c.choice||v.date!==c.date||v.journalPage!==c.page||v.yeas!==c.yeas||v.nays!==c.nays||v.voteKind!==c.kind||v.motion.length!==c.priorLength||hash(v.motion)!==c.priorMotionSha)throw Error('HOUSE3_RETRY_TUPLE');
-   choices++;aliases+=Number(c.oldKey!==c.panelKey);exceptions+=Number(c.motionException);
-  }
+  if(!d)throw Error('HOUSE3_RETRY_SOURCE');
+  validateDocument(d);
+  for(const c of p.choices){choices++;aliases+=Number(c.oldKey!==c.panelKey);exceptions+=Number(c.motionException);}
  }
  if(choices!==9||aliases!==6||exceptions!==1)throw Error('HOUSE3_RETRY_COUNTS');
  return targets.filter(t=>pins.some(p=>p.url===t.url));
 }
-
-export function verifyHouse3RetryOriginal(d:HouseRecoveryDocument,raw:Buffer,targets:HouseRecoveryDocument[]){
- const approved=validateHouse3RetryTargets(targets);
- const p=pins.find(p=>p.url===d.url);
- if(!p||!approved.includes(d)||raw.length!==p.bytes||hash(raw)!==p.sha)throw Error('HOUSE3_RETRY_BODY_PIN');
- const events=parseHouseVoteDetailHtml({html:raw.toString('utf8'),sessionKey:'257',sourceUrl:d.url});
- if(events.length!==p.panels||new Set(events.map(e=>e.externalKey)).size!==p.panels)throw Error('HOUSE3_RETRY_PANEL_SCOPE');
- const mapped=d.votes.map(v=>{
-  const c=p.choices.find(c=>c.oldKey===v.eventKey)!;
-  const e=events.find(e=>e.externalKey===c.panelKey);
-  if(!e||e.sourceUrl!==d.url||e.occurredOn!==v.date||e.journalPage!==v.journalPage||e.yeaCount!==v.yeas||e.nayCount!==v.nays||e.voteKind!==v.voteKind||e.motionText.length!==c.currentLength||hash(e.motionText)!==c.currentMotionSha||(normalize(e.motionText)!==normalize(v.motion))!==c.motionException)throw Error('HOUSE3_RETRY_PANEL_PIN');
-  const matches=e.memberVotes.filter(m=>m.normalizedName===normalizeMemberName(v.sourceName));
-  if(matches.length!==1||matches[0].sourceName!==v.sourceName||matches[0].choice!==v.choice)throw Error('HOUSE3_RETRY_CHOICE_PIN');
-  // Verification-only projection into exact publisher panel keys. Never persisted.
-  return {...v,eventKey:e.externalKey,motion:e.motionText};
- });
- // Reuse full existing parser/tally/identity verification against the exact bytes.
- const proof=verifyHouseOriginal({...d,votes:mapped},raw);
- if(!proof.exactByteMatch||proof.verifiedChoices!==3)throw Error('HOUSE3_RETRY_PARITY');
- return {...proof,canonicalChoices:d.votes.map(v=>({eventKey:v.eventKey,choice:v.choice})),eventAliases:p.choices.filter(c=>c.oldKey!==c.panelKey).map(c=>({canonicalEventKey:c.oldKey,publisherPanelEventKey:c.panelKey})),motionParityExceptions:p.choices.filter(c=>c.motionException).length,proofBlob:HOUSE3_REPLAY_BLOB,questionAndOutcomeReviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
+export const HOUSE3_RETRY_MARKER='VOTEPREDICT_PRESEASON_HOUSE3_EXACT_RETRY_V1';
+function exactPin(d:HouseRecoveryDocument):HouseRetryPin{
+ const p=validateDocument(d);
+ return {house3:true,sourceUrl:p.url,bodySha256:p.sha,bodyBytes:p.bytes,legacyParsedEvents:p.panels,comparisons:new Map(p.choices.map(c=>[c.oldKey,{eventKey:c.oldKey,panelEventKey:c.panelKey,fields:c.motionException?['motionText']:[],priorMotionSha256:c.priorMotionSha,currentMotionSha256:c.currentMotionSha,priorMotionLength:c.priorLength,currentMotionLength:c.currentLength}]))};
+}
+export function buildHouse3RetryPins(targets:HouseRecoveryDocument[]):ReadonlyMap<string,HouseRetryPin>{
+ return new Map(validateHouse3RetryTargets(targets).map(d=>[d.url,exactPin(d)]));
+}
+/** Runtime check: callers cannot substitute aliases, motion, body, or panel pins. */
+export function assertHouse3RetryPin(d:HouseRecoveryDocument,pin:HouseRetryPin){
+ const expected=exactPin(d);
+ if(pin.house3!==true||pin.sourceUrl!==expected.sourceUrl||pin.bodySha256!==expected.bodySha256||pin.bodyBytes!==expected.bodyBytes||pin.legacyParsedEvents!==expected.legacyParsedEvents||pin.comparisons.size!==expected.comparisons.size)throw Error('HOUSE3_RETRY_PIN');
+ for(const [key,want] of expected.comparisons){
+  const got=pin.comparisons.get(key);
+  if(!got||got.eventKey!==want.eventKey||got.panelEventKey!==want.panelEventKey||got.fields.join(',')!==want.fields.join(',')||got.priorMotionSha256!==want.priorMotionSha256||got.currentMotionSha256!==want.currentMotionSha256||got.priorMotionLength!==want.priorMotionLength||got.currentMotionLength!==want.currentMotionLength)throw Error('HOUSE3_RETRY_PIN');
+ }
 }
