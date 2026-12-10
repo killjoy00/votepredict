@@ -23,7 +23,7 @@ function cells(line:string){
  const out:Array<{text:string;start:number;end:number}>=[];
  // Fixed-width layout: two or more spaces delimit separate cells. Single
  // spaces within a printed name or the "In kind" header remain in that cell.
- for(const match of line.matchAll(/\S(?:.*?\S)?(?= {2,}|$)/g)){
+ for(const match of line.matchAll(/\S+(?: \S+)*/g)){
   const start=match.index!;out.push({text:match[0],start,end:start+match[0].length});
  }
  return out;
