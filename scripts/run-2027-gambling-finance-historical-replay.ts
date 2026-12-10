@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {Pool} from 'pg';
-import {validateExecutionQueue,QUEUE_PATH,assertGamblingFinanceReadOnlyApproval} from '../src/evidence/2027-gambling-finance-execution-plan.js';
+import {validateExecutionQueue,QUEUE_PATH,assertGamblingFinanceReadOnlyApproval,assertFinanceLayoutReplayMode,exactHistoricalLayoutShards} from '../src/evidence/2027-gambling-finance-execution-plan.js';
 import {reviewFinanceContributionBlocks} from '../src/evidence/2027-gambling-finance-transaction-candidates.js';
 import {reviewExactHistoricalFinanceLocator} from '../src/evidence/2027-gambling-finance-exact-layout.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
@@ -15,12 +15,15 @@ const limit=2*1024*1024;
 async function main(){
  const plan=validateExecutionQueue(read(QUEUE_PATH),read('docs/evaluation/source-proof/2027-preseason-roster-20261126.json'),read('docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json'));
  if(process.argv.length===3&&process.argv[2]==='--plan'){
-  console.log(JSON.stringify({...plan.summary,historicalShardSizes:plan.historical.map(s=>({originals:s.length,pages:s.reduce((n,g)=>n+g.pages.length,0)}))}));return;
+  console.log(JSON.stringify({...plan.summary,historicalShardSizes:plan.historical.map(s=>({originals:s.length,pages:s.reduce((n,g)=>n+g.pages.length,0)})),layoutShardSizes:exactHistoricalLayoutShards(plan).map(s=>({originals:s.length,pages:s.reduce((n,g)=>n+g.pages.length,0),targets:s.reduce((n,g)=>n+g.pages.reduce((m,p)=>m+p.targets.length,0),0)}))}));return;
  }
- if(process.argv.length!==4||process.argv[2]!=='--replay'||!/^[1-3]$/.test(process.argv[3])||
+ const layoutOnly=process.argv[2]==='--layout-replay';
+ if(process.argv.length!==4||(!layoutOnly&&process.argv[2]!=='--replay')||!/^[1-3]$/.test(process.argv[3])||
  process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT||!process.env.NEON_API_KEY)throw Error('FINANCE_REPLAY_APPROVAL');
- assertGamblingFinanceReadOnlyApproval(process.env,JSON.parse(read(process.env.GITHUB_EVENT_PATH??'')));
- const groups=plan.historical[Number(process.argv[3])-1];
+ const event=JSON.parse(read(process.env.GITHUB_EVENT_PATH??''));
+ assertGamblingFinanceReadOnlyApproval(process.env,event);
+ assertFinanceLayoutReplayMode(event,layoutOnly);
+ const groups=(layoutOnly?exactHistoricalLayoutShards(plan):plan.historical)[Number(process.argv[3])-1];
  const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY,projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
  assertArchiveConnection(neon);
  const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
@@ -73,7 +76,7 @@ async function main(){
     results.push({originalSha256:g.sha,status:'original_hash_rechecked',bytes:size,pages});
    }
    await client.query('ROLLBACK');opened=false;
-   console.log(JSON.stringify({shard:Number(process.argv[3]),originals:groups.length,readOnly:true,verifiedTransactions:0,visualCertifications:0,results}));
+   console.log(JSON.stringify({shard:Number(process.argv[3]),layoutOnly,originals:groups.length,readOnly:true,verifiedTransactions:0,visualCertifications:0,results}));
   }finally{if(opened)await client.query('ROLLBACK');client.release();}
  }finally{await db.end();}
 }
