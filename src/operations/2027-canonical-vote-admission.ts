@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
 import { canonicalJson } from '@/evidence/canonical-json';
 import { textLines } from '@/sources/minnesota/lrl-members';
+import { parseHouseJournalOutcomes } from '@/sources/minnesota/house-outcomes';
 import { minnesotaLocalDate, MINNESOTA_2027_CONVENES_ON } from '@/sources/minnesota/sessions';
 import { buildHouseVoteDetailUrl, buildHouseVoteSummaryUrl, discoverHouseRegularSessionKey, normalizeMemberName } from '@/sources/minnesota/house-votes';
 import { buildSenateJournalIndexUrl } from '@/sources/minnesota/senate-journals';
@@ -109,6 +110,7 @@ async function readCandidate(db:PoolClient,review:CanonicalPassageReview){
     !Array.isArray(candidate.reasons)||candidate.reasons.some(x=>!allowed.has(x))||
     e.billIdentifier!==review.billIdentifier||e.occurredOn!==review.occurredOn||e.sourceUrl!==doc.sourceUrl||
     !e.isPassage||e.voteKind!=='passage'||(typeof e.passed==='boolean'&&e.passed!==review.passed)||
+    (review.chamber==='senate'&&typeof e.passed!=='boolean')||
     compareChoices(choicesFromCandidate(candidate))!==compareChoices(review.choices))throw Error('Reviewed candidate roll/question/result differs');
   const source=await readSource(db,doc.sourceReceiptSha256,review.reviewedAt);
   const discovery:Awaited<ReturnType<typeof readSource>>[]=[];
@@ -168,15 +170,24 @@ async function verifyChoices(db:PoolClient,ctx:Context,review:CanonicalPassageRe
   if(!rebuilt.rollReconciled||compareChoices(choicesFromCandidate(rebuilt))!==compareChoices(review.choices))
     throw Error('Reviewed named roll no longer matches exact dated canonical roster/tally');
 }
-async function resultSource(db:PoolClient,ctx:Context,review:CanonicalPassageReview){
+async function resultSource(db:PoolClient,ctx:Context,review:CanonicalPassageReview,candidate:Candidate){
   if(review.chamber==='senate')return undefined;
   const u=new URL(review.resultSourceUrl);
   if(u.origin!=='https://www.house.mn.gov'||u.search||u.hash||!/^\/cco\/journals\/2027-28\/J\d+\.htm$/i.test(u.pathname))
     throw Error('Exact official House journal outcome required');
   const original=await exactBlob(db,review.resultSourceSha256,8*1024*1024);
   if(time(original.accepted_at)>time(review.reviewedAt))throw Error('House result original not retained before review');
-  const text=normalizedText(textLines(original.body.toString('utf8')).join(' '));
+  let html:string;
+  try{html=new TextDecoder('utf-8',{fatal:true}).decode(original.body);}catch{html=new TextDecoder('windows-1252').decode(original.body);}
+  const text=normalizedText(textLines(html).join(' '));
   if(!text.includes(normalizedText(review.question))||!text.includes(normalizedText(review.resultText)))throw Error('Reviewed question/result text absent from exact House journal');
+  // Reuse the established explicit journal-result parser. Match bill and
+  // exact roll tallies first, then page if ambiguous; never derive pass/fail
+  // from the threshold or accept a contradictory reviewed boolean.
+  let matches=parseHouseJournalOutcomes(html).filter(x=>x.identifier===review.billIdentifier&&x.yeaCount===candidate.event.yeaCount&&x.nayCount===candidate.event.nayCount);
+  if(matches.length>1)matches=matches.filter(x=>x.journalPage===candidate.event.journalPage);
+  if(matches.length!==1||matches[0].passed!==review.passed||normalizedText(matches[0].resultText)!==normalizedText(review.resultText))
+    throw Error('Exact explicit House journal outcome/tally conflict or ambiguity');
   const rows=(await db.query<{id:string}>(`SELECT id::text FROM source_documents WHERE jurisdiction_id=$1 AND session_id=$2 AND chamber_id=$3
     AND source_kind='house_journal' AND source_url=$4 AND content_sha256=$5 AND http_status=200
     AND fetched_at <= $6::timestamptz AND (fetched_at AT TIME ZONE 'America/Chicago')::date >= $7::date`,
@@ -199,7 +210,7 @@ export async function admitReviewed2027Passage(pool:Pick<Pool,'connect'>,approva
     const ctx=await readContext(client,review);
     const {doc,candidate,source}=await readCandidate(client,review);
     await verifyChoices(client,ctx,review,candidate,doc.observedAt);
-    const officialDocumentId=await resultSource(client,ctx,review);
+    const officialDocumentId=await resultSource(client,ctx,review,candidate);
     const sourceKind=review.chamber==='house'?'house_vote_detail':'senate_journal';
     await client.query(`INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256,http_status,metadata)
       VALUES($1,$2,$3,$4,$5,$6,$7,200,$8::jsonb) ON CONFLICT(source_url,content_sha256) DO NOTHING`,

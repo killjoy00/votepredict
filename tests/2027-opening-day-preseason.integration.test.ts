@@ -723,10 +723,10 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
       sourceUrl,observedAt:sourceClock,sourceReceiptSha256:source.sha256,sourceBodySha256:source.receipt.responseBodySha256,
       discoveryReceiptSha256s:discovery.map(x=>x.sha256),parserVersion:'synthetic fixture',candidates:[candidate],
       canonicalWriteAllowed:false,automaticOutcomeEligible:false}),VOTE_CANDIDATE_TYPE);
-    const question='The question was taken on the passage of H.F. No. 1';
+    const question='The question was taken on the passage of the bill and the roll was called.';
     const resultText='The bill was passed.';
     const resultSourceUrl='https://www.house.mn.gov/cco/journals/2027-28/J0205001.htm';
-    const resultSourceSha256=await seedBlob('<html><p>'+question+'</p><p>'+resultText+'</p></html>','application/octet-stream');
+    const resultSourceSha256=await seedBlob('<html><p>H. F. No. 1, A bill for an act relating to a synthetic fixture.</p><p>'+question+' There were 78 yeas and 56 nays.</p><p>'+resultText+'</p></html>','application/octet-stream');
     await db.query(`INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256,http_status)
       SELECT jurisdiction_id,$1,$2,'house_journal',$3,$4,$5,200 FROM legislative_sessions WHERE id=$1`,
       [target.session_id,chamber,resultSourceUrl,sourceClock,resultSourceSha256]);
@@ -749,6 +749,7 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,resultText:'A different result.'}),admissionClock),/absent from exact House journal/);await noAdmission();
     const wrongChoice=structuredClone(passageReview);wrongChoice.choices[0].choice='nay';
     await assert.rejects(admitReviewed2027Passage(db,reviewApproval(wrongChoice),admissionClock),/reviewed candidate roll/i);await noAdmission();
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,passed:false}),admissionClock),/explicit House journal outcome\/tally conflict/);await noAdmission();
     const admitted=await admitReviewed2027Passage(db,approved,admissionClock);
     assert.equal(admitted.created,true);assert.equal(admitted.memberChoices,134);assert.equal(admitted.forecastsResolved,0);
     const outcome=admitted.voteEventId;
@@ -757,7 +758,7 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.equal((await admitReviewed2027Passage(db,approved,admissionClock)).created,false);
     assert.deepEqual(await admissionRows(),admittedRows);
     assert.equal((await db.query('SELECT media_type FROM evidence_content_blobs WHERE sha256=$1',[admitted.reviewSha256])).rows[0].media_type,CANONICAL_VOTE_REVIEW_TYPE);
-    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,passed:false}),admissionClock),/conflicting canonical vote/i);
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,questionLocator:'Different locator requiring review'}),admissionClock),/conflicting canonical vote/i);
     assert.deepEqual(await admissionRows(),admittedRows);
     assert.equal((await db.query('SELECT id FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows.length,0);
     const emptyForecast=(await db.query<{id:string}>(`
