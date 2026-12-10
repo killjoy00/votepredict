@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseHouseRecoveryManifest} from '../src/operations/2027-preseason-house-original-recovery.js';
-import {validateHouse3RetryTargets,verifyHouse3RetryOriginal,HOUSE3_REPLAY_BLOB,HOUSE3_REPLAY_RUN} from '../src/operations/2027-preseason-house3-exact-retry.js';
+import {parseHouseRecoveryManifest,verifyHouseOriginal} from '../src/operations/2027-preseason-house-original-recovery.js';
+import {validateHouse3RetryTargets,buildHouse3RetryPins,assertHouse3RetryPin,HOUSE3_REPLAY_BLOB,HOUSE3_REPLAY_RUN} from '../src/operations/2027-preseason-house3-exact-retry.js';
 
 const manifest=readFileSync('docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json','utf8');
 const batch=()=>parseHouseRecoveryManifest(manifest)['government-house-3'];
@@ -13,9 +13,22 @@ test('exact retry selects only three frozen sources and nine canonical choices',
  assert.deepEqual(selected.map(t=>t.url.split('=').at(-1)).sort(),['HF0445','HF1077','HF3035']);
  assert.equal(selected.reduce((n,t)=>n+t.votes.length,0),9);
  assert.equal(targets.length-selected.length,26);
- assert.throws(()=>verifyHouse3RetryOriginal(selected[0],Buffer.from('changed source bytes'),targets),/BODY_PIN/);
+ const pins=buildHouse3RetryPins(targets);
+ assert.equal([...pins.values()].reduce((n,p)=>n+[...p.comparisons.values()].filter(c=>c.eventKey!==c.panelEventKey).length,0),6);
+ assert.equal([...pins.values()].reduce((n,p)=>n+[...p.comparisons.values()].filter(c=>c.fields.includes('motionText')).length,0),1);
+ const first=selected[0],pin=pins.get(first.url)!;
+ assert.throws(()=>verifyHouseOriginal(first,Buffer.from('changed source bytes'),pin),/BODY_PIN/);
  const unapproved=targets.find(t=>!selected.includes(t))!;
- assert.throws(()=>verifyHouse3RetryOriginal(unapproved,Buffer.from('unapproved'),targets),/BODY_PIN/);
+ assert.throws(()=>assertHouse3RetryPin(unapproved,pin),/HOUSE3_RETRY_/);
+ for(const d of selected){
+  const p=pins.get(d.url)!;
+  assertHouse3RetryPin(d,p);
+  const [k,v]=[...p.comparisons.entries()][0];
+  for(const c of [{...v,panelEventKey:v.panelEventKey+':drift'},{...v,currentMotionSha256:'0'.repeat(64)},{...v,fields:['voteKind']} ]){
+   const comparisons=new Map(p.comparisons);comparisons.set(k,c);
+   assert.throws(()=>assertHouse3RetryPin(d,{...p,comparisons}),/HOUSE3_RETRY_PIN/);
+  }
+ }
 });
 test('reject exact identity, source, canonical key, choice, tally, date, page, motion and fingerprint drift',()=>{
  const mutations=[
