@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {Pool} from 'pg';
 import {validateExecutionQueue,QUEUE_PATH,assertGamblingFinanceReadOnlyApproval} from '../src/evidence/2027-gambling-finance-execution-plan.js';
 import {reviewFinanceContributionBlocks} from '../src/evidence/2027-gambling-finance-transaction-candidates.js';
+import {reviewExactHistoricalFinanceLocator} from '../src/evidence/2027-gambling-finance-exact-layout.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {ARCHIVE_PROJECT,assertArchiveConnection} from '../src/operations/2027-preseason-existing-neon-archive.js';
 const sha=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
@@ -55,15 +56,17 @@ async function main(){
      const text=cache.length===1&&typeof cache[0].raw_page_text==='string'&&cache[0].raw_page_text.length<=2_000_000?cache[0].raw_page_text:null;
      const lines=text?.split(/\r?\n/)??[];
      let machine:ReturnType<typeof reviewFinanceContributionBlocks>|null=null;
-     let extraction='extraction_hold';
+     let extraction='extraction_hold';let freshText:string|null=null;
      try{
       const fresh=execFileSync('pdftotext',['-layout','-f',String(p.page),'-l',String(p.page),'-','-'],{input:body,encoding:'utf8',timeout:6000,maxBuffer:2_000_000,stdio:['pipe','pipe','ignore']});
-      machine=reviewFinanceContributionBlocks(fresh);extraction='layout_text_replayed';
+      machine=reviewFinanceContributionBlocks(fresh);freshText=fresh;extraction='layout_text_replayed';
      }catch{/* no source content or exception text in output */}
      pages.push({page:p.page,extraction,cachePresent:text!==null,targets:p.targets.map(t=>{
       const locatorDigestMatches=t.locators.filter(l=>typeof lines[l.transactionLine-1]==='string'&&sha(lines[l.transactionLine-1])===l.transactionLineSha256).length;
       const candidates=machine?.candidates.filter(c=>c.registration===t.counterpartyRegistration&&c.date===t.date&&c.totalCents===t.amountCents)??[];
-      return {legacyRowKey:t.legacyRowKey,requiredReview:t.requiredReview,locatorDigestMatches,candidateMatches:candidates.length,
+      // Only exact retained-original locators; preserve geometry holds and export no amounts/raw text.
+      const layoutReviews=t.locators.map(l=>({reportVersionId:l.reportVersionId,transactionLine:l.transactionLine,review:freshText!==null&&typeof lines[l.transactionLine-1]==='string'&&sha(lines[l.transactionLine-1])===l.transactionLineSha256?reviewExactHistoricalFinanceLocator(freshText,{originalSha256:g.sha,page:p.page,reportVersionId:l.reportVersionId},t,l):{disposition:'locator_hold',visualReviewRequired:true,verifiedTransactions:0,visualCertifications:0}}));
+      return {legacyRowKey:t.legacyRowKey,requiredReview:t.requiredReview,locatorDigestMatches,candidateMatches:candidates.length,layoutReviews,
         candidateLineSha256:candidates.length===1?candidates[0].transactionLineSha256:null,visualReviewRequired:true};
      })});
     }
