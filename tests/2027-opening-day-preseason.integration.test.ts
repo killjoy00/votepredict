@@ -244,6 +244,17 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.equal(sourceReadiness.revisor.senateBillsInFirst500, 1);
 
     const session = getMinnesotaHouseSession('2027-2028');
+    const {OPENING_ROSTER_LEDGER_TYPE}=await import('../src/operations/2027-opening-roster-activation.js');
+    // Synthetic official-source review, not a production approval or source.
+    const syntheticProof=(url:string,on:string)=>({sourceUrl:url,sha256:createHash('sha256').update(url).digest('hex'),locator:'Synthetic fixture page',recordOn:on,observedOn:on});
+    const ledger={schemaVersion:'2027-opening-roster-activation-v1',session:'2027-2028',observedOn:'2027-01-12',seats:Array.from({length:201},(_,index)=>({
+      seat:index<134?'house:'+String(Math.floor(index/2)+1)+(index%2===0?'A':'B'):'senate:'+String(index-133),
+      lrlId:String(900001+index),party:index%2===0?'I':'R',startsOn:'2027-01-04',endsOn:'2028-12-31',qualifiedOn:'2027-01-12',
+      certification:syntheticProof('https://www.sos.mn.gov/synthetic-election','2026-12-08'),
+      qualification:syntheticProof(index<134?'https://www.house.mn.gov/synthetic-oath':'https://www.senate.mn/synthetic-oath','2027-01-12'),
+    }))};
+    const approve=(value:unknown)=>{const body=Buffer.from(JSON.stringify(value));return {body,expectedSha256:createHash('sha256').update(body).digest('hex'),reviewReference:'https://github.com/killjoy00/votepredict/issues/1698#issuecomment-1'};};
+    const approval=approve(ledger);
     const assertNoPartialRollover = async () => {
       const state = await dbModule.pool.query<{ slug: string; is_current: boolean; memberships: string }>(`
         SELECT s.slug, s.is_current, count(m.id)::text AS memberships
@@ -276,6 +287,23 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     await assertNoPartialRollover();
     sourceFixture.duplicateHouseDistrict = false;
 
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay),/independently reviewed opening roster/i);
+    await assertNoPartialRollover();
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,{...approval,expectedSha256:'f'.repeat(64)}),/digest\/review binding/);
+    await assertNoPartialRollover();
+    const wrongIdentity=structuredClone(ledger);wrongIdentity.seats[0].lrlId='999999';
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,approve(wrongIdentity)),/differs from independently reviewed/);
+    await assertNoPartialRollover();
+    const wrongParty=structuredClone(ledger);wrongParty.seats[0].party='R';
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,approve(wrongParty)),/differs from independently reviewed/);
+    await assertNoPartialRollover();
+    const futureOath=structuredClone(ledger);futureOath.seats[0].qualifiedOn='2027-01-13';
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,approve(futureOath)),/unqualified/);
+    await assertNoPartialRollover();
+    const unqualified=structuredClone(ledger);unqualified.seats[0].qualification.sourceUrl='https://example.org/claimed-oath';
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,approve(unqualified)),/unqualified/);
+    await assertNoPartialRollover();
+
     // Force a database error after at least one membership write. The rollover
     // and all membership writes must roll back together in the disposable DB.
     await dbModule.pool.query(`
@@ -288,13 +316,13 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
       FOR EACH ROW EXECUTE FUNCTION preseason_reject_membership();
     `);
     try {
-      await assert.rejects(ingestLrlMembershipSession(session, openingDay), /synthetic membership write failure/);
+      await assert.rejects(ingestLrlMembershipSession(session, openingDay,approval), /synthetic membership write failure/);
       await assertNoPartialRollover();
     } finally {
       await dbModule.pool.query('DROP TRIGGER preseason_reject_membership ON memberships; DROP FUNCTION preseason_reject_membership()');
     }
 
-    const roster = await ingestLrlMembershipSession(session, openingDay);
+    const roster = await ingestLrlMembershipSession(session, openingDay,approval);
     assert.deepEqual(roster, { session: '2027-2028', records: 201, house: 134, senate: 67 });
     const rolled = await ensureOpeningDaySessionMetadata();
     assert.equal(rolled.isCurrent, true);
@@ -307,10 +335,12 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     `);
     assert.deepEqual(currentSessions.rows.map((row) => row.slug), ['2027-2028']);
 
-    const rosterAgain = await ingestLrlMembershipSession(session, openingDay);
+    const storedLedger=(await appPool.query<{body:Buffer;media_type:string}>('SELECT body,media_type FROM evidence_content_blobs WHERE sha256=$1',[approval.expectedSha256])).rows;
+    assert.equal(storedLedger.length,1);assert.equal(storedLedger[0].media_type,OPENING_ROSTER_LEDGER_TYPE);assert.deepEqual(storedLedger[0].body,approval.body);
+    const rosterAgain = await ingestLrlMembershipSession(session, openingDay,approval);
     assert.deepEqual(rosterAgain, roster);
     // An out-of-order replay before term start must not deactivate the committed session.
-    await ingestLrlMembershipSession(session, new Date('2027-01-03T12:00:00Z'));
+    await assert.rejects(ingestLrlMembershipSession(session, new Date('2027-01-03T12:00:00Z'),approval),/outside legal term/);
     assert.equal((await ensureOpeningDaySessionMetadata()).isCurrent, true);
 
     const membershipCounts = await dbModule.pool.query<{ chamber: string; members: string }>(`
