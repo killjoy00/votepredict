@@ -24,6 +24,10 @@ export const PAUSED_VERCEL_WORKFLOWS = [
 ] as const;
 
 const JOB_GUARD = "inputs.run_vercel == true && github.ref == 'refs/heads/main'";
+// Opening Day has a stricter, independently reviewed contract. Do not accept
+// the legacy two-clause guard for this workflow or generalize to arbitrary
+// additional expressions: an OR, missing clause or unknown syntax fails closed.
+const OPENING_DAY_JOB_GUARD = "inputs.run_vercel == true && github.repository == 'killjoy00/votepredict' && github.ref == 'refs/heads/main' && github.run_attempt == 1";
 
 export interface EvidencePostureFinding { path: string; reason: string }
 export interface EvidencePostureWorkflow {
@@ -113,9 +117,10 @@ export function auditEvidenceOperatingPosture(
     const jobs = jobsBlock === null ? [] : jobSegments(jobsBlock);
     if (jobs.length === 0) add(path, 'missing or unsupported jobs definition');
     let gatedJobCount = 0;
+    const expectedGuard = filename === 'opening-day-readiness.yml' ? OPENING_DAY_JOB_GUARD : JOB_GUARD;
     for (const job of jobs) {
       const guards = job.source.match(/^    if:\s*(.+)$/gm) ?? [];
-      if (guards.length !== 1 || guards[0].trim() !== 'if: ' + JOB_GUARD) {
+      if (guards.length !== 1 || guards[0].trim() !== 'if: ' + expectedGuard) {
         add(path, 'job ' + job.name + ' missing exact approval and main-branch guard');
       } else gatedJobCount++;
     }

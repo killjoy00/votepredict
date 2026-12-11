@@ -139,3 +139,48 @@ test('prospective read and P8 model workflows cannot be reactivated by an issue 
     }
   }
 });
+
+
+test('Opening Day requires its exact strengthened manual approval, repository, main and first-attempt guard', () => {
+  const path = '.github/workflows/opening-day-readiness.yml';
+  const original = readRepo(path);
+  const guard = "inputs.run_vercel == true && github.repository == 'killjoy00/votepredict' && github.ref == 'refs/heads/main' && github.run_attempt == 1";
+  assert.ok(original.includes('    if: ' + guard + '\n'));
+  assert.equal(auditWithOverride(path, original).passed, true);
+  for (const changedGuard of [
+    guard.replace('inputs.run_vercel == true && ', ''),
+    guard.replace("github.repository == 'killjoy00/votepredict' && ", ''),
+    guard.replace(" && github.ref == 'refs/heads/main'", ''),
+    guard.replace(' && github.run_attempt == 1', ''),
+    "inputs.run_vercel == true && github.ref == 'refs/heads/main'",
+    guard.replace("killjoy00/votepredict", "other/votepredict"),
+    guard.replace('github.run_attempt == 1', 'github.run_attempt >= 1'),
+    guard + ' || true',
+    guard.replace(' && ', ' || '),
+  ]) {
+    const changed = original.replace('    if: ' + guard, '    if: ' + changedGuard);
+    assert.notEqual(changed, original);
+    const result = auditWithOverride(path, changed);
+    assert.equal(result.passed, false, changedGuard);
+    assert.ok(result.findings.some(finding => finding.path === path &&
+      finding.reason === 'job readiness missing exact approval and main-branch guard'), changedGuard);
+  }
+  // Preserve the manual-only and default-false constraints for this stricter job.
+  for (const changed of [
+    original.replace('on:\n  workflow_dispatch:', 'on:\n  push:\n  workflow_dispatch:'),
+    original.replace('default: false', 'default: true'),
+  ]) {
+    assert.notEqual(changed, original);
+    assert.equal(auditWithOverride(path, changed).passed, false);
+  }
+});
+
+test('the Opening Day exception does not relax other paused workflow contracts', () => {
+  const path = '.github/workflows/public-evidence-refresh.yml';
+  const original = readRepo(path);
+  const legacy = "inputs.run_vercel == true && github.ref == 'refs/heads/main'";
+  const changed = original.replace('    if: ' + legacy,
+    "    if: inputs.run_vercel == true && github.repository == 'killjoy00/votepredict' && github.ref == 'refs/heads/main' && github.run_attempt == 1");
+  assert.notEqual(changed, original);
+  assert.equal(auditWithOverride(path, changed).passed, false);
+});
