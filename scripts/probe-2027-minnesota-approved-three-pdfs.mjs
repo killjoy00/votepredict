@@ -1,0 +1,140 @@
+// #1697: manager-approved three-PDF public research only (PR #1734 comment 7629454603).
+// No credentials, archive operation, original retention, admission, or generic cap changes.
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+import {readPdf,extractRolls} from './probe-2027-minnesota-journal-recovery.mjs';
+import {parseFrozenPanel,compatible} from './probe-2027-minnesota-journal-ambiguity.mjs';
+import {buildQueue} from './probe-2027-minnesota-routed-journal-rolls.mjs';
+const root='docs/evaluation/source-proof/';
+const read=n=>JSON.parse(readFileSync(root+n+'.json','utf8'));
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const check=(x,m)=>{if(!x)throw Error(m)};
+const M=1048576, TOTAL=14*M;
+const prefix='https://www.house.mn.gov/';
+const specs=Object.freeze([
+ Object.freeze({url:prefix+'cco/journals/2021-22/J0421044.pdf',date:'2021-04-21',day:44,session:'257',bytes:3879099,cap:4*M,keys:37}),
+ Object.freeze({url:prefix+'cco/journals/2021-22/J0416040.pdf',date:'2021-04-16',day:40,session:'257',bytes:6677526,cap:7*M,keys:28}),
+ Object.freeze({url:prefix+'cco/journals/2019-20/J0425041.pdf',date:'2019-04-25',day:41,session:'249',bytes:2700293,cap:3*M,keys:26})
+]);
+const details=Object.freeze([
+ Object.freeze({url:prefix+'Votes/Details?SessionKey=257&BillNumber=SF0970',bytes:200022,sha256:'b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f'}),
+ Object.freeze({url:prefix+'Votes/Details?SessionKey=257&BillNumber=SF0972',bytes:187702,sha256:'c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931'}),
+ Object.freeze({url:prefix+'Votes/Details?SessionKey=257&BillNumber=HF1952',bytes:251016,sha256:'bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808'}),
+ Object.freeze({url:prefix+'Votes/Details?SessionKey=249&BillNumber=HF2125',bytes:157644,sha256:'223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212'})
+]);
+const safe={originalRetained:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,newStrongPromotion:false,activationAllowed:false,independentReviewRequired:true};
+export function exactScope(){
+ const p=read('2027-minnesota-baseline-size-bound-priority-20261210'),b=read('2027-minnesota-baseline-acceptance-crosswalk-20261207'),h=read('2027-historical-four-member-receipt-coverage-house6-cleared-20261211'),m=read('2027-minnesota-final-baseline-layout-and-size-diagnostic-20261210');
+ const routes=buildQueue().targets;
+ check(p.ownerIssue===1697&&p.summary.topThreeKeys===91&&p.routes.length===14&&b.rows.length===533&&h.totals.clearedChoices===518,'MANIFEST_SCOPE');
+ const batches=specs.map((s,i)=>{
+  const route=p.routes[i],html=s.url.replace(/\.pdf$/,'.htm'),j=routes.find(x=>x.htmlUrl===html),meta=m.sizeHeaders.find(x=>x.url===s.url);
+  check(route.htmlUrl===html&&route.legislativeDate===s.date&&route.baselineKeys.length===s.keys&&j?.date===s.date&&j.day===s.day&&meta?.contentLength===s.bytes&&meta.status===200&&meta.responseUrl===s.url,'ROUTE_SCOPE');
+  const targets=route.baselineKeys.map(x=>{
+   const t=b.rows.find(y=>y.key===x.key),d=details.find(y=>y.url===x.detailSourceUrl),r=h.rows.find(y=>y.url===d?.url);
+   check(t&&d&&r?.independentlyClearedReceipt&&r.bodySha256===d.sha256&&r.bodyBytes===d.bytes&&x.priorDetailSha256===d.sha256&&t.priorDetailSha256===d.sha256&&t.sourceUrl===d.url&&t.detailDate===s.date&&t.detailPage===x.printedPage&&x.key.split(':')[1]===s.session&&j.targets.some(y=>y.lrlId+':'+y.eventKey===x.key),'FROZEN_TUPLE');
+   return {...t,lrlId:t.key.split(':')[0],eventKey:t.key.split(':').slice(1).join(':'),bill:t.key.split(':')[2],detail:d,classification:x.classification};
+  });
+  return {spec:s,targets,known:j.targets};
+ });
+ const keys=batches.flatMap(x=>x.targets.map(t=>t.key));
+ check(keys.length===91&&new Set(keys).size===91&&new Set(batches.flatMap(x=>x.targets.map(t=>t.detail.url))).size===4&&specs.reduce((n,s)=>n+s.cap,0)===TOTAL&&[...specs,...details].reduce((n,s)=>n+s.bytes,0)<=TOTAL,'EXACT_SCOPE');
+ return batches;
+}
+// Only the hard-coded seven URLs are accepted. PDF content length must exactly
+// match measured HEAD; for detail HTML require exact body length and known SHA.
+// An aborted/failed download still consumes the aggregate budget.
+export async function fetchExact(url,budget,fetcher=fetch){
+ const pdf=specs.find(x=>x.url===url),d=details.find(x=>x.url===url),s=pdf??d;
+ check(s&&Number.isInteger(budget.bytes)&&budget.bytes>=0&&Number.isInteger(budget.requests)&&budget.requests<7&&budget.bytes+s.bytes<=TOTAL,'SOURCE_OR_BUDGET_SCOPE');
+ const max=Math.min(pdf?pdf.cap:2*M,TOTAL-budget.bytes,s.bytes);
+ check(max===s.bytes,'SOURCE_CAP');
+ budget.requests++;
+ const r=await fetcher(url,{method:'GET',redirect:'error',credentials:'omit',cache:'no-store',headers:{accept:pdf?'application/pdf':'text/html','accept-encoding':'identity','user-agent':'VotePredict/2.0 approved bounded historical source research'},signal:AbortSignal.timeout(20000)});
+ const mime=(r.headers.get('content-type')??'').split(';')[0].trim().toLowerCase(),encoding=(r.headers.get('content-encoding')??'identity').trim().toLowerCase(),length=r.headers.get('content-length');
+ if(r.status!==200||r.url!==url||!r.body||r.redirected||encoding!=='identity'||mime!==(pdf?'application/pdf':'text/html')||(pdf||length!==null)&&(!/^\d+$/.test(length??'')||Number(length)!==s.bytes)){
+  await r.body?.cancel();throw Error('HTTP_IDENTITY_LENGTH_DRIFT');
+ }
+ const reader=r.body.getReader(),chunks=[];let n=0;
+ try{for(;;){const v=await reader.read();if(v.done)break;n+=v.value.length;budget.bytes+=v.value.length;if(n>max||budget.bytes>TOTAL){await reader.cancel();throw Error('STREAM_CAP')};chunks.push(v.value)}}
+ finally{reader.releaseLock()}
+ check(n===s.bytes,'BODY_LENGTH_DRIFT');
+ const raw=Buffer.concat(chunks),digest=sha(raw);
+ if(pdf){check(raw.subarray(0,5).toString('ascii')==='%PDF-','PDF_MAGIC');return {raw,sha256:digest,bytes:n}}
+ check(digest===d.sha256,'DETAIL_HASH_DRIFT');
+ const ct=r.headers.get('content-type')??'',prefixText=raw.subarray(0,8192).toString('latin1'),enc=(/charset\s*=\s*["']?([a-z0-9_-]+)/i.exec(ct)?.[1]??/<meta\b[^>]*charset\s*=\s*["']?([a-z0-9_-]+)/i.exec(prefixText)?.[1]??'utf-8').toLowerCase();
+ check(['utf-8','utf8','windows-1252','iso-8859-1'].includes(enc),'DETAIL_ENCODING');
+ return {html:new TextDecoder(enc==='iso-8859-1'?'windows-1252':enc,{fatal:true}).decode(raw),sha256:digest,bytes:n};
+}
+// Scope-local layout normalization, only splitting an unambiguous complete
+// printed question/tally followed by affirmative heading. No inferred names,
+// no changes to the shared parser; preserve a digest of every original block.
+export function splitInlineHeading(block){
+ const m=/^(The (?:question|vote) (?:was taken|recurred) on .+? and the roll was called\. There (?:were|was) (\d{1,3}) yeas? and (\d{1,3}) nays? as follows:) Those who voted in the affirmative were:$/.exec(block.s);
+ if(!m||+m[2]+ +m[3]<1||+m[2]+ +m[3]>134)return null;
+ return [{page:block.page,s:m[1]},{page:block.page,s:'Those who voted in the affirmative were:'}];
+}
+function normalize(parsed){
+ const transformations=[];
+ const segments=parsed.segments.map(seg=>({...seg,blocks:seg.blocks.flatMap((b,i)=>{
+  const parts=splitInlineHeading(b);if(!parts)return [b];
+  transformations.push({originalIndex:i,page:b.page,sha256:sha(b.s),original:b.s,parts:parts.map(x=>x.s)});
+  return parts;
+ })}));
+ return {parsed:{...parsed,segments},transformations};
+}
+const refs=s=>[...new Set([...s.matchAll(/\b([HS])\s*\.\s*F\s*\.\s*No\.?\s*(\d{1,5})\b/gi)].map(m=>m[1].toUpperCase()+'F'+Number(m[2])))];
+function context(parsed,roll,bill){
+ const [id,i]=roll.rollId.split(':').map(Number),a=parsed.segments.find(s=>s.id===id)?.blocks;
+ check(a&&a[i]?.page===roll.firstPrintedPage&&(a[i].s===roll.question||a[i].s.startsWith(roll.question+' ')),'ROLL_LOCATOR');
+ const w=a.slice(Math.max(0,i-1200),i).map((b,k)=>({...b,index:Math.max(0,i-1200)+k}));
+ const all=w.filter(b=>refs(b.s).length).map(b=>({page:b.page,index:b.index,text:b.s.slice(0,500),sha256:sha(b.s),bills:refs(b.s)}));
+ const anchor=all.filter(b=>b.bills.length===1&&b.bills[0]===bill).at(-1)??null;
+ const chain=anchor?w.filter(b=>b.index>=anchor.index):[];
+ const actions=chain.filter(b=>/\b(?:moved|offered an amendment|point of order|appealed the decision|reported to the House|read for the third time|placed upon its|not adopted|was adopted|was passed|not passed)\b/i.test(b.s)).map(b=>({page:b.page,text:b.s.slice(0,500),sha256:sha(b.s)}));
+ const questions=chain.filter(b=>/^The (?:question|vote) (?:was taken|recurred)/.test(b.s)).map(b=>({page:b.page,text:b.s.slice(0,500),sha256:sha(b.s)}));
+ return {nearestBillReference:all.at(-1)??null,anchor,anchorCandidates:all.filter(b=>b.bills.includes(bill)).slice(-8),chainLength:chain.length,chainSha256:chain.length?sha(chain.map(b=>b.page+':'+b.s).join('\n')):null,otherBillReferences:[...new Set(chain.flatMap(b=>refs(b.s)))].filter(x=>x!==bill),actions:actions.slice(-24),questions:questions.slice(-12),truncatedActions:actions.length>24,truncatedQuestions:questions.length>12};
+}
+export function assessExact(t,panel,rolls,known){
+ const same=rolls.filter(r=>r.yeas===t.yeas&&r.nays===t.nays&&r.choices[t.lrlId]===t.choice&&r.canonicalRosterSha256===panel.canonicalRosterSha256);
+ const onPage=same.filter(r=>+t.detailPage>=r.firstPrintedPage&&+t.detailPage<=r.lastPrintedPage);
+ const semantic=onPage.filter(r=>r.bill===t.bill&&compatible(panel,r).match);
+ const other=semantic.length===1?known.filter(x=>x.lrlId===t.lrlId&&x.eventKey!==t.eventKey&&x.bill===t.bill&&x.choice===t.choice&&x.yeas===t.yeas&&x.nays===t.nays&&+x.journalPage>=semantic[0].firstPrintedPage&&+x.journalPage<=semantic[0].lastPrintedPage):[];
+ // A strict candidate still requires independent review; ambiguities are held.
+ const candidate=semantic.length===1&&onPage.length===1&&other.length===0;
+ return {status:candidate?'EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE':same.length?'HOLD_ROSTER_CONTEXT_OR_LOCATOR':'HOLD_NO_FULL_ROSTER_MATCH',fullRosterCount:same.length,pageMatchCount:onPage.length,semanticCount:semantic.length,competingKeys:other.map(x=>x.lrlId+':'+x.eventKey),selected:candidate?semantic[0]:null,rosterMatches:same.map(r=>({...r,semantic:compatible(panel,r)}))};
+}
+async function main(){
+ check(process.argv.length===2&&process.env.GITHUB_REPOSITORY==='killjoy00/votepredict'&&process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_HEAD_REF==='evidence/1697-mn-source-verification-checkpoint'&&process.env.GITHUB_RUN_ATTEMPT==='1'&&/^\d+$/.test(process.env.GITHUB_RUN_ID??'')&&!process.env.NEON_API_KEY&&!process.env.DATABASE_URL&&!process.env.NEON_DATABASE_URL&&!process.env.DATABASE_URL_UNPOOLED,'KEYLESS_GATE');
+ const batches=exactScope(),budget={bytes:0,requests:0},cache=new Map,results=[],pins=[];
+ const get=async u=>{if(!cache.has(u)){try{cache.set(u,{v:await fetchExact(u,budget)})}catch(e){cache.set(u,{e})}}const x=cache.get(u);if(x.e)throw x.e;return x.v};
+ const reason=e=>/^[A-Z_]+$/.test(e.message??'')?e.message:'SOURCE_OR_PARSE_UNAVAILABLE';
+ for(const {spec:s,targets,known} of batches){
+  let parsed,rolls,transforms=[],pin={url:s.url,date:s.date,day:s.day,session:s.session,advertisedBytes:s.bytes,cap:s.cap,...safe};
+  try{
+   const raw=await get(s.url);pin={...pin,sha256:raw.sha256,bytes:raw.bytes};
+   const p=readPdf(raw.raw,s.date,s.day);
+   check(p.segments.length===1&&p.duplicatedPages.length===0&&p.issues.length===0&&targets.every(t=>+t.detailPage>=p.firstPrintedPage&&+t.detailPage<p.firstPrintedPage+p.headers),'PDF_PAGE_SCOPE');
+   const n=normalize(p);parsed=n.parsed;transforms=n.transformations;
+   const e=extractRolls(parsed);rolls=e.rolls;
+   pin={...pin,status:'PARSED',firstPrintedPage:p.firstPrintedPage,pageCount:p.headers,lastPrintedPage:p.firstPrintedPage+p.headers-1,stages:e.stages,rolls:rolls.length,layoutTransformations:transforms};
+  }catch(e){pin={...pin,status:'HOLD',reason:reason(e)}}
+  pins.push(pin);console.log('MN_BIG_PDF_SOURCE '+JSON.stringify(pin));
+  for(const t of targets){
+   const base={key:t.key,bill:t.bill,choice:t.choice,yeas:t.yeas,nays:t.nays,publisherPage:t.detailPage,date:t.detailDate,classification:t.classification,detail:t.detail,journal:{url:s.url,sha256:pin.sha256??null,bytes:pin.bytes??null,date:s.date,day:s.day,session:s.session},...safe};
+   let row=base;
+   try{
+    const d=await get(t.detail.url),panel=parseFrozenPanel(d.html,t);row={...row,panel};
+    check(rolls&&parsed,'JOURNAL_NOT_PARSED');
+    const a=assessExact(t,panel,rolls,known),contexts=a.rosterMatches.map(x=>({rollId:x.rollId,context:context(parsed,x,t.bill)}));
+    row={...row,...a,contexts};
+   }catch(e){row={...row,status:'HOLD_DIAGNOSTIC',reason:reason(e)}}
+   results.push(row);console.log('MN_BIG_PDF_ROW '+JSON.stringify(row));
+  }
+ }
+ check(results.length===91&&new Set(results.map(x=>x.key)).size===91&&budget.requests<=7&&budget.bytes<=TOTAL,'ACCOUNTING');
+ const counts={};for(const x of results)counts[x.status]=(counts[x.status]??0)+1;
+ console.log('MN_BIG_PDF_SUMMARY '+JSON.stringify({targets:91,counts,requests:budget.requests,bytes:budget.bytes,pdfSources:pins.length,parsedPdfs:pins.filter(x=>x.status==='PARSED').length,rawBodiesRetained:0,newVotesInserted:0,...safe}));
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(e=>{console.error('Approved three-PDF probe failed closed:',e.message);process.exitCode=1});
