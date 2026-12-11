@@ -1,0 +1,31 @@
+name: 1697 exact House-6 SF0026 public replay
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/1697-mn-house6-exact.yml'
+      - 'scripts/probe-2027-minnesota-house6-failure.ts'
+permissions:
+  contents: read
+concurrency:
+  group: mn-1697-house6-exact-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1697-mn-source-verification-checkpoint' && github.event.pull_request.number == 1734 && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(git log -1 --format=%s)" != "Replay one pinned House-6 SF0026 panel alias" ]; then exit 0; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --import tsx scripts/probe-2027-minnesota-house6-failure.ts
