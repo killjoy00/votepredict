@@ -1,0 +1,305 @@
+{
+  "schemaVersion": "2027-mn-zero-yea-review-overlay-v1",
+  "ownerIssue": 1697,
+  "scope": "Exact two-key additive review overlay. Apply to corrected v3 index and prior census; not an executable acquisition selector. No re-extraction of other rolls.",
+  "authorization": {
+    "issue": 1698,
+    "comment": 7632213170
+  },
+  "sourceHead": "e0f50f7d2c8073ce15c0d4949b1b018b21ceb3c0",
+  "runId": 48859888726,
+  "jobId": 150247621019,
+  "inputs": [
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-independent-review-unified-index-v3-20261211.json",
+      "blob": "0e4216507040cc62f077766c7449b72ce6b3c5bf"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-residual-candidate-census-after-alternate-disambiguation-20261211.json",
+      "blob": "69cda5e08288de6990d36f60306759aae75bfbbe"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-approved-large-journal-review-20261211.json",
+      "blob": "ae2e3697bbf09725a141aa50c095d732a83343c9"
+    }
+  ],
+  "summary": {
+    "targets": 2,
+    "requests": 2,
+    "bytes": 6928542,
+    "firstPrintedPage": 4441,
+    "pageCount": 960,
+    "candidates": 2,
+    "rawBodiesRetained": 0,
+    "originalRetained": false,
+    "servingEligible": false,
+    "canonicalWriteAllowed": false,
+    "modelWeight": 0,
+    "activationAllowed": false,
+    "newStrongPromotion": false,
+    "independentReviewRequired": true,
+    "previousCandidateKeys": 277,
+    "additionalCandidateKeys": 2,
+    "reconciledCandidateKeys": 279,
+    "previousBaselineReview": 115,
+    "reconciledBaselineReview": 117,
+    "previousHeld": 721,
+    "reconciledHeld": 719,
+    "baselineHeld": 53,
+    "strongUnchanged": 2044,
+    "total": 3042,
+    "uniqueSourcePins": 155,
+    "newSourcePins": 0
+  },
+  "censusDelta": [
+    {
+      "key": "15496:257:HF1952:2021-04-16:5369:12",
+      "from": "HOLD_LARGE_PDF_ROSTER",
+      "to": "LARGE_PDF_ZERO_YEA_REVIEW_CANDIDATE"
+    },
+    {
+      "key": "15496:257:HF1952:2021-04-16:5378:17",
+      "from": "HOLD_LARGE_PDF_ROSTER",
+      "to": "LARGE_PDF_ZERO_YEA_REVIEW_CANDIDATE"
+    }
+  ],
+  "pinDeltas": [
+    {
+      "kind": "detail",
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+      "sha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+      "bytes": 251016,
+      "disposition": "REUSE_INDEPENDENTLY_CLEARED_RECEIPT",
+      "addedChoiceKeys": [
+        "15496:257:HF1952:2021-04-16:5369:12",
+        "15496:257:HF1952:2021-04-16:5378:17"
+      ],
+      "originalChoiceKeyCount": 26,
+      "newChoiceKeyCount": 28
+    },
+    {
+      "kind": "journal",
+      "url": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.pdf",
+      "sha256": "7c1be65db792f049d54154a32b7066e4aecab4fb7699825ce1331636e3d6064b",
+      "bytes": 6677526,
+      "disposition": "HOLD_RESEARCH_ONLY_ABOVE_ARCHIVE_CAP",
+      "addedChoiceKeys": [
+        "15496:257:HF1952:2021-04-16:5369:12",
+        "15496:257:HF1952:2021-04-16:5378:17"
+      ],
+      "originalChoiceKeyCount": 26,
+      "newChoiceKeyCount": 28
+    }
+  ],
+  "rows": [
+    {
+      "key": "15496:257:HF1952:2021-04-16:5369:12",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+        "bytes": 251016,
+        "sha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+        "independentlyClearedReceipt": {
+          "receiptSha256": "fd1da487a49eb678cd82a142ef2a391627ddb741639e8a9a59be24d2bef572dd",
+          "bodyBytes": 251016,
+          "batch": "government-house-2",
+          "proofBlob": "c53ff75cd75a805d1db201b9809ed39cfdae796c"
+        }
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.pdf",
+        "sha256": "7c1be65db792f049d54154a32b7066e4aecab4fb7699825ce1331636e3d6064b",
+        "bytes": 6677526,
+        "date": "2021-04-16",
+        "day": 40,
+        "session": "257",
+        "authorization": "RESEARCH_ONLY_ABOVE_EXISTING_ARCHIVE_CAP",
+        "originalRetained": false,
+        "archiveActivationAllowed": false
+      },
+      "panel": {
+        "ordinal": 12,
+        "description": "H.F. NO. 1952 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Neu Brindley",
+        "canonicalRosterSha256": "de5fe5e1be4a626dd0b206212f6f748c187c5f48caf1f181911928cf76bd7307",
+        "namedListSha256": "58671abb6c7ed2d7ba13016643864c8a01a06bac042a4ffe3533cf877dd5d3dd"
+      },
+      "expectedTally": [
+        0,
+        128
+      ],
+      "status": "EXACT_ZERO_YEA_ROSTER_REVIEW_CANDIDATE",
+      "outcome": "The motion did not prevail and the amendment was not adopted.",
+      "negativeCount": 128,
+      "rosterSha256": "de5fe5e1be4a626dd0b206212f6f748c187c5f48caf1f181911928cf76bd7307",
+      "choice": "nay",
+      "question": "The question was taken on the Neu Brindley amendment and the roll was called.",
+      "tallyText": "There were 0 yeas and 128 nays as follows:",
+      "rawLayoutSha256": [
+        {
+          "page": 5369,
+          "sha256": "d6c077466c0e70818fc3e13e84f62c05a52c8ac9e23c6ff66e1d08e91cd6c287"
+        },
+        {
+          "page": 5370,
+          "sha256": "08abce85776f9088f8ae2d50cf8644aca5d113d1430dd729777252e3470e93ba"
+        }
+      ],
+      "rawParagraphs": [
+        {
+          "page": 5369,
+          "text": "The question was taken on the Neu Brindley amendment and the roll was called. There were 0 yeas and 128 nays as follows:",
+          "raw": "   The question was taken on the Neu Brindley amendment and the roll was called. There were 0 yeas and\n128 nays as follows:",
+          "sha256": "f13736d7509716d09541adb4f42a680cb16a9544d26e1ede011b231235944edd"
+        },
+        {
+          "page": 5369,
+          "text": "Those who voted in the negative were:",
+          "raw": "   Those who voted in the negative were:",
+          "sha256": "940f27e0ec9bb07514af4b2bdc00841d1b8efd68b90b1d423d74ca1fc04a177d"
+        },
+        {
+          "page": 5369,
+          "text": "Acomb Bahner Bernardy Christensen Dettmer Feist Agbaje Bahr Bierman Daniels Drazkowski Fischer Akland Baker Bliss Daudt Ecklund Franke Albright Becker-Finn Boldon Davids Edelson Frazier Anderson Bennett Burkel Davnie Elkins Frederick Backer Berg Carlson Demuth Erickson Freiberg",
+          "raw": "Acomb              Bahner              Bernardy            Christensen     Dettmer          Feist\nAgbaje             Bahr                Bierman             Daniels         Drazkowski       Fischer\nAkland             Baker               Bliss               Daudt           Ecklund          Franke\nAlbright           Becker-Finn         Boldon              Davids          Edelson          Frazier\nAnderson           Bennett             Burkel              Davnie          Elkins           Frederick\nBacker             Berg                Carlson             Demuth          Erickson         Freiberg\n\f",
+          "sha256": "a3a23d71afa276ace9c3c4abb5b6d4022533f4742937aa0728a61d07605babd8"
+        },
+        {
+          "page": 5370,
+          "text": "Garofalo Hollins Lillie Munson Pinto Swedzinski Gomez Hornstein Lippert Murphy Poston Theis Green Howard Lislegard Nash Pryor Thompson Greenman Huot Long Nelson, M. Quam Torkelson Grossell Igo Lucero Nelson, N. Raleigh Urdahl Gruenhagen Johnson Lueck Neu Brindley Rasmusson Wazlawik Haley Jordan Mariani Noor Reyer West Hamilton Keeler Marquart Novotny Richardson Winkler Hansen, R. Kiel Masin O'Driscoll Robbins Wolgamott Hanson, J. Klevorn McDonald Olson, B. Sandell Xiong, J. Hassan Koegel Mekeland Olson, L. Sandstede Youakim Hausman Kotyza-Witthuhn Miller O'Neill Schomacker Spk. Hortman Heinrich Koznick Moller Pelowski Schultz Heintzeman Kresha Morrison Petersburg Scott Her Lee Mortensen Pfarr Stephenson Hertaus Liebling Mueller Pierson Sundin",
+          "raw": "Garofalo            Hollins            Lillie              Munson              Pinto               Swedzinski\nGomez               Hornstein          Lippert             Murphy              Poston              Theis\nGreen               Howard             Lislegard           Nash                Pryor               Thompson\nGreenman            Huot               Long                Nelson, M.          Quam                Torkelson\nGrossell            Igo                Lucero              Nelson, N.          Raleigh             Urdahl\nGruenhagen          Johnson            Lueck               Neu Brindley        Rasmusson           Wazlawik\nHaley               Jordan             Mariani             Noor                Reyer               West\nHamilton            Keeler             Marquart            Novotny             Richardson          Winkler\nHansen, R.          Kiel               Masin               O'Driscoll          Robbins             Wolgamott\nHanson, J.          Klevorn            McDonald            Olson, B.           Sandell             Xiong, J.\nHassan              Koegel             Mekeland            Olson, L.           Sandstede           Youakim\nHausman             Kotyza-Witthuhn    Miller              O'Neill             Schomacker          Spk. Hortman\nHeinrich            Koznick            Moller              Pelowski            Schultz\nHeintzeman          Kresha             Morrison            Petersburg          Scott\nHer                 Lee                Mortensen           Pfarr               Stephenson\nHertaus             Liebling           Mueller             Pierson             Sundin",
+          "sha256": "b87c1b22051451455fccbc8ab35e70864e2c7af877f5fb79265ca58b82d77eca"
+        },
+        {
+          "page": 5370,
+          "text": "The motion did not prevail and the amendment was not adopted.",
+          "raw": "   The motion did not prevail and the amendment was not adopted.",
+          "sha256": "ac80c2f4737a441a27bc82c18b30a38f7ba76be8d301ad590a91f007e94756fe"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "baseline": true,
+      "member": "15496",
+      "bill": "HF1952",
+      "date": "2021-04-16",
+      "publisherPage": "5369",
+      "journalPages": [
+        5369,
+        5370
+      ],
+      "priorDisposition": "HOLD_LARGE_PDF_ROSTER",
+      "proposedDisposition": "LARGE_PDF_ZERO_YEA_REVIEW_CANDIDATE",
+      "qualification": "Exact same journal and detail bytes, explicit zero-yea tally, printed negative heading and all named nays, unique page tally, exact full-roster fingerprint and literal Neu Brindley amendment question. No inferred absence, no favorable passage inference. Independent review still required."
+    },
+    {
+      "key": "15496:257:HF1952:2021-04-16:5378:17",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+        "bytes": 251016,
+        "sha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+        "independentlyClearedReceipt": {
+          "receiptSha256": "fd1da487a49eb678cd82a142ef2a391627ddb741639e8a9a59be24d2bef572dd",
+          "bodyBytes": 251016,
+          "batch": "government-house-2",
+          "proofBlob": "c53ff75cd75a805d1db201b9809ed39cfdae796c"
+        }
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.pdf",
+        "sha256": "7c1be65db792f049d54154a32b7066e4aecab4fb7699825ce1331636e3d6064b",
+        "bytes": 6677526,
+        "date": "2021-04-16",
+        "day": 40,
+        "session": "257",
+        "authorization": "RESEARCH_ONLY_ABOVE_EXISTING_ARCHIVE_CAP",
+        "originalRetained": false,
+        "archiveActivationAllowed": false
+      },
+      "panel": {
+        "ordinal": 17,
+        "description": "H.F. NO. 1952 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Neu Brindley",
+        "canonicalRosterSha256": "cf516b9f94416a34393d7f52efcbe1282c564c172649d0ce3067ff1ea57227cf",
+        "namedListSha256": "54a979061542e66228582fd5f57d235e8281e9410df883555ee1d8a502f99c06"
+      },
+      "expectedTally": [
+        0,
+        127
+      ],
+      "status": "EXACT_ZERO_YEA_ROSTER_REVIEW_CANDIDATE",
+      "outcome": "The motion did not prevail and the amendment was not adopted.",
+      "negativeCount": 127,
+      "rosterSha256": "cf516b9f94416a34393d7f52efcbe1282c564c172649d0ce3067ff1ea57227cf",
+      "choice": "nay",
+      "question": "The question was taken on the Neu Brindley amendment and the roll was called.",
+      "tallyText": "There were 0 yeas and 127 nays as follows:",
+      "rawLayoutSha256": [
+        {
+          "page": 5378,
+          "sha256": "3cc600ae0d2142f697dda6b9fbe84de980eccdf120e5555f9adf878241c1c313"
+        },
+        {
+          "page": 5379,
+          "sha256": "618e66cd503cf2431b8d61db6b9e8abcdfdf37a8b58519a0f87e75ecf85f2677"
+        }
+      ],
+      "rawParagraphs": [
+        {
+          "page": 5378,
+          "text": "The question was taken on the Neu Brindley amendment and the roll was called. There were 0 yeas and 127 nays as follows:",
+          "raw": "   The question was taken on the Neu Brindley amendment and the roll was called. There were 0 yeas and\n127 nays as follows:",
+          "sha256": "0c9dca3da2af8485f8ab5a698412e8e4988052d98ebbd64534cafd484b716bc0"
+        },
+        {
+          "page": 5378,
+          "text": "Those who voted in the negative were:",
+          "raw": "   Those who voted in the negative were:",
+          "sha256": "940f27e0ec9bb07514af4b2bdc00841d1b8efd68b90b1d423d74ca1fc04a177d"
+        },
+        {
+          "page": 5378,
+          "text": "Acomb Davnie Hansen, R. Lee Nelson, N. Schomacker Agbaje Demuth Hanson, J. Liebling Neu Brindley Schultz Akland Dettmer Hassan Lillie Noor Scott Albright Drazkowski Hausman Lippert Novotny Stephenson Anderson Ecklund Heinrich Lislegard O'Driscoll Sundin Backer Edelson Heintzeman Long Olson, B. Swedzinski Bahner Elkins Her Lucero Olson, L. Theis Bahr Erickson Hertaus Lueck O'Neill Torkelson Baker Feist Hollins Mariani Pelowski Urdahl Becker-Finn Fischer Hornstein Marquart Petersburg Vang Bennett Franke Howard Masin Pfarr Wazlawik Berg Frazier Huot McDonald Pierson West Bernardy Frederick Igo Mekeland Pinto Winkler Bierman Freiberg Johnson Miller Poston Wolgamott Bliss Garofalo Jordan Moller Pryor Xiong, J. Boldon Gomez Keeler Morrison Quam Youakim Burkel Green Kiel Mortensen Raleigh Spk. Hortman Carlson Greenman Klevorn Mueller Rasmusson Christensen Grossell Koegel Munson Reyer Daniels Gruenhagen Kotyza-Witthuhn Murphy Robbins Daudt Haley Koznick Nash Sandell Davids Hamilton Kresha Nelson, M. Sandstede",
+          "raw": "Acomb             Davnie              Hansen, R.          Lee                Nelson, N.          Schomacker\nAgbaje            Demuth              Hanson, J.          Liebling           Neu Brindley        Schultz\nAkland            Dettmer             Hassan              Lillie             Noor                Scott\nAlbright          Drazkowski          Hausman             Lippert            Novotny             Stephenson\nAnderson          Ecklund             Heinrich            Lislegard          O'Driscoll          Sundin\nBacker            Edelson             Heintzeman          Long               Olson, B.           Swedzinski\nBahner            Elkins              Her                 Lucero             Olson, L.           Theis\nBahr              Erickson            Hertaus             Lueck              O'Neill             Torkelson\nBaker             Feist               Hollins             Mariani            Pelowski            Urdahl\nBecker-Finn       Fischer             Hornstein           Marquart           Petersburg          Vang\nBennett           Franke              Howard              Masin              Pfarr               Wazlawik\nBerg              Frazier             Huot                McDonald           Pierson             West\nBernardy          Frederick           Igo                 Mekeland           Pinto               Winkler\nBierman           Freiberg            Johnson             Miller             Poston              Wolgamott\nBliss             Garofalo            Jordan              Moller             Pryor               Xiong, J.\nBoldon            Gomez               Keeler              Morrison           Quam                Youakim\nBurkel            Green               Kiel                Mortensen          Raleigh             Spk. Hortman\nCarlson           Greenman            Klevorn             Mueller            Rasmusson\nChristensen       Grossell            Koegel              Munson             Reyer\nDaniels           Gruenhagen          Kotyza-Witthuhn     Murphy             Robbins\nDaudt             Haley               Koznick             Nash               Sandell\nDavids            Hamilton            Kresha              Nelson, M.         Sandstede",
+          "sha256": "4dad1d7c13ca72129974623a10b719e71b0df9378f4da1a3dcf822c772bdb3d2"
+        },
+        {
+          "page": 5378,
+          "text": "The motion did not prevail and the amendment was not adopted.",
+          "raw": "   The motion did not prevail and the amendment was not adopted.",
+          "sha256": "ac80c2f4737a441a27bc82c18b30a38f7ba76be8d301ad590a91f007e94756fe"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "baseline": true,
+      "member": "15496",
+      "bill": "HF1952",
+      "date": "2021-04-16",
+      "publisherPage": "5378",
+      "journalPages": [
+        5378,
+        5378
+      ],
+      "priorDisposition": "HOLD_LARGE_PDF_ROSTER",
+      "proposedDisposition": "LARGE_PDF_ZERO_YEA_REVIEW_CANDIDATE",
+      "qualification": "Exact same journal and detail bytes, explicit zero-yea tally, printed negative heading and all named nays, unique page tally, exact full-roster fingerprint and literal Neu Brindley amendment question. No inferred absence, no favorable passage inference. Independent review still required."
+    }
+  ],
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "activationAllowed": false,
+  "newStrongPromotion": false,
+  "independentReviewRequired": true
+}
