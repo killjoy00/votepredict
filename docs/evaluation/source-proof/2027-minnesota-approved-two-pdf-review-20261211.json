@@ -1,0 +1,4496 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "scope": "Independently authorized finite 22-key research; eight exact parser proposals, one explicit recurring parent proposal and 13 retained diagnostic holds. No new originals retained or promotion.",
+  "sourceHead": "9a17be7c239682881a853b3f2ad7a1d127265607",
+  "authorization": {
+    "issue": 1698,
+    "commentId": 7632385554,
+    "proposalBlob": "a91c5c615bea762efcf77db750579e86c3c0c753"
+  },
+  "runId": 48889557586,
+  "jobId": 150352237446,
+  "summary": {
+    "targets": 22,
+    "counts": {
+      "HOLD_DIAGNOSTIC": 13,
+      "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE": 8,
+      "HOLD_ROSTER_CONTEXT_OR_LOCATOR": 1
+    },
+    "requests": 9,
+    "bytes": 5988457,
+    "pdfSources": 2,
+    "parsedPdfs": 1,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0,
+    "originalRetained": false,
+    "servingEligible": false,
+    "canonicalWriteAllowed": false,
+    "modelWeight": 0,
+    "newStrongPromotion": false,
+    "activationAllowed": false,
+    "independentReviewRequired": true,
+    "stagedReviewCandidates": 9,
+    "strictCandidates": 8,
+    "manualRecurringParent": 1,
+    "held": 13
+  },
+  "sources": [
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+      "date": "2021-04-22",
+      "day": 45,
+      "session": "257",
+      "advertisedBytes": 3027360,
+      "cap": 3027360,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+      "bytes": 3027360,
+      "status": "HOLD",
+      "reason": "PDF_PAGE_SCOPE"
+    },
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+      "date": "2022-05-04",
+      "day": 102,
+      "session": "257",
+      "advertisedBytes": 2129843,
+      "cap": 2129843,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+      "bytes": 2129843,
+      "status": "PARSED",
+      "firstPrintedPage": 12687,
+      "pageCount": 312,
+      "lastPrintedPage": 12998,
+      "stages": {
+        "tallies": 10,
+        "questions": 10,
+        "rosters": 10,
+        "outcomes": 10,
+        "explicitContext": 9
+      },
+      "rolls": 10,
+      "layoutTransformations": []
+    }
+  ],
+  "rows": [
+    {
+      "key": "15496:257:HF729:2021-04-22:6758:1",
+      "bill": "HF729",
+      "choice": "yea",
+      "yeas": 134,
+      "nays": 0,
+      "publisherPage": "6758",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0729",
+        "bytes": 93430,
+        "sha256": "337e1dc3dc5866991a92ee683dd3172d64d7ac81b17fe0a885cdd91c2c2b9f51"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 729 CALENDAR FOR THE DAY Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+        "namedListSha256": "e0a0ca2588376092b2917256715307ab9a357c3a07cafd69123c0566d9bfe1df"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:HF991:2021-04-22:6557:1",
+      "bill": "HF991",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 64,
+      "publisherPage": "6557",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0991",
+        "bytes": 93422,
+        "sha256": "34a6e1b84b290d3bff573bc39e03e18ca630d421cb0fa68e8f8186beb3244ecd"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 991 CALENDAR FOR THE DAY Amendment to Davids Amendment",
+        "amendment": "Marquart",
+        "canonicalRosterSha256": "f432b1d5e6ff6c88065130852d04c20416b78544e455617ebcb301b12d1a694f",
+        "namedListSha256": "2608f0c9261084cd8b2d426edc1cae8687b2ab92bbac3d034cd92aa888565707"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:HF991:2021-04-22:6559:2",
+      "bill": "HF991",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 66,
+      "publisherPage": "6559",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0991",
+        "bytes": 93422,
+        "sha256": "34a6e1b84b290d3bff573bc39e03e18ca630d421cb0fa68e8f8186beb3244ecd"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 991 CALENDAR FOR THE DAY Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "99a85eb89763f8b8474d20d4dea743a42a921d558c0e484a679511336f51b996",
+        "namedListSha256": "4edac51537027fb4d0e59f250e89961b9aff0e9e6cbef13f6f204379e6876c20"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF958:2021-04-22:6364:1",
+      "bill": "SF958",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 69,
+      "publisherPage": "6364",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0958",
+        "bytes": 99361,
+        "sha256": "5ff17942a4d347fe1e874e2d2477d6d4c62731b4ef860dd08f0dae8e23976880"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 958 MOTIONS AND RESOLUTIONS Amendment",
+        "amendment": "Anderson",
+        "canonicalRosterSha256": "1b6aec46e7b4d28ef542b5dd3603ca29b754b9049d7f37d912964ebf93df4db0",
+        "namedListSha256": "2eab04f6f218dae918e78531bcdc317aae6c09569936d251ef9b082cfaaca041"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF958:2021-04-22:6365:2",
+      "bill": "SF958",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 63,
+      "publisherPage": "6365",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0958",
+        "bytes": 99361,
+        "sha256": "5ff17942a4d347fe1e874e2d2477d6d4c62731b4ef860dd08f0dae8e23976880"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 2,
+        "description": "S.F. NO. 958 MOTIONS AND RESOLUTIONS Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "b0d9b6d785d2c529b7d2eb1be29c24ca156262eff20228eca68f1a8041c9746f",
+        "namedListSha256": "e38c76f27e407578c91770276aa039df16156bb2c82b1538f9345075a84b0102"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6746:1",
+      "bill": "SF959",
+      "choice": "yea",
+      "yeas": 62,
+      "nays": 70,
+      "publisherPage": "6746",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+        "bytes": 122923,
+        "sha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 959 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Green",
+        "canonicalRosterSha256": "c12fe5730bc20e676714dd81c7cd6d675567fa74ed393674eabc33c3828f728c",
+        "namedListSha256": "bb37cf5844b2eb1f7d11c380edd3e0fbcc1df2ac8379f4ec3c19def3ea8acb52"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6747:2",
+      "bill": "SF959",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 69,
+      "publisherPage": "6747",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+        "bytes": 122923,
+        "sha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 2,
+        "description": "S.F. NO. 959 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Heintzeman",
+        "canonicalRosterSha256": "2c0d796396aa7f2a734e4a57f1cf3aabe2e2d570845af5a0c0dcd608ed334d23",
+        "namedListSha256": "8229882fef04326bd430b63c6dc3d1ba892326bf08738b5eb9b4e160160b48c1"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6752:3",
+      "bill": "SF959",
+      "choice": "yea",
+      "yeas": 66,
+      "nays": 68,
+      "publisherPage": "6752",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+        "bytes": 122923,
+        "sha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 3,
+        "description": "S.F. NO. 959 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Lueck",
+        "canonicalRosterSha256": "4e6e16f1938d2fd21203f91601a633d305410fbc26c4024d30117a8d9a9b53ba",
+        "namedListSha256": "92e078b7ee8b7274f4ab2401302c81bad40383824f77e6f91cdf96547eb6beb0"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6753:4",
+      "bill": "SF959",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "publisherPage": "6753",
+      "date": "2021-04-22",
+      "classification": "MANUAL_OR_TARGETED_SIZE_BOUND",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+        "bytes": 122923,
+        "sha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 4,
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": "",
+        "canonicalRosterSha256": "dff0b812fc3ba96269f90d2544412ce6d3e5c52439c7a9444cc9978619bc7072",
+        "namedListSha256": "78c7bca14974b8d789af158c76ace5cd76ebd24e14621441d9e93163be26ad31"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6755:5",
+      "bill": "SF959",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 64,
+      "publisherPage": "6755",
+      "date": "2021-04-22",
+      "classification": "MANUAL_OR_TARGETED_SIZE_BOUND",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+        "bytes": 122923,
+        "sha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 5,
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": "",
+        "canonicalRosterSha256": "9069a7a0959aa1706aede50089786ccfc18211b11fe93e2f6fc7315fd2cebc30",
+        "namedListSha256": "514c40238cfaa2074bb3c14fa2685642bf8ac325d9b4ef06123ba4f7b7a3de5c"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6756:6",
+      "bill": "SF959",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 63,
+      "publisherPage": "6756",
+      "date": "2021-04-22",
+      "classification": "MANUAL_OR_TARGETED_SIZE_BOUND",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+        "bytes": 122923,
+        "sha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 6,
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": "",
+        "canonicalRosterSha256": "c554bdee5b7f3ac70ef6ef3301912e93fc4bc454838098f7d403c6108a4c99e1",
+        "namedListSha256": "345461e6dbe15ddfc8ed3b430041067a697406220f5b484665a1bbb060c0b0b3"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6757:7",
+      "bill": "SF959",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "publisherPage": "6757",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+        "bytes": 122923,
+        "sha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 7,
+        "description": "S.F. NO. 959 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "e317e8711d0c97dbd27c002eb2e84895d6ec822a4ef9c32e5bad5b26d89d1813",
+        "namedListSha256": "cfe1f6502b0daeb1c6a62891c66198b3a5ed67ce9421a0b74230c04c98d01ff8"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:SF970:2021-04-22:6326:20",
+      "bill": "SF970",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "publisherPage": "6326",
+      "date": "2021-04-22",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+        "bytes": 200022,
+        "sha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 20,
+        "description": "S.F. NO. 970 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "9423b68d3aa6bbb8e501138d91d655969cf61a00fc4b8fa08b9787abf3880548",
+        "namedListSha256": "449a17eb7f03624a75dc97a9136adf323e455ac46e541491a08d7f879e410cd6"
+      },
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED"
+    },
+    {
+      "key": "15496:257:HF3669:2022-05-04:12692:2",
+      "bill": "HF3669",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 62,
+      "publisherPage": "12692",
+      "date": "2022-05-04",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3669",
+        "bytes": 93320,
+        "sha256": "cccab7ddf67281988dce1ddc2e751f19fa07c3e94c2e67ddd938b0d7032e205a"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+        "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+        "bytes": 2129843,
+        "date": "2022-05-04",
+        "day": 102,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 3669 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+        "namedListSha256": "b20d32e3bb0b82b223e1a2615c49c94b544ce71351adcf939a0e2988aa5a6bc5"
+      },
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE",
+      "fullRosterCount": 3,
+      "pageMatchCount": 1,
+      "semanticCount": 1,
+      "competingKeys": [],
+      "selected": {
+        "rollId": "0:336",
+        "firstPrintedPage": 12692,
+        "lastPrintedPage": 12693,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "yeas": 69,
+        "nays": 62,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "HF3669",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12691,
+          "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and programs; proposing additional local government aid programs; authorizing certain tax increment financing; authorizing certain local taxes; converting the renter's property tax refund into a refundable individual income tax credit; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 6.495, subdivision 3; 38.27, subdivision 4; 41B.0391, subdivisions 1, 2, 4; 123B.595, subdivision 3; 123B.61; 126C.40, subdivision 1; 270A.03, subdivision 2; 270B.12, subdivision 8; 272.01, su",
+          "textSha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448"
+        },
+        "contextTail": [
+          {
+            "page": 12692,
+            "text": "Speaker pro tempore Carlson called Vang to the Chair."
+          },
+          {
+            "page": 12692,
+            "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "0c84fc5fd333e5c83e0bae5e1ea8071f1731280ca7a0bbbc2dff10b4468b8639",
+        "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+        "journalContextSha256": "bed4687d0fbeafc119dbb82a43e6b3621d604f473590997fde3117a170b525c4"
+      },
+      "rosterMatches": [
+        {
+          "rollId": "0:336",
+          "firstPrintedPage": 12692,
+          "lastPrintedPage": 12693,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF3669",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12691,
+            "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and programs; proposing additional local government aid programs; authorizing certain tax increment financing; authorizing certain local taxes; converting the renter's property tax refund into a refundable individual income tax credit; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 6.495, subdivision 3; 38.27, subdivision 4; 41B.0391, subdivisions 1, 2, 4; 123B.595, subdivision 3; 123B.61; 126C.40, subdivision 1; 270A.03, subdivision 2; 270B.12, subdivision 8; 272.01, su",
+            "textSha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448"
+          },
+          "contextTail": [
+            {
+              "page": 12692,
+              "text": "Speaker pro tempore Carlson called Vang to the Chair."
+            },
+            {
+              "page": 12692,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "0c84fc5fd333e5c83e0bae5e1ea8071f1731280ca7a0bbbc2dff10b4468b8639",
+          "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+          "journalContextSha256": "bed4687d0fbeafc119dbb82a43e6b3621d604f473590997fde3117a170b525c4",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        },
+        {
+          "rollId": "0:5714",
+          "firstPrintedPage": 12985,
+          "lastPrintedPage": 12986,
+          "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Moller stand as the judgment of the House?\" and the roll was called.",
+          "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Moller should stand.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12985,
+            "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+            "textSha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5"
+          },
+          "contextTail": [
+            {
+              "page": 12985,
+              "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended."
+            },
+            {
+              "page": 12985,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 12985,
+              "text": "Long raised a point of order pursuant to rule 3.21 that the Petersburg amendment was not in order. Speaker pro tempore Moller ruled the point of order well taken and the Petersburg amendment out of order."
+            },
+            {
+              "page": 12985,
+              "text": "Petersburg appealed the decision of Speaker pro tempore Moller."
+            },
+            {
+              "page": 12985,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "6965d4c7d5154ad6a74944d7fe4cf007ae95dd549c17f2404775aed940bd4b1d",
+          "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+          "journalContextSha256": "34860c7c27459ddf067acf191d411d865de341b509a12fc88b040ad4bd07a0a0",
+          "semantic": {
+            "expected": "passage",
+            "actual": "appeal",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          }
+        },
+        {
+          "rollId": "0:6063",
+          "firstPrintedPage": 12992,
+          "lastPrintedPage": 12992,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12991,
+            "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, subdivision 1; 116L.98, subdivisions 2, 3; 181.032; 181.101; 216B.096, subdivision 11; 216B.24, by adding a subdivision; 216B.243, subdivision 3b; 216B.50, subdivision 1; 216C.435, subdivision 8; 216C.436, subdivision 2, by adding a subdivision; 237.55; 268.18, by adding a subdivision; 326B.106, subdivision 4; 326B.163, subdivision 5, by adding a subdivision; 326B.164, subdivision 13; 326B.36, subdivision 7, by adding a subdivision; 326B.42, subdivisions 1b, 1c; 326B.437; 326B.46, subdivision 2;",
+            "textSha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3"
+          },
+          "contextTail": [
+            {
+              "page": 12991,
+              "text": "The question recurred on the Greenman amendment to S. F. No. 4091, the fourth engrossment, as amended. The motion prevailed and the amendment was adopted."
+            },
+            {
+              "page": 12991,
+              "text": "Schomacker was excused for the remainder of today's session."
+            },
+            {
+              "page": 12991,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "615f012741c8c413fb7719b9fa403edb4819c38b389c2f6c29e76a8cee7a3677",
+          "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+          "journalContextSha256": "db35489a4f42691b7a96c0ce23fa15eac58b301b76365a7bbb4d1d2eebaca202",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "rollId": "0:336",
+          "context": {
+            "nearestBillReference": {
+              "page": 12691,
+              "index": 332,
+              "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and program",
+              "sha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448",
+              "bills": [
+                "HF3669"
+              ]
+            },
+            "anchor": {
+              "page": 12691,
+              "index": 332,
+              "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and program",
+              "sha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448",
+              "bills": [
+                "HF3669"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12689,
+                "index": 173,
+                "text": "H. F. No. 3669 was reported to the House.",
+                "sha256": "63b99dd015e7f12a26404d86dce057a1111305de881ff992ba554bd07485cddc",
+                "bills": [
+                  "HF3669"
+                ]
+              },
+              {
+                "page": 12689,
+                "index": 174,
+                "text": "Marquart moved to amend H. F. No. 3669, the second engrossment, as follows:",
+                "sha256": "236b2a405f62b923cc8dbe9d2a229ee3f5ac89cbd5ccb07d213092823f1fee94",
+                "bills": [
+                  "HF3669"
+                ]
+              },
+              {
+                "page": 12690,
+                "index": 192,
+                "text": "Bahr moved to amend H. F. No. 3669, the second engrossment, as amended, as follows:",
+                "sha256": "63cd457bdf0e3e6423827a1d03d6b575c31492d2941f372f4ecd062a612487dc",
+                "bills": [
+                  "HF3669"
+                ]
+              },
+              {
+                "page": 12691,
+                "index": 332,
+                "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and program",
+                "sha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448",
+                "bills": [
+                  "HF3669"
+                ]
+              }
+            ],
+            "chainLength": 4,
+            "chainSha256": "5641e0e95a0682a6bb053fba1a346a83e1225a8cd8f5b55286ef0f68ec407473",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12692,
+                "text": "The bill was read for the third time, as amended, and placed upon its final passage.",
+                "sha256": "4427f84658ecc5e09c71343be13b821c1cc654de7802620b20d8217a81412c3b"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        },
+        {
+          "rollId": "0:5714",
+          "context": {
+            "nearestBillReference": {
+              "page": 12985,
+              "index": 5709,
+              "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+              "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": null,
+            "anchorCandidates": [],
+            "chainLength": 0,
+            "chainSha256": null,
+            "otherBillReferences": [],
+            "actions": [],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        },
+        {
+          "rollId": "0:6063",
+          "context": {
+            "nearestBillReference": {
+              "page": 12991,
+              "index": 6061,
+              "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, ",
+              "sha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": null,
+            "anchorCandidates": [],
+            "chainLength": 0,
+            "chainSha256": null,
+            "otherBillReferences": [],
+            "actions": [],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12975:1",
+      "bill": "SF4091",
+      "choice": "yea",
+      "yeas": 62,
+      "nays": 68,
+      "publisherPage": "12975",
+      "date": "2022-05-04",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+        "bytes": 128776,
+        "sha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+        "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+        "bytes": 2129843,
+        "date": "2022-05-04",
+        "day": 102,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 4091 CALENDAR FOR THE DAY Amendment to Richardson Amendment",
+        "amendment": "Rasmusson",
+        "canonicalRosterSha256": "e01863ee89cbe1277c97110ecc07b0f7df3d2189c07ee3003b41bd9c64cfde21",
+        "namedListSha256": "8f8e9b315ba2d3429e80054c9bfc13180f5a131dd212e9aa1d8b474b8fa33c95"
+      },
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE",
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 1,
+      "competingKeys": [],
+      "selected": {
+        "rollId": "0:4886",
+        "firstPrintedPage": 12975,
+        "lastPrintedPage": 12975,
+        "question": "The question was taken on the Rasmusson amendment to the Richardson amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+        "yeas": 62,
+        "nays": 68,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12974,
+          "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad"
+        },
+        "contextTail": [
+          {
+            "page": 12974,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 12974,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12974,
+            "text": "A roll call was requested and properly seconded."
+          },
+          {
+            "page": 12974,
+            "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:"
+          },
+          {
+            "page": 12974,
+            "text": "Page 1, delete lines 4 to 21"
+          },
+          {
+            "page": 12974,
+            "text": "Page 2, delete lines 1 to 33"
+          },
+          {
+            "page": 12974,
+            "text": "Page 3, delete lines 1 to 13"
+          },
+          {
+            "page": 12974,
+            "text": "Page 3, after line 20, insert:"
+          },
+          {
+            "page": 12974,
+            "text": "\"(c) In addition to the sentence otherwise authorized, the court must order a person who is convicted of violating this section or section 609.53 involving a stolen catalytic converter to pay restitution to any identifiable victim, including the costs and expenses of replacing a catalytic converter and any other restitution costs allowed under section 611A.04.\""
+          },
+          {
+            "page": 12975,
+            "text": "Page 3, delete lines 23 to 28"
+          },
+          {
+            "page": 12975,
+            "text": "Page 4, delete lines 1 to 15"
+          },
+          {
+            "page": 12975,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "ead10110e8e85f2b13bcae1d93ef05509f473df4205229ac1fa31a73328d4dee",
+        "canonicalRosterSha256": "e01863ee89cbe1277c97110ecc07b0f7df3d2189c07ee3003b41bd9c64cfde21",
+        "journalContextSha256": "42d1589123b9a755ddf1dec40c4857a517de4cc1f3dbd4b9f376b935379c785d"
+      },
+      "rosterMatches": [
+        {
+          "rollId": "0:4886",
+          "firstPrintedPage": 12975,
+          "lastPrintedPage": 12975,
+          "question": "The question was taken on the Rasmusson amendment to the Richardson amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+          "yeas": 62,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12974,
+            "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+            "textSha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad"
+          },
+          "contextTail": [
+            {
+              "page": 12974,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 12974,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 12974,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 12974,
+              "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:"
+            },
+            {
+              "page": 12974,
+              "text": "Page 1, delete lines 4 to 21"
+            },
+            {
+              "page": 12974,
+              "text": "Page 2, delete lines 1 to 33"
+            },
+            {
+              "page": 12974,
+              "text": "Page 3, delete lines 1 to 13"
+            },
+            {
+              "page": 12974,
+              "text": "Page 3, after line 20, insert:"
+            },
+            {
+              "page": 12974,
+              "text": "\"(c) In addition to the sentence otherwise authorized, the court must order a person who is convicted of violating this section or section 609.53 involving a stolen catalytic converter to pay restitution to any identifiable victim, including the costs and expenses of replacing a catalytic converter and any other restitution costs allowed under section 611A.04.\""
+            },
+            {
+              "page": 12975,
+              "text": "Page 3, delete lines 23 to 28"
+            },
+            {
+              "page": 12975,
+              "text": "Page 4, delete lines 1 to 15"
+            },
+            {
+              "page": 12975,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "ead10110e8e85f2b13bcae1d93ef05509f473df4205229ac1fa31a73328d4dee",
+          "canonicalRosterSha256": "e01863ee89cbe1277c97110ecc07b0f7df3d2189c07ee3003b41bd9c64cfde21",
+          "journalContextSha256": "42d1589123b9a755ddf1dec40c4857a517de4cc1f3dbd4b9f376b935379c785d",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "rasmusson",
+            "actor": "rasmusson",
+            "expectedNested": true,
+            "actualNested": true,
+            "match": true
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "rollId": "0:4886",
+          "context": {
+            "nearestBillReference": {
+              "page": 12974,
+              "index": 4877,
+              "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12974,
+              "index": 4877,
+              "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12969,
+                "index": 4762,
+                "text": "Stephenson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "2e198894e88fb9f1ccfb21af08538a3465b44a4ec3f391599d7c87dad7d51161",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12972,
+                "index": 4834,
+                "text": "Robbins moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "081212a7e0f95a0906ff657153405850c521704d882bf81711f6de32e315e902",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12972,
+                "index": 4837,
+                "text": "Richardson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "be03c0730723b6f5f80d957a14a34ab1d9d7721786d4af97f22a7f6b1411f7fd",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12974,
+                "index": 4877,
+                "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 9,
+            "chainSha256": "939020099e322bcc9f339f4d65184b33b6e4deda2be9be9cdb6fe47b500c0cdd",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12974,
+                "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12975:2",
+      "bill": "SF4091",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 62,
+      "publisherPage": "12975",
+      "date": "2022-05-04",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+        "bytes": 128776,
+        "sha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+        "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+        "bytes": 2129843,
+        "date": "2022-05-04",
+        "day": 102,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 2,
+        "description": "S.F. NO. 4091 CALENDAR FOR THE DAY Amendment",
+        "amendment": "S4091A33",
+        "canonicalRosterSha256": "dba200472e24609dac00f1002663e473910242066fcb8d73cc9612361513dd7c",
+        "namedListSha256": "1ba01b285f24dbcf8d98acae9f489952f5fbf48bcd8900d64f0781987ed8e174"
+      },
+      "status": "HOLD_ROSTER_CONTEXT_OR_LOCATOR",
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:5020",
+          "firstPrintedPage": 12975,
+          "lastPrintedPage": 12976,
+          "question": "The question recurred on the Richardson amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment was adopted.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "12c358d5a482745f2c5e3cdb921deb1d69aed717a200f21d0d602c4ac36ce55b",
+          "canonicalRosterSha256": "dba200472e24609dac00f1002663e473910242066fcb8d73cc9612361513dd7c",
+          "journalContextSha256": "f64cc2983937097de1088c6604f2e63f381de978cb3025c1c9a10f9ca7db9ce2",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "richardson",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "rollId": "0:5020",
+          "context": {
+            "nearestBillReference": {
+              "page": 12974,
+              "index": 4877,
+              "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12974,
+              "index": 4877,
+              "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12969,
+                "index": 4762,
+                "text": "Stephenson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "2e198894e88fb9f1ccfb21af08538a3465b44a4ec3f391599d7c87dad7d51161",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12972,
+                "index": 4834,
+                "text": "Robbins moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "081212a7e0f95a0906ff657153405850c521704d882bf81711f6de32e315e902",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12972,
+                "index": 4837,
+                "text": "Richardson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "be03c0730723b6f5f80d957a14a34ab1d9d7721786d4af97f22a7f6b1411f7fd",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12974,
+                "index": 4877,
+                "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 143,
+            "chainSha256": "b15a57883757dbc186a6cc951a2983c86df277b5b72dca04a04713814c4be786",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12974,
+                "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad"
+              },
+              {
+                "page": 12975,
+                "text": "The motion did not prevail and the amendment to the amendment was not adopted.",
+                "sha256": "7e3b46f9728026e4b3041fa1ab9bf558dcb49f1b2ffc5a7eb6b3304841b236b1"
+              }
+            ],
+            "questions": [
+              {
+                "page": 12975,
+                "text": "The question was taken on the Rasmusson amendment to the Richardson amendment and the roll was called. There were 62 yeas and 68 nays as follows:",
+                "sha256": "f90529c42e1cde2e591da617fbac8fa7cebd3bded9628e404e818d336d65bf79"
+              }
+            ],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12980:3",
+      "bill": "SF4091",
+      "choice": "yea",
+      "yeas": 62,
+      "nays": 69,
+      "publisherPage": "12980",
+      "date": "2022-05-04",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+        "bytes": 128776,
+        "sha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+        "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+        "bytes": 2129843,
+        "date": "2022-05-04",
+        "day": 102,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 3,
+        "description": "S.F. NO. 4091 CALENDAR FOR THE DAY Amendment S4091A13",
+        "amendment": "S4091A13 Swedzinski",
+        "canonicalRosterSha256": "07e1e6bdf452bdad4cfc0031f646aedcb0d7eeb918260291a3b615214ff0545b",
+        "namedListSha256": "9a04fdafc1d13fcdc69e41c13d674e10be5243e4062ddbeaf7d298f519ae0fb4"
+      },
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE",
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 1,
+      "competingKeys": [],
+      "selected": {
+        "rollId": "0:5249",
+        "firstPrintedPage": 12980,
+        "lastPrintedPage": 12980,
+        "question": "The question was taken on the Swedzinski amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 62,
+        "nays": 69,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12979,
+          "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056"
+        },
+        "contextTail": [
+          {
+            "page": 12979,
+            "text": "(1) 50,000 kilowatts or more.; or"
+          },
+          {
+            "page": 12979,
+            "text": "(2) for a solar electric generating system, 1,000 kilowatts or more."
+          },
+          {
+            "page": 12979,
+            "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+          },
+          {
+            "page": 12979,
+            "text": "Page 247, after line 13, insert:"
+          },
+          {
+            "page": 12979,
+            "text": "\"Sec. 11. [216E.022] SETBACKS; SOLAR ENERGY GENERATING SYSTEMS."
+          },
+          {
+            "page": 12979,
+            "text": "A permit must not be granted under this chapter to construct a solar energy generating system located within:"
+          },
+          {
+            "page": 12979,
+            "text": "(1) three-quarters of a mile of a state park or county park; or"
+          },
+          {
+            "page": 12979,
+            "text": "(2) three-quarters of a mile of a wildlife management area."
+          },
+          {
+            "page": 12979,
+            "text": "EFFECTIVE DATE. This section is effective the day following final enactment and applies to all solar energy generating systems commencing construction on or after that date.\""
+          },
+          {
+            "page": 12979,
+            "text": "Renumber the sections in sequence and correct internal references"
+          },
+          {
+            "page": 12979,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12980,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "53388a5f2dfaea7aa21f976b0f489ea37c17bcc5024bfc708baa9082195aad61",
+        "canonicalRosterSha256": "07e1e6bdf452bdad4cfc0031f646aedcb0d7eeb918260291a3b615214ff0545b",
+        "journalContextSha256": "2e162bb77de735c5564031ab9e3871c6a20145c474fddd33fefc09bde0372eba"
+      },
+      "rosterMatches": [
+        {
+          "rollId": "0:5249",
+          "firstPrintedPage": 12980,
+          "lastPrintedPage": 12980,
+          "question": "The question was taken on the Swedzinski amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 62,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12979,
+            "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+            "textSha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056"
+          },
+          "contextTail": [
+            {
+              "page": 12979,
+              "text": "(1) 50,000 kilowatts or more.; or"
+            },
+            {
+              "page": 12979,
+              "text": "(2) for a solar electric generating system, 1,000 kilowatts or more."
+            },
+            {
+              "page": 12979,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+            },
+            {
+              "page": 12979,
+              "text": "Page 247, after line 13, insert:"
+            },
+            {
+              "page": 12979,
+              "text": "\"Sec. 11. [216E.022] SETBACKS; SOLAR ENERGY GENERATING SYSTEMS."
+            },
+            {
+              "page": 12979,
+              "text": "A permit must not be granted under this chapter to construct a solar energy generating system located within:"
+            },
+            {
+              "page": 12979,
+              "text": "(1) three-quarters of a mile of a state park or county park; or"
+            },
+            {
+              "page": 12979,
+              "text": "(2) three-quarters of a mile of a wildlife management area."
+            },
+            {
+              "page": 12979,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment and applies to all solar energy generating systems commencing construction on or after that date.\""
+            },
+            {
+              "page": 12979,
+              "text": "Renumber the sections in sequence and correct internal references"
+            },
+            {
+              "page": 12979,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 12980,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "53388a5f2dfaea7aa21f976b0f489ea37c17bcc5024bfc708baa9082195aad61",
+          "canonicalRosterSha256": "07e1e6bdf452bdad4cfc0031f646aedcb0d7eeb918260291a3b615214ff0545b",
+          "journalContextSha256": "2e162bb77de735c5564031ab9e3871c6a20145c474fddd33fefc09bde0372eba",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "swedzinski",
+            "actor": "swedzinski",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "rollId": "0:5249",
+          "context": {
+            "nearestBillReference": {
+              "page": 12979,
+              "index": 5233,
+              "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12979,
+              "index": 5233,
+              "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12969,
+                "index": 4762,
+                "text": "Stephenson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "2e198894e88fb9f1ccfb21af08538a3465b44a4ec3f391599d7c87dad7d51161",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12972,
+                "index": 4834,
+                "text": "Robbins moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "081212a7e0f95a0906ff657153405850c521704d882bf81711f6de32e315e902",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12972,
+                "index": 4837,
+                "text": "Richardson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "be03c0730723b6f5f80d957a14a34ab1d9d7721786d4af97f22a7f6b1411f7fd",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12974,
+                "index": 4877,
+                "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12976,
+                "index": 5155,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12978,
+                "index": 5217,
+                "text": "Munson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "996b0cbb5b0e22c386a9be23421d14d2836b1865ea2cf6e8aecad8a79eb6d217",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5225,
+                "text": "Drazkowski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "cae7ff470f45bd88ac5aaf1e65f6a40056d2435a2e95f8ced78cb738b2165dfe",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5233,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 16,
+            "chainSha256": "a4890ce4a2b31beaa6f0431ac6c3b82dcc97266109783e38d1fda28433bdb35a",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12979,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12983:4",
+      "bill": "SF4091",
+      "choice": "yea",
+      "yeas": 60,
+      "nays": 69,
+      "publisherPage": "12983",
+      "date": "2022-05-04",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+        "bytes": 128776,
+        "sha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+        "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+        "bytes": 2129843,
+        "date": "2022-05-04",
+        "day": 102,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 4,
+        "description": "S.F. NO. 4091 CALENDAR FOR THE DAY Amendment",
+        "amendment": "S4091A24 Swedzinski",
+        "canonicalRosterSha256": "e2d9136ac354e04abe7c167e4d4d4ae7a70f25c2ed841cd4f79e5767ef6cecd0",
+        "namedListSha256": "a16a5e0d1ab97f80b7a200957ef9f9090634e40b2565efc39c9b38c723c46e7c"
+      },
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE",
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 1,
+      "competingKeys": [],
+      "selected": {
+        "rollId": "0:5435",
+        "firstPrintedPage": 12983,
+        "lastPrintedPage": 12984,
+        "question": "The question was taken on the Swedzinski amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 60,
+        "nays": 69,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12981,
+          "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056"
+        },
+        "contextTail": [
+          {
+            "page": 12983,
+            "text": "(d) This section expires the day after the commission issues a written order affirming its determination that the aggregate amount of revenues distributed to public and municipal utilities and natural gas customers under this section since the effective date of this act is equal to the aggregate amount public and municipal utilities paid for wholesale natural gas purchased between February 5, 2021, and February 12, 2021."
+          },
+          {
+            "page": 12983,
+            "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+          },
+          {
+            "page": 12983,
+            "text": "Page 224, after line 8, insert:"
+          },
+          {
+            "page": 12983,
+            "text": "\"EFFECTIVE DATE. This section is effective the day following final enactment, and applies to any applicable proposal filed with the commission by a public utility on or after that date."
+          },
+          {
+            "page": 12983,
+            "text": "Sec. 4. REPEALER."
+          },
+          {
+            "page": 12983,
+            "text": "Minnesota Statutes 2020, section 116C.779, subdivisions 1 and 2, are repealed."
+          },
+          {
+            "page": 12983,
+            "text": "EFFECTIVE DATE. This section is effective July 1, 2025.\""
+          },
+          {
+            "page": 12983,
+            "text": "Pages 224 to 230, delete sections 14 to 17"
+          },
+          {
+            "page": 12983,
+            "text": "Pages 230 to 291, delete articles 20 to 25"
+          },
+          {
+            "page": 12983,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 12983,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12983,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "0bd3aa10635bd36be9a46041e0e4f79517e46a66fdfb07f075b1537d58efd5ef",
+        "canonicalRosterSha256": "e2d9136ac354e04abe7c167e4d4d4ae7a70f25c2ed841cd4f79e5767ef6cecd0",
+        "journalContextSha256": "f61675372ee02bebdb658403e32be81a039c44e264aa3e9598504b279df937d7"
+      },
+      "rosterMatches": [
+        {
+          "rollId": "0:5435",
+          "firstPrintedPage": 12983,
+          "lastPrintedPage": 12984,
+          "question": "The question was taken on the Swedzinski amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 60,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12981,
+            "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+            "textSha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056"
+          },
+          "contextTail": [
+            {
+              "page": 12983,
+              "text": "(d) This section expires the day after the commission issues a written order affirming its determination that the aggregate amount of revenues distributed to public and municipal utilities and natural gas customers under this section since the effective date of this act is equal to the aggregate amount public and municipal utilities paid for wholesale natural gas purchased between February 5, 2021, and February 12, 2021."
+            },
+            {
+              "page": 12983,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+            },
+            {
+              "page": 12983,
+              "text": "Page 224, after line 8, insert:"
+            },
+            {
+              "page": 12983,
+              "text": "\"EFFECTIVE DATE. This section is effective the day following final enactment, and applies to any applicable proposal filed with the commission by a public utility on or after that date."
+            },
+            {
+              "page": 12983,
+              "text": "Sec. 4. REPEALER."
+            },
+            {
+              "page": 12983,
+              "text": "Minnesota Statutes 2020, section 116C.779, subdivisions 1 and 2, are repealed."
+            },
+            {
+              "page": 12983,
+              "text": "EFFECTIVE DATE. This section is effective July 1, 2025.\""
+            },
+            {
+              "page": 12983,
+              "text": "Pages 224 to 230, delete sections 14 to 17"
+            },
+            {
+              "page": 12983,
+              "text": "Pages 230 to 291, delete articles 20 to 25"
+            },
+            {
+              "page": 12983,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 12983,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 12983,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "0bd3aa10635bd36be9a46041e0e4f79517e46a66fdfb07f075b1537d58efd5ef",
+          "canonicalRosterSha256": "e2d9136ac354e04abe7c167e4d4d4ae7a70f25c2ed841cd4f79e5767ef6cecd0",
+          "journalContextSha256": "f61675372ee02bebdb658403e32be81a039c44e264aa3e9598504b279df937d7",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "swedzinski",
+            "actor": "swedzinski",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "rollId": "0:5435",
+          "context": {
+            "nearestBillReference": {
+              "page": 12981,
+              "index": 5396,
+              "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12981,
+              "index": 5396,
+              "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12972,
+                "index": 4837,
+                "text": "Richardson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "be03c0730723b6f5f80d957a14a34ab1d9d7721786d4af97f22a7f6b1411f7fd",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12974,
+                "index": 4877,
+                "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12976,
+                "index": 5155,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12978,
+                "index": 5217,
+                "text": "Munson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "996b0cbb5b0e22c386a9be23421d14d2836b1865ea2cf6e8aecad8a79eb6d217",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5225,
+                "text": "Drazkowski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "cae7ff470f45bd88ac5aaf1e65f6a40056d2435a2e95f8ced78cb738b2165dfe",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5233,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12980,
+                "index": 5384,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12981,
+                "index": 5396,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 39,
+            "chainSha256": "b7692456b16fd66aa704e5175201c663c8cc4d76b287fe9127de0fc9c210b592",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12981,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12984:5",
+      "bill": "SF4091",
+      "choice": "yea",
+      "yeas": 61,
+      "nays": 68,
+      "publisherPage": "12984",
+      "date": "2022-05-04",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+        "bytes": 128776,
+        "sha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+        "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+        "bytes": 2129843,
+        "date": "2022-05-04",
+        "day": 102,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 5,
+        "description": "S.F. NO. 4091 CALENDAR FOR THE DAY Amendment",
+        "amendment": "S4091A25 Mekeland",
+        "canonicalRosterSha256": "8e4860235be3fb74fa81f2d543d772af891535cec35b7ae5b7ed01138289ffcb",
+        "namedListSha256": "e996d08a139435ddf7d6b23270acd72b13878001f0b215e43a78edd22de55c91"
+      },
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE",
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 1,
+      "competingKeys": [],
+      "selected": {
+        "rollId": "0:5576",
+        "firstPrintedPage": 12984,
+        "lastPrintedPage": 12985,
+        "question": "The question was taken on the Mekeland amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 61,
+        "nays": 68,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12984,
+          "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b"
+        },
+        "contextTail": [
+          {
+            "page": 12984,
+            "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:"
+          },
+          {
+            "page": 12984,
+            "text": "Page 237, after line 8, insert:"
+          },
+          {
+            "page": 12984,
+            "text": "\"Sec. 5. Minnesota Statutes 2020, section 216B.16, is amended by adding a subdivision to read:"
+          },
+          {
+            "page": 12984,
+            "text": "Subd. 20. Antidumping circumvention charges. The commission may not allow a public utility to recover from ratepayers expenses resulting from retroactive duties imposed by the United States Secretary of Commerce as a result of that secretary's finding that crystalline silicon photovoltaic cells manufactured in the People's Republic of China that are subject to, but have circumvented, the antidumping duty and countervailing duty orders regarding those products issued by the United States International Trade Administration on December 7, 2012, or any fines or financial surcharges or penalties resulting from such a decision, that are applicable to solar energy generating systems, as defined in section 216E.01, subdivision 9a, generating electricity consumed by retail electricity customers in Minnesota."
+          },
+          {
+            "page": 12984,
+            "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+          },
+          {
+            "page": 12984,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 12984,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12984,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "7c59166011525b9190ce44fc144aef06745439003478a03325a45c99065d330a",
+        "canonicalRosterSha256": "8e4860235be3fb74fa81f2d543d772af891535cec35b7ae5b7ed01138289ffcb",
+        "journalContextSha256": "22c56c532f57d27f122afc3aad489dfe61fe07f39c66bc1d2049221c14803719"
+      },
+      "rosterMatches": [
+        {
+          "rollId": "0:5576",
+          "firstPrintedPage": 12984,
+          "lastPrintedPage": 12985,
+          "question": "The question was taken on the Mekeland amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 61,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12984,
+            "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+            "textSha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b"
+          },
+          "contextTail": [
+            {
+              "page": 12984,
+              "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:"
+            },
+            {
+              "page": 12984,
+              "text": "Page 237, after line 8, insert:"
+            },
+            {
+              "page": 12984,
+              "text": "\"Sec. 5. Minnesota Statutes 2020, section 216B.16, is amended by adding a subdivision to read:"
+            },
+            {
+              "page": 12984,
+              "text": "Subd. 20. Antidumping circumvention charges. The commission may not allow a public utility to recover from ratepayers expenses resulting from retroactive duties imposed by the United States Secretary of Commerce as a result of that secretary's finding that crystalline silicon photovoltaic cells manufactured in the People's Republic of China that are subject to, but have circumvented, the antidumping duty and countervailing duty orders regarding those products issued by the United States International Trade Administration on December 7, 2012, or any fines or financial surcharges or penalties resulting from such a decision, that are applicable to solar energy generating systems, as defined in section 216E.01, subdivision 9a, generating electricity consumed by retail electricity customers in Minnesota."
+            },
+            {
+              "page": 12984,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+            },
+            {
+              "page": 12984,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 12984,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 12984,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "7c59166011525b9190ce44fc144aef06745439003478a03325a45c99065d330a",
+          "canonicalRosterSha256": "8e4860235be3fb74fa81f2d543d772af891535cec35b7ae5b7ed01138289ffcb",
+          "journalContextSha256": "22c56c532f57d27f122afc3aad489dfe61fe07f39c66bc1d2049221c14803719",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "mekeland",
+            "actor": "mekeland",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "rollId": "0:5576",
+          "context": {
+            "nearestBillReference": {
+              "page": 12984,
+              "index": 5568,
+              "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12984,
+              "index": 5568,
+              "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12974,
+                "index": 4877,
+                "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12976,
+                "index": 5155,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12978,
+                "index": 5217,
+                "text": "Munson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "996b0cbb5b0e22c386a9be23421d14d2836b1865ea2cf6e8aecad8a79eb6d217",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5225,
+                "text": "Drazkowski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "cae7ff470f45bd88ac5aaf1e65f6a40056d2435a2e95f8ced78cb738b2165dfe",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5233,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12980,
+                "index": 5384,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12981,
+                "index": 5396,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12984,
+                "index": 5568,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 8,
+            "chainSha256": "ce48eced85a9f682c10362a8e786b61a3b45c3847c848d6b73f144b00738480c",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12984,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12985:6",
+      "bill": "SF4091",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 62,
+      "publisherPage": "12985",
+      "date": "2022-05-04",
+      "classification": "MANUAL_OR_TARGETED_SIZE_BOUND",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+        "bytes": 128776,
+        "sha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+        "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+        "bytes": 2129843,
+        "date": "2022-05-04",
+        "day": 102,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 6,
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": "",
+        "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+        "namedListSha256": "b20d32e3bb0b82b223e1a2615c49c94b544ce71351adcf939a0e2988aa5a6bc5"
+      },
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE",
+      "fullRosterCount": 3,
+      "pageMatchCount": 1,
+      "semanticCount": 1,
+      "competingKeys": [],
+      "selected": {
+        "rollId": "0:5714",
+        "firstPrintedPage": 12985,
+        "lastPrintedPage": 12986,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Moller stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Moller should stand.",
+        "yeas": 69,
+        "nays": 62,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12985,
+          "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+          "textSha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5"
+        },
+        "contextTail": [
+          {
+            "page": 12985,
+            "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended."
+          },
+          {
+            "page": 12985,
+            "text": "POINT OF ORDER"
+          },
+          {
+            "page": 12985,
+            "text": "Long raised a point of order pursuant to rule 3.21 that the Petersburg amendment was not in order. Speaker pro tempore Moller ruled the point of order well taken and the Petersburg amendment out of order."
+          },
+          {
+            "page": 12985,
+            "text": "Petersburg appealed the decision of Speaker pro tempore Moller."
+          },
+          {
+            "page": 12985,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "6965d4c7d5154ad6a74944d7fe4cf007ae95dd549c17f2404775aed940bd4b1d",
+        "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+        "journalContextSha256": "34860c7c27459ddf067acf191d411d865de341b509a12fc88b040ad4bd07a0a0"
+      },
+      "rosterMatches": [
+        {
+          "rollId": "0:336",
+          "firstPrintedPage": 12692,
+          "lastPrintedPage": 12693,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF3669",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12691,
+            "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and programs; proposing additional local government aid programs; authorizing certain tax increment financing; authorizing certain local taxes; converting the renter's property tax refund into a refundable individual income tax credit; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 6.495, subdivision 3; 38.27, subdivision 4; 41B.0391, subdivisions 1, 2, 4; 123B.595, subdivision 3; 123B.61; 126C.40, subdivision 1; 270A.03, subdivision 2; 270B.12, subdivision 8; 272.01, su",
+            "textSha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448"
+          },
+          "contextTail": [
+            {
+              "page": 12692,
+              "text": "Speaker pro tempore Carlson called Vang to the Chair."
+            },
+            {
+              "page": 12692,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "0c84fc5fd333e5c83e0bae5e1ea8071f1731280ca7a0bbbc2dff10b4468b8639",
+          "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+          "journalContextSha256": "bed4687d0fbeafc119dbb82a43e6b3621d604f473590997fde3117a170b525c4",
+          "semantic": {
+            "expected": "appeal",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          }
+        },
+        {
+          "rollId": "0:5714",
+          "firstPrintedPage": 12985,
+          "lastPrintedPage": 12986,
+          "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Moller stand as the judgment of the House?\" and the roll was called.",
+          "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Moller should stand.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12985,
+            "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+            "textSha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5"
+          },
+          "contextTail": [
+            {
+              "page": 12985,
+              "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended."
+            },
+            {
+              "page": 12985,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 12985,
+              "text": "Long raised a point of order pursuant to rule 3.21 that the Petersburg amendment was not in order. Speaker pro tempore Moller ruled the point of order well taken and the Petersburg amendment out of order."
+            },
+            {
+              "page": 12985,
+              "text": "Petersburg appealed the decision of Speaker pro tempore Moller."
+            },
+            {
+              "page": 12985,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "6965d4c7d5154ad6a74944d7fe4cf007ae95dd549c17f2404775aed940bd4b1d",
+          "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+          "journalContextSha256": "34860c7c27459ddf067acf191d411d865de341b509a12fc88b040ad4bd07a0a0",
+          "semantic": {
+            "expected": "appeal",
+            "actual": "appeal",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        },
+        {
+          "rollId": "0:6063",
+          "firstPrintedPage": 12992,
+          "lastPrintedPage": 12992,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12991,
+            "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, subdivision 1; 116L.98, subdivisions 2, 3; 181.032; 181.101; 216B.096, subdivision 11; 216B.24, by adding a subdivision; 216B.243, subdivision 3b; 216B.50, subdivision 1; 216C.435, subdivision 8; 216C.436, subdivision 2, by adding a subdivision; 237.55; 268.18, by adding a subdivision; 326B.106, subdivision 4; 326B.163, subdivision 5, by adding a subdivision; 326B.164, subdivision 13; 326B.36, subdivision 7, by adding a subdivision; 326B.42, subdivisions 1b, 1c; 326B.437; 326B.46, subdivision 2;",
+            "textSha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3"
+          },
+          "contextTail": [
+            {
+              "page": 12991,
+              "text": "The question recurred on the Greenman amendment to S. F. No. 4091, the fourth engrossment, as amended. The motion prevailed and the amendment was adopted."
+            },
+            {
+              "page": 12991,
+              "text": "Schomacker was excused for the remainder of today's session."
+            },
+            {
+              "page": 12991,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "615f012741c8c413fb7719b9fa403edb4819c38b389c2f6c29e76a8cee7a3677",
+          "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+          "journalContextSha256": "db35489a4f42691b7a96c0ce23fa15eac58b301b76365a7bbb4d1d2eebaca202",
+          "semantic": {
+            "expected": "appeal",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "rollId": "0:336",
+          "context": {
+            "nearestBillReference": {
+              "page": 12691,
+              "index": 332,
+              "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and program",
+              "sha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448",
+              "bills": [
+                "HF3669"
+              ]
+            },
+            "anchor": null,
+            "anchorCandidates": [],
+            "chainLength": 0,
+            "chainSha256": null,
+            "otherBillReferences": [],
+            "actions": [],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        },
+        {
+          "rollId": "0:5714",
+          "context": {
+            "nearestBillReference": {
+              "page": 12985,
+              "index": 5709,
+              "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+              "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12985,
+              "index": 5709,
+              "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+              "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12976,
+                "index": 5155,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12978,
+                "index": 5217,
+                "text": "Munson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "996b0cbb5b0e22c386a9be23421d14d2836b1865ea2cf6e8aecad8a79eb6d217",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5225,
+                "text": "Drazkowski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "cae7ff470f45bd88ac5aaf1e65f6a40056d2435a2e95f8ced78cb738b2165dfe",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5233,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12980,
+                "index": 5384,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12981,
+                "index": 5396,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12984,
+                "index": 5568,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12985,
+                "index": 5709,
+                "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+                "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 5,
+            "chainSha256": "9d59f5006429d54ecd8efc5e4a68799291472dca1ec7fbc12a7f4376abff416a",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12985,
+                "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+                "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5"
+              },
+              {
+                "page": 12985,
+                "text": "POINT OF ORDER",
+                "sha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a"
+              },
+              {
+                "page": 12985,
+                "text": "Long raised a point of order pursuant to rule 3.21 that the Petersburg amendment was not in order. Speaker pro tempore Moller ruled the point of order well taken and the Petersburg amendment out of order.",
+                "sha256": "c6f4469cb098f27e203c184cc7fe2c013e91ad71507afe959c44680caf4a1dc8"
+              },
+              {
+                "page": 12985,
+                "text": "Petersburg appealed the decision of Speaker pro tempore Moller.",
+                "sha256": "2a4611587425fa0e1c6d49cd7da8fb9728987b444379d2da1283e045e6acd465"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        },
+        {
+          "rollId": "0:6063",
+          "context": {
+            "nearestBillReference": {
+              "page": 12991,
+              "index": 6061,
+              "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, ",
+              "sha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12991,
+              "index": 6061,
+              "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, ",
+              "sha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12979,
+                "index": 5233,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12980,
+                "index": 5384,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12981,
+                "index": 5396,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12984,
+                "index": 5568,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12985,
+                "index": 5709,
+                "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+                "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12986,
+                "index": 5850,
+                "text": "Greenman moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "f28f3a9428a96370e8ce7ce728646b4ca443897c6f80e7ce9445a0af9e3111e0",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12991,
+                "index": 6059,
+                "text": "The question recurred on the Greenman amendment to S. F. No. 4091, the fourth engrossment, as amended. The motion prevailed and the amendment was adopted.",
+                "sha256": "18c15a572754a7e7148eb394eb375fb7a05033f98269ce6026cb167bcf29d6c2",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12991,
+                "index": 6061,
+                "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, ",
+                "sha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 2,
+            "chainSha256": "6bd608bc3bc5c8d8d3320023f45ebf7d32c36b8018cfda5909394856722ca8f3",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12991,
+                "text": "The bill was read for the third time, as amended, and placed upon its final passage.",
+                "sha256": "4427f84658ecc5e09c71343be13b821c1cc654de7802620b20d8217a81412c3b"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12990:7",
+      "bill": "SF4091",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 62,
+      "publisherPage": "12990",
+      "date": "2022-05-04",
+      "classification": "MANUAL_OR_TARGETED_SIZE_BOUND",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+        "bytes": 128776,
+        "sha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+        "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+        "bytes": 2129843,
+        "date": "2022-05-04",
+        "day": 102,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 7,
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": "",
+        "canonicalRosterSha256": "a558ee0fae23d30729e16b65ae17d6d019a288706a2e51a23465f44cdd101b59",
+        "namedListSha256": "bf6f077b786cd987a77922ea09d75c6fc4cda8f9dcaf95d59b19b68c4d444511"
+      },
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE",
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 1,
+      "competingKeys": [],
+      "selected": {
+        "rollId": "0:5925",
+        "firstPrintedPage": 12990,
+        "lastPrintedPage": 12991,
+        "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+        "yeas": 68,
+        "nays": 62,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12986,
+          "text": "Greenman moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "f28f3a9428a96370e8ce7ce728646b4ca443897c6f80e7ce9445a0af9e3111e0"
+        },
+        "contextTail": [
+          {
+            "page": 12990,
+            "text": "(c) The commissioner of education shall use money deposited in the school reimbursement account to reimburse educational institutions for the qualifying unemployment benefits certified under this subdivision."
+          },
+          {
+            "page": 12990,
+            "text": "(d) If the certified reimbursement amounts under this subdivision exceed the money available in the school reimbursement account, reimbursement amounts shall be dispersed to educational institutions on a pro rata basis."
+          },
+          {
+            "page": 12990,
+            "text": "Sec. 5. REPEALER."
+          },
+          {
+            "page": 12990,
+            "text": "Minnesota Statutes 2020, section 268.085, subdivision 8, is repealed."
+          },
+          {
+            "page": 12990,
+            "text": "Sec. 6. EFFECTIVE DATE."
+          },
+          {
+            "page": 12990,
+            "text": "Sections 1 to 5 are effective September 1, 2022.\""
+          },
+          {
+            "page": 12990,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 12990,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12990,
+            "text": "POINT OF ORDER"
+          },
+          {
+            "page": 12990,
+            "text": "Neu Brindley raised a point of order pursuant to rule 3.21 that the Greenman amendment was not in order. The Speaker ruled the point of order not well taken and the Greenman amendment in order."
+          },
+          {
+            "page": 12990,
+            "text": "Daudt appealed the decision of the Speaker."
+          },
+          {
+            "page": 12990,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "3e1a434f7d31a5cda0f7853c90869d4f8767579fdf5764143019a8d2ac521024",
+        "canonicalRosterSha256": "a558ee0fae23d30729e16b65ae17d6d019a288706a2e51a23465f44cdd101b59",
+        "journalContextSha256": "0f6ca9e104d1d936551487bd656891d481b5c9f99c0b1b17c6b4272ef1d5046d"
+      },
+      "rosterMatches": [
+        {
+          "rollId": "0:5925",
+          "firstPrintedPage": 12990,
+          "lastPrintedPage": 12991,
+          "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+          "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+          "yeas": 68,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12986,
+            "text": "Greenman moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+            "textSha256": "f28f3a9428a96370e8ce7ce728646b4ca443897c6f80e7ce9445a0af9e3111e0"
+          },
+          "contextTail": [
+            {
+              "page": 12990,
+              "text": "(c) The commissioner of education shall use money deposited in the school reimbursement account to reimburse educational institutions for the qualifying unemployment benefits certified under this subdivision."
+            },
+            {
+              "page": 12990,
+              "text": "(d) If the certified reimbursement amounts under this subdivision exceed the money available in the school reimbursement account, reimbursement amounts shall be dispersed to educational institutions on a pro rata basis."
+            },
+            {
+              "page": 12990,
+              "text": "Sec. 5. REPEALER."
+            },
+            {
+              "page": 12990,
+              "text": "Minnesota Statutes 2020, section 268.085, subdivision 8, is repealed."
+            },
+            {
+              "page": 12990,
+              "text": "Sec. 6. EFFECTIVE DATE."
+            },
+            {
+              "page": 12990,
+              "text": "Sections 1 to 5 are effective September 1, 2022.\""
+            },
+            {
+              "page": 12990,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 12990,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 12990,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 12990,
+              "text": "Neu Brindley raised a point of order pursuant to rule 3.21 that the Greenman amendment was not in order. The Speaker ruled the point of order not well taken and the Greenman amendment in order."
+            },
+            {
+              "page": 12990,
+              "text": "Daudt appealed the decision of the Speaker."
+            },
+            {
+              "page": 12990,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "3e1a434f7d31a5cda0f7853c90869d4f8767579fdf5764143019a8d2ac521024",
+          "canonicalRosterSha256": "a558ee0fae23d30729e16b65ae17d6d019a288706a2e51a23465f44cdd101b59",
+          "journalContextSha256": "0f6ca9e104d1d936551487bd656891d481b5c9f99c0b1b17c6b4272ef1d5046d",
+          "semantic": {
+            "expected": "appeal",
+            "actual": "appeal",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "rollId": "0:5925",
+          "context": {
+            "nearestBillReference": {
+              "page": 12986,
+              "index": 5850,
+              "text": "Greenman moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "f28f3a9428a96370e8ce7ce728646b4ca443897c6f80e7ce9445a0af9e3111e0",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12986,
+              "index": 5850,
+              "text": "Greenman moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+              "sha256": "f28f3a9428a96370e8ce7ce728646b4ca443897c6f80e7ce9445a0af9e3111e0",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12978,
+                "index": 5217,
+                "text": "Munson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "996b0cbb5b0e22c386a9be23421d14d2836b1865ea2cf6e8aecad8a79eb6d217",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5225,
+                "text": "Drazkowski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "cae7ff470f45bd88ac5aaf1e65f6a40056d2435a2e95f8ced78cb738b2165dfe",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5233,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12980,
+                "index": 5384,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12981,
+                "index": 5396,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12984,
+                "index": 5568,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12985,
+                "index": 5709,
+                "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+                "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12986,
+                "index": 5850,
+                "text": "Greenman moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "f28f3a9428a96370e8ce7ce728646b4ca443897c6f80e7ce9445a0af9e3111e0",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 75,
+            "chainSha256": "0f211bf5c8412e047def9ae98b723ffb2bf748067f362affb31b4e28e5e55875",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12986,
+                "text": "Greenman moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "f28f3a9428a96370e8ce7ce728646b4ca443897c6f80e7ce9445a0af9e3111e0"
+              },
+              {
+                "page": 12990,
+                "text": "POINT OF ORDER",
+                "sha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a"
+              },
+              {
+                "page": 12990,
+                "text": "Neu Brindley raised a point of order pursuant to rule 3.21 that the Greenman amendment was not in order. The Speaker ruled the point of order not well taken and the Greenman amendment in order.",
+                "sha256": "fc22aae7e45b2430d08be6cd2785410e52d31f93910d0f87720d9b8ace4005a2"
+              },
+              {
+                "page": 12990,
+                "text": "Daudt appealed the decision of the Speaker.",
+                "sha256": "c5cf87ea0749f1e9336cafa8731ad201bf2156c68c57de45714b571e5ea58c53"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12992:8",
+      "bill": "SF4091",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 62,
+      "publisherPage": "12992",
+      "date": "2022-05-04",
+      "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+        "bytes": 128776,
+        "sha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+        "sha256": "d6961c403bafc2a649be6266363a2ef381a5e87843eb208221d95de6a8ee1628",
+        "bytes": 2129843,
+        "date": "2022-05-04",
+        "day": 102,
+        "session": "257"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 8,
+        "description": "S.F. NO. 4091 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+        "namedListSha256": "b20d32e3bb0b82b223e1a2615c49c94b544ce71351adcf939a0e2988aa5a6bc5"
+      },
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE",
+      "fullRosterCount": 3,
+      "pageMatchCount": 1,
+      "semanticCount": 1,
+      "competingKeys": [],
+      "selected": {
+        "rollId": "0:6063",
+        "firstPrintedPage": 12992,
+        "lastPrintedPage": 12992,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "yeas": 69,
+        "nays": 62,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12991,
+          "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, subdivision 1; 116L.98, subdivisions 2, 3; 181.032; 181.101; 216B.096, subdivision 11; 216B.24, by adding a subdivision; 216B.243, subdivision 3b; 216B.50, subdivision 1; 216C.435, subdivision 8; 216C.436, subdivision 2, by adding a subdivision; 237.55; 268.18, by adding a subdivision; 326B.106, subdivision 4; 326B.163, subdivision 5, by adding a subdivision; 326B.164, subdivision 13; 326B.36, subdivision 7, by adding a subdivision; 326B.42, subdivisions 1b, 1c; 326B.437; 326B.46, subdivision 2;",
+          "textSha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3"
+        },
+        "contextTail": [
+          {
+            "page": 12991,
+            "text": "The question recurred on the Greenman amendment to S. F. No. 4091, the fourth engrossment, as amended. The motion prevailed and the amendment was adopted."
+          },
+          {
+            "page": 12991,
+            "text": "Schomacker was excused for the remainder of today's session."
+          },
+          {
+            "page": 12991,
+            "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "615f012741c8c413fb7719b9fa403edb4819c38b389c2f6c29e76a8cee7a3677",
+        "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+        "journalContextSha256": "db35489a4f42691b7a96c0ce23fa15eac58b301b76365a7bbb4d1d2eebaca202"
+      },
+      "rosterMatches": [
+        {
+          "rollId": "0:336",
+          "firstPrintedPage": 12692,
+          "lastPrintedPage": 12693,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF3669",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12691,
+            "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and programs; proposing additional local government aid programs; authorizing certain tax increment financing; authorizing certain local taxes; converting the renter's property tax refund into a refundable individual income tax credit; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 6.495, subdivision 3; 38.27, subdivision 4; 41B.0391, subdivisions 1, 2, 4; 123B.595, subdivision 3; 123B.61; 126C.40, subdivision 1; 270A.03, subdivision 2; 270B.12, subdivision 8; 272.01, su",
+            "textSha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448"
+          },
+          "contextTail": [
+            {
+              "page": 12692,
+              "text": "Speaker pro tempore Carlson called Vang to the Chair."
+            },
+            {
+              "page": 12692,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "0c84fc5fd333e5c83e0bae5e1ea8071f1731280ca7a0bbbc2dff10b4468b8639",
+          "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+          "journalContextSha256": "bed4687d0fbeafc119dbb82a43e6b3621d604f473590997fde3117a170b525c4",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        },
+        {
+          "rollId": "0:5714",
+          "firstPrintedPage": 12985,
+          "lastPrintedPage": 12986,
+          "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Moller stand as the judgment of the House?\" and the roll was called.",
+          "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Moller should stand.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12985,
+            "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+            "textSha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5"
+          },
+          "contextTail": [
+            {
+              "page": 12985,
+              "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended."
+            },
+            {
+              "page": 12985,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 12985,
+              "text": "Long raised a point of order pursuant to rule 3.21 that the Petersburg amendment was not in order. Speaker pro tempore Moller ruled the point of order well taken and the Petersburg amendment out of order."
+            },
+            {
+              "page": 12985,
+              "text": "Petersburg appealed the decision of Speaker pro tempore Moller."
+            },
+            {
+              "page": 12985,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "6965d4c7d5154ad6a74944d7fe4cf007ae95dd549c17f2404775aed940bd4b1d",
+          "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+          "journalContextSha256": "34860c7c27459ddf067acf191d411d865de341b509a12fc88b040ad4bd07a0a0",
+          "semantic": {
+            "expected": "passage",
+            "actual": "appeal",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          }
+        },
+        {
+          "rollId": "0:6063",
+          "firstPrintedPage": 12992,
+          "lastPrintedPage": 12992,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "SF4091",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12991,
+            "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, subdivision 1; 116L.98, subdivisions 2, 3; 181.032; 181.101; 216B.096, subdivision 11; 216B.24, by adding a subdivision; 216B.243, subdivision 3b; 216B.50, subdivision 1; 216C.435, subdivision 8; 216C.436, subdivision 2, by adding a subdivision; 237.55; 268.18, by adding a subdivision; 326B.106, subdivision 4; 326B.163, subdivision 5, by adding a subdivision; 326B.164, subdivision 13; 326B.36, subdivision 7, by adding a subdivision; 326B.42, subdivisions 1b, 1c; 326B.437; 326B.46, subdivision 2;",
+            "textSha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3"
+          },
+          "contextTail": [
+            {
+              "page": 12991,
+              "text": "The question recurred on the Greenman amendment to S. F. No. 4091, the fourth engrossment, as amended. The motion prevailed and the amendment was adopted."
+            },
+            {
+              "page": 12991,
+              "text": "Schomacker was excused for the remainder of today's session."
+            },
+            {
+              "page": 12991,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "615f012741c8c413fb7719b9fa403edb4819c38b389c2f6c29e76a8cee7a3677",
+          "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+          "journalContextSha256": "db35489a4f42691b7a96c0ce23fa15eac58b301b76365a7bbb4d1d2eebaca202",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "rollId": "0:336",
+          "context": {
+            "nearestBillReference": {
+              "page": 12691,
+              "index": 332,
+              "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and program",
+              "sha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448",
+              "bills": [
+                "HF3669"
+              ]
+            },
+            "anchor": null,
+            "anchorCandidates": [],
+            "chainLength": 0,
+            "chainSha256": null,
+            "otherBillReferences": [],
+            "actions": [],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        },
+        {
+          "rollId": "0:5714",
+          "context": {
+            "nearestBillReference": {
+              "page": 12985,
+              "index": 5709,
+              "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+              "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12985,
+              "index": 5709,
+              "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+              "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12976,
+                "index": 5155,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12978,
+                "index": 5217,
+                "text": "Munson moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "996b0cbb5b0e22c386a9be23421d14d2836b1865ea2cf6e8aecad8a79eb6d217",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5225,
+                "text": "Drazkowski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "cae7ff470f45bd88ac5aaf1e65f6a40056d2435a2e95f8ced78cb738b2165dfe",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12979,
+                "index": 5233,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12980,
+                "index": 5384,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12981,
+                "index": 5396,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12984,
+                "index": 5568,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12985,
+                "index": 5709,
+                "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+                "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 5,
+            "chainSha256": "9d59f5006429d54ecd8efc5e4a68799291472dca1ec7fbc12a7f4376abff416a",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12985,
+                "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+                "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5"
+              },
+              {
+                "page": 12985,
+                "text": "POINT OF ORDER",
+                "sha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a"
+              },
+              {
+                "page": 12985,
+                "text": "Long raised a point of order pursuant to rule 3.21 that the Petersburg amendment was not in order. Speaker pro tempore Moller ruled the point of order well taken and the Petersburg amendment out of order.",
+                "sha256": "c6f4469cb098f27e203c184cc7fe2c013e91ad71507afe959c44680caf4a1dc8"
+              },
+              {
+                "page": 12985,
+                "text": "Petersburg appealed the decision of Speaker pro tempore Moller.",
+                "sha256": "2a4611587425fa0e1c6d49cd7da8fb9728987b444379d2da1283e045e6acd465"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        },
+        {
+          "rollId": "0:6063",
+          "context": {
+            "nearestBillReference": {
+              "page": 12991,
+              "index": 6061,
+              "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, ",
+              "sha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchor": {
+              "page": 12991,
+              "index": 6061,
+              "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, ",
+              "sha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3",
+              "bills": [
+                "SF4091"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 12979,
+                "index": 5233,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12980,
+                "index": 5384,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12981,
+                "index": 5396,
+                "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12984,
+                "index": 5568,
+                "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12985,
+                "index": 5709,
+                "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+                "sha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12986,
+                "index": 5850,
+                "text": "Greenman moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+                "sha256": "f28f3a9428a96370e8ce7ce728646b4ca443897c6f80e7ce9445a0af9e3111e0",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12991,
+                "index": 6059,
+                "text": "The question recurred on the Greenman amendment to S. F. No. 4091, the fourth engrossment, as amended. The motion prevailed and the amendment was adopted.",
+                "sha256": "18c15a572754a7e7148eb394eb375fb7a05033f98269ce6026cb167bcf29d6c2",
+                "bills": [
+                  "SF4091"
+                ]
+              },
+              {
+                "page": 12991,
+                "index": 6061,
+                "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, ",
+                "sha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3",
+                "bills": [
+                  "SF4091"
+                ]
+              }
+            ],
+            "chainLength": 2,
+            "chainSha256": "6bd608bc3bc5c8d8d3320023f45ebf7d32c36b8018cfda5909394856722ca8f3",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 12991,
+                "text": "The bill was read for the third time, as amended, and placed upon its final passage.",
+                "sha256": "4427f84658ecc5e09c71343be13b821c1cc654de7802620b20d8217a81412c3b"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ]
+    }
+  ],
+  "reviewProposals": [
+    {
+      "key": "15496:257:HF3669:2022-05-04:12692:2",
+      "selected": {
+        "rollId": "0:336",
+        "firstPrintedPage": 12692,
+        "lastPrintedPage": 12693,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "yeas": 69,
+        "nays": 62,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "HF3669",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12691,
+          "text": "H. F. No. 3669, A bill for an act relating to taxation; modifying provisions governing individual income and corporate franchise taxes, sales and use taxes, property taxes, certain state aid programs, certain local taxes, tax increment financing, and various other taxes and tax-related provisions; providing for certain federal tax conformity; modifying and proposing certain income tax credits and subtractions; providing for certain sales tax exemptions; modifying property tax refunds and programs; proposing additional local government aid programs; authorizing certain tax increment financing; authorizing certain local taxes; converting the renter's property tax refund into a refundable individual income tax credit; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 6.495, subdivision 3; 38.27, subdivision 4; 41B.0391, subdivisions 1, 2, 4; 123B.595, subdivision 3; 123B.61; 126C.40, subdivision 1; 270A.03, subdivision 2; 270B.12, subdivision 8; 272.01, su",
+          "textSha256": "26701a7c2e323b45663b81fa39368920cbc850eac5b4cd69b2232654761db448"
+        },
+        "contextTail": [
+          {
+            "page": 12692,
+            "text": "Speaker pro tempore Carlson called Vang to the Chair."
+          },
+          {
+            "page": 12692,
+            "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "0c84fc5fd333e5c83e0bae5e1ea8071f1731280ca7a0bbbc2dff10b4468b8639",
+        "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+        "journalContextSha256": "bed4687d0fbeafc119dbb82a43e6b3621d604f473590997fde3117a170b525c4"
+      },
+      "qualification": "Unique exact full-roster, named choice, tally, printed page, explicit bill and compatible question/outcome; no same-page competing key. Staged review only.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12975:1",
+      "selected": {
+        "rollId": "0:4886",
+        "firstPrintedPage": 12975,
+        "lastPrintedPage": 12975,
+        "question": "The question was taken on the Rasmusson amendment to the Richardson amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+        "yeas": 62,
+        "nays": 68,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12974,
+          "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "6553aebc0a7ff6db44c0cc4c3a7b3453bd1906d6cd78ed31838d9d82279349ad"
+        },
+        "contextTail": [
+          {
+            "page": 12974,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 12974,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12974,
+            "text": "A roll call was requested and properly seconded."
+          },
+          {
+            "page": 12974,
+            "text": "Rasmusson moved to amend the Richardson amendment to S. F. No. 4091, the fourth engrossment, as amended, as follows:"
+          },
+          {
+            "page": 12974,
+            "text": "Page 1, delete lines 4 to 21"
+          },
+          {
+            "page": 12974,
+            "text": "Page 2, delete lines 1 to 33"
+          },
+          {
+            "page": 12974,
+            "text": "Page 3, delete lines 1 to 13"
+          },
+          {
+            "page": 12974,
+            "text": "Page 3, after line 20, insert:"
+          },
+          {
+            "page": 12974,
+            "text": "\"(c) In addition to the sentence otherwise authorized, the court must order a person who is convicted of violating this section or section 609.53 involving a stolen catalytic converter to pay restitution to any identifiable victim, including the costs and expenses of replacing a catalytic converter and any other restitution costs allowed under section 611A.04.\""
+          },
+          {
+            "page": 12975,
+            "text": "Page 3, delete lines 23 to 28"
+          },
+          {
+            "page": 12975,
+            "text": "Page 4, delete lines 1 to 15"
+          },
+          {
+            "page": 12975,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "ead10110e8e85f2b13bcae1d93ef05509f473df4205229ac1fa31a73328d4dee",
+        "canonicalRosterSha256": "e01863ee89cbe1277c97110ecc07b0f7df3d2189c07ee3003b41bd9c64cfde21",
+        "journalContextSha256": "42d1589123b9a755ddf1dec40c4857a517de4cc1f3dbd4b9f376b935379c785d"
+      },
+      "qualification": "Unique exact full-roster, named choice, tally, printed page, explicit bill and compatible question/outcome; no same-page competing key. Staged review only.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12980:3",
+      "selected": {
+        "rollId": "0:5249",
+        "firstPrintedPage": 12980,
+        "lastPrintedPage": 12980,
+        "question": "The question was taken on the Swedzinski amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 62,
+        "nays": 69,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12979,
+          "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056"
+        },
+        "contextTail": [
+          {
+            "page": 12979,
+            "text": "(1) 50,000 kilowatts or more.; or"
+          },
+          {
+            "page": 12979,
+            "text": "(2) for a solar electric generating system, 1,000 kilowatts or more."
+          },
+          {
+            "page": 12979,
+            "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+          },
+          {
+            "page": 12979,
+            "text": "Page 247, after line 13, insert:"
+          },
+          {
+            "page": 12979,
+            "text": "\"Sec. 11. [216E.022] SETBACKS; SOLAR ENERGY GENERATING SYSTEMS."
+          },
+          {
+            "page": 12979,
+            "text": "A permit must not be granted under this chapter to construct a solar energy generating system located within:"
+          },
+          {
+            "page": 12979,
+            "text": "(1) three-quarters of a mile of a state park or county park; or"
+          },
+          {
+            "page": 12979,
+            "text": "(2) three-quarters of a mile of a wildlife management area."
+          },
+          {
+            "page": 12979,
+            "text": "EFFECTIVE DATE. This section is effective the day following final enactment and applies to all solar energy generating systems commencing construction on or after that date.\""
+          },
+          {
+            "page": 12979,
+            "text": "Renumber the sections in sequence and correct internal references"
+          },
+          {
+            "page": 12979,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12980,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "53388a5f2dfaea7aa21f976b0f489ea37c17bcc5024bfc708baa9082195aad61",
+        "canonicalRosterSha256": "07e1e6bdf452bdad4cfc0031f646aedcb0d7eeb918260291a3b615214ff0545b",
+        "journalContextSha256": "2e162bb77de735c5564031ab9e3871c6a20145c474fddd33fefc09bde0372eba"
+      },
+      "qualification": "Unique exact full-roster, named choice, tally, printed page, explicit bill and compatible question/outcome; no same-page competing key. Staged review only.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12983:4",
+      "selected": {
+        "rollId": "0:5435",
+        "firstPrintedPage": 12983,
+        "lastPrintedPage": 12984,
+        "question": "The question was taken on the Swedzinski amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 60,
+        "nays": 69,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12981,
+          "text": "Swedzinski moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "9845f98ec20d8005153c6530d2bb3b2738a2196df1ef570dfe6bc82d0f700056"
+        },
+        "contextTail": [
+          {
+            "page": 12983,
+            "text": "(d) This section expires the day after the commission issues a written order affirming its determination that the aggregate amount of revenues distributed to public and municipal utilities and natural gas customers under this section since the effective date of this act is equal to the aggregate amount public and municipal utilities paid for wholesale natural gas purchased between February 5, 2021, and February 12, 2021."
+          },
+          {
+            "page": 12983,
+            "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+          },
+          {
+            "page": 12983,
+            "text": "Page 224, after line 8, insert:"
+          },
+          {
+            "page": 12983,
+            "text": "\"EFFECTIVE DATE. This section is effective the day following final enactment, and applies to any applicable proposal filed with the commission by a public utility on or after that date."
+          },
+          {
+            "page": 12983,
+            "text": "Sec. 4. REPEALER."
+          },
+          {
+            "page": 12983,
+            "text": "Minnesota Statutes 2020, section 116C.779, subdivisions 1 and 2, are repealed."
+          },
+          {
+            "page": 12983,
+            "text": "EFFECTIVE DATE. This section is effective July 1, 2025.\""
+          },
+          {
+            "page": 12983,
+            "text": "Pages 224 to 230, delete sections 14 to 17"
+          },
+          {
+            "page": 12983,
+            "text": "Pages 230 to 291, delete articles 20 to 25"
+          },
+          {
+            "page": 12983,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 12983,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12983,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "0bd3aa10635bd36be9a46041e0e4f79517e46a66fdfb07f075b1537d58efd5ef",
+        "canonicalRosterSha256": "e2d9136ac354e04abe7c167e4d4d4ae7a70f25c2ed841cd4f79e5767ef6cecd0",
+        "journalContextSha256": "f61675372ee02bebdb658403e32be81a039c44e264aa3e9598504b279df937d7"
+      },
+      "qualification": "Unique exact full-roster, named choice, tally, printed page, explicit bill and compatible question/outcome; no same-page competing key. Staged review only.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12984:5",
+      "selected": {
+        "rollId": "0:5576",
+        "firstPrintedPage": 12984,
+        "lastPrintedPage": 12985,
+        "question": "The question was taken on the Mekeland amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 61,
+        "nays": 68,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12984,
+          "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "5d6b9ff9061653556ea7d890fea0385b924d8f638b74086bbf4456dd81da883b"
+        },
+        "contextTail": [
+          {
+            "page": 12984,
+            "text": "Mekeland moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:"
+          },
+          {
+            "page": 12984,
+            "text": "Page 237, after line 8, insert:"
+          },
+          {
+            "page": 12984,
+            "text": "\"Sec. 5. Minnesota Statutes 2020, section 216B.16, is amended by adding a subdivision to read:"
+          },
+          {
+            "page": 12984,
+            "text": "Subd. 20. Antidumping circumvention charges. The commission may not allow a public utility to recover from ratepayers expenses resulting from retroactive duties imposed by the United States Secretary of Commerce as a result of that secretary's finding that crystalline silicon photovoltaic cells manufactured in the People's Republic of China that are subject to, but have circumvented, the antidumping duty and countervailing duty orders regarding those products issued by the United States International Trade Administration on December 7, 2012, or any fines or financial surcharges or penalties resulting from such a decision, that are applicable to solar energy generating systems, as defined in section 216E.01, subdivision 9a, generating electricity consumed by retail electricity customers in Minnesota."
+          },
+          {
+            "page": 12984,
+            "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+          },
+          {
+            "page": 12984,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 12984,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12984,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "7c59166011525b9190ce44fc144aef06745439003478a03325a45c99065d330a",
+        "canonicalRosterSha256": "8e4860235be3fb74fa81f2d543d772af891535cec35b7ae5b7ed01138289ffcb",
+        "journalContextSha256": "22c56c532f57d27f122afc3aad489dfe61fe07f39c66bc1d2049221c14803719"
+      },
+      "qualification": "Unique exact full-roster, named choice, tally, printed page, explicit bill and compatible question/outcome; no same-page competing key. Staged review only.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12985:6",
+      "selected": {
+        "rollId": "0:5714",
+        "firstPrintedPage": 12985,
+        "lastPrintedPage": 12986,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Moller stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Moller should stand.",
+        "yeas": 69,
+        "nays": 62,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12985,
+          "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended.",
+          "textSha256": "1666c48e4de332b2b5f1b92801e6a68c66255dedc813c97057c2f14c266a66c5"
+        },
+        "contextTail": [
+          {
+            "page": 12985,
+            "text": "Petersburg offered an amendment to S. F. No. 4091, the fourth engrossment, as amended."
+          },
+          {
+            "page": 12985,
+            "text": "POINT OF ORDER"
+          },
+          {
+            "page": 12985,
+            "text": "Long raised a point of order pursuant to rule 3.21 that the Petersburg amendment was not in order. Speaker pro tempore Moller ruled the point of order well taken and the Petersburg amendment out of order."
+          },
+          {
+            "page": 12985,
+            "text": "Petersburg appealed the decision of Speaker pro tempore Moller."
+          },
+          {
+            "page": 12985,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "6965d4c7d5154ad6a74944d7fe4cf007ae95dd549c17f2404775aed940bd4b1d",
+        "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+        "journalContextSha256": "34860c7c27459ddf067acf191d411d865de341b509a12fc88b040ad4bd07a0a0"
+      },
+      "qualification": "Unique exact full-roster, named choice, tally, printed page, explicit bill and compatible question/outcome; no same-page competing key. Staged review only.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12990:7",
+      "selected": {
+        "rollId": "0:5925",
+        "firstPrintedPage": 12990,
+        "lastPrintedPage": 12991,
+        "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+        "yeas": 68,
+        "nays": 62,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12986,
+          "text": "Greenman moved to amend S. F. No. 4091, the fourth engrossment, as amended, as follows:",
+          "textSha256": "f28f3a9428a96370e8ce7ce728646b4ca443897c6f80e7ce9445a0af9e3111e0"
+        },
+        "contextTail": [
+          {
+            "page": 12990,
+            "text": "(c) The commissioner of education shall use money deposited in the school reimbursement account to reimburse educational institutions for the qualifying unemployment benefits certified under this subdivision."
+          },
+          {
+            "page": 12990,
+            "text": "(d) If the certified reimbursement amounts under this subdivision exceed the money available in the school reimbursement account, reimbursement amounts shall be dispersed to educational institutions on a pro rata basis."
+          },
+          {
+            "page": 12990,
+            "text": "Sec. 5. REPEALER."
+          },
+          {
+            "page": 12990,
+            "text": "Minnesota Statutes 2020, section 268.085, subdivision 8, is repealed."
+          },
+          {
+            "page": 12990,
+            "text": "Sec. 6. EFFECTIVE DATE."
+          },
+          {
+            "page": 12990,
+            "text": "Sections 1 to 5 are effective September 1, 2022.\""
+          },
+          {
+            "page": 12990,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 12990,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 12990,
+            "text": "POINT OF ORDER"
+          },
+          {
+            "page": 12990,
+            "text": "Neu Brindley raised a point of order pursuant to rule 3.21 that the Greenman amendment was not in order. The Speaker ruled the point of order not well taken and the Greenman amendment in order."
+          },
+          {
+            "page": 12990,
+            "text": "Daudt appealed the decision of the Speaker."
+          },
+          {
+            "page": 12990,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "3e1a434f7d31a5cda0f7853c90869d4f8767579fdf5764143019a8d2ac521024",
+        "canonicalRosterSha256": "a558ee0fae23d30729e16b65ae17d6d019a288706a2e51a23465f44cdd101b59",
+        "journalContextSha256": "0f6ca9e104d1d936551487bd656891d481b5c9f99c0b1b17c6b4272ef1d5046d"
+      },
+      "qualification": "Unique exact full-roster, named choice, tally, printed page, explicit bill and compatible question/outcome; no same-page competing key. Staged review only.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12992:8",
+      "selected": {
+        "rollId": "0:6063",
+        "firstPrintedPage": 12992,
+        "lastPrintedPage": 12992,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "yeas": 69,
+        "nays": 62,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "SF4091",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 12991,
+          "text": "S. F. No. 4091, A bill for an act relating to state government; appropriating money for commerce, jobs, and economic growth; making policy and technical changes; authorizing frontline worker premium payments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 116C.779, subdivision 1; 116J.035, by adding a subdivision; 116J.55, subdivisions 1, 5, 6; 116J.552, subdivision 6; 116J.8747, subdivisions 2, 3, 4; 116J.993, subdivision 3; 116L.04, subdivision 1a; 116L.17, subdivision 1; 116L.98, subdivisions 2, 3; 181.032; 181.101; 216B.096, subdivision 11; 216B.24, by adding a subdivision; 216B.243, subdivision 3b; 216B.50, subdivision 1; 216C.435, subdivision 8; 216C.436, subdivision 2, by adding a subdivision; 237.55; 268.18, by adding a subdivision; 326B.106, subdivision 4; 326B.163, subdivision 5, by adding a subdivision; 326B.164, subdivision 13; 326B.36, subdivision 7, by adding a subdivision; 326B.42, subdivisions 1b, 1c; 326B.437; 326B.46, subdivision 2;",
+          "textSha256": "757ae68aba84cc1467664fe5cbea143fc4de307c6841cb023602e0a1a035c4f3"
+        },
+        "contextTail": [
+          {
+            "page": 12991,
+            "text": "The question recurred on the Greenman amendment to S. F. No. 4091, the fourth engrossment, as amended. The motion prevailed and the amendment was adopted."
+          },
+          {
+            "page": 12991,
+            "text": "Schomacker was excused for the remainder of today's session."
+          },
+          {
+            "page": 12991,
+            "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "615f012741c8c413fb7719b9fa403edb4819c38b389c2f6c29e76a8cee7a3677",
+        "canonicalRosterSha256": "17eb2fdad324b35cc8336c087d9a97834c6ae452829b5643064277b453ccf8a9",
+        "journalContextSha256": "db35489a4f42691b7a96c0ce23fa15eac58b301b76365a7bbb4d1d2eebaca202"
+      },
+      "qualification": "Unique exact full-roster, named choice, tally, printed page, explicit bill and compatible question/outcome; no same-page competing key. Staged review only.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12975:2",
+      "selected": {
+        "rollId": "0:5020",
+        "firstPrintedPage": 12975,
+        "lastPrintedPage": 12976,
+        "question": "The question recurred on the Richardson amendment and the roll was called.",
+        "outcome": "The motion prevailed and the amendment was adopted.",
+        "yeas": 69,
+        "nays": 62,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": null,
+        "contextMethod": null,
+        "billAnchor": null,
+        "contextTail": [],
+        "namedListSha256": "12c358d5a482745f2c5e3cdb921deb1d69aed717a200f21d0d602c4ac36ce55b",
+        "canonicalRosterSha256": "dba200472e24609dac00f1002663e473910242066fcb8d73cc9612361513dd7c",
+        "journalContextSha256": "f64cc2983937097de1088c6604f2e63f381de978cb3025c1c9a10f9ca7db9ce2",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": null,
+          "actor": "richardson",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "qualification": "Manual event-specific bill-context proposal, not a parser repair: Richardson explicitly moved to amend SF4091 p12972; Rasmusson nested amendment explicitly names Richardson/SF4091 p12974, failed p12975; immediately recurring Richardson parent question adopted p12975–76. Exact unique 69–62 full roster and Munson nay; distinct publisher ordinal 2 vs 1, distinct selected roll. Journal parser bill null preserved in underlying proof. No competing bill references or truncated chain; independent review required.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    }
+  ],
+  "heldKeys": [
+    {
+      "key": "15496:257:HF729:2021-04-22:6758:1",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:HF991:2021-04-22:6557:1",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:HF991:2021-04-22:6559:2",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF958:2021-04-22:6364:1",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF958:2021-04-22:6365:2",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6746:1",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6747:2",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6752:3",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6753:4",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6755:5",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6756:6",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6757:7",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    },
+    {
+      "key": "15496:257:SF970:2021-04-22:6326:20",
+      "status": "HOLD_DIAGNOSTIC",
+      "reason": "JOURNAL_NOT_PARSED",
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+        "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+        "bytes": 3027360,
+        "date": "2021-04-22",
+        "day": 45,
+        "session": "257"
+      }
+    }
+  ],
+  "proposedFollowup": {
+    "state": "REQUIRES_SEPARATE_EXPLICIT_MANAGER_APPROVAL",
+    "qualification": "No retry or relaxed page gate authorized. Capture diagnostic reason components for the exact previously fetched pinned PDF; distinguish header/segment, duplicate-page, issue or locator coverage failure; do not relax date/day/page identity. No raw retention or protected source admission.",
+    "journal": {
+      "url": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+      "sha256": "10488506b33908df640eaa6c04ece765b365a397139d6484f776bff20ee25edd",
+      "bytes": 3027360,
+      "day": 45,
+      "date": "2021-04-22"
+    },
+    "detailPins": [
+      {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0729",
+        "sha256": "337e1dc3dc5866991a92ee683dd3172d64d7ac81b17fe0a885cdd91c2c2b9f51",
+        "bytes": 93430,
+        "choiceKeys": [
+          "15496:257:HF729:2021-04-22:6758:1"
+        ],
+        "independentlyClearedReceipt": {
+          "receiptSha256": "f43d70fb0917530661c56c548c6b94add81506711e6f3ba697d0c8d079481262",
+          "bodyBytes": 93430,
+          "batch": "government-house-3",
+          "proofBlob": "8a50c8548fcecd38a1092a77233ef79f4191c63f"
+        }
+      },
+      {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0991",
+        "sha256": "34a6e1b84b290d3bff573bc39e03e18ca630d421cb0fa68e8f8186beb3244ecd",
+        "bytes": 93422,
+        "choiceKeys": [
+          "15496:257:HF991:2021-04-22:6557:1",
+          "15496:257:HF991:2021-04-22:6559:2"
+        ],
+        "independentlyClearedReceipt": {
+          "receiptSha256": "7d90a6d656696c188079f6012517c14dcda15751631cd45a5165b582a8717da5",
+          "bodyBytes": 93422,
+          "batch": "government-house-3",
+          "proofBlob": "8a50c8548fcecd38a1092a77233ef79f4191c63f"
+        }
+      },
+      {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0958",
+        "sha256": "5ff17942a4d347fe1e874e2d2477d6d4c62731b4ef860dd08f0dae8e23976880",
+        "bytes": 99361,
+        "choiceKeys": [
+          "15496:257:SF958:2021-04-22:6364:1",
+          "15496:257:SF958:2021-04-22:6365:2"
+        ],
+        "independentlyClearedReceipt": {
+          "receiptSha256": "178e806deec1729642038b42e4c69812eb3f712a1d4b9937a8c5e8c88f4ab40f",
+          "bodyBytes": 99361,
+          "batch": "government-house-3",
+          "proofBlob": "8a50c8548fcecd38a1092a77233ef79f4191c63f"
+        }
+      },
+      {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+        "sha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+        "bytes": 122923,
+        "choiceKeys": [
+          "15496:257:SF959:2021-04-22:6746:1",
+          "15496:257:SF959:2021-04-22:6747:2",
+          "15496:257:SF959:2021-04-22:6752:3",
+          "15496:257:SF959:2021-04-22:6753:4",
+          "15496:257:SF959:2021-04-22:6755:5",
+          "15496:257:SF959:2021-04-22:6756:6",
+          "15496:257:SF959:2021-04-22:6757:7"
+        ],
+        "independentlyClearedReceipt": {
+          "receiptSha256": "f8fa7a6ea76f0a812ebe9ebd58eb557eb3b3236ebe07041308172e50b170f9b6",
+          "bodyBytes": 122923,
+          "batch": "government-house-2",
+          "proofBlob": "c53ff75cd75a805d1db201b9809ed39cfdae796c"
+        }
+      },
+      {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+        "sha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+        "bytes": 200022,
+        "choiceKeys": [
+          "15496:257:SF970:2021-04-22:6326:20"
+        ],
+        "independentlyClearedReceipt": {
+          "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+          "bodyBytes": 200022,
+          "batch": "government-house-2",
+          "proofBlob": "c53ff75cd75a805d1db201b9809ed39cfdae796c"
+        }
+      }
+    ],
+    "maxRequests": 6,
+    "maxTotalBodyBytes": 3636518,
+    "keys": [
+      "15496:257:HF729:2021-04-22:6758:1",
+      "15496:257:HF991:2021-04-22:6557:1",
+      "15496:257:HF991:2021-04-22:6559:2",
+      "15496:257:SF958:2021-04-22:6364:1",
+      "15496:257:SF958:2021-04-22:6365:2",
+      "15496:257:SF959:2021-04-22:6746:1",
+      "15496:257:SF959:2021-04-22:6747:2",
+      "15496:257:SF959:2021-04-22:6752:3",
+      "15496:257:SF959:2021-04-22:6753:4",
+      "15496:257:SF959:2021-04-22:6755:5",
+      "15496:257:SF959:2021-04-22:6756:6",
+      "15496:257:SF959:2021-04-22:6757:7",
+      "15496:257:SF970:2021-04-22:6326:20"
+    ],
+    "archiveCapUnchanged": true,
+    "originalRetained": false,
+    "servingEligible": false,
+    "canonicalWriteAllowed": false,
+    "modelWeight": 0,
+    "activationAllowed": false,
+    "newStrongPromotion": false,
+    "independentReviewRequired": true
+  },
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "activationAllowed": false,
+  "newStrongPromotion": false,
+  "independentReviewRequired": true
+}
