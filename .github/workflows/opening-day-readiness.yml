@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: votepredict-opening-day-readiness
@@ -30,7 +31,7 @@ concurrency:
 
 jobs:
   readiness:
-    if: inputs.run_vercel == true && github.ref == 'refs/heads/main'
+    if: inputs.run_vercel == true && github.repository == 'killjoy00/votepredict' && github.ref == 'refs/heads/main' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -54,7 +55,9 @@ jobs:
 
       - run: npm ci --no-fund --no-audit
 
-      - name: Validate exact reviewed roster before production contact
+      - name: Validate exact reviewed roster and green current main before production contact
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node --import tsx scripts/validate-2027-opening-roster-activation.ts
 
       - name: Require Vercel credential
@@ -75,6 +78,11 @@ jobs:
             echo '::error::Could not read the VotePredict production environment. Opening Day readiness was not run.'
             exit 1
           fi
+
+      - name: Recheck exact reviewed roster and green current main immediately before bootstrap
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node --import tsx scripts/validate-2027-opening-roster-activation.ts
 
       - name: Bootstrap and refresh live 2027 session when sources are ready
         env:

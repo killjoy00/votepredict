@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { assertGreenMainRelease } from './release-ci';
 import type { HistoricalMembershipRecord } from '@/sources/minnesota/lrl-members';
 import { minnesotaLocalDate, MINNESOTA_2027_TERM_START } from '@/sources/minnesota/sessions';
 import { assert2027OpeningRosterIntegrity } from './2027-opening-roster-audit';
@@ -83,4 +84,30 @@ export function readOpeningRosterWorkflowApproval(env:Record<string,string|undef
   const input={body:readFileSync(OPENING_ROSTER_LEDGER_PATH),expectedSha256:env.VOTEPREDICT_OPENING_ROSTER_SHA256??'',reviewReference:env.VOTEPREDICT_OPENING_REVIEW??''};
   readReviewedOpeningRoster(input,checkedAt);
   return input;
+}
+
+
+/** Read-only GitHub freshness and exact-CI gate; operator serialization
+ * remains required, because a freshness check is not a distributed lock. */
+export async function verifyOpeningRosterMain(
+  expectedSha:string,checkoutSha:string,token:string|undefined,fetcher:typeof fetch=fetch,
+):Promise<void>{
+  if(!/^[a-f0-9]{40}$/.test(expectedSha)||checkoutSha!==expectedSha||!token)
+    throw Error('Exact opening roster checkout and GitHub credential required');
+  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+  const read=async(path:string):Promise<unknown>=>{
+    const response=await fetcher('https://api.github.com/repos/killjoy00/votepredict/'+path,
+      {method:'GET',headers,redirect:'error',signal:AbortSignal.timeout(15000)});
+    if(!response.ok)throw Error('Opening roster GitHub freshness/CI lookup failed ('+response.status+')');
+    return response.json();
+  };
+  const current=async()=>{
+    const value=await read('git/ref/heads/main') as {ref?:string;object?:{type?:string;sha?:string}}|null;
+    if(!value||value.ref!=='refs/heads/main'||value.object?.type!=='commit'||value.object.sha!==expectedSha)
+      throw Error('Opening roster main advanced or could not be resolved');
+  };
+  await current();
+  const runs=await read('actions/workflows/ci.yml/runs?head_sha='+expectedSha+'&event=push&per_page=10') as {workflow_runs?:unknown[]}|null;
+  assertGreenMainRelease(expectedSha,Array.isArray(runs?.workflow_runs)?runs.workflow_runs:[]);
+  await current();
 }
