@@ -103,3 +103,8 @@ House-3 run 48336878307 terminal partial failure: 26 originals and 60 existing c
 ## December 9 Chicago — house-5 preparation (unmarked)
 
 House-4 run 48445958567 independently cleared under #1698 comment 7571445880: 29 originals, 37 existing choices, zero failures; baseline 113/179 originals and 461/533 choices. Next frozen house-5 tranche 29 sources/29 choices, manifest f1aef9720af6e05e3a5eb3df6d487a042cb90376. Require exact-head/main CI, fresh Chicago ledger, lock, receipt and competing-workflow checks before existing marked squash. No recovery retry, admission, workflow change or deployment.
+
+
+## December 10 Chicago — house-6 preparation (unmarked)
+
+House-5 activation de3489e05e2e0c652c8ab4666964690b02eff437, protected run 48600486727. Do not activate house-6 until that run is terminal, operator readback and independent #1698 terminal clearance complete, exact-head and main CI green, fresh Chicago ledger/lock/receipt and competing-workflow checks pass. Next frozen slice government-house-6: 29 source originals, 29 existing choices, baseline blob f1aef9720af6e05e3a5eb3df6d487a042cb90376. Preserve all limits, no retry, admission, new workflow, or deployment. This preparation is unmarked and reserves no additional protected operation.
