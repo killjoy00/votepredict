@@ -50,13 +50,13 @@ export function gamingFinanceLead(name:string,employer='') {
 }
 
 /** Attach past records only through a unique exact Minnesota LRL identity. */
-export function projectedHistory<T extends {legislator_id:string;session_slug:string;status:string;votes:number;yeas:number;nays:number;conflicts:number;records:number;supports:number;opposes:number;committees:string[]}>(
+export function projectedHistory<T extends {legislator_id:string;session_slug:string;status:string;votes:number;yeas:number;nays:number;conflicts:number;held:number;records:number;supports:number;opposes:number;committees:string[]}>(
  lrlId:string,identities:readonly {external_key:string;legislator_id:string}[],members:readonly T[]
 ) {
  const ids=[...new Set(identities.filter(i=>i.external_key==='lrl:'+lrlId).map(i=>i.legislator_id))];
  const legislatorId=ids.length===1?ids[0]:undefined;
  const terms=legislatorId?members.filter(m=>m.legislator_id===legislatorId&&/^\d{4}-\d{4}$/.test(m.session_slug)&&m.session_slug<'2027-2028'&&m.status!=='future'):[];
- const total={votes:0,yeas:0,nays:0,conflicts:0,records:0,supports:0,opposes:0};
+ const total={votes:0,yeas:0,nays:0,conflicts:0,held:0,records:0,supports:0,opposes:0};
  for(const m of terms)for(const k of Object.keys(total) as (keyof typeof total)[])total[k]+=m[k];
  return {...total,legislatorId,terms,committees:[...new Set(terms.flatMap(m=>m.committees))].sort()};
 }

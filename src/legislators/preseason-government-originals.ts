@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import house from '../../docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json';
+import house2RetryProof from '../../docs/evaluation/source-proof/2027-minnesota-failed-tranche2-exact-replay-20261206.json';
 import pdfs from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json';
 import pdfProbe from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json';
 import olson from '../../docs/evaluation/source-proof/2027-olson-reviewed-floor-rolls-20261205.json';
@@ -15,6 +16,19 @@ const sha=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v)
 const hash=(s:string)=>createHash('sha256').update(s).digest('hex');
 type Obj=Record<string,unknown>;
 function obj(v:unknown):Obj|undefined{return v!==null&&typeof v==='object'&&!Array.isArray(v)?v as Obj:undefined;}
+// Display-only contract for the independently verified, finite retry.
+// Do not accept a broader receipt shape or promote the historical motion.
+const HOUSE2_RETRY_PROOF_BLOB='97518ce7717b17d558d8810246f26bc69ab6b24c';
+const HOUSE2_RETRY_RUN='47992950853:1';
+const retryRaw=JSON.stringify(house2RetryProof,null,2)+'\n';
+const retryProofValid=createHash('sha1').update('blob '+Buffer.byteLength(retryRaw)+'\0').update(retryRaw).digest('hex')===HOUSE2_RETRY_PROOF_BLOB;
+function reviewedHouseReceiptScope(r:Obj,d:HouseRecoveryDocument){
+ if(r.storedMotionParityOnly===true)return r.motionCompatibility===undefined;
+ if(r.storedMotionParityOnly!==false||!retryProofValid||r.runId!==HOUSE2_RETRY_RUN||r.exactByteMatch!==true)return false;
+ const pin=house2RetryProof.sources.find(p=>p.sourceUrl===d.url);
+ if(!pin||pin.bodySha256!==d.oldBodySha||pin.bodySha256!==r.bodySha256||pin.bodyBytes!==r.bodyBytes||pin.priorChoices!==d.votes.length||pin.legacyComparisons.length!==d.votes.length)return false;
+ return isDeepStrictEqual(r.motionCompatibility,{schemaVersion:'2027-house2-exact-retention-v1',proofBlob:HOUSE2_RETRY_PROOF_BLOB,scope:'exact_original_and_named_choice_tally_only',motionParityExceptions:pin.legacyComparisons.filter(c=>c.fields.includes('motionText')).length,questionAndOutcomeReviewRequired:true});
+}
 export function governmentOriginalParams(id:string){
  const h=documents.filter(d=>d.votes.some(v=>(v.lrlId??d.lrlId)===id)).map(d=>d.url);
  const p=pdfs.sources.filter(s=>s.lrlId===id&&pdfProbe.results.some(r=>r.sourceUrl===s.url&&r.state==='publisher_pdf_context_located')).map(s=>s.url);
@@ -47,7 +61,12 @@ export const GOVERNMENT_ORIGINALS_SQL=String.raw`
   AND e.value->'summary'->>'servingEvidenceCreated'='0'
   AND CASE WHEN e.value->'summary'->>'rawBodiesRetained' ~ '^[0-9]{1,2}$' THEN (e.value->'summary'->>'rawBodiesRetained')::int BETWEEN 1 AND 29 ELSE false END
   AND ((e.value->>'state'='completed' AND e.value->'summary'->>'failed'='0') OR (e.value->>'state'='partial_failure' AND e.value->'summary'->>'failed' ~ '^[1-9][0-9]?$'))
-  AND ((r.media_type='application/vnd.votepredict.2027-preseason-house-original-review+json' AND e.value->>'batch' ~ '^government-house-[1-7]$' AND e.value->'summary'->>'newVotesInserted'='0')
+  AND ((r.media_type='application/vnd.votepredict.2027-preseason-house-original-review+json' AND e.value->>'batch' ~ '^government-house-[1-7]$' AND e.value->'summary'->>'newVotesInserted'='0'
+    AND (r.value->>'storedMotionParityOnly'='true' OR (r.value->>'storedMotionParityOnly'='false'
+      AND e.value->>'runId'='47992950853:1' AND e.value->>'batch'='government-house-2' AND e.value->>'state'='completed'
+      AND e.value->'summary'->>'targets'='29' AND e.value->'summary'->>'attempted'='14'
+      AND e.value->'summary'->>'rawBodiesRetained'='14' AND e.value->'summary'->>'previouslyArchived'='15'
+      AND e.value->'summary'->>'verifiedExistingChoices'='183')))
     OR (r.media_type='application/vnd.votepredict.2027-preseason-source-review+json' AND e.value->>'batch'='government-document-1'))
   AND EXISTS (SELECT 1 FROM events started WHERE started.value->>'runId'=e.value->>'runId'
     AND started.value->>'day'=e.value->>'day' AND started.value->>'batch'=e.value->>'batch'
@@ -74,7 +93,7 @@ export function reviewGovernmentOriginals(member:ProjectedMember,rows:Government
    const d=documents.find(t=>t.url===url);
    if(!d||!d.votes.some(v=>(v.lrlId??d.lrlId)===member.lrlId)||r.schemaVersion!=='2027-preseason-house-original-review-v1'||r.ownerIssue!==1697||
       r.session!==d.session||r.priorBodySha256!==d.oldBodySha||r.priorDocumentReceiptSha256!==(d.receiptSha??null)||r.exactByteMatch!==(r.bodySha256===d.oldBodySha)||
-      r.storedMotionParityOnly!==true||r.exactMotionTextVerified!==false||r.motionReviewRequired!==true||r.availableBeforeObservationProved!==false){held++;continue;}
+      !reviewedHouseReceiptScope(r,d)||r.exactMotionTextVerified!==false||r.motionReviewRequired!==true||r.availableBeforeObservationProved!==false){held++;continue;}
    const expected=d.votes.map(v=>({lrlId:v.lrlId??d.lrlId,eventKey:v.eventKey,choice:v.choice,occurredOn:v.date,journalPage:v.journalPage,yeas:v.yeas,nays:v.nays,storedMotionSha256:hash(v.motion),historicalDistrict:v.district??d.district,historicalOffice:'Minnesota House',historicalParty:(v.lrlId??d.lrlId)==='15496'?'R':'DFL',priorReviewSha256:v.reviewSha??null}));
    if(!isDeepStrictEqual(r.verifiedChoices,expected)){held++;continue;}
    accepted.set(url,expected.filter(v=>v.lrlId===member.lrlId).map(v=>({key:v.eventKey,bill:v.eventKey.split(':')[1],date:v.occurredOn,choice:v.choice,district:v.historicalDistrict!,party:v.historicalParty,session:d.session,page:v.journalPage,yeas:v.yeas,nays:v.nays,sourceUrl:url,bodySha:r.bodySha256 as string,receiptSha:row.receipt_sha,exactByteMatch:r.exactByteMatch===true})));
