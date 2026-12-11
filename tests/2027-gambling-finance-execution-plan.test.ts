@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validateExecutionQueue,QUEUE_PATH,assertGamblingFinanceReadOnlyApproval,exactHistoricalLayoutShards,assertFinanceLayoutReplayMode,FINANCE_LAYOUT_REPLAY_MARKER} from '../src/evidence/2027-gambling-finance-execution-plan.js';
+import {validateExecutionQueue,QUEUE_PATH,assertGamblingFinanceReadOnlyApproval,exactHistoricalLayoutShards,assertFinanceLayoutReplayMode,FINANCE_LAYOUT_REPLAY_MARKER,FINANCE_LAYOUT_BRIDGE_MARKER,FINANCE_BRIDGE_QUEUE,exactFinanceBridgeShards} from '../src/evidence/2027-gambling-finance-execution-plan.js';
 const raw=readFileSync(QUEUE_PATH,'utf8'),roster=readFileSync('docs/evaluation/source-proof/2027-preseason-roster-20261126.json','utf8'),audit=readFileSync('docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json','utf8');
 const parse=()=>JSON.parse(raw);
 const verify=(q:unknown)=>validateExecutionQueue(JSON.stringify(q),roster,audit);
@@ -54,4 +54,28 @@ test('targeted layout mode cannot repeat current or legacy geometry census',()=>
  const w=readFileSync('.github/workflows/2027-gambling-finance-readonly.yml','utf8');
  assert.match(w,/grep -Fxq VOTEPREDICT_PRESEASON_FINANCE_EXACT_LAYOUT_REPLAY_V1/);
  assert.match(w,/--layout-replay/);
+});
+
+test('bridge mode only selects the exact 43 unique cached locators, never duplicate holds or current census',()=>{
+ const plan=validateExecutionQueue(raw,roster,audit),pin=readFileSync(FINANCE_BRIDGE_QUEUE,'utf8');
+ const shards=exactFinanceBridgeShards(plan,pin),groups=shards.flat(),pages=groups.flatMap(g=>g.pages),targets=pages.flatMap(p=>p.targets);
+ assert.equal(shards.length,3);assert.equal(groups.length,31);assert.equal(pages.length,36);
+ assert.equal(new Set(targets.map(t=>t.legacyRowKey)).size,39);
+ assert.equal(targets.reduce((n,t)=>n+t.locators.length,0),43);
+ const key=(k:string,l:{reportVersionId:string;originalSha256:string;page:number;transactionLine:number;transactionLineSha256:string})=>JSON.stringify([k,l.reportVersionId,l.originalSha256,l.page,l.transactionLine,l.transactionLineSha256]);
+ const packet=JSON.parse(pin),held=new Set(packet.locators.filter((l:{cachedMatchCount:number})=>l.cachedMatchCount>1).map((l:typeof packet.locators[number])=>key(l.legacyRowKey,l)));
+ assert.equal(held.size,13);
+ for(const t of targets){assert.equal(t.requiredReview,'strict_retained_page_text_match_visual_pending');for(const l of t.locators)assert.ok(!held.has(key(t.legacyRowKey,l)));}
+ assert.throws(()=>exactFinanceBridgeShards(plan,pin+' '),/FINANCE_BRIDGE_QUEUE_PIN/);
+ const event=(message:string)=>({head_commit:{message}});
+ const base='VOTEPREDICT_GAMBLING_FINANCE_READONLY_V1',scoped=base+'\n'+FINANCE_LAYOUT_BRIDGE_MARKER;
+ assert.doesNotThrow(()=>assertFinanceLayoutReplayMode(event(scoped),false,true));
+ assert.throws(()=>assertFinanceLayoutReplayMode(event(scoped),false),/FINANCE_LAYOUT_REPLAY_APPROVAL/);
+ assert.throws(()=>assertFinanceLayoutReplayMode(event(scoped),true),/FINANCE_LAYOUT_REPLAY_APPROVAL/);
+ assert.throws(()=>assertFinanceLayoutReplayMode(event(base),false,true),/FINANCE_LAYOUT_REPLAY_APPROVAL/);
+ assert.throws(()=>assertFinanceLayoutReplayMode(event(scoped+'\n'+FINANCE_LAYOUT_REPLAY_MARKER),false,true),/FINANCE_LAYOUT_REPLAY_APPROVAL/);
+ assert.throws(()=>assertFinanceLayoutReplayMode(event(scoped+'\n'+FINANCE_LAYOUT_BRIDGE_MARKER),false,true),/FINANCE_LAYOUT_REPLAY_APPROVAL/);
+ const w=readFileSync('.github/workflows/2027-gambling-finance-readonly.yml','utf8');
+ assert.match(w,/grep -Fxq VOTEPREDICT_PRESEASON_FINANCE_LAYOUT_BRIDGE_V1/);
+ assert.match(w,/--layout-bridge/);
 });
