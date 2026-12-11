@@ -75,14 +75,21 @@ jobs:
           set -euo pipefail
           umask 077
           mkdir finance-readonly-output
-          for n in $(seq 1 11); do
-            test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
-            node --import tsx scripts/run-2027-gambling-finance-readonly.ts --scan "$n" > "finance-readonly-output/current-$n.json"
-          done
-          for n in $(seq 1 3); do
-            test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
-            node --import tsx scripts/run-2027-gambling-finance-historical-replay.ts --replay "$n" > "finance-readonly-output/historical-$n.json"
-          done
+          if git log -1 --format=%B | grep -Fxq VOTEPREDICT_PRESEASON_FINANCE_EXACT_LAYOUT_REPLAY_V1; then
+            for n in $(seq 1 3); do
+              test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+              node --import tsx scripts/run-2027-gambling-finance-historical-replay.ts --layout-replay "$n" > "finance-readonly-output/layout-$n.json"
+            done
+          else
+            for n in $(seq 1 11); do
+              test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+              node --import tsx scripts/run-2027-gambling-finance-readonly.ts --scan "$n" > "finance-readonly-output/current-$n.json"
+            done
+            for n in $(seq 1 3); do
+              test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+              node --import tsx scripts/run-2027-gambling-finance-historical-replay.ts --replay "$n" > "finance-readonly-output/historical-$n.json"
+            done
+          fi
       - name: Upload scoped candidate metadata only (never PDF bytes or raw text)
         uses: actions/upload-artifact@v7
         with:
