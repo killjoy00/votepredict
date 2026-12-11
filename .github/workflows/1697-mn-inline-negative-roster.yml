@@ -1,0 +1,32 @@
+name: 1697 exact inline negative roster diagnostic
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/1697-mn-inline-negative-roster.yml'
+      - 'scripts/probe-2027-minnesota-inline-negative-roster.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: mn-1697-inline-negative-roster-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1697-mn-source-verification-checkpoint' && github.event.pull_request.number == 1734 && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(git log -1 --format=%s)" != "Run single exact negative-roster layout recovery" ]; then exit 0; fi
+          node --check scripts/probe-2027-minnesota-inline-negative-roster.mjs
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          node scripts/probe-2027-minnesota-inline-negative-roster.mjs
