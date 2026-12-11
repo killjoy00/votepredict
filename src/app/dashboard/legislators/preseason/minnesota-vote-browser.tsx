@@ -2,8 +2,9 @@
 import {useMemo,useState} from 'react';
 import {DEFAULT_MINNESOTA_FILTERS,MINNESOTA_PAGE_SIZE,filterMinnesotaDisplay,type MinnesotaDisplayVote,type MinnesotaFilters} from '@/legislators/preseason-minnesota-display';
 import preview from './preview.module.css';
+import {governmentOriginalHref} from '@/legislators/preseason-original-link';
 
-export default function MinnesotaVoteBrowser({records,evidenceKind}:{records:readonly MinnesotaDisplayVote[];evidenceKind:MinnesotaDisplayVote['kind']}){
+export default function MinnesotaVoteBrowser({records,evidenceKind,originalMemberId}:{records:readonly MinnesotaDisplayVote[];evidenceKind:MinnesotaDisplayVote['kind'];originalMemberId?:string}){
  const [filters,setFilters]=useState< MinnesotaFilters >(DEFAULT_MINNESOTA_FILTERS);
  const [page,setPage]=useState(1);
  const result=useMemo(()=>filterMinnesotaDisplay(records,evidenceKind,filters,page),[records,evidenceKind,filters,page]);
@@ -35,6 +36,7 @@ export default function MinnesotaVoteBrowser({records,evidenceKind}:{records:rea
    </>:<>
     <p>Historical party {v.party}. Exact motion, topic and outcome require further review.</p>
     <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Official roll call ↗</a> · {v.exactByteMatch?'Original matches earlier checksum':'Publisher response changed; named choice replay matched'}</p>
+    {originalMemberId?<p><a href={governmentOriginalHref(originalMemberId,v.receiptSha)}>Download retained roll-call HTML as text (owner only)</a></p>:null}
     <p className={preview.note}>Original SHA-256: <code>{v.bodySha}</code> · Receipt SHA-256: <code>{v.receiptSha}</code></p>
    </>}
   </details>)}</div>
