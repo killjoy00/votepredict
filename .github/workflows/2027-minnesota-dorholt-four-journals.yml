@@ -1,0 +1,23 @@
+name: Minnesota seventeen Dorholt context diagnostics
+on:
+  push:
+    branches: [evidence/1697-mn-source-verification-checkpoint]
+    paths:
+      - '.github/workflows/2027-minnesota-dorholt-four-journals.yml'
+      - 'scripts/probe-2027-minnesota-dorholt-four-journals.mjs'
+      - 'tests/2027-minnesota-dorholt-four-journals.test.mjs'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/2027-minnesota-dorholt-four-journals.test.mjs
+      - run: node scripts/probe-2027-minnesota-dorholt-four-journals.mjs
