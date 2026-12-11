@@ -1,0 +1,1077 @@
+{
+  "kind": "source-owner research only; no admission or archive receipt",
+  "runId": 48707307240,
+  "head": "c19dde89e8494e05fb65fad55dee42819206c235",
+  "jobs": {
+    "metadata": 149721627952,
+    "layout": 149721628295
+  },
+  "layoutRows": [
+    {
+      "key": "15496:257:HF1065:2021-04-19:5618:16",
+      "priorRunId": 48706403043,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1065",
+        "sha256": "751bc7199a39e29803f301332dfdd6056cbf888d8045445be64f38db480f8ec2",
+        "bytes": 181915
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0419042.pdf",
+        "sha256": "ddfdc34350f7551747f60c81b3d195a57dd85f422d75e0afc18317d41857996c",
+        "bytes": 1597519,
+        "format": "pdf",
+        "date": "2021-04-19",
+        "day": 42,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0419042.htm"
+      },
+      "expectedPage": "5618",
+      "expectedChoice": "nay",
+      "expectedTally": [
+        60,
+        73
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "panel": {
+        "ordinal": 16,
+        "description": "H.F. NO. 1065 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Kresha",
+        "canonicalRosterSha256": "ae98ceeee49dc784a9f64538fb78e28b63bc7e144f8ee6505548e0492ac11b3b",
+        "namedListSha256": "fe1bc105a38e00cb85c7907a71cee4c1ab009f93f555a811548f82d105858e97"
+      },
+      "originalQuestionBlock": {
+        "page": 5618,
+        "text": "The question was taken on the Kresha amendment and the roll was called. There were 60 yeas and 73 nays as follows:",
+        "sha256": "88bbab012acced5b47912ae2d8893eb489ff99c5526f8739ee309c69764f8d59"
+      },
+      "targetedSplit": [
+        "The question was taken on the Kresha amendment and the roll was called. There were 60 yeas and 73 nays as follows:"
+      ],
+      "context": {
+        "anchor": {
+          "page": 5562,
+          "text": "Kresha moved to amend H. F. No. 1065, the second engrossment, as amended, as follows:",
+          "sha256": "ac844e291eafe7393fbe502d453ac6a45dc61ab44212249365ca7b4bff78374c"
+        },
+        "chainBlocks": 946,
+        "chainSha256": "f392df38de517460b0acc6f6d46d7472e50618ac01b0b821e4e3b7dc3566d807",
+        "competingProceedings": [
+          {
+            "page": 5562,
+            "text": "Kresha moved to amend H. F. No. 1065, the second engrossment, as amended, as follows:"
+          }
+        ],
+        "interveningQuestions": []
+      },
+      "matchesExact": [
+        {
+          "rollId": "0:5299",
+          "firstPrintedPage": 5618,
+          "lastPrintedPage": 5618,
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 60,
+          "nays": 73,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 5617,
+              "text": "$521,000 ..... 2020 $ 528,000 481,000 ..... 2021"
+            },
+            {
+              "page": 5617,
+              "text": "(b) The 2020 appropriation includes $54,000 for 2019 and $467,000 for 2020."
+            },
+            {
+              "page": 5617,
+              "text": "(c) The 2021 appropriation includes $51,000 for 2020 and $477,000 $430,000 for 2021."
+            },
+            {
+              "page": 5617,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment."
+            },
+            {
+              "page": 5617,
+              "text": "Sec. 23. Laws 2019, First Special Session chapter 11, article 9, section 3, subdivision 2, as amended by Laws 2020, chapter 116, article 6, section 25, is amended to read:"
+            },
+            {
+              "page": 5617,
+              "text": "Subd. 2. Community education aid. For community education aid under Minnesota Statutes, section 124D.20:"
+            },
+            {
+              "page": 5617,
+              "text": "$327,000 ..... 2020 $ 249,000 236,000 ..... 2021"
+            },
+            {
+              "page": 5617,
+              "text": "The 2020 appropriation includes $40,000 for 2019 and $287,000 for 2020."
+            },
+            {
+              "page": 5617,
+              "text": "The 2021 appropriation includes $31,000 for 2020 and $218,000 $205,000 for 2021."
+            },
+            {
+              "page": 5617,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+            },
+            {
+              "page": 5617,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 5617,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "2157e4ff30d88839a50eace7e9cb3a51d0db76c738c2e676b88b6906dadddebe",
+          "canonicalRosterSha256": "ae98ceeee49dc784a9f64538fb78e28b63bc7e144f8ee6505548e0492ac11b3b",
+          "journalContextSha256": "5e31cbf60e28492147b7716602f9fc01651235e9ea129d7b053326f6fb92c8a2",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kresha",
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_REQUIRED"
+    },
+    {
+      "key": "15496:257:HF3438:2022-04-25:11170:2",
+      "priorRunId": 48706403043,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3438",
+        "sha256": "39743626a7c6eb274508665bd5ab5e72a03e24429d7680894b4e543d97eb0d59",
+        "bytes": 105056
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0425095.pdf",
+        "sha256": "ee946b48f296d2b8ea559abcbfd11cb26bb8793af20c337a38776d3b364bea3c",
+        "bytes": 1464633,
+        "format": "pdf",
+        "date": "2022-04-25",
+        "day": 95,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0425095.htm"
+      },
+      "expectedPage": "11170",
+      "expectedChoice": "yea",
+      "expectedTally": [
+        62,
+        69
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 3438 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H3438A9 Green",
+        "canonicalRosterSha256": "fface376ff1b97e1d0ffb2acbad42747d82ed3a6da9d2b9c7f546c9a6b03b0c3",
+        "namedListSha256": "baf3eb49801bd87a933863b483bca4503fd94720672173c0bc8f7c611ddaecd1"
+      },
+      "originalQuestionBlock": {
+        "page": 11170,
+        "text": "The question was taken on the Green amendment and the roll was called. There were 62 yeas and 69 nays as follows: Those who voted in the affirmative were:",
+        "sha256": "2bea2eeb5b0fcac25e0ab5c49b698448184bf34d1018eba920767afd73fc5c80"
+      },
+      "targetedSplit": [
+        "The question was taken on the Green amendment and the roll was called. There were 62 yeas and 69 nays as follows:",
+        "Those who voted in the affirmative were:"
+      ],
+      "context": {
+        "anchor": {
+          "page": 11170,
+          "text": "Green moved to amend H. F. No. 3438, the first engrossment, as follows: Page 27, after line 6, insert: \"Sec. 3. Minnesota Statutes 2020, section 97A.056, subdivision 1, is amended to read: Subdivision 1. Outdoor heritage fund. (a) An outdoor heritage fund, under article XI, section 15, of the Minnesota Constitution, is established as an account in the state treasury. All money earned by the outdoor heritage fund must be credited to the fund. At least 99 percent of the money appropriated from the fund must be expended to restore, protect, and enhance wetlands, prairies, forests, and habitat for fish, game, and wildlife. (b) Money appropriated from the outdoor heritage fund shall not be spent: (1) to acquire property by eminent domain unless the owner requests that the owner's property be ac",
+          "sha256": "c35630c695a7f3000b6eb330de84475441ef3a32041a4d81c19f5314d7fa01a9"
+        },
+        "chainBlocks": 2,
+        "chainSha256": "dc536510ae63a5f55826a01dfe6a0af7bc4f593b1b99c30e2f8fd3fbdd46ee8e",
+        "competingProceedings": [
+          {
+            "page": 11170,
+            "text": "Green moved to amend H. F. No. 3438, the first engrossment, as follows: Page 27, after line 6, insert: \"Sec. 3. Minnesota Statutes 2020, section 97A.056, subdivision 1, is amended to read: Subdivision 1. Outdoor heritage fund. (a) An outdoor heritage fund, under article XI, section 15, of the Minnes"
+          }
+        ],
+        "interveningQuestions": []
+      },
+      "matchesExact": [
+        {
+          "rollId": "0:2883",
+          "firstPrintedPage": 11170,
+          "lastPrintedPage": 11170,
+          "question": "The question was taken on the Green amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 62,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF3438",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11170,
+            "text": "Green moved to amend H. F. No. 3438, the first engrossment, as follows: Page 27, after line 6, insert: \"Sec. 3. Minnesota Statutes 2020, section 97A.056, subdivision 1, is amended to read: Subdivision 1. Outdoor heritage fund. (a) An outdoor heritage fund, under article XI, section 15, of the Minnesota Constitution, is established as an account in the state treasury. All money earned by the outdoor heritage fund must be credited to the fund. At least 99 percent of the money appropriated from the fund must be expended to restore, protect, and enhance wetlands, prairies, forests, and habitat for fish, game, and wildlife. (b) Money appropriated from the outdoor heritage fund shall not be spent: (1) to acquire property by eminent domain unless the owner requests that the owner's property be acquired by eminent domain; or (2) on a project that uses eminent domain to acquire property. This paragraph does not apply when the owner of a property requests that the owner's property be acquired by",
+            "textSha256": "c35630c695a7f3000b6eb330de84475441ef3a32041a4d81c19f5314d7fa01a9"
+          },
+          "contextTail": [
+            {
+              "page": 11170,
+              "text": "Green moved to amend H. F. No. 3438, the first engrossment, as follows: Page 27, after line 6, insert: \"Sec. 3. Minnesota Statutes 2020, section 97A.056, subdivision 1, is amended to read: Subdivision 1. Outdoor heritage fund. (a) An outdoor heritage fund, under article XI, section 15, of the Minnesota Constitution, is established as an account in the state treasury. All money earned by the outdoor heritage fund must be credited to the fund. At least 99 percent of the money appropriated from the fund must be expended to restore, protect, and enhance wetlands, prairies, forests, and habitat for fish, game, and wildlife. (b) Money appropriated from the outdoor heritage fund shall not be spent: (1) to acquire property by eminent domain unless the owner requests that the owner's property be acquired by eminent domain; or (2) on a project that uses eminent domain to acquire property. This paragraph does not apply when the owner of a property requests that the owner's property be acquired by eminent domain.\" Amend the title accordingly"
+            },
+            {
+              "page": 11170,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "cab04d5f29c3c696fb6f5ccfc77dcebfa3a65e5057ea298c801ad78e72b3d81c",
+          "canonicalRosterSha256": "fface376ff1b97e1d0ffb2acbad42747d82ed3a6da9d2b9c7f546c9a6b03b0c3",
+          "journalContextSha256": "b42ce19834e77cd234090ee6fd9e20a09ece48f858fed9cd7725eeb3cd8b5e83",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "green",
+            "actor": "green",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_REQUIRED"
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11473:6",
+      "priorRunId": 48706403043,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+        "sha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+        "bytes": 146876
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "format": "pdf",
+        "date": "2022-04-26",
+        "day": 96,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.htm"
+      },
+      "expectedPage": "11473",
+      "expectedChoice": "yea",
+      "expectedTally": [
+        64,
+        70
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "panel": {
+        "ordinal": 6,
+        "description": "H.F. NO. 4293 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H4293A33 Petersburg",
+        "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+        "namedListSha256": "2a1084ed95f805b9f1204ffc5e87372311a07e6836d71bdd1d33aa1f991bb9b6"
+      },
+      "originalQuestionBlock": {
+        "page": 11473,
+        "text": "The question was taken on the Petersburg amendment and the roll was called. There were 64 yeas and 70 nays as follows: Those who voted in the affirmative were:",
+        "sha256": "7636be53e51ec842eee80cfb7a9cecb9a5595200be2dd3986536e2bcefb96854"
+      },
+      "targetedSplit": [
+        "The question was taken on the Petersburg amendment and the roll was called. There were 64 yeas and 70 nays as follows:",
+        "Those who voted in the affirmative were:"
+      ],
+      "context": {
+        "anchor": {
+          "page": 11472,
+          "text": "Petersburg moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+          "sha256": "68f124baddcffd1368171dfde04029c917df30328f18295fbecc7ab83c9071fa"
+        },
+        "chainBlocks": 9,
+        "chainSha256": "4a30174f89a66aff9815101591c130c3542c65c8099862ef6646e1f212ea22c1",
+        "competingProceedings": [
+          {
+            "page": 11472,
+            "text": "Petersburg moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+          }
+        ],
+        "interveningQuestions": []
+      },
+      "matchesExact": [
+        {
+          "rollId": "0:5083",
+          "firstPrintedPage": 11473,
+          "lastPrintedPage": 11473,
+          "question": "The question was taken on the Petersburg amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11472,
+            "text": "Petersburg moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "68f124baddcffd1368171dfde04029c917df30328f18295fbecc7ab83c9071fa"
+          },
+          "contextTail": [
+            {
+              "page": 11472,
+              "text": "Petersburg moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 11472,
+              "text": "Page 215, after line 5, insert:"
+            },
+            {
+              "page": 11472,
+              "text": "\"Sec. 52. Minnesota Statutes 2020, section 473.4051, is amended by adding a subdivision to read:"
+            },
+            {
+              "page": 11472,
+              "text": "Subd. 4. Bottineau light rail transit prohibition. (a) Any state agency and any political subdivision, including but not limited to the council, a county, and a regional railroad authority, is prohibited from expending funds, regardless of the source, for the Bottineau light rail transit project, also known as the METRO blue line extension."
+            },
+            {
+              "page": 11472,
+              "text": "(b) The prohibition in this subdivision includes but is not limited to study, planning, environmental analysis, engineering, design, land acquisition, and construction."
+            },
+            {
+              "page": 11472,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+            },
+            {
+              "page": 11472,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 11472,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 11473,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "798cb91f2f0e56cab611bf99799ec1e723b8375efed5dfec525489c075ddab50",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "petersburg",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_REQUIRED"
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11479:10",
+      "priorRunId": 48706403043,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+        "sha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+        "bytes": 146876
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "format": "pdf",
+        "date": "2022-04-26",
+        "day": 96,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.htm"
+      },
+      "expectedPage": "11479",
+      "expectedChoice": "yea",
+      "expectedTally": [
+        63,
+        70
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "panel": {
+        "ordinal": 10,
+        "description": "H.F. NO. 4293 CALENDAR FOR THE DAY Olson, B., motion Re-Referral",
+        "amendment": "",
+        "canonicalRosterSha256": "11ec3ad3079c2170ec5f5593eec18a86ebe587e1818dd8ae78e8f65a2020694d",
+        "namedListSha256": "79e8084775935a7ca83b9bd970510d62f7cd05b9c976eee16b3c10f3db007d30"
+      },
+      "originalQuestionBlock": {
+        "page": 11479,
+        "text": "The question was taken on the Olson, B., motion and the roll was called. There were 63 yeas and 70 nays as follows:",
+        "sha256": "8e15d0062b0863491125e635c8d9cac08f20decf7ef43c5be03e88bd2c50bbd6"
+      },
+      "targetedSplit": [
+        "The question was taken on the Olson, B., motion and the roll was called. There were 63 yeas and 70 nays as follows:"
+      ],
+      "context": {
+        "anchor": {
+          "page": 11479,
+          "text": "Olson, B., moved that H. F. No. 4293, as amended, be re-referred to the Committee on Agriculture Finance and Policy.",
+          "sha256": "2d62d537c0ab45c2482bb26f4c50341bf5eed1fa98f859a082a0fb34de58e898"
+        },
+        "chainBlocks": 2,
+        "chainSha256": "286b9de9f5b8bf8f8ffad376198c4993e23f33f2274ad41f85a16ac9e5da90d9",
+        "competingProceedings": [
+          {
+            "page": 11479,
+            "text": "Olson, B., moved that H. F. No. 4293, as amended, be re-referred to the Committee on Agriculture Finance and Policy."
+          }
+        ],
+        "interveningQuestions": []
+      },
+      "matchesExact": [],
+      "localOriginalBlocks": [
+        {
+          "page": 11479,
+          "text": "The question was taken on the Olson, B., motion and the roll was called. There were 63 yeas and 70 nays as follows:"
+        },
+        {
+          "page": 11479,
+          "text": "Those who voted in the affirmative were:"
+        },
+        {
+          "page": 11479,
+          "text": "Akland"
+        },
+        {
+          "page": 11479,
+          "text": "Daudt"
+        },
+        {
+          "page": 11479,
+          "text": "Gruenhagen"
+        },
+        {
+          "page": 11479,
+          "text": "Kresha"
+        },
+        {
+          "page": 11479,
+          "text": "Neu Brindley"
+        },
+        {
+          "page": 11479,
+          "text": "Rasmusson"
+        },
+        {
+          "page": 11479,
+          "text": "Albright"
+        },
+        {
+          "page": 11479,
+          "text": "Davids"
+        },
+        {
+          "page": 11479,
+          "text": "Haley"
+        },
+        {
+          "page": 11479,
+          "text": "Lucero"
+        },
+        {
+          "page": 11479,
+          "text": "Novotny"
+        },
+        {
+          "page": 11479,
+          "text": "Robbins"
+        },
+        {
+          "page": 11479,
+          "text": "Anderson"
+        },
+        {
+          "page": 11479,
+          "text": "Demuth"
+        },
+        {
+          "page": 11479,
+          "text": "Hamilton"
+        },
+        {
+          "page": 11479,
+          "text": "Lueck"
+        },
+        {
+          "page": 11479,
+          "text": "O'Driscoll"
+        },
+        {
+          "page": 11479,
+          "text": "Schomacker"
+        },
+        {
+          "page": 11479,
+          "text": "Backer"
+        },
+        {
+          "page": 11479,
+          "text": "Dettmer"
+        },
+        {
+          "page": 11479,
+          "text": "Heinrich"
+        },
+        {
+          "page": 11479,
+          "text": "McDonald"
+        },
+        {
+          "page": 11479,
+          "text": "Olson, B."
+        },
+        {
+          "page": 11479,
+          "text": "Scott"
+        },
+        {
+          "page": 11479,
+          "text": "Bahr"
+        },
+        {
+          "page": 11479,
+          "text": "Drazkowski"
+        },
+        {
+          "page": 11479,
+          "text": "Heintzeman"
+        },
+        {
+          "page": 11479,
+          "text": "Mekeland"
+        },
+        {
+          "page": 11479,
+          "text": "O'Neill"
+        },
+        {
+          "page": 11479,
+          "text": "Theis"
+        },
+        {
+          "page": 11479,
+          "text": "Baker"
+        },
+        {
+          "page": 11479,
+          "text": "Erickson"
+        },
+        {
+          "page": 11479,
+          "text": "Hertaus"
+        },
+        {
+          "page": 11479,
+          "text": "Miller"
+        },
+        {
+          "page": 11479,
+          "text": "Petersburg"
+        },
+        {
+          "page": 11479,
+          "text": "Torkelson"
+        },
+        {
+          "page": 11479,
+          "text": "Bennett"
+        },
+        {
+          "page": 11479,
+          "text": "Franke"
+        },
+        {
+          "page": 11479,
+          "text": "Igo"
+        },
+        {
+          "page": 11479,
+          "text": "Mortensen"
+        },
+        {
+          "page": 11479,
+          "text": "Pfarr"
+        },
+        {
+          "page": 11479,
+          "text": "Urdahl"
+        },
+        {
+          "page": 11479,
+          "text": "Bliss"
+        },
+        {
+          "page": 11479,
+          "text": "Franson"
+        },
+        {
+          "page": 11479,
+          "text": "Johnson"
+        },
+        {
+          "page": 11479,
+          "text": "Mueller"
+        },
+        {
+          "page": 11479,
+          "text": "Pierson"
+        },
+        {
+          "page": 11479,
+          "text": "West"
+        },
+        {
+          "page": 11479,
+          "text": "Boe"
+        },
+        {
+          "page": 11479,
+          "text": "Garofalo"
+        },
+        {
+          "page": 11479,
+          "text": "Jurgens"
+        },
+        {
+          "page": 11479,
+          "text": "Munson"
+        },
+        {
+          "page": 11479,
+          "text": "Poston"
+        },
+        {
+          "page": 11479,
+          "text": "Burkel"
+        },
+        {
+          "page": 11479,
+          "text": "Green"
+        },
+        {
+          "page": 11479,
+          "text": "Kiel"
+        },
+        {
+          "page": 11479,
+          "text": "Nash"
+        },
+        {
+          "page": 11479,
+          "text": "Quam"
+        },
+        {
+          "page": 11479,
+          "text": "Daniels"
+        },
+        {
+          "page": 11479,
+          "text": "Grossell"
+        },
+        {
+          "page": 11479,
+          "text": "Koznick"
+        },
+        {
+          "page": 11479,
+          "text": "Nelson, N."
+        },
+        {
+          "page": 11479,
+          "text": "Raleigh"
+        },
+        {
+          "page": 11480,
+          "text": "Those who voted in the negative were: Acomb Edelson Hausman Liebling Nelson, M. Sundin Agbaje Elkins Her Lillie Noor Thompson Bahner Feist Hollins Lippert Olson, L. Vang Becker-Finn Fischer Hornstein Lislegard Pelowski Wazlawik Berg Frazier Howard Long Pinto W"
+        },
+        {
+          "page": 11480,
+          "text": "The motion did not prevail."
+        }
+      ],
+      "status": "HOLD_REVIEW_REQUIRED"
+    },
+    {
+      "key": "15496:257:SF2677:2022-04-29:12455:7",
+      "priorRunId": 48706403043,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+        "sha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+        "bytes": 123069
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0429099.pdf",
+        "sha256": "bed5d3eb151f419f9b92da7e27dc794b927fc302f9a9845f165ca81d99681643",
+        "bytes": 1574254,
+        "format": "pdf",
+        "date": "2022-04-29",
+        "day": 99,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0429099.htm"
+      },
+      "expectedPage": "12455",
+      "expectedChoice": "yea",
+      "expectedTally": [
+        124,
+        5
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false,
+      "panel": {
+        "ordinal": 7,
+        "description": "S.F. NO. 2677 MESSAGES FROM THE SENATE Repassage, as amended by Conference",
+        "amendment": "",
+        "canonicalRosterSha256": "ce6cef67079f9c1b5b2dc447c36bca951bea0bc2fafe97a2cda92494de8ca08b",
+        "namedListSha256": "083f842f9701ca156d7890785d1cdda4aace7bc26370098b808f664ed9d75a92"
+      },
+      "originalQuestionBlock": {
+        "page": 12455,
+        "text": "The bill was read for the third time, as amended by Conference, and placed upon its repassage. The question was taken on the repassage of the bill and the roll was called. There were 124 yeas and 5 nays as follows: Those who voted in the affirmative were:",
+        "sha256": "1e504e62f6dda9e1059efd5003aa28dcff86ff21ae21c7e5ef330779463dad6e"
+      },
+      "targetedSplit": [
+        "The bill was read for the third time, as amended by Conference, and placed upon its repassage.",
+        "The question was taken on the repassage of the bill and the roll was called. There were 124 yeas and 5 nays as follows:",
+        "Those who voted in the affirmative were:"
+      ],
+      "context": {
+        "anchor": {
+          "page": 12454,
+          "text": "Pelowski moved that the report of the Conference Committee on S. F. No. 2677 be adopted and that the bill be repassed as amended by the Conference Committee. The motion prevailed.",
+          "sha256": "521b44c0e43286d71f7fc580842c585ff1613c48ba6ef926e67f7d43a2d1f085"
+        },
+        "chainBlocks": 4,
+        "chainSha256": "9e3dbcce09c630a4374012f9fa5dca6d8ff78d76083db994c025c7cec33e6979",
+        "competingProceedings": [],
+        "interveningQuestions": []
+      },
+      "matchesExact": [
+        {
+          "rollId": "0:774",
+          "firstPrintedPage": 12455,
+          "lastPrintedPage": 12455,
+          "question": "The question was taken on the repassage of the bill and the roll was called.",
+          "outcome": "The bill was repassed, as amended by Conference, and its title agreed to.",
+          "yeas": 124,
+          "nays": 5,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF2677",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12454,
+            "text": "S. F. No. 2677, A bill for an act relating to unemployment insurance; repaying unemployment insurance trust fund loans; replenishing the unemployment insurance trust fund; freezing the base tax rate for employers; eliminating the additional assessment for calendar years 2022 and 2023; establishing a zero percent special assessment rate for calendar year 2022; eliminating a revenue replacement transfer; appropriating money; repealing Laws 2021, First Special Session chapter 12, article 5, section 3.",
+            "textSha256": "4b90e261492f9db36555a4f81d1059792fae3a24641096e2a547fbcc228964fd"
+          },
+          "contextTail": [
+            {
+              "page": 12454,
+              "text": "Laws 2020, chapter 71, article 1, section 7, as amended by Laws 2020, chapter 81, sections 1 and 2, is revived and reenacted as of December 30, 2020."
+            },
+            {
+              "page": 12454,
+              "text": "EFFECTIVE DATE. This section is effective retroactively from December 30, 2020, and applies to duties required under this article.\""
+            },
+            {
+              "page": 12454,
+              "text": "Delete the title and insert:"
+            },
+            {
+              "page": 12454,
+              "text": "\"A bill for an act relating to state government; repaying federal unemployment insurance trust fund loans; replenishing the unemployment insurance trust fund; freezing the base tax rate for employers; eliminating the additional assessment for calendar years 2022 and 2023; establishing a zero percent special assessment rate for calendar year 2022; authorizing frontline worker payments; managing use of COVID-19 funds; appropriating money; repealing Laws 2021, First Special Session chapter 12, article 5, section 3.\""
+            },
+            {
+              "page": 12454,
+              "text": "We request the adoption of this report and repassage of the bill."
+            },
+            {
+              "page": 12454,
+              "text": "Senate Conferees: ERIC PRATT, JASON RARICK, MARY KIFFMEYER, SUSAN KENT and ARIC PUTNAM."
+            },
+            {
+              "page": 12454,
+              "text": "House Conferees: GENE PELOWSKI, JR.; MOHAMUD NOOR and DAVE BAKER."
+            },
+            {
+              "page": 12454,
+              "text": "Pelowski moved that the report of the Conference Committee on S. F. No. 2677 be adopted and that the bill be repassed as amended by the Conference Committee. The motion prevailed."
+            },
+            {
+              "page": 12454,
+              "text": "Hertaus was excused for the remainder of today's session."
+            },
+            {
+              "page": 12454,
+              "text": "Lucero was excused between the hours of 3:50 p.m. and 4:05 p.m."
+            },
+            {
+              "page": 12454,
+              "text": "S. F. No. 2677, A bill for an act relating to unemployment insurance; repaying unemployment insurance trust fund loans; replenishing the unemployment insurance trust fund; freezing the base tax rate for employers; eliminating the additional assessment for calendar years 2022 and 2023; establishing a zero percent special assessment rate for calendar year 2022; eliminating a revenue replacement transfer; appropriating money; repealing Laws 2021, First Special Session chapter 12, article 5, section 3."
+            },
+            {
+              "page": 12455,
+              "text": "The bill was read for the third time, as amended by Conference, and placed upon its repassage."
+            }
+          ],
+          "namedListSha256": "96060fabc52d7b9520226cb83b2a23002412b747d07c4ede9c850b2b44aa4771",
+          "canonicalRosterSha256": "ce6cef67079f9c1b5b2dc447c36bca951bea0bc2fafe97a2cda92494de8ca08b",
+          "journalContextSha256": "f85b0a69d3c89fa5e985a01c0676509a2767fafd6ac45fc925415d4410becb01",
+          "semantic": {
+            "expected": "repassage",
+            "actual": "repassage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        }
+      ],
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_REQUIRED"
+    }
+  ],
+  "layoutSummary": [
+    {
+      "targets": 5,
+      "reviewable": 4,
+      "held": 1,
+      "distinctRequests": 8,
+      "bytes": 7269811,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    }
+  ],
+  "sizeHeaders": [
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+      "status": 200,
+      "responseUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+      "contentLength": 6120389,
+      "contentType": "text/html",
+      "contentEncoding": null,
+      "acceptRanges": null,
+      "location": null,
+      "qualification": "Header metadata only; not a source body fingerprint or proof of decoded body size.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.pdf",
+      "status": 200,
+      "responseUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.pdf",
+      "contentLength": 3879099,
+      "contentType": "application/pdf",
+      "contentEncoding": null,
+      "acceptRanges": "bytes",
+      "location": null,
+      "qualification": "Header metadata only; not a source body fingerprint or proof of decoded body size.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+      "status": 200,
+      "responseUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+      "contentLength": 9361693,
+      "contentType": "text/html",
+      "contentEncoding": null,
+      "acceptRanges": null,
+      "location": null,
+      "qualification": "Header metadata only; not a source body fingerprint or proof of decoded body size.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.pdf",
+      "status": 200,
+      "responseUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.pdf",
+      "contentLength": 6677526,
+      "contentType": "application/pdf",
+      "contentEncoding": null,
+      "acceptRanges": "bytes",
+      "location": null,
+      "qualification": "Header metadata only; not a source body fingerprint or proof of decoded body size.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2019-20/J0425041.htm",
+      "status": 200,
+      "responseUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0425041.htm",
+      "contentLength": 4492293,
+      "contentType": "text/html",
+      "contentEncoding": null,
+      "acceptRanges": null,
+      "location": null,
+      "qualification": "Header metadata only; not a source body fingerprint or proof of decoded body size.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2019-20/J0425041.pdf",
+      "status": 200,
+      "responseUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0425041.pdf",
+      "contentLength": 2700293,
+      "contentType": "application/pdf",
+      "contentEncoding": null,
+      "acceptRanges": "bytes",
+      "location": null,
+      "qualification": "Header metadata only; not a source body fingerprint or proof of decoded body size.",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    }
+  ],
+  "statusPins": [
+    {
+      "bill": "SF970",
+      "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/970/?body=Senate&list=open",
+      "sha256": "98579a76b2c7c05a0435856684e167f6fd64a119c642bf6c6d32178d47471abc",
+      "bytes": 105386,
+      "matchingStatusWindows": [
+        "mended pg. 6049a 04/21/2021 Point of order raised multiple points of order pg. 6308 04/21/2021 Third reading as amended pg. 6325 04/21/2021 Bill was passed as amended pg. 6326 vote: 70-63 04/26/2021 Senate refuses to concur, conference committee of 5 requested pg. 6834 04/26/2021 Senate conferees Limmer; Mathews; Johnson; Ingebrigtsen; Latz pg. 6835 04/26/2021 House accedes, co",
+        "il 21, 2021 pg. 5486 04/21/2021 Amended pg. 6049a Point of order raised multiple points of order pg. 6308 Third reading as amended pg. 6325 Bill was passed as amended pg. 6326 vote: 70-63 04/22/2021 Returned from House with amendment pg. 3038 Senate not concur, conference committee of 5 requested pg. 3039 04/26/2021 Senate conferees Limmer; Mathews; Johnson; Ingebrigtsen; Latz "
+      ],
+      "status": "PINNED_CORROBORATION_ONLY",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "bill": "SF972",
+      "url": "https://www.revisor.mn.gov/bills/92/2021/0/SF/972/?body=House",
+      "sha256": "1911768a6f7387bf5289bb0e22cb70e52a5ac557c382ec7c8de730cf8b9d97f2",
+      "bytes": 108161,
+      "matchingStatusWindows": [
+        "mended pg. 5807a 04/21/2021 Point of order raised multiple points of order pg. 6044 04/21/2021 Third reading as amended pg. 6048 04/21/2021 Bill was passed as amended pg. 6048 vote: 70-64 04/22/2021 Senate refuses to concur, conference committee of 5 requested pg. 6331 04/22/2021 Senate conferees Dahms; Senjem; Utke; Mathews; Frentz pg. 6332 04/22/2021 House accedes, conference"
+      ],
+      "status": "PINNED_CORROBORATION_ONLY",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "bill": "HF1952",
+      "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/1952/?body=house",
+      "sha256": "ac1a96c2128d1db85828869b0b6f55ad970874f67958cf1ad236d6cbe9a88223",
+      "bytes": 117190,
+      "matchingStatusWindows": [
+        "mended pg. 5349a 04/16/2021 Point of order raised multiple points of order pg. 5366 04/16/2021 Third reading as amended pg. 5398 04/16/2021 Bill was passed as amended pg. 5398 vote: 68-62 04/27/2021 Returned from Senate with amendment pg. 6845 04/27/2021 House refuses to concur, conference committee of 5 requested pg. 6846 04/27/2021 House conferees Nelson, M.; Xiong, T.; Masin",
+        "il 16, 2021 pg. 4429 04/16/2021 Amended pg. 5349a Point of order raised multiple points of order pg. 5366 Third reading as amended pg. 5398 Bill was passed as amended pg. 5398 vote: 68-62 04/19/2021 Received from House pg. 2921 Intro Introduction and first reading pg. 2922 Referred to Rules and Administration for comparison with SF1831 04/20/2021 Comm report: Rule 45-amend, sub"
+      ],
+      "status": "PINNED_CORROBORATION_ONLY",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "bill": "HF2125",
+      "url": "https://www.revisor.mn.gov/bills/91/2019/0/HF/2125/?body=house",
+      "sha256": "ca9d50f4cbf19c5485babb252a1c39d865f744c3fff20f4d97d92a56d220ae2c",
+      "bytes": 102466,
+      "matchingStatusWindows": [
+        "Calendar for the Day Thursday, April 25, 2019 pg. 4005 04/25/2019 Amended pg. 4439a 04/25/2019 Third reading as amended pg. 4610 04/25/2019 Bill was passed as amended pg. 4610 vote: 74-55 04/30/2019 Returned from Senate with amendment pg. 5493 04/30/2019 House refuses to concur, conference committee of 5 requested pg. 5495 04/30/2019 House conferees Marquart, Loeffler, Lislegar",
+        " rule 1.21, placed on Calendar for the Day Thursday, April 25, 2019 pg. 4005 04/25/2019 Amended pg. 4439a Third reading as amended pg. 4610 Bill was passed as amended pg. 4610 vote: 74-55 Received from House pg. 3604 Intro Introduction and first reading pg. 3604 Referred to Rules and Administration for comparison with SF5, now on General Orders 04/29/2019 Comm report: Rule 45-a"
+      ],
+      "status": "PINNED_CORROBORATION_ONLY",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    }
+  ],
+  "metadataSummary": [
+    {
+      "headRequests": 6,
+      "statusRequests": 4,
+      "rawBodiesRetained": 0,
+      "statusBodyBytes": 433203,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    }
+  ]
+}
