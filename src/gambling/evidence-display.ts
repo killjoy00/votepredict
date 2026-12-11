@@ -1,8 +1,16 @@
 /** Presentation-only source hold from #1696 sports review 7464950630.
- * Do not edit canonical votes, forecasts, ratings or admission decisions.
+ * Do not edit canonical votes, forecasts, benchmark weights or admission decisions.
  * Remove only after the source owner resolves both exact named lists. */
+export const GAMBLING_NAMED_CHOICE_HOLDS=[
+ {identifier:'SF3414',session_slug:'2025-2026',occurred_on:'2025-04-23'},
+ {identifier:'SF2219',session_slug:'2023-2024',occurred_on:'2024-05-19'},
+] as const;
+export const GAMBLING_NAMED_CHOICE_HOLDS_JSON=JSON.stringify(GAMBLING_NAMED_CHOICE_HOLDS);
+function matchesHold(pin:typeof GAMBLING_NAMED_CHOICE_HOLDS[number],identifier:string,session:string,date:string){
+ return pin.identifier===identifier&&pin.session_slug===session&&pin.occurred_on===date.slice(0,10);
+}
 export function isHeldSf3414Question(identifier:string,session:string,date:string){
- return identifier==='SF3414'&&session==='2025-2026'&&date.slice(0,10)==='2025-04-23';
+ return matchesHold(GAMBLING_NAMED_CHOICE_HOLDS[0],identifier,session,date);
 }
 export const SF3414_HOLD_NOTICE='The April 23, 2025 SF3414 procedural questions are under exact-source review. Individual choices are withheld; the 15–50 re-referral failure is corroborated. Neither procedural tally establishes a legalization position.';
 export function gamblingQuestionLabel(kind:string,isPassage:boolean){
@@ -22,7 +30,7 @@ export function statementDirection(kind:string,quality:string,stance:string|null
 // dispositions of stored rolls, not new canonical records or admission.
 export const SF2219_HOLD_NOTICE='The May 19, 2024 SF2219 passage and motion-to-table named lists remain under source review. The bill version and aggregate questions were reviewed; individual choices are withheld. A procedural choice is not a position on horse racing.';
 export function isHeldSf2219Question(identifier:string,session:string,date:string){
- return identifier==='SF2219'&&session==='2023-2024'&&date.slice(0,10)==='2024-05-19';
+ return matchesHold(GAMBLING_NAMED_CHOICE_HOLDS[1],identifier,session,date);
 }
 export function isHeldGamblingNamedChoice(identifier:string,session:string,date:string){
  return isHeldSf3414Question(identifier,session,date)||isHeldSf2219Question(identifier,session,date);
@@ -45,4 +53,13 @@ export function reviewedGamblingQuestion(identifier:string,session:string,date:s
  if(identifier==='SF757'&&session==='2025-2026'&&day==='2025-02-13'&&yeas===6&&nays===6&&sourceUrl==='https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250213/finstlocalgov_20250213_Minutes.pdf')
   return {label:'Procedural question',description:'Motion to recommend amended SF757 pass and be re-referred (failed)',held:false,note:'The official committee minutes distinguish this tied recommendation from the separate A13 adoption. Do not infer a named vote on A13 or a legalization position.'};
  return undefined;
+}
+
+/** A held, conflicting or procedural choice cannot be presented as agreement
+ * with a substantive bill benchmark. This is display eligibility only; the
+ * existing benchmark weights and scoring formula are unchanged. */
+export function benchmarkQuestionEligible(identifier:string,session:string,date:string,yeas:number,nays:number,sourceUrl:string|null,isPassage:boolean,choice:string|null){
+ if(!isPassage||(choice!=='yea'&&choice!=='nay')||isHeldGamblingNamedChoice(identifier,session,date))return false;
+ const review=reviewedGamblingQuestion(identifier,session,date,yeas,nays,sourceUrl);
+ return !review||(!review.held&&review.label==='Passage question');
 }

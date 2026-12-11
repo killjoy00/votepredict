@@ -73,3 +73,24 @@ export function assertGamblingFinanceReadOnlyApproval(env:Record<string,string|u
  typeof e.head_commit?.message!=='string'||e.head_commit.message.split(/\r?\n/).filter(l=>l==='VOTEPREDICT_GAMBLING_FINANCE_READONLY_V1').length!==1)
   throw Error('FINANCE_READONLY_APPROVAL');
 }
+
+// #1696: narrower follow-up, not another scan. The base approval marker,
+// exact-main check and serialized protected environment remain mandatory.
+export const FINANCE_LAYOUT_REPLAY_MARKER='VOTEPREDICT_PRESEASON_FINANCE_EXACT_LAYOUT_REPLAY_V1';
+export function assertFinanceLayoutReplayMode(event:unknown,layoutOnly:boolean){
+ const message=(event as {head_commit?:{message?:unknown}}|null)?.head_commit?.message;
+ if(typeof message!=='string'||message.split(/\r?\n/).filter(l=>l===FINANCE_LAYOUT_REPLAY_MARKER).length!==(layoutOnly?1:0))throw Error('FINANCE_LAYOUT_REPLAY_APPROVAL');
+}
+export function exactHistoricalLayoutShards(plan:ReturnType<typeof validateExecutionQueue>){
+ const out=plan.historical.map(shard=>shard.flatMap(g=>{
+  const pages=g.pages.flatMap(p=>{
+   const targets=p.targets.filter(t=>t.requiredReview==='strict_retained_page_text_match_visual_pending');
+   if(!targets.length)return [];
+   return [{...p,targets,reportVersionIds:[...new Set(targets.flatMap(t=>t.locators.map(l=>l.reportVersionId)))],sourceUrls:[...new Set(targets.flatMap(t=>t.locators.map(l=>l.sourceUrl)))]}];
+  });
+  return pages.length?[{sha:g.sha,pages}]:[];
+ }));
+ const groups=out.flat(),pages=groups.flatMap(g=>g.pages),targets=pages.flatMap(p=>p.targets);
+ if(groups.length!==38||pages.length!==46||targets.length!==52||targets.reduce((n,t)=>n+t.locators.length,0)!==56||targets.some(t=>t.requiredReview!=='strict_retained_page_text_match_visual_pending'))throw Error('FINANCE_LAYOUT_REPLAY_SCOPE');
+ return out;
+}
