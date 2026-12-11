@@ -1,4 +1,6 @@
 import type { Pool } from 'pg';
+import { createHash } from 'node:crypto';
+import { canonicalJson } from '@/evidence/canonical-json';
 import { simulateChamber, type PassageRule } from '@/forecasting/chamber';
 import {
   QUICK_EVIDENCE_BASE_MODEL_VERSION,
@@ -6,7 +8,7 @@ import {
   QUICK_EVIDENCE_PROSPECTIVE_SESSION,
 } from '@/forecasting/quick-evidence-shadow';
 import { PROSPECTIVE_EVIDENCE_OWNER_USER_ID } from './prospective-evidence-plan';
-import { QUICK_EVIDENCE_PROVENANCE_MEDIA_TYPE } from '@/forecasting/quick-evidence-provenance';
+import { QUICK_EVIDENCE_PROVENANCE_MEDIA_TYPE, verifyQuickEvidenceReceipt } from '@/forecasting/quick-evidence-provenance';
 import { binaryAccuracy, brierScore, expectedCalibrationError, logLoss } from '@/evaluation/metrics';
 
 export const QUICK_EVIDENCE_PROSPECTIVE_SCORECARD_SCHEMA =
@@ -59,6 +61,8 @@ export type QuickEvidenceScoreExclusionReason =
   | 'late_provenance_receipt'
   | 'missing_input_manifest'
   | 'late_input_manifest'
+  | 'invalid_input_manifest'
+  | 'invalid_provenance_receipt'
   | 'unsupported_passage_rule';
 
 export interface QuickEvidenceProspectiveCaseMember {
@@ -560,6 +564,38 @@ export async function getQuickEvidenceProspectiveScorecard(
     }
     if (!invalidReason && !row.manifest_accepted_on) invalidReason = 'missing_input_manifest';
     if (!invalidReason && row.manifest_accepted_on && row.manifest_accepted_on >= row.occurred_on) invalidReason = 'late_input_manifest';
+    if (!invalidReason) {
+      // The denominator comes from the sealed model inputs, never from the
+      // prediction rows being scored. Read only one bounded manifest/receipt.
+      let expectedIds:string[]|undefined;
+      try {
+        const manifest=(await db.query<{manifest_json:string;manifest_sha256:string;accepted_at:Date}>(`SELECT manifest_json,manifest_sha256,accepted_at
+          FROM forecast_input_manifests WHERE revision_id=$1 AND octet_length(manifest_json) BETWEEN 1 AND 16777216`,[row.revision_id])).rows[0];
+        if(!manifest||createHash('sha256').update(manifest.manifest_json).digest('hex')!==manifest.manifest_sha256||
+          manifest.accepted_at.toISOString().slice(0,10)>=row.occurred_on)throw Error('Manifest absent, late or corrupt');
+        const payload=JSON.parse(manifest.manifest_json) as {schemaVersion?:string;asOf?:string;modelConfig?:{modelVersion?:string};modelInputs?:{membershipId:string}[]};
+        if(payload.schemaVersion!=='forecast-input-manifest-v1'||Date.parse(payload.asOf??'')!==Date.parse(row.generated_at)||
+          payload.modelConfig?.modelVersion!==row.model_version||!Array.isArray(payload.modelInputs)||!payload.modelInputs.length||
+          payload.modelInputs.length>(row.chamber_slug==='house'?134:67))throw Error('Manifest scope mismatch');
+        expectedIds=payload.modelInputs.map(m=>m.membershipId);
+        const expected=new Set(expectedIds);
+        if(expected.size!==expectedIds.length||expected.size!==memberRows.length||memberRows.some(m=>!expected.delete(m.membership_id))||expected.size)
+          throw Error('Manifest membership denominator mismatch');
+      } catch { invalidReason='invalid_input_manifest'; }
+      if(!invalidReason&&expectedIds){
+        try {
+          const verified=await verifyQuickEvidenceReceipt(db,row.revision_id,expectedIds);
+          if(verified.sha256!==provenanceSha256||verified.acceptedAt.toISOString().slice(0,10)>=row.occurred_on)
+            throw Error('Receipt pointer or acceptance changed');
+          // Compare the actual scored shadow with the verified immutable body.
+          const verifiedById=new Map(verified.payload.members.map(m=>[m.membershipId,m.shadow]));
+          for(const member of memberRows){
+            const {provenanceSha256:_,...shadow}=member.shadow!;
+            if(canonicalJson(shadow)!==canonicalJson(verifiedById.get(member.membership_id)))throw Error('Selected shadow differs from verified receipt');
+          }
+        } catch { invalidReason='invalid_provenance_receipt'; }
+      }
+    }
     if (invalidReason) {
       exclusions.push({
         forecastId: row.forecast_id,

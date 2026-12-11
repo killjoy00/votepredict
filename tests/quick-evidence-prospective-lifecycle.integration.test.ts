@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { Pool as PgPool } from 'pg';
 import { pool as appPool } from '../src/lib/db/index.js';
@@ -138,7 +139,9 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
       );
       CREATE TABLE forecast_input_manifests (
         revision_id uuid PRIMARY KEY,
-        accepted_at timestamptz NOT NULL
+        accepted_at timestamptz NOT NULL,
+        manifest_json text NOT NULL,
+        manifest_sha256 text NOT NULL
       );
       CREATE TABLE evidence_content_blobs (
         sha256 text PRIMARY KEY,body bytea NOT NULL,media_type text NOT NULL,
@@ -240,7 +243,9 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
         ($1,$2,1,'quick','member-eb-v1.2-decay180','2027-02-01T12:00:00Z',
          '{"passageRule":{"kind":"fixed","requiredYes":1}}',0.75,1.0)
     `, [revisionId, forecastId]);
-    await client.query("INSERT INTO forecast_input_manifests(revision_id,accepted_at) VALUES($1,'2027-02-01T12:00:00Z')",[revisionId]);
+    const manifest=JSON.stringify({schemaVersion:'forecast-input-manifest-v1',asOf:'2027-02-01T12:00:00Z',modelConfig:{modelVersion:'member-eb-v1.2-decay180'},modelInputs:[{membershipId:member1},{membershipId:member2}]});
+    const manifestHash=createHash('sha256').update(manifest).digest('hex');
+    await client.query("INSERT INTO forecast_input_manifests(revision_id,accepted_at,manifest_json,manifest_sha256) VALUES($1,'2027-02-01T12:00:00Z',$2,$3)",[revisionId,manifest,manifestHash]);
     await client.query(`
       INSERT INTO forecast_member_predictions(revision_id,membership_id,yes_probability,context) VALUES
         ($1,$2,0.55,'[]'),($1,$3,0.45,'[]')
@@ -418,7 +423,45 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
     await client.query("DELETE FROM forecast_input_manifests WHERE revision_id=$1",[revisionId]);
     const missingManifest=await getQuickEvidenceProspectiveScorecard({query} as any);
     assert.equal(missingManifest.cohort.exclusions[0]?.reason,'missing_input_manifest');
-    await client.query("INSERT INTO forecast_input_manifests(revision_id,accepted_at) VALUES($1,'2027-02-01T12:00:00Z')",[revisionId]);
+    await client.query("INSERT INTO forecast_input_manifests(revision_id,accepted_at,manifest_json,manifest_sha256) VALUES($1,'2027-02-01T12:00:00Z',$2,$3)",[revisionId,manifest,manifestHash]);
+
+
+    // The minimal fixture deliberately permits negative data mutations.
+    const {createQuickEvidenceReceipt}=await import('../src/forecasting/quick-evidence-provenance.js');
+    const wrongRevision=createQuickEvidenceReceipt({...receipt.payload,revisionId:'10000000-0000-0000-0000-000000000099'});
+    await client.query("INSERT INTO evidence_content_blobs(sha256,body,media_type,accepted_at) VALUES($1,$2,'application/vnd.votepredict.quick-evidence-source-receipt+json','2027-02-01T12:01:00Z')",[wrongRevision.sha256,Buffer.from(wrongRevision.body)]);
+    const restore=async()=>{
+      for(const row of captured.rows)await client.query('UPDATE forecast_member_predictions SET context=$3::jsonb WHERE revision_id=$1 AND membership_id=$2',[revisionId,row.membership_id,JSON.stringify(row.context)]);
+    };
+    const checkHeld=async(reason:string)=>{
+      const value=await getQuickEvidenceProspectiveScorecard({query} as any);
+      assert.equal(value.cohort.selectedStrictlyPreVoteCases,0);
+      assert.equal(value.cohort.exclusions[0]?.reason,reason);
+    };
+    const replacePointer=async(pointer:string)=>{
+      for(const row of captured.rows){
+        const contexts=structuredClone(row.context) as Record<string,unknown>[];
+        contexts.find(item=>item.experiment===QUICK_EVIDENCE_PROSPECTIVE_EXPERIMENT)!.provenanceSha256=pointer;
+        await client.query('UPDATE forecast_member_predictions SET context=$3::jsonb WHERE revision_id=$1 AND membership_id=$2',[revisionId,row.membership_id,JSON.stringify(contexts)]);
+      }
+    };
+    await replacePointer(wrongRevision.sha256);
+    await checkHeld('invalid_provenance_receipt');await restore();
+    const duplicateShadow=structuredClone(captured.rows[0].context);
+    duplicateShadow.push(structuredClone(member1Shadow));
+    await client.query('UPDATE forecast_member_predictions SET context=$3::jsonb WHERE revision_id=$1 AND membership_id=$2',[revisionId,member1,JSON.stringify(duplicateShadow)]);
+    await checkHeld('invalid_provenance_receipt');await restore();
+    const altered=structuredClone(captured.rows[0].context) as Record<string,unknown>[];
+    altered.find(item=>item.experiment===QUICK_EVIDENCE_PROSPECTIVE_EXPERIMENT)!.candidateProbability=0.99;
+    await client.query('UPDATE forecast_member_predictions SET context=$3::jsonb WHERE revision_id=$1 AND membership_id=$2',[revisionId,member1,JSON.stringify(altered)]);
+    await checkHeld('invalid_provenance_receipt');await restore();
+    const malformed=Buffer.from('not a receipt'),malformedSha=createHash('sha256').update(malformed).digest('hex');
+    await client.query("INSERT INTO evidence_content_blobs(sha256,body,media_type,accepted_at) VALUES($1,$2,'application/vnd.votepredict.quick-evidence-source-receipt+json','2027-02-01T12:01:00Z')",[malformedSha,malformed]);
+    await replacePointer(malformedSha);
+    await checkHeld('invalid_provenance_receipt');await restore();
+    await client.query('DELETE FROM forecast_member_predictions WHERE revision_id=$1 AND membership_id=$2',[revisionId,member2]);
+    await checkHeld('invalid_input_manifest');
+    await client.query('INSERT INTO forecast_member_predictions(revision_id,membership_id,yes_probability,context) VALUES($1,$2,0.45,$3::jsonb)',[revisionId,member2,JSON.stringify(captured.rows[1].context)]);
 
     const rehearsal = await getQuickEvidenceProspectiveScorecard(
       { query } as any,

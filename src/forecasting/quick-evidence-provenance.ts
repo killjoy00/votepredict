@@ -72,8 +72,8 @@ export async function verifyQuickEvidenceReceipt(db:Pick<PoolClient,'query'>,rev
       FROM forecast_member_predictions fmp
       JOIN forecast_revisions r ON r.id=fmp.revision_id
       JOIN forecasts f ON f.id=r.forecast_id
-     WHERE fmp.revision_id=$1 ORDER BY fmp.membership_id`,[revisionId])).rows;
-  if(!rows.length||rows.length!==expectedMembershipIds.length||new Set(expectedMembershipIds).size!==rows.length)throw Error('Provenance denominator mismatch');
+     WHERE fmp.revision_id=$1 ORDER BY fmp.membership_id LIMIT 202`,[revisionId])).rows;
+  if(!rows.length||rows.length>201||rows.length!==expectedMembershipIds.length||new Set(expectedMembershipIds).size!==rows.length)throw Error('Provenance denominator mismatch');
   const ids=new Set(expectedMembershipIds);
   const members=rows.map(row=>{
     if(!ids.delete(row.membership_id))throw Error('Unexpected provenance membership');
@@ -83,7 +83,7 @@ export async function verifyQuickEvidenceReceipt(db:Pick<PoolClient,'query'>,rev
   });
   const sha=members[0].shadow.provenanceSha256!;
   if(members.some(m=>m.shadow.provenanceSha256!==sha))throw Error('Conflicting provenance pointers');
-  const stored=(await db.query<{body:Buffer;media_type:string;accepted_at:Date}>(`SELECT body,media_type,accepted_at FROM evidence_content_blobs WHERE sha256=$1`,[sha])).rows[0];
+  const stored=(await db.query<{body:Buffer;media_type:string;accepted_at:Date}>(`SELECT body,media_type,accepted_at FROM evidence_content_blobs WHERE sha256=$1 AND octet_length(body) BETWEEN 1 AND 16777216`,[sha])).rows[0];
   if(!stored||stored.media_type!==QUICK_EVIDENCE_PROVENANCE_MEDIA_TYPE||hash(stored.body)!==sha)throw Error('Missing or corrupt provenance receipt');
   const payload=JSON.parse(stored.body.toString('utf8')) as ReceiptPayload;
   const revision=rows[0];
