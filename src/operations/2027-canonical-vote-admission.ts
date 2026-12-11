@@ -183,6 +183,39 @@ async function verifyChoices(db:PoolClient,ctx:Context,review:CanonicalPassageRe
 // official House HTML journal convention. Require date AND page AND unique
 // bill/question/tally/named list/result in one contiguous block. Unknown
 // layouts or publisher page offsets remain held for source-specific review.
+/** Exact, prospective-only publisher result predicate. Unknown language holds.
+ * Passage and repassage are distinct; adoption is only a resolution result.
+ * No threshold inference, word-prefix or arbitrary trailing-clause matching. */
+export function classifyExactHousePassageResult(
+  value:string,kind:'passage'|'repassage',measure:'bill'|'resolution',
+):boolean|undefined{
+  const text=normalizedText(value);
+  const subject=measure==='bill'?'The bill':'The resolution';
+  const verb=measure==='resolution'?'adopted':kind==='repassage'?'repassed':'passed';
+  const base=measure==='resolution'?'adopt':kind==='repassage'?'repass':'pass';
+  if(measure==='resolution'&&kind==='repassage')return undefined;
+  const affirmative=new Set([subject+' was '+verb+'.']);
+  const negative=new Set([subject+' was not '+verb+'.',subject+' did not '+base+'.']);
+  // Official bill outcomes may also state agreement to title or identify
+  // the amended bill. Enumerate complete forms instead of accepting prose.
+  if(measure==='bill'){
+    affirmative.add(subject+' was '+verb+' and its title agreed to.');
+    for(const amendment of ['as amended','as amended by the Senate','as amended by Conference']){
+      affirmative.add(subject+' was '+verb+', '+amendment+', and its title agreed to.');
+      affirmative.add(subject+', '+amendment+', was '+verb+'.');
+      affirmative.add(subject+', '+amendment+', was '+verb+' and its title agreed to.');
+      negative.add(subject+', '+amendment+', was not '+verb+'.');
+    }
+  }else{
+    affirmative.add(subject+' was adopted, as amended.');
+    affirmative.add(subject+', as amended, was adopted.');
+    negative.add(subject+', as amended, was not adopted.');
+  }
+  if(affirmative.has(text))return true;
+  if(negative.has(text))return false;
+  return undefined;
+}
+
 function verifyHouseJournalRoll(html:string,review:CanonicalPassageReview,candidate:Candidate):void{
   const dateLabel=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(review.occurredOn+'T00:00:00Z'));
   const u=new URL(review.resultSourceUrl);
@@ -207,18 +240,25 @@ function verifyHouseJournalRoll(html:string,review:CanonicalPassageReview,candid
   if(!currentPage)throw Error('House journal sitting date and page header absent');
   const question=/^(The question was taken on the (?:re)?passage of the bill(?:, as amended)? and the roll was called\.)\s*(?:There were (\d{1,3}) yeas? and (\d{1,3}) nays?(?: as follows:|\.)?)?$/i;
   const tally=/^There were (\d{1,3}) yeas? and (\d{1,3}) nays?(?: as follows:|\.)?$/i;
-  const title=/^([HS])\.\s*F\.\s*No\.\s*(\d{1,5}),\s*A (?:bill for an act|(?:memorial )?resolution)\b/i;
-  const reading=/^The (?:bill|resolution) was (?:read for the third time(?:, as amended(?: by (?:the Senate|Conference))?,)? and )?placed upon its (?:final passage|repassage)\.$/i;
-  const result=/^The (?:bill|resolution)(?:, as amended)? (?:was (not )?(?:(?:re)?passed|adopted)|did (not )?(?:pass|adopt))[^.]*\.$/i;
+  const title=/^([HS])\.\s*F\.\s*No\.\s*(\d{1,5}),\s*A (bill for an act|(?:memorial )?resolution)\b/i;
+  const reading=/^The (bill|resolution) was (?:read for the third time(?:, as amended(?: by (?:the Senate|Conference))?,)? and )?placed upon its (final passage|repassage)\.$/i;
   const reviewedByChoice=(choice:'yea'|'nay')=>review.choices.filter(c=>c.choice===choice).map(c=>c.normalizedName).sort();
   const matches:Array<{question:string;result:string;passed:boolean;page:number}>=[];
   for(let i=1;i<blocks.length;i++){
     const q=question.exec(blocks[i].text);
     if(!q||blocks[i].page!==page)continue;
-    const headingIndex=reading.test(blocks[i-1].text)?i-2:i-1;
+    const read=reading.exec(blocks[i-1].text);
+    const headingIndex=read?i-2:i-1;
     if(headingIndex<0)continue;
     const h=title.exec(blocks[headingIndex].text);
     if(!h||h[1].toUpperCase()+'F'+Number(h[2])!==review.billIdentifier)continue;
+    const kind=/\brepassage\b/i.test(q[1])?'repassage':'passage';
+    const measure=h[3].toLowerCase().includes('resolution')?'resolution':'bill';
+    if(read&&(read[1].toLowerCase()!==measure||
+      (read[2].toLowerCase()==='repassage'?'repassage':'passage')!==kind))continue;
+    const motion=candidate.event.motionText??'';
+    if(/\brepassage\b/i.test(motion)&&kind!=='repassage')continue;
+    if(/\b(?:final passage|passage)\b/i.test(motion)&&!/\brepassage\b/i.test(motion)&&kind!=='passage')continue;
     let cursor=i+1;
     const totals=q[2]!==undefined?[q[2],q[3]]:(()=>{const m=tally.exec(blocks[cursor]?.text??'');if(!m)return null;cursor++;return [m[1],m[2]];})();
     if(!totals)continue;
@@ -233,9 +273,10 @@ function verifyHouseJournalRoll(html:string,review:CanonicalPassageReview,candid
     }
     const no=blocks.slice(cursor,cursor+nays).map(b=>normalizeMemberName(b.text)).sort();cursor+=nays;
     if(canonicalJson(yes)!==canonicalJson(reviewedByChoice('yea'))||canonicalJson(no)!==canonicalJson(reviewedByChoice('nay')))continue;
-    const outcome=blocks[cursor]?.text??'',m=result.exec(outcome);
-    if(!m)continue;
-    matches.push({question:q[1],result:outcome,passed:!(m[1]||m[2]),page:blocks[i].page});
+    const outcome=blocks[cursor]?.text??'';
+    const passed=classifyExactHousePassageResult(outcome,kind,measure);
+    if(passed===undefined)continue;
+    matches.push({question:q[1],result:outcome,passed,page:blocks[i].page});
   }
   if(matches.length!==1||matches[0].passed!==review.passed||
     normalizedText(matches[0].question)!==normalizedText(review.question)||normalizedText(matches[0].result)!==normalizedText(review.resultText))

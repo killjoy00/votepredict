@@ -679,7 +679,7 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const outcomeOn=laterDate>'2027-02-05'?laterDate:'2027-02-05';
     // Exercise the actual reviewed canonical admission path against migrated
     // disposable PostgreSQL. All original bytes and clocks are synthetic.
-    const {admitReviewed2027Passage,CANONICAL_VOTE_REVIEW_TYPE}=await import('../src/operations/2027-canonical-vote-admission.js');
+    const {admitReviewed2027Passage,CANONICAL_VOTE_REVIEW_TYPE,classifyExactHousePassageResult}=await import('../src/operations/2027-canonical-vote-admission.js');
     const {reconcile2027VoteCandidate,VOTE_CANDIDATE_TYPE}=await import('../src/operations/2027-vote-intake.js');
     const {DAILY_COLLECTION_SOURCE_RECEIPT_TYPE}=await import('../src/operations/2027-daily-collection.js');
     const {canonicalJson}=await import('../src/evidence/canonical-json.js');
@@ -728,7 +728,7 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     };
     const candidateSha256=await candidateDoc(detail());
     const question='The question was taken on the passage of the bill and the roll was called.';
-    const resultText='The bill was passed.';
+    const resultText='The bill was passed, as amended, and its title agreed to.';
     const resultSourceUrl='https://www.house.mn.gov/cco/journals/2027-28/J'+outcomeOn.slice(5).replace('-','')+'001.htm';
     const journal=(day=outcomeOn,page=1,q=question,prefix='')=>{
       const label=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z'));
@@ -779,6 +779,47 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     await noAdmission();
     const senateHeld={...passageReview,chamber:'senate',choices:choices.slice(0,67)};
     await assert.rejects(admitReviewed2027Passage(db,reviewApproval(senateHeld),admissionClock),/Senate canonical admission held/);
+    await noAdmission();
+    for(const [sentence,kind,measure,expected] of [
+      ['The bill was passed.','passage','bill',true],
+      ['The bill was passed and its title agreed to.','passage','bill',true],
+      ['The bill was passed, as amended, and its title agreed to.','passage','bill',true],
+      ['The bill was repassed, as amended by the Senate, and its title agreed to.','repassage','bill',true],
+      ['The bill was not passed.','passage','bill',false],
+      ['The bill did not pass.','passage','bill',false],
+      ['The bill was not repassed.','repassage','bill',false],
+      ['The resolution was adopted.','passage','resolution',true],
+      ['The resolution did not adopt.','passage','resolution',false],
+      ['The bill was passed over.','passage','bill',undefined],
+      ['The bill was not passed over.','passage','bill',undefined],
+      ['The bill was passed to another committee.','passage','bill',undefined],
+      ['The bill was passed provisionally.','passage','bill',undefined],
+      ['The bill was passedx.','passage','bill',undefined],
+      ['The bill was passed, pending reconsideration.','passage','bill',undefined],
+      ['The bill was repassed.','passage','bill',undefined],
+      ['The bill was passed.','repassage','bill',undefined],
+      ['The bill was adopted.','passage','bill',undefined],
+      ['The resolution was passed.','passage','resolution',undefined],
+    ] as const)assert.equal(classifyExactHousePassageResult(sentence,kind,measure),expected,sentence);
+    for(const nonDispositive of [
+      'The bill was passed over.',
+      'The bill was not passed over.',
+      'The bill was passed to another committee.',
+      'The bill was passed provisionally.',
+      'The bill was passedx.',
+      'The bill was passed, pending reconsideration.',
+      'The bill was repassed.',
+      'The bill was adopted.',
+    ]){
+      const badResult=await seedJournal(journal().replace(resultText,nonDispositive));
+      await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,
+        resultSourceSha256:badResult,resultText:nonDispositive,passed:!nonDispositive.includes(' not ')}),admissionClock),
+        /dated page, question, named roll and explicit result mismatch/);
+      await noAdmission();
+    }
+    const mismatchedReading=await seedJournal(journal().replace('its final passage.','its repassage.'));
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,resultSourceSha256:mismatchedReading}),admissionClock),
+      /dated page, question, named roll and explicit result mismatch/);
     await noAdmission();
     const admitted=await admitReviewed2027Passage(db,approved,admissionClock);
     assert.equal(admitted.created,true);assert.equal(admitted.memberChoices,134);assert.equal(admitted.forecastsResolved,0);
