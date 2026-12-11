@@ -104,6 +104,11 @@ House-3 run 48336878307 terminal partial failure: 26 originals and 60 existing c
 
 House-4 run 48445958567 independently cleared under #1698 comment 7571445880: 29 originals, 37 existing choices, zero failures; baseline 113/179 originals and 461/533 choices. Next frozen house-5 tranche 29 sources/29 choices, manifest f1aef9720af6e05e3a5eb3df6d487a042cb90376. Require exact-head/main CI, fresh Chicago ledger, lock, receipt and competing-workflow checks before existing marked squash. No recovery retry, admission, workflow change or deployment.
 
+
+## December 10 Chicago — house-6 preparation (unmarked)
+
+House-5 activation de3489e05e2e0c652c8ab4666964690b02eff437, protected run 48600486727. Do not activate house-6 until that run is terminal, operator readback and independent #1698 terminal clearance complete, exact-head and main CI green, fresh Chicago ledger/lock/receipt and competing-workflow checks pass. Next frozen slice government-house-6: 29 source originals, 29 existing choices, baseline blob f1aef9720af6e05e3a5eb3df6d487a042cb90376. Preserve all limits, no retry, admission, new workflow, or deployment. This preparation is unmarked and reserves no additional protected operation.
+
 ## December 9 — exact house-3 recovery review (unmarked, no execution)
 
 Source-owner packet blob 1c10da49249a7bfa7255226fd60382a394de70ef at 912437d57782db0a3830e37be78844ddb2afc502; public diagnostic run 48390349545 job 148612153647. Three exact bodies, 327747 bytes, nine named choices. HF0445 aliases 376:1 to 376:2, 518:2 to 518:3, 519:3 to 519:4; HF3035 aliases 7987:1 to 7987:4, 7988:2 to 7988:5, 7988:3 to 7988:6; HF1077 same-key motion exception 4435:2. Require exact packet digest, source/body/size, complete panel roster and tally, one-to-one exact aliases, prior/current motion digests and vote kind, unchanged canonical keys, all 26 existing receipts preserved and rechecked, explicit retention-only compatibility metadata and negative tests for drift, duplicate alias, wrong member, tally, source, date and motion. Existing house-2 retry cannot be reused unchanged. Independent review of packet and implementation required before separate activation; no generalized fallback, admission, question/outcome certification or cap changes.
