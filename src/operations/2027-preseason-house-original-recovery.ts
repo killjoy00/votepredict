@@ -3,6 +3,7 @@ import type {PoolClient} from 'pg';
 import {normalizeMemberName,parseHouseVoteDetailHtml} from '@/sources/minnesota/house-votes';
 import {PRESEASON_LIMITS,type PreseasonBudget,PRESEASON_EVENT_TYPE,governmentArchiveTerminalEvent,assertArchiveDailySlot} from './2027-preseason-evidence-archive';
 import {storeBlob} from './2027-daily-collection';
+import {assertHouse3RetryPin,HOUSE3_REPLAY_BLOB} from './2027-preseason-house3-exact-retry';
 
 const ROSTER_SHA='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
 const SHA=/^[a-f0-9]{64}$/;
@@ -79,8 +80,8 @@ export function selectGovernmentHouseBatch(eventName:string|undefined,event:Reco
  * This retains original evidence, not journal question/outcome certification. */
 export const HOUSE2_RETRY_PROOF_BLOB='97518ce7717b17d558d8810246f26bc69ab6b24c';
 export const HOUSE2_RETRY_MARKER='VOTEPREDICT_PRESEASON_HOUSE2_EXACT_RETRY_V1';
-type MotionComparison={eventKey:string;fields:string[];priorMotionSha256:string;currentMotionSha256:string;priorMotionLength:number;currentMotionLength:number};
-export type HouseRetryPin={sourceUrl:string;bodySha256:string;bodyBytes:number;legacyParsedEvents:number;comparisons:ReadonlyMap<string,MotionComparison>};
+type MotionComparison={eventKey:string;panelEventKey?:string;fields:string[];priorMotionSha256:string;currentMotionSha256:string;priorMotionLength:number;currentMotionLength:number};
+export type HouseRetryPin={house3?:true;sourceUrl:string;bodySha256:string;bodyBytes:number;legacyParsedEvents:number;comparisons:ReadonlyMap<string,MotionComparison>};
 export function parseHouse2RetryProof(raw:string,targets:HouseRecoveryDocument[]){
  if(createHash('sha1').update('blob '+Buffer.byteLength(raw)+'\0').update(raw).digest('hex')!==HOUSE2_RETRY_PROOF_BLOB)throw Error('HOUSE_RETRY_PROOF_PIN');
  const p=JSON.parse(raw) as {schemaVersion:string;ownerIssue:number;servingEligible:boolean;canonicalWriteAllowed:boolean;modelWeight:number;summary:{targets:number;matched:number;legacyMotionMismatches:number;legacyVoteKindMismatches:number;holds:number};sources:Array<{
@@ -117,6 +118,7 @@ export function assertPinnedHouseRetryMotion(pin:HouseRetryPin,v:Vote,e:{motionT
 
 export function verifyHouseOriginal(d:HouseRecoveryDocument,raw:Buffer,retryPin?:HouseRetryPin){
  const {key,id}=validSource(d);if(!raw.length||raw.length>PRESEASON_LIMITS.maxPageBytes)throw Error('HOUSE_ORIGINAL_SIZE');
+ if(retryPin?.house3)assertHouse3RetryPin(d,retryPin);
  const originalSha=digest(raw),exactByteMatch=originalSha===d.oldBodySha;
  if(exactByteMatch&&d.oldBodyBytes!==undefined&&d.oldBodyBytes!==raw.length)throw Error('HOUSE_ORIGINAL_SIZE_MISMATCH');
  if(retryPin&&(!exactByteMatch||retryPin.sourceUrl!==d.url||retryPin.bodySha256!==originalSha||retryPin.bodyBytes!==raw.length||retryPin.comparisons.size!==d.votes.length))throw Error('HOUSE_RETRY_BODY_PIN');
@@ -130,7 +132,8 @@ export function verifyHouseOriginal(d:HouseRecoveryDocument,raw:Buffer,retryPin?
  if(!d.votes.length&&!exactByteMatch)throw Error('HOUSE_ORIGINAL_EMPTY_RECEIPT_CHANGED');
  let motionParityExceptions=0;
  for(const v of d.votes){
-  const e=events.find(e=>e.externalKey===v.eventKey);
+  const panelKey=retryPin?.house3?retryPin.comparisons.get(v.eventKey)?.panelEventKey:v.eventKey;
+  const e=events.find(e=>e.externalKey===panelKey);
   if(!e||e.occurredOn!==v.date||e.journalPage!==v.journalPage||e.yeaCount!==v.yeas||e.nayCount!==v.nays)throw Error('HOUSE_ORIGINAL_MOTION_MISMATCH');
   if(retryPin){if(assertPinnedHouseRetryMotion(retryPin,v,e))motionParityExceptions++;}
   else if(e.voteKind!==v.voteKind||normalize(e.motionText)!==normalize(v.motion))throw Error('HOUSE_ORIGINAL_MOTION_MISMATCH');
@@ -168,7 +171,7 @@ export async function retainHouseOriginal(client:Pick<PoolClient,'query'>,d:Hous
  const duplicate=(await client.query<{n:number}>("SELECT count(*)::int n FROM evidence_content_blobs WHERE media_type=$1 AND convert_from(body,'UTF8')::jsonb->>'sourceUrl'=$2",[HOUSE_ORIGINAL_TYPE,d.url])).rows[0]?.n;
  if(duplicate!==0)throw Error('HOUSE_ORIGINAL_ALREADY_REVIEWED');
  await storeBlob(client,raw,'application/octet-stream');
- const receipt={schemaVersion:'2027-preseason-house-original-review-v1',ownerIssue:1697,rosterSha256:ROSTER_SHA,session:d.session,sourceUrl:d.url,priorBodySha256:d.oldBodySha,priorDocumentReceiptSha256:d.receiptSha??null,observedAt,runId,bodySha256:proof.originalSha,bodyBytes:proof.bodyBytes,exactByteMatch:proof.exactByteMatch,verifiedChoices:d.votes.map(v=>({lrlId:v.lrlId??d.lrlId,eventKey:v.eventKey,choice:v.choice,occurredOn:v.date,journalPage:v.journalPage,yeas:v.yeas,nays:v.nays,storedMotionSha256:digest(v.motion),historicalDistrict:targets[key][v.lrlId??d.lrlId??''].district,historicalOffice:'Minnesota House',historicalParty:(v.lrlId??d.lrlId)==='15496'?'R':'DFL',priorReviewSha256:v.reviewSha??null})),rawBodyRetained:true,storedMotionParityOnly:!retryPin,...(retryPin?{motionCompatibility:{schemaVersion:'2027-house2-exact-retention-v1',proofBlob:HOUSE2_RETRY_PROOF_BLOB,scope:'exact_original_and_named_choice_tally_only',motionParityExceptions:proof.motionParityExceptions,questionAndOutcomeReviewRequired:true}}:{}),exactMotionTextVerified:false,motionReviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,availableBeforeObservationProved:false};
+ const receipt={schemaVersion:'2027-preseason-house-original-review-v1',ownerIssue:1697,rosterSha256:ROSTER_SHA,session:d.session,sourceUrl:d.url,priorBodySha256:d.oldBodySha,priorDocumentReceiptSha256:d.receiptSha??null,observedAt,runId,bodySha256:proof.originalSha,bodyBytes:proof.bodyBytes,exactByteMatch:proof.exactByteMatch,verifiedChoices:d.votes.map(v=>({lrlId:v.lrlId??d.lrlId,eventKey:v.eventKey,choice:v.choice,occurredOn:v.date,journalPage:v.journalPage,yeas:v.yeas,nays:v.nays,storedMotionSha256:digest(v.motion),historicalDistrict:targets[key][v.lrlId??d.lrlId??''].district,historicalOffice:'Minnesota House',historicalParty:(v.lrlId??d.lrlId)==='15496'?'R':'DFL',priorReviewSha256:v.reviewSha??null})),rawBodyRetained:true,storedMotionParityOnly:!retryPin,...(retryPin?{motionCompatibility:{schemaVersion:retryPin.house3?'2027-house3-exact-retention-v1':'2027-house2-exact-retention-v1',proofBlob:retryPin.house3?HOUSE3_REPLAY_BLOB:HOUSE2_RETRY_PROOF_BLOB,scope:'exact_original_and_named_choice_tally_only',motionParityExceptions:proof.motionParityExceptions,questionAndOutcomeReviewRequired:true,...(retryPin.house3?{eventAliases:d.votes.filter(v=>retryPin.comparisons.get(v.eventKey)?.panelEventKey!==v.eventKey).map(v=>({canonicalEventKey:v.eventKey,publisherPanelEventKey:retryPin.comparisons.get(v.eventKey)!.panelEventKey}))}:{})}}:{}),exactMotionTextVerified:false,motionReviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,availableBeforeObservationProved:false};
  const receiptSha=await storeBlob(client,Buffer.from(JSON.stringify(receipt)),HOUSE_ORIGINAL_TYPE,true);
  return {receiptSha,...proof};
 }
@@ -181,17 +184,28 @@ export async function archiveGovernmentHouseBatch(client:Pick<PoolClient,'query'
  if(prior.length>1000)throw Error('HOUSE_ORIGINAL_PRIOR_BOUND');
  const existing=new Set(prior.map(x=>x.url));
  if(retryPins){
-  // Under the existing restricted advisory transaction, require the same
-  // exact terminal 15 successes and all 14 failures still unretained.
-  if(batch!=='government-house-2'||retryPins.size!==14||targets.length!==29||captured.some(c=>!retryPins.has(c.target.url))||budget.requests!==14||targets.some(t=>existing.has(t.url)===retryPins.has(t.url)))throw Error('HOUSE_RETRY_LIVE_SCOPE');
+  // Under the existing restricted advisory transaction, require the exact
+  // prior successes and all failed targets still unretained.
+  const house3=batch==='government-house-3';
+  const priorRun=house3?'48336878307:1':'47679095516:1', retryCount=house3?3:14, priorCount=house3?26:15;
+  if((!house3&&batch!=='government-house-2')||retryPins.size!==retryCount||targets.length!==29||[...retryPins.values()].some(p=>Boolean(p.house3)!==house3)||captured.some(c=>!retryPins.has(c.target.url))||budget.requests!==retryCount||targets.some(t=>existing.has(t.url)===retryPins.has(t.url)))throw Error('HOUSE_RETRY_LIVE_SCOPE');
   const good=targets.filter(t=>!retryPins.has(t.url));
+  if(house3){
+   const held=targets.filter(t=>retryPins.has(t.url));
+   for(const t of held)assertHouse3RetryPin(t,retryPins.get(t.url)!);
+   const already=(await client.query<{n:number}>('SELECT count(*)::int n FROM evidence_content_blobs WHERE sha256=ANY($1::text[])',[held.map(t=>t.oldBodySha)])).rows[0]?.n;
+   if(already!==0)throw Error('HOUSE3_RETRY_PRIOR_BODY');
+   const terminal=(await client.query<{n:number}>(String.raw`
+SELECT count(*)::int n FROM evidence_content_blobs WHERE media_type=$1 AND sha256=ANY($2::text[]) AND encode(sha256(body),'hex')=sha256`,[PRESEASON_EVENT_TYPE,['4ed569c7067c0cb32c73335a488f10f41b027bbb08826fee8a57770f72ed20b0','13d494715f78bf82b7edbc49a628378fca29624ac460e7593010fc8cbf30f1e0']])).rows[0]?.n;
+   if(terminal!==2)throw Error('HOUSE3_RETRY_PRIOR_TERMINAL');
+  }
   const checked=(await client.query<{n:number}>(String.raw`
  WITH wanted AS (SELECT * FROM jsonb_to_recordset($1::jsonb) AS w(url text,sha text,choices int)),
  receipts AS (SELECT sha256,body,convert_from(body,'UTF8')::jsonb v FROM evidence_content_blobs WHERE media_type=$2 AND octet_length(body)<=131072),
  events AS (SELECT sha256,body,convert_from(body,'UTF8')::jsonb v FROM evidence_content_blobs WHERE media_type=$3 AND octet_length(body)<=131072)
- SELECT count(*)::int n FROM wanted w WHERE (SELECT count(*) FROM receipts r WHERE r.v->>'sourceUrl'=w.url)=1 AND EXISTS(SELECT 1 FROM receipts r WHERE r.v->>'sourceUrl'=w.url AND r.v->>'runId'='47679095516:1' AND r.v->>'bodySha256'=w.sha AND r.v->>'priorBodySha256'=w.sha AND r.v->>'rawBodyRetained'='true' AND r.v->>'servingEligible'='false' AND r.v->>'canonicalWriteAllowed'='false' AND r.v->>'modelWeight'='0' AND jsonb_array_length(r.v->'verifiedChoices')=w.choices AND encode(sha256(r.body),'hex')=r.sha256 AND EXISTS(SELECT 1 FROM evidence_content_blobs b WHERE b.sha256=w.sha AND octet_length(b.body)::text=r.v->>'bodyBytes' AND encode(sha256(b.body),'hex')=b.sha256))
- AND EXISTS(SELECT 1 FROM events e WHERE e.v->>'runId'='47679095516:1' AND e.v->>'batch'='government-house-2' AND e.v->>'state'='partial_failure' AND e.v->'summary'->>'rawBodiesRetained'='15' AND e.v->'summary'->>'failed'='14' AND encode(sha256(e.body),'hex')=e.sha256 AND EXISTS(SELECT 1 FROM events s WHERE s.v->>'runId'=e.v->>'runId' AND s.v->>'batch'=e.v->>'batch' AND s.v->>'day'=e.v->>'day' AND s.v->>'state'='started' AND encode(sha256(s.body),'hex')=s.sha256))`,[JSON.stringify(good.map(t=>({url:t.url,sha:t.oldBodySha,choices:t.namedCount}))),HOUSE_ORIGINAL_TYPE,PRESEASON_EVENT_TYPE])).rows[0]?.n;
-  if(checked!==15)throw Error('HOUSE_RETRY_PRIOR_RECEIPT');
+ SELECT count(*)::int n FROM wanted w WHERE (SELECT count(*) FROM receipts r WHERE r.v->>'sourceUrl'=w.url)=1 AND EXISTS(SELECT 1 FROM receipts r WHERE r.v->>'sourceUrl'=w.url AND r.v->>'runId'=$4 AND r.v->>'bodySha256'=w.sha AND r.v->>'priorBodySha256'=w.sha AND r.v->>'rawBodyRetained'='true' AND r.v->>'servingEligible'='false' AND r.v->>'canonicalWriteAllowed'='false' AND r.v->>'modelWeight'='0' AND jsonb_array_length(r.v->'verifiedChoices')=w.choices AND encode(sha256(r.body),'hex')=r.sha256 AND EXISTS(SELECT 1 FROM evidence_content_blobs b WHERE b.sha256=w.sha AND octet_length(b.body)::text=r.v->>'bodyBytes' AND encode(sha256(b.body),'hex')=b.sha256))
+ AND EXISTS(SELECT 1 FROM events e WHERE e.v->>'runId'=$4 AND e.v->>'batch'=$5 AND e.v->>'state'='partial_failure' AND e.v->'summary'->>'rawBodiesRetained'=$6 AND e.v->'summary'->>'failed'=$7 AND encode(sha256(e.body),'hex')=e.sha256 AND EXISTS(SELECT 1 FROM events s WHERE s.v->>'runId'=e.v->>'runId' AND s.v->>'batch'=e.v->>'batch' AND s.v->>'day'=e.v->>'day' AND s.v->>'state'='started' AND encode(sha256(s.body),'hex')=s.sha256))`,[JSON.stringify(good.map(t=>({url:t.url,sha:t.oldBodySha,choices:t.namedCount}))),HOUSE_ORIGINAL_TYPE,PRESEASON_EVENT_TYPE,priorRun,batch,String(priorCount),String(retryCount)])).rows[0]?.n;
+  if(checked!==priorCount)throw Error('HOUSE_RETRY_PRIOR_RECEIPT');
  }
  await storeBlob(client,Buffer.from(JSON.stringify({schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch,state:'started',auth:'existing-protected-neon-role-switch'})),PRESEASON_EVENT_TYPE,true);
  const rows:Array<{sourceUrl:string;state:string;receiptSha?:string;bodySha256?:string;bodyBytes?:number;exactByteMatch?:boolean;verifiedChoices?:number}>=[];

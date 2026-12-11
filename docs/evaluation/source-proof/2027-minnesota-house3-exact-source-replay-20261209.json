@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-09",
+  "scope": "Only three failed government-house-3 detail originals; no protected operation",
+  "diagnosticHead": "74d1e74d20d6949c2ce4485b209bd010eded3b87",
+  "runId": 48390349545,
+  "jobId": 148612153647,
+  "initialStrictRunId": 48389788639,
+  "summary": {
+    "targets": 3,
+    "attempted": 3,
+    "bytes": 327747,
+    "parsed": 3,
+    "matched": 9,
+    "holds": 0,
+    "exactBodies": 3,
+    "cleanPanels": 3,
+    "expectedPriorChoices": 9,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0,
+    "servingEligible": false
+  },
+  "sources": [
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0445",
+      "bodySha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+      "bodyBytes": 105301,
+      "priorBodySha256": "d1889ecb7e1e0e12483a3356bf80f03ac8fb89498fd4b8f26cd3f654eea021cc",
+      "exactByteMatch": true,
+      "legacyParseError": false,
+      "legacyParsedEvents": 4,
+      "legacyComparisons": [
+        {
+          "eventKey": "257:HF445:2021-02-10:376:1",
+          "panelEventKey": "257:HF445:2021-02-10:376:2",
+          "strictEventKeyMismatch": true,
+          "fields": [],
+          "publisherDescription": [
+            "H.F. NO. 445",
+            "REPORTS OF STANDING COMMITTEES AND DIVISIONS",
+            "Adoption"
+          ],
+          "publisherAmendment": [],
+          "priorMotionSha256": "c1b1ef7e1139d1e54c41e54dd6339320bb6022f1658e5f1beea0d8ced9fd829b",
+          "currentMotionSha256": "c1b1ef7e1139d1e54c41e54dd6339320bb6022f1658e5f1beea0d8ced9fd829b",
+          "priorMotionLength": 53,
+          "currentMotionLength": 53,
+          "storedMotion": "REPORTS OF STANDING COMMITTEES AND DIVISIONS Adoption",
+          "reparsedMotion": "REPORTS OF STANDING COMMITTEES AND DIVISIONS Adoption",
+          "storedVoteKind": "other",
+          "reparsedVoteKind": "other",
+          "member": "Munson",
+          "choice": "nay",
+          "date": "2021-02-10",
+          "journalPage": "376",
+          "yeas": 70,
+          "nays": 62
+        },
+        {
+          "eventKey": "257:HF445:2021-02-18:518:2",
+          "panelEventKey": "257:HF445:2021-02-18:518:3",
+          "strictEventKeyMismatch": true,
+          "fields": [],
+          "publisherDescription": [
+            "H.F. NO. 445",
+            "MOTIONS AND RESOLUTIONS",
+            "Amendment"
+          ],
+          "publisherAmendment": [
+            "Johnson"
+          ],
+          "priorMotionSha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78",
+          "currentMotionSha256": "73c598c3565cb8c917bcb4d2b01050b88b2736d2ea3afb36aa05055c36d8ba78",
+          "priorMotionLength": 23,
+          "currentMotionLength": 23,
+          "storedMotion": "MOTIONS AND RESOLUTIONS",
+          "reparsedMotion": "MOTIONS AND RESOLUTIONS",
+          "storedVoteKind": "other",
+          "reparsedVoteKind": "other",
+          "member": "Munson",
+          "choice": "yea",
+          "date": "2021-02-18",
+          "journalPage": "518",
+          "yeas": 63,
+          "nays": 71
+        },
+        {
+          "eventKey": "257:HF445:2021-02-18:519:3",
+          "panelEventKey": "257:HF445:2021-02-18:519:4",
+          "strictEventKeyMismatch": true,
+          "fields": [],
+          "publisherDescription": [
+            "H.F. NO. 445",
+            "MOTIONS AND RESOLUTIONS",
+            "Passage, as amended"
+          ],
+          "publisherAmendment": [],
+          "priorMotionSha256": "bdf2ab6807e1e8b7c76c0ce8a41f69ae125d2ef4312d1983e8d45e273b0cf600",
+          "currentMotionSha256": "bdf2ab6807e1e8b7c76c0ce8a41f69ae125d2ef4312d1983e8d45e273b0cf600",
+          "priorMotionLength": 43,
+          "currentMotionLength": 43,
+          "storedMotion": "MOTIONS AND RESOLUTIONS Passage, as amended",
+          "reparsedMotion": "MOTIONS AND RESOLUTIONS Passage, as amended",
+          "storedVoteKind": "passage",
+          "reparsedVoteKind": "passage",
+          "member": "Munson",
+          "choice": "nay",
+          "date": "2021-02-18",
+          "journalPage": "519",
+          "yeas": 62,
+          "nays": 72
+        }
+      ],
+      "firstLegacyMismatch": null,
+      "totalPanels": 4,
+      "priorChoices": 3,
+      "matched": 3,
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF445:2021-02-10:376:2",
+          "status": "named_choice_and_tally_match",
+          "mismatchingFields": [],
+          "legacyMotionLength": 53,
+          "legacySpill": false,
+          "motionDisposition": "exact_label_match",
+          "publisherHeading": "H.F. NO. 445",
+          "publisherMotion": "REPORTS OF STANDING COMMITTEES AND DIVISIONS Adoption",
+          "publisherAmendment": [],
+          "requiresJournal": true,
+          "questionAndOutcomeVerified": false
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF445:2021-02-18:518:3",
+          "status": "named_choice_and_tally_match",
+          "mismatchingFields": [],
+          "legacyMotionLength": 23,
+          "legacySpill": false,
+          "motionDisposition": "legacy_filtered_label",
+          "publisherHeading": "H.F. NO. 445",
+          "publisherMotion": "MOTIONS AND RESOLUTIONS Amendment",
+          "publisherAmendment": [
+            "Johnson"
+          ],
+          "requiresJournal": true,
+          "questionAndOutcomeVerified": false
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF445:2021-02-18:519:4",
+          "status": "named_choice_and_tally_match",
+          "mismatchingFields": [],
+          "legacyMotionLength": 43,
+          "legacySpill": false,
+          "motionDisposition": "exact_label_match",
+          "publisherHeading": "H.F. NO. 445",
+          "publisherMotion": "MOTIONS AND RESOLUTIONS Passage, as amended",
+          "publisherAmendment": [],
+          "requiresJournal": true,
+          "questionAndOutcomeVerified": false
+        }
+      ],
+      "sourcePanelHolds": [],
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "rawBodyRetained": false,
+      "archiveAdmissionAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1077",
+      "bodySha256": "726fb738b1a219ce6655de67574312ff88473a0f9bd57c5b9f8072d28b2863e7",
+      "bodyBytes": 99206,
+      "priorBodySha256": "726fb738b1a219ce6655de67574312ff88473a0f9bd57c5b9f8072d28b2863e7",
+      "exactByteMatch": true,
+      "legacyParseError": false,
+      "legacyParsedEvents": 3,
+      "legacyComparisons": [
+        {
+          "eventKey": "257:HF1077:2021-04-15:4434:1",
+          "panelEventKey": "257:HF1077:2021-04-15:4434:1",
+          "strictEventKeyMismatch": false,
+          "fields": [],
+          "publisherDescription": [
+            "H.F. NO. 1077",
+            "CALENDAR FOR THE DAY",
+            "Amendment"
+          ],
+          "publisherAmendment": [
+            "Lucero"
+          ],
+          "priorMotionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+          "currentMotionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+          "priorMotionLength": 20,
+          "currentMotionLength": 20,
+          "storedMotion": "CALENDAR FOR THE DAY",
+          "reparsedMotion": "CALENDAR FOR THE DAY",
+          "storedVoteKind": "other",
+          "reparsedVoteKind": "other",
+          "member": "Munson",
+          "choice": "yea",
+          "date": "2021-04-15",
+          "journalPage": "4434",
+          "yeas": 62,
+          "nays": 69
+        },
+        {
+          "eventKey": "257:HF1077:2021-04-15:4435:2",
+          "panelEventKey": "257:HF1077:2021-04-15:4435:2",
+          "strictEventKeyMismatch": false,
+          "fields": [
+            "motionText"
+          ],
+          "publisherDescription": [
+            "Appeal Ruling of the Speaker",
+            "Shall the decision of Speaker stand"
+          ],
+          "publisherAmendment": [],
+          "priorMotionSha256": "4382cc3b8523d64e21e3037fddd556cd1d297f831ac359ff0a84a9f145a8ccde",
+          "currentMotionSha256": "7ecd961ce93c8d0b82460b947fd49b6c46ab29c5732cbbf3108647647069c241",
+          "priorMotionLength": 1433,
+          "currentMotionLength": 151,
+          "storedMotion": "CALENDAR FOR THE DAY 62 YEA and 69 Nay Date: 04/15/2021 Journal Page 4434 - * Please see the Journal of the House for offical recorded roll call votes Those who voted in the affirmative were: Akland Anderson Backer Bahr Baker Bennett Bliss Burkel Daniels Daudt Davids Demuth Dettmer Drazkowski Erickson Franke Franson Garofalo Green Grossell Gruenhagen Haley Hamilton Heinrich Heintzeman Hertaus Igo Johnson Jurgens Kiel Koznick Kresha Lucero Lueck McDonald Mekeland Miller Mortensen Mueller Munson Nash Nelson, N. Neu Brindley Novotny O'Driscoll Olson, B. O'Neill Petersburg Pfarr Pierson Poston Quam Raleigh Rasmusson Robbins Schomacker Scott Swedzinski Theis Torkelson Urdahl West Those who voted in the negative were: Acomb Agbaje Bahner Becker-Finn Berg Bernardy Bierman Boldon Carlson Christensen Davnie Ecklund Edelson Elkins Feist Fischer Frazier Frederick Freiberg Gomez Greenman Hansen, R. Hanson, J. Hassan Hausman Her Hollins Hornstein Hortman Howard Huot Jordan Keeler Klevorn Koegel Kotyza-Witthuhn Lee Liebling Lillie Lippert Lislegard Long Mariani Marquart Masin Moller Moran Morrison Murphy Nelson, M. Noor Olson, L. Pelowski Pinto Pryor Reyer Richardson Sandell Sandstede Schultz Stephenson Sundin Thompson Vang Wazlawik Winkler Wolgamott Xiong, J. Youakim HF1077 Appeal Ruling of the Speaker Shall the decision of Speaker stand 69 61 4435 04/15/2021 Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+          "reparsedMotion": "Appeal Ruling of the Speaker Shall the decision of Speaker stand 69 61 4435 04/15/2021 Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+          "storedVoteKind": "other",
+          "reparsedVoteKind": "other",
+          "member": "Munson",
+          "choice": "nay",
+          "date": "2021-04-15",
+          "journalPage": "4435",
+          "yeas": 69,
+          "nays": 61
+        },
+        {
+          "eventKey": "257:HF1077:2021-04-15:4436:3",
+          "panelEventKey": "257:HF1077:2021-04-15:4436:3",
+          "strictEventKeyMismatch": false,
+          "fields": [],
+          "publisherDescription": [
+            "H.F. NO. 1077",
+            "CALENDAR FOR THE DAY",
+            "Passage"
+          ],
+          "publisherAmendment": [],
+          "priorMotionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+          "currentMotionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+          "priorMotionLength": 28,
+          "currentMotionLength": 28,
+          "storedMotion": "CALENDAR FOR THE DAY Passage",
+          "reparsedMotion": "CALENDAR FOR THE DAY Passage",
+          "storedVoteKind": "passage",
+          "reparsedVoteKind": "passage",
+          "member": "Munson",
+          "choice": "nay",
+          "date": "2021-04-15",
+          "journalPage": "4436",
+          "yeas": 69,
+          "nays": 62
+        }
+      ],
+      "firstLegacyMismatch": {
+        "eventKey": "257:HF1077:2021-04-15:4435:2",
+        "panelEventKey": "257:HF1077:2021-04-15:4435:2",
+        "strictEventKeyMismatch": false,
+        "fields": [
+          "motionText"
+        ],
+        "publisherDescription": [
+          "Appeal Ruling of the Speaker",
+          "Shall the decision of Speaker stand"
+        ],
+        "publisherAmendment": [],
+        "priorMotionSha256": "4382cc3b8523d64e21e3037fddd556cd1d297f831ac359ff0a84a9f145a8ccde",
+        "currentMotionSha256": "7ecd961ce93c8d0b82460b947fd49b6c46ab29c5732cbbf3108647647069c241",
+        "priorMotionLength": 1433,
+        "currentMotionLength": 151,
+        "storedMotion": "CALENDAR FOR THE DAY 62 YEA and 69 Nay Date: 04/15/2021 Journal Page 4434 - * Please see the Journal of the House for offical recorded roll call votes Those who voted in the affirmative were: Akland Anderson Backer Bahr Baker Bennett Bliss Burkel Daniels Daudt Davids Demuth Dettmer Drazkowski Erickson Franke Franson Garofalo Green Grossell Gruenhagen Haley Hamilton Heinrich Heintzeman Hertaus Igo Johnson Jurgens Kiel Koznick Kresha Lucero Lueck McDonald Mekeland Miller Mortensen Mueller Munson Nash Nelson, N. Neu Brindley Novotny O'Driscoll Olson, B. O'Neill Petersburg Pfarr Pierson Poston Quam Raleigh Rasmusson Robbins Schomacker Scott Swedzinski Theis Torkelson Urdahl West Those who voted in the negative were: Acomb Agbaje Bahner Becker-Finn Berg Bernardy Bierman Boldon Carlson Christensen Davnie Ecklund Edelson Elkins Feist Fischer Frazier Frederick Freiberg Gomez Greenman Hansen, R. Hanson, J. Hassan Hausman Her Hollins Hornstein Hortman Howard Huot Jordan Keeler Klevorn Koegel Kotyza-Witthuhn Lee Liebling Lillie Lippert Lislegard Long Mariani Marquart Masin Moller Moran Morrison Murphy Nelson, M. Noor Olson, L. Pelowski Pinto Pryor Reyer Richardson Sandell Sandstede Schultz Stephenson Sundin Thompson Vang Wazlawik Winkler Wolgamott Xiong, J. Youakim HF1077 Appeal Ruling of the Speaker Shall the decision of Speaker stand 69 61 4435 04/15/2021 Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+        "reparsedMotion": "Appeal Ruling of the Speaker Shall the decision of Speaker stand 69 61 4435 04/15/2021 Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+        "storedVoteKind": "other",
+        "reparsedVoteKind": "other",
+        "member": "Munson",
+        "choice": "nay",
+        "date": "2021-04-15",
+        "journalPage": "4435",
+        "yeas": 69,
+        "nays": 61
+      },
+      "totalPanels": 3,
+      "priorChoices": 3,
+      "matched": 3,
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF1077:2021-04-15:4434:1",
+          "status": "named_choice_and_tally_match",
+          "mismatchingFields": [],
+          "legacyMotionLength": 20,
+          "legacySpill": false,
+          "motionDisposition": "legacy_filtered_label",
+          "publisherHeading": "H.F. NO. 1077",
+          "publisherMotion": "CALENDAR FOR THE DAY Amendment",
+          "publisherAmendment": [
+            "Lucero"
+          ],
+          "requiresJournal": true,
+          "questionAndOutcomeVerified": false
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF1077:2021-04-15:4435:2",
+          "status": "named_choice_and_tally_match",
+          "mismatchingFields": [],
+          "legacyMotionLength": 1433,
+          "legacySpill": true,
+          "motionDisposition": "confirmed_cross_panel_spill",
+          "publisherHeading": "Appeal Ruling of the Speaker",
+          "publisherMotion": "Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+          "publisherAmendment": [],
+          "requiresJournal": true,
+          "questionAndOutcomeVerified": false
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF1077:2021-04-15:4436:3",
+          "status": "named_choice_and_tally_match",
+          "mismatchingFields": [],
+          "legacyMotionLength": 28,
+          "legacySpill": false,
+          "motionDisposition": "exact_label_match",
+          "publisherHeading": "H.F. NO. 1077",
+          "publisherMotion": "CALENDAR FOR THE DAY Passage",
+          "publisherAmendment": [],
+          "requiresJournal": true,
+          "questionAndOutcomeVerified": false
+        }
+      ],
+      "sourcePanelHolds": [],
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "rawBodyRetained": false,
+      "archiveAdmissionAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3035",
+      "bodySha256": "ba6fd5f01a474f4f9452e738171b7ea277d37007be6bd3ce9a654c0b4294041e",
+      "bodyBytes": 123240,
+      "priorBodySha256": "ba6fd5f01a474f4f9452e738171b7ea277d37007be6bd3ce9a654c0b4294041e",
+      "exactByteMatch": true,
+      "legacyParseError": false,
+      "legacyParsedEvents": 7,
+      "legacyComparisons": [
+        {
+          "eventKey": "257:HF3035:2022-03-03:7987:1",
+          "panelEventKey": "257:HF3035:2022-03-03:7987:4",
+          "strictEventKeyMismatch": true,
+          "fields": [],
+          "publisherDescription": [
+            "H.F. NO. 3035",
+            "CALENDAR FOR THE DAY",
+            "Amendment to Petersburg Amendment"
+          ],
+          "publisherAmendment": [
+            "West"
+          ],
+          "priorMotionSha256": "cdf4f3eaef29cdb038a628bac14997c16fd82080a7cbffa2196a2d0ef9069e80",
+          "currentMotionSha256": "cdf4f3eaef29cdb038a628bac14997c16fd82080a7cbffa2196a2d0ef9069e80",
+          "priorMotionLength": 54,
+          "currentMotionLength": 54,
+          "storedMotion": "CALENDAR FOR THE DAY Amendment to Petersburg Amendment",
+          "reparsedMotion": "CALENDAR FOR THE DAY Amendment to Petersburg Amendment",
+          "storedVoteKind": "amendment",
+          "reparsedVoteKind": "amendment",
+          "member": "Munson",
+          "choice": "yea",
+          "date": "2022-03-03",
+          "journalPage": "7987",
+          "yeas": 132,
+          "nays": 0
+        },
+        {
+          "eventKey": "257:HF3035:2022-03-03:7988:2",
+          "panelEventKey": "257:HF3035:2022-03-03:7988:5",
+          "strictEventKeyMismatch": true,
+          "fields": [],
+          "publisherDescription": [
+            "H.F. NO. 3035",
+            "CALENDAR FOR THE DAY",
+            "Amendment as amended"
+          ],
+          "publisherAmendment": [
+            "H3035A4",
+            "Petersburg"
+          ],
+          "priorMotionSha256": "b3356af4d62bac740beb35eac672a0cafaf90b23bbe0599e57e7ba08be32a62a",
+          "currentMotionSha256": "b3356af4d62bac740beb35eac672a0cafaf90b23bbe0599e57e7ba08be32a62a",
+          "priorMotionLength": 41,
+          "currentMotionLength": 41,
+          "storedMotion": "CALENDAR FOR THE DAY Amendment as amended",
+          "reparsedMotion": "CALENDAR FOR THE DAY Amendment as amended",
+          "storedVoteKind": "amendment",
+          "reparsedVoteKind": "amendment",
+          "member": "Munson",
+          "choice": "yea",
+          "date": "2022-03-03",
+          "journalPage": "7988",
+          "yeas": 132,
+          "nays": 0
+        },
+        {
+          "eventKey": "257:HF3035:2022-03-03:7988:3",
+          "panelEventKey": "257:HF3035:2022-03-03:7988:6",
+          "strictEventKeyMismatch": true,
+          "fields": [],
+          "publisherDescription": [
+            "H.F. NO. 3035",
+            "CALENDAR FOR THE DAY",
+            "Passage"
+          ],
+          "publisherAmendment": [],
+          "priorMotionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+          "currentMotionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+          "priorMotionLength": 28,
+          "currentMotionLength": 28,
+          "storedMotion": "CALENDAR FOR THE DAY Passage",
+          "reparsedMotion": "CALENDAR FOR THE DAY Passage",
+          "storedVoteKind": "passage",
+          "reparsedVoteKind": "passage",
+          "member": "Munson",
+          "choice": "yea",
+          "date": "2022-03-03",
+          "journalPage": "7988",
+          "yeas": 129,
+          "nays": 1
+        }
+      ],
+      "firstLegacyMismatch": null,
+      "totalPanels": 7,
+      "priorChoices": 3,
+      "matched": 3,
+      "records": [
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF3035:2022-03-03:7987:4",
+          "status": "named_choice_and_tally_match",
+          "mismatchingFields": [],
+          "legacyMotionLength": 54,
+          "legacySpill": false,
+          "motionDisposition": "exact_label_match",
+          "publisherHeading": "H.F. NO. 3035",
+          "publisherMotion": "CALENDAR FOR THE DAY Amendment to Petersburg Amendment",
+          "publisherAmendment": [
+            "West"
+          ],
+          "requiresJournal": true,
+          "questionAndOutcomeVerified": false
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF3035:2022-03-03:7988:5",
+          "status": "named_choice_and_tally_match",
+          "mismatchingFields": [],
+          "legacyMotionLength": 41,
+          "legacySpill": false,
+          "motionDisposition": "exact_label_match",
+          "publisherHeading": "H.F. NO. 3035",
+          "publisherMotion": "CALENDAR FOR THE DAY Amendment as amended",
+          "publisherAmendment": [
+            "H3035A4",
+            "Petersburg"
+          ],
+          "requiresJournal": true,
+          "questionAndOutcomeVerified": false
+        },
+        {
+          "lrlId": "15496",
+          "eventKey": "257:HF3035:2022-03-03:7988:6",
+          "status": "named_choice_and_tally_match",
+          "mismatchingFields": [],
+          "legacyMotionLength": 28,
+          "legacySpill": false,
+          "motionDisposition": "exact_label_match",
+          "publisherHeading": "H.F. NO. 3035",
+          "publisherMotion": "CALENDAR FOR THE DAY Passage",
+          "publisherAmendment": [],
+          "requiresJournal": true,
+          "questionAndOutcomeVerified": false
+        }
+      ],
+      "sourcePanelHolds": [],
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "rawBodyRetained": false,
+      "archiveAdmissionAllowed": false
+    }
+  ],
+  "manualJournalReview": [
+    {
+      "eventKey": "257:HF445:2021-02-10:376:1",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0210012.htm",
+      "firstPrintedPage": 376,
+      "lastPrintedPage": 376,
+      "questionSummary": "Adoption of Ways and Means majority report on HF445",
+      "outcomeSummary": "Adopted",
+      "note": "Earlier minority report tabling vote on p375 is distinct despite same tally.",
+      "manualSemanticCorroborationOnly": true,
+      "newStrongPromotion": false
+    },
+    {
+      "eventKey": "257:HF445:2021-02-18:518:2",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0218016.htm",
+      "firstPrintedPage": 518,
+      "lastPrintedPage": 518,
+      "questionSummary": "Johnson amendment",
+      "outcomeSummary": "Rejected",
+      "note": "Prior strong staged evidence; publisher amendment label omitted from legacy motion.",
+      "manualSemanticCorroborationOnly": true,
+      "newStrongPromotion": false
+    },
+    {
+      "eventKey": "257:HF445:2021-02-18:519:3",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0218016.htm",
+      "firstPrintedPage": 519,
+      "lastPrintedPage": 520,
+      "questionSummary": "Passage as amended",
+      "outcomeSummary": "Failed",
+      "note": "Subsequent reconsideration and tabling are separate questions.",
+      "manualSemanticCorroborationOnly": true,
+      "newStrongPromotion": false
+    },
+    {
+      "eventKey": "257:HF1077:2021-04-15:4434:1",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0415039.htm",
+      "firstPrintedPage": 4434,
+      "lastPrintedPage": 4434,
+      "questionSummary": "Lucero amendment",
+      "outcomeSummary": "Rejected",
+      "note": "Manual official journal corroboration only; route size-held.",
+      "manualSemanticCorroborationOnly": true,
+      "newStrongPromotion": false
+    },
+    {
+      "eventKey": "257:HF1077:2021-04-15:4435:2",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0415039.htm",
+      "firstPrintedPage": 4435,
+      "lastPrintedPage": 4435,
+      "questionSummary": "Appeal of ruling of Speaker pro tempore concerning Theis amendment",
+      "outcomeSummary": "Ruling sustained",
+      "note": "Neu Brindley appealed; stored preceding roll text is a parser spill, not official conflict. Route size-held.",
+      "manualSemanticCorroborationOnly": true,
+      "newStrongPromotion": false
+    },
+    {
+      "eventKey": "257:HF1077:2021-04-15:4436:3",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0415039.htm",
+      "firstPrintedPage": 4436,
+      "lastPrintedPage": 4436,
+      "questionSummary": "Passage of bill",
+      "outcomeSummary": "Passed",
+      "note": "Manual official journal corroboration only; route size-held.",
+      "manualSemanticCorroborationOnly": true,
+      "newStrongPromotion": false
+    },
+    {
+      "eventKey": "257:HF3035:2022-03-03:7987:1",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0303073.htm",
+      "firstPrintedPage": 7987,
+      "lastPrintedPage": 7987,
+      "questionSummary": "West amendment to Petersburg amendment",
+      "outcomeSummary": "Adopted",
+      "note": "Prior strong staged evidence; distinguish from next 132-0 roll.",
+      "manualSemanticCorroborationOnly": true,
+      "newStrongPromotion": false
+    },
+    {
+      "eventKey": "257:HF3035:2022-03-03:7988:2",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0303073.htm",
+      "firstPrintedPage": 7987,
+      "lastPrintedPage": 7988,
+      "questionSummary": "Petersburg amendment as amended (H3035A4)",
+      "outcomeSummary": "Adopted",
+      "note": "Separate roll from West amendment; full roster and explicit actor/page required.",
+      "manualSemanticCorroborationOnly": true,
+      "newStrongPromotion": false
+    },
+    {
+      "eventKey": "257:HF3035:2022-03-03:7988:3",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0303073.htm",
+      "firstPrintedPage": 7988,
+      "lastPrintedPage": 7988,
+      "questionSummary": "Passage as amended",
+      "outcomeSummary": "Passed",
+      "note": "Separate passage roll; sole nay Mortensen.",
+      "manualSemanticCorroborationOnly": true,
+      "newStrongPromotion": false
+    }
+  ],
+  "recoveryDisposition": {
+    "HF0445": "EXACT_ORDINAL_ALIAS_RETENTION_REVIEW_REQUIRED",
+    "HF1077": "EXACT_SAME_KEY_MOTION_PIN_RETENTION_REVIEW_REQUIRED",
+    "HF3035": "EXACT_ORDINAL_ALIAS_RETENTION_REVIEW_REQUIRED"
+  },
+  "limitations": [
+    "Fresh keyless detail bytes matched; none retained in protected archive.",
+    "Manual journal corroboration is not new byte-level strong semantic proof. HF1077 journal remains size-held.",
+    "Six mapped keys are frozen source-panel locators, never changes to existing canonical keys. Operator must independently review exact aliases and negative controls; existing same-key retry cannot handle them.",
+    "No automatic recovery authorization, serving eligibility or admission."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
