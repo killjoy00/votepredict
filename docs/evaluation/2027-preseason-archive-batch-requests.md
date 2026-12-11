@@ -108,3 +108,8 @@ House-4 run 48445958567 independently cleared under #1698 comment 7571445880: 29
 ## December 10 Chicago — house-6 preparation (unmarked)
 
 House-5 activation de3489e05e2e0c652c8ab4666964690b02eff437, protected run 48600486727. Do not activate house-6 until that run is terminal, operator readback and independent #1698 terminal clearance complete, exact-head and main CI green, fresh Chicago ledger/lock/receipt and competing-workflow checks pass. Next frozen slice government-house-6: 29 source originals, 29 existing choices, baseline blob f1aef9720af6e05e3a5eb3df6d487a042cb90376. Preserve all limits, no retry, admission, new workflow, or deployment. This preparation is unmarked and reserves no additional protected operation.
+
+
+## December 10 Chicago — house-7 preparation (unmarked)
+
+House-6 activation 223828207fc4aa894dbbd910386c8b21c74938a8, protected run 48685912814. Do not activate house-7 until that run is terminal, operator readback and independent #1698 terminal clearance complete, exact-head/main CI green, fresh Chicago-day ledger/lock/receipt and competing-workflow checks pass. Frozen final baseline slice government-house-7: 5 sources/5 existing choices, manifest f1aef9720af6e05e3a5eb3df6d487a042cb90376. Three house-3 exceptions remain separate exact-retry review, not included here. No new protected workflow, admission, deployment or cap changes.
