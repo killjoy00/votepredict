@@ -1,0 +1,2183 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "runId": 48706403043,
+  "sourceHead": "a977baafc8635a7ce3a4c891c838c84db039b3b3",
+  "jobId": 149718582392,
+  "summary": {
+    "shard": 1,
+    "targets": 5,
+    "reviewable": 2,
+    "held": 3,
+    "requests": 8,
+    "bytes": 7269811,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+  },
+  "rows": [
+    {
+      "key": "15496:257:HF1065:2021-04-19:5618:16",
+      "lrlId": "15496",
+      "eventKey": "257:HF1065:2021-04-19:5618:16",
+      "bill": "HF1065",
+      "choice": "nay",
+      "yeas": 60,
+      "nays": 73,
+      "detailDate": "2021-04-19",
+      "detailPage": "5618",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1065",
+      "detailBodySha256": "751bc7199a39e29803f301332dfdd6056cbf888d8045445be64f38db480f8ec2",
+      "detailBodyBytes": 181915,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0419042.pdf",
+        "sha256": "ddfdc34350f7551747f60c81b3d195a57dd85f422d75e0afc18317d41857996c",
+        "bytes": 1597519,
+        "format": "pdf",
+        "date": "2021-04-19",
+        "day": 42,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0419042.htm"
+      },
+      "detailPinOrigins": [
+        "actual-alternate-replay"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 16,
+        "description": "H.F. NO. 1065 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Kresha",
+        "canonicalRosterSha256": "ae98ceeee49dc784a9f64538fb78e28b63bc7e144f8ee6505548e0492ac11b3b",
+        "namedListSha256": "fe1bc105a38e00cb85c7907a71cee4c1ab009f93f555a811548f82d105858e97"
+      },
+      "stages": {
+        "tallies": 20,
+        "questions": 20,
+        "rosters": 20,
+        "outcomes": 20,
+        "explicitContext": 18
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:5299",
+              "bill": null,
+              "firstPrintedPage": 5618,
+              "lastPrintedPage": 5618,
+              "question": "The question was taken on the Kresha amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "ae98ceeee49dc784a9f64538fb78e28b63bc7e144f8ee6505548e0492ac11b3b",
+              "journalContextSha256": "5e31cbf60e28492147b7716602f9fc01651235e9ea129d7b053326f6fb92c8a2",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "kresha",
+                "actor": "kresha",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:5299",
+          "firstPrintedPage": 5618,
+          "lastPrintedPage": 5618,
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 60,
+          "nays": 73,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 5617,
+              "text": "$521,000 ..... 2020 $ 528,000 481,000 ..... 2021"
+            },
+            {
+              "page": 5617,
+              "text": "(b) The 2020 appropriation includes $54,000 for 2019 and $467,000 for 2020."
+            },
+            {
+              "page": 5617,
+              "text": "(c) The 2021 appropriation includes $51,000 for 2020 and $477,000 $430,000 for 2021."
+            },
+            {
+              "page": 5617,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment."
+            },
+            {
+              "page": 5617,
+              "text": "Sec. 23. Laws 2019, First Special Session chapter 11, article 9, section 3, subdivision 2, as amended by Laws 2020, chapter 116, article 6, section 25, is amended to read:"
+            },
+            {
+              "page": 5617,
+              "text": "Subd. 2. Community education aid. For community education aid under Minnesota Statutes, section 124D.20:"
+            },
+            {
+              "page": 5617,
+              "text": "$327,000 ..... 2020 $ 249,000 236,000 ..... 2021"
+            },
+            {
+              "page": 5617,
+              "text": "The 2020 appropriation includes $40,000 for 2019 and $287,000 for 2020."
+            },
+            {
+              "page": 5617,
+              "text": "The 2021 appropriation includes $31,000 for 2020 and $218,000 $205,000 for 2021."
+            },
+            {
+              "page": 5617,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+            },
+            {
+              "page": 5617,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 5617,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "2157e4ff30d88839a50eace7e9cb3a51d0db76c738c2e676b88b6906dadddebe",
+          "canonicalRosterSha256": "ae98ceeee49dc784a9f64538fb78e28b63bc7e144f8ee6505548e0492ac11b3b",
+          "journalContextSha256": "5e31cbf60e28492147b7716602f9fc01651235e9ea129d7b053326f6fb92c8a2",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kresha",
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 5617,
+                "text": "Sec. 23. Laws 2019, First Special Session chapter 11, article 9, section 3, subdivision 2, as amended by Laws 2020, chapter 116, article 6, section 25, is amended to read:"
+              },
+              {
+                "page": 5617,
+                "text": "Subd. 2. Community education aid. For community education aid under Minnesota Statutes, section 124D.20:"
+              },
+              {
+                "page": 5617,
+                "text": "$327,000 ..... 2020 $ 249,000 236,000 ..... 2021"
+              },
+              {
+                "page": 5617,
+                "text": "The 2020 appropriation includes $40,000 for 2019 and $287,000 for 2020."
+              },
+              {
+                "page": 5617,
+                "text": "The 2021 appropriation includes $31,000 for 2020 and $218,000 $205,000 for 2021."
+              },
+              {
+                "page": 5617,
+                "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+              },
+              {
+                "page": 5617,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 5617,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:5439",
+          "firstPrintedPage": 5619,
+          "lastPrintedPage": 5619,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 73,
+          "nays": 60,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF1065",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 5618,
+            "text": "H. F. No. 1065, A bill for an act relating to education finance; providing funding for prekindergarten through grade 12 education; modifying provisions for general education, education excellence, teachers, charter schools, special education, health and safety, facilities, nutrition and libraries, early childhood, community education, and state agencies; making forecast adjustments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 13.32, subdivision 3; 119A.52; 120A.22, subdivisions 7, 9, 10; 120A.35; 120A.40; 120B.02, subdivision 1; 120B.021, subdivisions 1, 2, 3, 4; 120B.024, subdivision 1; 120B.11, subdivisions 1, 1a, 2, 3; 120B.132; 120B.15; 120B.21; 120B.30, subdivision 1a, by adding subdivisions; 120B.35, subdivisions 3, 4; 121A.031, subdivisions 5, 6; 121A.41, subdivision 10, by adding subdivisions; 121A.425; 121A.45, subdivision 1; 121A.46, subdivision 4, by adding subdivisions; 121A.47, subdivisions 2, 14; 121A.53, subdivision 1; 121A.55; 121A",
+            "textSha256": "5eb4a1456e65647000fcbfa4e5fee73449fbb97bb91036f27cd06a9b0a08c1a6"
+          },
+          "contextTail": [
+            {
+              "page": 5619,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "5f15559007e41abe45d0efc5ea1f5c76b1655729d4f65186a3a7aed46bd29a76",
+          "canonicalRosterSha256": "66a70a1ed28239fe38c5707370c7315b45dc607ef1398a1f2138b27ac8cd01e8",
+          "journalContextSha256": "59758b27033d2ebb9a6a580b7544628e31066def13a05f3489791fd6a108c609",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "passage",
+            "mover": "kresha",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 5618,
+              "text": "H. F. No. 1065, A bill for an act relating to education finance; providing funding for prekindergarten through grade 12 education; modifying provisions for general education, education excellence, teachers, charter schools, special education, health and safety, facilities, nutrition and libraries, early childhood, community education, and state agencies; making forecast adjustments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 13.32, subdivision 3; 119A.52; 120A.22, subdivisions 7, 9, 10; 120A.35; 120A.40; 120B.02, subdivision 1; 120B.021, subdivisions 1, 2, 3, 4; 120B.024, subdivision 1; 120B.11, subdivisions 1, 1a, 2, 3; 120B.132; 120B.15; 120B.21; 120B.30, subdivision 1a, by adding subdivisions; 120B.35, subdivisions 3, 4; 121A.031, subdivisions 5, 6; 121A.41, subdivision 10, by adding subdivisions; 121A.425; 121A.45, subdivision 1; 121A.46, subdivision 4, by adding subdivisions; 121A.47, subdivisions 2, 14; 121A.53, subdivision 1; 121A.55; 121A.58; 121A.61; 122A.06, subdivisions 2, 5, 6, 7, 8, by adding a subdivision; 122A.07, subdivisions 1, 2, 4a; 122A.09, subdivisions 4, 6, 9, 10; 122A.091, subdivisions 1, 2; 122A.15, subdivision 1; 122A.16; 122A.18, subdivisions 7a, 8, 10; 122A.181, subdivisions 1, 2, 3, 4, 5, 6, by adding a subdivision; 122A.182, subdivisions 1, 2, 3, 4, 7; 122A.183, subdivisions 1, 2, 3, by adding a subdivision; 122A.184, subdivisions 1, 2; 122A.185, subdivisions 1, 4; 122A.187; 122A.19, subdivision 4; 122A.21; 122A.26, subdivision 2; 122A.40, subdivisions 5, 8, 10, by adding a subdivision; 122A.41, subdivisions 2, 5, 14a, by adding a subdivision; 122A.61, subdivision 1; 122A.63, subdivisions 6, 9; 122A.635, subdivisions 3, 4; 122A.70; 122A.76; 123B.147, subdivision 3; 123B.595, subdivision 3; 124D.09, subdivisions 3, 5, 7, 8, 12, 13; 124D.095, subdivisions 2, 7; 124D.111; 124D.1158; 124D.128, subdivisions 1, 3; 124D.13, subdivision 2; 124D.142; 124D.151, subdivisions 2, 5, 6; 124D.162; 124D.165, subdivisions 2, 3; 124D.531, subdivision 1; 124D.55; 124D.59, subdivision 2; 124D.65, subdivision 5; 124D.74, subdivisions 1, 3; 124D.78, subdivisions 1, 3; 124D.79, subdivision 2; 124D.791, subdivision 4; 124D.81;",
+              "textSha256": "5eb4a1456e65647000fcbfa4e5fee73449fbb97bb91036f27cd06a9b0a08c1a6"
+            },
+            "chainSha256": "d54a3c36f1e96cc47fcbbc53bd385bf789789bca855576e8bb7c19ee6295a154",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 5618,
+                "text": "Hausman"
+              },
+              {
+                "page": 5618,
+                "text": "Lillie"
+              },
+              {
+                "page": 5618,
+                "text": "Nelson, M."
+              },
+              {
+                "page": 5618,
+                "text": "Thompson"
+              },
+              {
+                "page": 5618,
+                "text": "The motion did not prevail and the amendment was not adopted."
+              },
+              {
+                "page": 5618,
+                "text": "H. F. No. 1065, A bill for an act relating to education finance; providing funding for prekindergarten through grade 12 education; modifying provisions for general education, education excellence, teachers, charter schools, special education, health and safety, facilities, nutrition and libraries, early childhood, community education, and state agencies; making forecast adjustments; requiring reports; appropriating money; amending Minnesota Statutes 2020, sections 13.32, subdivision 3; 119A.52; 120A.22, subdivisions 7, 9, 10; 120A.35; 120A.40; 120B.02, subdivision 1; 120B.021, subdivisions 1, 2, 3, 4; 120B.024, subdivision 1; 120B.11, subdivisions 1, 1a, 2, 3; 120B.132; 120B.15; 120B.21; 120B.30, subdivision 1a, by adding subdivisions; 120B.35, subdivisions 3, 4; 121A.031, subdivisions 5, 6; 121A.41, subdivision 10, by adding subdivisions; 121A.425; 121A.45, subdivision 1; 121A.46, subdivision 4, by adding subdivisions; 121A.47, subdivisions 2, 14; 121A.53, subdivision 1; 121A.55; 121A.58; 121A.61; 122A.06, subdivisions 2, 5, 6, 7, 8, by adding a subdivision; 122A.07, subdivisions 1, 2, 4a; 122A.09, subdivisions 4, 6, 9, 10; 122A.091, subdivisions 1, 2; 122A.15, subdivision 1; 122A.16; 122A.18, subdivisions 7a, 8, 10; 122A.181, subdivisions 1, 2, 3, 4, 5, 6, by adding a subdivision; 122A.182, subdivisions 1, 2, 3, 4, 7; 122A.183, subdivisions 1, 2, 3, by adding a subdivision; 122A.184, subdivisions 1, 2; 122A.185, subdivisions 1, 4; 122A.187; 122A.19, subdivision 4; 122A.21; "
+              },
+              {
+                "page": 5619,
+                "text": "124D.861, subdivision 2; 124E.02; 124E.03, subdivision 2, by adding subdivisions; 124E.05, subdivisions 4, 6, 7; 124E.06, subdivisions 1, 4, 5; 124E.11; 124E.12, subdivision 1; 124E.13, subdivision 1; 124E.16, subdivision 1; 124E.21, subdivision 1; 124E.25, subdivision 1a; 125A.08; 125A.094; 125A.0942; 125A.21, subdivisions 1, 2; 125A.76, subdivision 2e; 126C.05, subdivisions 1, 3, 17; 126C.10, subdivisions 2, 2a, 2e, 4, 18a; 126C.15, subdivisions 1, 2, 5; 126C.17, by adding a subdivision; 126C.40, subdivision 1; 126C.44; 127A.47, subdivision 7; 127A.49, subdivision 3; 134.34, subdivision 1; 134.355, subdivisions 5, 6, 7; 144.4165; 179A.03, subdivision 19; 290.0679, subdivision 2; 469.176, subdivision 2; 609A.03, subdivision 7a; Laws 2019, First Special Session chapter 11, article 1, section 25, subdivisions 3, as amended, 4, as amended, 6, as amended, 7, as amended, 9, as amended; article 2, section 33, subdivisions 2, as amended, 3, as amended, 5, as amended, 6, as amended, 16, as amended, 27; article 3, section 23, subdivision 3, as amended; article 4, section 11, subdivisions 2, as amended, 3, as amended, 4, as amended, 5, as amended; article 6, section 7, subdivisions 2, as amended, 3, as amended; article 7, section 1, subdivisions 2, as amended, 3, as amended, 4, as amended; article 8, section 13, subdivisions 5, as amended, 14, as amended; article 9, section 3, subdivision 2, as amended; article 10, section 5, subdivision 2, as amended; proposing coding for new law in "
+              },
+              {
+                "page": 5619,
+                "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 5618,
+          "text": "The question was taken on the Kresha amendment and the roll was called. There were 60 yeas and 73 nays as follows:"
+        },
+        {
+          "page": 5618,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 5619,
+          "text": "The question was taken on the passage of the bill and the roll was called. There were 73 yeas and 60 nays as follows:"
+        },
+        {
+          "page": 5619,
+          "text": "The bill was passed, as amended, and its title agreed to."
+        },
+        {
+          "page": 5620,
+          "text": "Hansen, R., moved that S. F. No. 959 and H. F. No. 1076, now on the General Register, be referred to the Chief Clerk for comparison. The motion prevailed."
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:5299",
+          "firstPrintedPage": 5618,
+          "lastPrintedPage": 5618,
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 60,
+          "nays": 73,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 5617,
+              "text": "$521,000 ..... 2020 $ 528,000 481,000 ..... 2021"
+            },
+            {
+              "page": 5617,
+              "text": "(b) The 2020 appropriation includes $54,000 for 2019 and $467,000 for 2020."
+            },
+            {
+              "page": 5617,
+              "text": "(c) The 2021 appropriation includes $51,000 for 2020 and $477,000 $430,000 for 2021."
+            },
+            {
+              "page": 5617,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment."
+            },
+            {
+              "page": 5617,
+              "text": "Sec. 23. Laws 2019, First Special Session chapter 11, article 9, section 3, subdivision 2, as amended by Laws 2020, chapter 116, article 6, section 25, is amended to read:"
+            },
+            {
+              "page": 5617,
+              "text": "Subd. 2. Community education aid. For community education aid under Minnesota Statutes, section 124D.20:"
+            },
+            {
+              "page": 5617,
+              "text": "$327,000 ..... 2020 $ 249,000 236,000 ..... 2021"
+            },
+            {
+              "page": 5617,
+              "text": "The 2020 appropriation includes $40,000 for 2019 and $287,000 for 2020."
+            },
+            {
+              "page": 5617,
+              "text": "The 2021 appropriation includes $31,000 for 2020 and $218,000 $205,000 for 2021."
+            },
+            {
+              "page": 5617,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+            },
+            {
+              "page": 5617,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 5617,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "2157e4ff30d88839a50eace7e9cb3a51d0db76c738c2e676b88b6906dadddebe",
+          "canonicalRosterSha256": "ae98ceeee49dc784a9f64538fb78e28b63bc7e144f8ee6505548e0492ac11b3b",
+          "journalContextSha256": "5e31cbf60e28492147b7716602f9fc01651235e9ea129d7b053326f6fb92c8a2",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kresha",
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 5617,
+                "text": "Sec. 23. Laws 2019, First Special Session chapter 11, article 9, section 3, subdivision 2, as amended by Laws 2020, chapter 116, article 6, section 25, is amended to read:"
+              },
+              {
+                "page": 5617,
+                "text": "Subd. 2. Community education aid. For community education aid under Minnesota Statutes, section 124D.20:"
+              },
+              {
+                "page": 5617,
+                "text": "$327,000 ..... 2020 $ 249,000 236,000 ..... 2021"
+              },
+              {
+                "page": 5617,
+                "text": "The 2020 appropriation includes $40,000 for 2019 and $287,000 for 2020."
+              },
+              {
+                "page": 5617,
+                "text": "The 2021 appropriation includes $31,000 for 2020 and $218,000 $205,000 for 2021."
+              },
+              {
+                "page": 5617,
+                "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+              },
+              {
+                "page": 5617,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 5617,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:HF3438:2022-04-25:11170:2",
+      "lrlId": "15496",
+      "eventKey": "257:HF3438:2022-04-25:11170:2",
+      "bill": "HF3438",
+      "choice": "yea",
+      "yeas": 62,
+      "nays": 69,
+      "detailDate": "2022-04-25",
+      "detailPage": "11170",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3438",
+      "detailBodySha256": "39743626a7c6eb274508665bd5ab5e72a03e24429d7680894b4e543d97eb0d59",
+      "detailBodyBytes": 105056,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0425095.pdf",
+        "sha256": "ee946b48f296d2b8ea559abcbfd11cb26bb8793af20c337a38776d3b364bea3c",
+        "bytes": 1464633,
+        "format": "pdf",
+        "date": "2022-04-25",
+        "day": 95,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0425095.htm"
+      },
+      "detailPinOrigins": [
+        "actual-alternate-replay"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 3438 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H3438A9 Green",
+        "canonicalRosterSha256": "fface376ff1b97e1d0ffb2acbad42747d82ed3a6da9d2b9c7f546c9a6b03b0c3",
+        "namedListSha256": "baf3eb49801bd87a933863b483bca4503fd94720672173c0bc8f7c611ddaecd1"
+      },
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 8,
+        "outcomes": 8,
+        "explicitContext": 8
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "NO_FULL_ROSTER_MATCH",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 0,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:2748",
+          "firstPrintedPage": 11169,
+          "lastPrintedPage": 11169,
+          "question": "The question was taken on the Green amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 62,
+          "nays": 67,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF3438",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11168,
+            "text": "Green moved to amend H. F. No. 3438, the first engrossment, as follows:",
+            "textSha256": "3bc68efa692d5b74f4f6562f520ee570eaae8454a054af44df3adcaf16134ae6"
+          },
+          "contextTail": [
+            {
+              "page": 11168,
+              "text": "(b) To encourage and support local conservation efforts, the council shall establish a conservation partners program. Local, regional, state, or national organizations may apply for matching grants for restoration, protection, and enhancement of wetlands, prairies, forests, and habitat for fish, game, and wildlife, prevention of forest fragmentation, encouragement of forest consolidation, and expansion of restored native prairie."
+            },
+            {
+              "page": 11168,
+              "text": "(c) The council may work with the Clean Water Council to identify projects that are consistent with both the purpose of the outdoor heritage fund and the purpose of the clean water fund."
+            },
+            {
+              "page": 11168,
+              "text": "(d) The council may make recommendations to the Legislative-Citizen Commission on Minnesota Resources on scientific research that will assist in restoring, protecting, and enhancing wetlands, prairies, forests, and habitat for fish, game, and wildlife, preventing forest fragmentation, encouraging forest consolidation, and expanding restored native prairie."
+            },
+            {
+              "page": 11168,
+              "text": "(e) Recommendations of the council, including approval of recommendations for the outdoor heritage fund, require an affirmative vote of at least nine members of the council."
+            },
+            {
+              "page": 11168,
+              "text": "(f) The council may work with the Clean Water Council, the Legislative-Citizen Commission on Minnesota Resources, the Board of Water and Soil Resources, soil and water conservation districts, and experts from Minnesota State Colleges and Universities and the University of Minnesota in developing the council's recommendations."
+            },
+            {
+              "page": 11168,
+              "text": "(g) The council shall develop and implement a process that ensures that citizens and potential recipients of funds are included throughout the process, including the development and finalization of the council's recommendations. The process must include a fair, equitable, and thorough process for reviewing requests for funding and a clear and easily understood process for ranking projects."
+            },
+            {
+              "page": 11169,
+              "text": "(h) The council shall use the regions of the state based upon the ecological sections and subsections developed by the Department of Natural Resources and establish objectives for each region and subregion to achieve the purposes of the fund outlined in the state constitution."
+            },
+            {
+              "page": 11169,
+              "text": "(i) The council shall develop and submit to the Legislative Coordinating Commission plans for the first ten years of funding, and a framework for 25 years of funding, consistent with statutory and constitutional requirements. The council may use existing plans from other legislative, state, and federal sources, as applicable."
+            },
+            {
+              "page": 11169,
+              "text": "(j) By July 1 each year, the council shall provide counties with a list of project proposals that include potential fee title land acquisitions in the county that is based on that year's funding requests received by the council from nongovernmental organizations."
+            },
+            {
+              "page": 11169,
+              "text": "(k) The council must require an applicant for funding from the outdoor heritage fund to submit a cost benefit analysis of the proposed project as part of the process established under paragraph (g).\""
+            },
+            {
+              "page": 11169,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 11169,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "7ee7aa7b32929cbc9962ad948cf1455a8d4133978857118fc1322334c176780b",
+          "canonicalRosterSha256": "ae59a2d5320ebd5ffc807a2a73ba704cc3d8e88ebb75a9ac83a2902e3163911d",
+          "journalContextSha256": "f661bf36c9bb4bc49d59be7fe52a5b915476e723ffdccfccc2ef680a3da62dc2",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "green",
+            "actor": "green",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 11168,
+              "text": "Green moved to amend H. F. No. 3438, the first engrossment, as follows:",
+              "textSha256": "3bc68efa692d5b74f4f6562f520ee570eaae8454a054af44df3adcaf16134ae6"
+            },
+            "chainSha256": "39e6633c3b8bc9b5f5f00a7737b12826420f717108735f3b419dccaeecb8e1de",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11168,
+                "text": "(f) The council may work with the Clean Water Council, the Legislative-Citizen Commission on Minnesota Resources, the Board of Water and Soil Resources, soil and water conservation districts, and experts from Minnesota State Colleges and Universities and the University of Minnesota in developing the council's recommendations."
+              },
+              {
+                "page": 11168,
+                "text": "(g) The council shall develop and implement a process that ensures that citizens and potential recipients of funds are included throughout the process, including the development and finalization of the council's recommendations. The process must include a fair, equitable, and thorough process for reviewing requests for funding and a clear and easily understood process for ranking projects."
+              },
+              {
+                "page": 11169,
+                "text": "(h) The council shall use the regions of the state based upon the ecological sections and subsections developed by the Department of Natural Resources and establish objectives for each region and subregion to achieve the purposes of the fund outlined in the state constitution."
+              },
+              {
+                "page": 11169,
+                "text": "(i) The council shall develop and submit to the Legislative Coordinating Commission plans for the first ten years of funding, and a framework for 25 years of funding, consistent with statutory and constitutional requirements. The council may use existing plans from other legislative, state, and federal sources, as applicable."
+              },
+              {
+                "page": 11169,
+                "text": "(j) By July 1 each year, the council shall provide counties with a list of project proposals that include potential fee title land acquisitions in the county that is based on that year's funding requests received by the council from nongovernmental organizations."
+              },
+              {
+                "page": 11169,
+                "text": "(k) The council must require an applicant for funding from the outdoor heritage fund to submit a cost benefit analysis of the proposed project as part of the process established under paragraph (g).\""
+              },
+              {
+                "page": 11169,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 11169,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:3020",
+          "firstPrintedPage": 11171,
+          "lastPrintedPage": 11171,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed and its title agreed to.",
+          "yeas": 70,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF3438",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11171,
+            "text": "H. F. No. 3438, A bill for an act relating to legacy; appropriating money from outdoor heritage fund, clean water fund, parks and trails fund, and arts and cultural heritage fund; modifying terms of Clean Water Council; modifying prior appropriations; amending Minnesota Statutes 2020, section 114D.30, subdivisions 2, 7; Laws 2019, First Special Session chapter 2, article 4, section 2, subdivision 4; Laws 2021, First Special Session chapter 1, article 3, sections 2, subdivision 1; 3; 4; 7; article 4, section 2.",
+            "textSha256": "345550eae121e516421c4df19303125dd2db3ddf662fff4f56446b821be5e5be"
+          },
+          "contextTail": [
+            {
+              "page": 11170,
+              "text": "Kotyza-Witthuhn"
+            },
+            {
+              "page": 11170,
+              "text": "Morrison"
+            },
+            {
+              "page": 11170,
+              "text": "Stephenson"
+            },
+            {
+              "page": 11170,
+              "text": "Ecklund"
+            },
+            {
+              "page": 11170,
+              "text": "Hassan"
+            },
+            {
+              "page": 11170,
+              "text": "Lee"
+            },
+            {
+              "page": 11170,
+              "text": "Murphy"
+            },
+            {
+              "page": 11170,
+              "text": "Sundin"
+            },
+            {
+              "page": 11170,
+              "text": "The motion did not prevail and the amendment was not adopted."
+            },
+            {
+              "page": 11171,
+              "text": "Swedzinski was excused between the hours of 3:10 p.m. and 3:50 p.m."
+            },
+            {
+              "page": 11171,
+              "text": "H. F. No. 3438, A bill for an act relating to legacy; appropriating money from outdoor heritage fund, clean water fund, parks and trails fund, and arts and cultural heritage fund; modifying terms of Clean Water Council; modifying prior appropriations; amending Minnesota Statutes 2020, section 114D.30, subdivisions 2, 7; Laws 2019, First Special Session chapter 2, article 4, section 2, subdivision 4; Laws 2021, First Special Session chapter 1, article 3, sections 2, subdivision 1; 3; 4; 7; article 4, section 2."
+            },
+            {
+              "page": 11171,
+              "text": "The bill was read for the third time and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "e122ce27e9742b1bb490b1fe204ac6b779bfd681155e83bffb9d55021ff0fb05",
+          "canonicalRosterSha256": "c06afed2fccb4c04c4ab73a41b9f81fc00f66330e2a2095fc1dd0f9ea086aea0",
+          "journalContextSha256": "13dbe94be827126c00bbd56643aa8311e897c0b620154dda855bfaa1cde68e81",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "passage",
+            "mover": "green",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11171,
+              "text": "H. F. No. 3438, A bill for an act relating to legacy; appropriating money from outdoor heritage fund, clean water fund, parks and trails fund, and arts and cultural heritage fund; modifying terms of Clean Water Council; modifying prior appropriations; amending Minnesota Statutes 2020, section 114D.30, subdivisions 2, 7; Laws 2019, First Special Session chapter 2, article 4, section 2, subdivision 4; Laws 2021, First Special Session chapter 1, article 3, sections 2, subdivision 1; 3; 4; 7; article 4, section 2.",
+              "textSha256": "345550eae121e516421c4df19303125dd2db3ddf662fff4f56446b821be5e5be"
+            },
+            "chainSha256": "b5cc51fe88a7a04797b76e0829ad9d950a52abcb0492bcade5d648f2b9a7438e",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11170,
+                "text": "Hassan"
+              },
+              {
+                "page": 11170,
+                "text": "Lee"
+              },
+              {
+                "page": 11170,
+                "text": "Murphy"
+              },
+              {
+                "page": 11170,
+                "text": "Sundin"
+              },
+              {
+                "page": 11170,
+                "text": "The motion did not prevail and the amendment was not adopted."
+              },
+              {
+                "page": 11171,
+                "text": "Swedzinski was excused between the hours of 3:10 p.m. and 3:50 p.m."
+              },
+              {
+                "page": 11171,
+                "text": "H. F. No. 3438, A bill for an act relating to legacy; appropriating money from outdoor heritage fund, clean water fund, parks and trails fund, and arts and cultural heritage fund; modifying terms of Clean Water Council; modifying prior appropriations; amending Minnesota Statutes 2020, section 114D.30, subdivisions 2, 7; Laws 2019, First Special Session chapter 2, article 4, section 2, subdivision 4; Laws 2021, First Special Session chapter 1, article 3, sections 2, subdivision 1; 3; 4; 7; article 4, section 2."
+              },
+              {
+                "page": 11171,
+                "text": "The bill was read for the third time and placed upon its final passage."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 11168,
+          "text": "H. F. No. 3438 was reported to the House."
+        },
+        {
+          "page": 11168,
+          "text": "Green moved to amend H. F. No. 3438, the first engrossment, as follows:"
+        },
+        {
+          "page": 11169,
+          "text": "The question was taken on the Green amendment and the roll was called. There were 62 yeas and 67 nays as follows:"
+        },
+        {
+          "page": 11169,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 11170,
+          "text": "Green moved to amend H. F. No. 3438, the first engrossment, as follows: Page 27, after line 6, insert: \"Sec. 3. Minnesota Statutes 2020, section 97A.056, subdivision 1, is amended to read: Subdivision 1. Outdoor heritage fund. (a) An outdoor heritage fund, under article XI, section 15, of the Minnesota Constitution, is established as an account in the state treasury. All money earned by the outdoor heritage fund must be credited to the fund. At least 99 percent of the money appropriated from the fund must be expended to restore, protect, and enhance wetlands, prairies, forests, and habitat for fish, game, and wildlife. (b) Money appropriated from the outdoor heritage fund shall not be spent: (1) to acquire property by eminent domain unless the owner requests that the owner's property be acquired by eminent domain; or (2) on a project that uses eminent domain to acquire property. This paragraph does not apply when the owner of a property requests that the owner's property be acquired by eminent domain.\" Amend the title accordingly"
+        },
+        {
+          "page": 11170,
+          "text": "The question was taken on the Green amendment and the roll was called. There were 62 yeas and 69 nays as follows: Those who voted in the affirmative were:"
+        },
+        {
+          "page": 11170,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 11171,
+          "text": "The question was taken on the passage of the bill and the roll was called. There were 70 yeas and 62 nays as follows:"
+        },
+        {
+          "page": 11171,
+          "text": "The bill was passed and its title agreed to."
+        },
+        {
+          "page": 11171,
+          "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed."
+        },
+        {
+          "page": 11172,
+          "text": "Winkler moved that the rules of the House be so far suspended so that S. F. No. 2677 be recalled from the Committee on Workforce and Business Development Finance and Policy, be given its second and third readings and be placed upon its final passage. The motion prevailed."
+        },
+        {
+          "page": 11172,
+          "text": "Pursuant to Article IV, Section 19, of the Constitution of the state of Minnesota, Winkler moved that the rule therein be suspended and an urgency be declared so that S. F. No. 2677 be given its second and third readings and be placed upon its final passage. The motion prevailed."
+        },
+        {
+          "page": 11172,
+          "text": "Noor moved to amend S. F. No. 2677, the second engrossment, as follows:"
+        },
+        {
+          "page": 11172,
+          "text": "The motion prevailed and the amendment was adopted."
+        }
+      ],
+      "exactRosterMatches": [],
+      "knownCompetitors": [],
+      "status": "HOLD_NO_FULL_ROSTER",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11473:6",
+      "lrlId": "15496",
+      "eventKey": "257:HF4293:2022-04-26:11473:6",
+      "bill": "HF4293",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 70,
+      "detailDate": "2022-04-26",
+      "detailPage": "11473",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+      "detailBodySha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+      "detailBodyBytes": 146876,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "format": "pdf",
+        "date": "2022-04-26",
+        "day": 96,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.htm"
+      },
+      "detailPinOrigins": [
+        "actual-alternate-replay"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 6,
+        "description": "H.F. NO. 4293 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H4293A33 Petersburg",
+        "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+        "namedListSha256": "2a1084ed95f805b9f1204ffc5e87372311a07e6836d71bdd1d33aa1f991bb9b6"
+      },
+      "stages": {
+        "tallies": 10,
+        "questions": 10,
+        "rosters": 9,
+        "outcomes": 9,
+        "explicitContext": 9
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 3,
+          "alternateCount": 2,
+          "alternates": [
+            {
+              "rollId": "0:4936",
+              "bill": "HF4293",
+              "firstPrintedPage": 11472,
+              "lastPrintedPage": 11472,
+              "question": "The question was taken on the West amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 11471,
+                "text": "West moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+                "textSha256": "f471d2f527bd22602992744e54cb424b1a8bf54dcf8c061c3c547c8cd15af3c8"
+              },
+              "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+              "journalContextSha256": "0022494d3dfee32c76e05b2afbeb512283baa90996eec7d3ce58f0af673a8349",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "petersburg",
+                "actor": "west",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            },
+            {
+              "rollId": "0:5233",
+              "bill": "HF4293",
+              "firstPrintedPage": 11474,
+              "lastPrintedPage": 11475,
+              "question": "The question was taken on the Heinrich amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 11473,
+                "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\"",
+                "textSha256": "c75e1fd1dbb3678eaa8a1114447a891c59f8c624450e7f2e5a2fada2519c4bc8"
+              },
+              "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+              "journalContextSha256": "5226e4e4a1e983f8ff56f4d7f3a30d2ac8bafedf3dba5fa6e0b0c7688e5ab8bf",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "petersburg",
+                "actor": "heinrich",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:4936",
+          "firstPrintedPage": 11472,
+          "lastPrintedPage": 11472,
+          "question": "The question was taken on the West amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11471,
+            "text": "West moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "f471d2f527bd22602992744e54cb424b1a8bf54dcf8c061c3c547c8cd15af3c8"
+          },
+          "contextTail": [
+            {
+              "page": 11471,
+              "text": "Page 221, line 6, delete \"a motor\" and insert \"an all-electric\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 221, line 7, delete \"distance traveled or other\" and insert \"a\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, line 6, before \"The\" insert \"(a)\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, line 11, delete \"or\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, line 12, delete \"electric vehicles, as the terms are\" and insert \"as the term is\" and delete \"subdivisions\" and insert \"subdivision 1a; and\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, delete line 13"
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, after line 15, insert:"
+            },
+            {
+              "page": 11471,
+              "text": "\"(b) The task force must not consider or develop recommendations that involve:"
+            },
+            {
+              "page": 11471,
+              "text": "(1) a road usage charge on the basis of vehicle miles traveled;"
+            },
+            {
+              "page": 11471,
+              "text": "(2) vehicle monitoring or tracking; or"
+            },
+            {
+              "page": 11471,
+              "text": "(3) imposition of a road usage charge on a vehicle other than an all-electric vehicle, as defined in Minnesota Statutes, section 169.011, subdivision 1a.\""
+            },
+            {
+              "page": 11471,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "0022494d3dfee32c76e05b2afbeb512283baa90996eec7d3ce58f0af673a8349",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "west",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11471,
+              "text": "West moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+              "textSha256": "f471d2f527bd22602992744e54cb424b1a8bf54dcf8c061c3c547c8cd15af3c8"
+            },
+            "chainSha256": "419d36e6a469609d68a276a1411e0989e4e9ef804939d93ea50f772bea3a9c4f",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11471,
+                "text": "Page 222, line 12, delete \"electric vehicles, as the terms are\" and insert \"as the term is\" and delete \"subdivisions\" and insert \"subdivision 1a; and\""
+              },
+              {
+                "page": 11471,
+                "text": "Page 222, delete line 13"
+              },
+              {
+                "page": 11471,
+                "text": "Page 222, after line 15, insert:"
+              },
+              {
+                "page": 11471,
+                "text": "\"(b) The task force must not consider or develop recommendations that involve:"
+              },
+              {
+                "page": 11471,
+                "text": "(1) a road usage charge on the basis of vehicle miles traveled;"
+              },
+              {
+                "page": 11471,
+                "text": "(2) vehicle monitoring or tracking; or"
+              },
+              {
+                "page": 11471,
+                "text": "(3) imposition of a road usage charge on a vehicle other than an all-electric vehicle, as defined in Minnesota Statutes, section 169.011, subdivision 1a.\""
+              },
+              {
+                "page": 11471,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:5233",
+          "firstPrintedPage": 11474,
+          "lastPrintedPage": 11475,
+          "question": "The question was taken on the Heinrich amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11473,
+            "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\"",
+            "textSha256": "c75e1fd1dbb3678eaa8a1114447a891c59f8c624450e7f2e5a2fada2519c4bc8"
+          },
+          "contextTail": [
+            {
+              "page": 11473,
+              "text": "The motion did not prevail and the amendment was not adopted."
+            },
+            {
+              "page": 11473,
+              "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\""
+            },
+            {
+              "page": 11474,
+              "text": "Page 157, delete lines 5 to 17"
+            },
+            {
+              "page": 11474,
+              "text": "Page 165, after line 5, insert:"
+            },
+            {
+              "page": 11474,
+              "text": "\"Subd. 3. State Patrol; Patrolling Highways -0- 51,000,000"
+            },
+            {
+              "page": 11474,
+              "text": "$27,700,000 in fiscal year 2023 is from the general fund for two twin engine helicopters for the State Patrol, including costs of acquisition, staff training, operations, and equipment. The proceeds from the sale of State Patrol aircraft as a result of this appropriation must be deposited in the general fund."
+            },
+            {
+              "page": 11474,
+              "text": "$1,700,000 in fiscal year 2023 is from the general fund for enhancements to aviation-based enforcement activities, including staff and equipment."
+            },
+            {
+              "page": 11474,
+              "text": "$21,600,000 in fiscal year 2023 is from the general fund for staff, training, and equipment costs of additional patrol troopers. This appropriation is available until June 30, 2025."
+            },
+            {
+              "page": 11474,
+              "text": "The base for the general fund is $17,037,000 in each of fiscal years 2024 and 2025.\""
+            },
+            {
+              "page": 11474,
+              "text": "Renumber the subdivisions in sequence"
+            },
+            {
+              "page": 11474,
+              "text": "Adjust amounts accordingly"
+            },
+            {
+              "page": 11474,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "14a2f33d455c8de5c8cebbeb136d5cffc0fb15ad5cfbb66fd7535ba9b3eab9ba",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "5226e4e4a1e983f8ff56f4d7f3a30d2ac8bafedf3dba5fa6e0b0c7688e5ab8bf",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "heinrich",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11473,
+              "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\"",
+              "textSha256": "c75e1fd1dbb3678eaa8a1114447a891c59f8c624450e7f2e5a2fada2519c4bc8"
+            },
+            "chainSha256": "3551e75a133a6309f3ea993605deef2cb284123252845b0eb6c556784d232f6b",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11474,
+                "text": "\"Subd. 3. State Patrol; Patrolling Highways -0- 51,000,000"
+              },
+              {
+                "page": 11474,
+                "text": "$27,700,000 in fiscal year 2023 is from the general fund for two twin engine helicopters for the State Patrol, including costs of acquisition, staff training, operations, and equipment. The proceeds from the sale of State Patrol aircraft as a result of this appropriation must be deposited in the general fund."
+              },
+              {
+                "page": 11474,
+                "text": "$1,700,000 in fiscal year 2023 is from the general fund for enhancements to aviation-based enforcement activities, including staff and equipment."
+              },
+              {
+                "page": 11474,
+                "text": "$21,600,000 in fiscal year 2023 is from the general fund for staff, training, and equipment costs of additional patrol troopers. This appropriation is available until June 30, 2025."
+              },
+              {
+                "page": 11474,
+                "text": "The base for the general fund is $17,037,000 in each of fiscal years 2024 and 2025.\""
+              },
+              {
+                "page": 11474,
+                "text": "Renumber the subdivisions in sequence"
+              },
+              {
+                "page": 11474,
+                "text": "Adjust amounts accordingly"
+              },
+              {
+                "page": 11474,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 11471,
+          "text": "Bahr moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+        },
+        {
+          "page": 11471,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 11471,
+          "text": "Bahr moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+        },
+        {
+          "page": 11471,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 11471,
+          "text": "West moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+        },
+        {
+          "page": 11472,
+          "text": "The question was taken on the West amendment and the roll was called. There were 64 yeas and 70 nays as follows:"
+        },
+        {
+          "page": 11472,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 11472,
+          "text": "Petersburg moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+        },
+        {
+          "page": 11473,
+          "text": "The question was taken on the Petersburg amendment and the roll was called. There were 64 yeas and 70 nays as follows: Those who voted in the affirmative were:"
+        },
+        {
+          "page": 11473,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 11473,
+          "text": "Bahr moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, line 30, delete \"(1)\" Page 157, delete lines 5 to 17 Page 159, line 31, delete \"4,000,000\" and insert \"29,000,000\" Page 160, line 9, delete \"10,000,000\" and insert \"36,000,000\" Adjust amounts accordingly"
+        },
+        {
+          "page": 11473,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 11473,
+          "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\""
+        },
+        {
+          "page": 11474,
+          "text": "The question was taken on the Heinrich amendment and the roll was called. There were 64 yeas and 70 nays as follows:"
+        },
+        {
+          "page": 11475,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 11475,
+          "text": "Torkelson moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4936",
+          "firstPrintedPage": 11472,
+          "lastPrintedPage": 11472,
+          "question": "The question was taken on the West amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11471,
+            "text": "West moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "f471d2f527bd22602992744e54cb424b1a8bf54dcf8c061c3c547c8cd15af3c8"
+          },
+          "contextTail": [
+            {
+              "page": 11471,
+              "text": "Page 221, line 6, delete \"a motor\" and insert \"an all-electric\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 221, line 7, delete \"distance traveled or other\" and insert \"a\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, line 6, before \"The\" insert \"(a)\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, line 11, delete \"or\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, line 12, delete \"electric vehicles, as the terms are\" and insert \"as the term is\" and delete \"subdivisions\" and insert \"subdivision 1a; and\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, delete line 13"
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, after line 15, insert:"
+            },
+            {
+              "page": 11471,
+              "text": "\"(b) The task force must not consider or develop recommendations that involve:"
+            },
+            {
+              "page": 11471,
+              "text": "(1) a road usage charge on the basis of vehicle miles traveled;"
+            },
+            {
+              "page": 11471,
+              "text": "(2) vehicle monitoring or tracking; or"
+            },
+            {
+              "page": 11471,
+              "text": "(3) imposition of a road usage charge on a vehicle other than an all-electric vehicle, as defined in Minnesota Statutes, section 169.011, subdivision 1a.\""
+            },
+            {
+              "page": 11471,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "0022494d3dfee32c76e05b2afbeb512283baa90996eec7d3ce58f0af673a8349",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "west",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11471,
+              "text": "West moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+              "textSha256": "f471d2f527bd22602992744e54cb424b1a8bf54dcf8c061c3c547c8cd15af3c8"
+            },
+            "chainSha256": "419d36e6a469609d68a276a1411e0989e4e9ef804939d93ea50f772bea3a9c4f",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11471,
+                "text": "Page 222, line 12, delete \"electric vehicles, as the terms are\" and insert \"as the term is\" and delete \"subdivisions\" and insert \"subdivision 1a; and\""
+              },
+              {
+                "page": 11471,
+                "text": "Page 222, delete line 13"
+              },
+              {
+                "page": 11471,
+                "text": "Page 222, after line 15, insert:"
+              },
+              {
+                "page": 11471,
+                "text": "\"(b) The task force must not consider or develop recommendations that involve:"
+              },
+              {
+                "page": 11471,
+                "text": "(1) a road usage charge on the basis of vehicle miles traveled;"
+              },
+              {
+                "page": 11471,
+                "text": "(2) vehicle monitoring or tracking; or"
+              },
+              {
+                "page": 11471,
+                "text": "(3) imposition of a road usage charge on a vehicle other than an all-electric vehicle, as defined in Minnesota Statutes, section 169.011, subdivision 1a.\""
+              },
+              {
+                "page": 11471,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:5233",
+          "firstPrintedPage": 11474,
+          "lastPrintedPage": 11475,
+          "question": "The question was taken on the Heinrich amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11473,
+            "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\"",
+            "textSha256": "c75e1fd1dbb3678eaa8a1114447a891c59f8c624450e7f2e5a2fada2519c4bc8"
+          },
+          "contextTail": [
+            {
+              "page": 11473,
+              "text": "The motion did not prevail and the amendment was not adopted."
+            },
+            {
+              "page": 11473,
+              "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\""
+            },
+            {
+              "page": 11474,
+              "text": "Page 157, delete lines 5 to 17"
+            },
+            {
+              "page": 11474,
+              "text": "Page 165, after line 5, insert:"
+            },
+            {
+              "page": 11474,
+              "text": "\"Subd. 3. State Patrol; Patrolling Highways -0- 51,000,000"
+            },
+            {
+              "page": 11474,
+              "text": "$27,700,000 in fiscal year 2023 is from the general fund for two twin engine helicopters for the State Patrol, including costs of acquisition, staff training, operations, and equipment. The proceeds from the sale of State Patrol aircraft as a result of this appropriation must be deposited in the general fund."
+            },
+            {
+              "page": 11474,
+              "text": "$1,700,000 in fiscal year 2023 is from the general fund for enhancements to aviation-based enforcement activities, including staff and equipment."
+            },
+            {
+              "page": 11474,
+              "text": "$21,600,000 in fiscal year 2023 is from the general fund for staff, training, and equipment costs of additional patrol troopers. This appropriation is available until June 30, 2025."
+            },
+            {
+              "page": 11474,
+              "text": "The base for the general fund is $17,037,000 in each of fiscal years 2024 and 2025.\""
+            },
+            {
+              "page": 11474,
+              "text": "Renumber the subdivisions in sequence"
+            },
+            {
+              "page": 11474,
+              "text": "Adjust amounts accordingly"
+            },
+            {
+              "page": 11474,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "14a2f33d455c8de5c8cebbeb136d5cffc0fb15ad5cfbb66fd7535ba9b3eab9ba",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "5226e4e4a1e983f8ff56f4d7f3a30d2ac8bafedf3dba5fa6e0b0c7688e5ab8bf",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "heinrich",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11473,
+              "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\"",
+              "textSha256": "c75e1fd1dbb3678eaa8a1114447a891c59f8c624450e7f2e5a2fada2519c4bc8"
+            },
+            "chainSha256": "3551e75a133a6309f3ea993605deef2cb284123252845b0eb6c556784d232f6b",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11474,
+                "text": "\"Subd. 3. State Patrol; Patrolling Highways -0- 51,000,000"
+              },
+              {
+                "page": 11474,
+                "text": "$27,700,000 in fiscal year 2023 is from the general fund for two twin engine helicopters for the State Patrol, including costs of acquisition, staff training, operations, and equipment. The proceeds from the sale of State Patrol aircraft as a result of this appropriation must be deposited in the general fund."
+              },
+              {
+                "page": 11474,
+                "text": "$1,700,000 in fiscal year 2023 is from the general fund for enhancements to aviation-based enforcement activities, including staff and equipment."
+              },
+              {
+                "page": 11474,
+                "text": "$21,600,000 in fiscal year 2023 is from the general fund for staff, training, and equipment costs of additional patrol troopers. This appropriation is available until June 30, 2025."
+              },
+              {
+                "page": 11474,
+                "text": "The base for the general fund is $17,037,000 in each of fiscal years 2024 and 2025.\""
+              },
+              {
+                "page": 11474,
+                "text": "Renumber the subdivisions in sequence"
+              },
+              {
+                "page": 11474,
+                "text": "Adjust amounts accordingly"
+              },
+              {
+                "page": 11474,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:5415",
+          "firstPrintedPage": 11478,
+          "lastPrintedPage": 11478,
+          "question": "The question was taken on the Torkelson amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11475,
+            "text": "Torkelson moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "788e8fcb94bec7de00e550de0346448c6079aa4c54fb9ae8d34dd4bac2049d61"
+          },
+          "contextTail": [
+            {
+              "page": 11477,
+              "text": "(i) The revenue dedicated under paragraph (h) may not be used as a substitute for traditional sources of funding for the purposes specified, but the dedicated revenue shall supplement traditional sources of funding for those purposes. Land acquired with money deposited in the game and fish fund under paragraph (h) must be open to public hunting and fishing during the open season, except that in aquatic management areas or on lands where angling easements have been acquired, fishing may be prohibited during certain times of the year and hunting may be prohibited. At least 87 percent of the money deposited in the game and fish fund for improvement, enhancement, or protection of fish and wildlife resources under paragraph (h) must be allocated for field operations."
+            },
+            {
+              "page": 11477,
+              "text": "(j) The commissioner must deposit the revenues, including interest and penalties minus any refunds, derived from the sale of items regulated under section 624.20, subdivision 1, that may be sold to persons 18 years old or older and that are not prohibited from use by the general public under section 624.21, in the state treasury and credit:"
+            },
+            {
+              "page": 11477,
+              "text": "(1) 25 percent to the volunteer fire assistance grant account established under section 88.068;"
+            },
+            {
+              "page": 11477,
+              "text": "(2) 25 percent to the fire safety account established under section 297I.06, subdivision 3; and"
+            },
+            {
+              "page": 11477,
+              "text": "(3) the remainder to the general fund."
+            },
+            {
+              "page": 11477,
+              "text": "For purposes of this paragraph, the percentage of total sales and use tax revenue derived from the sale of items regulated under section 624.20, subdivision 1, that are allowed to be sold to persons 18 years old or older and are not prohibited from use by the general public under section 624.21, is a set percentage of the total sales and use tax revenues collected in the state, with the percentage determined under Laws 2017, First Special Session chapter 1, article 3, section 39."
+            },
+            {
+              "page": 11477,
+              "text": "(k) The revenues deposited under paragraphs (a) to (j) do not include the revenues, including interest and penalties, generated by the sales tax imposed under section 297A.62, subdivision 1a, which must be deposited as provided under the Minnesota Constitution, article XI, section 15."
+            },
+            {
+              "page": 11477,
+              "text": "EFFECTIVE DATE. This section is effective July 1, 2022.\""
+            },
+            {
+              "page": 11477,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 11477,
+              "text": "Adjust amounts accordingly"
+            },
+            {
+              "page": 11477,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 11477,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "11d59fd8833d33f1528f96eecab19991cee7ea590dd4b7cddcfca44af723cb08",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "torkelson",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11475,
+              "text": "Torkelson moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+              "textSha256": "788e8fcb94bec7de00e550de0346448c6079aa4c54fb9ae8d34dd4bac2049d61"
+            },
+            "chainSha256": "d45b2faeb6019b28d528f49f0536d11cd9e584a5f9408bdfcc2ae2c4fb076967",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11477,
+                "text": "(3) the remainder to the general fund."
+              },
+              {
+                "page": 11477,
+                "text": "For purposes of this paragraph, the percentage of total sales and use tax revenue derived from the sale of items regulated under section 624.20, subdivision 1, that are allowed to be sold to persons 18 years old or older and are not prohibited from use by the general public under section 624.21, is a set percentage of the total sales and use tax revenues collected in the state, with the percentage determined under Laws 2017, First Special Session chapter 1, article 3, section 39."
+              },
+              {
+                "page": 11477,
+                "text": "(k) The revenues deposited under paragraphs (a) to (j) do not include the revenues, including interest and penalties, generated by the sales tax imposed under section 297A.62, subdivision 1a, which must be deposited as provided under the Minnesota Constitution, article XI, section 15."
+              },
+              {
+                "page": 11477,
+                "text": "EFFECTIVE DATE. This section is effective July 1, 2022.\""
+              },
+              {
+                "page": 11477,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 11477,
+                "text": "Adjust amounts accordingly"
+              },
+              {
+                "page": 11477,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 11477,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:257:HF4293:2022-04-26:11472:5",
+          "page": "11472"
+        },
+        {
+          "key": "15496:257:HF4293:2022-04-26:11474:7",
+          "page": "11474"
+        },
+        {
+          "key": "15496:257:HF4293:2022-04-26:11478:8",
+          "page": "11478"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11479:10",
+      "lrlId": "15496",
+      "eventKey": "257:HF4293:2022-04-26:11479:10",
+      "bill": "HF4293",
+      "choice": "yea",
+      "yeas": 63,
+      "nays": 70,
+      "detailDate": "2022-04-26",
+      "detailPage": "11479",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+      "detailBodySha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+      "detailBodyBytes": 146876,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "format": "pdf",
+        "date": "2022-04-26",
+        "day": 96,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.htm"
+      },
+      "detailPinOrigins": [
+        "actual-alternate-replay"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 10,
+        "description": "H.F. NO. 4293 CALENDAR FOR THE DAY Olson, B., motion Re-Referral",
+        "amendment": "",
+        "canonicalRosterSha256": "11ec3ad3079c2170ec5f5593eec18a86ebe587e1818dd8ae78e8f65a2020694d",
+        "namedListSha256": "79e8084775935a7ca83b9bd970510d62f7cd05b9c976eee16b3c10f3db007d30"
+      },
+      "stages": {
+        "tallies": 10,
+        "questions": 10,
+        "rosters": 9,
+        "outcomes": 9,
+        "explicitContext": 9
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "NO_FULL_ROSTER_MATCH",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 0,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:5415",
+          "firstPrintedPage": 11478,
+          "lastPrintedPage": 11478,
+          "question": "The question was taken on the Torkelson amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11475,
+            "text": "Torkelson moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "788e8fcb94bec7de00e550de0346448c6079aa4c54fb9ae8d34dd4bac2049d61"
+          },
+          "contextTail": [
+            {
+              "page": 11477,
+              "text": "(i) The revenue dedicated under paragraph (h) may not be used as a substitute for traditional sources of funding for the purposes specified, but the dedicated revenue shall supplement traditional sources of funding for those purposes. Land acquired with money deposited in the game and fish fund under paragraph (h) must be open to public hunting and fishing during the open season, except that in aquatic management areas or on lands where angling easements have been acquired, fishing may be prohibited during certain times of the year and hunting may be prohibited. At least 87 percent of the money deposited in the game and fish fund for improvement, enhancement, or protection of fish and wildlife resources under paragraph (h) must be allocated for field operations."
+            },
+            {
+              "page": 11477,
+              "text": "(j) The commissioner must deposit the revenues, including interest and penalties minus any refunds, derived from the sale of items regulated under section 624.20, subdivision 1, that may be sold to persons 18 years old or older and that are not prohibited from use by the general public under section 624.21, in the state treasury and credit:"
+            },
+            {
+              "page": 11477,
+              "text": "(1) 25 percent to the volunteer fire assistance grant account established under section 88.068;"
+            },
+            {
+              "page": 11477,
+              "text": "(2) 25 percent to the fire safety account established under section 297I.06, subdivision 3; and"
+            },
+            {
+              "page": 11477,
+              "text": "(3) the remainder to the general fund."
+            },
+            {
+              "page": 11477,
+              "text": "For purposes of this paragraph, the percentage of total sales and use tax revenue derived from the sale of items regulated under section 624.20, subdivision 1, that are allowed to be sold to persons 18 years old or older and are not prohibited from use by the general public under section 624.21, is a set percentage of the total sales and use tax revenues collected in the state, with the percentage determined under Laws 2017, First Special Session chapter 1, article 3, section 39."
+            },
+            {
+              "page": 11477,
+              "text": "(k) The revenues deposited under paragraphs (a) to (j) do not include the revenues, including interest and penalties, generated by the sales tax imposed under section 297A.62, subdivision 1a, which must be deposited as provided under the Minnesota Constitution, article XI, section 15."
+            },
+            {
+              "page": 11477,
+              "text": "EFFECTIVE DATE. This section is effective July 1, 2022.\""
+            },
+            {
+              "page": 11477,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 11477,
+              "text": "Adjust amounts accordingly"
+            },
+            {
+              "page": 11477,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 11477,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "11d59fd8833d33f1528f96eecab19991cee7ea590dd4b7cddcfca44af723cb08",
+          "semantic": {
+            "expected": "refer",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "torkelson",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11475,
+              "text": "Torkelson moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+              "textSha256": "788e8fcb94bec7de00e550de0346448c6079aa4c54fb9ae8d34dd4bac2049d61"
+            },
+            "chainSha256": "d45b2faeb6019b28d528f49f0536d11cd9e584a5f9408bdfcc2ae2c4fb076967",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11477,
+                "text": "(3) the remainder to the general fund."
+              },
+              {
+                "page": 11477,
+                "text": "For purposes of this paragraph, the percentage of total sales and use tax revenue derived from the sale of items regulated under section 624.20, subdivision 1, that are allowed to be sold to persons 18 years old or older and are not prohibited from use by the general public under section 624.21, is a set percentage of the total sales and use tax revenues collected in the state, with the percentage determined under Laws 2017, First Special Session chapter 1, article 3, section 39."
+              },
+              {
+                "page": 11477,
+                "text": "(k) The revenues deposited under paragraphs (a) to (j) do not include the revenues, including interest and penalties, generated by the sales tax imposed under section 297A.62, subdivision 1a, which must be deposited as provided under the Minnesota Constitution, article XI, section 15."
+              },
+              {
+                "page": 11477,
+                "text": "EFFECTIVE DATE. This section is effective July 1, 2022.\""
+              },
+              {
+                "page": 11477,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 11477,
+                "text": "Adjust amounts accordingly"
+              },
+              {
+                "page": 11477,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 11477,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:5558",
+          "firstPrintedPage": 11478,
+          "lastPrintedPage": 11479,
+          "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+          "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+          "yeas": 69,
+          "nays": 64,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11478,
+            "text": "Petersburg offered an amendment to H. F. No. 4293, the second engrossment, as amended.",
+            "textSha256": "bc4fdb8446ca1a4372f44ffa4136e4ebdb21909f311b87b96fcefcc9d000f81a"
+          },
+          "contextTail": [
+            {
+              "page": 11478,
+              "text": "Petersburg offered an amendment to H. F. No. 4293, the second engrossment, as amended."
+            },
+            {
+              "page": 11478,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 11478,
+              "text": "Howard raised a point of order pursuant to rule 3.21 that the Petersburg amendment was not in order. Speaker pro tempore Wolgamott ruled the point of order well taken and the Petersburg amendment out of order."
+            },
+            {
+              "page": 11478,
+              "text": "Albright appealed the decision of Speaker pro tempore Wolgamott."
+            },
+            {
+              "page": 11478,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "a9d89c3e395b6ff8971e91d2066c58ae71d3dd6534e61fc365513aab7358b353",
+          "canonicalRosterSha256": "9069a7a0959aa1706aede50089786ccfc18211b11fe93e2f6fc7315fd2cebc30",
+          "journalContextSha256": "bb7f73f21ab941c4127d7a7ec0195e262e184f0d8fbd5ea2c3b05ede5885f9b3",
+          "semantic": {
+            "expected": "refer",
+            "actual": "appeal",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11478,
+              "text": "Petersburg offered an amendment to H. F. No. 4293, the second engrossment, as amended.",
+              "textSha256": "bc4fdb8446ca1a4372f44ffa4136e4ebdb21909f311b87b96fcefcc9d000f81a"
+            },
+            "chainSha256": "cacacd5e8cd1c477aa5f08c9a933a4c98c592d9264f4c989edb2143b155b8763",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11478,
+                "text": "Murphy"
+              },
+              {
+                "page": 11478,
+                "text": "Stephenson"
+              },
+              {
+                "page": 11478,
+                "text": "The motion did not prevail and the amendment was not adopted."
+              },
+              {
+                "page": 11478,
+                "text": "Petersburg offered an amendment to H. F. No. 4293, the second engrossment, as amended."
+              },
+              {
+                "page": 11478,
+                "text": "POINT OF ORDER"
+              },
+              {
+                "page": 11478,
+                "text": "Howard raised a point of order pursuant to rule 3.21 that the Petersburg amendment was not in order. Speaker pro tempore Wolgamott ruled the point of order well taken and the Petersburg amendment out of order."
+              },
+              {
+                "page": 11478,
+                "text": "Albright appealed the decision of Speaker pro tempore Wolgamott."
+              },
+              {
+                "page": 11478,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:5769",
+          "firstPrintedPage": 11481,
+          "lastPrintedPage": 11482,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 70,
+          "nays": 63,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11480,
+            "text": "H. F. No. 4293, A bill for an act relating to state government; appropriating money for certain government agencies and pension plans; allowing certain contracts; determining acceptance of certain collateral by the executive council; designating Juneteenth; defining certain terms; specifying emergency management provisions; modifying data practices provisions; amending provisions of the Legislative Salary Council; changing the revolving fund for services rate and statewide systems services; providing changes to state budget and finance sections; moving the Office of Collaborations and Dispute Resolution under the Department of Administration; establishing the Office of Enterprise Translations; creating the language access service account; changing provisions for grant administration, solicitation process, affirmative action measures, technology accessibility standards, hiring processes, salary differential benefits, supported work practices, deposit and investment of local public funds",
+            "textSha256": "ff82a2eb5edbf20f6dcbe50a1c9f0ca17d66b0551143427f0deefef657fd7c31"
+          },
+          "contextTail": [
+            {
+              "page": 11479,
+              "text": "Quam"
+            },
+            {
+              "page": 11479,
+              "text": "Daniels"
+            },
+            {
+              "page": 11479,
+              "text": "Grossell"
+            },
+            {
+              "page": 11479,
+              "text": "Koznick"
+            },
+            {
+              "page": 11479,
+              "text": "Nelson, N."
+            },
+            {
+              "page": 11479,
+              "text": "Raleigh"
+            },
+            {
+              "page": 11480,
+              "text": "Those who voted in the negative were: Acomb Edelson Hausman Liebling Nelson, M. Sundin Agbaje Elkins Her Lillie Noor Thompson Bahner Feist Hollins Lippert Olson, L. Vang Becker-Finn Fischer Hornstein Lislegard Pelowski Wazlawik Berg Frazier Howard Long Pinto Winkler Bernardy Frederick Huot Mariani Pryor Wolgamott Bierman Freiberg Jordan Marquart Reyer Xiong, J. Boldon Gomez Keeler Masin Richardson Xiong, T. Carlson Greenman Klevorn Moller Sandell Youakim Christensen Hansen, R. Koegel Moran Sandstede Spk. Hortman Davnie Hanson, J. Kotyza-Witthuhn Morrison Schultz Ecklund Hassan Lee Murphy Stephenson"
+            },
+            {
+              "page": 11480,
+              "text": "The motion did not prevail."
+            },
+            {
+              "page": 11480,
+              "text": "Franke was excused for the remainder of today's session."
+            },
+            {
+              "page": 11481,
+              "text": "The bill, as amended, was placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "670654c5089b6ac7abc88d05547c5d495195693edbbef536e7e457e57adeeff9",
+          "canonicalRosterSha256": "69d42f87f3de064bf8cefd57728e15f2fe7d2e23b14fd7fdbb1f966a043ab762",
+          "journalContextSha256": "8ae1e56b47397997ff2168d7af0ed46af1457707d62bafb9ec36e9d8e90d2fdd",
+          "semantic": {
+            "expected": "refer",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11480,
+              "text": "H. F. No. 4293, A bill for an act relating to state government; appropriating money for certain government agencies and pension plans; allowing certain contracts; determining acceptance of certain collateral by the executive council; designating Juneteenth; defining certain terms; specifying emergency management provisions; modifying data practices provisions; amending provisions of the Legislative Salary Council; changing the revolving fund for services rate and statewide systems services; providing changes to state budget and finance sections; moving the Office of Collaborations and Dispute Resolution under the Department of Administration; establishing the Office of Enterprise Translations; creating the language access service account; changing provisions for grant administration, solicitation process, affirmative action measures, technology accessibility standards, hiring processes, salary differential benefits, supported work practices, deposit and investment of local public funds, Minnesota State Colleges and Universities, burial grounds, manufactured homes, managed natural landscapes, military salary differential, Mississippi River Parkway Commission, campaign finance and elections, barbering, and cosmetology; permitting certain local licenses; creating certain separation and retention incentive programs; requiring an Office of Small Agency study; establishing State Emblems Redesign Commission, Legislative Task Force on Aging, and Advisory Committee on Service Worker Standards; making policy and technical changes to various military and veterans affairs provisions, including provisions related to veterans housing, veteran benefits, veterans services, veterans bonus program, and Veterans Service Office grant program; creating a Veterans Service Office grant program; determining actuarial assumption for investment rate of return and direct state aid; providing for allocation of federal transportation-related funds; providing various policy changes to transportation-related provisions; establishing a working group and a task force; authorizing the sale and issuance of state bonds; requiring reports; setting certain fees; amending Minnesota Statutes 2020, sections 3.303, subdivision 6; 4.075, by adding subdivisions; 5B.06; 9.031, subdivision 3; 10.55; 10A.273, subdivision 1; 12.03, by adding subdivisions; 12.21, subdivision 2; 12.31, subdivision 2; 12.35, subdivision 4; 12.36; 13.04, subdivision 4; 13.072, subdivision 1; 15A.0825, subdivisions 1, 2, 3; 16A.126, subdivision 1; 16A.1286, subdivision 2; 16A.15, subdivision 3; 16B.33, subdivisions 1, 3, 3a, by adding a subdivision; 16B.98, by adding a subdivision; 16C.10, subdivision 2; 16C.32, subdivision 1; 43A.01, subdivision 2; 43A.02, by adding subdivisions; 43A.04, subdivisions 1a, 4, 7; 43A.09; 43A.10, subdivisions 2a, 7; 43A.14; 43A.15, subdivision 14, by adding a subdivision; 43A.183, subdivisions 1, 2; 43A.19, subdivision 1; 43A.191; 43A.21, subdivisions 1, 2, 3, by adding a subdivision; 43A.36, subdivision 1; 43A.421; 82.75, subdivision 8; 118A.09, subdivisions 1, 2; 136F.02, subdivision 1; 138.081, subdivision 3; 138.665, subdivision 2; 154.001, subdivision 2; 154.003; 154.01; 154.02, subdivisions 1, 4, 5, by adding subdivisions; 154.05; 154.07, subdivision 1; 154.08; 154.09; 154.11, subdivision 1, by adding a subdivision; 155A.20; 155A.23, subdivisions 8, 11, 18, by adding a subdivision; 155A.25, subdivision 1a; 155A.27, subdivisions 1, 5a, 6, 10, by adding a subdivision; 155A.271, subdivision 1; 155A.29, subdivision 1; 155A.30, subdivisions 2, 3, 4, 11; 160.08,",
+              "textSha256": "ff82a2eb5edbf20f6dcbe50a1c9f0ca17d66b0551143427f0deefef657fd7c31"
+            },
+            "chainSha256": "f8f1134151603d6e167eb0616fa12f2bffd8064be16860f9a96c40812bdc721c",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11479,
+                "text": "Nelson, N."
+              },
+              {
+                "page": 11479,
+                "text": "Raleigh"
+              },
+              {
+                "page": 11480,
+                "text": "Those who voted in the negative were: Acomb Edelson Hausman Liebling Nelson, M. Sundin Agbaje Elkins Her Lillie Noor Thompson Bahner Feist Hollins Lippert Olson, L. Vang Becker-Finn Fischer Hornstein Lislegard Pelowski Wazlawik Berg Frazier Howard Long Pinto Winkler Bernardy Frederick Huot Mariani Pryor Wolgamott Bierman Freiberg Jordan Marquart Reyer Xiong, J. Boldon Gomez Keeler Masin Richardson Xiong, T. Carlson Greenman Klevorn Moller Sandell Youakim Christensen Hansen, R. Koegel Moran Sandstede Spk. Hortman Davnie Hanson, J. Kotyza-Witthuhn Morrison Schultz Ecklund Hassan Lee Murphy Stephenson"
+              },
+              {
+                "page": 11480,
+                "text": "The motion did not prevail."
+              },
+              {
+                "page": 11480,
+                "text": "Franke was excused for the remainder of today's session."
+              },
+              {
+                "page": 11480,
+                "text": "H. F. No. 4293, A bill for an act relating to state government; appropriating money for certain government agencies and pension plans; allowing certain contracts; determining acceptance of certain collateral by the executive council; designating Juneteenth; defining certain terms; specifying emergency management provisions; modifying data practices provisions; amending provisions of the Legislative Salary Council; changing the revolving fund for services rate and statewide systems services; providing changes to state budget and finance sections; moving the Office of Collaborations and Dispute Resolution under the Department of Administration; establishing the Office of Enterprise Translations; creating the language access service account; changing provisions for grant administration, solicitation process, affirmative action measures, technology accessibility standards, hiring processes, salary differential benefits, supported work practices, deposit and investment of local public funds, Minnesota State Colleges and Universities, burial grounds, manufactured homes, managed natural landscapes, military salary differential, Mississippi River Parkway Commission, campaign finance and elections, barbering, and cosmetology; permitting certain local licenses; creating certain separation and retention incentive programs; requiring an Office of Small Agency study; establishing State Emblems Redesign Commission, Legislative Task Force on Aging, and Advisory Committee on Service Worker S"
+              },
+              {
+                "page": 11481,
+                "text": "subdivision 7; 160.266, by adding a subdivision; 161.088, subdivisions 1, 2, 4, 5, as amended, by adding a subdivision; 161.115, by adding a subdivision; 161.14, by adding subdivisions; 161.1419, subdivision 2; 162.07, subdivision 2; 162.13, subdivisions 2, 3; 168.002, by adding a subdivision; 168.1235, subdivision 1; 168.1253, subdivision 3; 168.27, subdivision 11; 168.327, subdivisions 2, 3; 168.33, subdivision 7; 168.345; 168A.01, subdivision 17b, by adding a subdivision; 168A.04, subdivisions 1, 4; 168A.05, subdivision 3; 168A.11, subdivision 3; 168A.151, subdivision 1; 168A.152, subdivisions 1, 1a; 168B.07, subdivision 3, by adding subdivisions; 169.14, by adding a subdivision; 169.18, subdivision 3; 169.8261; 171.01, by adding a subdivision; 171.06, subdivision 2, by adding a subdivision; 171.061, subdivision 4; 171.0705, by adding a subdivision; 171.12, subdivision 1a; 171.13, subdivision 1a; 174.52, subdivision 3; 197.608, subdivisions 4, 6; 197.79, subdivisions 1, 2, 3, 5, 10; 201.061, subdivision 3; 201.071, subdivisions 1, 3, 8; 201.091, subdivision 2; 201.12, subdivision 2; 201.13, subdivision 3; 201.1611, subdivision 1; 202A.16, subdivision 1; 203B.01, by adding a subdivision; 203B.02, by adding a subdivision; 203B.07, subdivisions 1, 2, 3; 203B.081, subdivisions 1, 2, 3; 203B.11, subdivision 1; 203B.121, subdivision 3; 203B.16, subdivision 2; 203B.21, subdivisions 1, 3; 203B.23, subdivision 2; 203B.28; 204B.06, subdivision 4a; 204B.09, subdivision 1; 204B.13, by"
+              },
+              {
+                "page": 11481,
+                "text": "The bill, as amended, was placed upon its final passage."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 11478,
+          "text": "The question was taken on the Torkelson amendment and the roll was called. There were 64 yeas and 70 nays as follows:"
+        },
+        {
+          "page": 11478,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 11478,
+          "text": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called. There were 69 yeas and 64 nays as follows:"
+        },
+        {
+          "page": 11479,
+          "text": "Olson, B., moved that H. F. No. 4293, as amended, be re-referred to the Committee on Agriculture Finance and Policy."
+        },
+        {
+          "page": 11479,
+          "text": "The question was taken on the Olson, B., motion and the roll was called. There were 63 yeas and 70 nays as follows:"
+        },
+        {
+          "page": 11480,
+          "text": "The motion did not prevail."
+        },
+        {
+          "page": 11481,
+          "text": "The question was taken on the passage of the bill and the roll was called. There were 70 yeas and 63 nays as follows:"
+        }
+      ],
+      "exactRosterMatches": [],
+      "knownCompetitors": [],
+      "status": "HOLD_NO_FULL_ROSTER",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:SF2677:2022-04-29:12455:7",
+      "lrlId": "15496",
+      "eventKey": "257:SF2677:2022-04-29:12455:7",
+      "bill": "SF2677",
+      "choice": "yea",
+      "yeas": 124,
+      "nays": 5,
+      "detailDate": "2022-04-29",
+      "detailPage": "12455",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+      "detailBodySha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+      "detailBodyBytes": 123069,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0429099.pdf",
+        "sha256": "bed5d3eb151f419f9b92da7e27dc794b927fc302f9a9845f165ca81d99681643",
+        "bytes": 1574254,
+        "format": "pdf",
+        "date": "2022-04-29",
+        "day": 99,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0429099.htm"
+      },
+      "detailPinOrigins": [
+        "actual-alternate-replay"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 7,
+        "description": "S.F. NO. 2677 MESSAGES FROM THE SENATE Repassage, as amended by Conference",
+        "amendment": "",
+        "canonicalRosterSha256": "ce6cef67079f9c1b5b2dc447c36bca951bea0bc2fafe97a2cda92494de8ca08b",
+        "namedListSha256": "083f842f9701ca156d7890785d1cdda4aace7bc26370098b808f664ed9d75a92"
+      },
+      "stages": {
+        "tallies": 7,
+        "questions": 7,
+        "rosters": 7,
+        "outcomes": 7,
+        "explicitContext": 7
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "NO_FULL_ROSTER_MATCH",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 0,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "nearPageParsedRolls": [],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 12454,
+          "text": "Pelowski moved that the report of the Conference Committee on S. F. No. 2677 be adopted and that the bill be repassed as amended by the Conference Committee. The motion prevailed."
+        },
+        {
+          "page": 12455,
+          "text": "The bill was read for the third time, as amended by Conference, and placed upon its repassage. The question was taken on the repassage of the bill and the roll was called. There were 124 yeas and 5 nays as follows: Those who voted in the affirmative were:"
+        },
+        {
+          "page": 12455,
+          "text": "S. F. No. 2673 was reported to the House."
+        },
+        {
+          "page": 12455,
+          "text": "Mariani moved to amend S. F. No. 2673, the third engrossment, as follows: Delete everything after the enacting clause and insert the following language of H. F. No. 4608, the second engrossment:"
+        }
+      ],
+      "exactRosterMatches": [],
+      "knownCompetitors": [],
+      "status": "HOLD_NO_FULL_ROSTER",
+      "visualReview": false
+    }
+  ],
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "newStrongPromotion": false,
+  "activationAllowed": false
+}
