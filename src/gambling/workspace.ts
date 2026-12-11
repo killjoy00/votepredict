@@ -3,6 +3,7 @@ import {pool} from '@/lib/db';
 import {GAMBLING_POLICY_PINS} from '@/evidence/2027-gambling-policy-pins';
 import {previewRoster,PREVIEW_ARCHIVE_SQL,archiveParams,reviewPreviewArchive,type ArchiveRow,type PolicyItem} from '@/legislators/preseason-preview';
 import {loadGamblingDashboard,type GamblingBillRecord} from './intelligence';
+import {GAMBLING_NAMED_CHOICE_HOLDS_JSON} from './evidence-display';
 import {DIRECTORY_SQL,type DirectoryMembership} from '@/legislators/directory';
 import {classifyGamblingBill} from './policy';
 import {gamingFinanceLead,inSection,type BillLeadFlags,type Section} from './workspace-filters';
@@ -15,7 +16,7 @@ export type Roll={id:string;bill_id:string;occurred_on:string;chamber:string;kin
 export type Version={id:string;bill_id:string;version_key:string;published_on:string|null;source_url:string|null;has_text:boolean;extracts:Record<string,string|null>};
 export type Author={bill_id:string;name:string;role:string;source_url:string|null;membership_id:string};
 export type Evidence={id:string;bill_id:string|null;membership_id:string|null;name:string|null;session_slug:string|null;kind:string;stance:string|null;claim:string;excerpt:string|null;quality:string;relevance:string;topic:string|null;published_on:string|null;observed_on:string;source_url:string};
-export type Member=DirectoryMembership & {votes:number;yeas:number;nays:number;conflicts:number;records:number;supports:number;opposes:number;committees:string[]};
+export type Member=DirectoryMembership & {votes:number;yeas:number;nays:number;conflicts:number;held:number;records:number;supports:number;opposes:number;committees:string[]};
 export type Forecast={id:string;bill_id:string|null;label:string;target_kind:string;status:string;updated_on:string;probability:number|null;generated_on:string|null;calibration:string|null};
 type FinanceRow=StoredCampaignFinanceEvidenceRow & {membership_id:string;legislator_id:string;name:string;session_slug:string};
 export type FinanceLead={membership_id:string;legislator_id:string;member:string;session:string;name:string;kind:string;amount:number;count:number;source_url:string;cycle:string;direction?:string;employer?:string};
@@ -81,16 +82,20 @@ export const FORECASTS_SQL=`SELECT f.id,f.bill_id,CASE WHEN f.bill_id IS NOT NUL
  FROM forecasts f LEFT JOIN bills b ON b.id=f.bill_id LEFT JOIN proposals p ON p.id=f.proposal_id
  LEFT JOIN LATERAL (SELECT passage_probability,generated_at,calibration_status FROM forecast_revisions WHERE forecast_id=f.id ORDER BY revision_number DESC LIMIT 1) r ON true
  WHERE f.owner_user_id=$1 AND f.archived_at IS NULL ORDER BY f.updated_at DESC`;
-export const MEMBER_VOTES_SQL=`WITH distinct_choices AS (
- SELECT mv.membership_id,ve.id AS event_id,
+export const MEMBER_VOTES_SQL=`WITH holds AS (
+ SELECT * FROM jsonb_to_recordset($2::jsonb) AS h(identifier text,session_slug text,occurred_on date)
+ ), distinct_choices AS (
+ SELECT mv.membership_id,ve.id AS event_id,h.identifier IS NOT NULL AS held,
  CASE WHEN count(DISTINCT mv.choice)=1 THEN min(mv.choice) END AS choice
  FROM member_votes mv JOIN vote_events ve ON ve.id=mv.vote_event_id JOIN memberships m ON m.id=mv.membership_id
- JOIN bills b ON b.id=ve.bill_id AND b.session_id=ve.session_id
+ JOIN bills b ON b.id=ve.bill_id AND b.session_id=ve.session_id JOIN legislative_sessions s ON s.id=ve.session_id
+ LEFT JOIN holds h ON h.identifier=b.identifier AND h.session_slug=s.slug AND h.occurred_on=ve.occurred_on::date
  WHERE ve.bill_id=ANY($1::uuid[]) AND m.session_id=ve.session_id AND m.chamber_id=ve.chamber_id
- GROUP BY mv.membership_id,ve.id
+ GROUP BY mv.membership_id,ve.id,h.identifier
  ) SELECT membership_id,count(*)::int AS votes,
- count(*) FILTER(WHERE choice='yea')::int AS yeas,count(*) FILTER(WHERE choice='nay')::int AS nays,
- count(*) FILTER(WHERE choice IS NULL)::int AS conflicts
+ count(*) FILTER(WHERE NOT held AND choice='yea')::int AS yeas,count(*) FILTER(WHERE NOT held AND choice='nay')::int AS nays,
+ count(*) FILTER(WHERE NOT held AND choice IS NULL)::int AS conflicts,
+ count(*) FILTER(WHERE held)::int AS held
  FROM distinct_choices GROUP BY membership_id`;
 export type SharedGamblingVote={id:string;bill_id:string;occurred_on:string;motion:string;source_url:string;yeas:number;nays:number;left_choice:string|null;right_choice:string|null};
 export const SHARED_GAMBLING_SQL=`WITH choices AS (
@@ -181,7 +186,7 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
       projectedPolicies[member.lrlId]=reviewPreviewArchive(member,result.rows).policies.filter(p=>p.topic===pin.statement.topic&&p.source===pin.sourceUrl&&p.bodySha===pin.sourceBodySha256&&p.exactQuote===pin.statement.exactQuote);
     }
   }
-  const voteCounts=needMembers?(await client.query<{membership_id:string;votes:number;yeas:number;nays:number;conflicts:number}>(MEMBER_VOTES_SQL,[allIds])).rows:[];
+  const voteCounts=needMembers?(await client.query<{membership_id:string;votes:number;yeas:number;nays:number;conflicts:number;held:number}>(MEMBER_VOTES_SQL,[allIds,GAMBLING_NAMED_CHOICE_HOLDS_JSON])).rows:[];
   const roles=needMembers?(await client.query<{membership_id:string;committees:string[]}>(ROLES_SQL)).rows:[];
   const voteBy=new Map(voteCounts.map(r=>[r.membership_id,r]));
   const roleBy=new Map(roles.map(r=>[r.membership_id,r.committees]));
@@ -192,7 +197,7 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
     // Preserve stored explicit statement directions, never derive them from votes, money or party.
     const statements=records.filter(e=>['related_statement','direct_statement','member_statement'].includes(e.kind)&&['official','member_primary'].includes(e.quality)&&(e.topic!==null&&knownTopics.includes(e.topic)||e.bill_id!==null&&bills.some(b=>b.billId===e.bill_id&&b.scope==='direct')));
     const v=voteBy.get(m.membership_id);
-    return {...m,votes:v?.votes??0,yeas:v?.yeas??0,nays:v?.nays??0,conflicts:v?.conflicts??0,records:records.length,supports:statements.filter(e=>e.stance==='supports').length,opposes:statements.filter(e=>e.stance==='opposes').length,committees:roleBy.get(m.membership_id)??[]};
+    return {...m,votes:v?.votes??0,yeas:v?.yeas??0,nays:v?.nays??0,conflicts:v?.conflicts??0,held:v?.held??0,records:records.length,supports:statements.filter(e=>e.stance==='supports').length,opposes:statements.filter(e=>e.stance==='opposes').length,committees:roleBy.get(m.membership_id)??[]};
   });
   const validSelection=(id:string)=>members.some(m=>m.membership_id===id&&(session==='all'||m.session_slug===session));
   const shared=needMembers&&left!==right&&validSelection(left)&&validSelection(right)?(await client.query<SharedGamblingVote>(SHARED_GAMBLING_SQL,[allIds,left,right])).rows:[];
