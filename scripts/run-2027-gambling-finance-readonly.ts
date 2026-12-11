@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {Pool} from 'pg';
-import {assertGamblingFinanceReadOnlyApproval} from '../src/evidence/2027-gambling-finance-execution-plan.js';
+import {assertGamblingFinanceReadOnlyApproval,assertFinanceLayoutReplayMode} from '../src/evidence/2027-gambling-finance-execution-plan.js';
 import {reviewFinanceContributionBlocks} from '../src/evidence/2027-gambling-finance-transaction-candidates.js';
 import {buildGamblingFinanceScanPlan,locateFinanceScheduleLeads,verifyFinanceScanOriginal,type BlobRow} from '../src/evidence/2027-gambling-finance-schedule-review.js';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
@@ -17,7 +17,9 @@ async function main(){
  // only; never run on a PR or acquire another report from a publisher.
  if(process.argv.length!==4||process.argv[2]!=='--scan'||!/^(?:[1-9]|10|11)$/.test(process.argv[3])||
  process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT||!process.env.NEON_API_KEY)throw Error('FINANCE_SCAN_APPROVAL');
- assertGamblingFinanceReadOnlyApproval(process.env,JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH??'','utf8')));
+ const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH??'','utf8'));
+ assertGamblingFinanceReadOnlyApproval(process.env,event);
+ assertFinanceLayoutReplayMode(event,false);
  const targets=shards[Number(process.argv[3])-1];
  if(!targets?.length||targets.length>20||targets.reduce((n,t)=>n+t.bytes,0)>16*1024*1024)throw Error('FINANCE_SCAN_SHARD');
  const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY,projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
