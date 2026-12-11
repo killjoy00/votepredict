@@ -1,0 +1,29 @@
+name: Minnesota HF1952 two-roll public research only
+on:
+  push:
+    branches:
+      - evidence/1697-mn-source-verification-checkpoint
+    paths:
+      - .github/workflows/minnesota-hf1952-zero-yea.yml
+      - scripts/probe-2027-minnesota-hf1952-zero-yea.mjs
+      - tests/2027-minnesota-hf1952-zero-yea.test.mjs
+permissions:
+  contents: read
+jobs:
+  research:
+    if: github.repository == 'killjoy00/votepredict' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Offline scope and negative controls
+        run: node --test tests/2027-minnesota-hf1952-zero-yea.test.mjs
+      - name: Install PDF layout tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Exactly two approved source bodies and two roll layouts
+        run: node scripts/probe-2027-minnesota-hf1952-zero-yea.mjs
