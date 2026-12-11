@@ -23,6 +23,10 @@ jobs:
         run: node --test tests/2027-minnesota-approved-three-pdfs.test.mjs
       - name: Verify PDF tools
         run: |
+          if ! command -v pdfinfo || ! command -v pdftotext; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
           command -v pdfinfo
           command -v pdftotext
       - name: Approved public research only (no environment or credentials)
