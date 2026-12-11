@@ -1,0 +1,27 @@
+name: Minnesota next two baseline routes - public metadata only
+on:
+  push:
+    branches:
+      - evidence/1697-mn-source-verification-checkpoint
+    paths:
+      - .github/workflows/minnesota-next-baseline-metadata.yml
+      - scripts/probe-2027-minnesota-next-baseline-metadata.mjs
+      - tests/2027-minnesota-next-baseline-metadata.test.mjs
+permissions:
+  contents: read
+jobs:
+  metadata:
+    if: github.repository == 'killjoy00/votepredict' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Exact scope and negative controls (offline)
+        run: node --test tests/2027-minnesota-next-baseline-metadata.test.mjs
+      - name: Four exact public HEAD requests only
+        run: node scripts/probe-2027-minnesota-next-baseline-metadata.mjs
