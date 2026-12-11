@@ -80,7 +80,7 @@ export async function captureSupplementalOriginal(pin:SupplementalPin,batch:Supp
 type Capture={pin:SupplementalPin;data:{raw:Buffer;observedAt:string}};
 type Failure={sourceUrl:string;state:string};
 export async function archiveSupplementalOriginalBatch(client:Pick<PoolClient,'query'>,batch:SupplementalBatch,approved:readonly SupplementalBatch[],day:string,runId:string,captured:Capture[],failures:Failure[],budget:PreseasonBudget){
- if(!isBatch(batch.id)||!approved.some(b=>isDeepStrictEqual(b,batch))||day<'2026-12-06'||day>='2027-01-12'||!/^\d{1,20}:1$/.test(runId)||!captured.length||captured.length+failures.length!==batch.sources.length||budget.requests>PRESEASON_LIMITS.sources||budget.bytes>PRESEASON_LIMITS.maxBytes)throw Error('SUPPLEMENTAL_ARCHIVE_SCOPE');
+ if(!isBatch(batch.id)||!approved.some(b=>isDeepStrictEqual(b,batch))||day<'2026-12-06'||day>='2027-01-12'||!/^\d{1,20}:1$/.test(runId)||!captured.length||captured.length+failures.length!==batch.sources.length||!int(budget.requests,captured.length,batch.sources.length)||!int(budget.bytes,captured.reduce((n,c)=>n+c.data.raw.length,0),PRESEASON_LIMITS.maxBytes))throw Error('SUPPLEMENTAL_ARCHIVE_SCOPE');
  const pins=new Map(batch.sources.map(p=>[p.sourceUrl,p])),observed=[...captured.map(c=>c.pin.sourceUrl),...failures.map(f=>f.sourceUrl)];
  if(pins.size!==batch.sources.length||new Set(observed).size!==pins.size||observed.some(u=>!pins.has(u))||captured.some(c=>!isDeepStrictEqual(c.pin,pins.get(c.pin.sourceUrl))))throw Error('SUPPLEMENTAL_BATCH_MEMBERSHIP');
  for(const c of captured){
@@ -88,6 +88,12 @@ export async function archiveSupplementalOriginalBatch(client:Pick<PoolClient,'q
   if(!Number.isFinite(Date.parse(c.data.observedAt))||Math.abs(Date.now()-Date.parse(c.data.observedAt))>300000)throw Error('SUPPLEMENTAL_CLOCK');
  }
  await assertArchiveDailySlot(client,batch.id,day);
+ const prerequisite=(await client.query<{ok:boolean}>(String.raw`
+ WITH events AS MATERIALIZED (SELECT sha256,body,convert_from(body,'UTF8')::jsonb v FROM evidence_content_blobs WHERE media_type=$1 AND octet_length(body)<=131072)
+ SELECT EXISTS(SELECT 1 FROM events e WHERE e.sha256='cc52353c3b0d4cb77396d0c1a4bb6504c7d5537294af5fd735a70455cdcb0e75' AND encode(sha256(e.body),'hex')=e.sha256 AND e.v->>'batch'='government-document-1' AND e.v->>'auth'='existing-protected-neon-role-switch' AND e.v->>'state'='completed' AND e.v->'summary'->>'failed'='0' AND e.v->'summary'->>'targets'='18'
+ AND (e.v->'summary'->>'rawBodiesRetained')::int+(e.v->'summary'->>'previouslyArchived')::int=18
+ AND EXISTS(SELECT 1 FROM events s WHERE s.sha256='890ed4ed48b28000d66e1c44dfc4272a9932c5d43f0eca1cd465f332b22a4ec5' AND s.v->>'state'='started' AND s.v->>'runId'=e.v->>'runId' AND s.v->>'batch'=e.v->>'batch' AND s.v->>'day'=e.v->>'day' AND s.v->>'auth'='existing-protected-neon-role-switch' AND encode(sha256(s.body),'hex')=s.sha256)) AS ok`,[PRESEASON_EVENT_TYPE])).rows[0]?.ok;
+ if(prerequisite!==true)throw Error('SUPPLEMENTAL_FIRST_TRANCHE_GATE');
  // The entire selected scope must still be unretained. Any partial retry
  // needs a separately reviewed exact recovery; do not reacquire successes.
  const prior=(await client.query<{bodies:number;receipts:number}>(String.raw`
