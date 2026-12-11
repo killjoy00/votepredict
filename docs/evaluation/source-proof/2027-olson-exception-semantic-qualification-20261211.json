@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "sourceHead": "d69bbc9e05a8bd75a28f464347a925be4ac7e2ce",
+  "scope": "Seven exceptional staged Michigan events only; semantic corroboration and qualification overlay, not reconstruction or admission.",
+  "inputs": [
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-committee-20261206.json",
+      "blob": "7b7844798643e38b8539794f9815f35d0935308a"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-final-six-20261206.json",
+      "blob": "d8ab83f070b89ef9ed9b35dab500b6db67b3b13e"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-floor-3-20261206.json",
+      "blob": "e69b74eed1f41ea7cf22ed63b0a4cbe78427d11e"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-operator-reconciliation-20261207.json",
+      "blob": "1a03dadee6c97021cb58f9fc6e49c834a0536144"
+    }
+  ],
+  "summary": {
+    "reviewed": 7,
+    "referralOnly": 4,
+    "adverseReport": 1,
+    "passageEventCorroborated": 2,
+    "existingNamedChoicesChanged": 0,
+    "newNamedChoices": 0,
+    "originalsRetained": 0,
+    "independentReviewPending": 7
+  },
+  "rows": [
+    {
+      "eventKey": "MI:House:2011-05-18:committee:10:48",
+      "bill": "HB4582",
+      "date": "2011-05-18",
+      "meetingDate": null,
+      "actionKind": "committee_referral",
+      "choice": "yea",
+      "yeas": 17,
+      "nays": 0,
+      "outcome": "Reported favorably with referral recommendation",
+      "journalPin": {
+        "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-18-045.pdf",
+        "sha256": "3e867da5edf7620cc0dc82551bbd3d4496e0cc787401bf6627d7f905a7feb670",
+        "bytes": 55722,
+        "archiveDisposition": "EXISTING_FROZEN_BATCH",
+        "frozenBatch": "state-original-5",
+        "originalRetained": false,
+        "receipt": null
+      },
+      "firstPrintedPage": 724,
+      "lastPrintedPage": 724,
+      "listLocator": {
+        "pdfPage": 10,
+        "line": 48
+      },
+      "listProofSha256": "27b4ebbe0cb534befe5bc5b206d89b2f6614389d970893a0fc908e15a87358c5",
+      "contextSha256": "f5370abf41db3e37583745739058e91a917cce7802bcb2359f0ddd0587cb6fa6",
+      "questionEvidenceLines": [
+        {
+          "p": 10,
+          "line": 42,
+          "text": "With the recommendation that the bill be referred to the Committee on Agriculture."
+        },
+        {
+          "p": 10,
+          "line": 45,
+          "text": "Favorable Roll Call"
+        },
+        {
+          "p": 10,
+          "line": 47,
+          "text": "To Report Out:"
+        }
+      ],
+      "officialHistory": {
+        "url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2011-HB-4582",
+        "date": "2011-05-18",
+        "journal": 45,
+        "page": 724,
+        "action": "recommendation for referral to Agriculture; House concurred",
+        "subsequent": "Separate House passage 2011-10-26 roll 428, 103–5."
+      },
+      "historyProofType": "publisher rendered text; no exact body fingerprint or new retention; corroborates question/date/journal/page only",
+      "semanticDisposition": "PROCEDURAL_REFERRAL_ONLY",
+      "directionalPassageInferenceAllowed": false,
+      "qualification": "A favorable referral recommendation is not a recommendation to pass the bill.",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "independentReviewRequired": true
+    },
+    {
+      "eventKey": "MI:House:2011-05-18:committee:11:6",
+      "bill": "HB4583",
+      "date": "2011-05-18",
+      "meetingDate": null,
+      "actionKind": "committee_referral",
+      "choice": "yea",
+      "yeas": 17,
+      "nays": 0,
+      "outcome": "Reported favorably with referral recommendation",
+      "journalPin": {
+        "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-18-045.pdf",
+        "sha256": "3e867da5edf7620cc0dc82551bbd3d4496e0cc787401bf6627d7f905a7feb670",
+        "bytes": 55722,
+        "archiveDisposition": "EXISTING_FROZEN_BATCH",
+        "frozenBatch": "state-original-5",
+        "originalRetained": false,
+        "receipt": null
+      },
+      "firstPrintedPage": 724,
+      "lastPrintedPage": 725,
+      "listLocator": {
+        "pdfPage": 11,
+        "line": 6
+      },
+      "listProofSha256": "27b4ebbe0cb534befe5bc5b206d89b2f6614389d970893a0fc908e15a87358c5",
+      "contextSha256": "c100d31db524a5b106bbe85b69e7efb58cfda85ad2109f4b4dd3c8391e3c62ce",
+      "questionEvidenceLines": [
+        {
+          "p": 10,
+          "line": 58,
+          "text": "With the recommendation that the bill be referred to the Committee on Agriculture."
+        },
+        {
+          "p": 11,
+          "line": 3,
+          "text": "Favorable Roll Call"
+        },
+        {
+          "p": 11,
+          "line": 5,
+          "text": "To Report Out:"
+        }
+      ],
+      "officialHistory": {
+        "url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2011-HB-4583",
+        "date": "2011-05-18",
+        "journal": 45,
+        "page": 724,
+        "action": "recommendation for referral to Agriculture; House concurred",
+        "subsequent": "Separate House passage 2011-10-26 roll 429, 104–4."
+      },
+      "historyProofType": "publisher rendered text; no exact body fingerprint or new retention; corroborates question/date/journal/page only",
+      "semanticDisposition": "PROCEDURAL_REFERRAL_ONLY",
+      "directionalPassageInferenceAllowed": false,
+      "qualification": "A favorable referral recommendation is not a recommendation to pass the bill.",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "independentReviewRequired": true
+    },
+    {
+      "eventKey": "MI:House:2011-10-05:committee:4:33",
+      "bill": "HB4302",
+      "date": "2011-10-05",
+      "meetingDate": null,
+      "actionKind": "committee_referral",
+      "choice": "yea",
+      "yeas": 16,
+      "nays": 0,
+      "outcome": "Reported favorably with referral recommendation",
+      "journalPin": {
+        "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-05-077.pdf",
+        "sha256": "0a8a8963a43d5f835c532405fa38e594910c401404fadc9dc76c99ff6e294dac",
+        "bytes": 73984,
+        "archiveDisposition": "EXISTING_FROZEN_BATCH",
+        "frozenBatch": "state-original-3",
+        "originalRetained": false,
+        "receipt": null
+      },
+      "firstPrintedPage": 2330,
+      "lastPrintedPage": 2330,
+      "listLocator": {
+        "pdfPage": 4,
+        "line": 33
+      },
+      "listProofSha256": "a6a69517dd4c8d229d43ce8414c406c8e61143e1c96cb6755ce104739006485a",
+      "contextSha256": "1867c216902c8fa8cf996b26f2e7b8c146d5634f1bcc1e8e17843fe3e73f2914",
+      "questionEvidenceLines": [
+        {
+          "p": 4,
+          "line": 27,
+          "text": "With the recommendation that the bill be referred to the Committee on Natural Resources, Tourism, and Outdoor"
+        },
+        {
+          "p": 4,
+          "line": 28,
+          "text": "Recreation."
+        },
+        {
+          "p": 4,
+          "line": 30,
+          "text": "Favorable Roll Call"
+        },
+        {
+          "p": 4,
+          "line": 32,
+          "text": "To Report Out:"
+        }
+      ],
+      "officialHistory": {
+        "url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2011-HB-4302",
+        "date": "2011-10-05",
+        "journal": 77,
+        "page": 2330,
+        "action": "recommendation for referral to Natural Resources, Tourism, and Outdoor Recreation; House concurred",
+        "subsequent": "Separate House passage 2012-02-22 roll 69, 107–1."
+      },
+      "historyProofType": "publisher rendered text; no exact body fingerprint or new retention; corroborates question/date/journal/page only",
+      "semanticDisposition": "PROCEDURAL_REFERRAL_ONLY",
+      "directionalPassageInferenceAllowed": false,
+      "qualification": "Pinned context completes the wrapped destination name with Recreation.; prior flattened excerpt omitted that word.",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "independentReviewRequired": true
+    },
+    {
+      "eventKey": "MI:House:2011-10-19:committee:9:13",
+      "bill": "HB5031",
+      "date": "2011-10-19",
+      "meetingDate": null,
+      "actionKind": "committee_referral",
+      "choice": "yea",
+      "yeas": 15,
+      "nays": 0,
+      "outcome": "Reported favorably with referral recommendation",
+      "journalPin": {
+        "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-19-083.pdf",
+        "sha256": "f2f3d74aea7c8b108e965f7c9a8ed3065070b07b8573c6dff2b412e5085159da",
+        "bytes": 51068,
+        "archiveDisposition": "EXISTING_FROZEN_BATCH",
+        "frozenBatch": "state-original-11",
+        "originalRetained": false,
+        "receipt": null
+      },
+      "firstPrintedPage": 2441,
+      "lastPrintedPage": 2441,
+      "listLocator": {
+        "pdfPage": 9,
+        "line": 13
+      },
+      "listProofSha256": "1c770a591974aa60f356c15440eea380f905e1c288b88ee323d6bc2c3b228f8d",
+      "contextSha256": "6e43db2b6b40107d2e688da903c0727ae7209189379220375c6591c0529861de",
+      "questionEvidenceLines": [
+        {
+          "p": 9,
+          "line": 7,
+          "text": "With the recommendation that the bill be referred to the Committee on Government Operations."
+        },
+        {
+          "p": 9,
+          "line": 10,
+          "text": "Favorable Roll Call"
+        },
+        {
+          "p": 9,
+          "line": 12,
+          "text": "To Report Out:"
+        }
+      ],
+      "officialHistory": {
+        "url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2011-HB-5031",
+        "date": "2011-10-19",
+        "journal": 83,
+        "page": 2441,
+        "action": "recommendation for referral to Government Operations; House concurred"
+      },
+      "historyProofType": "publisher rendered text; no exact body fingerprint or new retention; corroborates question/date/journal/page only",
+      "semanticDisposition": "PROCEDURAL_REFERRAL_ONLY",
+      "directionalPassageInferenceAllowed": false,
+      "qualification": "A favorable referral recommendation is not a recommendation to pass the bill.",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "independentReviewRequired": true
+    },
+    {
+      "eventKey": "MI:House:2012-03-28:committee:15:43",
+      "bill": "HB5333",
+      "date": "2012-03-28",
+      "meetingDate": null,
+      "actionKind": "committee_adverse_report",
+      "choice": "yea",
+      "yeas": 7,
+      "nays": 0,
+      "outcome": "Adverse roll call recorded; no favorable report established",
+      "journalPin": {
+        "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-28-033.pdf",
+        "sha256": "5365d6d89de87bf3bdad281f8f9f1c988ecf9ad210039ee7fcc8f36c45e80f10",
+        "bytes": 70137,
+        "archiveDisposition": "EXISTING_FROZEN_BATCH",
+        "frozenBatch": "state-original-11",
+        "originalRetained": false,
+        "receipt": null
+      },
+      "firstPrintedPage": 513,
+      "lastPrintedPage": 513,
+      "listLocator": {
+        "pdfPage": 15,
+        "line": 43
+      },
+      "listProofSha256": "3dc37e4f824c291d13763de096cebf710d45cd25a33e61f9a793007a205b43f7",
+      "contextSha256": "913bcd1c62409f50881e43e676e78bbf68abd97600757bf916767d62331f705a",
+      "questionEvidenceLines": [
+        {
+          "p": 15,
+          "line": 39,
+          "text": "Adverse Roll Call"
+        },
+        {
+          "p": 15,
+          "line": 42,
+          "text": "To Report Out:"
+        }
+      ],
+      "officialHistory": {
+        "url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2012-HB-5333",
+        "date": "2012-03-28",
+        "journal": 33,
+        "page": 513,
+        "action": "adverse roll call",
+        "subsequent": "Separate favorable report 2012-04-18 and House passage 2012-06-06 roll 362, 99–10."
+      },
+      "historyProofType": "publisher rendered text; no exact body fingerprint or new retention; corroborates question/date/journal/page only",
+      "semanticDisposition": "ADVERSE_REPORT_NOT_PASSAGE",
+      "directionalPassageInferenceAllowed": false,
+      "qualification": "Preserve literal yea on adverse roll To Report Out; no favorable outcome, passage, or directional policy inference. Later favorable report is distinct.",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "independentReviewRequired": true
+    },
+    {
+      "eventKey": "MI:House:2012-12-14:892",
+      "bill": "SB912",
+      "date": "2012-12-14",
+      "roll": 892,
+      "actionKind": "passage",
+      "choice": "yea",
+      "yeas": 57,
+      "nays": 48,
+      "outcome": "Passed",
+      "journalPin": {
+        "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-14-083.pdf",
+        "sha256": "b16eb14ccf7eed2e4ef08efc04b7a0eb38ab1bc88f655e1c07253be7a91f03b8",
+        "bytes": 171900,
+        "archiveDisposition": "EXISTING_FROZEN_BATCH",
+        "frozenBatch": "state-original-1",
+        "originalRetained": false,
+        "receipt": null
+      },
+      "firstPrintedPage": 2871,
+      "lastPrintedPage": 2871,
+      "listProofSha256": "aea3c21b23d1a1b68a2a11fb8c274d624b3b5331aa34c46f2945fe31928e3081",
+      "questionContextSha256": "3fddeaac83565d3fb327a98ec1586ced904ca58d9ea62b66ce0461dd7bfa5d9d",
+      "questionLocator": {
+        "firstPdfPage": 35,
+        "lastPdfPage": 35,
+        "firstLine": 11,
+        "lastLine": 14
+      },
+      "afterRollContextSha256": "8fd31046457c80cf7b086c0e489767f444a171ed633f57b76b58c0525a225bfb",
+      "officialHistory": {
+        "url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2012-SB-0912",
+        "date": "2012-12-14",
+        "journal": 83,
+        "page": 2871,
+        "yeas": 57,
+        "nays": 48,
+        "bill": "SB912",
+        "topic": "regional transit facilities zoning exemption",
+        "action": "House passed"
+      },
+      "historyProofType": "publisher rendered text, no exact body fingerprint; corroborates event not named choice",
+      "semanticDisposition": "EXACT_PASSAGE_EVENT_CORROBORATED",
+      "qualification": "Named choice relies on existing pinned journal roster; separate later votes and enactment dates do not change event. No broad policy inference.",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "independentReviewRequired": true
+    },
+    {
+      "eventKey": "MI:House:2012-12-14:893",
+      "bill": "SB967",
+      "date": "2012-12-14",
+      "roll": 893,
+      "actionKind": "passage",
+      "choice": "yea",
+      "yeas": 56,
+      "nays": 49,
+      "outcome": "Passed",
+      "journalPin": {
+        "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-14-083.pdf",
+        "sha256": "b16eb14ccf7eed2e4ef08efc04b7a0eb38ab1bc88f655e1c07253be7a91f03b8",
+        "bytes": 171900,
+        "archiveDisposition": "EXISTING_FROZEN_BATCH",
+        "frozenBatch": "state-original-1",
+        "originalRetained": false,
+        "receipt": null
+      },
+      "firstPrintedPage": 2872,
+      "lastPrintedPage": 2873,
+      "listProofSha256": "32dfe79707eec48ffa62590db759c91c9711d867613e4080362501f83e2284fa",
+      "questionContextSha256": "5541b89f081eebbe169d02eb460e887b38ef420b37070395b8818b180ad7c05b",
+      "questionLocator": {
+        "firstPdfPage": 36,
+        "lastPdfPage": 36,
+        "firstLine": 22,
+        "lastLine": 29
+      },
+      "afterRollContextSha256": "40dd069fcf2d48ae1fc5d7344885ca3820bc51d1839d0454beaa260d30b4409d",
+      "officialHistory": {
+        "url": "https://legislature.mi.gov/Bills/Bill?ObjectName=2012-SB-0967",
+        "date": "2012-12-14",
+        "journal": 83,
+        "page": 2872,
+        "yeas": 56,
+        "nays": 49,
+        "bill": "SB967",
+        "topic": "public transit lanes in state rights-of-way",
+        "action": "House passed"
+      },
+      "historyProofType": "publisher rendered text, no exact body fingerprint; corroborates event not named choice",
+      "semanticDisposition": "EXACT_PASSAGE_EVENT_CORROBORATED",
+      "qualification": "Named choice relies on existing pinned journal roster; separate later votes and enactment dates do not change event. No broad policy inference.",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "independentReviewRequired": true
+    }
+  ],
+  "qualification": [
+    "Publisher history corroborates dates, locators and event types, never the member roster or original body fingerprint.",
+    "Five committee event dates remain journal report dates, meetingDate stays null; named choice and tally stay unchanged.",
+    "All seven named decisions remain staged, require independent semantic acceptance and operator-controlled retention/admission."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "activationAllowed": false,
+  "independentReviewRequired": true
+}
