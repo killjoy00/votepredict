@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {inSection,pageOf,positionLabel,sectionOf,workspaceHref,gamingFinanceLead,projectedHistory} from '../src/gambling/workspace-filters.js';
-import {isHeldSf3414Question,gamblingQuestionLabel,statementDirection,SF3414_HOLD_NOTICE,isHeldGamblingNamedChoice,reviewedGamblingQuestion} from '../src/gambling/evidence-display.js';
+import {isHeldSf3414Question,gamblingQuestionLabel,statementDirection,SF3414_HOLD_NOTICE,isHeldGamblingNamedChoice,reviewedGamblingQuestion,benchmarkQuestionEligible,GAMBLING_NAMED_CHOICE_HOLDS} from '../src/gambling/evidence-display.js';
 test('workspace destinations keep existing topic classification and literal text leads separate',()=>{
  assert.equal(inSection({topic:'sports_betting',tribal_phrase:null},'tribal'),false);
  assert.equal(inSection({topic:'sports_betting',tribal_phrase:'tribal gaming'},'tribal'),true);
@@ -40,11 +40,13 @@ test('gambling workspace requires owner before reads and does not run external a
 });
 
 test('projection uses only exact unique LRL identifiers and excludes projected/future terms',()=>{
- const base={legislator_id:'a',session_slug:'2025-2026',status:'current',votes:2,yeas:1,nays:1,conflicts:0,records:1,supports:1,opposes:0,committees:['Commerce']};
+ const base={legislator_id:'a',session_slug:'2025-2026',status:'current',votes:2,yeas:1,nays:0,conflicts:0,held:1,records:1,supports:1,opposes:0,committees:['Commerce']};
  const members=[base,{...base,session_slug:'2027-2028',votes:9},{...base,status:'future',votes:8},{...base,legislator_id:'b',votes:10}];
  const ids=[{external_key:'lrl:12',legislator_id:'a'}];
  assert.equal(projectedHistory('12',ids,members).votes,2);
  assert.equal(projectedHistory('12',ids,members).supports,1);
+ assert.equal(projectedHistory('12',ids,members).held,1);
+ assert.equal(projectedHistory('12',ids,members).nays,0);
  assert.equal(projectedHistory('1',ids,members).legislatorId,undefined);
  assert.equal(projectedHistory('12',[...ids,{external_key:'lrl:12',legislator_id:'b'}],members).votes,0);
 });
@@ -108,4 +110,27 @@ test('consolidated sports and racing source dispositions do not mislabel amendme
  assert.equal(reviewedGamblingQuestion('SF2219','2023-2024','2024-05-19',24,36,racing)?.held,true);
  assert.equal(reviewedGamblingQuestion('SF2219','2023-2024','2024-05-19',0,0)?.held,true);
  assert.equal(reviewedGamblingQuestion('SF3414','2025-2026','2025-04-23',15,50)?.held,true);
+});
+
+test('held choice pins are shared by display and counts; procedural, conflicting and held choices never become directional benchmark inputs',()=>{
+ for(const p of GAMBLING_NAMED_CHOICE_HOLDS){assert.equal(isHeldGamblingNamedChoice(p.identifier,p.session_slug,p.occurred_on),true);assert.equal(benchmarkQuestionEligible(p.identifier,p.session_slug,p.occurred_on,36,25,null,true,'yea'),false);}
+ const hf='https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220519/Fin_20220519_minutes.pdf';
+ assert.equal(benchmarkQuestionEligible('HF778','2021-2022','2022-05-19',4,6,hf,true,'yea'),false);
+ assert.equal(benchmarkQuestionEligible('SF4474','2025-2026','2026-04-01',50,10,null,false,'yea'),false);
+ assert.equal(benchmarkQuestionEligible('SF4474','2025-2026','2026-04-01',50,10,null,true,null),false);
+ assert.equal(benchmarkQuestionEligible('SF4474','2025-2026','2026-04-01',50,10,null,true,'nay'),true);
+ const page=readFileSync('src/app/dashboard/gambling/page.tsx','utf8');
+ assert.match(page,/Any non-held Yes choice/);assert.match(page,/Any non-held No choice/);assert.match(page,/m\.held/);
+ const intel=readFileSync('src/gambling/intelligence.ts','utf8');assert.match(intel,/benchmarkQuestionEligible\(row.identifier/);
+});
+
+test('profile choice display and finance empty states preserve source and coverage distinctions',()=>{
+ const profile=readFileSync('src/app/dashboard/legislators/[legislatorId]/gambling/page.tsx','utf8');
+ const intel=readFileSync('src/gambling/intelligence.ts','utf8');
+ const page=readFileSync('src/app/dashboard/gambling/page.tsx','utf8');
+ assert.match(profile,/vote.choice===null\?'CONFLICT':'OTHER'/);
+ assert.match(profile,/No source link recorded/);
+ assert.match(intel,/sourceUrl: vote.sourceUrl,/);
+ assert.match(intel,/isHeldGamblingNamedChoice\(row.identifier,row.session_slug,row.occurred_on\)\?null:row.choice/);
+ assert.match(page,/this does not establish that no contributions exist/);
 });

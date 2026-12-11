@@ -147,9 +147,9 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
           </div>
           <div className={gamblingStyles.stats}>
             <div>
-              <span>Direct gambling votes</span>
+              <span>Stored direct gambling vote records</span>
               <strong>{gambling.directVotes}</strong>
-              <small>{gambling.latestVoteOn ? `latest ${date(gambling.latestVoteOn)}` : 'no recorded direct vote'}</small>
+              <small>{gambling.latestVoteOn ? `latest ${date(gambling.latestVoteOn)}` : 'no stored direct vote record'}</small>
             </div>
             <div>
               <span>Tribal gaming alignment</span>

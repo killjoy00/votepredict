@@ -8,6 +8,7 @@ import { historicalVotes,HISTORICAL_VOTES_SQL,historicalVoteParams,type Historic
 import {GOVERNMENT_ORIGINALS_SQL,governmentOriginalParams,reviewGovernmentOriginals,type GovernmentOriginalRow} from '@/legislators/preseason-government-originals';
 import { lookupPreseasonHistoryLink } from '@/legislators/preseason-history-link';
 import { educationOriginalHref } from '@/legislators/preseason-education-original';
+import {governmentOriginalHref} from '@/legislators/preseason-original-link';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
 import OlsonDecisionBrowser from '../olson-decision-browser';
@@ -186,7 +187,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
             {!recovered?<p>Original verification is temporarily unavailable.</p>:<>
               <p>{recovered.choices.length} existing named Minnesota House choices replayed against {recovered.houseDocuments} retained source document(s). These can overlap the sampled historical records above; do not add the counts. Zero reviewed choices does not mean no prior service.</p>
               <p className={preview.note}>Named choice, date and printed tally matched. Exact motion text, substantive topic and outcome require further review; no forecasting use.</p>
-              <MinnesotaVoteBrowser records={recoveredMinnesotaDisplay(recovered.choices)} evidenceKind="recovered"/>
+              <MinnesotaVoteBrowser records={recoveredMinnesotaDisplay(recovered.choices)} evidenceKind="recovered" originalMemberId={member.lrlId}/>
               {member.lrlId==='15701'?<><h3>Reviewed Michigan House votes</h3>
               <p>Historical district 55 · Republican · 2011–12. These are historical questions, not 2027 positions.</p>
               {recovered.michiganReviewUnavailable?<p>Michigan question review is temporarily unavailable.</p>:<p>{recovered.michiganChoices.length} of {recovered.michiganReviewedCount} reviewed individual floor choices linked to exact retained originals.{recovered.michiganWithheld?' '+recovered.michiganWithheld+' reviewed choice(s) withheld pending source or provenance checks.':''} This is a bounded review, not complete legislative service.</p>}
@@ -196,10 +197,10 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                 journalNumber:v.journalNumber,firstPrintedPage:v.firstPrintedPage,lastPrintedPage:v.lastPrintedPage,
                 sourceUrl:v.sourceUrl,firstPdfPage:v.firstPdfPage,bodySha256:v.bodySha256,receiptSha:v.receiptSha,
                 method:'Reviewed question and exact pinned named list'
-              }))}/></>:null}
+              }))} originalMemberId={member.lrlId}/></>:null}
               <h3>Retained government source documents</h3>
               {!recovered.documents.length?<p>No retained reviewed-source originals available for this category.</p>:recovered.documents.map(d=><details className={preview.record} key={d.sourceUrl}><summary><strong>{d.publisher}</strong> · Pages {d.pages.join('–')}</summary>
-                <p><a href={d.sourceUrl} target="_blank" rel="noreferrer">Official source ↗</a> · {label(d.purpose)}. Source acquisition only; no individual choice or complete service claim is inferred.</p>
+                <p><a href={d.sourceUrl} target="_blank" rel="noreferrer">Official source ↗</a> · <a href={governmentOriginalHref(member.lrlId,d.receiptSha)}>Download verified retained PDF (owner only)</a> · {label(d.purpose)}. Source acquisition only; no individual choice or complete service claim is inferred.</p>
                 <p className={preview.note}>Original SHA-256: <code>{d.bodySha}</code> · Receipt SHA-256: <code>{d.receiptSha}</code></p>
               </details>)}
               {recovered.held?<p className={preview.note}>{recovered.held} source record(s) excluded by provenance or duplicate checks.</p>:null}
