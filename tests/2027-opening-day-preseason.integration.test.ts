@@ -683,7 +683,7 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const {reconcile2027VoteCandidate,VOTE_CANDIDATE_TYPE}=await import('../src/operations/2027-vote-intake.js');
     const {DAILY_COLLECTION_SOURCE_RECEIPT_TYPE}=await import('../src/operations/2027-daily-collection.js');
     const {canonicalJson}=await import('../src/evidence/canonical-json.js');
-    const {normalizeMemberName}=await import('../src/sources/minnesota/house-votes.js');
+    const {normalizeMemberName,parseHouseVoteDetailHtml}=await import('../src/sources/minnesota/house-votes.js');
     const sourceClock=outcomeOn+'T20:00:00.000Z';
     const reviewClock=new Date(Date.parse(sourceClock)+60000).toISOString();
     const admissionClock=new Date(Date.parse(reviewClock)+60000);
@@ -712,24 +712,36 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
       FROM memberships m JOIN legislators l ON l.id=m.legislator_id WHERE m.session_id=$1 AND m.chamber_id=$2 ORDER BY m.district,l.id`,[target.session_id,chamber])).rows;
     const choices=rosterRows.map((m,i)=>({membershipId:m.membershipId,legislatorId:m.legislatorId,sourceName:m.name,
       normalizedName:normalizeMemberName(m.name),sourceOrdinal:i,choice:i<78?'yea' as const:'nay' as const}));
-    const externalKey='901:HF1:'+outcomeOn+':1:1';
-    const event={externalKey,billIdentifier:'HF1',sourceUrl,occurredOn:outcomeOn,isPassage:true,voteKind:'passage' as const,
-      motionText:'Passage',yeaCount:78,nayCount:56,otherCount:0,
-      memberVotes:choices.map(({membershipId,legislatorId,...member})=>member)};
+    const named=(choice:'yea'|'nay',list=choices)=>list.filter(x=>x.choice===choice).map(x=>'<p>'+x.sourceName+'</p>').join('');
+    const detail=(list=choices)=>'<html><p>HF1</p><p>Passage</p><p>78 YEA and 56 Nay</p><p>Date: '+outcomeOn.slice(5,7)+'/'+outcomeOn.slice(8)+'/'+outcomeOn.slice(0,4)+'</p><p>Journal Page 1</p><p>Those who voted in the affirmative were:</p>'+named('yea',list)+'<p>Those who voted in the negative were:</p>'+named('nay',list)+'</html>';
+    const events=parseHouseVoteDetailHtml({html:detail(),sessionKey:'901',sourceUrl});
+    assert.equal(events.length,1);
+    const event=events[0],externalKey=event.externalKey;
     const candidate=reconcile2027VoteCandidate(event,{chamber:'house',roster:rosterRows,knownBills:new Map([['HF1',target.id]]),observedAt:sourceClock});
     assert.equal(candidate.rollReconciled,true);
-    const source=await seedReceipt(sourceUrl,'<html>Synthetic reviewed full named roll and tally.</html>');
-    const candidateSha256=await seedBlob(JSON.stringify({schemaVersion:'2027-vote-candidate-document-v1',session:'2027-2028',chamber:'house',
-      sourceUrl,observedAt:sourceClock,sourceReceiptSha256:source.sha256,sourceBodySha256:source.receipt.responseBodySha256,
-      discoveryReceiptSha256s:discovery.map(x=>x.sha256),parserVersion:'synthetic fixture',candidates:[candidate],
-      canonicalWriteAllowed:false,automaticOutcomeEligible:false}),VOTE_CANDIDATE_TYPE);
+    const candidateDoc=async(html:string)=>{
+      const source=await seedReceipt(sourceUrl,html);
+      return seedBlob(JSON.stringify({schemaVersion:'2027-vote-candidate-document-v1',session:'2027-2028',chamber:'house',
+        sourceUrl,observedAt:sourceClock,sourceReceiptSha256:source.sha256,sourceBodySha256:source.receipt.responseBodySha256,
+        discoveryReceiptSha256s:discovery.map(x=>x.sha256),parserVersion:'synthetic fixture',candidates:[candidate],
+        canonicalWriteAllowed:false,automaticOutcomeEligible:false}),VOTE_CANDIDATE_TYPE);
+    };
+    const candidateSha256=await candidateDoc(detail());
     const question='The question was taken on the passage of the bill and the roll was called.';
     const resultText='The bill was passed.';
-    const resultSourceUrl='https://www.house.mn.gov/cco/journals/2027-28/J0205001.htm';
-    const resultSourceSha256=await seedBlob('<html><p>H. F. No. 1, A bill for an act relating to a synthetic fixture.</p><p>'+question+' There were 78 yeas and 56 nays.</p><p>'+resultText+'</p></html>','application/octet-stream');
-    await db.query(`INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256,http_status)
-      SELECT jurisdiction_id,$1,$2,'house_journal',$3,$4,$5,200 FROM legislative_sessions WHERE id=$1`,
-      [target.session_id,chamber,resultSourceUrl,sourceClock,resultSourceSha256]);
+    const resultSourceUrl='https://www.house.mn.gov/cco/journals/2027-28/J'+outcomeOn.slice(5).replace('-','')+'001.htm';
+    const journal=(day=outcomeOn,page=1,q=question,prefix='')=>{
+      const label=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z'));
+      return '<html><p>Journal of the House - 1st Day - '+label+' - Top of Page '+page+'</p>'+prefix+'<p>H. F. No. 1, A bill for an act relating to a synthetic fixture.</p><p>The bill was read for the third time and placed upon its final passage.</p><p>'+q+' There were 78 yeas and 56 nays.</p><p>Those who voted in the affirmative were:</p>'+named('yea')+'<p>Those who voted in the negative were:</p>'+named('nay')+'<p>'+resultText+'</p></html>';
+    };
+    const seedJournal=async(html:string)=>{
+      const digest=await seedBlob(html,'application/octet-stream');
+      await db.query(`INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256,http_status)
+        SELECT jurisdiction_id,$1,$2,'house_journal',$3,$4,$5,200 FROM legislative_sessions WHERE id=$1`,
+        [target.session_id,chamber,resultSourceUrl,sourceClock,digest]);
+      return digest;
+    };
+    const resultSourceSha256=await seedJournal(journal());
     const versionObservationId=(await db.query<{id:string}>('SELECT id::text FROM forecast_bill_text_observations WHERE bill_version_id=$1 AND text_sha256=$2',
       [version2.id,hash2])).rows[0].id;
     const passageReview={schemaVersion:'2027-canonical-passage-review-v1',session:'2027-2028',chamber:'house',reviewedAt:reviewClock,
@@ -746,10 +758,28 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     await assert.rejects(admitReviewed2027Passage(db,{...approved,expectedSha256:'e'.repeat(64)},admissionClock),/exact independently reviewed/i);await noAdmission();
     await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,candidateEventSha256:'f'.repeat(64)}),admissionClock),/exact reviewed candidate/i);await noAdmission();
     await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,versionTextSha256:hash1}),admissionClock),/version observation unresolved/);await noAdmission();
-    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,resultText:'A different result.'}),admissionClock),/absent from exact House journal/);await noAdmission();
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,resultText:'A different result.'}),admissionClock),/dated page, question, named roll and explicit result mismatch/);await noAdmission();
     const wrongChoice=structuredClone(passageReview);wrongChoice.choices[0].choice='nay';
     await assert.rejects(admitReviewed2027Passage(db,reviewApproval(wrongChoice),admissionClock),/reviewed candidate roll/i);await noAdmission();
-    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,passed:false}),admissionClock),/explicit House journal outcome\/tally conflict/);await noAdmission();
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,passed:false}),admissionClock),/dated page, question, named roll and explicit result mismatch/);await noAdmission();
+    const yesterday=new Date(Date.parse(outcomeOn+'T00:00:00Z')-86400000).toISOString().slice(0,10);
+    for(const wrongJournal of [
+      journal(yesterday),
+      journal(outcomeOn,2),
+      journal(outcomeOn,1,'The question was taken on the repassage of the bill and the roll was called.','<p>'+question+'</p>'),
+    ]){
+      const wrongSha=await seedJournal(wrongJournal);
+      await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,resultSourceSha256:wrongSha}),admissionClock),/House journal sitting date mismatch|dated page, question, named roll and explicit result mismatch/);
+      await noAdmission();
+    }
+    const swapped=structuredClone(choices);
+    swapped[0].choice='nay';swapped[78].choice='yea';
+    const wrongRaw=await candidateDoc(detail(swapped));
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,candidateSha256:wrongRaw}),admissionClock),/Raw House detail event or named choices differ/);
+    await noAdmission();
+    const senateHeld={...passageReview,chamber:'senate',choices:choices.slice(0,67)};
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval(senateHeld),admissionClock),/Senate canonical admission held/);
+    await noAdmission();
     const admitted=await admitReviewed2027Passage(db,approved,admissionClock);
     assert.equal(admitted.created,true);assert.equal(admitted.memberChoices,134);assert.equal(admitted.forecastsResolved,0);
     const outcome=admitted.voteEventId;

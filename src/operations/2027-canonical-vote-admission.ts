@@ -2,9 +2,8 @@ import { createHash } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
 import { canonicalJson } from '@/evidence/canonical-json';
 import { textLines } from '@/sources/minnesota/lrl-members';
-import { parseHouseJournalOutcomes } from '@/sources/minnesota/house-outcomes';
-import { minnesotaLocalDate, MINNESOTA_2027_CONVENES_ON } from '@/sources/minnesota/sessions';
-import { buildHouseVoteDetailUrl, buildHouseVoteSummaryUrl, discoverHouseRegularSessionKey, normalizeMemberName } from '@/sources/minnesota/house-votes';
+import { minnesotaLocalDate, MINNESOTA_2027_CONVENES_ON, getMinnesotaHouseSession } from '@/sources/minnesota/sessions';
+import { buildHouseVoteDetailUrl, buildHouseVoteSummaryUrl, discoverHouseRegularSessionKey, normalizeMemberName, parseHouseVoteDetailHtml, validate2027HouseVotePage } from '@/sources/minnesota/house-votes';
 import { buildSenateJournalIndexUrl } from '@/sources/minnesota/senate-journals';
 import { classify2027CollectionUrl, collectionResponseByteLimit, type CollectionSourceReceipt } from '@/sources/minnesota/2027-collection-source';
 import type { MembershipCandidate } from '@/sources/minnesota/member-reconciliation';
@@ -127,6 +126,15 @@ async function readCandidate(db:PoolClient,review:CanonicalPassageReview){
       discovery[2].receipt.requestBodySha256!==sha(JSON.stringify({SessionKey:Number(key),sortOption:'BillNumber'}))||
       doc.sourceUrl!==buildHouseVoteDetailUrl(key,review.billIdentifier)||!e.externalKey.startsWith(key+':'+review.billIdentifier+':'))
       throw Error('House native session/discovery proof differs');
+    const parsed=parseHouseVoteDetailHtml({html:source.raw.toString('utf8'),sessionKey:key,sourceUrl:doc.sourceUrl});
+    validate2027HouseVotePage({...getMinnesotaHouseSession('2027-2028'),sessionKey:key},review.billIdentifier,parsed,new Date(doc.observedAt));
+    const rawMatches=parsed.filter(event=>event.externalKey===review.externalKey);
+    if(rawMatches.length!==1)throw Error('Exact raw House detail roll missing or ambiguous');
+    const {memberVotes,...rawEvent}=rawMatches[0];
+    const rawChoices=memberVotes.map(({sourceName,normalizedName,sourceOrdinal,choice})=>({sourceName,normalizedName,sourceOrdinal,choice}));
+    const candidateChoices=candidate.members.map(({sourceName,normalizedName,sourceOrdinal,choice})=>({sourceName,normalizedName,sourceOrdinal,choice}));
+    if(canonicalJson(rawEvent)!==canonicalJson(e)||canonicalJson(rawChoices)!==canonicalJson(candidateChoices))
+      throw Error('Raw House detail event or named choices differ from reviewed candidate');
   }else{
     if(!new URL(doc.sourceUrl).pathname.startsWith('/journals/2027-2028/'+review.occurredOn.replaceAll('-',''))||
       discovery[0].receipt.sourceUrl!==buildSenateJournalIndexUrl('2027-2028')||
@@ -170,6 +178,70 @@ async function verifyChoices(db:PoolClient,ctx:Context,review:CanonicalPassageRe
   if(!rebuilt.rollReconciled||compareChoices(choicesFromCandidate(rebuilt))!==compareChoices(review.choices))
     throw Error('Reviewed named roll no longer matches exact dated canonical roster/tally');
 }
+
+// Prospective-only conservative matcher. Page-header form is the existing
+// official House HTML journal convention. Require date AND page AND unique
+// bill/question/tally/named list/result in one contiguous block. Unknown
+// layouts or publisher page offsets remain held for source-specific review.
+function verifyHouseJournalRoll(html:string,review:CanonicalPassageReview,candidate:Candidate):void{
+  const dateLabel=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(review.occurredOn+'T00:00:00Z'));
+  const u=new URL(review.resultSourceUrl);
+  const filename=/\/J(\d{4})(\d{3})\.htm$/i.exec(u.pathname);
+  if(!filename||filename[1]!==review.occurredOn.slice(5).replace('-',''))throw Error('House journal sitting date mismatch');
+  const page=Number(candidate.event.journalPage);
+  if(!Number.isSafeInteger(page)||page<1||page>100000)throw Error('House passage requires exact printed journal page');
+  const blocks:{text:string;page:number}[]=[];
+  let currentPage=0,day=0;
+  const clean=html.replace(/<!--[\s\S]*?-->/g,'').replace(/<(head|script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+  for(const line of textLines(clean)){
+    if(line.startsWith('Journal of the House')&&line.includes('Top of Page')){
+      const match=/^Journal of the House - (\d{1,3})(?:st|nd|rd|th) Day - (.+) - Top of Page (\d{1,6})$/.exec(line);
+      if(!match||match[2]!==dateLabel||Number(match[1])!==Number(filename[2]))throw Error('House journal sitting date mismatch');
+      const next=Number(match[3]);
+      if(!Number.isSafeInteger(next)||next<1||next>100000||(currentPage&&next!==currentPage&&next!==currentPage+1)||(day&&day!==Number(match[1])))
+        throw Error('House journal page identity or sequence mismatch');
+      day=Number(match[1]);currentPage=next;continue;
+    }
+    if(currentPage)blocks.push({text:line,page:currentPage});
+  }
+  if(!currentPage)throw Error('House journal sitting date and page header absent');
+  const question=/^(The question was taken on the (?:re)?passage of the bill(?:, as amended)? and the roll was called\.)\s*(?:There were (\d{1,3}) yeas? and (\d{1,3}) nays?(?: as follows:|\.)?)?$/i;
+  const tally=/^There were (\d{1,3}) yeas? and (\d{1,3}) nays?(?: as follows:|\.)?$/i;
+  const title=/^([HS])\.\s*F\.\s*No\.\s*(\d{1,5}),\s*A (?:bill for an act|(?:memorial )?resolution)\b/i;
+  const reading=/^The (?:bill|resolution) was (?:read for the third time(?:, as amended(?: by (?:the Senate|Conference))?,)? and )?placed upon its (?:final passage|repassage)\.$/i;
+  const result=/^The (?:bill|resolution)(?:, as amended)? (?:was (not )?(?:(?:re)?passed|adopted)|did (not )?(?:pass|adopt))[^.]*\.$/i;
+  const reviewedByChoice=(choice:'yea'|'nay')=>review.choices.filter(c=>c.choice===choice).map(c=>c.normalizedName).sort();
+  const matches:Array<{question:string;result:string;passed:boolean;page:number}>=[];
+  for(let i=1;i<blocks.length;i++){
+    const q=question.exec(blocks[i].text);
+    if(!q||blocks[i].page!==page)continue;
+    const headingIndex=reading.test(blocks[i-1].text)?i-2:i-1;
+    if(headingIndex<0)continue;
+    const h=title.exec(blocks[headingIndex].text);
+    if(!h||h[1].toUpperCase()+'F'+Number(h[2])!==review.billIdentifier)continue;
+    let cursor=i+1;
+    const totals=q[2]!==undefined?[q[2],q[3]]:(()=>{const m=tally.exec(blocks[cursor]?.text??'');if(!m)return null;cursor++;return [m[1],m[2]];})();
+    if(!totals)continue;
+    const yeas=Number(totals[0]),nays=Number(totals[1]);
+    if(yeas!==candidate.event.yeaCount||nays!==candidate.event.nayCount||yeas+nays>134||candidate.event.otherCount!==0)continue;
+    if(!/^Those who voted in the affirmative were:$/i.test(blocks[cursor]?.text??''))continue;
+    cursor++;
+    const yes=blocks.slice(cursor,cursor+yeas).map(b=>normalizeMemberName(b.text)).sort();cursor+=yeas;
+    if(nays||/^Those who voted in the negative were:$/i.test(blocks[cursor]?.text??'')){
+      if(!/^Those who voted in the negative were:$/i.test(blocks[cursor]?.text??''))continue;
+      cursor++;
+    }
+    const no=blocks.slice(cursor,cursor+nays).map(b=>normalizeMemberName(b.text)).sort();cursor+=nays;
+    if(canonicalJson(yes)!==canonicalJson(reviewedByChoice('yea'))||canonicalJson(no)!==canonicalJson(reviewedByChoice('nay')))continue;
+    const outcome=blocks[cursor]?.text??'',m=result.exec(outcome);
+    if(!m)continue;
+    matches.push({question:q[1],result:outcome,passed:!(m[1]||m[2]),page:blocks[i].page});
+  }
+  if(matches.length!==1||matches[0].passed!==review.passed||
+    normalizedText(matches[0].question)!==normalizedText(review.question)||normalizedText(matches[0].result)!==normalizedText(review.resultText))
+    throw Error('Exact House dated page, question, named roll and explicit result mismatch or ambiguity');
+}
+
 async function resultSource(db:PoolClient,ctx:Context,review:CanonicalPassageReview,candidate:Candidate){
   if(review.chamber==='senate')return undefined;
   const u=new URL(review.resultSourceUrl);
@@ -179,15 +251,7 @@ async function resultSource(db:PoolClient,ctx:Context,review:CanonicalPassageRev
   if(time(original.accepted_at)>time(review.reviewedAt))throw Error('House result original not retained before review');
   let html:string;
   try{html=new TextDecoder('utf-8',{fatal:true}).decode(original.body);}catch{html=new TextDecoder('windows-1252').decode(original.body);}
-  const text=normalizedText(textLines(html).join(' '));
-  if(!text.includes(normalizedText(review.question))||!text.includes(normalizedText(review.resultText)))throw Error('Reviewed question/result text absent from exact House journal');
-  // Reuse the established explicit journal-result parser. Match bill and
-  // exact roll tallies first, then page if ambiguous; never derive pass/fail
-  // from the threshold or accept a contradictory reviewed boolean.
-  let matches=parseHouseJournalOutcomes(html).filter(x=>x.identifier===review.billIdentifier&&x.yeaCount===candidate.event.yeaCount&&x.nayCount===candidate.event.nayCount);
-  if(matches.length>1)matches=matches.filter(x=>x.journalPage===candidate.event.journalPage);
-  if(matches.length!==1||matches[0].passed!==review.passed||normalizedText(matches[0].resultText)!==normalizedText(review.resultText))
-    throw Error('Exact explicit House journal outcome/tally conflict or ambiguity');
+  verifyHouseJournalRoll(html,review,candidate);
   const rows=(await db.query<{id:string}>(`SELECT id::text FROM source_documents WHERE jurisdiction_id=$1 AND session_id=$2 AND chamber_id=$3
     AND source_kind='house_journal' AND source_url=$4 AND content_sha256=$5 AND http_status=200
     AND fetched_at <= $6::timestamptz AND (fetched_at AT TIME ZONE 'America/Chicago')::date >= $7::date`,
@@ -202,6 +266,7 @@ async function resultSource(db:PoolClient,ctx:Context,review:CanonicalPassageRev
  * this exact approval and revision after actual sources become available. */
 export async function admitReviewed2027Passage(pool:Pick<Pool,'connect'>,approval:CanonicalPassageApproval,checkedAt=new Date()){
   const review=readCanonicalPassageReview(approval,checkedAt);
+  if(review.chamber==='senate')throw Error('Senate canonical admission held for separately reviewed exact journal-roll proof');
   const client=await pool.connect();
   try{
     await client.query('BEGIN');
