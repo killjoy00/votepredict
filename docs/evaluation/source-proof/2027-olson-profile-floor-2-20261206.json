@@ -13196,7 +13196,7 @@
    "question": "Adopt conference report following reconsideration",
    "outcome": "Adopted",
    "topic": "FY2012 capital outlay appropriations",
-   "actionKind": "procedure",
+   "actionKind": "conference_report",
    "versionHint": null,
    "proposalAttribution": "prior reviewed question and exact-byte named-list recheck",
    "priorQuestionContextSha256": "a1af3dc9e78aa9ee5564fd905d2bfa8e9a7ee01e5631e2a503603b7e303b49dc",

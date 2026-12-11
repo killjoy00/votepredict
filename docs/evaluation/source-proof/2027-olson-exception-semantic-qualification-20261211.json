@@ -14,7 +14,12 @@
     },
     {
       "path": "docs/evaluation/source-proof/2027-olson-profile-floor-3-20261206.json",
-      "blob": "e69b74eed1f41ea7cf22ed63b0a4cbe78427d11e"
+      "blob": "22d027aa8d9db2805043adc98c890f1e06ab7c5d",
+      "priorBlob": "e69b74eed1f41ea7cf22ed63b0a4cbe78427d11e",
+      "correctionProof": {
+        "path": "docs/evaluation/source-proof/2027-olson-floor-semantic-corrections-20261211.json",
+        "blob": "bc8622f6b17ecf39269d26d8b4db210a3007d6a3"
+      }
     },
     {
       "path": "docs/evaluation/source-proof/2027-olson-operator-reconciliation-20261207.json",
