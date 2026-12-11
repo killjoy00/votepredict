@@ -2,8 +2,9 @@
 import {useMemo,useState} from 'react';
 import {DEFAULT_OLSON_FILTERS,filterOlsonDecisions,OLSON_PAGE_SIZE,type OlsonDecision,type OlsonFilters} from '@/legislators/preseason-olson-decisions';
 import preview from './preview.module.css';
+import {governmentOriginalHref} from '@/legislators/preseason-original-link';
 
-export default function OlsonDecisionBrowser({records}:{records:readonly OlsonDecision[]}){
+export default function OlsonDecisionBrowser({records,originalMemberId}:{records:readonly OlsonDecision[];originalMemberId?:string}){
  const [filters,setFilters]=useState<OlsonFilters>(DEFAULT_OLSON_FILTERS);
  const [page,setPage]=useState(1);
  const result=useMemo(()=>filterOlsonDecisions(records,filters,page),[records,filters,page]);
@@ -28,6 +29,7 @@ export default function OlsonDecisionBrowser({records}:{records:readonly OlsonDe
    {v.kind==='floor'?<p>Floor roll {v.roll} · Printed tally {v.yeas} Yes / {v.nays} No · {v.outcome}</p>:<><p>{v.committee} · Named-list tally {v.yeas} Yes / {v.nays} No · {v.outcome}</p><p className={preview.note}>Journal report date {v.date}; individual committee action date not separately stated.{v.adjacentMeetingDate?' Adjacent meeting context: '+v.adjacentMeetingDate+' (not an independently verified action date).':''}</p></>}
    <p>Journal {v.journalNumber}, printed pages {v.firstPrintedPage}–{v.lastPrintedPage}</p>
    <p><a href={v.sourceUrl+'#page='+v.firstPdfPage} target="_blank" rel="noreferrer">Official {v.kind==='floor'?'named roll call':'committee report'} ↗</a></p>
+   {originalMemberId?<p><a href={governmentOriginalHref(originalMemberId,v.receiptSha)}>Download verified retained journal PDF (owner only)</a></p>:null}
    <p className={preview.note}>{v.method}. Exact retained original SHA-256: <code>{v.bodySha256}</code> · Receipt SHA-256: <code>{v.receiptSha}</code>. Question and topic are reviewed descriptions; not a vote on every provision or a current position. No forecasting use.</p>
   </details>)}</div>
   {result.pages>1?<nav className={preview.olsonPager} aria-label="Historical decision pages"><button type="button" disabled={result.current===1} onClick={()=>setPage(result.current-1)}>Previous</button><span>Page {result.current} of {result.pages}</span><button type="button" disabled={result.current===result.pages} onClick={()=>setPage(result.current+1)}>Next</button></nav>:null}
