@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "2027-olson-targeted-exception-index-v1",
+  "ownerIssue": 1697,
+  "lrlId": "15701",
+  "sourceHead": "d98ba02b5fbee1750fc5958d2776e0ccd715fc6e",
+  "workflowRunId": "47713301426",
+  "summary": {
+    "targets": 86,
+    "parsed": 85,
+    "sourceHolds": 1,
+    "markers": 888,
+    "named": 885,
+    "committeeBlocks": 236,
+    "committeeCandidates": 231
+  },
+  "holds": [
+    {
+      "date": "2011-12-31",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-31-104.pdf",
+      "state": "JOURNAL_IDENTITY"
+    }
+  ],
+  "listHolds": [],
+  "committeeHolds": [
+    {
+      "date": "2011-05-18",
+      "committee": "Tax Policy",
+      "bill": "HB4582",
+      "page": 10,
+      "line": 48
+    },
+    {
+      "date": "2011-05-18",
+      "committee": "Tax Policy",
+      "bill": "HB4583",
+      "page": 11,
+      "line": 6
+    },
+    {
+      "date": "2011-10-05",
+      "committee": "Tax Policy",
+      "bill": "HB4302",
+      "page": 4,
+      "line": 33
+    },
+    {
+      "date": "2011-10-19",
+      "committee": "Tax Policy",
+      "bill": "HB5031",
+      "page": 9,
+      "line": 13
+    },
+    {
+      "date": "2012-03-28",
+      "committee": "Tax Policy",
+      "bill": "HB5333",
+      "page": 15,
+      "line": 43
+    }
+  ],
+  "files": [
+    "docs/evaluation/source-proof/2027-olson-targeted-exceptions-0-20261206.json",
+    "docs/evaluation/source-proof/2027-olson-targeted-exceptions-1-20261206.json",
+    "docs/evaluation/source-proof/2027-olson-targeted-exceptions-2-20261206.json",
+    "docs/evaluation/source-proof/2027-olson-targeted-exceptions-3-20261206.json"
+  ]
+}

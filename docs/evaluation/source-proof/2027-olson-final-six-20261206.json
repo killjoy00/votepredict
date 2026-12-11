@@ -1,0 +1,430 @@
+{
+  "schemaVersion": "2027-olson-final-six-v1",
+  "ownerIssue": 1697,
+  "workflowRunId": "47713726933",
+  "jobId": 146285351364,
+  "sourceHead": "9292e606907fe9e8d9da952d135e11e489df2bc6",
+  "sources": [
+    {
+      "date": "2011-05-18",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-18-045.pdf",
+      "bodySha256": "3e867da5edf7620cc0dc82551bbd3d4496e0cc787401bf6627d7f905a7feb670",
+      "bodyBytes": 55722,
+      "pages": 14,
+      "committee": [
+        {
+          "bill": "HB4582",
+          "matches": [
+            {
+              "question": [
+                {
+                  "p": 10,
+                  "line": 35,
+                  "text": "Excused: Rep. Haugh"
+                },
+                {
+                  "p": 10,
+                  "line": 38,
+                  "text": "The Committee on Tax Policy, by Rep. Gilbert, Chair, reported"
+                },
+                {
+                  "p": 10,
+                  "line": 39,
+                  "text": "House Bill No. 4582, entitled"
+                },
+                {
+                  "p": 10,
+                  "line": 40,
+                  "text": "A bill to amend 1893 PA 206, entitled “The general property tax act,” by amending section 9 (MCL 211.9), as amended"
+                },
+                {
+                  "p": 10,
+                  "line": 41,
+                  "text": "by 2008 PA 337."
+                },
+                {
+                  "p": 10,
+                  "line": 42,
+                  "text": "With the recommendation that the bill be referred to the Committee on Agriculture."
+                },
+                {
+                  "p": 10,
+                  "line": 45,
+                  "text": "Favorable Roll Call"
+                },
+                {
+                  "p": 10,
+                  "line": 47,
+                  "text": "To Report Out:"
+                }
+              ],
+              "contextSha256": "f5370abf41db3e37583745739058e91a917cce7802bcb2359f0ddd0587cb6fa6",
+              "yeaLocator": {
+                "p": 10,
+                "line": 48
+              }
+            }
+          ]
+        },
+        {
+          "bill": "HB4583",
+          "matches": [
+            {
+              "question": [
+                {
+                  "p": 10,
+                  "line": 51,
+                  "text": "The recommendation was concurred in and the bill was referred to the Committee on Agriculture."
+                },
+                {
+                  "p": 10,
+                  "line": 54,
+                  "text": "The Committee on Tax Policy, by Rep. Gilbert, Chair, reported"
+                },
+                {
+                  "p": 10,
+                  "line": 55,
+                  "text": "House Bill No. 4583, entitled"
+                },
+                {
+                  "p": 10,
+                  "line": 56,
+                  "text": "A bill to amend 1893 PA 206, entitled “The general property tax act,” by amending section 9 (MCL 211.9), as amended"
+                },
+                {
+                  "p": 10,
+                  "line": 57,
+                  "text": "by 2008 PA 337."
+                },
+                {
+                  "p": 10,
+                  "line": 58,
+                  "text": "With the recommendation that the bill be referred to the Committee on Agriculture."
+                },
+                {
+                  "p": 11,
+                  "line": 3,
+                  "text": "Favorable Roll Call"
+                },
+                {
+                  "p": 11,
+                  "line": 5,
+                  "text": "To Report Out:"
+                }
+              ],
+              "contextSha256": "c100d31db524a5b106bbe85b69e7efb58cfda85ad2109f4b4dd3c8391e3c62ce",
+              "yeaLocator": {
+                "p": 11,
+                "line": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2011-10-05",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-05-077.pdf",
+      "bodySha256": "0a8a8963a43d5f835c532405fa38e594910c401404fadc9dc76c99ff6e294dac",
+      "bodyBytes": 73984,
+      "pages": 24,
+      "committee": [
+        {
+          "bill": "HB4302",
+          "matches": [
+            {
+              "question": [
+                {
+                  "p": 4,
+                  "line": 21,
+                  "text": "Byrum, Slavens, Womack and Rutledge"
+                },
+                {
+                  "p": 4,
+                  "line": 23,
+                  "text": "The Committee on Tax Policy, by Rep. Gilbert, Chair, reported"
+                },
+                {
+                  "p": 4,
+                  "line": 24,
+                  "text": "House Bill No. 4302, entitled"
+                },
+                {
+                  "p": 4,
+                  "line": 25,
+                  "text": "A bill to amend 2006 PA 379, entitled “Qualified forest property recapture tax act,” by amending section 4 (MCL"
+                },
+                {
+                  "p": 4,
+                  "line": 26,
+                  "text": "211.1034)."
+                },
+                {
+                  "p": 4,
+                  "line": 27,
+                  "text": "With the recommendation that the bill be referred to the Committee on Natural Resources, Tourism, and Outdoor"
+                },
+                {
+                  "p": 4,
+                  "line": 28,
+                  "text": "Recreation."
+                },
+                {
+                  "p": 4,
+                  "line": 30,
+                  "text": "Favorable Roll Call"
+                },
+                {
+                  "p": 4,
+                  "line": 32,
+                  "text": "To Report Out:"
+                }
+              ],
+              "contextSha256": "1867c216902c8fa8cf996b26f2e7b8c146d5634f1bcc1e8e17843fe3e73f2914",
+              "yeaLocator": {
+                "p": 4,
+                "line": 33
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2011-10-19",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-19-083.pdf",
+      "bodySha256": "f2f3d74aea7c8b108e965f7c9a8ed3065070b07b8573c6dff2b412e5085159da",
+      "bodyBytes": 51068,
+      "pages": 14,
+      "committee": [
+        {
+          "bill": "HB5031",
+          "matches": [
+            {
+              "question": [
+                {
+                  "p": 8,
+                  "line": 64,
+                  "text": "Brown, Darany, Howze, Hobbs, Rutledge, Stallworth and Geiss"
+                },
+                {
+                  "p": 9,
+                  "line": 3,
+                  "text": "The Committee on Tax Policy, by Rep. Gilbert, Chair, reported"
+                },
+                {
+                  "p": 9,
+                  "line": 4,
+                  "text": "House Bill No. 5031, entitled"
+                },
+                {
+                  "p": 9,
+                  "line": 5,
+                  "text": "A bill to amend 1893 PA 206, entitled “The general property tax act,” by amending section 34c (MCL 211.34c), as"
+                },
+                {
+                  "p": 9,
+                  "line": 6,
+                  "text": "amended by 2006 PA 646."
+                },
+                {
+                  "p": 9,
+                  "line": 7,
+                  "text": "With the recommendation that the bill be referred to the Committee on Government Operations."
+                },
+                {
+                  "p": 9,
+                  "line": 10,
+                  "text": "Favorable Roll Call"
+                },
+                {
+                  "p": 9,
+                  "line": 12,
+                  "text": "To Report Out:"
+                }
+              ],
+              "contextSha256": "6e43db2b6b40107d2e688da903c0727ae7209189379220375c6591c0529861de",
+              "yeaLocator": {
+                "p": 9,
+                "line": 13
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2011-12-31",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-31-104.pdf",
+      "bodySha256": "b8a4a9c106897b578d0a2dd907d42b83556b6e13906735b122bb293cb739ecbb",
+      "bodyBytes": 21007,
+      "pages": 2,
+      "identityLines": [
+        {
+          "p": 1,
+          "line": 1,
+          "text": "2011 JOURNAL OF THE HOUSE 2959"
+        },
+        {
+          "p": 1,
+          "line": 9,
+          "text": "December 16, 2011"
+        },
+        {
+          "p": 1,
+          "line": 11,
+          "text": "Michigan House of Representatives Michigan State Senate"
+        },
+        {
+          "p": 1,
+          "line": 25,
+          "text": "Michigan House of Representatives Michigan State Senate"
+        },
+        {
+          "p": 1,
+          "line": 27,
+          "text": "December 23, 2011"
+        },
+        {
+          "p": 1,
+          "line": 29,
+          "text": "Michigan House of Representatives"
+        },
+        {
+          "p": 1,
+          "line": 37,
+          "text": "Michigan House of Representatives"
+        },
+        {
+          "p": 1,
+          "line": 45,
+          "text": "December 29, 2011"
+        }
+      ],
+      "floorMarkers": 0,
+      "committeeNamedListBlocks": 0,
+      "layoutSha256": "39edb44c2c22d27d01288c7065874c407d86c955cd79425bd659314d09aa4159"
+    },
+    {
+      "date": "2012-03-28",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-28-033.pdf",
+      "bodySha256": "5365d6d89de87bf3bdad281f8f9f1c988ecf9ad210039ee7fcc8f36c45e80f10",
+      "bodyBytes": 70137,
+      "pages": 18,
+      "committee": [
+        {
+          "bill": "HB5333",
+          "matches": [
+            {
+              "question": [
+                {
+                  "p": 15,
+                  "line": 30,
+                  "text": "Present: Reps. Knollenberg, Lyons, Farrington, Foster, Huuki, Olson, Pettalia, Womack, Switalski, Clemente and Stanley"
+                },
+                {
+                  "p": 15,
+                  "line": 33,
+                  "text": "The Committee on Tax Policy, by Rep. Gilbert, Chair, reported on"
+                },
+                {
+                  "p": 15,
+                  "line": 34,
+                  "text": "House Bill No. 5333, entitled"
+                },
+                {
+                  "p": 15,
+                  "line": 35,
+                  "text": "A bill to amend 1893 PA 206, entitled “The general property tax act,” by amending section 7kk (MCL 211.7kk), as added"
+                },
+                {
+                  "p": 15,
+                  "line": 36,
+                  "text": "by 2006 PA 612."
+                },
+                {
+                  "p": 15,
+                  "line": 39,
+                  "text": "Adverse Roll Call"
+                },
+                {
+                  "p": 15,
+                  "line": 42,
+                  "text": "To Report Out:"
+                }
+              ],
+              "contextSha256": "913bcd1c62409f50881e43e676e78bbf68abd97600757bf916767d62331f705a",
+              "yeaLocator": {
+                "p": 15,
+                "line": 43
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2012-12-14",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-14-083.pdf",
+      "bodySha256": "b16eb14ccf7eed2e4ef08efc04b7a0eb38ab1bc88f655e1c07253be7a91f03b8",
+      "bodyBytes": 171900,
+      "pages": 62,
+      "rolls": [
+        {
+          "roll": 892,
+          "after": [
+            {
+              "p": 35,
+              "line": 54,
+              "text": "In The Chair: Walsh"
+            },
+            {
+              "p": 36,
+              "line": 3,
+              "text": "Senate Bill No. 967, entitled"
+            }
+          ],
+          "sourceContextSha256": "8fd31046457c80cf7b086c0e489767f444a171ed633f57b76b58c0525a225bfb"
+        },
+        {
+          "roll": 893,
+          "after": [
+            {
+              "p": 37,
+              "line": 9,
+              "text": "In The Chair: Walsh"
+            },
+            {
+              "p": 37,
+              "line": 12,
+              "text": "The House agreed to the title of the bill."
+            },
+            {
+              "p": 37,
+              "line": 18,
+              "text": "Senate Bill No. 878, entitled"
+            },
+            {
+              "p": 37,
+              "line": 19,
+              "text": "A bill to amend 1953 PA 232, entitled “Corrections code of 1953,” by amending sections 29, 63, 63a, 69a, and 70"
+            },
+            {
+              "p": 37,
+              "line": 22,
+              "text": "Was read a second time, and the question being on the adoption of the proposed substitute (H-3) previously recommended"
+            }
+          ],
+          "sourceContextSha256": "40dd069fcf2d48ae1fc5d7344885ca3820bc51d1839d0454beaa260d30b4409d"
+        }
+      ]
+    }
+  ],
+  "holds": [],
+  "summary": {
+    "targets": 6,
+    "bytes": 443818,
+    "rawBodiesRetained": 0,
+    "admittedChoices": 0
+  }
+}

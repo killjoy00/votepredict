@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "2027-olson-actual-integration-compatibility-v1",
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-09",
+  "sourceHead": "cd2a682f096072b264cc4c352bd30d333ca0f319",
+  "integrationHead": "d139d7d6076abfd3daa1835376d7e710b26fe8a6",
+  "workflowRunId": 48337601090,
+  "jobId": 148422831451,
+  "inputs": [
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-integration-index-20261206.json",
+      "blobSha": "9742556d3af691fd9a02bea4f8d9aeb21b2e7c39"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-floor-0-20261206.json",
+      "blobSha": "71b47b5511ee2ab047c66ebd30de89e286ecc9b2"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-floor-1-20261206.json",
+      "blobSha": "c744bcad38a8b2b874f3ec7978a297fcdf1188b6"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-floor-2-20261206.json",
+      "blobSha": "9fc66e0f5e6f5086f71f3d558b430041b2abed11"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-floor-3-20261206.json",
+      "blobSha": "e69b74eed1f41ea7cf22ed63b0a4cbe78427d11e"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-committee-20261206.json",
+      "blobSha": "7b7844798643e38b8539794f9815f35d0935308a"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-nonchoices-20261206.json",
+      "blobSha": "306b450783239385aea9a1368584385c1ff8ee78"
+    }
+  ],
+  "script": {
+    "path": "scripts/review-2027-olson-actual-handoff.mjs",
+    "blobSha": "e27cf8157d7c82d1b0ad40cee8d4419d082089d2"
+  },
+  "result": {
+    "floor": 1504,
+    "committee": 252,
+    "nonchoices": 28,
+    "syntheticAll": 1756,
+    "syntheticPrior": 249,
+    "withoutProof": 1756,
+    "negativeControls": 4,
+    "actualReceiptsVerified": 0,
+    "servingApproved": false
+  },
+  "qualification": "Actual seven-part source handoff was tested against the pinned integration adapter with test-only digest and synthetic proof flags. No real archive read or approval, no serving integration, no production admission. Prior-source synthetic subset is not a production certification.",
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
