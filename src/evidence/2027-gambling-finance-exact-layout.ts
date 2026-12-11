@@ -57,15 +57,41 @@ type Disposition='geometry_hold'|'source_pin_hold'|'locator_hold'|'schedule_hold
 const result=(disposition:Disposition,proof?:{page:number;identityLine:number;headerLine:number;transactionLine:number;identityLineSha256:string;headerLineSha256:string;transactionLineSha256:string})=>({
  disposition,...(proof??{}),visualReviewRequired:true as const,visualCertifications:0,verifiedTransactions:0,completeCoverage:false,servingEligible:false,canonicalWriteAllowed:false,positionInferenceAllowed:false,modelWeight:0
 });
+function sourcePinMatches(source:Source,target:Target,locator:Locator){
+ return target.locators.some(l=>l.reportVersionId===locator.reportVersionId&&l.page===locator.page&&l.originalSha256===locator.originalSha256&&l.transactionLine===locator.transactionLine&&l.transactionLineSha256===locator.transactionLineSha256&&l.sourceUrl===locator.sourceUrl&&l.amendment===locator.amendment)&&
+    source.originalSha256===locator.originalSha256&&source.page===locator.page&&source.reportVersionId===locator.reportVersionId&&/^[a-f0-9]{64}$/.test(locator.originalSha256)&&/^[a-f0-9]{64}$/.test(locator.transactionLineSha256)&&Number.isInteger(source.page)&&source.page>=1&&source.page<=200;
+}
+function singlePageLines(text:string){
+ if(!text.trim()||text.length>2_000_000||/\t/.test(text))return null;
+ const pages=text.split('\f');if(!pages.at(-1)?.trim())pages.pop();
+ if(pages.length!==1)return null;
+ const lines=pages[0].split(/\r?\n/);
+ return lines.length<=10000?lines:null;
+}
 export function reviewExactHistoricalFinanceLocator(fresh:string,source:Source,target:Target,locator:Locator){
  if(target.requiredReview!=='strict_retained_page_text_match_visual_pending')return result('geometry_hold');
- if(!target.locators.some(l=>l.reportVersionId===locator.reportVersionId&&l.page===locator.page&&l.originalSha256===locator.originalSha256&&l.transactionLine===locator.transactionLine&&l.transactionLineSha256===locator.transactionLineSha256&&l.sourceUrl===locator.sourceUrl&&l.amendment===locator.amendment)||
-    source.originalSha256!==locator.originalSha256||source.page!==locator.page||source.reportVersionId!==locator.reportVersionId||!/^[a-f0-9]{64}$/.test(locator.originalSha256)||!/^[a-f0-9]{64}$/.test(locator.transactionLineSha256)||!Number.isInteger(source.page)||source.page<1||source.page>200)return result('source_pin_hold');
- if(!fresh.trim()||fresh.length>2_000_000||/\t/.test(fresh))return result('locator_hold');
- const pages=fresh.split('\f');if(!pages.at(-1)?.trim())pages.pop();
- if(pages.length!==1)return result('locator_hold');
- const lines=pages[0].split(/\r?\n/),j=locator.transactionLine-1;
- if(lines.length>10000||!Number.isInteger(j)||j<2||j>=lines.length||sha(lines[j])!==locator.transactionLineSha256||lines.filter(l=>sha(l)===locator.transactionLineSha256).length!==1)return result('locator_hold');
+ if(!sourcePinMatches(source,target,locator))return result('source_pin_hold');
+ const lines=singlePageLines(fresh),j=locator.transactionLine-1;
+ if(!lines||!Number.isInteger(j)||j<2||j>=lines.length||sha(lines[j])!==locator.transactionLineSha256||lines.filter(l=>sha(l)===locator.transactionLineSha256).length!==1)return result('locator_hold');
+ return reviewFreshGeometry(lines,j,source,target);
+}
+// Cache-v1 strips horizontal spacing; preserve its original exact locator and
+// require uniqueness in BOTH full pages before evaluating untouched fresh geometry.
+// ASCII spaces alone may be folded; no punctuation/case/amount/date normalization.
+const foldSpaces=(s:string)=>s.replace(/^ +| +$/g,'').replace(/ +/g,' ');
+export function reviewBridgedHistoricalFinanceLocator(cache:string,fresh:string,source:Source,target:Target,locator:Locator){
+ if(target.requiredReview!=='strict_retained_page_text_match_visual_pending')return result('geometry_hold');
+ if(!sourcePinMatches(source,target,locator))return result('source_pin_hold');
+ const cached=singlePageLines(cache),current=singlePageLines(fresh),j=locator.transactionLine-1;
+ if(!cached||!current||!Number.isInteger(j)||j<2||j>=cached.length||sha(cached[j])!==locator.transactionLineSha256||!rowRe.test(cached[j]))return result('locator_hold');
+ const key=foldSpaces(cached[j]);
+ if(cached.filter(l=>foldSpaces(l)===key).length!==1)return result('locator_hold');
+ const indices=current.flatMap((l,i)=>foldSpaces(l)===key?[i]:[]);
+ if(indices.length!==1||indices[0]<2||!rowRe.test(current[indices[0]]))return result('locator_hold');
+ const index=indices[0],review=reviewFreshGeometry(current,index,source,target);
+ return {...review,locatorBridge:{method:'unique_ascii_space_only_v1',cachedLine:locator.transactionLine,cachedLineSha256:locator.transactionLineSha256,freshLine:index+1,freshLineSha256:sha(current[index]),foldedRowSha256:sha(key)}};
+}
+function reviewFreshGeometry(lines:string[],j:number,source:Source,target:Target){
  const schedule=lines.map((l,i)=>({i,kind:classifyFinanceScheduleHeading(l)?.kind}));
  if(schedule.filter(s=>s.kind==='contribution_received').length!==1||schedule.some(s=>s.kind&&s.kind!=='contribution_received')||lines.some(l=>/^(?:schedule\s*b|disbursements?\b|expenditures?\b|refunds?\b|transfers?\b|contributions?\s+made\b)/i.test(l.trim())))return result('schedule_hold');
  const heading=schedule.find(s=>s.kind==='contribution_received')!.i;
