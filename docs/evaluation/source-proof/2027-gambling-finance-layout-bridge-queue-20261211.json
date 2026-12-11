@@ -1,0 +1,578 @@
+{
+  "schemaVersion": "2027-finance-layout-bridge-queue-v1",
+  "ownerIssue": 1696,
+  "sourceQueueBlob": "3224b2a066980a7f09dbfd189609575c3cf8c9a6",
+  "priorDiagnosticRun": "48850626642",
+  "priorIndependentClearance": 7632171670,
+  "scope": "whitespace-only bridge review; unique cached locators only; no transaction certification",
+  "expectedLocators": 56,
+  "eligibleLocators": 43,
+  "heldLocators": 13,
+  "verifiedTransactions": 0,
+  "visualCertifications": 0,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "locators": [
+    {
+      "legacyRowKey": "0025481b7c1c3b0d987242ea78b77d2047a175f25733dbaa677f66e2568ecf36",
+      "reportVersionId": "18430:25:pcc:YE:0:1",
+      "originalSha256": "4aa3b2a6ede6f508a5d56cb2ec6de79dc7a4881fee72bffd33864f7a09200a98",
+      "page": 10,
+      "transactionLine": 10,
+      "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "0265f676e8eca69fa14f60fe87a7cf32f6a285391be948d10b4e633e42e23f4d",
+      "reportVersionId": "18766:24:pcc:YE:0:0",
+      "originalSha256": "838b0d8f3acc9e155ad1f5e26f4293b95eb2f65aeea38665b87db7b3103e3a73",
+      "page": 5,
+      "transactionLine": 14,
+      "transactionLineSha256": "821b591e9a0b7bf748a987c1e3289e1c418e5b6c153f349f9bf8c00ce823fa8e",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "0771c76d3a64aa7db29c11a718f9955057032f61f3080c151ac30f0594298958",
+      "reportVersionId": "17964:23:pcc:YE:0:1",
+      "originalSha256": "0cdec511931015c56ab569ce01ae9f4730dbe17e138fdb5a0fb18af22ee049cb",
+      "page": 5,
+      "transactionLine": 34,
+      "transactionLineSha256": "39395a1f2ef77612de854bb4b0b776f6eb71e45a86dc2f8e44297fac2ab53d24",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "0f0615fb011f5cd38b15a5b06fb044f3c157193dc275c37363625c2be63745c7",
+      "reportVersionId": "18864:24:pcc:YE:0:0",
+      "originalSha256": "a039173fc3fe7451358826d6dacde5d8a535bc2aed1a1824f65aa95926c2e256",
+      "page": 4,
+      "transactionLine": 10,
+      "transactionLineSha256": "9834559530d9eab8bf38501c3f20ce5886b26552503ac828e310a0d7d55a29a2",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "13b84ec086d649ae3249c6b1fc4db798c9158293f5dbd1c5568cde8b9fd1ad64",
+      "reportVersionId": "17964:25:pcc:YE:0:0",
+      "originalSha256": "0889e673535a0aba5b53dc26d5904db3cfab48f87e822552557f47b78bfa0330",
+      "page": 7,
+      "transactionLine": 46,
+      "transactionLineSha256": "8e695e3a00669f6b0ea098802f0176331ce33e2db4686e67c9fb92016c98d4fe",
+      "cachedMatchCount": 2,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "158ae463f8b48351a9712b317a3b556aba2b80a01c3ff7b7f73ee6bf0fe551d9",
+      "reportVersionId": "18443:25:pcc:YE:0:0",
+      "originalSha256": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+      "page": 10,
+      "transactionLine": 10,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "cachedMatchCount": 3,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "2853788d13aa9ca1b6c8eccd15ddc465c883f5c0adcf9363eb1c2617ac507706",
+      "reportVersionId": "17919:25:pcc:YE:0:1",
+      "originalSha256": "1711800673cde07c81a95b34c72cab8dbe2b815cb81754d98020392acb17ed26",
+      "page": 9,
+      "transactionLine": 10,
+      "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "28c029fe63a2b8626d3fe1a8d63fc60344638fb4b570ae2cf90e26cba2302647",
+      "reportVersionId": "18406:23:pcc:YE:0:1",
+      "originalSha256": "13e19ac659823d4ee24ae2fc5db57576dea7891f950ce24849b13e75775de0c9",
+      "page": 5,
+      "transactionLine": 36,
+      "transactionLineSha256": "18a1d132af11defeb52067ac6b06600d0fea0a5648a3e7827be58acbcb9f74e2",
+      "cachedMatchCount": 2,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "2a21521ce613d95b1a513b2447577b9ecb2ba331901bde7c2703f117e8d907dc",
+      "reportVersionId": "17893:25:pcc:YE:0:0",
+      "originalSha256": "e8f72f00e84068e6a16637679feb307f3982fabffff63f21244f33fc5d4fb74d",
+      "page": 5,
+      "transactionLine": 30,
+      "transactionLineSha256": "671ac1b7a5d143e43e98f030f95cded4aeeb2c27d482ef462d3512c6a6f7550e",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "2aa053fb379781ea0c9a6b74171f8a168a415780d1634d925c79953958e7e5c3",
+      "reportVersionId": "18777:24:pcc:YE:0:0",
+      "originalSha256": "fd94133ad1f7fd4d8f5cd8862c10be434498627f6bc7de958575c190d40aeeb4",
+      "page": 7,
+      "transactionLine": 18,
+      "transactionLineSha256": "55b735c0ad0a77f86ab4a6200be5ded0a6b5b928ae2c27098e3a2f6b65e11014",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "3166938a62f2a968695ee70bd8cc7636355141aacd6d2189bdc3456df87129f4",
+      "reportVersionId": "17481:25:pcc:YE:0:2",
+      "originalSha256": "5e31efa540f282ea44015e1cb7d2aa0def018b134d70186a766a036ff229203e",
+      "page": 5,
+      "transactionLine": 6,
+      "transactionLineSha256": "5a89afa8a3ea04661494b9aae0a2e8423ebda1f69796ab014219fe807a0a3a88",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "35a12badb6a071c5f5d72b44e01eceeb7a5446ae6dab1025660e33486bd8cb25",
+      "reportVersionId": "18443:25:pcc:YE:0:0",
+      "originalSha256": "1b8874b90a10fb74c469cb082344bc43f394a0e761c2496865283a6eb69ec5a9",
+      "page": 11,
+      "transactionLine": 16,
+      "transactionLineSha256": "69458aed0898b97b279437818cbe8a02ade3c7dab6489f03a59382d20a5cfb32",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "364d0e2ee10739ee2e6f877581f78eceebbc0e84b88eba442707a92a5685f4b7",
+      "reportVersionId": "18901:24:pcc:YE:0:0",
+      "originalSha256": "5817d4434ed85acc4e8d27eee6a61a7e39b605476dd88681a90b43ab1fabba99",
+      "page": 5,
+      "transactionLine": 14,
+      "transactionLineSha256": "54322b54c3cd867f8fb42f36de090707f2e256a0c0e2b88a886d0cf725271d2d",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "38af94a0c677e2be04234892d4481c4218c05c9a4eff14c0a3519760f99c4fd8",
+      "reportVersionId": "17319:25:pcc:YE:0:1",
+      "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+      "page": 9,
+      "transactionLine": 40,
+      "transactionLineSha256": "37382959e081ad4817f8a7494afad0470e622983115929db8c20e31ffc16ed30",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "38af94a0c677e2be04234892d4481c4218c05c9a4eff14c0a3519760f99c4fd8",
+      "reportVersionId": "17319:25:pcc:YE:0:2",
+      "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+      "page": 9,
+      "transactionLine": 40,
+      "transactionLineSha256": "37382959e081ad4817f8a7494afad0470e622983115929db8c20e31ffc16ed30",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "38af94a0c677e2be04234892d4481c4218c05c9a4eff14c0a3519760f99c4fd8",
+      "reportVersionId": "17319:25:pcc:YE:0:3",
+      "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+      "page": 9,
+      "transactionLine": 40,
+      "transactionLineSha256": "37382959e081ad4817f8a7494afad0470e622983115929db8c20e31ffc16ed30",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "38e1624c7d57e3ad764b8150a8dd5f1ec01ae52eaffb911a6e901e2ebced63d9",
+      "reportVersionId": "17481:25:pcc:YE:0:2",
+      "originalSha256": "5e31efa540f282ea44015e1cb7d2aa0def018b134d70186a766a036ff229203e",
+      "page": 5,
+      "transactionLine": 22,
+      "transactionLineSha256": "923d868fcd463b78237d42c97f5b421ea50a0a881335311eac12c82095eb0956",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "3ac205a53e3858e28458d3ddf4d9c1336cb615caed93cf90077f5ae105df0575",
+      "reportVersionId": "18864:24:pcc:YE:0:0",
+      "originalSha256": "a039173fc3fe7451358826d6dacde5d8a535bc2aed1a1824f65aa95926c2e256",
+      "page": 4,
+      "transactionLine": 14,
+      "transactionLineSha256": "4d302e8d7d4910e92d7532ab93bc74acc87a7d25e19f8fcd5b2779cc58cc25db",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "464493cd751fcd8351838d0bd97f3d9e28535bd4ddf6f002bd2a0827a42fd592",
+      "reportVersionId": "18781:23:pcc:YE:0:0",
+      "originalSha256": "d68d399d233441e3b58e700e2726d6bf8c6c8701d8e142bdf72be950a037e87d",
+      "page": 6,
+      "transactionLine": 36,
+      "transactionLineSha256": "b2970225232ba838581f54fe47f885043fb51288389a264b7894eecb2f54e747",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "492d860cae0111b88512be1f64a84d3e9ef3d2bf432f67985ebfeaeb4d57cb95",
+      "reportVersionId": "18500:23:pcc:YE:0:0",
+      "originalSha256": "35a1a6897c8c3c2481469f09cfe52bb52ea5446fbe6d9a881bcb899d6a5010df",
+      "page": 5,
+      "transactionLine": 26,
+      "transactionLineSha256": "313c4ff360ecbe95b451783a4ec14b4a943a15f4b007c04f487090cf608b5e87",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "4ccac267e6c8e18267570995a52a41501075e776fc5d0e62cf2639a528a80ea6",
+      "reportVersionId": "18730:24:pcc:YE:0:0",
+      "originalSha256": "8e16d9d1c5dee2fdc964093ba77d782b37909444e4e5cf281535fc00d17996aa",
+      "page": 7,
+      "transactionLine": 6,
+      "transactionLineSha256": "0be9ea0ac97033e4767eb61a0744360b3106bf379455fd8b6c7d083adef161a5",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "4e317f3a7ae2bbe135915f149e9896fa45006584802c8f8ee66f5deb61d5fb94",
+      "reportVersionId": "18724:24:pcc:YE:0:1",
+      "originalSha256": "86dbd944d4b51c1fbeb740d5724e5c5e391b5214645d5e0c1464541124b4fec2",
+      "page": 4,
+      "transactionLine": 6,
+      "transactionLineSha256": "769c15928491c6b8e09342c696941be8a9671f0b0acecefddf60401e181b4e28",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "4f0e7f6b31e92901dad0394d4894e25048833ebc73c57a2fd06281dfc8c02030",
+      "reportVersionId": "18845:25:pcc:YE:0:1",
+      "originalSha256": "5ab3556b0f95923c1206704b7471c2649bb9b94495d829d7fe2a1501fbf9f268",
+      "page": 8,
+      "transactionLine": 12,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "62775f15876ce35b10c49c7bb12bd2096ae0b4211c634441e0cb3cdbbe9e1e10",
+      "reportVersionId": "16964:25:pcc:YE:0:0",
+      "originalSha256": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+      "page": 6,
+      "transactionLine": 38,
+      "transactionLineSha256": "a3a9573bb487378a1064ce1bceb6006c6926398227e22b5babce3d564587a8a8",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "65a6c3594c800ec61942aae26d47f9402e7a7dfa77a00556aaf71b66231a955c",
+      "reportVersionId": "16553:25:pcc:YE:0:0",
+      "originalSha256": "9ba91d36c1d93cea99c78e74dc06160ac35406532c8b01c25ef8e7242dfe85e2",
+      "page": 18,
+      "transactionLine": 14,
+      "transactionLineSha256": "fd13b126a4da804a49b676861cb15ac2f122b897ed43511f0de5d4992af65f9a",
+      "cachedMatchCount": 4,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "6a9c911ed41bc8af47418c00ce5801945c0b55f1da692006b4b30794e5a74941",
+      "reportVersionId": "18466:23:pcc:YE:0:0",
+      "originalSha256": "4ae2061c73e2c30e9bb92575c8de5eec72288d9aa3c599df36c060ea13a48225",
+      "page": 6,
+      "transactionLine": 32,
+      "transactionLineSha256": "589216b6330cbee4631bd35a0e6fb304ea787dce50566ba47e813ff1db30f77e",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "769a4cfb5e50b71077462091e6b0a1979a94c9a9307ecc66973380c06a651002",
+      "reportVersionId": "18453:25:pcc:YE:0:0",
+      "originalSha256": "a50b396fef8c8151891e780b137fef75d1875f6b601dc56bddedf2f3124c0c37",
+      "page": 7,
+      "transactionLine": 14,
+      "transactionLineSha256": "2db299ca895a582d0305eb6819d5ffeab8cbb52cbc0bce2691a48e2d441616c2",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "76deb0ca24a753b7613860633a2ec6bfc39c374182436040fc03350ca5c4f021",
+      "reportVersionId": "16964:25:pcc:YE:0:0",
+      "originalSha256": "8157322a0dca6c6940378292f92f9361fdd922ad440c521fc58f0780e247caaa",
+      "page": 5,
+      "transactionLine": 10,
+      "transactionLineSha256": "cf76d78019d3f5598b5315372ce4bb09ceb6bf5822ca6c4d329e4b64f9c7b890",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "8411fa6e3eda219340dd5c9d5ffc3687dd7868c6fd74c9507be4a97a03ab6eb7",
+      "reportVersionId": "17919:22:pcc:YE:0:1",
+      "originalSha256": "cfb52940dbe605169700d6c5f51a499431b0e558a2011cdf81f37fde79c73c4d",
+      "page": 8,
+      "transactionLine": 14,
+      "transactionLineSha256": "cf1e56322e6ff10a850ad0cfe3023fd3b9a9ddae466d9348c3c5639d6cf15149",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "851e55ee21468492b88c2cc0e24f7cbcd0e87ee82a463f7b2bd3fde949661683",
+      "reportVersionId": "18500:25:pcc:YE:0:0",
+      "originalSha256": "12bc5d4e699c6438b903115d0a440e1b3125570e02f39f6afc68c08b0b3e3331",
+      "page": 5,
+      "transactionLine": 18,
+      "transactionLineSha256": "637a4d3a329d34842a683f09222090a13c17b489c587fe2da8a86c98e459773c",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "880103deb648c59de5b44624cb26e6e030f9af1677b3b87a5bb82db8ec69e8e8",
+      "reportVersionId": "18781:25:pcc:YE:0:0",
+      "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "page": 11,
+      "transactionLine": 40,
+      "transactionLineSha256": "eb4fe95d081f2e988aa0e3e67191f79039953f5ecf8d4e6b30d7ac6cc8b16231",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "89ef8f0251a7c1d86c698437cb0350ea1eb7b55dd27c98fedcd516c533df914b",
+      "reportVersionId": "17994:25:pcc:YE:0:0",
+      "originalSha256": "8a23f55091aa10134bba9d2cfcbdcee2bfff892780815bd4bc73f3c28bd66915",
+      "page": 5,
+      "transactionLine": 14,
+      "transactionLineSha256": "a2bb7307bc773b775565c13e93129d0a03bc6c456201f18607436ec201c252bf",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "8d1bde348d7ad1d20a3ab445d472e78c1f04d1d80dee82eb47f9faced298a784",
+      "reportVersionId": "18509:25:pcc:YE:0:0",
+      "originalSha256": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+      "page": 5,
+      "transactionLine": 12,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "cachedMatchCount": 4,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "950f45ff5de0a874febd3b9814c15b2e3d92ff7dbe4f696aaa48ae09260c82d1",
+      "reportVersionId": "18457:25:pcc:YE:0:0",
+      "originalSha256": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+      "page": 7,
+      "transactionLine": 11,
+      "transactionLineSha256": "7440993f34fd858cda81e95c036c0d55eb5303c4d3b93acee60df0511ecc649f",
+      "cachedMatchCount": 4,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "a0077a90e5e03b540852450a6f749ac2036aa0826a0417958194c940fc5e9b01",
+      "reportVersionId": "18457:25:pcc:YE:0:0",
+      "originalSha256": "3f0fe4d3c2f809a1a957b4b4223a2ba1dda2e44ae8b6eb260c9c40ccada2420b",
+      "page": 8,
+      "transactionLine": 8,
+      "transactionLineSha256": "7440993f34fd858cda81e95c036c0d55eb5303c4d3b93acee60df0511ecc649f",
+      "cachedMatchCount": 3,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "a4ffeba6d5ed9ff2bce2d530405070eca2e0702788971d764c9c7eb6f88567ea",
+      "reportVersionId": "17876:23:pcc:YE:0:0",
+      "originalSha256": "d5f6a617494b7f145964435c303fc3d6c88b7244592ee0099728826fb576313f",
+      "page": 5,
+      "transactionLine": 30,
+      "transactionLineSha256": "ebf19b7d0f90f2ad4f2a1f811075f5982f42e8a11a66b9be30451fa7378978a7",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "b526e9c0efee531c962d6970d700c85305d0eabbd9373da53d276da788853ae9",
+      "reportVersionId": "18845:25:pcc:YE:0:1",
+      "originalSha256": "5ab3556b0f95923c1206704b7471c2649bb9b94495d829d7fe2a1501fbf9f268",
+      "page": 9,
+      "transactionLine": 48,
+      "transactionLineSha256": "eb4fe95d081f2e988aa0e3e67191f79039953f5ecf8d4e6b30d7ac6cc8b16231",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "b56cf381c191e9a362eebe22e5741dee30bbdfcfbe248caf093401a439ca50b5",
+      "reportVersionId": "17994:25:pcc:YE:0:0",
+      "originalSha256": "8a23f55091aa10134bba9d2cfcbdcee2bfff892780815bd4bc73f3c28bd66915",
+      "page": 5,
+      "transactionLine": 22,
+      "transactionLineSha256": "51286aaf4689af85926cf6fe239175d6560b5945ce8582dfb5958e8b66569aa0",
+      "cachedMatchCount": 3,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "beb665f7e09927acf015367e153bce650535c0efb2b303a67f25e6ac87620e73",
+      "reportVersionId": "17876:25:pcc:YE:0:0",
+      "originalSha256": "790efeadbdf12f23e170ad92d0b2beee186eea01d51c6c83763c2ea8d1b361e5",
+      "page": 5,
+      "transactionLine": 34,
+      "transactionLineSha256": "b9dfbdffaef833b21e14fe75b6159180cbcd54b109d355ac36cc798866f3e8d7",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "c5c42d8966b522f189f424084f691001654bc3881796f774df3b7af3dd5b5449",
+      "reportVersionId": "18011:25:pcc:YE:0:0",
+      "originalSha256": "2409575ab5385102bdf670551ed194803cbc7c99aa5649d77aeee1c48996d888",
+      "page": 6,
+      "transactionLine": 7,
+      "transactionLineSha256": "373e7bcce41b30287715d80450e0901cab87091a78b99137d00de59279ac3129",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "c5c712a82f27d9e1409b5809ee241d8f9aaf31f3e6b47bff385df8ebedc3851f",
+      "reportVersionId": "18781:25:pcc:YE:0:0",
+      "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "page": 10,
+      "transactionLine": 10,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "cachedMatchCount": 2,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "cc4c6bd0ee4c30e89415d5367d99ea7f2d8446dda6f984710447f9339e854990",
+      "reportVersionId": "18500:25:pcc:YE:0:0",
+      "originalSha256": "12bc5d4e699c6438b903115d0a440e1b3125570e02f39f6afc68c08b0b3e3331",
+      "page": 5,
+      "transactionLine": 22,
+      "transactionLineSha256": "2787a03baac344ce7e1aca92458cc0816ca5b284b5501d728348332875e23897",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "ccf7f025c1f9f2e6642849d9aed13599f38c6c1cd9e6e9a2b9153b781ae83f95",
+      "reportVersionId": "18406:25:pcc:YE:0:0",
+      "originalSha256": "6f66f7a3855eee6f794bbc88930439288bb00c800607fed631d80dffa89f5f91",
+      "page": 6,
+      "transactionLine": 8,
+      "transactionLineSha256": "2825e9ef99b67e7b47f5f0b7a0bd0604c7e5dc7b9bbcd4e78fdf8ac34e40b9da",
+      "cachedMatchCount": 3,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "d23abd616d4a3055531606734c53fd36ade54169dd60851b5a06739d76b55595",
+      "reportVersionId": "18749:25:pcc:YE:0:0",
+      "originalSha256": "5a0d539bb648521f900ff15b70e1f7d6c58f1dc8cdd97033a8d68261ecc10519",
+      "page": 22,
+      "transactionLine": 50,
+      "transactionLineSha256": "d762c5f78a4b4eceed541e12a44bd4bbe1278322507a42b9fccbb75e22096379",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "d4faf5a0c231b4d5a070aae3809940384461213a4f1ada0fd413264802e7a2c0",
+      "reportVersionId": "18011:25:pcc:YE:0:0",
+      "originalSha256": "2409575ab5385102bdf670551ed194803cbc7c99aa5649d77aeee1c48996d888",
+      "page": 6,
+      "transactionLine": 6,
+      "transactionLineSha256": "fd13b126a4da804a49b676861cb15ac2f122b897ed43511f0de5d4992af65f9a",
+      "cachedMatchCount": 3,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "d92cedce8a63dad87d775304f422e6146ef562b0a915138f3fb0878d3d0de34b",
+      "reportVersionId": "18509:25:pcc:YE:0:0",
+      "originalSha256": "0226f501d9c2ea382e8781f4ab213a57b3afcfcfb77ac1111a235def4e2e2dcc",
+      "page": 6,
+      "transactionLine": 34,
+      "transactionLineSha256": "fa751b4409ddc712ac25b0900392f49eb8329814f9fcb21ce7869f62f729220c",
+      "cachedMatchCount": 3,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "dba4ed6022bc31088f4d3a424482560afde7b17c3be4fe6939452e1eb56bd9c6",
+      "reportVersionId": "18500:24:pcc:YE:0:0",
+      "originalSha256": "6b510f01e25cd20a5a2c22d722e14e4a349a40056365b251ca34bbb9e05c9fd2",
+      "page": 4,
+      "transactionLine": 6,
+      "transactionLineSha256": "17df0aadbc1ea99c096764ab26c84064ecc47d284fb52c18a27fa96e6913f8c6",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "e39f7b7dc1ef0c1acd66ac85296da0721de6bba1b65af0fc841aaf3e394c0606",
+      "reportVersionId": "17919:25:pcc:YE:0:1",
+      "originalSha256": "1711800673cde07c81a95b34c72cab8dbe2b815cb81754d98020392acb17ed26",
+      "page": 10,
+      "transactionLine": 42,
+      "transactionLineSha256": "69458aed0898b97b279437818cbe8a02ade3c7dab6489f03a59382d20a5cfb32",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "e4f0375d7c62e7922f55dac4cb8ed92dc340678a468ec5793bb72eb76031ef9b",
+      "reportVersionId": "17319:25:pcc:YE:0:1",
+      "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+      "page": 8,
+      "transactionLine": 12,
+      "transactionLineSha256": "a5413b029fd49e027601b6bf61446ae77aab509b4d2435b87ca1754a8ee6e4c4",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "e4f0375d7c62e7922f55dac4cb8ed92dc340678a468ec5793bb72eb76031ef9b",
+      "reportVersionId": "17319:25:pcc:YE:0:2",
+      "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+      "page": 8,
+      "transactionLine": 12,
+      "transactionLineSha256": "a5413b029fd49e027601b6bf61446ae77aab509b4d2435b87ca1754a8ee6e4c4",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "e4f0375d7c62e7922f55dac4cb8ed92dc340678a468ec5793bb72eb76031ef9b",
+      "reportVersionId": "17319:25:pcc:YE:0:3",
+      "originalSha256": "182bc2c2115cc982432f0ba241e0b6dc2f5055e363716c941f68bddbddd0cd98",
+      "page": 8,
+      "transactionLine": 12,
+      "transactionLineSha256": "a5413b029fd49e027601b6bf61446ae77aab509b4d2435b87ca1754a8ee6e4c4",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "f117a4c335d43d6f9397ba084f81064157e866ea64107ddfeeb24c5f7d323e9e",
+      "reportVersionId": "18901:23:pcc:YE:0:0",
+      "originalSha256": "6165f48be169ecc772d3eea7c3f39ca66c5aea665df8a5d114f3886d4289692d",
+      "page": 5,
+      "transactionLine": 30,
+      "transactionLineSha256": "9346f37c18eec215c472e46204b7f9b18e1ec23f52f9e411461d470b95be9c48",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "f218bdb2dfe0d3511aa5edd03e29c6f0260f85b665f27d14754bbbf553ee850c",
+      "reportVersionId": "18781:25:pcc:YE:0:0",
+      "originalSha256": "c1d2e8b39dea6c928afc21791844fb4214a7663d7c2fc6d341176e1be971aebe",
+      "page": 10,
+      "transactionLine": 11,
+      "transactionLineSha256": "e56d4d7a0280bff0bfb9ad88b4c9c9dfa66ac89dc84b255fdf5cdc889b62d6ff",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "f8bad67b4f9ad4c3cb4027becf5e99728f54ddce9705fa04a8d3518efacfb9bb",
+      "reportVersionId": "18901:25:pcc:YE:0:0",
+      "originalSha256": "aa5ced650d6f6418631e91a1fc733526b974cb43645c8cd468dffc50157492ba",
+      "page": 6,
+      "transactionLine": 32,
+      "transactionLineSha256": "eb4fe95d081f2e988aa0e3e67191f79039953f5ecf8d4e6b30d7ac6cc8b16231",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    },
+    {
+      "legacyRowKey": "fc522286eba8521d03e00007c7410d3e8f0470ab3985f0484e35ab96fe6039ca",
+      "reportVersionId": "17373:25:pcc:YE:0:1",
+      "originalSha256": "711c3bfb7fc6fccc08f45a29c3f34bb13e4ecf0f061ecef0784f75df526ed4f0",
+      "page": 7,
+      "transactionLine": 6,
+      "transactionLineSha256": "c1ebe5cf150c8bebaa42c398575bf5c6d53db3f180af1aaa47974ce6fed7b6f8",
+      "cachedMatchCount": 4,
+      "disposition": "duplicate_cached_row_hold"
+    },
+    {
+      "legacyRowKey": "fd5eecddaa595044f2f47d9f7c09ee224c88ab1b5bfac1b1d7978ac51da43289",
+      "reportVersionId": "17994:24:pcc:YE:0:2",
+      "originalSha256": "a1ef15b9cd2523cb825fd385b39ce4f5541b844b1fb1589d324d16b735e459ce",
+      "page": 5,
+      "transactionLine": 6,
+      "transactionLineSha256": "0be9ea0ac97033e4767eb61a0744360b3106bf379455fd8b6c7d083adef161a5",
+      "cachedMatchCount": 1,
+      "disposition": "eligible_for_unique_fresh_bridge_review"
+    }
+  ]
+}
