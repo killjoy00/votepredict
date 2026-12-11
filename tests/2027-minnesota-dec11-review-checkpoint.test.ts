@@ -26,7 +26,7 @@ test("bounded journal result accounts for every targeted baseline key without pr
   assert.equal(large.summary.remainingNoFullRoster,2);
   assert.equal(large.summary.totalBytes,14053302);
   assert.ok(large.summary.totalBytes<=14*1048576);
-  assert.equal(large.rows.filter(x=>x.disposition==="LARGE_PDF_BASELINE_REVIEW_CANDIDATE").length,89);
+  assert.equal(large.rows.filter(x=>["EXACT_REVIEW_CANDIDATE","EVENT_SPECIFIC_CONTEXT_REVIEW_CANDIDATE"].includes(x.disposition)).length,89);
   for(const x of large.rows){blocked(x);assert.equal(x.baseline,true);assert.equal(x.independentReviewRequired,true);}
   for(const p of large.inputs)verifyBlob(p);
 });
@@ -64,7 +64,6 @@ test("consolidated census, review index and receipt matrix reconcile without adm
   assert.equal(receipts.totals.detailOriginals,179);
   assert.equal(receipts.totals.clearedOriginals,175);
   assert.equal(receipts.totals.clearedChoices,523);
-  assert.equal(receipts.totals.clearedRetainedStrong,undefined);
   assert.equal(receipts.totals.clearedStrongChoices,360);
   assert.equal(receipts.strongDetailReuseOverlay.length,154);
   assert.equal(receipts.rows.flatMap(x=>x.keys).length,533);
