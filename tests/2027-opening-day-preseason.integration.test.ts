@@ -862,6 +862,10 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.deepEqual(await verifyQuickEvidenceReceipt(db,first.revisionId,sealedFirst.members.map(row=>row.membership_id)),receipt1);
     assert.deepEqual(await verifyQuickEvidenceReceipt(db,second.revisionId,sealedSecond.members.map(row=>row.membership_id)),receipt2);
 
+    assert.equal((await ensureProspectiveEvidenceForecasts()).seededForecasts,0);
+    // Synthetic replay metrics only: no serving or primary protocol change.
+    assert.equal((await getQuickEvidenceProspectiveScorecard(db,{revealMetrics:true})).metrics?.memberOutcomes,134);
+
     const lateServing=(await db.query<{id:string}>(`INSERT INTO forecast_revisions(forecast_id,revision_number,research_mode,model_version,generated_at,metadata)
       VALUES($1,999,'quick','member-eb-v1.2-decay180',$2::timestamptz-'1 day'::interval,'{}') RETURNING id::text`,
       [request.forecastId,outcomeOn+'T12:00:00Z'])).rows[0].id;
@@ -870,9 +874,10 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     await db.query("INSERT INTO forecast_input_manifests(revision_id,schema_version,manifest_json,manifest_sha256,accepted_at) VALUES($1,'forecast-input-manifest-v1',$2,$3,$4)",[lateServing,lateManifestJson,hash(lateManifestJson),outcomeOn+'T00:00:00Z']);
     assert.equal((await getProspectiveServingResults()).length,0);
 
-    assert.equal((await ensureProspectiveEvidenceForecasts()).seededForecasts,0);
-    // Synthetic replay metrics only: no serving or primary protocol change.
-    assert.equal((await getQuickEvidenceProspectiveScorecard(db,{revealMetrics:true})).metrics?.memberOutcomes,134);
+    const heldLate=await getQuickEvidenceProspectiveScorecard(db,{revealMetrics:true});
+    assert.equal(heldLate.cohort.selectedStrictlyPreVoteCases,0);
+    assert.equal(heldLate.cohort.exclusions[0]?.revisionId,lateServing);
+    assert.equal(heldLate.metrics?.memberOutcomes,0);
   } finally {
     restoreFetch?.();
     try {
