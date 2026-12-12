@@ -1,0 +1,1309 @@
+{
+  "schemaVersion": "2027-preseason-supplemental-original-review-v1",
+  "ownerIssue": 1697,
+  "preparedOn": "2026-12-08",
+  "baseMain": "085cfee6a835bdc15e023ca7910c2f81be487b9f",
+  "inputs": [
+    {
+      "commit": "dbc9160fe2871eeea3ca089e6d05c17baf1526f6",
+      "path": "docs/evaluation/source-proof/2027-minnesota-baseline-acceptance-crosswalk-20261207.json",
+      "blob": "b1423b45f54450cacd66ce11705da2afc418b9b7"
+    },
+    {
+      "commit": "061543becb87e19f65d1a17b04969115bc5a74c4",
+      "path": "docs/evaluation/source-proof/2027-olson-operator-reconciliation-20261207.json",
+      "blob": "2b47079debe770a55458e6e0ed478cfb25a8a149"
+    },
+    {
+      "commit": "085cfee6a835bdc15e023ca7910c2f81be487b9f",
+      "path": "docs/evaluation/source-proof/2027-state-original-acquisition-plan-20261205.json",
+      "blob": "4b887039e37fc43c44a9cea938359fe287c201a3"
+    },
+    {
+      "commit": "085cfee6a835bdc15e023ca7910c2f81be487b9f",
+      "path": "docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json",
+      "blob": "f1aef9720af6e05e3a5eb3df6d487a042cb90376"
+    }
+  ],
+  "purpose": "Review-only original-source supplement. Covers the 360 currently strong prior Minnesota baseline choices and 11 exact Olson former source holds. Excludes broader Minnesota journal coverage pending #1734 final mapping. These are not active batch selectors; no new acquisition or admission is authorized by this file.",
+  "limitsUnchanged": {
+    "sourcesPerBatch": 29,
+    "bodyBytesPerSource": 2097152,
+    "bodyBytesPerBatch": 33554432,
+    "existingHistoricalDailyStartLimit": 10,
+    "nonHistoricalDailyStartLimit": 1,
+    "existingExclusiveCutoffChicago": "2027-01-12"
+  },
+  "counts": {
+    "mnJournals": 81,
+    "mnReferencedExistingChoices": 360,
+    "miJournals": 11,
+    "miReferencedNamedChoices": 4,
+    "distinctSources": 92,
+    "sourceOverlapWithFrozenQueue": 0,
+    "bodyBytes": 72769563,
+    "retainedOriginalsAtPreflight": 0,
+    "matchingReceiptUrlsAtPreflight": 0
+  },
+  "preflight": {
+    "readOnly": true,
+    "counts": [
+      {
+        "kind": "mi_previously_held_journal",
+        "targets": "11",
+        "retained_exact_bodies": "0",
+        "retained_receipt_urls": "0"
+      },
+      {
+        "kind": "mn_corroborating_journal",
+        "targets": "81",
+        "retained_exact_bodies": "0",
+        "retained_receipt_urls": "0"
+      }
+    ],
+    "requiresFreshExactMainAndReceiptCheck": true
+  },
+  "groups": [
+    {
+      "reviewGroup": "mn-journal-review-1",
+      "sourceCount": 29,
+      "bodyBytes": 30155027,
+      "referencedChoiceCount": 243,
+      "sources": [
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+          "bodySha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+          "bodyBytes": 1825615,
+          "choiceKeys": [
+            "15496:257:HF2128:2021-04-26:6777:2",
+            "15496:257:HF2128:2021-04-26:6778:3",
+            "15496:257:HF2128:2021-04-26:6779:4",
+            "15496:257:HF2128:2021-04-26:6779:5",
+            "15496:257:HF2128:2021-04-26:6780:6",
+            "15496:257:HF2128:2021-04-26:6782:7",
+            "15496:257:HF2128:2021-04-26:6783:8",
+            "15496:257:HF2128:2021-04-26:6785:10",
+            "15496:257:HF2128:2021-04-26:6785:9",
+            "15496:257:HF2128:2021-04-26:6787:11",
+            "15496:257:HF2128:2021-04-26:6788:12",
+            "15496:257:HF2128:2021-04-26:6790:13",
+            "15496:257:HF2128:2021-04-26:6790:14",
+            "15496:257:HF2128:2021-04-26:6792:15",
+            "15496:257:HF2128:2021-04-26:6793:16",
+            "15496:257:HF2128:2021-04-26:6795:17",
+            "15496:257:HF2128:2021-04-26:6799:18",
+            "15496:257:HF2128:2021-04-26:6800:19",
+            "15496:257:HF2128:2021-04-26:6801:20",
+            "15496:257:HF2128:2021-04-26:6803:21",
+            "15496:257:HF2128:2021-04-26:6805:22",
+            "15496:257:HF2128:2021-04-26:6806:23",
+            "15496:257:HF2128:2021-04-26:6808:24",
+            "15496:257:HF2128:2021-04-26:6810:25",
+            "15496:257:HF2128:2021-04-26:6821:26",
+            "15496:257:HF2128:2021-04-26:6822:27",
+            "15496:257:HF2128:2021-04-26:6824:28",
+            "15496:257:HF2128:2021-04-26:6825:29",
+            "15496:257:HF2128:2021-04-26:6827:30",
+            "15496:257:HF2128:2021-04-26:6829:32",
+            "15496:257:HF2128:2021-04-26:6831:33"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0506047.htm",
+          "bodySha256": "b9f4cd0a5b4b04ebcb8f649145aab5674ab2dd92cad72174a6ae56f5e66a981e",
+          "bodyBytes": 740693,
+          "choiceKeys": [
+            "15496:249:HF2542:2019-05-06:5596:1",
+            "15496:249:HF2542:2019-05-06:5596:2",
+            "15496:249:HF2542:2019-05-06:5597:3",
+            "15496:249:HF2542:2019-05-06:5603:4",
+            "15496:249:HF2542:2019-05-06:5604:5",
+            "15496:249:HF2542:2019-05-06:5605:6",
+            "15496:249:HF2542:2019-05-06:5607:7",
+            "15496:249:HF2542:2019-05-06:5608:8",
+            "15496:249:HF2542:2019-05-06:5608:9",
+            "15496:249:HF2542:2019-05-06:5610:10",
+            "15496:249:HF2542:2019-05-06:5610:11",
+            "15524:249:HF2542:2019-05-06:5596:1",
+            "15524:249:HF2542:2019-05-06:5596:2",
+            "15524:249:HF2542:2019-05-06:5597:3",
+            "15524:249:HF2542:2019-05-06:5603:4",
+            "15524:249:HF2542:2019-05-06:5604:5",
+            "15524:249:HF2542:2019-05-06:5605:6",
+            "15524:249:HF2542:2019-05-06:5607:7",
+            "15524:249:HF2542:2019-05-06:5608:8",
+            "15524:249:HF2542:2019-05-06:5608:9",
+            "15524:249:HF2542:2019-05-06:5610:10",
+            "15524:249:HF2542:2019-05-06:5610:11"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0419042.pdf",
+          "bodySha256": "ddfdc34350f7551747f60c81b3d195a57dd85f422d75e0afc18317d41857996c",
+          "bodyBytes": 1597519,
+          "choiceKeys": [
+            "15496:257:HF1065:2021-04-19:5540:1",
+            "15496:257:HF1065:2021-04-19:5541:2",
+            "15496:257:HF1065:2021-04-19:5542:3",
+            "15496:257:HF1065:2021-04-19:5544:4",
+            "15496:257:HF1065:2021-04-19:5546:5",
+            "15496:257:HF1065:2021-04-19:5548:6",
+            "15496:257:HF1065:2021-04-19:5549:7",
+            "15496:257:HF1065:2021-04-19:5550:8",
+            "15496:257:HF1065:2021-04-19:5552:10",
+            "15496:257:HF1065:2021-04-19:5553:11",
+            "15496:257:HF1065:2021-04-19:5555:12",
+            "15496:257:HF1065:2021-04-19:5556:13",
+            "15496:257:HF1065:2021-04-19:5559:14",
+            "15496:257:HF1065:2021-04-19:5562:15",
+            "15496:257:HF1065:2021-04-19:5619:17",
+            "15496:257:SF975:2021-04-19:5527:2",
+            "15496:257:SF975:2021-04-19:5529:3",
+            "15496:257:SF975:2021-04-19:5532:4"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0417041.htm",
+          "bodySha256": "adcf4c3569c6307b6ec62a2367d1d52b3bfab02ebde32e17176412244f14b304",
+          "bodyBytes": 844715,
+          "choiceKeys": [
+            "15496:257:HF1684:2021-04-17:5407:1",
+            "15496:257:HF1684:2021-04-17:5408:2",
+            "15496:257:HF1684:2021-04-17:5409:3",
+            "15496:257:HF1684:2021-04-17:5410:4",
+            "15496:257:HF1684:2021-04-17:5411:5",
+            "15496:257:HF1684:2021-04-17:5415:6",
+            "15496:257:HF1684:2021-04-17:5417:7",
+            "15496:257:HF1684:2021-04-17:5419:8",
+            "15496:257:HF1684:2021-04-17:5420:9",
+            "15496:257:HF1684:2021-04-17:5423:10",
+            "15496:257:HF1684:2021-04-17:5426:11",
+            "15496:257:HF1684:2021-04-17:5427:12",
+            "15496:257:HF1684:2021-04-17:5431:13",
+            "15496:257:HF1684:2021-04-17:5432:14"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+          "bodySha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+          "bodyBytes": 776365,
+          "choiceKeys": [
+            "15496:257:SF4410:2022-05-03:12654:1",
+            "15496:257:SF4410:2022-05-03:12656:2",
+            "15496:257:SF4410:2022-05-03:12657:3",
+            "15496:257:SF4410:2022-05-03:12670:5",
+            "15496:257:SF4410:2022-05-03:12671:6",
+            "15496:257:SF4410:2022-05-03:12672:7",
+            "15496:257:SF4410:2022-05-03:12673:8",
+            "15496:257:SF4410:2022-05-03:12679:10",
+            "15496:257:SF4410:2022-05-03:12681:11"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0325031.htm",
+          "bodySha256": "40dc28fc9d143eb0a75cdcc10d609ece5fe8f54ec9ad5a2fd614c634dcc0597f",
+          "bodyBytes": 605250,
+          "choiceKeys": [
+            "15496:257:HF1203:2021-03-25:1363:1",
+            "15496:257:HF2253:2021-03-25:1368:1",
+            "15496:257:HF2253:2021-03-25:1368:2",
+            "15496:257:HF39:2021-03-25:1360:1",
+            "15496:257:HF403:2021-03-25:1361:1",
+            "15496:257:HF403:2021-03-25:1362:2",
+            "15496:257:HF7:2021-03-25:1359:1",
+            "15496:257:HF820:2021-03-25:1362:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0404087.htm",
+          "bodySha256": "114a1d83af8daac9a0788d7155b4d96a6b71bce6223c35ce6e178986b383646c",
+          "bodyBytes": 825350,
+          "choiceKeys": [
+            "15496:257:HF1442:2022-04-04:8794:1",
+            "15496:257:HF2819:2022-04-04:8787:2",
+            "15496:257:HF3013:2022-04-04:8791:1",
+            "15496:257:HF3296:2022-04-04:8792:1",
+            "15496:257:HF3620:2022-04-04:8790:1",
+            "15496:257:HF3989:2022-04-04:8793:1",
+            "15496:257:HF4065:2022-04-04:8789:1",
+            "15496:257:SF2736:2022-04-04:8788:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0425095.pdf",
+          "bodySha256": "ee946b48f296d2b8ea559abcbfd11cb26bb8793af20c337a38776d3b364bea3c",
+          "bodyBytes": 1464633,
+          "choiceKeys": [
+            "15496:257:HF3438:2022-04-25:11169:1",
+            "15496:257:HF3438:2022-04-25:11171:3",
+            "15496:257:HF4366:2022-04-25:11184:1",
+            "15496:257:HF4366:2022-04-25:11185:2",
+            "15496:257:HF4366:2022-04-25:11187:3",
+            "15496:257:HF4366:2022-04-25:11188:4",
+            "15496:257:SF2677:2022-04-25:11182:5",
+            "15496:257:SF2677:2022-04-25:11183:6"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0318027.htm",
+          "bodySha256": "a734aba8a3a0872bd5a7de5ca4e567af4a902e810f15247cab5bd449ae5ec459",
+          "bodyBytes": 744739,
+          "choiceKeys": [
+            "15496:257:HF1438:2021-03-18:1259:1",
+            "15496:257:HF2274:2021-03-18:1265:1",
+            "15496:257:HF2307:2021-03-18:1253:1",
+            "15496:257:HF333:2021-03-18:1260:1",
+            "15496:257:HF652:2021-03-18:1260:1",
+            "15496:257:SF395:2021-03-18:1261:1",
+            "15496:257:SF440:2021-03-18:1262:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0324082.htm",
+          "bodySha256": "5fd49e7e13a3bb64a65fef59e849b971416fbfb1cf692bdb1666739c64715877",
+          "bodyBytes": 944515,
+          "choiceKeys": [
+            "15496:257:HF4165:2022-03-24:8434:1",
+            "15496:257:SF3372:2022-03-24:8433:1",
+            "15496:257:SF3472:2022-03-24:8442:2",
+            "15496:257:SF3472:2022-03-24:8443:3",
+            "15496:257:SF3472:2022-03-24:8444:4",
+            "15496:257:SF3472:2022-03-24:8445:5",
+            "15496:257:SF3472:2022-03-24:8446:6"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+          "bodySha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+          "bodyBytes": 2076489,
+          "choiceKeys": [
+            "15496:257:HF4293:2022-04-26:11469:3",
+            "15496:257:HF4293:2022-04-26:11470:4",
+            "15496:257:HF4293:2022-04-26:11472:5",
+            "15496:257:HF4293:2022-04-26:11474:7",
+            "15496:257:HF4293:2022-04-26:11478:8",
+            "15496:257:HF4293:2022-04-26:11478:9",
+            "15496:257:HF4293:2022-04-26:11481:11"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0429049.htm",
+          "bodySha256": "4a878fbe843d2b0a9416c00d5129dcac495dd83937519ab7846cd2f53497ca67",
+          "bodyBytes": 750621,
+          "choiceKeys": [
+            "15496:257:HF1947:2021-04-29:6896:1",
+            "15496:257:HF820:2021-04-29:6869:2",
+            "15496:257:SF1020:2021-04-29:6896:1",
+            "15496:257:SF1470:2021-04-29:6874:1",
+            "15496:257:SF1470:2021-04-29:6875:2",
+            "15496:257:SF151:2021-04-29:6895:1",
+            "15496:257:SF193:2021-04-29:6894:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0429099.pdf",
+          "bodySha256": "bed5d3eb151f419f9b92da7e27dc794b927fc302f9a9845f165ca81d99681643",
+          "bodyBytes": 1574254,
+          "choiceKeys": [
+            "15496:257:HF3872:2022-04-29:12446:1",
+            "15496:257:SF2673:2022-04-29:12636:1",
+            "15496:257:SF2673:2022-04-29:12637:2",
+            "15496:257:SF2673:2022-04-29:12638:3",
+            "15496:257:SF2673:2022-04-29:12641:4",
+            "15496:257:SF2673:2022-04-29:12643:5",
+            "15496:257:SF2673:2022-04-29:12644:6"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0506104.htm",
+          "bodySha256": "80ea6dd8c22ad5c82745373a4ced218f31fc43273c412a7e532ee7eeafe78772",
+          "bodyBytes": 408861,
+          "choiceKeys": [
+            "15496:257:HF3285:2022-05-06:13032:1",
+            "15496:257:HF3285:2022-05-06:13033:2",
+            "15496:257:HF3768:2022-05-06:13035:1",
+            "15496:257:HF3805:2022-05-06:13037:1",
+            "15496:257:HF3845:2022-05-06:13036:1",
+            "15496:257:SF4025:2022-05-06:13039:1",
+            "15496:257:SF4233:2022-05-06:13040:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0515058.htm",
+          "bodySha256": "f2caa9a00ff17e74b171b5723a866bbb9e51377330e2fdef06ab1edbfdc55c7a",
+          "bodyBytes": 619874,
+          "choiceKeys": [
+            "15496:257:HF164:2021-05-15:7113:4",
+            "15496:257:HF2360:2021-05-15:7085:1",
+            "15496:257:SF1047:2021-05-15:7086:1",
+            "15496:257:SF1047:2021-05-15:7087:2",
+            "15496:257:SF1047:2021-05-15:7089:3",
+            "15496:257:SF1047:2021-05-15:7089:4",
+            "15496:257:SF1712:2021-05-15:7085:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0520113.htm",
+          "bodySha256": "168c7afdca36a18f026a398a89a1f802d6f7f795184136fdef3d4ef07a04f1f5",
+          "bodyBytes": 861062,
+          "choiceKeys": [
+            "15496:257:HF3346:2022-05-20:13264:2",
+            "15496:257:HF3872:2022-05-20:13244:2",
+            "15496:257:SF3008:2022-05-20:13262:2",
+            "15496:257:SF3107:2022-05-20:13245:1",
+            "15496:257:SF3338:2022-05-20:13246:1",
+            "15496:257:SF3503:2022-05-20:13248:1",
+            "15496:257:SF4108:2022-05-20:13263:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0507089.pdf",
+          "bodySha256": "865d186fa0b5e8f2a7fe0bea9a23d8c9721da11ca42f9f140a6e1f0c1fb42d70",
+          "bodyBytes": 1816057,
+          "choiceKeys": [
+            "15496:249:HF1507:2020-05-07:8257:1",
+            "15496:249:HF1507:2020-05-07:8258:3",
+            "15496:249:HF1507:2020-05-07:8259:4",
+            "15524:249:HF1507:2020-05-07:8257:1",
+            "15524:249:HF1507:2020-05-07:8258:3",
+            "15524:249:HF1507:2020-05-07:8259:4"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0512092.htm",
+          "bodySha256": "ef472de69fd27565afa934454cd9742cb387c65d7dfcfc5872c92ee67b74d466",
+          "bodyBytes": 2088905,
+          "choiceKeys": [
+            "15496:249:HF1883:2020-05-12:8370:2",
+            "15496:249:HF4605:2020-05-12:8376:1",
+            "15496:249:HF4605:2020-05-12:8376:2",
+            "15524:249:HF1883:2020-05-12:8370:2",
+            "15524:249:HF4605:2020-05-12:8376:1",
+            "15524:249:HF4605:2020-05-12:8376:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0516096.htm",
+          "bodySha256": "ef3ba12b05f2b0c76b5fee61f46c023dc5c8f6a3744efe059ffd6308b23fd3e1",
+          "bodyBytes": 1089541,
+          "choiceKeys": [
+            "15496:249:HF4490:2020-05-16:8712:2",
+            "15496:249:SF3560:2020-05-16:8735:1",
+            "15496:249:SF3560:2020-05-16:8737:3",
+            "15524:249:HF4490:2020-05-16:8712:2",
+            "15524:249:SF3560:2020-05-16:8735:1",
+            "15524:249:SF3560:2020-05-16:8737:3"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0323029.htm",
+          "bodySha256": "58756421d0efe38b9ad6481b5087293149097f5e6064e589257bc203434cc835",
+          "bodyBytes": 487881,
+          "choiceKeys": [
+            "15496:257:HF1064:2021-03-23:1326:1",
+            "15496:257:HF1064:2021-03-23:1328:2",
+            "15496:257:HF1064:2021-03-23:1330:3",
+            "15496:257:HF1064:2021-03-23:1333:4",
+            "15496:257:HF1064:2021-03-23:1334:5",
+            "15496:257:SF1354:2021-03-23:1336:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0331086.htm",
+          "bodySha256": "4e9827b9c34e1dce71e1c0002881cb6d72cdfc00242cb21e1eb90e2461cdc8f0",
+          "bodyBytes": 565056,
+          "choiceKeys": [
+            "15496:257:HF3216:2022-03-31:8719:1",
+            "15496:257:HF3217:2022-03-31:8720:1",
+            "15496:257:HF3545:2022-03-31:8720:1",
+            "15496:257:HF4406:2022-03-31:8722:1",
+            "15496:257:SF2677:2022-03-31:8732:4",
+            "15496:257:SF3472:2022-03-31:8728:7"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0224070.htm",
+          "bodySha256": "14c97ca729d31fbfc0a6879e48937740c50b00060b64f56d408eee84e147e3a7",
+          "bodyBytes": 557967,
+          "choiceKeys": [
+            "15496:257:HF2900:2022-02-24:7892:1",
+            "15496:257:HF2900:2022-02-24:7893:2",
+            "15496:257:HF2900:2022-02-24:7894:3",
+            "15496:257:SF2774:2022-02-24:7890:1",
+            "15496:257:SF2957:2022-02-24:7891:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0321080.htm",
+          "bodySha256": "764414d73658a0a18af273d6e714bba5340201ec9be9896cb7af4016cbad1c05",
+          "bodyBytes": 896568,
+          "choiceKeys": [
+            "15496:257:HF2919:2022-03-21:8350:1",
+            "15496:257:HF3001:2022-03-21:8353:1",
+            "15496:257:HF3254:2022-03-21:8350:1",
+            "15496:257:HF3379:2022-03-21:8352:1",
+            "15496:257:HF3682:2022-03-21:8351:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0420043.htm",
+          "bodySha256": "01dcc686d96b757c4ff0b9a9ac1a36e5ac5cf7dade24dba548fa11fd76b2c865",
+          "bodyBytes": 1743300,
+          "choiceKeys": [
+            "15496:257:SF1098:2021-04-20:5779:1",
+            "15496:257:SF1098:2021-04-20:5783:3",
+            "15496:257:SF1098:2021-04-20:5784:4",
+            "15496:257:SF1098:2021-04-20:5785:5",
+            "15496:257:SF1098:2021-04-20:5786:6"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0427097.pdf",
+          "bodySha256": "56e26a00262dd56f287d13931cf23a6b11e87421777d74155f283bba38cb5770",
+          "bodyBytes": 1994744,
+          "choiceKeys": [
+            "15496:257:HF4300:2022-04-27:11769:1",
+            "15496:257:HF4300:2022-04-27:11771:2",
+            "15496:257:HF4300:2022-04-27:11776:3",
+            "15496:257:HF4300:2022-04-27:11777:4",
+            "15496:257:HF4300:2022-04-27:11779:5"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0514057.htm",
+          "bodySha256": "5575a572e43f93f7f0d3d87400c4616e41e156d45238723e3ba52e2afc78763c",
+          "bodyBytes": 461796,
+          "choiceKeys": [
+            "15496:257:HF809:2021-05-14:7076:1",
+            "15496:257:SF1091:2021-05-14:7078:1",
+            "15496:257:SF1284:2021-05-14:7076:1",
+            "15496:257:SF1807:2021-05-14:7077:1",
+            "15496:257:SF443:2021-05-14:7078:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0517110.htm",
+          "bodySha256": "474b7a1e8a546b4002e640433803f1f8505ebb3c6a9188daec1a0e8541105331",
+          "bodyBytes": 429465,
+          "choiceKeys": [
+            "15496:257:HF1829:2022-05-17:13181:1",
+            "15496:257:HF2354:2022-05-17:13179:1",
+            "15496:257:HF2665:2022-05-17:13180:1",
+            "15496:257:SF2922:2022-05-17:13183:1",
+            "15496:257:SF3850:2022-05-17:13181:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0522115.htm",
+          "bodySha256": "40d580b848905b03c99edb0c020389632dca8df2ab7c63e063750c2761847b78",
+          "bodyBytes": 350081,
+          "choiceKeys": [
+            "15496:257:HF1829:2022-05-22:13335:2",
+            "15496:257:HF2725:2022-05-22:13343:2",
+            "15496:257:HF3255:2022-05-22:13337:2",
+            "15496:257:HF4065:2022-05-22:13342:2",
+            "15496:257:SF4476:2022-05-22:13339:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0414078.htm",
+          "bodySha256": "4fded33ef260051bed1e94572c544010be2bac5e92aadc05618fe02074cf7900",
+          "bodyBytes": 1013111,
+          "choiceKeys": [
+            "15496:249:HF4556:2020-04-14:7201:1",
+            "15496:249:HF4556:2020-04-14:7202:2",
+            "15524:249:HF4556:2020-04-14:7201:1",
+            "15524:249:HF4556:2020-04-14:7202:2"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewGroup": "mn-journal-review-2",
+      "sourceCount": 29,
+      "bodyBytes": 23655265,
+      "referencedChoiceCount": 88,
+      "sources": [
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0417080.htm",
+          "bodySha256": "6ed10b140e9f627be859ada5473b6fa4a785b099028aa382297610c846af141e",
+          "bodyBytes": 221305,
+          "choiceKeys": [
+            "15496:249:SF4489:2020-04-17:7216:1",
+            "15496:249:SF4489:2020-04-17:7217:2",
+            "15524:249:SF4489:2020-04-17:7216:1",
+            "15524:249:SF4489:2020-04-17:7217:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0513093.htm",
+          "bodySha256": "d28a8620e0bfe3baeae819b575764211d1339e47820eff96bb2c040c5fbf985e",
+          "bodyBytes": 706848,
+          "choiceKeys": [
+            "15496:249:HF4490:2020-05-13:8540:1",
+            "15496:249:SF2466:2020-05-13:8537:1",
+            "15524:249:HF4490:2020-05-13:8540:1",
+            "15524:249:SF2466:2020-05-13:8537:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+          "bodySha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+          "bodyBytes": 1518305,
+          "choiceKeys": [
+            "15496:249:SF3258:2020-05-17:8755:1",
+            "15496:249:SF3808:2020-05-17:8753:1",
+            "15524:249:SF3258:2020-05-17:8755:1",
+            "15524:249:SF3808:2020-05-17:8753:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0228071.htm",
+          "bodySha256": "73ff8432d6890874a6433fb0c04c50de96341e0914395809be4bc12372e687f7",
+          "bodyBytes": 573838,
+          "choiceKeys": [
+            "15496:257:HF1315:2022-02-28:7934:1",
+            "15496:257:HF2454:2022-02-28:7936:1",
+            "15496:257:HF2841:2022-02-28:7935:1",
+            "15496:257:SF1782:2022-02-28:7936:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0310076.htm",
+          "bodySha256": "38d3aa4574626e516db60eb93f9d5f864e435d44c27d978658444dea85082b6d",
+          "bodyBytes": 680832,
+          "choiceKeys": [
+            "15496:257:HF2746:2022-03-10:8082:1",
+            "15496:257:HF3420:2022-03-10:8083:1",
+            "15496:257:HF3420:2022-03-10:8084:2",
+            "15496:257:SF2677:2022-03-10:8093:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
+          "bodySha256": "2b8f2a01aaa3378bc09293b14ffc5940234103f60a5e94357ee3cea8f590ee65",
+          "bodyBytes": 1172412,
+          "choiceKeys": [
+            "15496:257:HF2353:2022-03-14:8186:1",
+            "15496:257:HF2819:2022-03-14:8184:1",
+            "15496:257:HF2945:2022-03-14:8185:1",
+            "15496:257:HF3249:2022-03-14:8185:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0322028.htm",
+          "bodySha256": "a191eb307e21d022633eb42f29ec59f81ef6a654d3a4b27e06da26d4b1c7b920",
+          "bodyBytes": 631406,
+          "choiceKeys": [
+            "15496:257:HF109:2021-03-22:1307:1",
+            "15496:257:HF310:2021-03-22:1310:1",
+            "15496:257:HF844:2021-03-22:1308:1",
+            "15496:257:HF844:2021-03-22:1309:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+          "bodySha256": "4d339c23909b7d6b03da14e69b849e301b5751ee627ffb79bf27f3f75ee39fcd",
+          "bodyBytes": 358974,
+          "choiceKeys": [
+            "15496:257:HF3682:2022-05-12:13091:2",
+            "15496:257:HF4670:2022-05-12:13094:1",
+            "15496:257:HF778:2022-05-12:13100:1",
+            "15496:257:SF4476:2022-05-12:13095:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0513056.htm",
+          "bodySha256": "070f4265295d27fffa8f4f923c1d41154d8d40ff2a7bafcc67c431c87f92ccd5",
+          "bodyBytes": 464391,
+          "choiceKeys": [
+            "15496:257:HF600:2021-05-13:7041:1",
+            "15496:257:HF600:2021-05-13:7048:2",
+            "15496:257:HF600:2021-05-13:7055:3",
+            "15496:257:HF600:2021-05-13:7057:4"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0516109.htm",
+          "bodySha256": "09c4379e68b599290c1eaebad74d2104aa7b0adc176ea307f5195b606a6984f5",
+          "bodyBytes": 798023,
+          "choiceKeys": [
+            "15496:257:HF3768:2022-05-16:13108:2",
+            "15496:257:HF3845:2022-05-16:13107:2",
+            "15496:257:HF4030:2022-05-16:13170:1",
+            "15496:257:SF3540:2022-05-16:13169:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0518111.htm",
+          "bodySha256": "0fdd41d7be14da5fce0ccaf15fa5b7d9d3251f0f59249978a54938b664a4a868",
+          "bodyBytes": 361574,
+          "choiceKeys": [
+            "15496:257:HF3255:2022-05-18:13192:1",
+            "15496:257:HF3400:2022-05-18:13193:1",
+            "15496:257:HF3955:2022-05-18:13194:1",
+            "15496:257:SF3288:2022-05-18:13193:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0409086.htm",
+          "bodySha256": "895159ac992780d29000d1f3ebd5231b1e74d03b6509d205c71998b3e190b611",
+          "bodyBytes": 1398761,
+          "choiceKeys": [
+            "15393:239:HF2281:2014-04-09:9755:1",
+            "15393:239:HF2281:2014-04-09:9756:2",
+            "15393:239:HF2281:2014-04-09:9758:3"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0512102.htm",
+          "bodySha256": "9c6becc307b4a42e744521d69d3e9dcd6e5126b377cf15d969e0c0dbb9ced304",
+          "bodyBytes": 416929,
+          "choiceKeys": [
+            "15393:239:SF1722:2014-05-12:10643:1",
+            "15393:239:SF1722:2014-05-12:10644:2",
+            "15393:239:SF1722:2014-05-12:10645:3"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0128008.htm",
+          "bodySha256": "f7faf204f2223f7adcc8360aa6e2fe1344fe83eba9550f6d15e90ef46f3155c4",
+          "bodyBytes": 725499,
+          "choiceKeys": [
+            "15496:257:SF192:2021-01-28:254:1",
+            "15496:257:SF192:2021-01-28:254:2",
+            "15496:257:SF26:2021-01-28:249:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0303073.htm",
+          "bodySha256": "e7d12f640816d7c083265b78d4c7b6bba31ca50e9d33f48759840f26e6849ad6",
+          "bodyBytes": 793022,
+          "choiceKeys": [
+            "15496:257:HF2875:2022-03-03:7982:1",
+            "15496:257:HF3035:2022-03-03:7987:1",
+            "15496:257:HF3175:2022-03-03:7983:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0328083.htm",
+          "bodySha256": "5583f3556e989fb8228f76c23738e3c8de7c3438bdeffa0d61847da26fe785d0",
+          "bodyBytes": 1351882,
+          "choiceKeys": [
+            "15496:257:HF2774:2022-03-28:8583:1",
+            "15496:257:HF3346:2022-03-28:8583:1",
+            "15496:257:HF41:2022-03-28:8584:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0506052.htm",
+          "bodySha256": "a2609d201ca4f9a954c049975ce2e75978d054c5ff59faef09298f49e73d9513",
+          "bodyBytes": 341544,
+          "choiceKeys": [
+            "15496:257:HF2539:2021-05-06:6924:1",
+            "15496:257:HF2539:2021-05-06:6925:2",
+            "15496:257:HF2539:2021-05-06:6926:3"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0511107.htm",
+          "bodySha256": "7abcaf96027765fde252effbae47ad781e61a0e7bdc5bb28e186ac579b1146ea",
+          "bodyBytes": 503732,
+          "choiceKeys": [
+            "15496:257:HF2725:2022-05-11:13064:1",
+            "15496:257:HF3296:2022-05-11:13061:2",
+            "15496:257:SF3008:2022-05-11:13082:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0519112.htm",
+          "bodySha256": "c1ee38874e39b8d0914c5c64b8c4e2efb236a0eb99de257ee825fbb1fdc6fc2f",
+          "bodyBytes": 307961,
+          "choiceKeys": [
+            "15496:257:HF3438:2022-05-19:13205:4",
+            "15496:257:HF3775:2022-05-19:13203:1",
+            "15496:257:HF961:2022-05-19:13202:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0408085.htm",
+          "bodySha256": "5dd0b472454e5a46d2427f749da14a2ce912c9e36203cc4bf25ff2e24bc25be3",
+          "bodyBytes": 853303,
+          "choiceKeys": [
+            "15393:239:HF2746:2014-04-08:9678:1",
+            "15393:239:HF3017:2014-04-08:9677:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0410087.htm",
+          "bodySha256": "6b85c1ec3763a093c43ca8bdf22b21a8bdbab3e6c5b19138cb115c795ef5ff35",
+          "bodyBytes": 985683,
+          "choiceKeys": [
+            "15393:239:HF1951:2014-04-10:9771:1",
+            "15393:239:HF1951:2014-04-10:9775:3"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0514104.htm",
+          "bodySha256": "96f4e69ba0f8082433c11ef879864e11ff142341e627e068fbe747b95ff58ec0",
+          "bodyBytes": 1886790,
+          "choiceKeys": [
+            "15393:239:SF2268:2014-05-14:10710:1",
+            "15393:239:SF2268:2014-05-14:10711:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0311020.htm",
+          "bodySha256": "3888e89aceff8d12a786b4d360734a88d4bdb1692293163b0b26ca204d975828",
+          "bodyBytes": 972290,
+          "choiceKeys": [
+            "15496:249:HF1244:2019-03-11:1001:1",
+            "15524:249:HF1244:2019-03-11:1001:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0314022.htm",
+          "bodySha256": "c9fa383b22a5f9b7ef59af64dabae979556ae9bf3e6929c4f9b967c05a647653",
+          "bodyBytes": 703240,
+          "choiceKeys": [
+            "15496:249:SF2225:2019-03-14:1130:1",
+            "15524:249:SF2225:2019-03-14:1130:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0318023.pdf",
+          "bodySha256": "5a92fc9d37767987f7b3833bd8355fc5aa067445e65142313452f7f2f2aa2d90",
+          "bodyBytes": 1886265,
+          "choiceKeys": [
+            "15496:249:SF1743:2019-03-18:1400:1",
+            "15524:249:SF1743:2019-03-18:1400:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0328029.htm",
+          "bodySha256": "caa98010a8f44c48ce541aaba173397849f1f7974e6982d90a7dce19db9f5c7a",
+          "bodyBytes": 660896,
+          "choiceKeys": [
+            "15496:249:SF1743:2019-03-28:1695:2",
+            "15524:249:SF1743:2019-03-28:1695:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0401030.htm",
+          "bodySha256": "42e9f2c2f4056c779c1f4264bedbc56718896c8db9f9fc9455a5f14eecd322e0",
+          "bodyBytes": 1078221,
+          "choiceKeys": [
+            "15496:249:HF2276:2019-04-01:1778:1",
+            "15524:249:HF2276:2019-04-01:1778:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0408034.htm",
+          "bodySha256": "06c416d8d7eee0eac820b923d65be6076d716d5adb914027983df19cccee15c4",
+          "bodyBytes": 658902,
+          "choiceKeys": [
+            "15496:249:HF1883:2019-04-08:1876:1",
+            "15524:249:HF1883:2019-04-08:1876:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0509050.htm",
+          "bodySha256": "216ed089fa763b730903d00f621d7bae6a8d5f31267b73c83f302f9b40a7cdf6",
+          "bodyBytes": 642437,
+          "choiceKeys": [
+            "15496:249:HF1244:2019-05-09:5643:2",
+            "15524:249:HF1244:2019-05-09:5643:2"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewGroup": "mn-journal-review-3",
+      "sourceCount": 23,
+      "bodyBytes": 18355138,
+      "referencedChoiceCount": 29,
+      "sources": [
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0509090.htm",
+          "bodySha256": "3706dad37fb3a27602d84c73d561102b0cb0cda8d7b990899ac593163f912a81",
+          "bodyBytes": 1028854,
+          "choiceKeys": [
+            "15496:249:HF4044:2020-05-09:8338:1",
+            "15524:249:HF4044:2020-05-09:8338:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0515095.htm",
+          "bodySha256": "9fcc3e1469701b6a7dca3b9dc9fae31ebf96b9e909da71354861bca0e1668d98",
+          "bodyBytes": 661960,
+          "choiceKeys": [
+            "15496:249:HF3103:2020-05-15:8688:1",
+            "15524:249:HF3103:2020-05-15:8688:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0518057.htm",
+          "bodySha256": "68dc0f1829d1301d24a34f9795be9d2874d51482a97dde20c801b569595b0b78",
+          "bodyBytes": 288583,
+          "choiceKeys": [
+            "15496:249:HF2821:2019-05-18:5910:1",
+            "15524:249:HF2821:2019-05-18:5910:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0519058.htm",
+          "bodySha256": "2f6f2886d3a3cd174062d8644c0560f22fe3c308bdbc3a92c6d2cc38146ce4b3",
+          "bodyBytes": 567284,
+          "choiceKeys": [
+            "15496:249:SF1257:2019-05-19:5920:1",
+            "15524:249:SF1257:2019-05-19:5920:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0509105.htm",
+          "bodySha256": "c6af408e952658ce94d28cfa778a664fd0185e6537e4d7455a6884c5328e3af0",
+          "bodyBytes": 237530,
+          "choiceKeys": [
+            "15496:257:HF3834:2022-05-09:13048:1",
+            "15496:257:HF4221:2022-05-09:13049:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0521114.htm",
+          "bodySha256": "64792776ac536617d267c149b9898d74d29fd07ef82f7e946073134122d7378b",
+          "bodyBytes": 729519,
+          "choiceKeys": [
+            "15496:257:HF3420:2022-05-21:13306:4",
+            "15496:257:HF3765:2022-05-21:13330:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0423042.htm",
+          "bodySha256": "9bc9cee4a8a3f1fd72a574d23b790fc3f7432c8065c36045d52366486e4be570",
+          "bodyBytes": 2073162,
+          "choiceKeys": [
+            "15393:239:HF1304:2013-04-23:3859:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0428092.htm",
+          "bodySha256": "c35aef8fd747a0c3b9a14e6a030374d8ba2cc2460b5de4b12b433e683624dcd6",
+          "bodyBytes": 692698,
+          "choiceKeys": [
+            "15393:239:HF2746:2014-04-28:9913:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0505097.htm",
+          "bodySha256": "c23d76263a5016d423b754839b98838ec3f421b2ee8aeb7fbc0212dec3dba3ea",
+          "bodyBytes": 1915226,
+          "choiceKeys": [
+            "15393:239:HF3017:2014-05-05:10076:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0509101.htm",
+          "bodySha256": "1c047c6e297110f101ac6125b0a0a5d2f82376868a4a5edd1956ee2b47bb6c52",
+          "bodyBytes": 1592124,
+          "choiceKeys": [
+            "15393:239:HF2546:2014-05-09:10632:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0412080.htm",
+          "bodySha256": "1bc5d82b34885dca8bd0a9f057f82c4bd8a88ad8a2cfd024d840080a0fe9afcb",
+          "bodyBytes": 623836,
+          "choiceKeys": [
+            "15496:246:HF3224:2018-04-12:8114:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0509094.htm",
+          "bodySha256": "a4cdc7917d1ae01ec83a29227ed47527f9651ac5ac74b498dffbe63b02578568",
+          "bodyBytes": 348827,
+          "choiceKeys": [
+            "15496:246:SF1703:2018-05-09:10344:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0203063.htm",
+          "bodySha256": "e470ceef562a3a8683ea0d71c421df1f638ef46e4b744b274a9a253e0d73ad57",
+          "bodyBytes": 404280,
+          "choiceKeys": [
+            "15496:257:HF1203:2022-02-03:7675:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0204010.htm",
+          "bodySha256": "f62c9e31e76fe2d7f6d5b9c79158679ef2e7ceed057167372c66ac31a3d67dc8",
+          "bodyBytes": 452164,
+          "choiceKeys": [
+            "15496:257:HF114:2021-02-04:322:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0211013.htm",
+          "bodySha256": "fe8dc3b4256237b0a67cff28a2131773cb2b0fd9cba29597fc4031fe356bbe55",
+          "bodyBytes": 322596,
+          "choiceKeys": [
+            "15496:257:HF1051:2021-02-11:411:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0218016.htm",
+          "bodySha256": "861ec4bceba59077dd76bec8b38f72b3b8a9ca15a20c0556d3c4cb66d9363c0f",
+          "bodyBytes": 725479,
+          "choiceKeys": [
+            "15496:257:HF445:2021-02-18:518:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0225018.htm",
+          "bodySha256": "6cd2543ddc0360152d590eeb8d4ec34c47807fc493596cd885a3a701bae2054d",
+          "bodyBytes": 908221,
+          "choiceKeys": [
+            "15496:257:SF475:2021-02-25:646:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0301019.htm",
+          "bodySha256": "35b7ecbf9d4d4239cf570a55a568142871954bcabd869f296f50b69d1c23a194",
+          "bodyBytes": 877083,
+          "choiceKeys": [
+            "15496:257:HF91:2021-03-01:709:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0307074.htm",
+          "bodySha256": "37967cda3a5fe1cc047233e497d6b4a484dbc2470407dfe0edebf437152ae793",
+          "bodyBytes": 482267,
+          "choiceKeys": [
+            "15496:257:HF4060:2022-03-07:8021:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0315025.htm",
+          "bodySha256": "015040f4cc1d1ee3870c6a0e8fcd2710900736d8d0e7fc37ea32b2084c2654ba",
+          "bodyBytes": 1860376,
+          "choiceKeys": [
+            "15496:257:SF263:2021-03-15:1171:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0317026.htm",
+          "bodySha256": "cf420cf39ad1b9fe5cf03a2881e7615c47337cf65b8749d2683dd8eb4741b123",
+          "bodyBytes": 421386,
+          "choiceKeys": [
+            "15496:257:HF2267:2021-03-17:1208:1"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0427047.htm",
+          "bodySha256": "548db27df0d0216432eb97c7fc8777b3d6f833becd910783b9abf657558f6400",
+          "bodyBytes": 202698,
+          "choiceKeys": [
+            "15496:257:HF729:2021-04-27:6843:2"
+          ]
+        },
+        {
+          "kind": "mn_corroborating_journal",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0510053.htm",
+          "bodySha256": "8b789dd8e68c3dff06daf0e41f519e383d90e6121b08944ea7814d3feb7a565a",
+          "bodyBytes": 938985,
+          "choiceKeys": [
+            "15496:257:SF1315:2021-05-10:7004:1"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewGroup": "mi-journal-review-1",
+      "sourceCount": 11,
+      "bodyBytes": 604133,
+      "referencedChoiceCount": 4,
+      "sources": [
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-12-001.pdf",
+          "bodySha256": "a7b64ac47cbc97eb75a2084b07b376aeeaa19258c440243d5b83ad1192a478a2",
+          "bodyBytes": 163833,
+          "choiceKeys": [
+            "MI:House:2011-01-12:1",
+            "MI:House:2011-01-12:2"
+          ],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-12-001.pdf",
+            "year": 2011,
+            "number": 1,
+            "date": "2011-01-12",
+            "printedFirstPage": 1
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-04-21-034.pdf",
+          "bodySha256": "1aece3cf936b6fed3b4e268394d9108527473356ff7617aae00560dbbaa63a5e",
+          "bodyBytes": 32571,
+          "choiceKeys": [
+            "MI:House:2011-04-21:committee:2:39",
+            "MI:House:2011-04-21:committee:2:6"
+          ],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-04-21-034.pdf",
+            "year": 2011,
+            "number": 34,
+            "date": "2011-04-21",
+            "printedFirstPage": 471
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-07-27-064.pdf",
+          "bodySha256": "6ecb1d37dfd1dca18aedc3f52bf75d8b2b092d7a5678ac6eea8143fd3dcc4ce0",
+          "bodyBytes": 70971,
+          "choiceKeys": [],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-07-27-064.pdf",
+            "year": 2011,
+            "number": 64,
+            "date": "2011-07-27",
+            "printedFirstPage": 2071
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-28-103.pdf",
+          "bodySha256": "42133164f646107b200a91ef6b9e53e9660adf62572da84ef28569fc615e1c93",
+          "bodyBytes": 44080,
+          "choiceKeys": [],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-28-103.pdf",
+            "year": 2011,
+            "number": 103,
+            "date": "2011-12-28",
+            "printedFirstPage": 2949
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-31-104.pdf",
+          "bodySha256": "b8a4a9c106897b578d0a2dd907d42b83556b6e13906735b122bb293cb739ecbb",
+          "bodyBytes": 21007,
+          "choiceKeys": [],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-31-104.pdf",
+            "year": 2011,
+            "number": 104,
+            "date": "2011-12-31",
+            "printedFirstPage": 2959
+          },
+          "previousHold": "JOURNAL_IDENTITY",
+          "sourceState": "indexed_administrative_appendix_no_named_markers"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-11-001.pdf",
+          "bodySha256": "e786ad7053dbd10bc99d6c7031f0d02ff8fd827ee160c0034e23f7139d835ed6",
+          "bodyBytes": 34653,
+          "choiceKeys": [],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-11-001.pdf",
+            "year": 2012,
+            "number": 1,
+            "date": "2012-01-11",
+            "printedFirstPage": 1
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-13-067.pdf",
+          "bodySha256": "385651b0121325916db324a6ea1e2657d8023ccc62c5fe5f93995f0a069a0f6d",
+          "bodyBytes": 46629,
+          "choiceKeys": [],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-13-067.pdf",
+            "year": 2012,
+            "number": 67,
+            "date": "2012-09-13",
+            "printedFirstPage": 2077
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-20-069.pdf",
+          "bodySha256": "5687fac9cfc4111d6bcb156324b353c918575f4006585eaf5f8a8afbea08d478",
+          "bodyBytes": 41800,
+          "choiceKeys": [],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-20-069.pdf",
+            "year": 2012,
+            "number": 69,
+            "date": "2012-09-20",
+            "printedFirstPage": 2141
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-25-070.pdf",
+          "bodySha256": "079c29a3e856dcbe2b90c9b655ff26d56573a8b78d614b15d5de1b6cdb011ee8",
+          "bodyBytes": 33091,
+          "choiceKeys": [],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-25-070.pdf",
+            "year": 2012,
+            "number": 70,
+            "date": "2012-09-25",
+            "printedFirstPage": 2151
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-10-17-072.pdf",
+          "bodySha256": "d29dc4bd813cdf33e6d7b03ec4f07440d5abce82593c72bec4ab6139fdf04063",
+          "bodyBytes": 57649,
+          "choiceKeys": [],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-10-17-072.pdf",
+            "year": 2012,
+            "number": 72,
+            "date": "2012-10-17",
+            "printedFirstPage": 2231
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        },
+        {
+          "kind": "mi_previously_held_journal",
+          "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-27-084.pdf",
+          "bodySha256": "b3dabbb293dedc99c14e868076fd33a332327402215d7e62819a938055e1f28f",
+          "bodyBytes": 57849,
+          "choiceKeys": [],
+          "target": {
+            "kind": "mi",
+            "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-27-084.pdf",
+            "year": 2012,
+            "number": 84,
+            "date": "2012-12-27",
+            "printedFirstPage": 2899
+          },
+          "previousHold": "JOURNAL_IDENTITY_DICTIONARY",
+          "sourceState": "identity_validated_exact_source_scan"
+        }
+      ]
+    }
+  ],
+  "reviewRequired": true,
+  "activationAllowed": false,
+  "rawBodiesRetained": 0,
+  "verifiedTransactions": 0,
+  "newVotesInserted": 0,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

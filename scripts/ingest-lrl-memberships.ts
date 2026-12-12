@@ -1,4 +1,5 @@
 import { ingestLrlMembershipSession } from '../src/operations/lrl-membership-ingest.js';
+import { readOpeningRosterWorkflowApproval } from '../src/operations/2027-opening-roster-activation.js';
 import {
   getMinnesotaHouseSession,
   MINNESOTA_HOUSE_HISTORICAL_SESSIONS,
@@ -24,7 +25,8 @@ async function main(): Promise<void> {
 
   for (const session of sessions) {
     console.log(`[${session.slug}] fetching authoritative membership records from Minnesota LRL`);
-    const result = await ingestLrlMembershipSession(session);
+    const approval=session.slug==='2027-2028'?readOpeningRosterWorkflowApproval():undefined;
+    const result = await ingestLrlMembershipSession(session,new Date(),approval);
     console.log(
       `[${session.slug}] persisted ${result.records} membership records (${result.house} House, ${result.senate} Senate)`,
     );
