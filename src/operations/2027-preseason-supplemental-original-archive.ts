@@ -47,7 +47,7 @@ export function parseSupplementalOriginalPlan(raw:string,frozen:readonly {url:st
   }
   return {id:SUPPLEMENTAL_BATCHES[i],sources:g.sources,bodyBytes:g.bodyBytes,referencedChoiceCount:g.referencedChoiceCount};
  });
- if(urls.size!==1273||hashes.size!==1273||choices.size!==364||out.reduce((n,b)=>n+b.bodyBytes,0)!==72769563)throw Error('SUPPLEMENTAL_COUNTS');
+ if(Number(urls.size)!==1273||Number(hashes.size)!==1273||choices.size!==364||out.reduce((n,b)=>n+b.bodyBytes,0)!==72769563)throw Error('SUPPLEMENTAL_COUNTS');
  return out;
 }
 export function selectSupplementalOriginalBatch(eventName:string|undefined,event:Record<string,unknown>){
