@@ -3,6 +3,7 @@ import {isDeepStrictEqual} from 'node:util';
 import house from '../../docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json';
 import house2RetryProof from '../../docs/evaluation/source-proof/2027-minnesota-failed-tranche2-exact-replay-20261206.json';
 import house3RetryProof from '../../docs/evaluation/source-proof/2027-minnesota-house3-exact-source-replay-20261209.json';
+import house6RetryProof from '../../docs/evaluation/source-proof/2027-minnesota-house6-exact-source-replay-20261210.json';
 import pdfs from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json';
 import pdfProbe from '../../docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json';
 import olson from '../../docs/evaluation/source-proof/2027-olson-reviewed-floor-rolls-20261205.json';
@@ -33,7 +34,28 @@ const HOUSE3_RECEIPTS:Readonly<Record<string,string>>={
  'https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1077':'8b0f825c469b5e83841fd58c2d5b6944232ff028c8e5e7f1ca69be9e80306e9d',
  'https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3035':'8a7ecef96326cb06d6812aed518a040137cc842a75aec94b90069595922759d0',
 };
+// #1698 7646164957: independently reconciled SF0026 retention only.
+const HOUSE6_RETRY_RUN='48921114691:1';
+const HOUSE6_RETRY_PROOF_BLOB='1220e58a23291c0bdb49211ae0217627195d0c1c';
+const HOUSE6_RECEIPT='7b93a9b9292d775bd450a0fc51dbddc74cf6069db5f4f39098254464ba2e1094';
+const house6Raw=JSON.stringify(house6RetryProof,null,2)+'\n';
+const house6ProofValid=createHash('sha1').update('blob '+Buffer.byteLength(house6Raw)+'\0').update(house6Raw).digest('hex')===HOUSE6_RETRY_PROOF_BLOB;
 function reviewedHouseReceiptScope(r:Obj,d:HouseRecoveryDocument,receiptSha:string){
+ const pin6=house6RetryProof.source;
+ if(d.url===pin6.sourceUrl||r.runId===HOUSE6_RETRY_RUN){
+  const v=d.votes[0],c=pin6.legacyComparisons[0],alias=house6RetryProof.exactAlias;
+  if(!house6ProofValid||d.url!==pin6.sourceUrl||receiptSha!==HOUSE6_RECEIPT||r.runId!==HOUSE6_RETRY_RUN||
+    r.storedMotionParityOnly!==false||r.exactByteMatch!==true||pin6.bodySha256!==d.oldBodySha||
+    pin6.bodySha256!==r.bodySha256||pin6.bodyBytes!==r.bodyBytes||d.lrlId!=='15496'||d.district!=='23B'||
+    d.session!=='2021-2022'||d.votes.length!==1||pin6.priorChoices!==1||pin6.legacyComparisons.length!==1||
+    !v||!c||v.eventKey!==alias.legacyEventKey||c.eventKey!==v.eventKey||c.panelEventKey!==alias.panelEventKey||
+    c.choice!==v.choice||c.date!==v.date||c.journalPage!==v.journalPage||c.yeas!==v.yeas||c.nays!==v.nays||
+    c.priorMotionSha256!==hash(v.motion)||c.currentMotionSha256!==c.priorMotionSha256||
+    c.fields.length!==0||v.voteKind!=='passage'||c.storedVoteKind!==v.voteKind||c.reparsedVoteKind!==v.voteKind)return false;
+  return isDeepStrictEqual(r.motionCompatibility,{schemaVersion:'2027-house6-exact-retention-v1',proofBlob:HOUSE6_RETRY_PROOF_BLOB,
+   scope:'exact_original_and_named_choice_tally_only',motionParityExceptions:0,questionAndOutcomeReviewRequired:true,
+   eventAliases:[{canonicalEventKey:alias.legacyEventKey,publisherPanelEventKey:alias.panelEventKey}]});
+ }
  const pin3=house3RetryProof.sources.find(p=>p.sourceUrl===d.url);
  if(pin3||r.runId===HOUSE3_RETRY_RUN){
   if(!house3ProofValid||!pin3||HOUSE3_RECEIPTS[d.url]!==receiptSha||r.runId!==HOUSE3_RETRY_RUN||
@@ -99,13 +121,19 @@ export const GOVERNMENT_ORIGINALS_SQL=String.raw`
       AND e.sha256='a0d9ee3535ffa6a5b00ee4aec11eb18f0611553059249101620bf7c498008a06'
       AND e.value->>'state'='completed' AND e.value->'summary'->>'targets'='29' AND e.value->'summary'->>'attempted'='3'
       AND e.value->'summary'->>'bytes'='327747' AND e.value->'summary'->>'rawBodiesRetained'='3'
-      AND e.value->'summary'->>'previouslyArchived'='26' AND e.value->'summary'->>'verifiedExistingChoices'='9')))
+      AND e.value->'summary'->>'previouslyArchived'='26' AND e.value->'summary'->>'verifiedExistingChoices'='9') OR
+     (r.value->>'storedMotionParityOnly'='false' AND e.value->>'runId'='48921114691:1' AND e.value->>'batch'='government-house-6'
+      AND e.sha256='3e0c99b2ad8646180fdc265e7a9cae7fae4575e5461032427497e967921476b0'
+      AND e.value->>'state'='completed' AND e.value->'summary'->>'targets'='29' AND e.value->'summary'->>'attempted'='1'
+      AND e.value->'summary'->>'bytes'='99042' AND e.value->'summary'->>'rawBodiesRetained'='1'
+      AND e.value->'summary'->>'previouslyArchived'='28' AND e.value->'summary'->>'verifiedExistingChoices'='1')))
     OR (r.media_type='application/vnd.votepredict.2027-preseason-source-review+json' AND e.value->>'batch'='government-document-1'))
   AND EXISTS (SELECT 1 FROM events started WHERE started.value->>'runId'=e.value->>'runId'
     AND started.value->>'day'=e.value->>'day' AND started.value->>'batch'=e.value->>'batch'
     AND started.value->>'state'='started' AND started.value->>'auth'='existing-protected-neon-role-switch'
     AND encode(sha256(started.body),'hex')=started.sha256
-    AND (e.value->>'runId'<>'48877122671:1' OR started.sha256='617d080c6beb8dbebbf5ddd6a760663e438b5f3e9c7ff56018db6631da8a4574'))
+    AND (e.value->>'runId'<>'48877122671:1' OR started.sha256='617d080c6beb8dbebbf5ddd6a760663e438b5f3e9c7ff56018db6631da8a4574')
+    AND (e.value->>'runId'<>'48921114691:1' OR started.sha256='a1fda913e278a54460b29f87ec013e198822d4adc72fb32e9276b29b26c1c815'))
  ) AS archive_completed
  FROM chosen r ORDER BY r.sha256
 `;
