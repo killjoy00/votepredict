@@ -11,6 +11,7 @@ import {buildGovernmentPdfTargets,selectGovernmentPdfTargets,assertGovernmentPdf
 import {buildStateDiscoveryShards} from '../src/operations/2027-preseason-state-vote-discovery.js';
 import {parseStateOriginalPlan,selectStateOriginalBatch,captureStateOriginal,archiveStateOriginalBatch,type StateOriginalPin} from '../src/operations/2027-preseason-state-original-archive.js';
 import {buildHouse3RetryPins,HOUSE3_RETRY_MARKER} from '../src/operations/2027-preseason-house3-exact-retry.js';
+import {buildHouse6RetryPins,HOUSE6_RETRY_MARKER} from '../src/operations/2027-preseason-house6-exact-retry.js';
 import {parseSupplementalOriginalPlan,selectSupplementalOriginalBatch,captureSupplementalOriginal,archiveSupplementalOriginalBatch,type SupplementalPin} from '../src/operations/2027-preseason-supplemental-original-archive.js';
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
 const roster=read('2027-preseason-roster-20261126.json'),pilot=JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json'));
@@ -135,8 +136,9 @@ async function main(){
     const lines=typeof message==='string'?message.split(/\r?\n/):[];
     const retry2=lines.filter(line=>line===HOUSE2_RETRY_MARKER).length;
     const retry3=lines.filter(line=>line===HOUSE3_RETRY_MARKER).length;
-    if(retry2>1||retry3>1||(governmentBatch==='government-house-2')!==(retry2===1)||(retry3===1&&governmentBatch!=='government-house-3')||(retry2&&retry3))throw Error('HOUSE_RETRY_APPROVAL');
-    const pins=retry2?parseHouse2RetryProof(read('2027-minnesota-failed-tranche2-exact-replay-20261206.json'),governmentInventory['government-house-2']):retry3?buildHouse3RetryPins(governmentInventory['government-house-3']):undefined;
+    const retry6=lines.filter(line=>line===HOUSE6_RETRY_MARKER).length;
+    if(retry2+retry3+retry6>1||(governmentBatch==='government-house-2')!==(retry2===1)||(retry3===1&&governmentBatch!=='government-house-3')||(retry6===1&&governmentBatch!=='government-house-6'))throw Error('HOUSE_RETRY_APPROVAL');
+    const pins=retry2?parseHouse2RetryProof(read('2027-minnesota-failed-tranche2-exact-replay-20261206.json'),governmentInventory['government-house-2']):retry3?buildHouse3RetryPins(governmentInventory['government-house-3']):retry6?buildHouse6RetryPins(governmentInventory['government-house-6']):undefined;
     await runGovernmentHouseArchive(governmentBatch,day,runId,assertExactMain,pins);return;
    }
   const batch=selectApprovedArchiveBatch(process.env.GITHUB_EVENT_NAME,event),targets=inventory[batch];
