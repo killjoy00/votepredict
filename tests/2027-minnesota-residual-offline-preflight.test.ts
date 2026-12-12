@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+// @ts-expect-error -- standalone native ESM research helper; runtime contract exercised below.
 import { preflight, validateScope, authorizeResidualPush } from '../scripts/1697-residual-offline-preflight.mjs';
+// @ts-expect-error -- existing standalone native ESM bounded-fetch helper; mock fetch only.
 import { fetchExact } from '../scripts/probe-2027-minnesota-final-baseline-groups.mjs';
 const root='docs/evaluation/source-proof/2027-minnesota-';
 const read=(n:string)=>JSON.parse(readFileSync(root+n+'.json','utf8'));
