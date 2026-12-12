@@ -157,7 +157,7 @@ test('House-3 exact independently cleared retry displays nine historical choices
    verifiedChoices:d.votes.map(v=>({lrlId:v.lrlId??d.lrlId,eventKey:v.eventKey,choice:v.choice,occurredOn:v.date,journalPage:v.journalPage,yeas:v.yeas,nays:v.nays,storedMotionSha256:createHash('sha256').update(v.motion).digest('hex'),historicalDistrict:v.district??d.district,historicalOffice:'Minnesota House',historicalParty:'R',priorReviewSha256:v.reviewSha??null})),
    rawBodyRetained:true,storedMotionParityOnly:false,motionCompatibility:{schemaVersion:'2027-house3-exact-retention-v1',
     proofBlob:'1c10da49249a7bfa7255226fd60382a394de70ef',scope:'exact_original_and_named_choice_tally_only',
-    motionParityExceptions:p.legacyComparisons.filter(c=>c.fields.includes('motionText')).length,questionAndOutcomeReviewRequired:true,
+    motionParityExceptions:p.legacyComparisons.filter(c=>(c.fields as readonly string[]).includes('motionText')).length,questionAndOutcomeReviewRequired:true,
     eventAliases:d.votes.flatMap(v=>{const c=p.legacyComparisons.find(c=>c.eventKey===v.eventKey)!;return c.panelEventKey!==v.eventKey?[{canonicalEventKey:v.eventKey,publisherPanelEventKey:c.panelEventKey}]:[];})},
    exactMotionTextVerified:false,motionReviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,availableBeforeObservationProved:false}};
  });

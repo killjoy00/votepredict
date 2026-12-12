@@ -48,7 +48,7 @@ function reviewedHouseReceiptScope(r:Obj,d:HouseRecoveryDocument,receiptSha:stri
     c.choice===v.choice&&c.date===v.date&&c.journalPage===v.journalPage&&c.yeas===v.yeas&&c.nays===v.nays&&
     c.priorMotionSha256===hash(v.motion))))return false;
   return isDeepStrictEqual(r.motionCompatibility,{schemaVersion:'2027-house3-exact-retention-v1',proofBlob:HOUSE3_RETRY_PROOF_BLOB,
-    scope:'exact_original_and_named_choice_tally_only',motionParityExceptions:pin3.legacyComparisons.filter(c=>c.fields.includes('motionText')).length,
+    scope:'exact_original_and_named_choice_tally_only',motionParityExceptions:pin3.legacyComparisons.filter(c=>(c.fields as readonly string[]).includes('motionText')).length,
     questionAndOutcomeReviewRequired:true,eventAliases:aliases});
  }
  if(r.storedMotionParityOnly===true)return r.motionCompatibility===undefined;
