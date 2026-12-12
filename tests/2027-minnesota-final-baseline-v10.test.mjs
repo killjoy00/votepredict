@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>JSON.parse(readFileSync('docs/evaluation/source-proof/'+p,'utf8'));
+test('five separately authorized groups terminal, exact partition, preserved review and holds',()=>{
+ const old=read('2027-minnesota-independent-review-unified-index-v9-20261211.json'),idx=read('2027-minnesota-independent-review-unified-index-v10-20261211.json'),c=read('2027-minnesota-residual-candidate-census-v10-20261211.json'),prior=read('2027-minnesota-residual-candidate-census-v9-20261211.json'),o=read('2027-minnesota-final-baseline-five-group-reconciliation-20261211.json'),groups=o.groups;
+ assert.deepEqual(groups.map(g=>[g.summary.targets,g.summary.requests,g.summary.bytes,g.summary.reviewProposals,g.summary.held]),[[11,10,7245659,11,0],[6,2,4461109,5,1],[6,9,8309906,6,0],[2,4,7535058,1,1],[6,5,11631446,0,6]]);
+ const rows=groups.flatMap(g=>g.rows),p=groups.flatMap(g=>g.reviewProposals),holds=groups.flatMap(g=>g.heldKeys);assert.equal(new Set(rows.map(r=>r.key)).size,31);assert.equal(p.length,23);assert.equal(holds.length,8);assert.equal(p.filter(r=>r.kind==='strict').length,20);assert.equal(p.filter(r=>r.kind==='event-specific').length,3);
+ assert.equal(idx.rows.length,365);assert.equal(idx.summary.independentlyReviewedStaged,330);assert.equal(idx.summary.pendingIndependentStagedReview,35);assert.equal(idx.summary.incrementalNewAcquisitionPins,0);assert.equal(idx.summary.sourceDispositions.NEW_REVIEW_ONLY_PIN,10);assert.equal(idx.rows.filter(r=>r.baseline).length,161);
+ assert.deepEqual(c.summary,{total:3042,strong:2044,reviewCandidates:365,held:633,baseline:533,baselineStrong:363,baselineReview:161,baselineHeld:9});assert.equal(c.counts.BASELINE_PUBLISHER_LOCATOR_OUTSIDE_VERIFIED_PDF,2);assert.equal(c.counts.BASELINE_ISOLATED_PDF_PAGE_COUNT_HOLD,6);assert.equal(c.counts.OFFICIAL_CONFLICT,1);
+ for(const r of old.rows)assert.deepEqual(idx.rows.find(x=>x.key===r.key),r);
+ for(const pin of old.sources){const {choiceKeys,...a}=pin,{choiceKeys:newKeys,...b}=idx.sources.find(x=>x.kind===pin.kind&&x.url===pin.url);assert.deepEqual(a,b);assert.ok(choiceKeys.every(k=>newKeys.includes(k)));}
+ const keys=new Set(rows.map(r=>r.key));for(const r of prior.rows)if(!keys.has(r.key))assert.deepEqual(c.rows.find(x=>x.key===r.key),r);
+ for(const r of p){const x=idx.rows.find(y=>y.key===r.key),row=rows.find(y=>y.key===r.key);assert.equal(x.rosterSha256,row.panel.canonicalRosterSha256);assert.equal(x.choice,r.selected.choices[x.member]);assert.equal(x.journalContextSha256,r.selected.journalContextSha256);assert.equal(x.journalResearchOnlyAboveArchiveCap,true);assert.equal(x.servingEligible,false);assert.equal(x.canonicalWriteAllowed,false);assert.equal(x.newStrongPromotion,false);assert.equal(x.originalRetained,false);assert.equal(x.modelWeight,0);}
+ for(const h of holds)assert.equal(idx.rows.some(r=>r.key===h.key),false);
+ assert.equal(o.remainingBaselineHolds.length,9);assert.equal(o.proposedFollowups.length,3);assert.deepEqual(o.proposedFollowups.map(x=>x.maxBodyBytes),[4079121,2642827,11631446]);assert.ok(o.proposedFollowups.every(x=>x.state==='REQUIRES_SEPARATE_EXPLICIT_MANAGER_APPROVAL'));
+});
+test('SF4062 published conflict stays held; exact PDF clean roster and detail divergence preserved',()=>{
+ const o=read('2027-minnesota-final-baseline-five-group-reconciliation-20261211.json'),g=o.groups.find(x=>x.group===2),r=g.rows.find(x=>x.status==='HOLD_OFFICIAL_CONFLICT'),cf=o.conflictComparison;
+ assert.deepEqual(cf.detail.tally,[68,62]);assert.deepEqual(cf.priorHtml.namedListCounts,[68,63]);assert.deepEqual(cf.priorHtml.duplicateAcrossLists,['Sandstede']);assert.deepEqual(cf.exactPdf.statedTally,[67,63]);assert.deepEqual(cf.exactPdf.namedListCounts,[67,63]);assert.deepEqual(cf.exactPdf.duplicates,[]);assert.deepEqual(cf.exactPdf.withinListDuplicates,[0,0]);assert.equal(cf.exactPdf.davidsNay,true);assert.equal(cf.exactPdf.sandstedeNay,true);assert.equal(cf.exactPdf.munsonNay,true);assert.equal(r.selected,undefined);assert.ok(r.conflictEvidence.literalLists[1].some(x=>x.s==='Davids'));assert.ok(r.conflictEvidence.literalLists[1].some(x=>x.s==='Sandstede'));assert.equal(g.reviewProposals.some(x=>x.key===r.key),false);
+});
