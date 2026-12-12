@@ -1,0 +1,33 @@
+name: 1697 exact 13-key page-scope diagnostic
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/1697-final-baseline-page-scope.yml'
+permissions:
+  contents: read
+jobs:
+  page-scope:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.number == 1734 && github.head_ref == 'evidence/1697-mn-source-verification-checkpoint' && github.event.pull_request.head.repo.full_name == 'killjoy00/votepredict' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Frozen scopes and offline negative controls before network
+        run: node --test tests/2027-minnesota-final-baseline-groups.test.mjs
+      - name: Verify PDF tools
+        run: |
+          if ! command -v pdfinfo || ! command -v pdftotext; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v pdfinfo
+          command -v pdftotext
+      - name: Only independently approved exact 13-key public diagnostic
+        run: node --max-old-space-size=512 scripts/probe-2027-minnesota-final-baseline-groups.mjs 0
