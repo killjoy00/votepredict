@@ -34,7 +34,9 @@ export function scopes(){
  const c=pinned('2027-minnesota-residual-candidate-census-v11-20261211','ad2bdb6b28b21ff10a7a03deaf5a8169dc6ab36e');
  const b=pinned('2027-minnesota-baseline-acceptance-crosswalk-20261207','4c9a7dcce1fbae7bd39d871aed53042cf04e0c24');
  const f=pinned('2027-minnesota-final-baseline-five-group-reconciliation-20261211','6ee0e9a4e732c751682a5f4a7b936b57715595c7');
- const routes=buildQueue().targets,base=new Map(b.rows.map(x=>[x.key,x])),held=new Map(c.rows.filter(x=>x.tier==='HOLD').map(x=>[x.key,x]));
+ const review=pinned('2027-minnesota-independent-review-unified-index-v11-20261211','a445e2159283cc70b74ab87ee5a7f45b15c03be1'),reviewed=new Set(review.rows.map(x=>x.key));
+ check(review.rows.length===407&&reviewed.size===407&&c.rows.filter(x=>x.disposition==='PRIOR_STRONG').length===2044&&review.rows.every(x=>c.rows.some(y=>y.key===x.key&&y.disposition!=='PRIOR_STRONG')),'REVIEW_PARTITION');
+ const routes=buildQueue().targets,base=new Map(b.rows.map(x=>[x.key,x])),held=new Map(c.rows.filter(x=>x.disposition!=='PRIOR_STRONG'&&!reviewed.has(x.key)).map(x=>[x.key,x]));
  check(b.rows.length===533&&c.rows.length===3042&&held.size===591&&p.groups.length===20&&m.routes.length===20&&f.proposedFollowups.length===3,'CENSUS_SCOPE');
  const all=[];
  function finish(id,j,ds,targets,L,known,kind){

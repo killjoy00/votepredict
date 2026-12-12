@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   verify-offline:
-    if: github.event.before == '3509c5ded8a450b8b1b43db247132e7dd22c5098' && github.run_attempt == 1
+    if: github.event.before == 'aeb623b91a5051430d484e0cfaab6f7c217a83ca' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
