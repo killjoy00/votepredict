@@ -1,4 +1,6 @@
 import { pool } from '@/lib/db';
+import type { PoolClient } from 'pg';
+import { createQuickEvidenceReceipt, retainQuickEvidenceReceipt, type FeatureSource, type FeatureSources } from './quick-evidence-provenance';
 import { evidenceLogitDelta, EVIDENCE_IMPACT_VERSION } from '@/evidence/impact';
 // Keep the already-frozen shadow formula; serving Deep uses proof-required v2.
 import { legacyEvidenceImpactPolicyV1 as evidenceImpactPolicy } from '@/evidence/policy';
@@ -34,6 +36,7 @@ export type QuickEvidenceStoredRow = {
   source_kind: string;
   fetched_at: string;
   metadata: Record<string, unknown> | null;
+  provenance?: FeatureSource;
 };
 
 export type QuickEvidenceAvailabilityRow = {
@@ -45,6 +48,7 @@ export type QuickEvidenceAvailabilityRow = {
   news_items: number;
   source_kinds: number;
   newest_fetched_at: string | null;
+  provenance?: FeatureSources;
 };
 
 export type QuickEvidencePriorVoteRow = {
@@ -59,6 +63,7 @@ export type QuickEvidencePriorVoteRow = {
   same_motion_procedural_no: number;
   same_other_yes: number;
   same_other_no: number;
+  provenance?: FeatureSources;
 };
 
 export type QuickEvidenceStructuredPublicRow = {
@@ -84,6 +89,7 @@ export type QuickEvidenceStructuredPublicRow = {
   defers_current_bill_action_nay?: number;
   unclassified_committee_motion_aye?: number;
   unclassified_committee_motion_nay?: number;
+  provenance?: FeatureSources;
 };
 export interface QuickEvidenceFeatureVector {
   directSupport: number;
@@ -151,6 +157,7 @@ export interface QuickEvidenceMemberShadow {
   appliedLogitDelta: number;
   appliedEvidenceItems: number;
   features: QuickEvidenceFeatureVector;
+  provenanceSha256?: string;
 }
 
 export interface QuickEvidenceCaptureResult {
@@ -362,15 +369,16 @@ export function buildQuickEvidenceMemberShadow(input: {
   };
 }
 
-async function loadAvailability(membershipIds: readonly string[], asOf: string): Promise<Map<string, QuickEvidenceAvailabilityRow>> {
-  const result = await pool.query<QuickEvidenceAvailabilityRow>(`
+async function loadAvailability(db: Pick<PoolClient,'query'>, membershipIds: readonly string[], asOf: string): Promise<Map<string, QuickEvidenceAvailabilityRow>> {
+  const result = await db.query<QuickEvidenceAvailabilityRow>(`
     WITH current_evidence AS (
-      SELECT ei.membership_id, sd.source_kind, sd.fetched_at
+      SELECT ei.membership_id, sd.source_kind, sd.fetched_at, jsonb_build_object('kind','evidence','rowId',ei.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',ei.published_at,'admittedAt',ei.created_at) AS source_receipt
         FROM evidence_items ei
         JOIN source_documents sd ON sd.id=ei.source_document_id
        WHERE ei.membership_id = ANY($1::uuid[])
          AND ei.created_at <= $2::timestamptz
          AND sd.fetched_at <= $2::timestamptz
+         AND (ei.published_at IS NULL OR ei.published_at <= $2::timestamptz)
          AND ${supersessionAsOfSql('$2')}
     )
     SELECT membership_id::text,
@@ -380,18 +388,29 @@ async function loadAvailability(membershipIds: readonly string[], asOf: string):
            count(*) FILTER (WHERE source_kind IN ('member_primary_article','member_primary_registry'))::int AS member_primary_items,
            count(*) FILTER (WHERE source_kind='public_news_article')::int AS news_items,
            count(DISTINCT source_kind)::int AS source_kinds,
-           max(fetched_at)::text AS newest_fetched_at
+           max(fetched_at)::text AS newest_fetched_at,
+           jsonb_build_object(
+             'totalEvidenceItems',jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId'),
+             'sourceKinds',jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId'),
+             'newestFetchedAt',jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId'),
+             'newestEvidenceAgeDays',jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId'),
+             'campaignFinanceItems',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE source_kind='campaign_finance_bulk'),'[]'::jsonb),
+             'campaignSiteItems',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE source_kind IN ('campaign_site','campaign_site_registry')),'[]'::jsonb),
+             'memberPrimaryItems',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE source_kind IN ('member_primary_article','member_primary_registry')),'[]'::jsonb),
+             'newsItems',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE source_kind='public_news_article'),'[]'::jsonb)
+           ) AS provenance
       FROM current_evidence
      GROUP BY membership_id`, [membershipIds, asOf]);
   return new Map(result.rows.map((row) => [row.membership_id, row]));
 }
 
 async function loadDirectionalEvidence(
+  db: Pick<PoolClient,'query'>,
   membershipIds: readonly string[],
   billId: string,
   asOf: string,
 ): Promise<Map<string, QuickEvidenceStoredRow[]>> {
-  const result = await pool.query<QuickEvidenceStoredRow>(`
+  const result = await db.query<QuickEvidenceStoredRow>(`
     WITH target_memberships AS (
       SELECT id AS target_membership_id, legislator_id
         FROM memberships
@@ -410,7 +429,7 @@ async function loadDirectionalEvidence(
            ei.published_at::text,
            sd.source_kind,
            sd.fetched_at::text,
-           ei.metadata
+           ei.metadata, jsonb_build_object('kind','evidence','rowId',ei.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',ei.published_at,'admittedAt',ei.created_at) AS provenance
       FROM evidence_items ei
       JOIN memberships evidence_membership ON evidence_membership.id=ei.membership_id
       JOIN target_memberships target ON target.legislator_id=evidence_membership.legislator_id
@@ -438,13 +457,14 @@ async function loadDirectionalEvidence(
 }
 
 async function loadStructuredPublic(
+  db: Pick<PoolClient,'query'>,
   membershipIds: readonly string[],
   billId: string,
   asOf: string,
 ): Promise<Map<string, QuickEvidenceStructuredPublicRow>> {
-  const result = await pool.query<QuickEvidenceStructuredPublicRow>(`
+  const result = await db.query<QuickEvidenceStructuredPublicRow>(`
     WITH eligible AS (
-      SELECT ei.*, sd.fetched_at
+      SELECT ei.*, sd.fetched_at, jsonb_build_object('kind','evidence','rowId',ei.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',ei.published_at,'admittedAt',ei.created_at) AS source_receipt
         FROM evidence_items ei
         JOIN source_documents sd ON sd.id=ei.source_document_id
        WHERE ei.created_at <= $3::timestamptz
@@ -531,7 +551,75 @@ async function loadStructuredPublic(
                  AND published_at::date < $3::timestamptz::date
                  AND metadata->>'voteSide'='nay'
                  AND jsonb_array_length(COALESCE(metadata->'mechanics','[]'::jsonb))=0
-             )::int AS unclassified_committee_motion_nay
+             )::int AS unclassified_committee_motion_nay,
+             jsonb_build_object(
+               'floorAmendmentOffers',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='floor_amendment_offer'),'[]'::jsonb),
+               'floorAmendmentWins',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='floor_amendment_offer'
+                 AND metadata->>'rollCallWon'='true'
+             ),'[]'::jsonb),
+               'legislativeSpeechItems',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='legislative_speech'),'[]'::jsonb),
+               'committeeRecommendsPassageAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='aye'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'committee_recommends_passage'
+             ),'[]'::jsonb),
+               'committeeRecommendsPassageNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='nay'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'committee_recommends_passage'
+             ),'[]'::jsonb),
+               'advancesTowardFloorEligibilityAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='aye'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'advances_toward_floor_eligibility'
+             ),'[]'::jsonb),
+               'advancesTowardFloorEligibilityNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='nay'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'advances_toward_floor_eligibility'
+             ),'[]'::jsonb),
+               'continuesCommitteeReviewAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='aye'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'continues_committee_review'
+             ),'[]'::jsonb),
+               'continuesCommitteeReviewNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='nay'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'continues_committee_review'
+             ),'[]'::jsonb),
+               'impedesCurrentBillProgressAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='aye'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'impedes_current_bill_progress'
+             ),'[]'::jsonb),
+               'impedesCurrentBillProgressNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='nay'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'impedes_current_bill_progress'
+             ),'[]'::jsonb),
+               'defersCurrentBillActionAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='aye'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'defers_current_bill_action'
+             ),'[]'::jsonb),
+               'defersCurrentBillActionNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='nay'
+                 AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'defers_current_bill_action'
+             ),'[]'::jsonb),
+               'unclassifiedCommitteeMotionAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='aye'
+                 AND jsonb_array_length(COALESCE(metadata->'mechanics','[]'::jsonb))=0
+             ),'[]'::jsonb),
+               'unclassifiedCommitteeMotionNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
+                 AND published_at::date < $3::timestamptz::date
+                 AND metadata->>'voteSide'='nay'
+                 AND jsonb_array_length(COALESCE(metadata->'mechanics','[]'::jsonb))=0
+             ),'[]'::jsonb),
+               'conferenceConferee',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='conference_conferee'),'[]'::jsonb)
+             ) AS member_provenance
         FROM eligible
        WHERE membership_id = ANY($1::uuid[])
          AND bill_id=$2::uuid
@@ -541,14 +629,19 @@ async function loadStructuredPublic(
              membership_id,
              true AS district_election_context_available,
              NULLIF(metadata->>'topTwoMarginPct','')::double precision AS district_election_top_two_margin_pct,
-             NULLIF(metadata->>'uncontested','')::boolean AS district_election_uncontested
+             NULLIF(metadata->>'uncontested','')::boolean AS district_election_uncontested,
+             jsonb_build_object('districtElectionContextAvailable',jsonb_build_array(source_receipt),'districtElectionTopTwoMarginPct',jsonb_build_array(source_receipt),'districtElectionUncontested',jsonb_build_array(source_receipt)) AS district_provenance
         FROM eligible
        WHERE membership_id = ANY($1::uuid[])
          AND metadata->>'subtype'='district_election_context'
        ORDER BY membership_id,fetched_at DESC,id DESC
     ), bill_context AS (
       SELECT count(*) FILTER (WHERE metadata->>'subtype'='bill_summary')::int AS bill_summary_items,
-             count(*) FILTER (WHERE metadata->>'subtype'='fiscal_note_context')::int AS fiscal_note_items
+             count(*) FILTER (WHERE metadata->>'subtype'='fiscal_note_context')::int AS fiscal_note_items,
+             jsonb_build_object(
+               'billSummaryItems',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='bill_summary'),'[]'::jsonb),
+               'fiscalNoteItems',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='fiscal_note_context'),'[]'::jsonb)
+             ) AS bill_provenance
         FROM eligible
        WHERE bill_id=$2::uuid
     )
@@ -573,7 +666,8 @@ async function loadStructuredPublic(
            dl.district_election_top_two_margin_pct,
            dl.district_election_uncontested,
            COALESCE(bc.bill_summary_items,0)::int AS bill_summary_items,
-           COALESCE(bc.fiscal_note_items,0)::int AS fiscal_note_items
+           COALESCE(bc.fiscal_note_items,0)::int AS fiscal_note_items,
+           COALESCE(mb.member_provenance,'{}'::jsonb) || COALESCE(dl.district_provenance,'{}'::jsonb) || COALESCE(bc.bill_provenance,'{}'::jsonb) AS provenance
       FROM unnest($1::uuid[]) AS target(membership_id)
       LEFT JOIN member_bill mb ON mb.membership_id=target.membership_id
       LEFT JOIN district_latest dl ON dl.membership_id=target.membership_id
@@ -581,25 +675,31 @@ async function loadStructuredPublic(
   return new Map(result.rows.map((row) => [row.membership_id, row]));
 }
 async function loadAuthorship(
+  db: Pick<PoolClient,'query'>,
   billId: string,
   asOf: string,
-): Promise<{ available: boolean; membershipIds?: Set<string> }> {
-  const result = await pool.query<{ authorship: StoredRevisorAuthorship | null }>(`
+): Promise<{ available: boolean; membershipIds?: Set<string>; provenance?: FeatureSource; snapshot?: StoredRevisorAuthorship }> {
+  const result = await db.query<{ authorship: StoredRevisorAuthorship | null }>(`
     SELECT metadata -> 'revisorAuthorship' AS authorship
       FROM bills
      WHERE id=$1::uuid`, [billId]);
   const authorship = result.rows[0]?.authorship ?? null;
   if (!authorship || !authorshipAvailableAt(authorship, asOf)) return { available: false };
   const membershipIds = authorshipMembershipIdsAsOf(authorship, asOf.slice(0, 10));
-  return membershipIds ? { available: true, membershipIds } : { available: false };
+  return membershipIds ? { available: true, membershipIds, snapshot:authorship, provenance:{
+    kind:'authorship',rowId:billId,sourceDocumentId:null,sourceUrl:authorship.sourceUrl??null,
+    sourceSha256:authorship.contentSha256??null,sourceKind:'revisorAuthorship',fetchedAt:authorship.fetchedAt??null,
+    publishedAt:null,admittedAt:null
+  } } : { available: false };
 }
 
 async function loadPriorVotes(
+  db: Pick<PoolClient,'query'>,
   membershipIds: readonly string[],
   billId: string,
   asOf: string,
 ): Promise<Map<string, QuickEvidencePriorVoteRow>> {
-  const result = await pool.query<QuickEvidencePriorVoteRow>(`
+  const result = await db.query<QuickEvidencePriorVoteRow>(`
     WITH target_members AS (
       SELECT m.id, m.legislator_id
         FROM memberships m
@@ -658,13 +758,53 @@ async function loadPriorVotes(
                AND ve.is_passage=false
                AND ve.vote_kind='other'
                AND mv.choice='nay'
-           )::int AS same_other_no
+           )::int AS same_other_no,
+           jsonb_build_object(
+             'priorSameBillYes',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='same' AND ve.is_passage=true AND mv.choice='yea'),'[]'::jsonb),
+             'priorSameBillNo',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='same' AND ve.is_passage=true AND mv.choice='nay'),'[]'::jsonb),
+             'priorCompanionYes',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='companion' AND ve.is_passage=true AND mv.choice='yea'),'[]'::jsonb),
+             'priorCompanionNo',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='companion' AND ve.is_passage=true AND mv.choice='nay'),'[]'::jsonb),
+             'priorSameBillAmendmentYes',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='same'
+               AND ve.is_passage=false
+               AND ve.vote_kind='amendment'
+               AND mv.choice='yea'
+           ),'[]'::jsonb),
+             'priorSameBillAmendmentNo',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='same'
+               AND ve.is_passage=false
+               AND ve.vote_kind='amendment'
+               AND mv.choice='nay'
+           ),'[]'::jsonb),
+             'priorSameBillMotionProceduralYes',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='same'
+               AND ve.is_passage=false
+               AND ve.vote_kind IN ('motion','procedural')
+               AND mv.choice='yea'
+           ),'[]'::jsonb),
+             'priorSameBillMotionProceduralNo',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='same'
+               AND ve.is_passage=false
+               AND ve.vote_kind IN ('motion','procedural')
+               AND mv.choice='nay'
+           ),'[]'::jsonb),
+             'priorSameBillOtherYes',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='same'
+               AND ve.is_passage=false
+               AND ve.vote_kind='other'
+               AND mv.choice='yea'
+           ),'[]'::jsonb),
+             'priorSameBillOtherNo',COALESCE(jsonb_agg(jsonb_build_object('kind','vote','rowId',mv.id::text,'sourceDocumentId',sd.id::text,'sourceUrl',sd.source_url,'sourceSha256',sd.content_sha256,'sourceKind',sd.source_kind,'fetchedAt',sd.fetched_at,'publishedAt',NULL,'admittedAt',mv.created_at,'eventAdmittedAt',ve.created_at,'eventOn',ve.occurred_on,'voteEventId',ve.id::text,'originalMembershipId',mv.membership_id::text,'choice',mv.choice,'relation',bs.relation,'voteKind',ve.vote_kind) ORDER BY mv.id) FILTER (WHERE bs.relation='same'
+               AND ve.is_passage=false
+               AND ve.vote_kind='other'
+               AND mv.choice='nay'
+           ),'[]'::jsonb)
+           ) AS provenance
       FROM target_members tm
       LEFT JOIN memberships prior_m ON prior_m.legislator_id=tm.legislator_id
       LEFT JOIN member_votes mv ON mv.membership_id=prior_m.id AND mv.choice IN ('yea','nay')
       LEFT JOIN vote_events ve
         ON ve.id=mv.vote_event_id
        AND ve.occurred_on < $3::timestamptz::date
+       AND ve.created_at <= $3::timestamptz
+       AND mv.created_at <= $3::timestamptz
+       AND EXISTS (SELECT 1 FROM source_documents sd WHERE sd.id=ve.source_document_id AND sd.fetched_at <= $3::timestamptz)
+      LEFT JOIN source_documents sd ON sd.id=ve.source_document_id
       LEFT JOIN bill_scope bs ON bs.id=ve.bill_id
      GROUP BY tm.id`, [membershipIds, billId, asOf]);
   return new Map(result.rows.map((row) => [row.membership_id, row]));
@@ -683,12 +823,17 @@ export async function captureQuickEvidenceShadow(
 
   const membershipIds = quick.members.map((member) => member.membershipId);
   const prospectiveEligible = request.subject.sessionSlug === QUICK_EVIDENCE_PROSPECTIVE_SESSION;
-  const [availability, evidence, priorVotes, authorship, structuredPublic] = await Promise.all([
-    loadAvailability(membershipIds, quick.asOf),
-    loadDirectionalEvidence(membershipIds, request.subject.billId, quick.asOf),
-    loadPriorVotes(membershipIds, request.subject.billId, quick.asOf),
-    loadAuthorship(request.subject.billId, quick.asOf),
-    loadStructuredPublic(membershipIds, request.subject.billId, quick.asOf),
+  const client = await pool.connect();
+  try {
+    // Read and persist one consistent evidence snapshot. Never assemble a receipt
+    // by re-querying mutable source tables after the shadow was calculated.
+    await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ');
+    const [availability, evidence, priorVotes, authorship, structuredPublic] = await Promise.all([
+    loadAvailability(client, membershipIds, quick.asOf),
+    loadDirectionalEvidence(client, membershipIds, request.subject.billId, quick.asOf),
+    loadPriorVotes(client, membershipIds, request.subject.billId, quick.asOf),
+    loadAuthorship(client, request.subject.billId, quick.asOf),
+    loadStructuredPublic(client, membershipIds, request.subject.billId, quick.asOf),
   ]);
   const shadows = quick.members.map((member) => ({
     membershipId: member.membershipId,
@@ -706,9 +851,41 @@ export async function captureQuickEvidenceShadow(
   }));
 
   const marker = JSON.stringify([{ kind: 'quick_evidence_shadow', version: QUICK_EVIDENCE_SHADOW_VERSION }]);
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
+    if (prospectiveEligible) {
+      const receipt = createQuickEvidenceReceipt({
+        revisionId:quick.revisionId,forecastId:quick.forecastId,billId:request.subject.billId,
+        chamberId:quick.chamber.id,cutoff:quick.asOf,modelVersion:quick.modelVersion,
+        authorshipSnapshot:authorship.snapshot??null,
+        members:shadows.map(({membershipId,shadow})=>{
+          const directional=(evidence.get(membershipId)??[]).filter(row=>candidateDecision(rowDraft(row)));
+          const selected=(filter:(row:QuickEvidenceStoredRow)=>boolean)=>directional.filter(filter).map(row=>{
+            if(!row.provenance)throw Error('Missing directional evidence provenance');
+            return row.provenance;
+          });
+          const all=selected(()=>true);
+          const byFeature:FeatureSources={
+            ...availability.get(membershipId)?.provenance,
+            ...priorVotes.get(membershipId)?.provenance,
+            ...structuredPublic.get(membershipId)?.provenance,
+            directSupport:selected(row=>row.evidence_kind==='direct_statement'&&row.stance==='supports'),
+            directOppose:selected(row=>row.evidence_kind==='direct_statement'&&row.stance==='opposes'),
+            relatedSupport:selected(row=>row.evidence_kind==='related_statement'&&row.stance==='supports'),
+            relatedOppose:selected(row=>row.evidence_kind==='related_statement'&&row.stance==='opposes'),
+            officialFactSupport:selected(row=>row.evidence_kind==='fact'&&row.source_quality==='official'&&row.stance==='supports'),
+            officialFactOppose:selected(row=>row.evidence_kind==='fact'&&row.source_quality==='official'&&row.stance==='opposes'),
+            candidateEvidenceItems:all,
+            conflictingDirectionalEvidence:shadow.features.conflictingDirectionalEvidence?all:[],
+            billAuthor:shadow.features.billAuthor&&authorship.provenance?[authorship.provenance]:[],
+            authorshipAvailable:authorship.available&&authorship.provenance?[authorship.provenance]:[],
+          };
+          return {membershipId,shadow,byFeature,
+            // Preserve the exact deduplicated inputs and decision, not only counts.
+            directionalInputs:(evidence.get(membershipId)??[]).map(row=>({row,eligible:candidateDecision(rowDraft(row))}))};
+        }),
+      });
+      await retainQuickEvidenceReceipt(client,receipt);
+      for(const row of shadows) row.shadow.provenanceSha256=receipt.sha256;
+    }
     let updated = 0;
     for (const row of shadows) {
       const result = await client.query(`
@@ -729,6 +906,15 @@ export async function captureQuickEvidenceShadow(
       throw new Error(`Quick Evidence shadow updated ${updated}/${shadows.length} member rows`);
     }
     await client.query('COMMIT');
+    return {
+      version: QUICK_EVIDENCE_SHADOW_VERSION,
+      revisionId: quick.revisionId,
+      capturedMembers: shadows.length,
+      changedMembers: shadows.filter(row=>row.shadow.baseProbability!==null&&row.shadow.candidateProbability!==null&&Math.abs(row.shadow.candidateProbability-row.shadow.baseProbability)>1e-12).length,
+      membersWithDirectionalEvidence: shadows.filter(row=>row.shadow.features.candidateEvidenceItems>0).length,
+      membersWithPriorBillVotes: shadows.filter(row=>row.shadow.features.priorSameBillYes+row.shadow.features.priorSameBillNo+row.shadow.features.priorCompanionYes+row.shadow.features.priorCompanionNo>0).length,
+      prospectiveEligible,servesTraffic:false,
+    };
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;
@@ -736,20 +922,4 @@ export async function captureQuickEvidenceShadow(
     client.release();
   }
 
-  return {
-    version: QUICK_EVIDENCE_SHADOW_VERSION,
-    revisionId: quick.revisionId,
-    capturedMembers: shadows.length,
-    changedMembers: shadows.filter((row) => row.shadow.baseProbability !== null
-      && row.shadow.candidateProbability !== null
-      && Math.abs(row.shadow.baseProbability - row.shadow.candidateProbability) > 1e-12).length,
-    membersWithDirectionalEvidence: shadows.filter((row) => row.shadow.features.candidateEvidenceItems > 0).length,
-    membersWithPriorBillVotes: shadows.filter((row) =>
-      row.shadow.features.priorSameBillYes
-      + row.shadow.features.priorSameBillNo
-      + row.shadow.features.priorCompanionYes
-      + row.shadow.features.priorCompanionNo > 0).length,
-    prospectiveEligible,
-    servesTraffic: false,
-  };
 }

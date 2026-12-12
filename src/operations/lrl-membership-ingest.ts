@@ -1,5 +1,7 @@
 import type { PoolClient } from 'pg';
 import { assert2027OpeningRosterIntegrity } from './2027-opening-roster-audit';
+import { assertReviewedOpeningRosterMatches, openingSeat, OPENING_ROSTER_LEDGER_TYPE, type OpeningRosterApproval } from './2027-opening-roster-activation';
+import { storeBlob } from './2027-daily-collection';
 import { pool } from '@/lib/db';
 import {
   listLrlMemberships,
@@ -136,6 +138,7 @@ async function persistRecord(
 export async function ingestLrlMembershipSession(
   session: MinnesotaHouseSession,
   checkedAt = new Date(),
+  openingApproval?: OpeningRosterApproval,
 ): Promise<LrlMembershipIngestResult> {
   const records = await listLrlMemberships(session);
   // Validate the actual distinct persistence identities before any database write.
@@ -158,28 +161,39 @@ export async function ingestLrlMembershipSession(
         const existing = await client.query<{ is_current: boolean }>(
           `SELECT s.is_current FROM legislative_sessions s JOIN jurisdictions j ON j.id=s.jurisdiction_id
            WHERE j.slug='us-mn' AND s.slug=$1`, [session.slug]);
-        // Gate initial staging/activation. Later session refreshes must account
-        // for real replacements rather than freezing the opening cohort.
         openingImport = !existing.rows[0]?.is_current;
         if (openingImport) assert2027OpeningRosterIntegrity(records, minnesotaLocalDate(checkedAt));
+        // A complete LRL directory is only a planning observation. Every
+        // live opening import/replay needs a separately reviewed official
+        // ledger. Later replacements require their own reviewed path.
+        if (isMinnesotaHouseSessionCurrent(session,checkedAt) || existing.rows[0]?.is_current || openingApproval) {
+          if(!openingApproval)throw Error('Independently reviewed opening roster activation ledger required');
+          assertReviewedOpeningRosterMatches(records,openingApproval,checkedAt);
+        }
       }
       // Session rollover, legislator, membership and alias changes are atomic.
       const context = await ensureSession(client, session, checkedAt);
       for (const record of records) await persistRecord(client, context, record);
-      if (openingImport) {
+      if (openingImport || (session.slug==='2027-2028'&&openingApproval)) {
         // A previously staged stale identity must not survive an otherwise valid
         // incoming roster. Verify persisted identities before committing; never
         // silently delete historical membership records.
-        const persisted = await client.query<{ chamber: string; external_key: string; district: string }>(
-          `SELECT c.slug AS chamber, l.external_key, m.district
+        const persisted = await client.query<{ chamber: string; external_key: string; district: string; party: string; starts_on: string; ends_on: string }>(
+          `SELECT c.slug AS chamber, l.external_key, m.district, m.party, m.starts_on::text, m.ends_on::text
              FROM memberships m JOIN chambers c ON c.id=m.chamber_id
              JOIN legislators l ON l.id=m.legislator_id
             WHERE m.session_id=$1`, [context.sessionId]);
-        const expected = new Set(records.map((r) => JSON.stringify([r.chamber, `lrl:${r.lrlId}`, r.district])));
+        const expected = new Set(records.map((r) => JSON.stringify([openingSeat(r.chamber,r.district), `lrl:${r.lrlId}`, r.party, r.startsOn, r.endsOn])));
         if (persisted.rows.length !== expected.size ||
-            persisted.rows.some((r) => !expected.has(JSON.stringify([r.chamber, r.external_key, r.district])))) {
+            persisted.rows.some((r) => !expected.has(JSON.stringify([openingSeat(r.chamber,r.district), r.external_key, r.party, r.starts_on, r.ends_on])))) {
           throw new Error('2027 opening roster persistence differs from verified source identities');
         }
+      }
+      if(session.slug==='2027-2028'&&openingApproval){
+        const current=(await client.query<{id:string}>(`SELECT id::text FROM legislative_sessions WHERE jurisdiction_id=$1 AND is_current=true`,[context.jurisdictionId])).rows;
+        if(current.length!==1||current[0].id!==context.sessionId)throw Error('Opening roster current-session readback mismatch');
+        const ledgerSha=await storeBlob(client,openingApproval.body,OPENING_ROSTER_LEDGER_TYPE,true);
+        if(ledgerSha!==openingApproval.expectedSha256)throw Error('Opening roster ledger digest readback mismatch');
       }
       await client.query('COMMIT');
     } catch (error) {

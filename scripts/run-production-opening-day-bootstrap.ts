@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { Pool } from 'pg';
+import { readOpeningRosterWorkflowApproval } from '../src/operations/2027-opening-roster-activation.js';
 
 function parseEnvironment(text: string): Record<string, string> {
   const result: Record<string, string> = {};
@@ -85,7 +86,7 @@ async function readBootstrapState(connectionString: string): Promise<BootstrapSt
 }
 
 function verifyBootstrap(summary: BootstrapState): void {
-  if (!summary.isCurrent || summary.houseMembers < 130 || summary.senateMembers < 65) {
+  if (!summary.isCurrent || summary.houseMembers !== 134 || summary.senateMembers !== 67) {
     throw new Error(`2027 roster remains implausible after bootstrap: ${JSON.stringify(summary)}`);
   }
   if (summary.houseBills + summary.senateBills < 1) {
@@ -94,6 +95,8 @@ function verifyBootstrap(summary: BootstrapState): void {
 }
 
 async function main() {
+  // Validate the independently reviewed artifact before production contact.
+  readOpeningRosterWorkflowApproval();
   const envFile = process.env.VOTEPREDICT_PRODUCTION_ENV_FILE;
   if (!envFile) throw new Error('VOTEPREDICT_PRODUCTION_ENV_FILE is required');
   const runtime = parseEnvironment(readFileSync(envFile, 'utf8'));
@@ -121,13 +124,9 @@ async function main() {
     return;
   }
 
-  const childEnv = { ...process.env, ...runtime };
-  const before = await readBootstrapState(connectionString);
-  if (!before.isCurrent || before.houseMembers < 130 || before.senateMembers < 65) {
-    runChild('scripts/ingest-lrl-memberships.ts', ['--session=2027-2028'], childEnv);
-  } else {
-    console.log(JSON.stringify({ rosterBootstrap: 'skipped', reason: 'plausible_roster_already_persisted', state: before }));
-  }
+  const childEnv = { ...runtime, ...process.env, DATABASE_URL:runtime.DATABASE_URL, DATABASE_URL_UNPOOLED:runtime.DATABASE_URL_UNPOOLED };
+  // Never skip exact identity verification because minimum counts look plausible.
+  runChild('scripts/ingest-lrl-memberships.ts', ['--session=2027-2028'], childEnv);
   runChild('scripts/ingest-live-revisor-universe.ts', [], childEnv);
   runChild('scripts/ingest-live-revisor-status.ts', [], childEnv);
 
