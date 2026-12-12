@@ -193,7 +193,11 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
   const databaseName = `votepredict_preseason_${process.pid}_${Date.now()}`;
   const admin = new Pool({ connectionString: databaseUrl(integrationUrl!, 'postgres'), max: 1 });
   const rehearsalUrl = databaseUrl(integrationUrl!, databaseName);
-  let appPool: { end(): Promise<void> } | undefined;
+  let appPool: Pool | undefined;
+  const fixtureGlobal=globalThis as typeof globalThis & {votePredictPool?:Pool};
+  const previousPool=fixtureGlobal.votePredictPool;
+  const priorDatabaseUrl=process.env.DATABASE_URL;
+  const priorUnpooledUrl=process.env.DATABASE_URL_UNPOOLED;
   let restoreFetch: (() => void) | undefined;
 
   try {
@@ -205,8 +209,13 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const sourceFixture = { missingSenateDetails: 0, duplicateHouseDistrict: false, wrongBillStatus: false, hf1Engrossment: 0 };
     restoreFetch = installSyntheticMinnesotaSources(sourceFixture);
 
+    // One explicitly owned pool is shared by relative and alias imports. Never
+    // terminate another pool's idle backend during cleanup (that can raise an
+    // uncaught pg error and conceal the actual assertion failure).
+    appPool = new Pool({connectionString:rehearsalUrl});
+    fixtureGlobal.votePredictPool=appPool;
     const dbModule = await import('../src/lib/db/index.js');
-    appPool = dbModule.pool;
+    assert.equal(dbModule.pool,appPool);
     const { ensureOpeningDaySessionMetadata, probeOpeningDaySources, runOpeningDayReadiness } = await import('../src/operations/opening-day-readiness.js');
     const { ingestLrlMembershipSession } = await import('../src/operations/lrl-membership-ingest.js');
     const { syncLiveRevisorUniverse } = await import('../src/operations/live-revisor-universe.js');
@@ -235,6 +244,17 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.equal(sourceReadiness.revisor.senateBillsInFirst500, 1);
 
     const session = getMinnesotaHouseSession('2027-2028');
+    const {OPENING_ROSTER_LEDGER_TYPE}=await import('../src/operations/2027-opening-roster-activation.js');
+    // Synthetic official-source review, not a production approval or source.
+    const syntheticProof=(url:string,on:string)=>({sourceUrl:url,sha256:createHash('sha256').update(url).digest('hex'),locator:'Synthetic fixture page',recordOn:on,observedOn:on});
+    const ledger={schemaVersion:'2027-opening-roster-activation-v1',session:'2027-2028',observedOn:'2027-01-12',seats:Array.from({length:201},(_,index)=>({
+      seat:index<134?'house:'+String(Math.floor(index/2)+1)+(index%2===0?'A':'B'):'senate:'+String(index-133),
+      lrlId:String(900001+index),party:index%2===0?'I':'R',startsOn:'2027-01-04',endsOn:'2028-12-31',qualifiedOn:'2027-01-12',
+      certification:syntheticProof('https://www.sos.mn.gov/synthetic-election','2026-12-08'),
+      qualification:syntheticProof(index<134?'https://www.house.mn.gov/synthetic-oath':'https://www.senate.mn/synthetic-oath','2027-01-12'),
+    }))};
+    const approve=(value:unknown)=>{const body=Buffer.from(JSON.stringify(value));return {body,expectedSha256:createHash('sha256').update(body).digest('hex'),reviewReference:'https://github.com/killjoy00/votepredict/issues/1698#issuecomment-1'};};
+    const approval=approve(ledger);
     const assertNoPartialRollover = async () => {
       const state = await dbModule.pool.query<{ slug: string; is_current: boolean; memberships: string }>(`
         SELECT s.slug, s.is_current, count(m.id)::text AS memberships
@@ -267,6 +287,23 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     await assertNoPartialRollover();
     sourceFixture.duplicateHouseDistrict = false;
 
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay),/independently reviewed opening roster/i);
+    await assertNoPartialRollover();
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,{...approval,expectedSha256:'f'.repeat(64)}),/digest\/review binding/);
+    await assertNoPartialRollover();
+    const wrongIdentity=structuredClone(ledger);wrongIdentity.seats[0].lrlId='999999';
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,approve(wrongIdentity)),/differs from independently reviewed/);
+    await assertNoPartialRollover();
+    const wrongParty=structuredClone(ledger);wrongParty.seats[0].party='R';
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,approve(wrongParty)),/differs from independently reviewed/);
+    await assertNoPartialRollover();
+    const futureOath=structuredClone(ledger);futureOath.seats[0].qualifiedOn='2027-01-13';
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,approve(futureOath)),/unqualified/);
+    await assertNoPartialRollover();
+    const unqualified=structuredClone(ledger);unqualified.seats[0].qualification.sourceUrl='https://example.org/claimed-oath';
+    await assert.rejects(ingestLrlMembershipSession(session,openingDay,approve(unqualified)),/unqualified/);
+    await assertNoPartialRollover();
+
     // Force a database error after at least one membership write. The rollover
     // and all membership writes must roll back together in the disposable DB.
     await dbModule.pool.query(`
@@ -279,13 +316,13 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
       FOR EACH ROW EXECUTE FUNCTION preseason_reject_membership();
     `);
     try {
-      await assert.rejects(ingestLrlMembershipSession(session, openingDay), /synthetic membership write failure/);
+      await assert.rejects(ingestLrlMembershipSession(session, openingDay,approval), /synthetic membership write failure/);
       await assertNoPartialRollover();
     } finally {
       await dbModule.pool.query('DROP TRIGGER preseason_reject_membership ON memberships; DROP FUNCTION preseason_reject_membership()');
     }
 
-    const roster = await ingestLrlMembershipSession(session, openingDay);
+    const roster = await ingestLrlMembershipSession(session, openingDay,approval);
     assert.deepEqual(roster, { session: '2027-2028', records: 201, house: 134, senate: 67 });
     const rolled = await ensureOpeningDaySessionMetadata();
     assert.equal(rolled.isCurrent, true);
@@ -298,10 +335,12 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     `);
     assert.deepEqual(currentSessions.rows.map((row) => row.slug), ['2027-2028']);
 
-    const rosterAgain = await ingestLrlMembershipSession(session, openingDay);
+    const storedLedger=(await appPool.query<{body:Buffer;media_type:string}>('SELECT body,media_type FROM evidence_content_blobs WHERE sha256=$1',[approval.expectedSha256])).rows;
+    assert.equal(storedLedger.length,1);assert.equal(storedLedger[0].media_type,OPENING_ROSTER_LEDGER_TYPE);assert.deepEqual(storedLedger[0].body,approval.body);
+    const rosterAgain = await ingestLrlMembershipSession(session, openingDay,approval);
     assert.deepEqual(rosterAgain, roster);
     // An out-of-order replay before term start must not deactivate the committed session.
-    await ingestLrlMembershipSession(session, new Date('2027-01-03T12:00:00Z'));
+    await assert.rejects(ingestLrlMembershipSession(session, new Date('2027-01-03T12:00:00Z'),approval),/outside legal term/);
     assert.equal((await ensureOpeningDaySessionMetadata()).isCurrent, true);
 
     const membershipCounts = await dbModule.pool.query<{ chamber: string; members: string }>(`
@@ -445,7 +484,10 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const { executeQuickRuntimeForecast } = await import('../src/forecasting/quick-runtime.js');
     const { retainedTargetTextAsOf } = await import('../src/forecasting/runtime-bill-text.js');
     const { getQuickEvidenceProspectiveScorecard } = await import('../src/operations/quick-evidence-prospective-scorecard.js');
-    const { resolveSafeForecastOutcome } = await import('../src/operations/safe-resolution.js');
+    const { resolveSafeForecastOutcome, listSafeOutcomeCandidates, ownerOperationsForecastOwner } = await import('../src/operations/safe-resolution.js');
+    const { listResolutionQueue } = await import('../src/operations/resolution.js');
+    const { getProspectiveServingResults } = await import('../src/operations/prospective-serving-results.js');
+    const { capturePartyOnlyComparator, scorePartyOnlyComparator } = await import('../src/evaluation/party-only-prospective.js');
     const priorSession = (await db.query<{id: string}>("SELECT id FROM legislative_sessions WHERE slug='2025-2026'")).rows[0].id;
     const chamber = target.originating_chamber_id;
     const firstText = ('Section 1. School districts shall establish a teacher education grant program. ' +
@@ -513,6 +555,35 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     };
     // The real Quick runtime uses retained text and dated historical support,
     // not stubbed probabilities or an external model/API.
+    // All clocks below are explicitly synthetic. Avoid depending on the date CI runs.
+    await db.query("UPDATE forecasts SET created_at='2027-01-20T12:00:00Z' WHERE id=$1",[request.forecastId]);
+    const evidenceMember=(await db.query<{id:string}>('SELECT id FROM memberships WHERE session_id=$1 AND chamber_id=$2 ORDER BY district LIMIT 1',[target.session_id,chamber])).rows[0].id;
+    const addEvidence=async (key:string,fetched:string,published:string,created:string)=>{
+      const source=(await db.query<{id:string}>(`
+        INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256)
+        SELECT jurisdiction_id,$1,$2,'member_primary_article',$3,$4,$5 FROM legislative_sessions WHERE id=$1 RETURNING id`,
+        [target.session_id,chamber,'https://fixture.invalid/evidence/'+key,fetched,createHash('sha256').update(key).digest('hex')])).rows[0].id;
+      await db.query(`INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,published_at,
+        source_quality,relevance,freshness,extraction_method,confidence,metadata,created_at)
+        VALUES($1,$2,$3,'direct_statement','supports',$4,$5,'member_primary','direct','current','synthetic',1,
+          '{"quickEvidenceCandidate":true,"sourceVerified":true}'::jsonb,$6)`,[source,target.id,evidenceMember,key,published,created]);
+    };
+    await addEvidence('valid','2027-01-25T12:00:00Z','2027-01-24T12:00:00Z','2027-01-25T12:00:00Z');
+    await addEvidence('late-publication','2027-01-25T12:00:00Z','2027-02-02T12:00:00Z','2027-01-25T12:00:00Z');
+    await addEvidence('late-fetch','2027-02-02T12:00:00Z','2027-01-24T12:00:00Z','2027-01-25T12:00:00Z');
+    await addEvidence('late-admission','2027-01-25T12:00:00Z','2027-01-24T12:00:00Z','2027-02-02T12:00:00Z');
+    const addAmendment=async(key:string,fetched:string)=>{
+      const source=(await db.query<{id:string}>(`INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256)
+        SELECT jurisdiction_id,$1,$2,'house_vote_detail',$3,$4,$5 FROM legislative_sessions WHERE id=$1 RETURNING id`,
+        [target.session_id,chamber,'https://fixture.invalid/amendment/'+key,fetched,createHash('sha256').update(key).digest('hex')])).rows[0].id;
+      const event=(await db.query<{id:string}>(`INSERT INTO vote_events(session_id,chamber_id,bill_id,source_document_id,external_key,vote_kind,motion_text,occurred_on,yea_count,nay_count,passed,is_passage)
+        VALUES($1,$2,$3,$4,$5,'amendment','Synthetic amendment','2027-01-28',1,0,true,false) RETURNING id`,[target.session_id,chamber,target.id,source,key])).rows[0].id;
+      await db.query(`INSERT INTO member_votes(vote_event_id,membership_id,source_member_name,normalized_member_name,choice)
+        SELECT $1,m.id,l.name,l.normalized_name,'yea' FROM memberships m JOIN legislators l ON l.id=m.legislator_id WHERE m.id=$2`,[event,evidenceMember]);
+      return event;
+    };
+    const amendment=await addAmendment('timely-amendment','2027-01-29T12:00:00Z');
+    await addAmendment('late-amendment','2027-02-02T12:00:00Z');
     const first = await executeQuickRuntimeForecast(request);
     assert.equal(first.revisionNumber,1);
     assert.equal(first.modelVersion,'member-eb-v1.2-decay180');
@@ -535,6 +606,33 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const sealedFirst = await sealedRevision(first.revisionId);
     assert.equal(sealedFirst.revision.bill_version_id,version1.id);
     assert.equal(JSON.parse(sealedFirst.revision.manifest_json).target.textSha256,hash1);
+    const evidenceShadow=(sealed:Awaited<ReturnType<typeof sealedRevision>>)=>sealed.members.find(row=>row.membership_id===evidenceMember).context.find((item:Record<string,unknown>)=>item.kind==='quick_evidence_shadow');
+    assert.equal(evidenceShadow(sealedFirst).features.directSupport,1);
+    assert.equal(evidenceShadow(sealedFirst).features.memberPrimaryItems,1);
+    assert.equal(evidenceShadow(sealedFirst).features.priorSameBillAmendmentYes,1);
+    const {verifyQuickEvidenceReceipt,createQuickEvidenceReceipt}=await import('../src/forecasting/quick-evidence-provenance.js');
+    const receipt1=await verifyQuickEvidenceReceipt(db,first.revisionId,sealedFirst.members.map(row=>row.membership_id));
+    const memberReceipt1=receipt1.payload.members.find(row=>row.membershipId===evidenceMember)!;
+    assert.equal(memberReceipt1.byFeature.directSupport.length,1);
+    assert.equal(memberReceipt1.byFeature.directSupport[0].sourceSha256,createHash('sha256').update('valid').digest('hex'));
+    assert.equal(memberReceipt1.byFeature.priorSameBillAmendmentYes[0].voteEventId,amendment);
+    assert.equal(memberReceipt1.byFeature.priorSameBillAmendmentYes[0].sourceSha256,createHash('sha256').update('timely-amendment').digest('hex'));
+    assert.equal(Object.keys(memberReceipt1.byFeature).length,Object.keys(memberReceipt1.shadow.features).length);
+    const altered=structuredClone(receipt1.payload);
+    altered.members.find(row=>row.membershipId===evidenceMember)!.byFeature.directSupport[0].fetchedAt='2027-02-02T00:00:00Z';
+    assert.throws(()=>createQuickEvidenceReceipt(altered),/late fetch cutoff/);
+    await assert.rejects(db.query('UPDATE evidence_content_blobs SET media_type=media_type WHERE sha256=$1',[receipt1.sha256]),/append-only/);
+    await assert.rejects(verifyQuickEvidenceReceipt(db,first.revisionId,[evidenceMember]),/denominator mismatch/);
+    const comparatorFor=(revisionId:string,sealed:Awaited<ReturnType<typeof sealedRevision>>,capturedAt:string)=>capturePartyOnlyComparator({revisionId,manifestJson:sealed.revision.manifest_json,manifestSha256:sealed.revision.manifest_sha256,membershipIds:sealed.members.map(row=>row.membership_id),capturedAt});
+    const firstComparator=comparatorFor(first.revisionId,sealedFirst,'2027-02-01T12:01:00Z');
+    assert.equal(firstComparator.members.length,134);
+    assert.equal(firstComparator.servesTraffic,false);
+    assert.throws(()=>capturePartyOnlyComparator({revisionId:first.revisionId,manifestJson:sealedFirst.revision.manifest_json,manifestSha256:'bad',membershipIds:sealedFirst.members.map(row=>row.membership_id),capturedAt:'2027-02-01T12:01:00Z'}),/digest mismatch/);
+    assert.equal(await ownerOperationsForecastOwner(request.forecastId,'fixture-owner'),'system:prospective-evidence-v1');
+    assert.equal((await listResolutionQueue('fixture-owner')).length,0);
+    assert.equal((await listResolutionQueue('fixture-owner',true)).find(row=>row.forecastId===request.forecastId)?.candidateVotes,0);
+    assert.deepEqual(await listSafeOutcomeCandidates(request.forecastId,'system:prospective-evidence-v1'),[]);
+    assert.deepEqual(await getProspectiveServingResults(),[]);
     assert.equal((await getQuickEvidenceProspectiveScorecard(db)).cohort.resolvedForecastsInScope,0);
 
     // Ingest a later official engrossment and retain distinct content.
@@ -556,31 +654,286 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     const sealedSecond = await sealedRevision(second.revisionId);
     assert.equal(sealedSecond.revision.bill_version_id,version2.id);
     assert.equal(JSON.parse(sealedSecond.revision.manifest_json).target.textSha256,hash2);
+    assert.equal(evidenceShadow(sealedSecond).features.directSupport,4);
+    assert.equal(evidenceShadow(sealedSecond).features.memberPrimaryItems,4);
+    assert.equal(evidenceShadow(sealedSecond).features.priorSameBillAmendmentYes,2);
+    const receipt2=await verifyQuickEvidenceReceipt(db,second.revisionId,sealedSecond.members.map(row=>row.membership_id));
+    assert.notEqual(receipt2.sha256,receipt1.sha256);
+    assert.equal(receipt2.payload.members.find(row=>row.membershipId===evidenceMember)!.byFeature.directSupport.length,4);
+    assert.deepEqual(await verifyQuickEvidenceReceipt(db,first.revisionId,sealedFirst.members.map(row=>row.membership_id)),receipt1);
+    const comparator=comparatorFor(second.revisionId,sealedSecond,'2027-02-03T12:01:00Z');
+    assert.equal(comparator.members.length,134);
+    assert.deepEqual(comparatorFor(first.revisionId,sealedFirst,'2027-02-01T12:01:00Z'),firstComparator);
     assert.deepEqual(await sealedRevision(first.revisionId),sealedFirst,
       'a later official version and revision must not rewrite the first revision, inputs or evidence');
 
     // Make a synthetic recorded final roll call only after the valid revisions.
-    const outcome = await makeVote(target.session_id,target.id,'synthetic-2027-passage','2027-02-05',78);
-    await resolveSafeForecastOutcome({forecastId:request.forecastId,ownerUserId:'system:prospective-evidence-v1',voteEventId:outcome});
+    const owner='system:prospective-evidence-v1';
+    const resolve=(voteEventId:string)=>resolveSafeForecastOutcome({forecastId:request.forecastId,ownerUserId:owner,voteEventId});
+    await assert.rejects(resolve(historicalVote),/official matching passage/);
+    await assert.rejects(resolve(amendment),/official matching passage/);
+    // The database acceptance clock is real even when source/forecast dates
+    // are synthetic. Keep the synthetic outcome strictly later on future CI
+    // reruns too; do not override the production append-only clock.
+    const laterDate=new Date(Math.max(Date.now(),receipt2.acceptedAt.getTime())+2*86400000).toISOString().slice(0,10);
+    const outcomeOn=laterDate>'2027-02-05'?laterDate:'2027-02-05';
+    // Exercise the actual reviewed canonical admission path against migrated
+    // disposable PostgreSQL. All original bytes and clocks are synthetic.
+    const {admitReviewed2027Passage,CANONICAL_VOTE_REVIEW_TYPE,classifyExactHousePassageResult}=await import('../src/operations/2027-canonical-vote-admission.js');
+    const {reconcile2027VoteCandidate,VOTE_CANDIDATE_TYPE}=await import('../src/operations/2027-vote-intake.js');
+    const {DAILY_COLLECTION_SOURCE_RECEIPT_TYPE}=await import('../src/operations/2027-daily-collection.js');
+    const {canonicalJson}=await import('../src/evidence/canonical-json.js');
+    const {normalizeMemberName,parseHouseVoteDetailHtml}=await import('../src/sources/minnesota/house-votes.js');
+    const sourceClock=outcomeOn+'T20:00:00.000Z';
+    const reviewClock=new Date(Date.parse(sourceClock)+60000).toISOString();
+    const admissionClock=new Date(Date.parse(reviewClock)+60000);
+    const hash=(value:string|Buffer)=>createHash('sha256').update(value).digest('hex');
+    const seedBlob=async(body:string,mediaType:string,acceptedAt=sourceClock)=>{
+      const digest=hash(body);
+      await db.query('INSERT INTO evidence_content_blobs(sha256,body,media_type,accepted_at) VALUES($1,$2,$3,$4) ON CONFLICT(sha256) DO NOTHING',
+        [digest,Buffer.from(body),mediaType,acceptedAt]);return digest;
+    };
+    const sourceUrl='https://www.house.mn.gov/Votes/Details?SessionKey=901&BillNumber=HF1';
+    const seedReceipt=async(url:string,body:string,postBody?:string)=>{
+      const responseBodySha256=await seedBlob(body,'application/octet-stream');
+      const receipt={schemaVersion:'2027-source-observation-v1',session:'2027-2028',runId:'901:1',sourceKind:'house_vote',sourceUrl:url,httpStatus:200,
+        mediaType:'text/html',observedAt:sourceClock,responseBodySha256,responseBodyBytes:Buffer.byteLength(body),
+        ...(postBody?{requestMethod:'POST',requestBodySha256:hash(postBody)}:{})};
+      return {receipt,sha256:await seedBlob(JSON.stringify(receipt),DAILY_COLLECTION_SOURCE_RECEIPT_TYPE)};
+    };
+    const discovery=[
+      await seedReceipt('https://www.house.mn.gov/Votes','<a href="/Votes/Summary/901">2027 - 2028 Regular Session</a>'),
+      await seedReceipt('https://www.house.mn.gov/Votes/Summary/901','<h1>2027 - 2028 Regular Session</h1>'),
+      await seedReceipt('https://www.house.mn.gov/Votes/GetVoteSummary','[{"Number":"HF1"}]',JSON.stringify({SessionKey:901,sortOption:'BillNumber'})),
+    ];
+    const rosterRows=(await db.query<{membershipId:string;legislatorId:string;name:string;normalizedName:string;startsOn:string;endsOn:string}>(`
+      SELECT m.id::text AS "membershipId",l.id::text AS "legislatorId",l.name,l.normalized_name AS "normalizedName",
+      m.starts_on::text AS "startsOn",m.ends_on::text AS "endsOn"
+      FROM memberships m JOIN legislators l ON l.id=m.legislator_id WHERE m.session_id=$1 AND m.chamber_id=$2 ORDER BY m.district,l.id`,[target.session_id,chamber])).rows;
+    const choices=rosterRows.map((m,i)=>({membershipId:m.membershipId,legislatorId:m.legislatorId,sourceName:m.name,
+      normalizedName:normalizeMemberName(m.name),sourceOrdinal:i,choice:i<78?'yea' as const:'nay' as const}));
+    const named=(choice:'yea'|'nay',list=choices)=>list.filter(x=>x.choice===choice).map(x=>'<p>'+x.sourceName+'</p>').join('');
+    const detail=(list=choices)=>'<html><p>HF1</p><p>Passage</p><p>78 YEA and 56 Nay</p><p>Date: '+outcomeOn.slice(5,7)+'/'+outcomeOn.slice(8)+'/'+outcomeOn.slice(0,4)+'</p><p>Journal Page 1</p><p>Those who voted in the affirmative were:</p>'+named('yea',list)+'<p>Those who voted in the negative were:</p>'+named('nay',list)+'</html>';
+    const events=parseHouseVoteDetailHtml({html:detail(),sessionKey:'901',sourceUrl});
+    assert.equal(events.length,1);
+    const event=events[0],externalKey=event.externalKey;
+    const candidate=reconcile2027VoteCandidate(event,{chamber:'house',roster:rosterRows,knownBills:new Map([['HF1',target.id]]),observedAt:sourceClock});
+    assert.equal(candidate.rollReconciled,true);
+    const candidateDoc=async(html:string)=>{
+      const source=await seedReceipt(sourceUrl,html);
+      return seedBlob(JSON.stringify({schemaVersion:'2027-vote-candidate-document-v1',session:'2027-2028',chamber:'house',
+        sourceUrl,observedAt:sourceClock,sourceReceiptSha256:source.sha256,sourceBodySha256:source.receipt.responseBodySha256,
+        discoveryReceiptSha256s:discovery.map(x=>x.sha256),parserVersion:'synthetic fixture',candidates:[candidate],
+        canonicalWriteAllowed:false,automaticOutcomeEligible:false}),VOTE_CANDIDATE_TYPE);
+    };
+    const candidateSha256=await candidateDoc(detail());
+    const question='The question was taken on the passage of the bill and the roll was called.';
+    const resultText='The bill was passed, as amended, and its title agreed to.';
+    const resultSourceUrl='https://www.house.mn.gov/cco/journals/2027-28/J'+outcomeOn.slice(5).replace('-','')+'001.htm';
+    const journal=(day=outcomeOn,page=1,q=question,prefix='')=>{
+      const label=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z'));
+      return '<html><p>Journal of the House - 1st Day - '+label+' - Top of Page '+page+'</p>'+prefix+'<p>H. F. No. 1, A bill for an act relating to a synthetic fixture.</p><p>The bill was read for the third time and placed upon its final passage.</p><p>'+q+' There were 78 yeas and 56 nays.</p><p>Those who voted in the affirmative were:</p>'+named('yea')+'<p>Those who voted in the negative were:</p>'+named('nay')+'<p>'+resultText+'</p></html>';
+    };
+    const seedJournal=async(html:string)=>{
+      const digest=await seedBlob(html,'application/octet-stream');
+      await db.query(`INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256,http_status)
+        SELECT jurisdiction_id,$1,$2,'house_journal',$3,$4,$5,200 FROM legislative_sessions WHERE id=$1`,
+        [target.session_id,chamber,resultSourceUrl,sourceClock,digest]);
+      return digest;
+    };
+    const resultSourceSha256=await seedJournal(journal());
+    const versionObservationId=(await db.query<{id:string}>('SELECT id::text FROM forecast_bill_text_observations WHERE bill_version_id=$1 AND text_sha256=$2',
+      [version2.id,hash2])).rows[0].id;
+    const passageReview={schemaVersion:'2027-canonical-passage-review-v1',session:'2027-2028',chamber:'house',reviewedAt:reviewClock,
+      candidateSha256,candidateEventSha256:hash(canonicalJson(candidate)),externalKey,billIdentifier:'HF1',billId:target.id,
+      billVersionId:version2.id,versionKey:version2.version_key,versionObservationId,versionTextSha256:hash2,occurredOn:outcomeOn,
+      question,passed:true,resultText,resultSourceUrl,resultSourceSha256,questionLocator:'Synthetic journal question',resultLocator:'Synthetic journal result',
+      choiceLocator:'Synthetic full named roll',choices};
+    const reviewApproval=(value:unknown)=>{const body=Buffer.from(JSON.stringify(value));return {body,expectedSha256:hash(body),reviewReference:'https://github.com/killjoy00/votepredict/issues/1698#issuecomment-2'};};
+    const approved=reviewApproval(passageReview);
+    const noAdmission=async()=>{
+      assert.equal((await db.query('SELECT id FROM vote_events WHERE session_id=$1 AND chamber_id=$2 AND external_key=$3',[target.session_id,chamber,externalKey])).rows.length,0);
+      assert.equal((await db.query('SELECT id FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows.length,0);
+    };
+    await assert.rejects(admitReviewed2027Passage(db,{...approved,expectedSha256:'e'.repeat(64)},admissionClock),/exact independently reviewed/i);await noAdmission();
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,candidateEventSha256:'f'.repeat(64)}),admissionClock),/exact reviewed candidate/i);await noAdmission();
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,versionTextSha256:hash1}),admissionClock),/version observation unresolved/);await noAdmission();
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,resultText:'A different result.'}),admissionClock),/dated page, question, named roll and explicit result mismatch/);await noAdmission();
+    const wrongChoice=structuredClone(passageReview);wrongChoice.choices[0].choice='nay';
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval(wrongChoice),admissionClock),/reviewed candidate roll/i);await noAdmission();
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,passed:false}),admissionClock),/dated page, question, named roll and explicit result mismatch/);await noAdmission();
+    const yesterday=new Date(Date.parse(outcomeOn+'T00:00:00Z')-86400000).toISOString().slice(0,10);
+    for(const wrongJournal of [
+      journal(yesterday),
+      journal(outcomeOn,2),
+      journal(outcomeOn,1,'The question was taken on the repassage of the bill and the roll was called.','<p>'+question+'</p>'),
+    ]){
+      const wrongSha=await seedJournal(wrongJournal);
+      await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,resultSourceSha256:wrongSha}),admissionClock),/House journal sitting date mismatch|dated page, question, named roll and explicit result mismatch/);
+      await noAdmission();
+    }
+    const swapped=structuredClone(choices);
+    swapped[0].choice='nay';swapped[78].choice='yea';
+    const wrongRaw=await candidateDoc(detail(swapped));
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,candidateSha256:wrongRaw}),admissionClock),/Raw House detail event or named choices differ/);
+    await noAdmission();
+    const senateHeld={...passageReview,chamber:'senate',choices:choices.slice(0,67)};
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval(senateHeld),admissionClock),/Senate canonical admission held/);
+    await noAdmission();
+    for(const [sentence,kind,measure,expected] of [
+      ['The bill was passed.','passage','bill',true],
+      ['The bill was passed and its title agreed to.','passage','bill',true],
+      ['The bill was passed, as amended, and its title agreed to.','passage','bill',true],
+      ['The bill was repassed, as amended by the Senate, and its title agreed to.','repassage','bill',true],
+      ['The bill was not passed.','passage','bill',false],
+      ['The bill did not pass.','passage','bill',false],
+      ['The bill was not repassed.','repassage','bill',false],
+      ['The resolution was adopted.','passage','resolution',true],
+      ['The resolution did not adopt.','passage','resolution',false],
+      ['The bill was passed over.','passage','bill',undefined],
+      ['The bill was not passed over.','passage','bill',undefined],
+      ['The bill was passed to another committee.','passage','bill',undefined],
+      ['The bill was passed provisionally.','passage','bill',undefined],
+      ['The bill was passedx.','passage','bill',undefined],
+      ['The bill was passed, pending reconsideration.','passage','bill',undefined],
+      ['The bill was repassed.','passage','bill',undefined],
+      ['The bill was passed.','repassage','bill',undefined],
+      ['The bill was adopted.','passage','bill',undefined],
+      ['The resolution was passed.','passage','resolution',undefined],
+    ] as const)assert.equal(classifyExactHousePassageResult(sentence,kind,measure),expected,sentence);
+    for(const nonDispositive of [
+      'The bill was passed over.',
+      'The bill was not passed over.',
+      'The bill was passed to another committee.',
+      'The bill was passed provisionally.',
+      'The bill was passedx.',
+      'The bill was passed, pending reconsideration.',
+      'The bill was repassed.',
+      'The bill was adopted.',
+    ]){
+      const badResult=await seedJournal(journal().replace(resultText,nonDispositive));
+      await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,
+        resultSourceSha256:badResult,resultText:nonDispositive,passed:!nonDispositive.includes(' not ')}),admissionClock),
+        /dated page, question, named roll and explicit result mismatch/);
+      await noAdmission();
+    }
+    const mismatchedReading=await seedJournal(journal().replace('its final passage.','its repassage.'));
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,resultSourceSha256:mismatchedReading}),admissionClock),
+      /dated page, question, named roll and explicit result mismatch/);
+    await noAdmission();
+    const admitted=await admitReviewed2027Passage(db,approved,admissionClock);
+    assert.equal(admitted.created,true);assert.equal(admitted.memberChoices,134);assert.equal(admitted.forecastsResolved,0);
+    const outcome=admitted.voteEventId;
+    const admissionRows=async()=>(await db.query('SELECT * FROM vote_events WHERE id=$1',[outcome])).rows;
+    const admittedRows=await admissionRows();
+    assert.equal((await admitReviewed2027Passage(db,approved,admissionClock)).created,false);
+    assert.deepEqual(await admissionRows(),admittedRows);
+    assert.equal((await db.query('SELECT media_type FROM evidence_content_blobs WHERE sha256=$1',[admitted.reviewSha256])).rows[0].media_type,CANONICAL_VOTE_REVIEW_TYPE);
+    await assert.rejects(admitReviewed2027Passage(db,reviewApproval({...passageReview,questionLocator:'Different locator requiring review'}),admissionClock),/conflicting canonical vote/i);
+    assert.deepEqual(await admissionRows(),admittedRows);
+    assert.equal((await db.query('SELECT id FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows.length,0);
+    const emptyForecast=(await db.query<{id:string}>(`
+      INSERT INTO forecasts(owner_user_id,target_type,target_kind,bill_id,target_chamber_id,session_id,created_at)
+      VALUES('fixture-owner','bill','house_floor_passage',$1,$2,$3,'2027-01-20T12:00:00Z') RETURNING id`,[target.id,chamber,target.session_id])).rows[0].id;
+    assert.equal(await ownerOperationsForecastOwner(emptyForecast,'fixture-owner'),'fixture-owner');
+    await assert.rejects(ownerOperationsForecastOwner(emptyForecast,'unrelated-owner'),/Forecast not found/);
+    await assert.rejects(resolveSafeForecastOutcome({forecastId:emptyForecast,ownerUserId:'fixture-owner',voteEventId:outcome}),/No strictly pre-vote/);
+    const wrongChamber=(await db.query<{id:string}>("SELECT id FROM chambers WHERE slug='senate'")).rows[0].id;
+    const insertMismatch=async(key:string,sessionId:string,chamberId:string)=>(await db.query<{id:string}>(`
+      INSERT INTO vote_events(session_id,chamber_id,bill_id,source_document_id,external_key,vote_kind,motion_text,occurred_on,yea_count,nay_count,passed,is_passage)
+      SELECT $2,$3,bill_id,source_document_id,$4,'passage','Synthetic mismatched passage',$5::date,78,56,true,true FROM vote_events WHERE id=$1 RETURNING id`,[outcome,sessionId,chamberId,key,outcomeOn])).rows[0].id;
+    const crossSession=await insertMismatch('wrong-session',priorSession,chamber);
+    const crossChamber=await insertMismatch('wrong-chamber',target.session_id,wrongChamber);
+    await assert.rejects(resolve(crossSession),/official matching passage/);
+    await assert.rejects(resolve(crossChamber),/official matching passage/);
+    await db.query('DELETE FROM vote_events WHERE id=ANY($1::uuid[])',[[crossSession,crossChamber]]);
+    await assert.rejects(makeVote(target.session_id,target.id,externalKey,outcomeOn,78),/duplicate key/);
+    const ambiguous=await makeVote(target.session_id,target.id,'synthetic-2027-ambiguous',outcomeOn,78);
+    assert.equal((await listSafeOutcomeCandidates(request.forecastId,owner)).length,2);
+    assert.equal((await listResolutionQueue('fixture-owner',true)).find(row=>row.forecastId===request.forecastId)?.candidateVotes,2);
+    await assert.rejects(resolve(outcome),/Multiple official passage candidates/);
+    assert.equal((await db.query('SELECT id FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows.length,0);
+    // Only the disposable fixture removes its artificial ambiguity; real
+    // canonical correction requires the independent review/admission owner.
+    await db.query('DELETE FROM vote_events WHERE id=$1',[ambiguous]);
+    assert.deepEqual((await listSafeOutcomeCandidates(request.forecastId,owner)).map(row=>row.id),[outcome]);
+    await db.query(`INSERT INTO member_votes(vote_event_id,membership_id,source_member_name,normalized_member_name,choice) VALUES($1,$2,'Synthetic alias duplicate','synthetic alias duplicate','nay')`,[outcome,evidenceMember]);
+    await assert.rejects(resolve(outcome),/Duplicate or mismatched member outcome/);
+    assert.equal((await db.query('SELECT id FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows.length,0);
+    await db.query("DELETE FROM member_votes WHERE vote_event_id=$1 AND normalized_member_name='synthetic alias duplicate'",[outcome]);
+    await Promise.all([resolve(outcome),resolve(outcome)]);
+    const readResolution=async()=>(await db.query('SELECT * FROM forecast_resolutions WHERE forecast_id=$1',[request.forecastId])).rows;
+    const resolvedOnce=await readResolution();
+    assert.equal(resolvedOnce.length,1);
+    await resolve(outcome);
+    assert.deepEqual(await readResolution(),resolvedOnce);
+    await assert.rejects(resolve(historicalVote),/already linked/);
+    assert.deepEqual(await readResolution(),resolvedOnce);
+    assert.equal((await listResolutionQueue('fixture-owner',true)).some(row=>row.forecastId===request.forecastId),false);
+    const servingResults=await getProspectiveServingResults();
+    assert.equal(servingResults.length,1);
+    assert.equal(servingResults[0].revisionId,second.revisionId);
+    assert.equal(servingResults[0].memberResolved,134);
+    const {createElement}=await import('react');
+    const {renderToStaticMarkup}=await import('react-dom/server');
+    const {ProspectiveServingResults}=await import('../src/app/dashboard/operations/prospective-serving-results.js');
+    const markup=renderToStaticMarkup(createElement(ProspectiveServingResults,{rows:servingResults}));
+    assert.match(markup,/134 scored/);
+    assert.match(markup,/r2 · Quick/);
+    assert.match(markup,/sealed primary experimental comparison/);
+    const pairRows=(await db.query<{membership_id:string;choice:'yea'|'nay'}>(`SELECT membership_id::text,choice FROM member_votes WHERE vote_event_id=$1 AND choice IN ('yea','nay') ORDER BY membership_id`,[outcome])).rows;
+    const pairs=pairRows.map(row=>({membershipId:row.membership_id,outcome:row.choice==='yea'?1 as const:0 as const}));
+    const comparatorScore=scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:outcomeOn,actualPassed:true,actualYes:78,pairs});
+    assert.equal(comparatorScore.memberOutcomes,134);
+    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:first.revisionId,occurredOn:outcomeOn,actualPassed:true,actualYes:78,pairs}),/lineage mismatch/);
+    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:'2027-02-03',actualPassed:true,actualYes:78,pairs}),/strictly before/);
+    assert.throws(()=>scorePartyOnlyComparator(comparator,{revisionId:second.revisionId,occurredOn:outcomeOn,actualPassed:true,actualYes:78,pairs:[...pairs,pairs[0]]}),/Invalid paired/);
     const scorecard = await getQuickEvidenceProspectiveScorecard(db);
     assert.equal(scorecard.cohort.selectedStrictlyPreVoteCases,1);
     assert.equal(scorecard.minimums.memberOutcomes.observed,134);
+    assert.equal(scorecard.minimums.membersWithAppliedDirectionalEvidence.observed,1);
+    const repeatedScorecard=await getQuickEvidenceProspectiveScorecard(db);
+    assert.deepEqual(repeatedScorecard.cohort,scorecard.cohort);
+    assert.deepEqual(repeatedScorecard.minimums,scorecard.minimums);
     assert.equal(scorecard.primaryScoringAllowed,false);
     assert.equal(scorecard.metrics,null);
     assert.equal((await db.query<{enabled:boolean}>('SELECT enabled FROM forecast_schedules WHERE forecast_id=$1',[request.forecastId])).rows[0].enabled,false);
     assert.deepEqual(await sealedRevision(first.revisionId),sealedFirst);
     assert.deepEqual(await sealedRevision(second.revisionId),sealedSecond);
+    assert.deepEqual(await verifyQuickEvidenceReceipt(db,first.revisionId,sealedFirst.members.map(row=>row.membership_id)),receipt1);
+    assert.deepEqual(await verifyQuickEvidenceReceipt(db,second.revisionId,sealedSecond.members.map(row=>row.membership_id)),receipt2);
+
     assert.equal((await ensureProspectiveEvidenceForecasts()).seededForecasts,0);
     // Synthetic replay metrics only: no serving or primary protocol change.
     assert.equal((await getQuickEvidenceProspectiveScorecard(db,{revealMetrics:true})).metrics?.memberOutcomes,134);
+
+    const lateServing=(await db.query<{id:string}>(`INSERT INTO forecast_revisions(forecast_id,revision_number,research_mode,model_version,generated_at,metadata)
+      VALUES($1,999,'quick','member-eb-v1.2-decay180',$2::timestamptz-'1 day'::interval,'{}') RETURNING id::text`,
+      [request.forecastId,outcomeOn+'T12:00:00Z'])).rows[0].id;
+    assert.equal((await getProspectiveServingResults()).length,0);
+    const lateManifestJson=JSON.stringify({fixture:'backdated late acceptance'});
+    await db.query("INSERT INTO forecast_input_manifests(revision_id,schema_version,manifest_json,manifest_sha256,accepted_at) VALUES($1,'forecast-input-manifest-v1',$2,$3,$4)",[lateServing,lateManifestJson,hash(lateManifestJson),outcomeOn+'T00:00:00Z']);
+    assert.equal((await getProspectiveServingResults()).length,0);
+
+    const heldLate=await getQuickEvidenceProspectiveScorecard(db,{revealMetrics:true});
+    assert.equal(heldLate.cohort.selectedStrictlyPreVoteCases,0);
+    assert.equal(heldLate.cohort.exclusions[0]?.revisionId,lateServing);
+    assert.equal(heldLate.metrics?.memberOutcomes,0);
   } finally {
     restoreFetch?.();
-    await appPool?.end().catch(() => undefined);
-    await admin.query(
-      'SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()',
-      [databaseName],
-    ).catch(() => undefined);
-    await admin.query(`DROP DATABASE IF EXISTS "${databaseName}"`).catch(() => undefined);
-    await admin.end();
+    try {
+      await appPool?.end();
+      // No forced termination or swallowed cleanup error. A leaked connection
+      // is a test failure, not a reason to kill another pool's active session.
+      await admin.query(`DROP DATABASE IF EXISTS "${databaseName}"`);
+    } finally {
+      if(previousPool)fixtureGlobal.votePredictPool=previousPool;
+      else delete fixtureGlobal.votePredictPool;
+      if(priorDatabaseUrl===undefined)delete process.env.DATABASE_URL;
+      else process.env.DATABASE_URL=priorDatabaseUrl;
+      if(priorUnpooledUrl===undefined)delete process.env.DATABASE_URL_UNPOOLED;
+      else process.env.DATABASE_URL_UNPOOLED=priorUnpooledUrl;
+      await admin.end();
+    }
   }
 });
