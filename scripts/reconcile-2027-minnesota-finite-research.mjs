@@ -75,7 +75,7 @@ for(const proof of manifest.proofs){
 check(executed.size===524,'executed denominator');
 const rows=[],holds=[];
 const literalSpec={
- '257:HF1913:2021-04-12:3703:1':{anchor:/H\. F\. No\. 1913, A bill/,question:/The question was taken on the passage of the bill/,outcome:/The bill was passed, as amended, and its title agreed to/,qualification:'Literal full 82/49 roster; negative heading contains 30 inline names plus 19 following name blocks. Exact bill/passage/outcome at p3703.'},
+ '257:HF1913:2021-04-12:3703:1':{anchor:/H\. F\. No\. 1913, A bill/,question:/The question was taken on the passage of the bill/,outcome:/The bill was passed, as amended, and its title agreed to/,qualification:'Literal full 82/49 roster; negative heading contains 30 inline names plus 19 following name blocks. Exact bill and question p3703; negative roster continuation and dispositive outcome p3704.'},
  '249:SF802:2019-04-29:5133:23':{anchor:/Lucero moved to amend S\. F\. No\. 802/,question:/question was taken on the Lucero amendment/,outcome:/motion did not prevail and the amendment was not adopted/,qualification:'Zero-yea literal roster and exact Lucero amendment, not an absent vote.'},
  '239:SF778:2013-05-19:5964:10':{anchor:/Murphy, E\., moved that S\. F\. No\. 778 be taken from the table/,question:/question was taken on the Murphy, E\., motion/,outcome:/motion prevailed and S\. F\. No\. 778 was taken from the table/,qualification:'Literal take-from-table motion, not passage.'},
  '246:HF3138:2018-04-26:9597:1':{anchor:/Minority Report.*H\. F\. No\. 3138/,question:/question recurred on the Peppin motion/,outcome:/motion prevailed and the Minority Report.*H\. F\. No\. 3138 was laid on the table/,qualification:'Literal minority report tabling motion, not passage or final bill vote.'}
@@ -89,7 +89,12 @@ function layout(r,spec){
  const parse=(h,end)=>{if(!h)return [];const rest=h.s.split('were:')[1]?.trim();if(rest&&r.bill!=='HF1913')return null;const inline=rest?rest.split(/\s+/):[];const names=a.slice(h.j+1,end).map(z=>z.text).filter(s=>name.test(s));return [...inline,...names]};
  const y=parse(yi,ni.j),n=parse(ni,end);if(!y||!n||y.length!==r.yeas||n.length!==r.nays||canonicalRoster(y,n)!==r.panel.canonicalRosterSha256)return null;
  const person={'15393':'Dorholt','15496':'Munson','15524':'Cantrell'}[r.key.split(':')[0]];if(!(r.choice==='yea'?y:n).includes(person))return null;
- return {rollId:null,firstPrintedPage:w.page,lastPrintedPage:w.page,question:q.text,outcome:o.text,yeas:r.yeas,nays:r.nays,choices:{[r.key.split(':')[0]]:r.choice},bill:r.bill,canonicalRosterSha256:r.panel.canonicalRosterSha256,journalContextSha256:w.sequenceSha256,billAnchor:{page:anchor.page,text:anchor.text,textSha256:anchor.sha256},layoutEvidence:{sequenceSha256:w.sequenceSha256,headingIndices:w.headings,counts:[y.length,n.length],namedRosterSha256:canonicalRoster(y,n)}}
+ // Derive span from the selected question, complete roster and dispositive outcome.
+ const start=a.indexOf(q), finish=a.indexOf(o);
+ if(start<0||finish<=start||ni.j<=start||ni.j>=finish||(yi&&(yi.j<=start||yi.j>=ni.j)))return null;
+ const pages=a.slice(start,finish+1).map(z=>z.page);
+ if(pages[0]!==w.page||pages.some((page,i)=>!Number.isSafeInteger(page)||(i>0&&(page<pages[i-1]||page>pages[i-1]+1))))return null;
+ return {rollId:null,firstPrintedPage:pages[0],lastPrintedPage:pages.at(-1),question:q.text,outcome:o.text,yeas:r.yeas,nays:r.nays,choices:{[r.key.split(':')[0]]:r.choice},bill:r.bill,canonicalRosterSha256:r.panel.canonicalRosterSha256,journalContextSha256:w.sequenceSha256,billAnchor:{page:anchor.page,text:anchor.text,textSha256:anchor.sha256},layoutEvidence:{sequenceSha256:w.sequenceSha256,headingIndices:w.headings,counts:[y.length,n.length],namedRosterSha256:canonicalRoster(y,n)}}
 }
 for(const {r,p,proof} of all){
  const event=r.key.split(':').slice(1).join(':'),member=r.key.split(':')[0],m=manual[event],l=literalSpec[event];let selected=r.selected,kind='strict',qualification='Exact full roster, publisher page, bill/question/outcome, unique selected roll. Independent staged review required.';

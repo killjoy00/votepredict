@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+const root='docs/evaluation/source-proof/2027-minnesota-';
+const read=(name:string)=>JSON.parse(readFileSync(root+name+'.json','utf8'));
+const key='15496:257:HF1913:2021-04-12:3703:1';
+test('finite offline locator delta preserves every other reviewed choice and hold',()=>{
+ const old=read('finite-incremental-semantic-review-20261212');
+ const correction=read('hf1913-locator-correction-20261212');
+ const r=spawnSync(process.execPath,['scripts/reconcile-2027-minnesota-finite-research.mjs'],{encoding:'utf8',maxBuffer:32*1024*1024,timeout:120000});
+ assert.equal(r.status,0,r.stderr);
+ const rows=r.stdout.split('\n').filter(l=>l.startsWith('MN_RECON_ROW ')).map(l=>JSON.parse(l.slice('MN_RECON_ROW '.length)));
+ const holds=r.stdout.split('\n').filter(l=>l.startsWith('MN_RECON_HOLD ')).map(l=>JSON.parse(l.slice('MN_RECON_HOLD '.length)));
+ assert.equal(rows.length,444);assert.deepEqual(holds,old.holds);
+ const before=old.rows.find((x:any)=>x.key===key),after=rows.find(x=>x.key===key);
+ assert.deepEqual(before.journalPages,[3703,3703]);assert.deepEqual(after.journalPages,[3703,3704]);
+ assert.equal(after.publisherPage,'3703');assert.equal(after.choice,'nay');assert.deepEqual([after.yeas,after.nays],[82,49]);
+ assert.deepEqual(after,correction.row);
+ assert.deepEqual({...after,journalPages:before.journalPages,qualification:before.qualification},before);
+ assert.deepEqual(rows.filter(x=>x.key!==key),old.rows.filter((x:any)=>x.key!==key));
+ const previous=read('independent-review-unified-index-v12-20261212'),updated=read('independent-review-unified-index-v13-20261212');
+ assert.deepEqual(updated.rows.filter((x:any)=>x.key!==key),previous.rows.filter((x:any)=>x.key!==key));
+ assert.deepEqual(updated.rows.find((x:any)=>x.key===key),after);assert.deepEqual(updated.sources,previous.sources);
+ assert.equal(updated.summary.independentlyReviewedStaged,850);assert.deepEqual(updated.independentStagedReviewDisposition.pendingKeys,[key]);
+ const c=read('residual-candidate-census-v13-20261212'),plan=read('residual-holds-v13-review-plan-20261212');
+ const indexed=new Set(updated.rows.map((x:any)=>x.key));
+ const held=c.rows.filter((x:any)=>x.disposition!=='PRIOR_STRONG'&&!indexed.has(x.key));
+ assert.equal(c.rows.length,3042);assert.equal(held.length,147);
+ assert.deepEqual(held.map((x:any)=>x.key),plan.rows.map((x:any)=>x.key));
+ assert.equal(c.summary.independentHeldIncludingPending,148);
+ assert.equal(plan.rows.filter((x:any)=>x.category==='PRESERVE_OFFICIAL_CONFLICT').length,1);
+ const proposals=plan.proposals.flatMap((x:any)=>x.keys);
+ assert.equal(new Set(proposals).size,53);assert.equal(proposals.length,53);
+ for(const g of plan.proposals){assert.equal(g.maxRequests,g.pins.length);assert.equal(g.maxBytes,g.pins.reduce((n:number,x:any)=>n+x.bytes,0));assert.equal(g.authorization,'PROPOSAL_ONLY_REQUIRES_SEPARATE_INDEPENDENT_APPROVAL');}
+});
