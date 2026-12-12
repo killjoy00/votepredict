@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const root='docs/evaluation/source-proof/';
+const read=p=>JSON.parse(readFileSync(root+p,'utf8'));
+const digest=p=>{const raw=readFileSync(root+p);return createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')};
+test('finite 22-key result exact additive nine proposals, thirteen unchanged holds, no promotion',()=>{
+ const a=read('2027-minnesota-independent-review-unified-index-v6-20261211.json'),b=read('2027-minnesota-independent-review-unified-index-v7-20261211.json'),c=read('2027-minnesota-residual-candidate-census-v7-20261211.json'),old=read('2027-minnesota-residual-candidate-census-v6-20261211.json'),p=read('2027-minnesota-approved-two-pdf-review-20261211.json');
+ assert.equal(p.summary.requests,9);assert.equal(p.summary.bytes,5988457);assert.equal(p.summary.stagedReviewCandidates,9);assert.equal(p.rows.length,22);assert.equal(p.heldKeys.length,13);assert.equal(p.proposedFollowup.state,'REQUIRES_SEPARATE_EXPLICIT_MANAGER_APPROVAL');
+ assert.equal(b.rows.length,326);assert.equal(new Set(b.rows.map(r=>r.key)).size,326);assert.equal(b.sources.length,163);assert.equal(b.summary.researchOnlyOversizedPins,4);assert.equal(b.summary.sourceDispositions.NEW_REVIEW_ONLY_PIN,10);assert.equal(b.summary.incrementalNewAcquisitionPins,0);
+ assert.deepEqual(c.summary,{total:3042,strong:2044,reviewCandidates:326,held:672,baseline:533,baselineStrong:363,baselineReview:126,baselineHeld:44});assert.equal(c.counts.SIZE_CAP_HOLD,559);
+ for(const r of a.rows)assert.deepEqual(b.rows.find(x=>x.key===r.key),r);
+ for(const r of a.sources)assert.deepEqual(b.sources.find(x=>x.kind===r.kind&&x.url===r.url),r);
+ const proposed=new Set(p.reviewProposals.map(x=>x.key));assert.equal(proposed.size,9);assert.equal(new Set(p.reviewProposals.map(x=>x.selected.rollId)).size,9);
+ for(const r of old.rows){const x=c.rows.find(y=>y.key===r.key);if(!proposed.has(r.key))assert.deepEqual(x,r);else{assert.equal(r.disposition,'SIZE_CAP_HOLD');assert.equal(x.disposition,'ADDITIONAL_APPROVED_TWO_PDF_BASELINE_REVIEW_CANDIDATE');assert.equal(x.researchProof,digest('2027-minnesota-approved-two-pdf-review-20261211.json'));}}
+ for(const r of p.reviewProposals){const x=b.rows.find(y=>y.key===r.key),row=p.rows.find(y=>y.key===r.key);assert.equal(x.rosterSha256,row.panel.canonicalRosterSha256);assert.equal(x.rosterSha256,r.selected.canonicalRosterSha256);assert.equal(x.choice,r.selected.choices['15496']);assert.equal(x.yeas,r.selected.yeas);assert.equal(x.nays,r.selected.nays);assert.equal(x.journalContextSha256,r.selected.journalContextSha256);assert.equal(x.journalResearchOnlyAboveArchiveCap,true);assert.equal(x.servingEligible,false);assert.equal(x.canonicalWriteAllowed,false);assert.equal(x.newStrongPromotion,false);assert.equal(x.originalRetained,false);assert.equal(x.modelWeight,0);assert.equal(x.independentReviewRequired,true);}
+ const recurrence=p.reviewProposals.find(x=>x.key.endsWith('12975:2'));assert.equal(recurrence.selected.bill,null);assert.equal(recurrence.selected.question,'The question recurred on the Richardson amendment and the roll was called.');assert.ok(recurrence.qualification.includes('p12972'));
+});
+test('House-3 retry retention-only crosswalk exact three sources and nine original keys; final SF0026 stays pending',()=>{
+ const a=read('2027-historical-four-member-receipt-coverage-house7-cleared-20261211.json'),b=read('2027-historical-four-member-receipt-coverage-house3-retry-cleared-20261211.json'),c=read('2027-minnesota-baseline-acceptance-crosswalk-20261207.json');
+ assert.equal(b.independentRetentionClearance.commentId,7637037138);assert.equal(b.totals.clearedOriginals,a.totals.clearedOriginals+3);assert.equal(b.totals.clearedChoices,a.totals.clearedChoices+9);assert.equal(b.totals.clearedStrongChoices,a.totals.clearedStrongChoices+2);assert.equal(b.totals.reusableStrongDetailPins,156);assert.equal(b.remainingBaselineSources.length,1);assert.ok(b.remainingBaselineSources[0].url.endsWith('SF0026'));
+ assert.equal(b.rows.length,3);const choices=b.rows.flatMap(r=>r.choices);assert.equal(choices.length,9);assert.equal(new Set(choices.map(x=>x.key)).size,9);assert.equal(choices.filter(x=>x.strictEventKeyMismatch).length,6);assert.equal(choices.filter(x=>!x.motionMatch).length,1);
+ for(const r of b.rows){const old=a.rows.find(x=>x.url===r.url);assert.equal(old.independentlyClearedReceipt,null);assert.deepEqual(r.keys,old.keys);assert.equal(r.bodySha256,old.bodySha256);assert.match(r.receiptSha256,/^[a-f0-9]{64}$/);assert.equal(r.independentlyClearedRetentionOnly,true);for(const x of r.choices){const t=c.rows.find(y=>y.key===x.key);assert.equal(t.sourceUrl,r.url);assert.equal(t.choice,x.choice);assert.equal(t.yeas,x.yeas);assert.equal(t.nays,x.nays);assert.equal(t.detailPage,x.printedPage);assert.equal(x.questionOutcomeReviewRequired,true);assert.equal(x.canonicalWriteAllowed,false);assert.equal(x.servingEligible,false);}}
+ assert.equal(b.olson.independentSemanticReview,'PASS_STAGED_ONLY');assert.equal(b.olson.retainedNamed,249);assert.equal(b.olson.pendingNamedDecisions,1507);
+});

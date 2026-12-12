@@ -1,0 +1,1119 @@
+{
+  "scope": "source-owner supplemental evidence; no protected execution or admission",
+  "sourceHead": "8db0314e0275b462a90e776713528c50129bb8e2",
+  "runId": 48391542860,
+  "jobIds": [
+    148616446151,
+    148616446797
+  ],
+  "summary": {
+    "targets": 10,
+    "matched": 8,
+    "held": 2,
+    "shards": [
+      {
+        "shard": "0",
+        "targets": 5,
+        "matched": 4,
+        "held": 1,
+        "requests": 10,
+        "bytes": 6874094,
+        "rawBodiesRetained": 0,
+        "newVotesInserted": 0
+      },
+      {
+        "shard": "1",
+        "targets": 5,
+        "matched": 4,
+        "held": 1,
+        "requests": 8,
+        "bytes": 5583401,
+        "rawBodiesRetained": 0,
+        "newVotesInserted": 0
+      }
+    ],
+    "priorRunResultsIdentical": true
+  },
+  "supersededDiagnostic": {
+    "runId": 48391164298,
+    "reason": "Initial public diagnostic used 17 URLs against existing 15 URL per-shard cap. Its results were not accepted or promoted; cap restored, and exact two-shard replay supersedes it."
+  },
+  "rows": [
+    {
+      "key": "15393:239:HF2092:2014-04-10:9767:1",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2092",
+      "detailBodySha256": "bc79787dea5246f922963b64ca130a93d79d788d2c5e5fcc596300d9efdad422",
+      "detailBodyBytes": 93320,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0410087.htm",
+      "journalBodySha256": "6b85c1ec3763a093c43ca8bdf22b21a8bdbab3e6c5b19138cb115c795ef5ff35",
+      "journalBodyBytes": 985683,
+      "detailDate": "2014-04-10",
+      "legislativeDate": "2014-04-10",
+      "detailPage": "9767",
+      "bill": "HF2092",
+      "choice": "yea",
+      "yeas": 128,
+      "nays": 0,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2092 CALENDAR FOR THE DAY Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "381c83cb45578c3f740509591ac2522d3dcde4320842f582a5ae44c1f982ff94",
+        "namedListSha256": "e79b7e6c98b1f36c4f111c660d1ba2d2fc6bb617fb10cd244479d6d2af0f654d"
+      },
+      "alternate": {
+        "rollId": "0:710",
+        "bill": "HF2092",
+        "firstPrintedPage": 9766,
+        "lastPrintedPage": 9766,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed and its title agreed to.",
+        "billAnchor": {
+          "page": 9766,
+          "text": "H. F. No. 2092, A bill for an act relating to motor vehicles; license plates; authorizing a veteran's special motorcycle plate for combat wounded veterans; amending Minnesota Statutes 2012, section 168.123, subdivision 1.",
+          "textSha256": "fd30c1348c37e11131b3937c28d49daba64743ad79403ad4acbe6aa36d941169"
+        },
+        "canonicalRosterSha256": "381c83cb45578c3f740509591ac2522d3dcde4320842f582a5ae44c1f982ff94",
+        "journalContextSha256": "476f01f995c38a3c00076b20c21e5672898d245704172db6cc59d3c09866868f",
+        "semantic": {
+          "expected": "passage",
+          "actual": "passage",
+          "mover": null,
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "match": {
+        "rollId": "0:710",
+        "firstPrintedPage": 9766,
+        "lastPrintedPage": 9766,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed and its title agreed to.",
+        "yeas": 128,
+        "nays": 0,
+        "choices": {
+          "15393": "yea",
+          "15496": null,
+          "15524": null
+        },
+        "bill": "HF2092",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 9766,
+          "text": "H. F. No. 2092, A bill for an act relating to motor vehicles; license plates; authorizing a veteran's special motorcycle plate for combat wounded veterans; amending Minnesota Statutes 2012, section 168.123, subdivision 1.",
+          "textSha256": "fd30c1348c37e11131b3937c28d49daba64743ad79403ad4acbe6aa36d941169"
+        },
+        "contextTail": [
+          {
+            "page": 9766,
+            "text": "H. F. No. 2092, A bill for an act relating to motor vehicles; license plates; authorizing a veteran's special motorcycle plate for combat wounded veterans; amending Minnesota Statutes 2012, section 168.123, subdivision 1."
+          },
+          {
+            "page": 9766,
+            "text": "The bill was read for the third time and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "90231d755dbf15041d7e876687442a8d87fe14b335c9147e0ee821532840258d",
+        "canonicalRosterSha256": "381c83cb45578c3f740509591ac2522d3dcde4320842f582a5ae44c1f982ff94",
+        "journalContextSha256": "476f01f995c38a3c00076b20c21e5672898d245704172db6cc59d3c09866868f"
+      },
+      "status": "EXACT_PINNED_CONTEXT_CANDIDATE",
+      "competitorKeys": [],
+      "semantic": {
+        "expected": "passage",
+        "actual": "passage",
+        "mover": null,
+        "actor": null,
+        "expectedNested": false,
+        "actualNested": false,
+        "match": true
+      },
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15393:239:HF630:2013-04-23:3824:12",
+      "priorTier": "HOLD",
+      "priorReason": "OTHER_KNOWN_TUPLE_COMPETITOR",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF0630",
+      "detailBodySha256": "e4f69b7032dfcb4b8089e6f07d7002cea5a46321db3375f1bdf2b50e01652a11",
+      "detailBodyBytes": 277819,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0423042.htm",
+      "journalBodySha256": "9bc9cee4a8a3f1fd72a574d23b790fc3f7432c8065c36045d52366486e4be570",
+      "journalBodyBytes": 2073162,
+      "detailDate": "2013-04-23",
+      "legislativeDate": "2013-04-23",
+      "detailPage": "3824",
+      "bill": "HF630",
+      "choice": "nay",
+      "yeas": 60,
+      "nays": 74,
+      "panel": {
+        "ordinal": 12,
+        "description": "H.F. NO. 630 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H0630A56-2 Erickson, S.",
+        "canonicalRosterSha256": "4562ceb8f22d8a4517a6534af1c5a267ea382a4783142ed45d256af7701198e7",
+        "namedListSha256": "ca89a1c17bdea8c8357e17f67f42505cc9c5ede3b8f6986763117278a40b4cf0"
+      },
+      "alternate": {
+        "rollId": "0:2495",
+        "bill": "HF630",
+        "firstPrintedPage": 3824,
+        "lastPrintedPage": 3825,
+        "question": "The question was taken on the Erickson, S., amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "billAnchor": {
+          "page": 3823,
+          "text": "Erickson, S., moved to amend H. F. No. 630, the second engrossment, as follows:",
+          "textSha256": "3547e891b23bc6d23f70e26c9e7d662c03ef7e07af00c0a2d7a4146c942d6499"
+        },
+        "canonicalRosterSha256": "4562ceb8f22d8a4517a6534af1c5a267ea382a4783142ed45d256af7701198e7",
+        "journalContextSha256": "e47373e8d8f780852c09ca0cd9db94fbb51a6a47bdb5238bf24832b44259cd1d",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": null,
+          "actor": "erickson, s",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "status": "HOLD",
+      "reason": "ACTOR_DISAGREEMENT"
+    },
+    {
+      "key": "15393:239:HF2694:2014-04-23:9845:1",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2694",
+      "detailBodySha256": "9aeed079b0daad2ef65a9bcdaa1afb04f130955c2a61bd27a6054fed638b656d",
+      "detailBodyBytes": 87433,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0423089.htm",
+      "journalBodySha256": "25fd8ddcfe0cb7b4510c19698e9c82ae9f9e729681ab61b2658935dfce5a9fd7",
+      "journalBodyBytes": 505969,
+      "detailDate": "2014-04-23",
+      "legislativeDate": "2014-04-23",
+      "detailPage": "9845",
+      "bill": "HF2694",
+      "choice": "yea",
+      "yeas": 128,
+      "nays": 0,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2694 CALENDAR FOR THE DAY Passage, as amended",
+        "amendment": "",
+        "canonicalRosterSha256": "d6d08b17e8d5a4dfb1073ec224db766e09dbe0ffe84fc833c90b9bc46aa8095e",
+        "namedListSha256": "1bbe3bdc6cbb334a5922dbcbb8ab377e05974029b26cbe2667fd421d88d02896"
+      },
+      "alternate": {
+        "rollId": "0:1088",
+        "bill": "HF2694",
+        "firstPrintedPage": 9846,
+        "lastPrintedPage": 9846,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed and its title agreed to.",
+        "billAnchor": {
+          "page": 9846,
+          "text": "H. F. No. 2694, A bill for an act relating to commerce; modifying regulation of real estate brokers and salespersons; amending Minnesota Statutes 2012, sections 82.55, subdivisions 13, 15, 16, by adding subdivisions; 82.57, subdivisions 1, 3, 7; 82.58, subdivisions 2, 4; 82.59, subdivision 7; 82.61; 82.62, subdivisions 1, 3; 82.63, subdivisions 1, 3, 6, 10, 12; 82.64; 82.66, subdivision 2; 82.67, subdivision 3; 82.68, subdivision 3; 82.69; 82.70, subdivisions 1, 5; 82.71, subdivision 5; 82.72, subdivisions 2, 3; 82.735, subdivision 1; 82.75, subdivisions 1, 2, 5; 82.81, subdivision 6; Minnesota Statutes 2013 Supplement, sections 82.62, subdivision 7; 82.63, subdivision 8; repealing Minnesota Statutes 2012, section 82.55, subdivision 17.",
+          "textSha256": "f4385c0da7c9c9b0e40e9a08d356d252a338135b139db0f69acdd10f621b2c83"
+        },
+        "canonicalRosterSha256": "d6d08b17e8d5a4dfb1073ec224db766e09dbe0ffe84fc833c90b9bc46aa8095e",
+        "journalContextSha256": "0756b04ecd6df3edca8699c85ab5a8d767692b0681a6bf06f9481be78ec6e85c",
+        "semantic": {
+          "expected": "passage",
+          "actual": "passage",
+          "mover": null,
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "match": {
+        "rollId": "0:1088",
+        "firstPrintedPage": 9846,
+        "lastPrintedPage": 9846,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed and its title agreed to.",
+        "yeas": 128,
+        "nays": 0,
+        "choices": {
+          "15393": "yea",
+          "15496": null,
+          "15524": null
+        },
+        "bill": "HF2694",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 9846,
+          "text": "H. F. No. 2694, A bill for an act relating to commerce; modifying regulation of real estate brokers and salespersons; amending Minnesota Statutes 2012, sections 82.55, subdivisions 13, 15, 16, by adding subdivisions; 82.57, subdivisions 1, 3, 7; 82.58, subdivisions 2, 4; 82.59, subdivision 7; 82.61; 82.62, subdivisions 1, 3; 82.63, subdivisions 1, 3, 6, 10, 12; 82.64; 82.66, subdivision 2; 82.67, subdivision 3; 82.68, subdivision 3; 82.69; 82.70, subdivisions 1, 5; 82.71, subdivision 5; 82.72, subdivisions 2, 3; 82.735, subdivision 1; 82.75, subdivisions 1, 2, 5; 82.81, subdivision 6; Minnesota Statutes 2013 Supplement, sections 82.62, subdivision 7; 82.63, subdivision 8; repealing Minnesota Statutes 2012, section 82.55, subdivision 17.",
+          "textSha256": "f4385c0da7c9c9b0e40e9a08d356d252a338135b139db0f69acdd10f621b2c83"
+        },
+        "contextTail": [
+          {
+            "page": 9846,
+            "text": "H. F. No. 2694, A bill for an act relating to commerce; modifying regulation of real estate brokers and salespersons; amending Minnesota Statutes 2012, sections 82.55, subdivisions 13, 15, 16, by adding subdivisions; 82.57, subdivisions 1, 3, 7; 82.58, subdivisions 2, 4; 82.59, subdivision 7; 82.61; 82.62, subdivisions 1, 3; 82.63, subdivisions 1, 3, 6, 10, 12; 82.64; 82.66, subdivision 2; 82.67, subdivision 3; 82.68, subdivision 3; 82.69; 82.70, subdivisions 1, 5; 82.71, subdivision 5; 82.72, subdivisions 2, 3; 82.735, subdivision 1; 82.75, subdivisions 1, 2, 5; 82.81, subdivision 6; Minnesota Statutes 2013 Supplement, sections 82.62, subdivision 7; 82.63, subdivision 8; repealing Minnesota Statutes 2012, section 82.55, subdivision 17."
+          },
+          {
+            "page": 9846,
+            "text": "The bill was read for the third time and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "93b97c2f718b42fe61219b87a6841694f929a1ce7c96acf8a13316e6c7e7ce82",
+        "canonicalRosterSha256": "d6d08b17e8d5a4dfb1073ec224db766e09dbe0ffe84fc833c90b9bc46aa8095e",
+        "journalContextSha256": "0756b04ecd6df3edca8699c85ab5a8d767692b0681a6bf06f9481be78ec6e85c"
+      },
+      "status": "EXACT_PINNED_CONTEXT_CANDIDATE",
+      "competitorKeys": [],
+      "semantic": {
+        "expected": "passage",
+        "actual": "passage",
+        "mover": null,
+        "actor": null,
+        "expectedNested": false,
+        "actualNested": false,
+        "match": true
+      },
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15393:239:SF324:2013-04-26:3971:1",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0324",
+      "detailBodySha256": "4f2ba5ca7b711113ea6faaacc394799e0e7d266a46dd6b9ba22065ce8960efdf",
+      "detailBodyBytes": 93188,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0426045.htm",
+      "journalBodySha256": "256633b01ece0f1cb9f523f5f765f540d7a892108318fc0fc3aca3b6ebb725e4",
+      "journalBodyBytes": 701836,
+      "detailDate": "2013-04-26",
+      "legislativeDate": "2013-04-26",
+      "detailPage": "3971",
+      "bill": "SF324",
+      "choice": "yea",
+      "yeas": 71,
+      "nays": 56,
+      "panel": {
+        "ordinal": 1,
+        "description": "Appeal Ruling of the Speaker",
+        "amendment": "",
+        "canonicalRosterSha256": "d9af83ab466b23d2d974904b91ef044e75f80da8fa4f4b00863e98d083864413",
+        "namedListSha256": "75a47874f34c48e82ecdbdfdba51649d89b9da1678f99ad65d691369c5a05a08"
+      },
+      "alternate": {
+        "rollId": "0:1258",
+        "bill": "SF324",
+        "firstPrintedPage": 3970,
+        "lastPrintedPage": 3970,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Simon stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Simon should stand.",
+        "billAnchor": {
+          "page": 3970,
+          "text": "Runbeck offered an amendment to S. F. No. 324.",
+          "textSha256": "6594452ec80b2ccc68ac6aa91059ef821f7c77514e4374fb78737d569b2448ae"
+        },
+        "canonicalRosterSha256": "d9af83ab466b23d2d974904b91ef044e75f80da8fa4f4b00863e98d083864413",
+        "journalContextSha256": "352bdce53da33d55341ad30c33e6d86591492346e7baba5046aedd714657bb81",
+        "semantic": {
+          "expected": "appeal",
+          "actual": "appeal",
+          "mover": null,
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "match": {
+        "rollId": "0:1258",
+        "firstPrintedPage": 3970,
+        "lastPrintedPage": 3970,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Simon stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Simon should stand.",
+        "yeas": 71,
+        "nays": 56,
+        "choices": {
+          "15393": "yea",
+          "15496": null,
+          "15524": null
+        },
+        "bill": "SF324",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 3970,
+          "text": "Runbeck offered an amendment to S. F. No. 324.",
+          "textSha256": "6594452ec80b2ccc68ac6aa91059ef821f7c77514e4374fb78737d569b2448ae"
+        },
+        "contextTail": [
+          {
+            "page": 3970,
+            "text": "S. F. No. 324 was reported to the House."
+          },
+          {
+            "page": 3970,
+            "text": "Runbeck offered an amendment to S. F. No. 324."
+          },
+          {
+            "page": 3970,
+            "text": "POINT OF ORDER"
+          },
+          {
+            "page": 3970,
+            "text": "Hilstrom raised a point of order pursuant to rule 3.21 that the Runbeck amendment was not in order. Speaker pro tempore Simon ruled the point of order well taken and the Runbeck amendment out of order."
+          },
+          {
+            "page": 3970,
+            "text": "Runbeck appealed the decision of Speaker pro tempore Simon."
+          },
+          {
+            "page": 3970,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "6b4d9db6be4de102016bcf772dc7c330b62ae4cd569a81024c57b5a9d1b7b870",
+        "canonicalRosterSha256": "d9af83ab466b23d2d974904b91ef044e75f80da8fa4f4b00863e98d083864413",
+        "journalContextSha256": "352bdce53da33d55341ad30c33e6d86591492346e7baba5046aedd714657bb81"
+      },
+      "status": "EXACT_PINNED_CONTEXT_CANDIDATE",
+      "competitorKeys": [],
+      "semantic": {
+        "expected": "appeal",
+        "actual": "appeal",
+        "mover": null,
+        "actor": null,
+        "expectedNested": false,
+        "actualNested": false,
+        "match": true
+      },
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15393:239:HF2402:2014-05-05:10134:1",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2402",
+      "detailBodySha256": "dc4a524c233329f5431854bc16ffdf3cbf114f839345f9844000f12a1b88959a",
+      "detailBodyBytes": 140458,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0505097.htm",
+      "journalBodySha256": "c23d76263a5016d423b754839b98838ec3f421b2ee8aeb7fbc0212dec3dba3ea",
+      "journalBodyBytes": 1915226,
+      "detailDate": "2014-05-05",
+      "legislativeDate": "2014-05-05",
+      "detailPage": "10134",
+      "bill": "HF2402",
+      "choice": "nay",
+      "yeas": 62,
+      "nays": 68,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H2402A47 Gruenhagen",
+        "canonicalRosterSha256": "290296aa64919a782bb7ea7c9e8de391f9d2ef7b39d8a90e5aca12554d30b8c4",
+        "namedListSha256": "b549372d71ed0a902a1405e296eef50a0da82f98693e2d61ff6c402f615063d8"
+      },
+      "alternate": {
+        "rollId": "0:3720",
+        "bill": "HF2402",
+        "firstPrintedPage": 10133,
+        "lastPrintedPage": 10133,
+        "question": "The question was taken on the Gruenhagen amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "billAnchor": {
+          "page": 10132,
+          "text": "Gruenhagen moved to amend H. F. No. 2402, the first engrossment, as amended, as follows:",
+          "textSha256": "eccba47996a7a5e180b394891fa46d3797fbb4fec3867ae32bc6f9321809bdbd"
+        },
+        "canonicalRosterSha256": "290296aa64919a782bb7ea7c9e8de391f9d2ef7b39d8a90e5aca12554d30b8c4",
+        "journalContextSha256": "117dd9c2ace90321a3277c1d7d61175b125ed9331c83772f1472ac255cb88c0d",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": "gruenhagen",
+          "actor": "gruenhagen",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "match": {
+        "rollId": "0:3720",
+        "firstPrintedPage": 10133,
+        "lastPrintedPage": 10133,
+        "question": "The question was taken on the Gruenhagen amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 62,
+        "nays": 68,
+        "choices": {
+          "15393": "nay",
+          "15496": null,
+          "15524": null
+        },
+        "bill": "HF2402",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 10132,
+          "text": "Gruenhagen moved to amend H. F. No. 2402, the first engrossment, as amended, as follows:",
+          "textSha256": "eccba47996a7a5e180b394891fa46d3797fbb4fec3867ae32bc6f9321809bdbd"
+        },
+        "contextTail": [
+          {
+            "page": 10132,
+            "text": "(1) the provider accepts new medical assistance and MinnesotaCare patients;"
+          },
+          {
+            "page": 10132,
+            "text": "(2) for providers other than dental service providers, at least 20 percent of the provider's patients are covered by medical assistance and MinnesotaCare as their primary source of coverage; or"
+          },
+          {
+            "page": 10132,
+            "text": "(3) for dental service providers providing dental services in the seven-county metropolitan area, at least ten percent of the provider's patients are covered by medical assistance and MinnesotaCare as their primary source of coverage, or the provider accepts new medical assistance and MinnesotaCare patients who are children with special health care needs. For purposes of this section, \"children with special health care needs\" means children up to age 18 who: (i) require health and related services beyond that required by children generally; and (ii) have or are at risk for a chronic physical, developmental, behavioral, or emotional condition, including: bleeding and coagulation disorders; immunodeficiency disorders; cancer; endocrinopathy; developmental disabilities; epilepsy, cerebral palsy, and other neurological diseases; visual impairment or deafness; Down syndrome and other genetic disorders; autism; fetal alcohol syndrome; and other conditions designated by the commissioner after consultation with representatives of pediatric dental providers and consumers."
+          },
+          {
+            "page": 10132,
+            "text": "(c) Patients seen on a volunteer basis by the provider at a location other than the provider's usual place of practice may be considered in meeting the participation requirement in this section. The commissioner shall establish participation requirements for health maintenance organizations. The commissioner shall provide lists of participating medical assistance providers on a quarterly basis to the commissioner of management and budget, the commissioner of labor and industry, and the commissioner of commerce. Each of the commissioners shall develop and implement procedures to exclude as participating providers in the program or programs under their jurisdiction those providers who do not participate in the medical assistance program. The commissioner of management and budget shall implement this section through contracts with participating health and dental carriers."
+          },
+          {
+            "page": 10133,
+            "text": "(d) A volunteer dentist who has signed a volunteer agreement under section 256B.0625, subdivision 9a, shall not be considered to be participating in medical assistance or MinnesotaCare for the purpose of this section."
+          },
+          {
+            "page": 10133,
+            "text": "EFFECTIVE DATE. This section is effective upon receipt of any necessary federal waiver or approval. The commissioner of human services shall notify the revisor of statutes if a federal waiver or approval is sought and, if sought, when a federal waiver or approval is obtained.\""
+          },
+          {
+            "page": 10133,
+            "text": "Page 193, after line 24, insert:"
+          },
+          {
+            "page": 10133,
+            "text": "\"Sec. 7. FEDERAL WAIVER OR APPROVAL."
+          },
+          {
+            "page": 10133,
+            "text": "The commissioner of human services shall seek any federal waiver or approval necessary to implement section 1.\""
+          },
+          {
+            "page": 10133,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 10133,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 10133,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "0e707c5a3a99a883415285d46ad3b18d466e68fe0a20a78c1423c02b34a53530",
+        "canonicalRosterSha256": "290296aa64919a782bb7ea7c9e8de391f9d2ef7b39d8a90e5aca12554d30b8c4",
+        "journalContextSha256": "117dd9c2ace90321a3277c1d7d61175b125ed9331c83772f1472ac255cb88c0d"
+      },
+      "status": "EXACT_PINNED_CONTEXT_CANDIDATE",
+      "competitorKeys": [],
+      "semantic": {
+        "expected": "amendment",
+        "actual": "amendment",
+        "mover": "gruenhagen",
+        "actor": "gruenhagen",
+        "expectedNested": false,
+        "actualNested": false,
+        "match": true
+      },
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15393:239:HF2543:2014-05-05:10088:1",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2543",
+      "detailBodySha256": "c765e9a334eb4659aa3527982a4cb5982ed963fa188c90ada6ecc60ae88f9768",
+      "detailBodyBytes": 93422,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0505097.htm",
+      "journalBodySha256": "c23d76263a5016d423b754839b98838ec3f421b2ee8aeb7fbc0212dec3dba3ea",
+      "journalBodyBytes": 1915226,
+      "detailDate": "2014-05-05",
+      "legislativeDate": "2014-05-05",
+      "detailPage": "10088",
+      "bill": "HF2543",
+      "choice": "nay",
+      "yeas": 65,
+      "nays": 67,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2543 CALENDAR FOR THE DAY Amendment, as amended",
+        "amendment": "H2543A8 Fabian",
+        "canonicalRosterSha256": "76eb91c6966ce12f8b00ac459d9ace6db2e6df2e179997ca7668076346f6c78a",
+        "namedListSha256": "a4d6d91fd3e8ee993d35c422b258952c836a0ccd9dd0a06bd6e4306fbc2e1ee4"
+      },
+      "alternate": {
+        "rollId": "0:2021",
+        "bill": "HF2543",
+        "firstPrintedPage": 10089,
+        "lastPrintedPage": 10090,
+        "question": "The question recurred on the Fabian amendment, as amended, and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment, as amended, was not adopted.",
+        "billAnchor": {
+          "page": 10089,
+          "text": "Fabian moved to amend his amendment to H. F. No. 2543, the third engrossment, as amended, as follows:",
+          "textSha256": "302d7a6a07771368a50efcd67378653a9672decf852686378c81091b8afe1116"
+        },
+        "canonicalRosterSha256": "76eb91c6966ce12f8b00ac459d9ace6db2e6df2e179997ca7668076346f6c78a",
+        "journalContextSha256": "a6d08310f7c2681283b9de55509f785055d84a7d1ce470ee35ae3531a42a1ca8",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": "fabian",
+          "actor": "fabian",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "match": {
+        "rollId": "0:2021",
+        "firstPrintedPage": 10089,
+        "lastPrintedPage": 10090,
+        "question": "The question recurred on the Fabian amendment, as amended, and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment, as amended, was not adopted.",
+        "yeas": 65,
+        "nays": 67,
+        "choices": {
+          "15393": "nay",
+          "15496": null,
+          "15524": null
+        },
+        "bill": "HF2543",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 10089,
+          "text": "Fabian moved to amend his amendment to H. F. No. 2543, the third engrossment, as amended, as follows:",
+          "textSha256": "302d7a6a07771368a50efcd67378653a9672decf852686378c81091b8afe1116"
+        },
+        "contextTail": [
+          {
+            "page": 10089,
+            "text": "H. F. No. 2543 was reported to the House."
+          },
+          {
+            "page": 10089,
+            "text": "Fabian moved to amend H. F. No. 2543, the third engrossment, as follows:"
+          },
+          {
+            "page": 10089,
+            "text": "Page 13, line 4, delete everything after the period"
+          },
+          {
+            "page": 10089,
+            "text": "Page 13, delete lines 5 to 8"
+          },
+          {
+            "page": 10089,
+            "text": "The motion prevailed and the amendment was adopted."
+          },
+          {
+            "page": 10089,
+            "text": "Fabian moved to amend H. F. No. 2543, the third engrossment, as amended, as follows:"
+          },
+          {
+            "page": 10089,
+            "text": "Page 8, line 24, delete \"90\" and insert \"50\""
+          },
+          {
+            "page": 10089,
+            "text": "A roll call was requested and properly seconded."
+          },
+          {
+            "page": 10089,
+            "text": "Fabian moved to amend his amendment to H. F. No. 2543, the third engrossment, as amended, as follows:"
+          },
+          {
+            "page": 10089,
+            "text": "Page 1, line 2, delete \"50\" and insert \"75\""
+          },
+          {
+            "page": 10089,
+            "text": "The motion prevailed and the amendment to the amendment was adopted."
+          }
+        ],
+        "namedListSha256": "185f60bedca0c5c273813795a869628f19b40acda84181250dfa60d0f79b8335",
+        "canonicalRosterSha256": "76eb91c6966ce12f8b00ac459d9ace6db2e6df2e179997ca7668076346f6c78a",
+        "journalContextSha256": "a6d08310f7c2681283b9de55509f785055d84a7d1ce470ee35ae3531a42a1ca8"
+      },
+      "status": "EXACT_PINNED_CONTEXT_CANDIDATE",
+      "competitorKeys": [],
+      "semantic": {
+        "expected": "amendment",
+        "actual": "amendment",
+        "mover": "fabian",
+        "actor": "fabian",
+        "expectedNested": false,
+        "actualNested": false,
+        "match": true
+      },
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15393:239:HF956:2013-05-07:4376:12",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF0956",
+      "detailBodySha256": "2cd4330fee849efe4f6a29b226e3ea1887aa5873dff42c9f4f9955ee1696a688",
+      "detailBodyBytes": 222914,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0507051.htm",
+      "journalBodySha256": "3f803408fcc4593bbd19929dbb256662d9fd7d2d109f91afc79afbfbd48bf419",
+      "journalBodyBytes": 1539008,
+      "detailDate": "2013-05-07",
+      "legislativeDate": "2013-05-07",
+      "detailPage": "4376",
+      "bill": "HF956",
+      "choice": "nay",
+      "yeas": 57,
+      "nays": 73,
+      "panel": {
+        "ordinal": 12,
+        "description": "H.F. NO. 956 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H0956A52 Scott",
+        "canonicalRosterSha256": "7b5f4cf801ac0cd2fa7ada5f86c776e1b0b1ad50daefc0cb77161a9a7e72422e",
+        "namedListSha256": "a25d6adf96b725bef981c2b01e0d051fac7e5eca0c51f32ecf3c9b6e618825d7"
+      },
+      "alternate": {
+        "rollId": "0:2489",
+        "bill": "HF956",
+        "firstPrintedPage": 4377,
+        "lastPrintedPage": 4377,
+        "question": "The question was taken on the Scott amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "billAnchor": {
+          "page": 4376,
+          "text": "Scott moved to amend H. F. No. 956, the third engrossment, as amended, as follows:",
+          "textSha256": "cdb0983fee7f081ffef9ec5e3305001e1b9f74d44e648f6f0759d45d834dd6a7"
+        },
+        "canonicalRosterSha256": "7b5f4cf801ac0cd2fa7ada5f86c776e1b0b1ad50daefc0cb77161a9a7e72422e",
+        "journalContextSha256": "6628f2cd6ad36887e1b56fee234b6617c286bca0300270a1b17d10600c3bb0b7",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": "scott",
+          "actor": "scott",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "status": "HOLD",
+      "reason": "OTHER_KNOWN_TUPLE_COMPETITOR"
+    },
+    {
+      "key": "15496:299:HF10:2021-06-23:419:10",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-03.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0010",
+      "detailBodySha256": "8c21922d2a064501ab18fcc06860a2dc52d2aa67d3b8f5326addf44671c7723f",
+      "detailBodyBytes": 140155,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0623009.htm",
+      "journalBodySha256": "76ab3733f8219387d786a8dc243ad60c1465ec8e2b8702e800c7f24c22e60100",
+      "journalBodyBytes": 523541,
+      "detailDate": "2021-06-23",
+      "legislativeDate": "2021-06-23",
+      "detailPage": "419",
+      "bill": "HF10",
+      "choice": "nay",
+      "yeas": 112,
+      "nays": 21,
+      "panel": {
+        "ordinal": 10,
+        "description": "H.F. NO. 10 CALENDAR FOR THE DAY Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "f815374e1ad95ca518ee6fcb2f39b960f28cbd79b06f9c3cae6132d86c2d0fd3",
+        "namedListSha256": "466c66a116b5b1934b42c3012ea8ead97b57c7c615b8aa955b10026b17fd0fe9"
+      },
+      "alternate": {
+        "rollId": "0:1439",
+        "bill": "HF10",
+        "firstPrintedPage": 418,
+        "lastPrintedPage": 418,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed and its title agreed to.",
+        "billAnchor": {
+          "page": 417,
+          "text": "H. F. No. 10, A bill for an act relating to transportation; establishing a budget for transportation; appropriating money for transportation purposes, including Department of Transportation, Department of Public Safety, and Metropolitan Council activities; modifying prior appropriations; authorizing the sale and issuance of state bonds; requiring law enforcement salary increases; modifying various policy and finance provisions; establishing an advisory committee; authorizing rulemaking; establishing task forces; requiring studies, an expert review, and legislative reports; amending Minnesota Statutes 2020, sections 16A.11, by adding a subdivision; 16A.88, subdivision 1a; 84.787, subdivision 7; 84.797, subdivision 7; 84.92, subdivision 8; 117.075, subdivisions 2, 3; 160.02, subdivision 1a; 160.263, subdivision 3; 160.93, subdivision 4; 161.088, subdivision 5; 161.089; 161.115, subdivision 27; 161.14, by adding subdivisions; 161.23, subdivisions 2, 2a; 161.3208, subdivision 1; 161.44, su",
+          "textSha256": "43f7ed2e6403e3eb844082f2a1958da11ebb2a46573598658b1b4fa8ab023f35"
+        },
+        "canonicalRosterSha256": "f815374e1ad95ca518ee6fcb2f39b960f28cbd79b06f9c3cae6132d86c2d0fd3",
+        "journalContextSha256": "2d83b7f5df098e32cae75d0951423b41b24c55bb33b9c50fb718ca4cdb15021d",
+        "semantic": {
+          "expected": "passage",
+          "actual": "passage",
+          "mover": null,
+          "actor": null,
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "match": {
+        "rollId": "0:1439",
+        "firstPrintedPage": 418,
+        "lastPrintedPage": 418,
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed and its title agreed to.",
+        "yeas": 112,
+        "nays": 21,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "HF10",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 417,
+          "text": "H. F. No. 10, A bill for an act relating to transportation; establishing a budget for transportation; appropriating money for transportation purposes, including Department of Transportation, Department of Public Safety, and Metropolitan Council activities; modifying prior appropriations; authorizing the sale and issuance of state bonds; requiring law enforcement salary increases; modifying various policy and finance provisions; establishing an advisory committee; authorizing rulemaking; establishing task forces; requiring studies, an expert review, and legislative reports; amending Minnesota Statutes 2020, sections 16A.11, by adding a subdivision; 16A.88, subdivision 1a; 84.787, subdivision 7; 84.797, subdivision 7; 84.92, subdivision 8; 117.075, subdivisions 2, 3; 160.02, subdivision 1a; 160.263, subdivision 3; 160.93, subdivision 4; 161.088, subdivision 5; 161.089; 161.115, subdivision 27; 161.14, by adding subdivisions; 161.23, subdivisions 2, 2a; 161.3208, subdivision 1; 161.44, su",
+          "textSha256": "43f7ed2e6403e3eb844082f2a1958da11ebb2a46573598658b1b4fa8ab023f35"
+        },
+        "contextTail": [
+          {
+            "page": 418,
+            "text": "The bill was read for the third time and placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "9b3e860202c10532633858d8716b6807919be98fd021a06d3fe8ddea5629180a",
+        "canonicalRosterSha256": "f815374e1ad95ca518ee6fcb2f39b960f28cbd79b06f9c3cae6132d86c2d0fd3",
+        "journalContextSha256": "2d83b7f5df098e32cae75d0951423b41b24c55bb33b9c50fb718ca4cdb15021d"
+      },
+      "status": "EXACT_PINNED_CONTEXT_CANDIDATE",
+      "competitorKeys": [],
+      "semantic": {
+        "expected": "passage",
+        "actual": "passage",
+        "mover": null,
+        "actor": null,
+        "expectedNested": false,
+        "actualNested": false,
+        "match": true
+      },
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:299:HF9:2021-06-30:794:8",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-03.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0009",
+      "detailBodySha256": "874beee38e6e01245031d02602e46508e80a1ba77392f714282471306f0ef8f0",
+      "detailBodyBytes": 175813,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0630016.htm",
+      "journalBodySha256": "43a1e674908d32123eb5541edb6f805be5d4d1d9d0ca3be70f91efd5cfb74b2c",
+      "journalBodyBytes": 973322,
+      "detailDate": "2021-06-30",
+      "legislativeDate": "2021-06-30",
+      "detailPage": "794",
+      "bill": "HF9",
+      "choice": "yea",
+      "yeas": 63,
+      "nays": 70,
+      "panel": {
+        "ordinal": 8,
+        "description": "H.F. NO. 9 MOTIONS AND RESOLUTIONS Amendment",
+        "amendment": "Hertaus",
+        "canonicalRosterSha256": "99fec7a4573be6c5592ea3e90415541ee5711128f0946522e72e87e018c9fe81",
+        "namedListSha256": "1142039aa5a3c502a91d0c4e8f0a16a7831689454592e5d4104033bbeb77580d"
+      },
+      "alternate": {
+        "rollId": "0:1208",
+        "bill": "HF9",
+        "firstPrintedPage": 793,
+        "lastPrintedPage": 793,
+        "question": "The question was taken on the Hertaus amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "billAnchor": {
+          "page": 792,
+          "text": "Hertaus moved to amend H. F. No. 9, the first engrossment, as follows:",
+          "textSha256": "3d040dfa0a8e64d5b4d230b5962898703d01db9e1d6c19831ba664f4dabc5bf4"
+        },
+        "canonicalRosterSha256": "99fec7a4573be6c5592ea3e90415541ee5711128f0946522e72e87e018c9fe81",
+        "journalContextSha256": "25508ff2974c217ecd8f0400165a489c7801c44b9dc29924319b1119bb07cf72",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": "hertaus",
+          "actor": "hertaus",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "match": {
+        "rollId": "0:1208",
+        "firstPrintedPage": 793,
+        "lastPrintedPage": 793,
+        "question": "The question was taken on the Hertaus amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 63,
+        "nays": 70,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "HF9",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 792,
+          "text": "Hertaus moved to amend H. F. No. 9, the first engrossment, as follows:",
+          "textSha256": "3d040dfa0a8e64d5b4d230b5962898703d01db9e1d6c19831ba664f4dabc5bf4"
+        },
+        "contextTail": [
+          {
+            "page": 792,
+            "text": "Hertaus moved to amend H. F. No. 9, the first engrossment, as follows:"
+          },
+          {
+            "page": 792,
+            "text": "Page 111, after line 7, insert:"
+          },
+          {
+            "page": 792,
+            "text": "\"Section 1. Minnesota Statutes 2020, section 477A.03, subdivision 2a, is amended to read:"
+          },
+          {
+            "page": 792,
+            "text": "Subd. 2a. Cities. For aids payable in 2016 and 2017, the total aid paid under section 477A.013, subdivision 9, is $519,398,012. For aids payable in 2018 and 2019, the total aid paid under section 477A.013, subdivision 9, is $534,398,012. For aids payable in 2020, the total aid paid under section 477A.013, subdivision 9, is $560,398,012."
+          },
+          {
+            "page": 793,
+            "text": "For aids payable in 2021 and thereafter and 2022, the total aid payable under section 477A.013, subdivision 9, is $564,398,012 $567,498,012. For aids payable in 2023 and thereafter, the total aid payable under section 477A.013, subdivision 9, is $564,398,012."
+          },
+          {
+            "page": 793,
+            "text": "EFFECTIVE DATE. This section is effective beginning with aids payable in 2021 and thereafter.\""
+          },
+          {
+            "page": 793,
+            "text": "Page 185, delete section 29"
+          },
+          {
+            "page": 793,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 793,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 793,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "ca2f1f6c44be7a39dccae166a155e5001a8c39568497874acf20d2adef256c6a",
+        "canonicalRosterSha256": "99fec7a4573be6c5592ea3e90415541ee5711128f0946522e72e87e018c9fe81",
+        "journalContextSha256": "25508ff2974c217ecd8f0400165a489c7801c44b9dc29924319b1119bb07cf72"
+      },
+      "status": "EXACT_PINNED_CONTEXT_CANDIDATE",
+      "competitorKeys": [],
+      "semantic": {
+        "expected": "amendment",
+        "actual": "amendment",
+        "mover": "hertaus",
+        "actor": "hertaus",
+        "expectedNested": false,
+        "actualNested": false,
+        "match": true
+      },
+      "independentReviewRequired": true
+    },
+    {
+      "key": "15496:299:HF9:2021-06-30:795:9",
+      "priorTier": "HOLD",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-03.json",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0009",
+      "detailBodySha256": "874beee38e6e01245031d02602e46508e80a1ba77392f714282471306f0ef8f0",
+      "detailBodyBytes": 175813,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0630016.htm",
+      "journalBodySha256": "43a1e674908d32123eb5541edb6f805be5d4d1d9d0ca3be70f91efd5cfb74b2c",
+      "journalBodyBytes": 973322,
+      "detailDate": "2021-06-30",
+      "legislativeDate": "2021-06-30",
+      "detailPage": "795",
+      "bill": "HF9",
+      "choice": "nay",
+      "yeas": 57,
+      "nays": 77,
+      "panel": {
+        "ordinal": 9,
+        "description": "H.F. NO. 9 MOTIONS AND RESOLUTIONS Amendment",
+        "amendment": "Haley",
+        "canonicalRosterSha256": "e1f620de57cdbf9816df04c3aa2dc34d45301421d5419bc96fe214bcff8973ab",
+        "namedListSha256": "bfe1f75d689e03b9a3d4ebe6f7f64f3b154b4a48e369630858ea52bb9978e300"
+      },
+      "alternate": {
+        "rollId": "0:1353",
+        "bill": "HF9",
+        "firstPrintedPage": 794,
+        "lastPrintedPage": 794,
+        "question": "The question was taken on the Haley amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "billAnchor": {
+          "page": 793,
+          "text": "Haley moved to amend H. F. No. 9, the first engrossment, as follows:",
+          "textSha256": "3415e9674403476bd89b23fea4e7174af2fcf450d744a3bd077acf7988891813"
+        },
+        "canonicalRosterSha256": "e1f620de57cdbf9816df04c3aa2dc34d45301421d5419bc96fe214bcff8973ab",
+        "journalContextSha256": "7dbfdb54d792dca606373fee43c11ba256498aa0e20ccb0c1c79e5cd153e401a",
+        "semantic": {
+          "expected": "amendment",
+          "actual": "amendment",
+          "mover": "haley",
+          "actor": "haley",
+          "expectedNested": false,
+          "actualNested": false,
+          "match": true
+        }
+      },
+      "disposition": "PINNED_EVENT_SPECIFIC_REPLAY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "match": {
+        "rollId": "0:1353",
+        "firstPrintedPage": 794,
+        "lastPrintedPage": 794,
+        "question": "The question was taken on the Haley amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 57,
+        "nays": 77,
+        "choices": {
+          "15393": null,
+          "15496": "nay",
+          "15524": null
+        },
+        "bill": "HF9",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 793,
+          "text": "Haley moved to amend H. F. No. 9, the first engrossment, as follows:",
+          "textSha256": "3415e9674403476bd89b23fea4e7174af2fcf450d744a3bd077acf7988891813"
+        },
+        "contextTail": [
+          {
+            "page": 793,
+            "text": "Haley moved to amend H. F. No. 9, the first engrossment, as follows:"
+          },
+          {
+            "page": 793,
+            "text": "Page 183, after line 13, insert:"
+          },
+          {
+            "page": 793,
+            "text": "\"Sec. 23. MINNESOTA PREMIUM SECURITY PLAN ADMINISTERED THROUGH THE 2023 BENEFIT YEAR."
+          },
+          {
+            "page": 794,
+            "text": "The Minnesota Comprehensive Health Association must administer the Minnesota premium security plan through the 2023 benefit year."
+          },
+          {
+            "page": 794,
+            "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+          },
+          {
+            "page": 794,
+            "text": "Renumber the sections in sequence and correct the internal references"
+          },
+          {
+            "page": 794,
+            "text": "Amend the title accordingly"
+          },
+          {
+            "page": 794,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "dda9b665a13beb02a7502edc6f314add3f9e85a812b6744d776cfcef7987a089",
+        "canonicalRosterSha256": "e1f620de57cdbf9816df04c3aa2dc34d45301421d5419bc96fe214bcff8973ab",
+        "journalContextSha256": "7dbfdb54d792dca606373fee43c11ba256498aa0e20ccb0c1c79e5cd153e401a"
+      },
+      "status": "EXACT_PINNED_CONTEXT_CANDIDATE",
+      "competitorKeys": [],
+      "semantic": {
+        "expected": "amendment",
+        "actual": "amendment",
+        "mover": "haley",
+        "actor": "haley",
+        "expectedNested": false,
+        "actualNested": false,
+        "match": true
+      },
+      "independentReviewRequired": true
+    }
+  ]
+}

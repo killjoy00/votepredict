@@ -1,0 +1,586 @@
+{
+  "schemaVersion": "2027-minnesota-routed-journal-crossmatch-index-v2",
+  "ownerIssue": 1697,
+  "sourceCommit": "8e2e69483568a5be908c19ce1912a8e6f752d500",
+  "runId": 47727524893,
+  "initialRunId": 47727175231,
+  "summary": {
+    "sourceCount": 264,
+    "parsed": 201,
+    "held": 63,
+    "targetCount": 3038,
+    "matched": 1398,
+    "unmatched": 1640,
+    "bytes": 171286079
+  },
+  "states": {
+    "strict_machine_question_outcome_candidate": 1398,
+    "NO_STRICT_ROLL_MATCH": 361,
+    "AMBIGUOUS_ROLL": 16
+  },
+  "heldChoiceReasons": {
+    "SIZE": 1125,
+    "PAGE_SEQUENCE": 97,
+    "PAGE_IDENTITY": 41
+  },
+  "fullCandidateDenominator": 3042,
+  "additionalManualPdfRoutes": 4,
+  "comparison": {
+    "firstPassMatched": 923,
+    "secondPassMatched": 1398,
+    "gained": 476,
+    "lost": 1,
+    "lostKeys": [
+      "15496:257:SF3472:2022-03-24:8441:1"
+    ],
+    "identicalSourcePins": true,
+    "identicalQueueKeys": true
+  },
+  "missingPageCandidateMatches": {
+    "count": 43,
+    "priorDispositionCounts": {
+      "same_date_journal_match": 34,
+      "unmatched": 6,
+      "same_date_journal_text_match_pending_original_archival": 3
+    },
+    "rows": [
+      {
+        "key": "15496:246:HF1243:2018-05-14:no-journal:2",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10513,
+        "lastPrintedPage": 10513
+      },
+      {
+        "key": "15496:246:HF3249:2018-05-14:no-journal:2",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10514,
+        "lastPrintedPage": 10514
+      },
+      {
+        "key": "15496:246:HF3380:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10452,
+        "lastPrintedPage": 10453
+      },
+      {
+        "key": "15496:246:HF3421:2018-05-14:no-journal:2",
+        "previousDisposition": "unmatched",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10503,
+        "lastPrintedPage": 10504
+      },
+      {
+        "key": "15496:246:HF3421:2018-05-14:no-journal:3",
+        "previousDisposition": "unmatched",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10505,
+        "lastPrintedPage": 10505
+      },
+      {
+        "key": "15496:246:HF3421:2018-05-14:no-journal:5",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10506,
+        "lastPrintedPage": 10506
+      },
+      {
+        "key": "15496:246:HF3422:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10507,
+        "lastPrintedPage": 10507
+      },
+      {
+        "key": "15496:246:HF3423:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10507,
+        "lastPrintedPage": 10508
+      },
+      {
+        "key": "15496:246:HF3660:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10474,
+        "lastPrintedPage": 10474
+      },
+      {
+        "key": "15496:246:HF3666:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10508,
+        "lastPrintedPage": 10509
+      },
+      {
+        "key": "15496:246:HF3759:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10509,
+        "lastPrintedPage": 10510
+      },
+      {
+        "key": "15496:246:HF3799:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10460,
+        "lastPrintedPage": 10460
+      },
+      {
+        "key": "15496:246:HF4133:2018-05-14:no-journal:2",
+        "previousDisposition": "unmatched",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10469,
+        "lastPrintedPage": 10469
+      },
+      {
+        "key": "15496:246:HF4404:2018-05-14:no-journal:3",
+        "previousDisposition": "unmatched",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10442,
+        "lastPrintedPage": 10443
+      },
+      {
+        "key": "15496:246:HF4404:2018-05-14:no-journal:5",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10451,
+        "lastPrintedPage": 10451
+      },
+      {
+        "key": "15496:246:HF4425:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10470,
+        "lastPrintedPage": 10470
+      },
+      {
+        "key": "15496:246:SF3000:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10471,
+        "lastPrintedPage": 10471
+      },
+      {
+        "key": "15496:246:SF3245:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10453,
+        "lastPrintedPage": 10454
+      },
+      {
+        "key": "15496:246:SF3461:2018-05-14:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+        "firstPrintedPage": 10470,
+        "lastPrintedPage": 10471
+      },
+      {
+        "key": "15496:246:HF1180:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_text_match_pending_original_archival",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10741,
+        "lastPrintedPage": 10741
+      },
+      {
+        "key": "15496:246:HF1481:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10725,
+        "lastPrintedPage": 10726
+      },
+      {
+        "key": "15496:246:HF2835:2018-05-16:no-journal:2",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10739,
+        "lastPrintedPage": 10739
+      },
+      {
+        "key": "15496:246:HF3202:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_text_match_pending_original_archival",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10721,
+        "lastPrintedPage": 10722
+      },
+      {
+        "key": "15496:246:HF3463:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10734,
+        "lastPrintedPage": 10734
+      },
+      {
+        "key": "15496:246:HF3610:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10724,
+        "lastPrintedPage": 10724
+      },
+      {
+        "key": "15496:246:HF3611:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10726,
+        "lastPrintedPage": 10727
+      },
+      {
+        "key": "15496:246:HF3674:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10725,
+        "lastPrintedPage": 10725
+      },
+      {
+        "key": "15496:246:HF4003:2018-05-16:no-journal:2",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10738,
+        "lastPrintedPage": 10738
+      },
+      {
+        "key": "15496:246:SF327:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10722,
+        "lastPrintedPage": 10723
+      },
+      {
+        "key": "15496:246:SF893:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10731,
+        "lastPrintedPage": 10731
+      },
+      {
+        "key": "15496:246:SF2869:2018-05-16:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+        "firstPrintedPage": 10730,
+        "lastPrintedPage": 10730
+      },
+      {
+        "key": "15496:246:HF3265:2018-05-17:no-journal:2",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0517099.htm",
+        "firstPrintedPage": 10757,
+        "lastPrintedPage": 10757
+      },
+      {
+        "key": "15496:246:HF3759:2018-05-17:no-journal:2",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0517099.htm",
+        "firstPrintedPage": 10753,
+        "lastPrintedPage": 10754
+      },
+      {
+        "key": "15496:246:HF4437:2018-05-17:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0517099.htm",
+        "firstPrintedPage": 10751,
+        "lastPrintedPage": 10751
+      },
+      {
+        "key": "15496:246:SF3168:2018-05-17:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0517099.htm",
+        "firstPrintedPage": 10751,
+        "lastPrintedPage": 10752
+      },
+      {
+        "key": "15496:246:SF3326:2018-05-17:no-journal:1",
+        "previousDisposition": "same_date_journal_text_match_pending_original_archival",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0517099.htm",
+        "firstPrintedPage": 10750,
+        "lastPrintedPage": 10750
+      },
+      {
+        "key": "15496:246:HF3232:2018-05-18:no-journal:2",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0518100.htm",
+        "firstPrintedPage": 10775,
+        "lastPrintedPage": 10775
+      },
+      {
+        "key": "15496:246:HF3763:2018-05-18:no-journal:2",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0518100.htm",
+        "firstPrintedPage": 10776,
+        "lastPrintedPage": 10777
+      },
+      {
+        "key": "15496:246:HF4133:2018-05-18:no-journal:4",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0518100.htm",
+        "firstPrintedPage": 10773,
+        "lastPrintedPage": 10773
+      },
+      {
+        "key": "15496:246:SF2578:2018-05-18:no-journal:2",
+        "previousDisposition": "unmatched",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0518100.htm",
+        "firstPrintedPage": 10810,
+        "lastPrintedPage": 10810
+      },
+      {
+        "key": "15496:246:SF2809:2018-05-18:no-journal:2",
+        "previousDisposition": "unmatched",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0518100.htm",
+        "firstPrintedPage": 10817,
+        "lastPrintedPage": 10818
+      },
+      {
+        "key": "15496:246:SF3297:2018-05-18:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0518100.htm",
+        "firstPrintedPage": 10770,
+        "lastPrintedPage": 10771
+      },
+      {
+        "key": "15496:246:SF3673:2018-05-18:no-journal:1",
+        "previousDisposition": "same_date_journal_match",
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0518100.htm",
+        "firstPrintedPage": 10770,
+        "lastPrintedPage": 10770
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-routed-journal-crossmatch-20261206-part-01.json",
+      "blobSha": "bcf467fa9747df599faa5028465c4af84cb99875",
+      "shards": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-routed-journal-crossmatch-20261206-part-02.json",
+      "blobSha": "5748dd032622b2127f003790578b5a5aeb7c3486",
+      "shards": [
+        2,
+        3
+      ]
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-routed-journal-crossmatch-20261206-part-03.json",
+      "blobSha": "43ea84845b6ae0f7e0d4ef3fde3b48d2b8fec55c",
+      "shards": [
+        4,
+        5
+      ]
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-routed-journal-crossmatch-20261206-part-04.json",
+      "blobSha": "c3ae625b3a285b5c618a0269cdb66adbe5d5a21c",
+      "shards": [
+        6
+      ]
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-routed-journal-crossmatch-20261206-part-05.json",
+      "blobSha": "91a1d88a627459b4aafc6330a82785d78b9379c4",
+      "shards": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-routed-journal-crossmatch-20261206-part-06.json",
+      "blobSha": "db5a64302354a70f1d1d9271e0a8a4042d8f4b0f",
+      "shards": [
+        10
+      ]
+    }
+  ],
+  "shards": [
+    {
+      "jobId": 146329116992,
+      "shard": 0,
+      "sourceCount": 24,
+      "parsed": 22,
+      "held": 2,
+      "targetCount": 117,
+      "matched": 72,
+      "unmatched": 45,
+      "bytes": 18877153,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329117055,
+      "shard": 1,
+      "sourceCount": 24,
+      "parsed": 14,
+      "held": 10,
+      "targetCount": 334,
+      "matched": 109,
+      "unmatched": 225,
+      "bytes": 18329596,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329116878,
+      "shard": 2,
+      "sourceCount": 24,
+      "parsed": 22,
+      "held": 2,
+      "targetCount": 379,
+      "matched": 246,
+      "unmatched": 133,
+      "bytes": 22128889,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329117498,
+      "shard": 3,
+      "sourceCount": 24,
+      "parsed": 14,
+      "held": 10,
+      "targetCount": 231,
+      "matched": 67,
+      "unmatched": 164,
+      "bytes": 12709173,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329117219,
+      "shard": 4,
+      "sourceCount": 24,
+      "parsed": 15,
+      "held": 9,
+      "targetCount": 214,
+      "matched": 114,
+      "unmatched": 100,
+      "bytes": 13812270,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329116936,
+      "shard": 5,
+      "sourceCount": 24,
+      "parsed": 23,
+      "held": 1,
+      "targetCount": 208,
+      "matched": 167,
+      "unmatched": 41,
+      "bytes": 15555169,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329116873,
+      "shard": 6,
+      "sourceCount": 24,
+      "parsed": 16,
+      "held": 8,
+      "targetCount": 656,
+      "matched": 206,
+      "unmatched": 450,
+      "bytes": 13218659,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329116994,
+      "shard": 7,
+      "sourceCount": 24,
+      "parsed": 21,
+      "held": 3,
+      "targetCount": 383,
+      "matched": 173,
+      "unmatched": 210,
+      "bytes": 14794619,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329117010,
+      "shard": 8,
+      "sourceCount": 24,
+      "parsed": 23,
+      "held": 1,
+      "targetCount": 91,
+      "matched": 71,
+      "unmatched": 20,
+      "bytes": 17561854,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329116901,
+      "shard": 9,
+      "sourceCount": 24,
+      "parsed": 10,
+      "held": 14,
+      "targetCount": 254,
+      "matched": 76,
+      "unmatched": 178,
+      "bytes": 7956599,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146329116832,
+      "shard": 10,
+      "sourceCount": 24,
+      "parsed": 21,
+      "held": 3,
+      "targetCount": 171,
+      "matched": 97,
+      "unmatched": 74,
+      "bytes": 16342098,
+      "queueSources": 264,
+      "queueChoices": 3038,
+      "unroutedCount": 4,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    }
+  ],
+  "limitations": [
+    "264 HTML routes from frozen 3038 key queue; final four PDF matches separately recorded, not in this run.",
+    "All candidate rows remain non-serving, zero weight and require independent semantics review; no archival receipt or original body retained.",
+    "Legacy compound initials and exact separator fix; stricter conflicting bill anchor check. Held sources and unmatched rolls are not evidence of absent votes.",
+    "Missing-page machine candidates are not automatically admitted or presumed new relative to prior matches."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

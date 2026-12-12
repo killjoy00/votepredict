@@ -1,0 +1,4098 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "runId": 48601320356,
+  "sourceHead": "2b8a93f3a1c054772e2690f0046bbfd5bcea1383",
+  "planJobId": 149348348608,
+  "frozenShard": {
+    "shard": 2,
+    "keys": [
+      "15393:239:SF2490:2014-05-06:10175:1",
+      "15393:239:SF2490:2014-05-06:10176:2",
+      "15393:239:SF2490:2014-05-06:10177:3",
+      "15393:239:SF2490:2014-05-06:10177:4",
+      "15496:246:HF4385:2018-04-30:9897:2",
+      "15496:246:SF3133:2018-03-19:7547:3",
+      "15496:246:SF3133:2018-03-19:7552:4",
+      "15496:246:SF3656:2018-05-03:10212:4",
+      "15496:246:SF3656:2018-05-03:10214:6",
+      "15496:246:SF3656:2018-05-03:10218:8",
+      "15496:246:SF3656:2018-05-03:10223:10",
+      "15496:246:SF3656:2018-05-03:10232:13",
+      "15496:246:SF3656:2018-05-03:10237:15",
+      "15496:249:HF1507:2020-05-07:8257:2",
+      "15524:249:HF1507:2020-05-07:8257:2",
+      "15496:249:HF1555:2019-04-26:4825:5",
+      "15496:249:HF1555:2019-04-26:4825:6",
+      "15524:249:HF1555:2019-04-26:4825:5",
+      "15524:249:HF1555:2019-04-26:4825:6",
+      "15496:249:HF163:2020-05-17:8776:5",
+      "15496:249:HF163:2020-05-17:8947:6",
+      "15496:249:HF3204:2020-05-17:8780:1"
+    ],
+    "distinctUrls": 15
+  },
+  "jobId": 149348427434,
+  "summary": {
+    "shard": 2,
+    "targets": 22,
+    "reviewable": 19,
+    "held": 3,
+    "requests": 15,
+    "bytes": 12356238,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+  },
+  "rows": [
+    {
+      "key": "15393:239:SF2490:2014-05-06:10175:1",
+      "lrlId": "15393",
+      "eventKey": "239:SF2490:2014-05-06:10175:1",
+      "bill": "SF2490",
+      "choice": "nay",
+      "yeas": 57,
+      "nays": 69,
+      "detailDate": "2014-05-06",
+      "detailPage": "10175",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2490",
+      "detailBodySha256": "a462d3b25afd62dc49c435d24aadbc3e493068e8d6492a22a5c1069bde466dc2",
+      "detailBodyBytes": 110712,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf",
+        "sha256": "56d374264843726b5d67a2f971d12b78a538b02afe7103d17912f386ff5a5b14",
+        "bytes": 1411404,
+        "format": "pdf",
+        "date": "2014-05-06",
+        "day": 98,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 2490 CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "S2490A1 Drazkowski",
+        "canonicalRosterSha256": "949ce7eaab159608c8cc49a65a69b7e19925dc7ed761fb77a64a39647bfac345",
+        "namedListSha256": "6ae3842fc81c32454f5b1ba549b7880ed9d55ce58498f40a5fcc8613f8d975d4"
+      },
+      "stages": {
+        "tallies": 23,
+        "questions": 23,
+        "rosters": 23,
+        "outcomes": 23,
+        "explicitContext": 19
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:1223",
+              "bill": null,
+              "firstPrintedPage": 10175,
+              "lastPrintedPage": 10175,
+              "question": "The question was taken on the amendment to the amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "949ce7eaab159608c8cc49a65a69b7e19925dc7ed761fb77a64a39647bfac345",
+              "journalContextSha256": "c04e371a9e3c6702ef47e298ba5c1b0d7e8e358717656ba1f81dc4fb45cd8eb3",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "drazkowski",
+                "actor": null,
+                "expectedNested": true,
+                "actualNested": true,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:1223",
+          "firstPrintedPage": 10175,
+          "lastPrintedPage": 10175,
+          "question": "The question was taken on the amendment to the amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+          "yeas": 57,
+          "nays": 69,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 10174,
+              "text": "Subd. 9. Employee personnel files. The governmental units creating an entity may provide the new entity with access to private and confidential data relating to employees of the governmental units who become employees of the entity."
+            },
+            {
+              "page": 10174,
+              "text": "Subd. 10. Seniority. Upon creation of a new entity, seniority shall be based on the employee's continuous service with a member of the entity and the employee's service with the entity."
+            },
+            {
+              "page": 10174,
+              "text": "Subd. 11. Layoffs and recalls. Layoffs and recalls shall be based on seniority as defined herein. Recall rights shall continue to apply until a new collective bargaining agreement is agreed to by the parties."
+            },
+            {
+              "page": 10174,
+              "text": "Subd. 12. Decertification. The commissioner may not consider a petition for decertification of an exclusive representative certified under this section for one year after certification. After that time, a petition must be considered under the provisions of section 179A.12."
+            },
+            {
+              "page": 10174,
+              "text": "EFFECTIVE DATE. This section is effective for entities established on or after January 15, 2015.\""
+            },
+            {
+              "page": 10174,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 10174,
+              "text": "Drazkowski moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:"
+            },
+            {
+              "page": 10174,
+              "text": "Page 3, after line 6, insert:"
+            },
+            {
+              "page": 10174,
+              "text": "\"Subd. 12. Employee termination when duplication. Nothing in this section precludes an entity from terminating an employee whose functions are provided by another employee.\""
+            },
+            {
+              "page": 10175,
+              "text": "Renumber the subdivisions in sequence and correct the internal references"
+            },
+            {
+              "page": 10175,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 10175,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "db8877d2fb3937303317b4261484122f67dea0746cbdfcfa563c8ca3c44a2f01",
+          "canonicalRosterSha256": "949ce7eaab159608c8cc49a65a69b7e19925dc7ed761fb77a64a39647bfac345",
+          "journalContextSha256": "c04e371a9e3c6702ef47e298ba5c1b0d7e8e358717656ba1f81dc4fb45cd8eb3",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "drazkowski",
+            "actor": null,
+            "expectedNested": true,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 10174,
+              "text": "Drazkowski moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:",
+              "textSha256": "c37e1d2c4d99bae7d866b227e66c87e298a2005b9be335a23c583e5f304d4518"
+            },
+            "chainSha256": "365096b7dfa219e33921dcd2a1252c4b8544415e3f6904049a29aad74316c450",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 10174,
+                "text": "EFFECTIVE DATE. This section is effective for entities established on or after January 15, 2015.\""
+              },
+              {
+                "page": 10174,
+                "text": "A roll call was requested and properly seconded."
+              },
+              {
+                "page": 10174,
+                "text": "Drazkowski moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:"
+              },
+              {
+                "page": 10174,
+                "text": "Page 3, after line 6, insert:"
+              },
+              {
+                "page": 10174,
+                "text": "\"Subd. 12. Employee termination when duplication. Nothing in this section precludes an entity from terminating an employee whose functions are provided by another employee.\""
+              },
+              {
+                "page": 10175,
+                "text": "Renumber the subdivisions in sequence and correct the internal references"
+              },
+              {
+                "page": 10175,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 10175,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15393:239:SF2490:2014-05-06:10176:2",
+      "lrlId": "15393",
+      "eventKey": "239:SF2490:2014-05-06:10176:2",
+      "bill": "SF2490",
+      "choice": "nay",
+      "yeas": 55,
+      "nays": 71,
+      "detailDate": "2014-05-06",
+      "detailPage": "10176",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2490",
+      "detailBodySha256": "a462d3b25afd62dc49c435d24aadbc3e493068e8d6492a22a5c1069bde466dc2",
+      "detailBodyBytes": 110712,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf",
+        "sha256": "56d374264843726b5d67a2f971d12b78a538b02afe7103d17912f386ff5a5b14",
+        "bytes": 1411404,
+        "format": "pdf",
+        "date": "2014-05-06",
+        "day": 98,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 2,
+        "description": "S.F. NO. 2490 CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "S2490A2 Peppin",
+        "canonicalRosterSha256": "ac9cb65ad20aca73410fe3f225ab79457cfa33ff6f9df5d47a39a8b1d9167d0d",
+        "namedListSha256": "8d6cb6b0ca7ad81e5adad85077fee3f19d0790dbb5f830aff558061bf57424eb"
+      },
+      "stages": {
+        "tallies": 23,
+        "questions": 23,
+        "rosters": 23,
+        "outcomes": 23,
+        "explicitContext": 19
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:1361",
+              "bill": null,
+              "firstPrintedPage": 10176,
+              "lastPrintedPage": 10176,
+              "question": "The question was taken on the amendment to the amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "ac9cb65ad20aca73410fe3f225ab79457cfa33ff6f9df5d47a39a8b1d9167d0d",
+              "journalContextSha256": "9c0fcee009d5d494a39fa81151816d03077ea4e6df8ed3cab445f58fd2341f71",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "peppin",
+                "actor": null,
+                "expectedNested": true,
+                "actualNested": true,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:1361",
+          "firstPrintedPage": 10176,
+          "lastPrintedPage": 10176,
+          "question": "The question was taken on the amendment to the amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+          "yeas": 55,
+          "nays": 71,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 10175,
+              "text": "Peppin moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:"
+            },
+            {
+              "page": 10175,
+              "text": "Page 3, after line 12, insert:"
+            },
+            {
+              "page": 10175,
+              "text": "\"Sec. 2. SURVEY; EVALUATION."
+            },
+            {
+              "page": 10175,
+              "text": "The commissioner of the Minnesota Bureau of Mediation Services must conduct a survey of local governments in the state to determine if Minnesota Statutes, section 179A.60, is a barrier to local governments entering into joint powers agreements, and if so, in what way it is a barrier. The commissioner must aggregate the information provided and report to the legislature as provided in Minnesota Statutes, section 3.195, and to the chairs and ranking minority members of the legislative committees with jurisdiction over local government policy and labor and"
+            },
+            {
+              "page": 10176,
+              "text": "employment issues. The report is due by February 15, 2015. Information provided by specific local governments under this section is nonpublic data, as defined in Minnesota Statutes, section 13.02. Costs of the survey and report must be paid for from existing resources of the bureau.\""
+            },
+            {
+              "page": 10176,
+              "text": "Correct the internal references"
+            },
+            {
+              "page": 10176,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 10176,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "191794cf7d02e0b5a3543b9b99ecdfdeecf245a7f010ed4c8634c43adfff1fa5",
+          "canonicalRosterSha256": "ac9cb65ad20aca73410fe3f225ab79457cfa33ff6f9df5d47a39a8b1d9167d0d",
+          "journalContextSha256": "9c0fcee009d5d494a39fa81151816d03077ea4e6df8ed3cab445f58fd2341f71",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "peppin",
+            "actor": null,
+            "expectedNested": true,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 10175,
+              "text": "Peppin moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:",
+              "textSha256": "e3dd5be2db76a337a038b12ce0f88b3f5732b8c54d68faea3d9524db9c9b1906"
+            },
+            "chainSha256": "ece29123cb5ee0995547d7dc21c5cc909b119bc19d2adf1b3551c21b240e984c",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 10175,
+                "text": "Peppin moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:"
+              },
+              {
+                "page": 10175,
+                "text": "Page 3, after line 12, insert:"
+              },
+              {
+                "page": 10175,
+                "text": "\"Sec. 2. SURVEY; EVALUATION."
+              },
+              {
+                "page": 10175,
+                "text": "The commissioner of the Minnesota Bureau of Mediation Services must conduct a survey of local governments in the state to determine if Minnesota Statutes, section 179A.60, is a barrier to local governments entering into joint powers agreements, and if so, in what way it is a barrier. The commissioner must aggregate the information provided and report to the legislature as provided in Minnesota Statutes, section 3.195, and to the chairs and ranking minority members of the legislative committees with jurisdiction over local government policy and labor and"
+              },
+              {
+                "page": 10176,
+                "text": "employment issues. The report is due by February 15, 2015. Information provided by specific local governments under this section is nonpublic data, as defined in Minnesota Statutes, section 13.02. Costs of the survey and report must be paid for from existing resources of the bureau.\""
+              },
+              {
+                "page": 10176,
+                "text": "Correct the internal references"
+              },
+              {
+                "page": 10176,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 10176,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15393:239:SF2490:2014-05-06:10177:3",
+      "lrlId": "15393",
+      "eventKey": "239:SF2490:2014-05-06:10177:3",
+      "bill": "SF2490",
+      "choice": "nay",
+      "yeas": 54,
+      "nays": 72,
+      "detailDate": "2014-05-06",
+      "detailPage": "10177",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2490",
+      "detailBodySha256": "a462d3b25afd62dc49c435d24aadbc3e493068e8d6492a22a5c1069bde466dc2",
+      "detailBodyBytes": 110712,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf",
+        "sha256": "56d374264843726b5d67a2f971d12b78a538b02afe7103d17912f386ff5a5b14",
+        "bytes": 1411404,
+        "format": "pdf",
+        "date": "2014-05-06",
+        "day": 98,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 3,
+        "description": "S.F. NO. 2490 CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "S2490A3 Drazkowski",
+        "canonicalRosterSha256": "fdc2401e2139ae97e367f07abd51368ed9547696a30f00600f8e5cb41c4d0f02",
+        "namedListSha256": "3c917ba38fb8a7c0c1532ad3733c7d4982a07f697fcb120ac3665aec983bc283"
+      },
+      "stages": {
+        "tallies": 23,
+        "questions": 23,
+        "rosters": 23,
+        "outcomes": 23,
+        "explicitContext": 19
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:1496",
+              "bill": null,
+              "firstPrintedPage": 10177,
+              "lastPrintedPage": 10177,
+              "question": "The question was taken on the amendment to the amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "fdc2401e2139ae97e367f07abd51368ed9547696a30f00600f8e5cb41c4d0f02",
+              "journalContextSha256": "34826a2353466fc1e328c3b30d9f89e2bba6abbabf35cebbb3fd0a05c53c9c37",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "drazkowski",
+                "actor": null,
+                "expectedNested": true,
+                "actualNested": true,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:1496",
+          "firstPrintedPage": 10177,
+          "lastPrintedPage": 10177,
+          "question": "The question was taken on the amendment to the amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+          "yeas": 54,
+          "nays": 72,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 10176,
+              "text": "Drazkowski moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:"
+            },
+            {
+              "page": 10176,
+              "text": "Page 3, after line 6, insert:"
+            },
+            {
+              "page": 10176,
+              "text": "\"Subd. 12. Employee termination for improper data access. An employee of an entity may be terminated if found to have improperly accessed data under chapter 13. The termination is not subject to arbitration.\""
+            },
+            {
+              "page": 10176,
+              "text": "Renumber the subdivisions in sequence"
+            },
+            {
+              "page": 10177,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "05d97859d4160aef6263132aeb5fc30e4e11dc079af31ec6356c265958deb7ba",
+          "canonicalRosterSha256": "fdc2401e2139ae97e367f07abd51368ed9547696a30f00600f8e5cb41c4d0f02",
+          "journalContextSha256": "34826a2353466fc1e328c3b30d9f89e2bba6abbabf35cebbb3fd0a05c53c9c37",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "drazkowski",
+            "actor": null,
+            "expectedNested": true,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 10176,
+              "text": "Drazkowski moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:",
+              "textSha256": "c37e1d2c4d99bae7d866b227e66c87e298a2005b9be335a23c583e5f304d4518"
+            },
+            "chainSha256": "836d5afb1590112f11bf7e4294fb53e0cb5a64950de1ec3d0e547b256e02d490",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 10176,
+                "text": "Murphy, M."
+              },
+              {
+                "page": 10176,
+                "text": "Schoen"
+              },
+              {
+                "page": 10176,
+                "text": "The motion did not prevail and the amendment to the amendment was not adopted."
+              },
+              {
+                "page": 10176,
+                "text": "Drazkowski moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:"
+              },
+              {
+                "page": 10176,
+                "text": "Page 3, after line 6, insert:"
+              },
+              {
+                "page": 10176,
+                "text": "\"Subd. 12. Employee termination for improper data access. An employee of an entity may be terminated if found to have improperly accessed data under chapter 13. The termination is not subject to arbitration.\""
+              },
+              {
+                "page": 10176,
+                "text": "Renumber the subdivisions in sequence"
+              },
+              {
+                "page": 10177,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15393:239:SF2490:2014-05-06:10177:4",
+          "page": "10177"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15393:239:SF2490:2014-05-06:10177:4",
+      "lrlId": "15393",
+      "eventKey": "239:SF2490:2014-05-06:10177:4",
+      "bill": "SF2490",
+      "choice": "nay",
+      "yeas": 54,
+      "nays": 72,
+      "detailDate": "2014-05-06",
+      "detailPage": "10177",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2490",
+      "detailBodySha256": "a462d3b25afd62dc49c435d24aadbc3e493068e8d6492a22a5c1069bde466dc2",
+      "detailBodyBytes": 110712,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf",
+        "sha256": "56d374264843726b5d67a2f971d12b78a538b02afe7103d17912f386ff5a5b14",
+        "bytes": 1411404,
+        "format": "pdf",
+        "date": "2014-05-06",
+        "day": 98,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 4,
+        "description": "S.F. NO. 2490 CALENDAR FOR THE DAY Amendment",
+        "amendment": "A14-1194 Pugh",
+        "canonicalRosterSha256": "d65b9b1ad0af591f7284e4581f23bf36604d99c20b7bc7a2d3dca0434d7f1bb7",
+        "namedListSha256": "7a0a33673f1c3fd855f26f96f7378e8d1a709d6ac4cc8d4bd4de69cfdfe90346"
+      },
+      "stages": {
+        "tallies": 23,
+        "questions": 23,
+        "rosters": 23,
+        "outcomes": 23,
+        "explicitContext": 19
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:1626",
+              "bill": null,
+              "firstPrintedPage": 10177,
+              "lastPrintedPage": 10178,
+              "question": "The question recurred on the Pugh amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "d65b9b1ad0af591f7284e4581f23bf36604d99c20b7bc7a2d3dca0434d7f1bb7",
+              "journalContextSha256": "8c536a677755c8ab5f7a4ede1613d5a1de8507a4c5db009cd10b12aea201f3fc",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": null,
+                "actor": "pugh",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:1626",
+          "firstPrintedPage": 10177,
+          "lastPrintedPage": 10178,
+          "question": "The question recurred on the Pugh amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 54,
+          "nays": 72,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "e43d3f13d15c02c0b777a30b47745af8fc2eeddeeb2f3977ed7d4e00553ba2b8",
+          "canonicalRosterSha256": "d65b9b1ad0af591f7284e4581f23bf36604d99c20b7bc7a2d3dca0434d7f1bb7",
+          "journalContextSha256": "8c536a677755c8ab5f7a4ede1613d5a1de8507a4c5db009cd10b12aea201f3fc",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "pugh",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 10176,
+              "text": "Drazkowski moved to amend the Pugh amendment to S. F. No. 2490, the second engrossment, as follows:",
+              "textSha256": "c37e1d2c4d99bae7d866b227e66c87e298a2005b9be335a23c583e5f304d4518"
+            },
+            "chainSha256": "44325459ad3ada97639280d00eacbc13d3bc3c3027d8752fa3960efe16724701",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 10177,
+                "text": "The question was taken on the amendment to the amendment and the roll was called. There were 54 yeas and 72 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 10177,
+                "text": "Yarusso"
+              },
+              {
+                "page": 10177,
+                "text": "Dorholt"
+              },
+              {
+                "page": 10177,
+                "text": "Hornstein"
+              },
+              {
+                "page": 10177,
+                "text": "Loeffler"
+              },
+              {
+                "page": 10177,
+                "text": "Murphy, E."
+              },
+              {
+                "page": 10177,
+                "text": "Schoen"
+              },
+              {
+                "page": 10177,
+                "text": "Spk. Thissen"
+              },
+              {
+                "page": 10177,
+                "text": "The motion did not prevail and the amendment to the amendment was not adopted."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15393:239:SF2490:2014-05-06:10177:3",
+          "page": "10177"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:246:HF4385:2018-04-30:9897:2",
+      "lrlId": "15496",
+      "eventKey": "246:HF4385:2018-04-30:9897:2",
+      "bill": "HF4385",
+      "choice": "yea",
+      "yeas": 77,
+      "nays": 50,
+      "detailDate": "2018-04-30",
+      "detailPage": "9897",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4385",
+      "detailBodySha256": "6baa52251c3b722610703ff5a7520aa8412b35baca69214e57a547d12a8a1632",
+      "detailBodyBytes": 122355,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0430088.pdf",
+        "sha256": "6643934c314e292004ebbe0b385b07bcb80f8ba6d46b125fc21e5f362465b7e1",
+        "bytes": 1894178,
+        "format": "pdf",
+        "date": "2018-04-30",
+        "day": 88,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0430088.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 4385 CALENDAR FOR THE DAY Amendment to Loeffler Amendment",
+        "amendment": "H4385A52 Anderson, S.",
+        "canonicalRosterSha256": "0f683803279b3c0b3f3a99af246259e649fe48a2f73a97308703554aa855d253",
+        "namedListSha256": "93168d0ef9adea79ec213fef0972b5913a903a9ff2577ed2ce5c85fb8421cebd"
+      },
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 8,
+        "outcomes": 8,
+        "explicitContext": 8
+      },
+      "priorAssessment": {
+        "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND",
+        "match": {
+          "rollId": "0:3445",
+          "firstPrintedPage": 9897,
+          "lastPrintedPage": 9898,
+          "question": "The question was taken on the Anderson, S., amendment to the Loeffler amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+          "yeas": 77,
+          "nays": 50,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4385",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 9897,
+            "text": "Anderson, S., moved to amend the Loeffler amendment H. F. No. 4385, the second engrossment, as amended, as follows:",
+            "textSha256": "25f7adc4876212073e5d2d113d0d4f9252530f3ba20aa2b22d460a09c3423930"
+          },
+          "contextTail": [
+            {
+              "page": 9897,
+              "text": "Page 26, line 17, delete \"$5,700\" and insert \"$5,570\""
+            },
+            {
+              "page": 9897,
+              "text": "Page 41, delete section 49"
+            },
+            {
+              "page": 9897,
+              "text": "Page 59, delete section 66"
+            },
+            {
+              "page": 9897,
+              "text": "Page 60, line 23, delete \"290.0921, subdivisions 1, 2, 3a, 4, and 6;\""
+            },
+            {
+              "page": 9897,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 9897,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 9897,
+              "text": "Anderson, S., moved to amend the Loeffler amendment H. F. No. 4385, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 9897,
+              "text": "Page 1, delete lines 2 and 3"
+            },
+            {
+              "page": 9897,
+              "text": "Page 2, after line 1, insert:"
+            },
+            {
+              "page": 9897,
+              "text": "\"Page 26, line 32, before the period, insert \", provided that the changes made by the section that increase the credit rate, the eligibility for the credit, or the amount of the credit, other than as provided under present law as modified by the inflation indexing under section 290.0671, subdivision 7, as amended by this act, do not take effect until the first taxable year that begins after Treasury Inspector General for Tax Administration publishes a report finding that the rate of error in the payment of federal earned income tax credits was five percent or less for two consecutive taxable years\"\""
+            },
+            {
+              "page": 9897,
+              "text": "Page 2, delete lines 2 to 4"
+            },
+            {
+              "page": 9897,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "4adc8d30bc014b011ba7abab441c2da23a657d45ca722804b3e3e48300c3dc8e",
+          "canonicalRosterSha256": "0f683803279b3c0b3f3a99af246259e649fe48a2f73a97308703554aa855d253",
+          "journalContextSha256": "1a0390054b59312da5a58a3cda173610e33533ed51dd3a297d72a05d0326a6a0"
+        },
+        "diag": {
+          "tupleCount": 1,
+          "rosterMatchCount": 1,
+          "semanticMatchCount": 1,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:3445",
+              "bill": "HF4385",
+              "firstPrintedPage": 9897,
+              "lastPrintedPage": 9898,
+              "question": "The question was taken on the Anderson, S., amendment to the Loeffler amendment and the roll was called.",
+              "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+              "billAnchor": {
+                "page": 9897,
+                "text": "Anderson, S., moved to amend the Loeffler amendment H. F. No. 4385, the second engrossment, as amended, as follows:",
+                "textSha256": "25f7adc4876212073e5d2d113d0d4f9252530f3ba20aa2b22d460a09c3423930"
+              },
+              "canonicalRosterSha256": "0f683803279b3c0b3f3a99af246259e649fe48a2f73a97308703554aa855d253",
+              "journalContextSha256": "1a0390054b59312da5a58a3cda173610e33533ed51dd3a297d72a05d0326a6a0",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "anderson, s",
+                "actor": "anderson, s",
+                "expectedNested": true,
+                "actualNested": true,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:3445",
+          "firstPrintedPage": 9897,
+          "lastPrintedPage": 9898,
+          "question": "The question was taken on the Anderson, S., amendment to the Loeffler amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+          "yeas": 77,
+          "nays": 50,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4385",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 9897,
+            "text": "Anderson, S., moved to amend the Loeffler amendment H. F. No. 4385, the second engrossment, as amended, as follows:",
+            "textSha256": "25f7adc4876212073e5d2d113d0d4f9252530f3ba20aa2b22d460a09c3423930"
+          },
+          "contextTail": [
+            {
+              "page": 9897,
+              "text": "Page 26, line 17, delete \"$5,700\" and insert \"$5,570\""
+            },
+            {
+              "page": 9897,
+              "text": "Page 41, delete section 49"
+            },
+            {
+              "page": 9897,
+              "text": "Page 59, delete section 66"
+            },
+            {
+              "page": 9897,
+              "text": "Page 60, line 23, delete \"290.0921, subdivisions 1, 2, 3a, 4, and 6;\""
+            },
+            {
+              "page": 9897,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 9897,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 9897,
+              "text": "Anderson, S., moved to amend the Loeffler amendment H. F. No. 4385, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 9897,
+              "text": "Page 1, delete lines 2 and 3"
+            },
+            {
+              "page": 9897,
+              "text": "Page 2, after line 1, insert:"
+            },
+            {
+              "page": 9897,
+              "text": "\"Page 26, line 32, before the period, insert \", provided that the changes made by the section that increase the credit rate, the eligibility for the credit, or the amount of the credit, other than as provided under present law as modified by the inflation indexing under section 290.0671, subdivision 7, as amended by this act, do not take effect until the first taxable year that begins after Treasury Inspector General for Tax Administration publishes a report finding that the rate of error in the payment of federal earned income tax credits was five percent or less for two consecutive taxable years\"\""
+            },
+            {
+              "page": 9897,
+              "text": "Page 2, delete lines 2 to 4"
+            },
+            {
+              "page": 9897,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "4adc8d30bc014b011ba7abab441c2da23a657d45ca722804b3e3e48300c3dc8e",
+          "canonicalRosterSha256": "0f683803279b3c0b3f3a99af246259e649fe48a2f73a97308703554aa855d253",
+          "journalContextSha256": "1a0390054b59312da5a58a3cda173610e33533ed51dd3a297d72a05d0326a6a0",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "anderson, s",
+            "actor": "anderson, s",
+            "expectedNested": true,
+            "actualNested": true,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 9897,
+              "text": "Anderson, S., moved to amend the Loeffler amendment H. F. No. 4385, the second engrossment, as amended, as follows:",
+              "textSha256": "25f7adc4876212073e5d2d113d0d4f9252530f3ba20aa2b22d460a09c3423930"
+            },
+            "chainSha256": "4692dcee50e40a6c6ba35b4f0fea9f3919632f2ddec8728c7f5650579ae3b665",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 9897,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 9897,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 9897,
+                "text": "Anderson, S., moved to amend the Loeffler amendment H. F. No. 4385, the second engrossment, as amended, as follows:"
+              },
+              {
+                "page": 9897,
+                "text": "Page 1, delete lines 2 and 3"
+              },
+              {
+                "page": 9897,
+                "text": "Page 2, after line 1, insert:"
+              },
+              {
+                "page": 9897,
+                "text": "\"Page 26, line 32, before the period, insert \", provided that the changes made by the section that increase the credit rate, the eligibility for the credit, or the amount of the credit, other than as provided under present law as modified by the inflation indexing under section 290.0671, subdivision 7, as amended by this act, do not take effect until the first taxable year that begins after Treasury Inspector General for Tax Administration publishes a report finding that the rate of error in the payment of federal earned income tax credits was five percent or less for two consecutive taxable years\"\""
+              },
+              {
+                "page": 9897,
+                "text": "Page 2, delete lines 2 to 4"
+              },
+              {
+                "page": 9897,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:246:SF3133:2018-03-19:7547:3",
+      "lrlId": "15496",
+      "eventKey": "246:SF3133:2018-03-19:7547:3",
+      "bill": "SF3133",
+      "choice": "nay",
+      "yeas": 8,
+      "nays": 117,
+      "detailDate": "2018-03-19",
+      "detailPage": "7547",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3133",
+      "detailBodySha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+      "detailBodyBytes": 116589,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0319072.htm",
+        "sha256": "dc358bab6edc0dcf9e14bd086e3f1a544d7dec9cf7fcf624a2129170bffde0a3",
+        "bytes": 1088890,
+        "format": "html",
+        "date": "2018-03-19",
+        "day": 72,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0319072.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 3,
+        "description": "S.F. NO. 3133 FIRST READING OF SENATE FILES Amendment",
+        "amendment": "S3133A2 Anderson, S.",
+        "canonicalRosterSha256": "2c382c810bf94674a7c0a8101f27e86b68d548d97939faa26c5157085b444a76",
+        "namedListSha256": "24e3084716b0e25f93678ee90da1952ddf997f8d13dfa5f75730d1fa01fc7b01"
+      },
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 7,
+        "outcomes": 7,
+        "explicitContext": 6
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "NO_FULL_ROSTER_MATCH",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 0,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "exactRosterMatches": [],
+      "knownCompetitors": [],
+      "status": "HOLD_NO_FULL_ROSTER",
+      "visualReview": false
+    },
+    {
+      "key": "15496:246:SF3133:2018-03-19:7552:4",
+      "lrlId": "15496",
+      "eventKey": "246:SF3133:2018-03-19:7552:4",
+      "bill": "SF3133",
+      "choice": "nay",
+      "yeas": 45,
+      "nays": 80,
+      "detailDate": "2018-03-19",
+      "detailPage": "7552",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3133",
+      "detailBodySha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+      "detailBodyBytes": 116589,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0319072.htm",
+        "sha256": "dc358bab6edc0dcf9e14bd086e3f1a544d7dec9cf7fcf624a2129170bffde0a3",
+        "bytes": 1088890,
+        "format": "html",
+        "date": "2018-03-19",
+        "day": 72,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0319072.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 4,
+        "description": "S.F. NO. 3133 FIRST READING OF SENATE FILES Amendment",
+        "amendment": "RA18-015 Hansen",
+        "canonicalRosterSha256": "3164dc28762e0ea36f8fd282df3b5621ef662ad3a43c4e80ee35540fe39cc73c",
+        "namedListSha256": "63026df2c2284e7143fa271cbfd32d8334876dc3435340f2f5705d3b4a82cda2"
+      },
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 7,
+        "outcomes": 7,
+        "explicitContext": 6
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "2:55",
+              "bill": null,
+              "firstPrintedPage": 7552,
+              "lastPrintedPage": 7552,
+              "question": "The question was taken on the Hansen amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "3164dc28762e0ea36f8fd282df3b5621ef662ad3a43c4e80ee35540fe39cc73c",
+              "journalContextSha256": "a7b4f416fb52c14e1993513ef7d509e3f8dec82de0a7d1e61ff5165be31be260",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": null,
+                "actor": "hansen",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "2:55",
+          "firstPrintedPage": 7552,
+          "lastPrintedPage": 7552,
+          "question": "The question was taken on the Hansen amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 45,
+          "nays": 80,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 7551,
+              "text": "(a) $9,650,000 in fiscal year 2018 is appropriated from the special revenue fund to the commissioner of public safety for contracted technical staff and technical costs related to the continued development and improvement of the Minnesota Licensing and Registration System (MNLARS). Of this amount, $2,150,000 is from the vehicle services operating account and $7,500,000 is from the driver services operating account. These are onetime appropriations."
+            },
+            {
+              "page": 7551,
+              "text": "The appropriation in this paragraph may be expended only for:"
+            },
+            {
+              "page": 7551,
+              "text": "(1) contracts for the performance of software development on the vehicle services component of MNLARS; and"
+            },
+            {
+              "page": 7551,
+              "text": "(2) technology costs."
+            },
+            {
+              "page": 7552,
+              "text": "The appropriation in this paragraph must not be spent on:"
+            },
+            {
+              "page": 7552,
+              "text": "(1) additional full or part-time employees employed by the Department of Public Safety; or"
+            },
+            {
+              "page": 7552,
+              "text": "(2) an audit, evaluation, or assessment of the feasibility of a proposed plan to resolve defects and implement all functionality conducted by the Department of Public Safety or the Office of MN.IT Services or an entity hired by the Department of Public Safety or the Office of MN.IT Services."
+            },
+            {
+              "page": 7552,
+              "text": "(b) $100,000 in fiscal year 2018 and $250,000 in fiscal year 2019 are appropriated to the Office of the Legislative Auditor from the vehicle services operating account in the special revenue fund for the information technology auditor position established in section 1. This is a onetime appropriation."
+            },
+            {
+              "page": 7552,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+            },
+            {
+              "page": 7552,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 7552,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 7552,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "0e97f9839c97a99a21648d2509d022e987fbed7db1c5afc161943792b7da5529",
+          "canonicalRosterSha256": "3164dc28762e0ea36f8fd282df3b5621ef662ad3a43c4e80ee35540fe39cc73c",
+          "journalContextSha256": "a7b4f416fb52c14e1993513ef7d509e3f8dec82de0a7d1e61ff5165be31be260",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "hansen",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 7552,
+                "text": "The appropriation in this paragraph must not be spent on:"
+              },
+              {
+                "page": 7552,
+                "text": "(1) additional full or part-time employees employed by the Department of Public Safety; or"
+              },
+              {
+                "page": 7552,
+                "text": "(2) an audit, evaluation, or assessment of the feasibility of a proposed plan to resolve defects and implement all functionality conducted by the Department of Public Safety or the Office of MN.IT Services or an entity hired by the Department of Public Safety or the Office of MN.IT Services."
+              },
+              {
+                "page": 7552,
+                "text": "(b) $100,000 in fiscal year 2018 and $250,000 in fiscal year 2019 are appropriated to the Office of the Legislative Auditor from the vehicle services operating account in the special revenue fund for the information technology auditor position established in section 1. This is a onetime appropriation."
+              },
+              {
+                "page": 7552,
+                "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+              },
+              {
+                "page": 7552,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 7552,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 7552,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:246:SF3656:2018-05-03:10212:4",
+      "lrlId": "15496",
+      "eventKey": "246:SF3656:2018-05-03:10212:4",
+      "bill": "SF3656",
+      "choice": "nay",
+      "yeas": 113,
+      "nays": 11,
+      "detailDate": "2018-05-03",
+      "detailPage": "10212",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3656",
+      "detailBodySha256": "a447c13094ea1afe9ba7c1d7b359477ef033e0efba4e5dff02657970786f2212",
+      "detailBodyBytes": 185709,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.pdf",
+        "sha256": "47716b5e9be60cf5cb979c2f94da97b473ce2759bc18d8be9fd6c827a29c219b",
+        "bytes": 1968779,
+        "format": "pdf",
+        "date": "2018-05-03",
+        "day": 91,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 4,
+        "description": "S.F. NO. 3656 CALENDAR FOR THE DAY Amendment",
+        "amendment": "S3656A29 Becker-Finn",
+        "canonicalRosterSha256": "eb2688c52d99f9185ff5de2a1c5e83676c8af6369caea3b975c917a8f4940637",
+        "namedListSha256": "b141bedd1f5d99f1bf7fdeb44903fdc85ec66181be433f079175c84d36a65dfa"
+      },
+      "stages": {
+        "tallies": 16,
+        "questions": 15,
+        "rosters": 15,
+        "outcomes": 15,
+        "explicitContext": 12
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:3470",
+              "bill": null,
+              "firstPrintedPage": 10212,
+              "lastPrintedPage": 10213,
+              "question": "The question recurred on the Becker-Finn amendment and the roll was called.",
+              "outcome": "The motion prevailed and the amendment was adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "eb2688c52d99f9185ff5de2a1c5e83676c8af6369caea3b975c917a8f4940637",
+              "journalContextSha256": "5bb6322b94efb9a648b39f1dc3d5ec2a179fb2af3cbb1e7833cae17bf11b5c66",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "becker-finn",
+                "actor": "becker-finn",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:3470",
+          "firstPrintedPage": 10212,
+          "lastPrintedPage": 10213,
+          "question": "The question recurred on the Becker-Finn amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment was adopted.",
+          "yeas": 113,
+          "nays": 11,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "067fb38351bfffb951f16f31d2d4614ba5d938abaecccc388386b94d493577a1",
+          "canonicalRosterSha256": "eb2688c52d99f9185ff5de2a1c5e83676c8af6369caea3b975c917a8f4940637",
+          "journalContextSha256": "5bb6322b94efb9a648b39f1dc3d5ec2a179fb2af3cbb1e7833cae17bf11b5c66",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "becker-finn",
+            "actor": "becker-finn",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 10211,
+              "text": "Hansen moved to amend the Becker-Finn amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+              "textSha256": "e44a41bae54a12a23530afbcb240596d8cb1982466bc75526895c00b258d3acd"
+            },
+            "chainSha256": "a2d540af20d2881a99633df3d93eec65558d325c53a5bd0e4f6ae9b612b9f762",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 10212,
+                "text": "The question was taken on the Hansen amendment to the Becker-Finn amendment and the roll was called. There were 51 yeas and 72 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 10212,
+                "text": "Zerwas"
+              },
+              {
+                "page": 10212,
+                "text": "Daniels"
+              },
+              {
+                "page": 10212,
+                "text": "Gruenhagen"
+              },
+              {
+                "page": 10212,
+                "text": "Layman"
+              },
+              {
+                "page": 10212,
+                "text": "Nornes"
+              },
+              {
+                "page": 10212,
+                "text": "Scott"
+              },
+              {
+                "page": 10212,
+                "text": "Spk. Daudt"
+              },
+              {
+                "page": 10212,
+                "text": "The motion did not prevail and the amendment to the amendment was not adopted."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:246:SF3656:2018-05-03:10214:6",
+      "lrlId": "15496",
+      "eventKey": "246:SF3656:2018-05-03:10214:6",
+      "bill": "SF3656",
+      "choice": "nay",
+      "yeas": 48,
+      "nays": 77,
+      "detailDate": "2018-05-03",
+      "detailPage": "10214",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3656",
+      "detailBodySha256": "a447c13094ea1afe9ba7c1d7b359477ef033e0efba4e5dff02657970786f2212",
+      "detailBodyBytes": 185709,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.pdf",
+        "sha256": "47716b5e9be60cf5cb979c2f94da97b473ce2759bc18d8be9fd6c827a29c219b",
+        "bytes": 1968779,
+        "format": "pdf",
+        "date": "2018-05-03",
+        "day": 91,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 6,
+        "description": "S.F. NO. 3656 CALENDAR FOR THE DAY Amendment",
+        "amendment": "S3656A33 Hansen and Wagenius",
+        "canonicalRosterSha256": "d5db722f2e4ecfee10b65d0ec07db5cde708cd75ea27a676898bbeb9020888d4",
+        "namedListSha256": "857344ce3916f3a9967887f65c96ca6466015a1f4b8e6ad0e49a1a36c9caf39a"
+      },
+      "stages": {
+        "tallies": 16,
+        "questions": 15,
+        "rosters": 15,
+        "outcomes": 15,
+        "explicitContext": 12
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:3739",
+              "bill": null,
+              "firstPrintedPage": 10214,
+              "lastPrintedPage": 10214,
+              "question": "The question recurred on the Hansen and Wagenius amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "d5db722f2e4ecfee10b65d0ec07db5cde708cd75ea27a676898bbeb9020888d4",
+              "journalContextSha256": "701284805ada8fd054ad1fc9dff7deac9cbddb8a1f0e9461ae9f35cd5e1b0f2b",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": null,
+                "actor": null,
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:3739",
+          "firstPrintedPage": 10214,
+          "lastPrintedPage": 10214,
+          "question": "The question recurred on the Hansen and Wagenius amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 48,
+          "nays": 77,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "fcb6542147236c335030191398855ecae7513070d5d3e8e19409b04ccfe06b02",
+          "canonicalRosterSha256": "d5db722f2e4ecfee10b65d0ec07db5cde708cd75ea27a676898bbeb9020888d4",
+          "journalContextSha256": "701284805ada8fd054ad1fc9dff7deac9cbddb8a1f0e9461ae9f35cd5e1b0f2b",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 10213,
+              "text": "Hansen offered an amendment to the Hansen and Wagenius amendment to S. F. No. 3656, the second engrossment, as amended.",
+              "textSha256": "b4c13ab13f83ee6490e58e24d8b70389e79cbe8f41a625511bc6a3817011adf8"
+            },
+            "chainSha256": "990ba575ef9e6e94a637bfc66e2a9e6af1e2e076123eeb37b7d1383241f8144b",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 10213,
+                "text": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Albright stand as the judgment of the House?\" and the roll was called. There were 74 yeas and 51 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 10214,
+                "text": "Murphy, E."
+              },
+              {
+                "page": 10214,
+                "text": "Rosenthal"
+              },
+              {
+                "page": 10214,
+                "text": "Davnie"
+              },
+              {
+                "page": 10214,
+                "text": "Hilstrom"
+              },
+              {
+                "page": 10214,
+                "text": "Lien"
+              },
+              {
+                "page": 10214,
+                "text": "Murphy, M."
+              },
+              {
+                "page": 10214,
+                "text": "Sandstede"
+              },
+              {
+                "page": 10214,
+                "text": "So it was the judgment of the House that the decision of Speaker pro tempore Albright should stand."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:246:SF3656:2018-05-03:10218:8",
+      "lrlId": "15496",
+      "eventKey": "246:SF3656:2018-05-03:10218:8",
+      "bill": "SF3656",
+      "choice": "yea",
+      "yeas": 71,
+      "nays": 54,
+      "detailDate": "2018-05-03",
+      "detailPage": "10218",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3656",
+      "detailBodySha256": "a447c13094ea1afe9ba7c1d7b359477ef033e0efba4e5dff02657970786f2212",
+      "detailBodyBytes": 185709,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.pdf",
+        "sha256": "47716b5e9be60cf5cb979c2f94da97b473ce2759bc18d8be9fd6c827a29c219b",
+        "bytes": 1968779,
+        "format": "pdf",
+        "date": "2018-05-03",
+        "day": 91,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 8,
+        "description": "S.F. NO. 3656 CALENDAR FOR THE DAY Amendment to Liebling Amendment",
+        "amendment": "S3656A43 Anderson, S.",
+        "canonicalRosterSha256": "79ed8095e151f3ce98aaf95e3bf2bf47b6b1e92935386272ee7c176baf7c1cad",
+        "namedListSha256": "bb764b1bd29c831dbe4dcfd54d447682e89d73234075efbcc246c8f681612acc"
+      },
+      "stages": {
+        "tallies": 16,
+        "questions": 15,
+        "rosters": 15,
+        "outcomes": 15,
+        "explicitContext": 12
+      },
+      "priorAssessment": {
+        "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND",
+        "match": {
+          "rollId": "0:4054",
+          "firstPrintedPage": 10218,
+          "lastPrintedPage": 10219,
+          "question": "The question was taken on the Anderson, S., amendment to the Liebling amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+          "yeas": 71,
+          "nays": 54,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF3656",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 10218,
+            "text": "Anderson, S., moved to amend the Liebling amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+            "textSha256": "1c306176b09527213b0bc3a194ce4cf1e2b2b906e2d38b52f9ad213f84dfc078"
+          },
+          "contextTail": [
+            {
+              "page": 10218,
+              "text": "3.098 EXPENSE REPORTS; PAID TRIP REPORTS."
+            },
+            {
+              "page": 10218,
+              "text": "Subdivision 1. Expenditures. The house of representatives and senate shall by rule require detailed quarterly reports of expenditures by the house of representatives and senate to their respective committees on rules and legislative administration. These reports are public information."
+            },
+            {
+              "page": 10218,
+              "text": "Subd. 2. Trip reports. The house of representatives and senate shall by rule require detailed quarterly reports by members of any trip taken by the member that is paid for or reimbursed by nongovernment sources other than the legislator, the legislator's family, or the legislator's employer. The report shall include the sponsoring person or organization and trip expense. These reports are public information.\""
+            },
+            {
+              "page": 10218,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 10218,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 10218,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 10218,
+              "text": "Anderson, S., moved to amend the Liebling amendment to S. F. No. 3656, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 10218,
+              "text": "Page 1, line 10, delete \"shall\" and insert \"may\""
+            },
+            {
+              "page": 10218,
+              "text": "Page 1, line 13, delete \"shall\" and insert \"may\""
+            },
+            {
+              "page": 10218,
+              "text": "Page 1, line 14, after the first period, insert \"If required,\""
+            },
+            {
+              "page": 10218,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 10218,
+              "text": "Omar was excused between the hours of 3:40 p.m. and 5:15 p.m."
+            }
+          ],
+          "namedListSha256": "cceb25eea3d356fe6425ba043b4349828cb50f490b5972ec9204510e4ccbfd74",
+          "canonicalRosterSha256": "79ed8095e151f3ce98aaf95e3bf2bf47b6b1e92935386272ee7c176baf7c1cad",
+          "journalContextSha256": "64b4153072ec48180606488d3fc7487b55e250d560d45358c3ca29c5edd13fdd"
+        },
+        "diag": {
+          "tupleCount": 1,
+          "rosterMatchCount": 1,
+          "semanticMatchCount": 1,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:4054",
+              "bill": "SF3656",
+              "firstPrintedPage": 10218,
+              "lastPrintedPage": 10219,
+              "question": "The question was taken on the Anderson, S., amendment to the Liebling amendment and the roll was called.",
+              "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+              "billAnchor": {
+                "page": 10218,
+                "text": "Anderson, S., moved to amend the Liebling amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+                "textSha256": "1c306176b09527213b0bc3a194ce4cf1e2b2b906e2d38b52f9ad213f84dfc078"
+              },
+              "canonicalRosterSha256": "79ed8095e151f3ce98aaf95e3bf2bf47b6b1e92935386272ee7c176baf7c1cad",
+              "journalContextSha256": "64b4153072ec48180606488d3fc7487b55e250d560d45358c3ca29c5edd13fdd",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "anderson, s",
+                "actor": "anderson, s",
+                "expectedNested": true,
+                "actualNested": true,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4054",
+          "firstPrintedPage": 10218,
+          "lastPrintedPage": 10219,
+          "question": "The question was taken on the Anderson, S., amendment to the Liebling amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+          "yeas": 71,
+          "nays": 54,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF3656",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 10218,
+            "text": "Anderson, S., moved to amend the Liebling amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+            "textSha256": "1c306176b09527213b0bc3a194ce4cf1e2b2b906e2d38b52f9ad213f84dfc078"
+          },
+          "contextTail": [
+            {
+              "page": 10218,
+              "text": "3.098 EXPENSE REPORTS; PAID TRIP REPORTS."
+            },
+            {
+              "page": 10218,
+              "text": "Subdivision 1. Expenditures. The house of representatives and senate shall by rule require detailed quarterly reports of expenditures by the house of representatives and senate to their respective committees on rules and legislative administration. These reports are public information."
+            },
+            {
+              "page": 10218,
+              "text": "Subd. 2. Trip reports. The house of representatives and senate shall by rule require detailed quarterly reports by members of any trip taken by the member that is paid for or reimbursed by nongovernment sources other than the legislator, the legislator's family, or the legislator's employer. The report shall include the sponsoring person or organization and trip expense. These reports are public information.\""
+            },
+            {
+              "page": 10218,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 10218,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 10218,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 10218,
+              "text": "Anderson, S., moved to amend the Liebling amendment to S. F. No. 3656, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 10218,
+              "text": "Page 1, line 10, delete \"shall\" and insert \"may\""
+            },
+            {
+              "page": 10218,
+              "text": "Page 1, line 13, delete \"shall\" and insert \"may\""
+            },
+            {
+              "page": 10218,
+              "text": "Page 1, line 14, after the first period, insert \"If required,\""
+            },
+            {
+              "page": 10218,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 10218,
+              "text": "Omar was excused between the hours of 3:40 p.m. and 5:15 p.m."
+            }
+          ],
+          "namedListSha256": "cceb25eea3d356fe6425ba043b4349828cb50f490b5972ec9204510e4ccbfd74",
+          "canonicalRosterSha256": "79ed8095e151f3ce98aaf95e3bf2bf47b6b1e92935386272ee7c176baf7c1cad",
+          "journalContextSha256": "64b4153072ec48180606488d3fc7487b55e250d560d45358c3ca29c5edd13fdd",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "anderson, s",
+            "actor": "anderson, s",
+            "expectedNested": true,
+            "actualNested": true,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 10218,
+              "text": "Anderson, S., moved to amend the Liebling amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+              "textSha256": "1c306176b09527213b0bc3a194ce4cf1e2b2b906e2d38b52f9ad213f84dfc078"
+            },
+            "chainSha256": "8fe7d2d195cc247c5d63136d855fcaad1b6356cffb4bb5e43c12c42b96fe1e41",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 10218,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 10218,
+                "text": "A roll call was requested and properly seconded."
+              },
+              {
+                "page": 10218,
+                "text": "Anderson, S., moved to amend the Liebling amendment to S. F. No. 3656, the second engrossment, as amended, as follows:"
+              },
+              {
+                "page": 10218,
+                "text": "Page 1, line 10, delete \"shall\" and insert \"may\""
+              },
+              {
+                "page": 10218,
+                "text": "Page 1, line 13, delete \"shall\" and insert \"may\""
+              },
+              {
+                "page": 10218,
+                "text": "Page 1, line 14, after the first period, insert \"If required,\""
+              },
+              {
+                "page": 10218,
+                "text": "A roll call was requested and properly seconded."
+              },
+              {
+                "page": 10218,
+                "text": "Omar was excused between the hours of 3:40 p.m. and 5:15 p.m."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:246:SF3656:2018-05-03:10223:10",
+      "lrlId": "15496",
+      "eventKey": "246:SF3656:2018-05-03:10223:10",
+      "bill": "SF3656",
+      "choice": "yea",
+      "yeas": 74,
+      "nays": 49,
+      "detailDate": "2018-05-03",
+      "detailPage": "10223",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3656",
+      "detailBodySha256": "a447c13094ea1afe9ba7c1d7b359477ef033e0efba4e5dff02657970786f2212",
+      "detailBodyBytes": 185709,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.pdf",
+        "sha256": "47716b5e9be60cf5cb979c2f94da97b473ce2759bc18d8be9fd6c827a29c219b",
+        "bytes": 1968779,
+        "format": "pdf",
+        "date": "2018-05-03",
+        "day": 91,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 10,
+        "description": "S.F. NO. 3656 CALENDAR FOR THE DAY Amendment to Schultz Amendment",
+        "amendment": "S3656A51 Anderson, S.",
+        "canonicalRosterSha256": "7c15a2efce25306e12f615672457270403774e9519d50bcd982d97a4fdb4c3f7",
+        "namedListSha256": "b60fc9e5a9263105578c27fde9992ba66d3e48ce54ce9742f4676115b44dba87"
+      },
+      "stages": {
+        "tallies": 16,
+        "questions": 15,
+        "rosters": 15,
+        "outcomes": 15,
+        "explicitContext": 12
+      },
+      "priorAssessment": {
+        "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND",
+        "match": {
+          "rollId": "0:4361",
+          "firstPrintedPage": 10223,
+          "lastPrintedPage": 10223,
+          "question": "The question was taken on the Anderson, S., amendment to the Schultz amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+          "yeas": 74,
+          "nays": 49,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF3656",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 10222,
+            "text": "Anderson, S., moved to amend the Schultz amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+            "textSha256": "208bef862e58cc2705572e83f50ebfdf624cb6305de2d0ef2be7e11b53a12e04"
+          },
+          "contextTail": [
+            {
+              "page": 10222,
+              "text": "Page 2, line 17, delete everything after \"(a)\" and insert \"Redistricting plans recommended by the commission must adhere to the principles established in section 2.92.\""
+            },
+            {
+              "page": 10222,
+              "text": "Page 2, delete lines 18 to 20"
+            },
+            {
+              "page": 10222,
+              "text": "Page 2, line 24, delete \"adopted under paragraph (a)\" and insert \"required by section 2.92\""
+            },
+            {
+              "page": 10222,
+              "text": "Page 2, line 26, delete \"adopting the first\" and insert \"recommending\""
+            },
+            {
+              "page": 10222,
+              "text": "Page 2, delete subdivision 7"
+            },
+            {
+              "page": 10222,
+              "text": "Page 3, after line 19, insert:"
+            },
+            {
+              "page": 10222,
+              "text": "\"Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 10222,
+              "text": "Amend the title accordingly\""
+            },
+            {
+              "page": 10222,
+              "text": "Page 3, delete subdivision 9 and insert:"
+            },
+            {
+              "page": 10222,
+              "text": "\"Subd. 6. Expiration. The commission expires upon adjournment sine die of the legislature in 2022, or upon legislative enactment of redistricting plans for both legislative or congressional districts effective in that year, whichever occurs first.\""
+            },
+            {
+              "page": 10222,
+              "text": "Renumber the subdivisions in sequence"
+            },
+            {
+              "page": 10222,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "fef976b171b069d5616da551814f09fffdc3c44057693fab7c6ee92c9c72b91e",
+          "canonicalRosterSha256": "7c15a2efce25306e12f615672457270403774e9519d50bcd982d97a4fdb4c3f7",
+          "journalContextSha256": "a29174e506eb95eea8debd2b2f2baaa39687b9b99c10b83880fa9758b7259594"
+        },
+        "diag": {
+          "tupleCount": 1,
+          "rosterMatchCount": 1,
+          "semanticMatchCount": 1,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:4361",
+              "bill": "SF3656",
+              "firstPrintedPage": 10223,
+              "lastPrintedPage": 10223,
+              "question": "The question was taken on the Anderson, S., amendment to the Schultz amendment and the roll was called.",
+              "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+              "billAnchor": {
+                "page": 10222,
+                "text": "Anderson, S., moved to amend the Schultz amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+                "textSha256": "208bef862e58cc2705572e83f50ebfdf624cb6305de2d0ef2be7e11b53a12e04"
+              },
+              "canonicalRosterSha256": "7c15a2efce25306e12f615672457270403774e9519d50bcd982d97a4fdb4c3f7",
+              "journalContextSha256": "a29174e506eb95eea8debd2b2f2baaa39687b9b99c10b83880fa9758b7259594",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "anderson, s",
+                "actor": "anderson, s",
+                "expectedNested": true,
+                "actualNested": true,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4361",
+          "firstPrintedPage": 10223,
+          "lastPrintedPage": 10223,
+          "question": "The question was taken on the Anderson, S., amendment to the Schultz amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+          "yeas": 74,
+          "nays": 49,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF3656",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 10222,
+            "text": "Anderson, S., moved to amend the Schultz amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+            "textSha256": "208bef862e58cc2705572e83f50ebfdf624cb6305de2d0ef2be7e11b53a12e04"
+          },
+          "contextTail": [
+            {
+              "page": 10222,
+              "text": "Page 2, line 17, delete everything after \"(a)\" and insert \"Redistricting plans recommended by the commission must adhere to the principles established in section 2.92.\""
+            },
+            {
+              "page": 10222,
+              "text": "Page 2, delete lines 18 to 20"
+            },
+            {
+              "page": 10222,
+              "text": "Page 2, line 24, delete \"adopted under paragraph (a)\" and insert \"required by section 2.92\""
+            },
+            {
+              "page": 10222,
+              "text": "Page 2, line 26, delete \"adopting the first\" and insert \"recommending\""
+            },
+            {
+              "page": 10222,
+              "text": "Page 2, delete subdivision 7"
+            },
+            {
+              "page": 10222,
+              "text": "Page 3, after line 19, insert:"
+            },
+            {
+              "page": 10222,
+              "text": "\"Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 10222,
+              "text": "Amend the title accordingly\""
+            },
+            {
+              "page": 10222,
+              "text": "Page 3, delete subdivision 9 and insert:"
+            },
+            {
+              "page": 10222,
+              "text": "\"Subd. 6. Expiration. The commission expires upon adjournment sine die of the legislature in 2022, or upon legislative enactment of redistricting plans for both legislative or congressional districts effective in that year, whichever occurs first.\""
+            },
+            {
+              "page": 10222,
+              "text": "Renumber the subdivisions in sequence"
+            },
+            {
+              "page": 10222,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "fef976b171b069d5616da551814f09fffdc3c44057693fab7c6ee92c9c72b91e",
+          "canonicalRosterSha256": "7c15a2efce25306e12f615672457270403774e9519d50bcd982d97a4fdb4c3f7",
+          "journalContextSha256": "a29174e506eb95eea8debd2b2f2baaa39687b9b99c10b83880fa9758b7259594",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "anderson, s",
+            "actor": "anderson, s",
+            "expectedNested": true,
+            "actualNested": true,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 10222,
+              "text": "Anderson, S., moved to amend the Schultz amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+              "textSha256": "208bef862e58cc2705572e83f50ebfdf624cb6305de2d0ef2be7e11b53a12e04"
+            },
+            "chainSha256": "b8a76c770630cae95dc397047ea37b1c8d2a5f908c5b0bea2f6f12f9c88c7057",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 10222,
+                "text": "Page 2, delete subdivision 7"
+              },
+              {
+                "page": 10222,
+                "text": "Page 3, after line 19, insert:"
+              },
+              {
+                "page": 10222,
+                "text": "\"Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 10222,
+                "text": "Amend the title accordingly\""
+              },
+              {
+                "page": 10222,
+                "text": "Page 3, delete subdivision 9 and insert:"
+              },
+              {
+                "page": 10222,
+                "text": "\"Subd. 6. Expiration. The commission expires upon adjournment sine die of the legislature in 2022, or upon legislative enactment of redistricting plans for both legislative or congressional districts effective in that year, whichever occurs first.\""
+              },
+              {
+                "page": 10222,
+                "text": "Renumber the subdivisions in sequence"
+              },
+              {
+                "page": 10222,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:246:SF3656:2018-05-03:10232:13",
+      "lrlId": "15496",
+      "eventKey": "246:SF3656:2018-05-03:10232:13",
+      "bill": "SF3656",
+      "choice": "yea",
+      "yeas": 124,
+      "nays": 0,
+      "detailDate": "2018-05-03",
+      "detailPage": "10232",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3656",
+      "detailBodySha256": "a447c13094ea1afe9ba7c1d7b359477ef033e0efba4e5dff02657970786f2212",
+      "detailBodyBytes": 185709,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.pdf",
+        "sha256": "47716b5e9be60cf5cb979c2f94da97b473ce2759bc18d8be9fd6c827a29c219b",
+        "bytes": 1968779,
+        "format": "pdf",
+        "date": "2018-05-03",
+        "day": 91,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 13,
+        "description": "S.F. NO. 3656 CALENDAR FOR THE DAY Amendment",
+        "amendment": "S3656A24 Zerwas",
+        "canonicalRosterSha256": "288dd8d59b38fb9f8d824c4ce69e44ff9742aa059b28d5bfcb54eef7fa5b61b8",
+        "namedListSha256": "7ce8a3705a7591a357f60b2014753cf87782e3c19a88f98358f87204369af85e"
+      },
+      "stages": {
+        "tallies": 16,
+        "questions": 15,
+        "rosters": 15,
+        "outcomes": 15,
+        "explicitContext": 12
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "NO_FULL_ROSTER_MATCH",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 0,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "exactRosterMatches": [],
+      "knownCompetitors": [],
+      "status": "HOLD_NO_FULL_ROSTER",
+      "visualReview": false
+    },
+    {
+      "key": "15496:246:SF3656:2018-05-03:10237:15",
+      "lrlId": "15496",
+      "eventKey": "246:SF3656:2018-05-03:10237:15",
+      "bill": "SF3656",
+      "choice": "nay",
+      "yeas": 45,
+      "nays": 80,
+      "detailDate": "2018-05-03",
+      "detailPage": "10237",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3656",
+      "detailBodySha256": "a447c13094ea1afe9ba7c1d7b359477ef033e0efba4e5dff02657970786f2212",
+      "detailBodyBytes": 185709,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.pdf",
+        "sha256": "47716b5e9be60cf5cb979c2f94da97b473ce2759bc18d8be9fd6c827a29c219b",
+        "bytes": 1968779,
+        "format": "pdf",
+        "date": "2018-05-03",
+        "day": 91,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 15,
+        "description": "S.F. NO. 3656 CALENDAR FOR THE DAY Amendment",
+        "amendment": "S3656A37 Wagenius",
+        "canonicalRosterSha256": "464cc0705d00a55a81ccdee7453c6b853252f999a0a60c937db8cc6cb4e83c70",
+        "namedListSha256": "cb3f99809d08e5106b63c3254f6a8ebf456f02fdcd449e24049cb8051a6e0fe2"
+      },
+      "stages": {
+        "tallies": 16,
+        "questions": 15,
+        "rosters": 15,
+        "outcomes": 15,
+        "explicitContext": 12
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:5308",
+              "bill": null,
+              "firstPrintedPage": 10237,
+              "lastPrintedPage": 10238,
+              "question": "The question recurred on the Wagenius amendment, as amended, and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment, as amended, was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "464cc0705d00a55a81ccdee7453c6b853252f999a0a60c937db8cc6cb4e83c70",
+              "journalContextSha256": "459926d1dcb9cacde1191ac7b52a54a2258ca4662b138ef720789c7331a55d09",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "wagenius",
+                "actor": "wagenius",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:5308",
+          "firstPrintedPage": 10237,
+          "lastPrintedPage": 10238,
+          "question": "The question recurred on the Wagenius amendment, as amended, and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment, as amended, was not adopted.",
+          "yeas": 45,
+          "nays": 80,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "fa6d1eced54f78ac30220003731424181590821e0b9cf13232df06c77d48c748",
+          "canonicalRosterSha256": "464cc0705d00a55a81ccdee7453c6b853252f999a0a60c937db8cc6cb4e83c70",
+          "journalContextSha256": "459926d1dcb9cacde1191ac7b52a54a2258ca4662b138ef720789c7331a55d09",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "wagenius",
+            "actor": "wagenius",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 10236,
+              "text": "Wagenius moved to amend the Wagenius amendment to S. F. No. 3656, the second engrossment, as amended, as follows:",
+              "textSha256": "7bcb75997bba757a86b675c291d5f913e5a1bac40dae33650d2a35ab466b6035"
+            },
+            "chainSha256": "f978e7586070a218d6884a308ef2909eea303377462164988fae878596a835e4",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 10237,
+                "text": "The question was taken on the Wagenius amendment to the Wagenius amendment and the roll was called. There were 73 yeas and 52 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 10237,
+                "text": "O'Driscoll"
+              },
+              {
+                "page": 10237,
+                "text": "Schomacker"
+              },
+              {
+                "page": 10237,
+                "text": "Daniels"
+              },
+              {
+                "page": 10237,
+                "text": "Heintzeman"
+              },
+              {
+                "page": 10237,
+                "text": "Loonan"
+              },
+              {
+                "page": 10237,
+                "text": "O'Neill"
+              },
+              {
+                "page": 10237,
+                "text": "Scott"
+              },
+              {
+                "page": 10237,
+                "text": "The motion prevailed and the amendment to the amendment was adopted."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:249:HF1507:2020-05-07:8257:2",
+      "lrlId": "15496",
+      "eventKey": "249:HF1507:2020-05-07:8257:2",
+      "bill": "HF1507",
+      "choice": "nay",
+      "yeas": 57,
+      "nays": 77,
+      "detailDate": "2020-05-07",
+      "detailPage": "8257",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1507",
+      "detailBodySha256": "5863b5886daededb378130b52933c533c715260a0ab32f354c445bcd83d78cc6",
+      "detailBodyBytes": 105091,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0507089.pdf",
+        "sha256": "865d186fa0b5e8f2a7fe0bea9a23d8c9721da11ca42f9f140a6e1f0c1fb42d70",
+        "bytes": 1816057,
+        "format": "pdf",
+        "date": "2020-05-07",
+        "day": 89,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0507089.htm"
+      },
+      "detailPinOrigins": [
+        "checkpoint_source_recovery"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. No. 1507 Amendment",
+        "amendment": "Kresha",
+        "canonicalRosterSha256": "1428113e7f8a9a9b929f934b4b8c9e3b90b59afde367035cf71a66714cb505a2",
+        "namedListSha256": "6c5b09077fde8c9a0a7175364b0ecab5f2fe2e51f2d0518c344b012633d286a1"
+      },
+      "stages": {
+        "tallies": 4,
+        "questions": 4,
+        "rosters": 4,
+        "outcomes": 4,
+        "explicitContext": 3
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:4074",
+              "bill": null,
+              "firstPrintedPage": 8257,
+              "lastPrintedPage": 8258,
+              "question": "The question recurred on the Kresha amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "1428113e7f8a9a9b929f934b4b8c9e3b90b59afde367035cf71a66714cb505a2",
+              "journalContextSha256": "d66e2e6aae4707454ebd5d71aa96bc667f35e8dc555cd172d68113e61d3f424c",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "kresha",
+                "actor": "kresha",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4074",
+          "firstPrintedPage": 8257,
+          "lastPrintedPage": 8258,
+          "question": "The question recurred on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 57,
+          "nays": 77,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": "nay"
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "5be0c59936377a4be4d55f2580ecf83a71de7560db3785cbed7dd349579f834c",
+          "canonicalRosterSha256": "1428113e7f8a9a9b929f934b4b8c9e3b90b59afde367035cf71a66714cb505a2",
+          "journalContextSha256": "d66e2e6aae4707454ebd5d71aa96bc667f35e8dc555cd172d68113e61d3f424c",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kresha",
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 8256,
+              "text": "Kresha moved to amend the Kresha amendment to H. F. No. 1507, the second engrossment, as follows:",
+              "textSha256": "c551b3156ae1327e87ded0fd8992f614a29545b2df5fa9d8a729b44ffce791b2"
+            },
+            "chainSha256": "3c661dc1f21c9519cb8fd3be439bc35d3eae7669775cbfa6cb6a6c348d9a889d",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 8257,
+                "text": "The question was taken on the Kresha amendment to the Kresha amendment and the roll was called. There were 57 yeas and 76 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 8257,
+                "text": "Murphy"
+              },
+              {
+                "page": 8257,
+                "text": "Schultz"
+              },
+              {
+                "page": 8257,
+                "text": "Considine"
+              },
+              {
+                "page": 8257,
+                "text": "Her"
+              },
+              {
+                "page": 8257,
+                "text": "Lillie"
+              },
+              {
+                "page": 8257,
+                "text": "Nelson, M."
+              },
+              {
+                "page": 8257,
+                "text": "Stephenson"
+              },
+              {
+                "page": 8257,
+                "text": "The motion did not prevail and the amendment to the amendment was not adopted."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15524:249:HF1507:2020-05-07:8257:2",
+      "lrlId": "15524",
+      "eventKey": "249:HF1507:2020-05-07:8257:2",
+      "bill": "HF1507",
+      "choice": "nay",
+      "yeas": 57,
+      "nays": 77,
+      "detailDate": "2020-05-07",
+      "detailPage": "8257",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1507",
+      "detailBodySha256": "5863b5886daededb378130b52933c533c715260a0ab32f354c445bcd83d78cc6",
+      "detailBodyBytes": 105091,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0507089.pdf",
+        "sha256": "865d186fa0b5e8f2a7fe0bea9a23d8c9721da11ca42f9f140a6e1f0c1fb42d70",
+        "bytes": 1816057,
+        "format": "pdf",
+        "date": "2020-05-07",
+        "day": 89,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0507089.htm"
+      },
+      "detailPinOrigins": [
+        "checkpoint_source_recovery"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. No. 1507 Amendment",
+        "amendment": "Kresha",
+        "canonicalRosterSha256": "1428113e7f8a9a9b929f934b4b8c9e3b90b59afde367035cf71a66714cb505a2",
+        "namedListSha256": "6c5b09077fde8c9a0a7175364b0ecab5f2fe2e51f2d0518c344b012633d286a1"
+      },
+      "stages": {
+        "tallies": 4,
+        "questions": 4,
+        "rosters": 4,
+        "outcomes": 4,
+        "explicitContext": 3
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:4074",
+              "bill": null,
+              "firstPrintedPage": 8257,
+              "lastPrintedPage": 8258,
+              "question": "The question recurred on the Kresha amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "1428113e7f8a9a9b929f934b4b8c9e3b90b59afde367035cf71a66714cb505a2",
+              "journalContextSha256": "d66e2e6aae4707454ebd5d71aa96bc667f35e8dc555cd172d68113e61d3f424c",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "kresha",
+                "actor": "kresha",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4074",
+          "firstPrintedPage": 8257,
+          "lastPrintedPage": 8258,
+          "question": "The question recurred on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 57,
+          "nays": 77,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": "nay"
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "5be0c59936377a4be4d55f2580ecf83a71de7560db3785cbed7dd349579f834c",
+          "canonicalRosterSha256": "1428113e7f8a9a9b929f934b4b8c9e3b90b59afde367035cf71a66714cb505a2",
+          "journalContextSha256": "d66e2e6aae4707454ebd5d71aa96bc667f35e8dc555cd172d68113e61d3f424c",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kresha",
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 8256,
+              "text": "Kresha moved to amend the Kresha amendment to H. F. No. 1507, the second engrossment, as follows:",
+              "textSha256": "c551b3156ae1327e87ded0fd8992f614a29545b2df5fa9d8a729b44ffce791b2"
+            },
+            "chainSha256": "3c661dc1f21c9519cb8fd3be439bc35d3eae7669775cbfa6cb6a6c348d9a889d",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 8257,
+                "text": "The question was taken on the Kresha amendment to the Kresha amendment and the roll was called. There were 57 yeas and 76 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 8257,
+                "text": "Murphy"
+              },
+              {
+                "page": 8257,
+                "text": "Schultz"
+              },
+              {
+                "page": 8257,
+                "text": "Considine"
+              },
+              {
+                "page": 8257,
+                "text": "Her"
+              },
+              {
+                "page": 8257,
+                "text": "Lillie"
+              },
+              {
+                "page": 8257,
+                "text": "Nelson, M."
+              },
+              {
+                "page": 8257,
+                "text": "Stephenson"
+              },
+              {
+                "page": 8257,
+                "text": "The motion did not prevail and the amendment to the amendment was not adopted."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:249:HF1555:2019-04-26:4825:5",
+      "lrlId": "15496",
+      "eventKey": "249:HF1555:2019-04-26:4825:5",
+      "bill": "HF1555",
+      "choice": "yea",
+      "yeas": 126,
+      "nays": 0,
+      "detailDate": "2019-04-26",
+      "detailPage": "4825",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1555",
+      "detailBodySha256": "3855b14234265f39e91dfafc697bbf01a30f128eaf468e7b2e77cd3a91a0ae27",
+      "detailBodyBytes": 280135,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0426042.pdf",
+        "sha256": "2765dfd8f121dfa56d799f67d8e9e5bcb4f39538a631a5f7c1a11b81f3ea862d",
+        "bytes": 1527817,
+        "format": "pdf",
+        "date": "2019-04-26",
+        "day": 42,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0426042.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 5,
+        "description": "H.F. NO. 1555 Second Portion CALENDAR FOR THE DAY Amendment",
+        "amendment": "H1555A58 Daudt",
+        "canonicalRosterSha256": "57d705396ab080f4916027e07617a5bb73afb1949f69dc2eafda83e01db20332",
+        "namedListSha256": "8535cde0a49be01e400d0abe3af8e304316f95d5d9e88f9146d839dec70c0ce2"
+      },
+      "stages": {
+        "tallies": 17,
+        "questions": 17,
+        "rosters": 17,
+        "outcomes": 17,
+        "explicitContext": 15
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:4903",
+              "bill": null,
+              "firstPrintedPage": 4825,
+              "lastPrintedPage": 4825,
+              "question": "The question was taken on the second portion of the Daudt amendment and the roll was called.",
+              "outcome": "The motion prevailed and the second portion of the Daudt amendment was adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "57d705396ab080f4916027e07617a5bb73afb1949f69dc2eafda83e01db20332",
+              "journalContextSha256": "a21951bd48f9ca7f517fae29ff94c2a63eb5cb822add24cc73cfe5ae7302ae60",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "daudt",
+                "actor": null,
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4903",
+          "firstPrintedPage": 4825,
+          "lastPrintedPage": 4825,
+          "question": "The question was taken on the second portion of the Daudt amendment and the roll was called.",
+          "outcome": "The motion prevailed and the second portion of the Daudt amendment was adopted.",
+          "yeas": 126,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "yea"
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 4824,
+              "text": "Daudt offered an amendment to H. F. No. 1555, the first engrossment, as amended."
+            },
+            {
+              "page": 4824,
+              "text": "Winkler requested a division of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended."
+            },
+            {
+              "page": 4824,
+              "text": "Winkler further requested that the second portion of the divided Daudt amendment be voted on first."
+            },
+            {
+              "page": 4824,
+              "text": "The second portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:"
+            },
+            {
+              "page": 4824,
+              "text": "Page 57, delete sections 14 and 15"
+            },
+            {
+              "page": 4824,
+              "text": "Page 60, delete section 17"
+            },
+            {
+              "page": 4824,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 4824,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 4824,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "4da2c084502952de784727874339f614b39b82c8fc9128a191a8e0f4a2ffdada",
+          "canonicalRosterSha256": "57d705396ab080f4916027e07617a5bb73afb1949f69dc2eafda83e01db20332",
+          "journalContextSha256": "a21951bd48f9ca7f517fae29ff94c2a63eb5cb822add24cc73cfe5ae7302ae60",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "daudt",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 4824,
+              "text": "The second portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:",
+              "textSha256": "78eaa7b47afd531d473f905f66d447487dca90e24f94a0e9f9de8c3a768b2293"
+            },
+            "chainSha256": "0093b307463d82f72965057a14095aaa0975da64ff44e99c4829acea6970a1c4",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 4824,
+                "text": "Winkler requested a division of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended."
+              },
+              {
+                "page": 4824,
+                "text": "Winkler further requested that the second portion of the divided Daudt amendment be voted on first."
+              },
+              {
+                "page": 4824,
+                "text": "The second portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:"
+              },
+              {
+                "page": 4824,
+                "text": "Page 57, delete sections 14 and 15"
+              },
+              {
+                "page": 4824,
+                "text": "Page 60, delete section 17"
+              },
+              {
+                "page": 4824,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 4824,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 4824,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:249:HF1555:2019-04-26:4818:1",
+          "page": "4818"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:249:HF1555:2019-04-26:4825:6",
+      "lrlId": "15496",
+      "eventKey": "249:HF1555:2019-04-26:4825:6",
+      "bill": "HF1555",
+      "choice": "yea",
+      "yeas": 55,
+      "nays": 70,
+      "detailDate": "2019-04-26",
+      "detailPage": "4825",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1555",
+      "detailBodySha256": "3855b14234265f39e91dfafc697bbf01a30f128eaf468e7b2e77cd3a91a0ae27",
+      "detailBodyBytes": 280135,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0426042.pdf",
+        "sha256": "2765dfd8f121dfa56d799f67d8e9e5bcb4f39538a631a5f7c1a11b81f3ea862d",
+        "bytes": 1527817,
+        "format": "pdf",
+        "date": "2019-04-26",
+        "day": 42,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0426042.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 6,
+        "description": "H.F. NO. 1555 First Portion CALENDAR FOR THE DAY Amendment",
+        "amendment": "H1555A58 Daudt",
+        "canonicalRosterSha256": "5a315b2615ff1a7bdb6bd13ec22da0da136c8937a54b3ae5638a964d4d0c84ab",
+        "namedListSha256": "39b04bd42df0952d67be4527d6dc39d8f0327add04b36c5c59270472079717dc"
+      },
+      "stages": {
+        "tallies": 17,
+        "questions": 17,
+        "rosters": 17,
+        "outcomes": 17,
+        "explicitContext": 15
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:5040",
+              "bill": null,
+              "firstPrintedPage": 4825,
+              "lastPrintedPage": 4826,
+              "question": "The question was taken on the first portion of the Daudt amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the first portion of the Daudt amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "5a315b2615ff1a7bdb6bd13ec22da0da136c8937a54b3ae5638a964d4d0c84ab",
+              "journalContextSha256": "44caadbc9cd487e75539412ed3cfe76318be4fd90b9f24d2ab2eb2e583d7414d",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "daudt",
+                "actor": null,
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:5040",
+          "firstPrintedPage": 4825,
+          "lastPrintedPage": 4826,
+          "question": "The question was taken on the first portion of the Daudt amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the first portion of the Daudt amendment was not adopted.",
+          "yeas": 55,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 4825,
+              "text": "Erickson was excused for the remainder of today's session."
+            },
+            {
+              "page": 4825,
+              "text": "The first portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:"
+            },
+            {
+              "page": 4825,
+              "text": "Page 47, delete section 1"
+            },
+            {
+              "page": 4825,
+              "text": "Page 55, delete sections 10 and 11"
+            },
+            {
+              "page": 4825,
+              "text": "Page 56, delete sections 12 and 13"
+            },
+            {
+              "page": 4825,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 4825,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 4825,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "42edd7eb635fce13500636b096f5f2727b703539ada332ffb25e7caa117cdbe3",
+          "canonicalRosterSha256": "5a315b2615ff1a7bdb6bd13ec22da0da136c8937a54b3ae5638a964d4d0c84ab",
+          "journalContextSha256": "44caadbc9cd487e75539412ed3cfe76318be4fd90b9f24d2ab2eb2e583d7414d",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "daudt",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 4825,
+              "text": "The first portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:",
+              "textSha256": "4a56bdf79c03b2c7779ea49621da6c6982dea661b9decf8603903d0aa3f1eccb"
+            },
+            "chainSha256": "51ccd927576488d72a5380e5917505781dd0e1028c1f3d978c531e1cf2548f47",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 4825,
+                "text": "Erickson was excused for the remainder of today's session."
+              },
+              {
+                "page": 4825,
+                "text": "The first portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:"
+              },
+              {
+                "page": 4825,
+                "text": "Page 47, delete section 1"
+              },
+              {
+                "page": 4825,
+                "text": "Page 55, delete sections 10 and 11"
+              },
+              {
+                "page": 4825,
+                "text": "Page 56, delete sections 12 and 13"
+              },
+              {
+                "page": 4825,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 4825,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 4825,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15524:249:HF1555:2019-04-26:4825:5",
+      "lrlId": "15524",
+      "eventKey": "249:HF1555:2019-04-26:4825:5",
+      "bill": "HF1555",
+      "choice": "yea",
+      "yeas": 126,
+      "nays": 0,
+      "detailDate": "2019-04-26",
+      "detailPage": "4825",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1555",
+      "detailBodySha256": "3855b14234265f39e91dfafc697bbf01a30f128eaf468e7b2e77cd3a91a0ae27",
+      "detailBodyBytes": 280135,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0426042.pdf",
+        "sha256": "2765dfd8f121dfa56d799f67d8e9e5bcb4f39538a631a5f7c1a11b81f3ea862d",
+        "bytes": 1527817,
+        "format": "pdf",
+        "date": "2019-04-26",
+        "day": 42,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0426042.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 5,
+        "description": "H.F. NO. 1555 Second Portion CALENDAR FOR THE DAY Amendment",
+        "amendment": "H1555A58 Daudt",
+        "canonicalRosterSha256": "57d705396ab080f4916027e07617a5bb73afb1949f69dc2eafda83e01db20332",
+        "namedListSha256": "8535cde0a49be01e400d0abe3af8e304316f95d5d9e88f9146d839dec70c0ce2"
+      },
+      "stages": {
+        "tallies": 17,
+        "questions": 17,
+        "rosters": 17,
+        "outcomes": 17,
+        "explicitContext": 15
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:4903",
+              "bill": null,
+              "firstPrintedPage": 4825,
+              "lastPrintedPage": 4825,
+              "question": "The question was taken on the second portion of the Daudt amendment and the roll was called.",
+              "outcome": "The motion prevailed and the second portion of the Daudt amendment was adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "57d705396ab080f4916027e07617a5bb73afb1949f69dc2eafda83e01db20332",
+              "journalContextSha256": "a21951bd48f9ca7f517fae29ff94c2a63eb5cb822add24cc73cfe5ae7302ae60",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "daudt",
+                "actor": null,
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4903",
+          "firstPrintedPage": 4825,
+          "lastPrintedPage": 4825,
+          "question": "The question was taken on the second portion of the Daudt amendment and the roll was called.",
+          "outcome": "The motion prevailed and the second portion of the Daudt amendment was adopted.",
+          "yeas": 126,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "yea"
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 4824,
+              "text": "Daudt offered an amendment to H. F. No. 1555, the first engrossment, as amended."
+            },
+            {
+              "page": 4824,
+              "text": "Winkler requested a division of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended."
+            },
+            {
+              "page": 4824,
+              "text": "Winkler further requested that the second portion of the divided Daudt amendment be voted on first."
+            },
+            {
+              "page": 4824,
+              "text": "The second portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:"
+            },
+            {
+              "page": 4824,
+              "text": "Page 57, delete sections 14 and 15"
+            },
+            {
+              "page": 4824,
+              "text": "Page 60, delete section 17"
+            },
+            {
+              "page": 4824,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 4824,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 4824,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "4da2c084502952de784727874339f614b39b82c8fc9128a191a8e0f4a2ffdada",
+          "canonicalRosterSha256": "57d705396ab080f4916027e07617a5bb73afb1949f69dc2eafda83e01db20332",
+          "journalContextSha256": "a21951bd48f9ca7f517fae29ff94c2a63eb5cb822add24cc73cfe5ae7302ae60",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "daudt",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 4824,
+              "text": "The second portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:",
+              "textSha256": "78eaa7b47afd531d473f905f66d447487dca90e24f94a0e9f9de8c3a768b2293"
+            },
+            "chainSha256": "0093b307463d82f72965057a14095aaa0975da64ff44e99c4829acea6970a1c4",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 4824,
+                "text": "Winkler requested a division of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended."
+              },
+              {
+                "page": 4824,
+                "text": "Winkler further requested that the second portion of the divided Daudt amendment be voted on first."
+              },
+              {
+                "page": 4824,
+                "text": "The second portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:"
+              },
+              {
+                "page": 4824,
+                "text": "Page 57, delete sections 14 and 15"
+              },
+              {
+                "page": 4824,
+                "text": "Page 60, delete section 17"
+              },
+              {
+                "page": 4824,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 4824,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 4824,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15524:249:HF1555:2019-04-26:4818:1",
+          "page": "4818"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15524:249:HF1555:2019-04-26:4825:6",
+      "lrlId": "15524",
+      "eventKey": "249:HF1555:2019-04-26:4825:6",
+      "bill": "HF1555",
+      "choice": "nay",
+      "yeas": 55,
+      "nays": 70,
+      "detailDate": "2019-04-26",
+      "detailPage": "4825",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1555",
+      "detailBodySha256": "3855b14234265f39e91dfafc697bbf01a30f128eaf468e7b2e77cd3a91a0ae27",
+      "detailBodyBytes": 280135,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0426042.pdf",
+        "sha256": "2765dfd8f121dfa56d799f67d8e9e5bcb4f39538a631a5f7c1a11b81f3ea862d",
+        "bytes": 1527817,
+        "format": "pdf",
+        "date": "2019-04-26",
+        "day": 42,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0426042.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 6,
+        "description": "H.F. NO. 1555 First Portion CALENDAR FOR THE DAY Amendment",
+        "amendment": "H1555A58 Daudt",
+        "canonicalRosterSha256": "5a315b2615ff1a7bdb6bd13ec22da0da136c8937a54b3ae5638a964d4d0c84ab",
+        "namedListSha256": "39b04bd42df0952d67be4527d6dc39d8f0327add04b36c5c59270472079717dc"
+      },
+      "stages": {
+        "tallies": 17,
+        "questions": 17,
+        "rosters": 17,
+        "outcomes": 17,
+        "explicitContext": 15
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:5040",
+              "bill": null,
+              "firstPrintedPage": 4825,
+              "lastPrintedPage": 4826,
+              "question": "The question was taken on the first portion of the Daudt amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the first portion of the Daudt amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "5a315b2615ff1a7bdb6bd13ec22da0da136c8937a54b3ae5638a964d4d0c84ab",
+              "journalContextSha256": "44caadbc9cd487e75539412ed3cfe76318be4fd90b9f24d2ab2eb2e583d7414d",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "daudt",
+                "actor": null,
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:5040",
+          "firstPrintedPage": 4825,
+          "lastPrintedPage": 4826,
+          "question": "The question was taken on the first portion of the Daudt amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the first portion of the Daudt amendment was not adopted.",
+          "yeas": 55,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": "nay"
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 4825,
+              "text": "Erickson was excused for the remainder of today's session."
+            },
+            {
+              "page": 4825,
+              "text": "The first portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:"
+            },
+            {
+              "page": 4825,
+              "text": "Page 47, delete section 1"
+            },
+            {
+              "page": 4825,
+              "text": "Page 55, delete sections 10 and 11"
+            },
+            {
+              "page": 4825,
+              "text": "Page 56, delete sections 12 and 13"
+            },
+            {
+              "page": 4825,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 4825,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 4825,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "42edd7eb635fce13500636b096f5f2727b703539ada332ffb25e7caa117cdbe3",
+          "canonicalRosterSha256": "5a315b2615ff1a7bdb6bd13ec22da0da136c8937a54b3ae5638a964d4d0c84ab",
+          "journalContextSha256": "44caadbc9cd487e75539412ed3cfe76318be4fd90b9f24d2ab2eb2e583d7414d",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "daudt",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 4825,
+              "text": "The first portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:",
+              "textSha256": "4a56bdf79c03b2c7779ea49621da6c6982dea661b9decf8603903d0aa3f1eccb"
+            },
+            "chainSha256": "51ccd927576488d72a5380e5917505781dd0e1028c1f3d978c531e1cf2548f47",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 4825,
+                "text": "Erickson was excused for the remainder of today's session."
+              },
+              {
+                "page": 4825,
+                "text": "The first portion of the Daudt amendment to H. F. No. 1555, the first engrossment, as amended, reads as follows:"
+              },
+              {
+                "page": 4825,
+                "text": "Page 47, delete section 1"
+              },
+              {
+                "page": 4825,
+                "text": "Page 55, delete sections 10 and 11"
+              },
+              {
+                "page": 4825,
+                "text": "Page 56, delete sections 12 and 13"
+              },
+              {
+                "page": 4825,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 4825,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 4825,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:249:HF163:2020-05-17:8776:5",
+      "lrlId": "15496",
+      "eventKey": "249:HF163:2020-05-17:8776:5",
+      "bill": "HF163",
+      "choice": "nay",
+      "yeas": 74,
+      "nays": 59,
+      "detailDate": "2020-05-17",
+      "detailPage": "8776",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF0163",
+      "detailBodySha256": "08c12d3c895eace6b4765308d05718700fa61472d6d6c15ff85a903341e10be9",
+      "detailBodyBytes": 122797,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+        "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+        "bytes": 1518305,
+        "format": "pdf",
+        "date": "2020-05-17",
+        "day": 97,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 5,
+        "description": "CALENDAR FOR THE DAY H. F. No. 163 Winkler Motion to Lay on the Table",
+        "amendment": "",
+        "canonicalRosterSha256": "3945ec921a2e647e8d1c2c0b61342819ad85475e872125a6634ad183ce0fc5d1",
+        "namedListSha256": "45719243ced74ae62f2b8994952d9b14f18667f9286e32dbf05b1fb96b59fcbe"
+      },
+      "stages": {
+        "tallies": 20,
+        "questions": 20,
+        "rosters": 19,
+        "outcomes": 18,
+        "explicitContext": 17
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "NO_FULL_ROSTER_MATCH",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 0,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "exactRosterMatches": [],
+      "knownCompetitors": [],
+      "status": "HOLD_NO_FULL_ROSTER",
+      "visualReview": false
+    },
+    {
+      "key": "15496:249:HF163:2020-05-17:8947:6",
+      "lrlId": "15496",
+      "eventKey": "249:HF163:2020-05-17:8947:6",
+      "bill": "HF163",
+      "choice": "nay",
+      "yeas": 55,
+      "nays": 72,
+      "detailDate": "2020-05-17",
+      "detailPage": "8947",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF0163",
+      "detailBodySha256": "08c12d3c895eace6b4765308d05718700fa61472d6d6c15ff85a903341e10be9",
+      "detailBodyBytes": 122797,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+        "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+        "bytes": 1518305,
+        "format": "pdf",
+        "date": "2020-05-17",
+        "day": 97,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 6,
+        "description": "CALENDAR FOR THE DAY H. F. No. 163 Amendment to Youakim amendment",
+        "amendment": "Jurgens",
+        "canonicalRosterSha256": "0afa85e1cc356f279aa1b3d7df7e705c7e9ebaf5688f6c513a705ee855e5b710",
+        "namedListSha256": "d81dd74c46e6c7038a716bf85d099eb8d807de2a94e8cd045ae218634eddee98"
+      },
+      "stages": {
+        "tallies": 20,
+        "questions": 20,
+        "rosters": 19,
+        "outcomes": 18,
+        "explicitContext": 17
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:5553",
+              "bill": null,
+              "firstPrintedPage": 8947,
+              "lastPrintedPage": 8947,
+              "question": "The question was taken on the Jurgens amendment to the Youakim amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "0afa85e1cc356f279aa1b3d7df7e705c7e9ebaf5688f6c513a705ee855e5b710",
+              "journalContextSha256": "56419bf041035f98eb5d5e9b953a78a646374a39ba605dd984a139bad206c9a1",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "youakim",
+                "actor": "jurgens",
+                "expectedNested": true,
+                "actualNested": true,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:5553",
+          "firstPrintedPage": 8947,
+          "lastPrintedPage": 8947,
+          "question": "The question was taken on the Jurgens amendment to the Youakim amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+          "yeas": 55,
+          "nays": 72,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": "nay"
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 8946,
+              "text": "(g) Notwithstanding paragraph (f), a district may incur a deficit in the food service fund for up to three years without making the permanent transfer if the district submits to the commissioner by January 1 of the second fiscal year a plan for eliminating that deficit at the end of the third fiscal year."
+            },
+            {
+              "page": 8946,
+              "text": "(h) If a surplus in the food service fund exists at the end of a fiscal year for three successive years, a district may recode for that fiscal year the costs of lunchroom supervision, lunchroom custodial services, lunchroom utilities, and other administrative costs of the food service program charged to the general fund according to paragraph (c) and charge those costs to the food service fund in a total amount not to exceed the amount of surplus in the food service fund."
+            },
+            {
+              "page": 8946,
+              "text": "Subd. 4. No fees. A participant that receives school lunch aid under this section must make lunch available without charge and must not deny a school lunch to all participating students who qualify for free or reduced-price meals, whether or not that student has an outstanding balance in the student's meal account attributable to a la carte purchases or for any other reason."
+            },
+            {
+              "page": 8946,
+              "text": "Subd. 5. Respectful treatment. (a) The participant must also provide meals to students in a respectful manner according to the policy adopted under subdivision 1. The participant must ensure that any reminders for payment of outstanding student meal balances debt do not intentionally demean or, stigmatize, or humiliate any child"
+            },
+            {
+              "page": 8947,
+              "text": "participating in the school lunch program. The participant must not impose any other restriction prohibited under section 123B.37 due to unpaid student meal debt. The participant must not limit a student's participation in any school activities, graduation ceremonies, field trips, athletics, activity clubs, or other extracurricular activities or access to materials, technology, or other items provided to students due to an unpaid student meal debt."
+            },
+            {
+              "page": 8947,
+              "text": "(b) If the commissioner or the commissioner's designee determines a participant has violated the requirement to provide meals to participating students in a respectful manner, the commissioner or the commissioner's designee must send a letter of noncompliance to the participant. The participant is required to respond and, if applicable, remedy the practice within 60 days."
+            },
+            {
+              "page": 8947,
+              "text": "Subd. 6. Definitions. (a) For the purposes of this section, the terms defined in this subdivision have the meanings given."
+            },
+            {
+              "page": 8947,
+              "text": "(b) \"A la carte\" means a food item ordered separately from the school meal."
+            },
+            {
+              "page": 8947,
+              "text": "(c) \"School meal\" means a meal provided to students during the school day."
+            },
+            {
+              "page": 8947,
+              "text": "EFFECTIVE DATE. This section is effective July 1, 2020.\""
+            },
+            {
+              "page": 8947,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 8947,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "fda5ff976db363185c775cc22697719cb28d234e923953cdf1ae789673128bdb",
+          "canonicalRosterSha256": "0afa85e1cc356f279aa1b3d7df7e705c7e9ebaf5688f6c513a705ee855e5b710",
+          "journalContextSha256": "56419bf041035f98eb5d5e9b953a78a646374a39ba605dd984a139bad206c9a1",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "youakim",
+            "actor": "jurgens",
+            "expectedNested": true,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 8944,
+              "text": "The Jurgens amendment to the Youakim amendment to H. F. No. 163, the first engrossment, was again reported to the House and reads as follows:",
+              "textSha256": "348cbea972bda73d5afb178c3905e371d851064055be80328df0a723f5ceac48"
+            },
+            "chainSha256": "53e0a01530ab59f58b0175421fa6d9465521321889a376e3ce12e77915d3480a",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 8947,
+                "text": "participating in the school lunch program. The participant must not impose any other restriction prohibited under section 123B.37 due to unpaid student meal debt. The participant must not limit a student's participation in any school activities, graduation ceremonies, field trips, athletics, activity clubs, or other extracurricular activities or access to materials, technology, or other items provided to students due to an unpaid student meal debt."
+              },
+              {
+                "page": 8947,
+                "text": "(b) If the commissioner or the commissioner's designee determines a participant has violated the requirement to provide meals to participating students in a respectful manner, the commissioner or the commissioner's designee must send a letter of noncompliance to the participant. The participant is required to respond and, if applicable, remedy the practice within 60 days."
+              },
+              {
+                "page": 8947,
+                "text": "Subd. 6. Definitions. (a) For the purposes of this section, the terms defined in this subdivision have the meanings given."
+              },
+              {
+                "page": 8947,
+                "text": "(b) \"A la carte\" means a food item ordered separately from the school meal."
+              },
+              {
+                "page": 8947,
+                "text": "(c) \"School meal\" means a meal provided to students during the school day."
+              },
+              {
+                "page": 8947,
+                "text": "EFFECTIVE DATE. This section is effective July 1, 2020.\""
+              },
+              {
+                "page": 8947,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 8947,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:249:HF3204:2020-05-17:8780:1",
+      "lrlId": "15496",
+      "eventKey": "249:HF3204:2020-05-17:8780:1",
+      "bill": "HF3204",
+      "choice": "nay",
+      "yeas": 128,
+      "nays": 2,
+      "detailDate": "2020-05-17",
+      "detailPage": "8780",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF3204",
+      "detailBodySha256": "e6f2e94a3e8ef0479f6109019b903bfc9c0c9f6454962cca7d773ca797b4baae",
+      "detailBodyBytes": 87420,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+        "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+        "bytes": 1518305,
+        "format": "pdf",
+        "date": "2020-05-17",
+        "day": 97,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "CALENDAR FOR THE DAY S. F. No. 3204 Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "9f32cfa81b93cf68db0c60affe4674ce2236791685bf71b58f87f83012922527",
+        "namedListSha256": "356378142fca1b2fd024c0da5406583e76f55f90c7bfcfbd4bef8d60f9d07d36"
+      },
+      "stages": {
+        "tallies": 20,
+        "questions": 20,
+        "rosters": 19,
+        "outcomes": 18,
+        "explicitContext": 17
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:2119",
+              "bill": "SF3204",
+              "firstPrintedPage": 8780,
+              "lastPrintedPage": 8780,
+              "question": "The question was taken on the passage of the bill and the roll was called.",
+              "outcome": "The bill was passed and its title agreed to.",
+              "billAnchor": {
+                "page": 8779,
+                "text": "S. F. No. 3204, A bill for an act relating to health care coverage; modifying requirements governing utilization review and prior authorization of health care services; making conforming changes; requiring a report; amending Minnesota Statutes 2018, sections 62M.01, subdivisions 2, 3; 62M.02, subdivisions 2, 5, 8, 20, 21, by adding subdivisions; 62M.04, subdivisions 1, 2, 3, 4; 62M.05, subdivisions 3, 3a, 3b, 4, 5; 62M.06, subdivisions 1, 2, 3, 4; 62M.07; 62M.09, subdivisions 3, 3a, 4, 4a, 5; 62M.10, subdivision 7, by adding a subdivision; 62M.11; 62M.12; 62Q.71; 62Q.73, subdivision 1; 256B.692, subdivision 2; proposing coding for new law in Minnesota Statutes, chapter 62M; repealing Minnesota Statutes 2018, section 62M.02, subdivision 19; Minnesota Rules, part 4685.0100, subpart 9b.",
+                "textSha256": "b4a0f25008f1818f1457530ff7ef325b988a4db8c2e66f4cf2b60e68b060ac9e"
+              },
+              "canonicalRosterSha256": "9f32cfa81b93cf68db0c60affe4674ce2236791685bf71b58f87f83012922527",
+              "journalContextSha256": "a5ff68cb8917a151a4a44f392a9cc377949a1d1a13e4f2221ceb26a0dbb4229b",
+              "semantic": {
+                "expected": "passage",
+                "actual": "passage",
+                "mover": null,
+                "actor": null,
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:2119",
+          "firstPrintedPage": 8780,
+          "lastPrintedPage": 8780,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed and its title agreed to.",
+          "yeas": 128,
+          "nays": 2,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": "yea"
+          },
+          "bill": "SF3204",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 8779,
+            "text": "S. F. No. 3204, A bill for an act relating to health care coverage; modifying requirements governing utilization review and prior authorization of health care services; making conforming changes; requiring a report; amending Minnesota Statutes 2018, sections 62M.01, subdivisions 2, 3; 62M.02, subdivisions 2, 5, 8, 20, 21, by adding subdivisions; 62M.04, subdivisions 1, 2, 3, 4; 62M.05, subdivisions 3, 3a, 3b, 4, 5; 62M.06, subdivisions 1, 2, 3, 4; 62M.07; 62M.09, subdivisions 3, 3a, 4, 4a, 5; 62M.10, subdivision 7, by adding a subdivision; 62M.11; 62M.12; 62Q.71; 62Q.73, subdivision 1; 256B.692, subdivision 2; proposing coding for new law in Minnesota Statutes, chapter 62M; repealing Minnesota Statutes 2018, section 62M.02, subdivision 19; Minnesota Rules, part 4685.0100, subpart 9b.",
+            "textSha256": "b4a0f25008f1818f1457530ff7ef325b988a4db8c2e66f4cf2b60e68b060ac9e"
+          },
+          "contextTail": [
+            {
+              "page": 8779,
+              "text": "CALENDAR FOR THE DAY"
+            },
+            {
+              "page": 8779,
+              "text": "S. F. No. 3204, A bill for an act relating to health care coverage; modifying requirements governing utilization review and prior authorization of health care services; making conforming changes; requiring a report; amending Minnesota Statutes 2018, sections 62M.01, subdivisions 2, 3; 62M.02, subdivisions 2, 5, 8, 20, 21, by adding subdivisions; 62M.04, subdivisions 1, 2, 3, 4; 62M.05, subdivisions 3, 3a, 3b, 4, 5; 62M.06, subdivisions 1, 2, 3, 4; 62M.07; 62M.09, subdivisions 3, 3a, 4, 4a, 5; 62M.10, subdivision 7, by adding a subdivision; 62M.11; 62M.12; 62Q.71; 62Q.73, subdivision 1; 256B.692, subdivision 2; proposing coding for new law in Minnesota Statutes, chapter 62M; repealing Minnesota Statutes 2018, section 62M.02, subdivision 19; Minnesota Rules, part 4685.0100, subpart 9b."
+            },
+            {
+              "page": 8779,
+              "text": "The bill was read for the third time and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "12ca6271d2758f35b345cc365b0becfdb8210d7bacea182976b4d9d2823d8c73",
+          "canonicalRosterSha256": "9f32cfa81b93cf68db0c60affe4674ce2236791685bf71b58f87f83012922527",
+          "journalContextSha256": "a5ff68cb8917a151a4a44f392a9cc377949a1d1a13e4f2221ceb26a0dbb4229b",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 8779,
+                "text": "Drazkowski"
+              },
+              {
+                "page": 8779,
+                "text": "Lucero"
+              },
+              {
+                "page": 8779,
+                "text": "Munson"
+              },
+              {
+                "page": 8779,
+                "text": "O'Neill"
+              },
+              {
+                "page": 8779,
+                "text": "The bill was repassed, as amended by the Senate, and its title agreed to."
+              },
+              {
+                "page": 8779,
+                "text": "CALENDAR FOR THE DAY"
+              },
+              {
+                "page": 8779,
+                "text": "S. F. No. 3204, A bill for an act relating to health care coverage; modifying requirements governing utilization review and prior authorization of health care services; making conforming changes; requiring a report; amending Minnesota Statutes 2018, sections 62M.01, subdivisions 2, 3; 62M.02, subdivisions 2, 5, 8, 20, 21, by adding subdivisions; 62M.04, subdivisions 1, 2, 3, 4; 62M.05, subdivisions 3, 3a, 3b, 4, 5; 62M.06, subdivisions 1, 2, 3, 4; 62M.07; 62M.09, subdivisions 3, 3a, 4, 4a, 5; 62M.10, subdivision 7, by adding a subdivision; 62M.11; 62M.12; 62Q.71; 62Q.73, subdivision 1; 256B.692, subdivision 2; proposing coding for new law in Minnesota Statutes, chapter 62M; repealing Minnesota Statutes 2018, section 62M.02, subdivision 19; Minnesota Rules, part 4685.0100, subpart 9b."
+              },
+              {
+                "page": 8779,
+                "text": "The bill was read for the third time and placed upon its final passage."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    }
+  ],
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "newStrongPromotion": false,
+  "activationAllowed": false
+}

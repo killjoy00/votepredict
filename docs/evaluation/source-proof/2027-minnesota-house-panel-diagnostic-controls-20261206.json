@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "2027-minnesota-house-panel-diagnostic-controls-v1",
+  "ownerIssue": 1697,
+  "scope": "Executed these exact pure functions against archived panel fragments via read-only SELECT and synthetic regression fixtures; no failed raw responses or repository CI claimed.",
+  "stats": {
+    "sources": 44,
+    "panels": 129,
+    "priorChoices": 181,
+    "matched": 181,
+    "panelHolds": 0,
+    "motionDispositions": {
+      "exact_label_match": 86,
+      "legacy_filtered_label": 57,
+      "publisher_label_difference": 38
+    }
+  },
+  "reports": [
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1304",
+      "totalPanels": 1,
+      "priorChoices": 1,
+      "matched": 1,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2281",
+      "totalPanels": 3,
+      "priorChoices": 3,
+      "matched": 3,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 3
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF3017",
+      "totalPanels": 2,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF1722",
+      "totalPanels": 3,
+      "priorChoices": 3,
+      "matched": 3,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 2,
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF1703",
+      "totalPanels": 1,
+      "priorChoices": 1,
+      "matched": 1,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1244",
+      "totalPanels": 2,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 4
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1507",
+      "totalPanels": 4,
+      "priorChoices": 8,
+      "matched": 8,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 4,
+        "publisher_label_difference": 4
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2821",
+      "totalPanels": 1,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF1257",
+      "totalPanels": 1,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF1743",
+      "totalPanels": 2,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 4
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3472",
+      "totalPanels": 7,
+      "priorChoices": 7,
+      "matched": 7,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 5,
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2268",
+      "totalPanels": 2,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 1,
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF1883",
+      "totalPanels": 2,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 2,
+        "publisher_label_difference": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2542",
+      "totalPanels": 11,
+      "priorChoices": 22,
+      "matched": 22,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 20,
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF3103",
+      "totalPanels": 1,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF4044",
+      "totalPanels": 1,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF4490",
+      "totalPanels": 2,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 4
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF4556",
+      "totalPanels": 2,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 4
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF4605",
+      "totalPanels": 2,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 4
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF2225",
+      "totalPanels": 1,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF4489",
+      "totalPanels": 2,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 4
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1684",
+      "totalPanels": 14,
+      "priorChoices": 14,
+      "matched": 14,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 10,
+        "exact_label_match": 4
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1951",
+      "totalPanels": 5,
+      "priorChoices": 5,
+      "matched": 5,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 1,
+        "exact_label_match": 4
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2546",
+      "totalPanels": 1,
+      "priorChoices": 1,
+      "matched": 1,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2746",
+      "totalPanels": 2,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF3224",
+      "totalPanels": 1,
+      "priorChoices": 1,
+      "matched": 1,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF3258",
+      "totalPanels": 1,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF3560",
+      "totalPanels": 3,
+      "priorChoices": 6,
+      "matched": 6,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 6
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF3808",
+      "totalPanels": 1,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0164",
+      "totalPanels": 4,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 2,
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3420",
+      "totalPanels": 4,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 1,
+        "exact_label_match": 3
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3545",
+      "totalPanels": 1,
+      "priorChoices": 1,
+      "matched": 1,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2673",
+      "totalPanels": 6,
+      "priorChoices": 6,
+      "matched": 6,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 4,
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2887",
+      "totalPanels": 1,
+      "priorChoices": 1,
+      "matched": 1,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1400",
+      "totalPanels": 1,
+      "priorChoices": 0,
+      "matched": 0,
+      "holds": [],
+      "motionDispositions": {},
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2047",
+      "totalPanels": 1,
+      "priorChoices": 0,
+      "matched": 0,
+      "holds": [],
+      "motionDispositions": {},
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2908",
+      "totalPanels": 1,
+      "priorChoices": 1,
+      "matched": 1,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+      "totalPanels": 13,
+      "priorChoices": 26,
+      "matched": 26,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 4,
+        "exact_label_match": 22
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2276",
+      "totalPanels": 1,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF2466",
+      "totalPanels": 1,
+      "priorChoices": 2,
+      "matched": 2,
+      "holds": [],
+      "motionDispositions": {
+        "publisher_label_difference": 2
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0600",
+      "totalPanels": 4,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 3,
+        "legacy_filtered_label": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778",
+      "totalPanels": 1,
+      "priorChoices": 1,
+      "matched": 1,
+      "holds": [],
+      "motionDispositions": {
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1064",
+      "totalPanels": 5,
+      "priorChoices": 5,
+      "matched": 5,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 4,
+        "exact_label_match": 1
+      },
+      "exceptions": []
+    },
+    {
+      "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3438",
+      "totalPanels": 4,
+      "priorChoices": 4,
+      "matched": 4,
+      "holds": [],
+      "motionDispositions": {
+        "legacy_filtered_label": 2,
+        "exact_label_match": 2
+      },
+      "exceptions": []
+    }
+  ],
+  "tests": [
+    {
+      "name": "adjacent procedural panel isolated; legacy spill detected",
+      "passed": true
+    },
+    {
+      "name": "blank-heading variant matches publisher description",
+      "passed": true
+    },
+    {
+      "name": "tally conflict does not match",
+      "passed": true
+    },
+    {
+      "name": "duplicate member and changed tally fail closed",
+      "passed": true
+    },
+    {
+      "name": "header disagreement and missing locator fail closed",
+      "passed": true
+    },
+    {
+      "name": "missing panel does not infer vote",
+      "passed": true
+    }
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

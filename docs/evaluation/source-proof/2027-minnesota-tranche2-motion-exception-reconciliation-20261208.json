@@ -1,0 +1,2233 @@
+{
+  "schemaVersion": "2027-mn-tranche2-motion-exception-reconciliation-v1",
+  "ownerIssue": 1697,
+  "sourceHead": "6fba24f88ec69a0413ae9b7521c6d266811f6c64",
+  "observedOn": "2026-12-08",
+  "scope": "Read-only join of 48 legacy motion discrepancies to exact retained detail-source receipts and independently staged journal evidence. No alteration of historical source records or admission.",
+  "inputs": {
+    "exactReplay": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-failed-tranche2-exact-replay-20261206.json",
+      "blobSha": "97518ce7717b17d558d8810246f26bc69ab6b24c"
+    },
+    "stage": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15496-20261207.json",
+      "blobSha": "36c40bbdca413a6b02af8c6dfb93941312ebac0d"
+    },
+    "baseline": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-baseline-acceptance-crosswalk-20261207.json",
+      "blobSha": "a5696ba35fdeea547916b815f9c1b3ebecff5c40"
+    },
+    "receipt": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-baseline-receipt-reconciliation-20261207.json",
+      "blobSha": "1e7e127bd6a35afa14df2803c8022eb8f123d0e1"
+    },
+    "exceptions": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-baseline-exception-recovery-20261207.json",
+      "blobSha": "25f4c4ca9025c3eaeabac24793b7c3857d508eed"
+    },
+    "motionReplay": {
+      "path": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json",
+      "blobSha": "1b45269e4ba2cd045b21c559849f10dd56231212"
+    }
+  },
+  "summary": {
+    "legacyMotionDiscrepancies": 48,
+    "legacyVoteKindDiscrepancies": 2,
+    "bothVoteKindCasesStrongProcedural": 2,
+    "uniqueChoices": 48,
+    "counts": {
+      "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL": 19,
+      "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING": 28,
+      "MATERIAL_OFFICIAL_CONFLICT_HOLD": 1
+    },
+    "alreadyStrong": 16,
+    "newStrong": 3,
+    "stillHeld": 29
+  },
+  "qualification": [
+    "All 48 exact detail panels have confirmed cross-panel spill in the legacy extractor. A corrected publisher label alone is not strong journal proof.",
+    "16 pre-existing strong records have exact pinned journal question/outcome plus source joins, including both vote-kind discrepancies. All 16 questions are procedural speaker-ruling appeals, not substantive proposal support. This is evidence preparation, not production motion replacement.",
+    "28 records require bounded pinned journal proof on five routes outside the current source-size cap; SF4062 official source tally conflict remains held. No automatic correction or motion inference from tallies.",
+    "Receipts reflect the pinned 58-source checkpoint; no new archive execution. Journal original retention and production admission remain separate.",
+    "Three additional exact pinned full-roster procedural matches from December 9 are consolidated; all remain non-serving."
+  ],
+  "rows": [
+    {
+      "key": "15496:257:HF2128:2021-04-26:6778:3",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBodySha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailBodyBytes": 281995,
+      "receiptSha256": "24477d49da0850945a56963a121314cabe8f8c4fb1cd4ec0d2e145851e07446b",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-26",
+      "detailPage": "6778",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 61,
+      "legacyComparison": {
+        "eventKey": "257:HF2128:2021-04-26:6778:3",
+        "fields": [
+          "voteKind",
+          "motionText"
+        ],
+        "priorMotionSha256": "3fcd2b243af62596c8d0bf4b3f3220af8b1f962540f028d8cf5c1df3c6545e18",
+        "currentMotionSha256": "dc1d0aabb3b509e2c0edb28e44d2379b1017b02c6c5202df83c04da0e74560f2",
+        "priorMotionLength": 1444,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+        "sha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+        "bytes": 1825615,
+        "firstPrintedPage": 6778,
+        "lastPrintedPage": 6778,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Carlson stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Carlson should stand.",
+        "namedListSha256": "7f81d37cffca9997260c978c42d7d3d70498e13d6a82a48e4811e3e9c364f9b3",
+        "journalContextSha256": "d8ae41802bcee69be344e885c59f66d8ed6f9b3d4622e1ce270c6236c916c8d2",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-03.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF2128:2021-04-26:6808:24",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBodySha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailBodyBytes": 281995,
+      "receiptSha256": "24477d49da0850945a56963a121314cabe8f8c4fb1cd4ec0d2e145851e07446b",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-26",
+      "detailPage": "6808",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:HF2128:2021-04-26:6808:24",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "7a0cfd0c243939515e3d642b4b1dcfa8bc7e19690751efaa6bd0d1f679b71745",
+        "currentMotionSha256": "784d456e10b6f043f5c459e28b9253e28bd8348621cb5128f8e47560d900f40d",
+        "priorMotionLength": 1419,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "DUAL_PARSER",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+        "sha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+        "bytes": 1825615,
+        "firstPrintedPage": 6808,
+        "lastPrintedPage": 6808,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+        "namedListSha256": "c99e67bfae385472b413f9e9da4fa6480e4743598401929f2cda78f486c9192f",
+        "journalContextSha256": "9cf59c2b8c0e1e954bc9c33af93966e7b891d016e8db4105013153493ab8a899",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-05.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF2128:2021-04-26:6821:26",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBodySha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailBodyBytes": 281995,
+      "receiptSha256": "24477d49da0850945a56963a121314cabe8f8c4fb1cd4ec0d2e145851e07446b",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-26",
+      "detailPage": "6821",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 61,
+      "legacyComparison": {
+        "eventKey": "257:HF2128:2021-04-26:6821:26",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "350cedc15e1da2b4c8640a23f33c1886662bc7d8d9470dbf45694e7430f18cd2",
+        "currentMotionSha256": "2558a2eb5b80bd672e96beb73caca33ce7b760e64e91324cc036dd9a9c83c741",
+        "priorMotionLength": 1419,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "DUAL_PARSER",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+        "sha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+        "bytes": 1825615,
+        "firstPrintedPage": 6821,
+        "lastPrintedPage": 6822,
+        "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+        "namedListSha256": "313fbae09c6ee2911a95f543ece35d712268c56c56f7dae2e48462c260990c09",
+        "journalContextSha256": "67c17d3b707b0b8d97f4487bf2c3a29abba5c39c6bf1a90ed13dcf59e40bf600",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-05.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF2128:2021-04-26:6822:27",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBodySha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailBodyBytes": 281995,
+      "receiptSha256": "24477d49da0850945a56963a121314cabe8f8c4fb1cd4ec0d2e145851e07446b",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-26",
+      "detailPage": "6822",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:HF2128:2021-04-26:6822:27",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "39bc2fb63569f87ddd9c409d432c27ed925b862f5dc0454211d739f3fe245114",
+        "currentMotionSha256": "799b4952138ad7ad35accd23635b0ff357fdb6e1339a97368ffde581e0f2d4be",
+        "priorMotionLength": 2809,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "DUAL_PARSER",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+        "sha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+        "bytes": 1825615,
+        "firstPrintedPage": 6822,
+        "lastPrintedPage": 6823,
+        "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+        "namedListSha256": "c99e67bfae385472b413f9e9da4fa6480e4743598401929f2cda78f486c9192f",
+        "journalContextSha256": "470542245e5b3efd91dbcb24c7a38e5c57fd8d9aa569dbae2e2ece5f7d3591b1",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-05.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF2128:2021-04-26:6824:28",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBodySha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailBodyBytes": 281995,
+      "receiptSha256": "24477d49da0850945a56963a121314cabe8f8c4fb1cd4ec0d2e145851e07446b",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-26",
+      "detailPage": "6824",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:HF2128:2021-04-26:6824:28",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "39b1235017f774af07f6de956ac78018769470441e6b8d73de9b0f0b31591622",
+        "currentMotionSha256": "49bdad0cbfc2ec7b7585c11f8908f7a81c40210b3e4eaa5c52116bda87c4170e",
+        "priorMotionLength": 4208,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "DUAL_PARSER",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+        "sha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+        "bytes": 1825615,
+        "firstPrintedPage": 6823,
+        "lastPrintedPage": 6824,
+        "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+        "namedListSha256": "c99e67bfae385472b413f9e9da4fa6480e4743598401929f2cda78f486c9192f",
+        "journalContextSha256": "99067735a766274d28ccf24f9f21072e24fd91df835bd9170ef5ee739c0a5fe9",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-05.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF2128:2021-04-26:6827:30",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBodySha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailBodyBytes": 281995,
+      "receiptSha256": "24477d49da0850945a56963a121314cabe8f8c4fb1cd4ec0d2e145851e07446b",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-26",
+      "detailPage": "6827",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:HF2128:2021-04-26:6827:30",
+        "fields": [
+          "voteKind",
+          "motionText"
+        ],
+        "priorMotionSha256": "7d5e0bbb1421295ee98e45c2a6e2a848b81dc1b439f79df01ddd6d59f885c3db",
+        "currentMotionSha256": "5991da97febcc76ec6756124a50ec3755ba7a96a6f7d5b0635d93f3b621224b2",
+        "priorMotionLength": 1440,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "DUAL_PARSER",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+        "sha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+        "bytes": 1825615,
+        "firstPrintedPage": 6827,
+        "lastPrintedPage": 6828,
+        "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+        "namedListSha256": "c99e67bfae385472b413f9e9da4fa6480e4743598401929f2cda78f486c9192f",
+        "journalContextSha256": "301479284ab0499d5282a72f014775be5079b0c956cd535b39193cc1802b0cb6",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-05.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF2128:2021-04-26:6829:32",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBodySha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailBodyBytes": 281995,
+      "receiptSha256": "24477d49da0850945a56963a121314cabe8f8c4fb1cd4ec0d2e145851e07446b",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-26",
+      "detailPage": "6829",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:HF2128:2021-04-26:6829:32",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "7dfd5d7c690b591c299697d290e5913dc881fc6bd1ec4340c33164957e0890b8",
+        "currentMotionSha256": "83573516ca27dd5f26396363d7319017190b7e45574d0e0baab774556b20017a",
+        "priorMotionLength": 1419,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "DUAL_PARSER",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+        "sha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+        "bytes": 1825615,
+        "firstPrintedPage": 6829,
+        "lastPrintedPage": 6829,
+        "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+        "namedListSha256": "f6ae4d6bd6ae0bc2fbe9fdddfd664088dbd73613d728b98e9836bce42828958a",
+        "journalContextSha256": "f92b41a1bfe260f78f6bd59efe67f9795b9041b9a07efcd68b962efab8144fd2",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-05.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF1952:2021-04-16:5366:9",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+      "detailBodySha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+      "detailBodyBytes": 251016,
+      "receiptSha256": "fd1da487a49eb678cd82a142ef2a391627ddb741639e8a9a59be24d2bef572dd",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-16",
+      "detailPage": "5366",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 61,
+      "legacyComparison": {
+        "eventKey": "257:HF1952:2021-04-16:5366:9",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "91b113b6e96070f3748b8ca4a49eb9497717ad5c0e8f8bf5eb3f19a0170fb7eb",
+        "currentMotionSha256": "badeb0e6e4974824d8188c7bc4aab48c9b0d29f7812dc28e50359534c3717c28",
+        "priorMotionLength": 1421,
+        "currentMotionLength": 151
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF1952:2021-04-16:5367:10",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+      "detailBodySha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+      "detailBodyBytes": 251016,
+      "receiptSha256": "fd1da487a49eb678cd82a142ef2a391627ddb741639e8a9a59be24d2bef572dd",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-16",
+      "detailPage": "5367",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:HF1952:2021-04-16:5367:10",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "935bd999ef7522ec021ee9ffce0e60e8bd2e50a82853aa32b4efcbf452948ee2",
+        "currentMotionSha256": "329d2d48437d43f2700735ed6609625ad8782bab1b9945ae50198be6b3ebd420",
+        "priorMotionLength": 2818,
+        "currentMotionLength": 151
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF1952:2021-04-16:5373:15",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+      "detailBodySha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+      "detailBodyBytes": 251016,
+      "receiptSha256": "fd1da487a49eb678cd82a142ef2a391627ddb741639e8a9a59be24d2bef572dd",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-16",
+      "detailPage": "5373",
+      "choice": "yea",
+      "yeas": 127,
+      "nays": 0,
+      "legacyComparison": {
+        "eventKey": "257:HF1952:2021-04-16:5373:15",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "624c95f73be5072ea4a68a1d0a52b6fcb25d750c2990e6bec9d606e65511e26b",
+        "currentMotionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+        "priorMotionLength": 1381,
+        "currentMotionLength": 20
+      },
+      "exactPanel": {
+        "heading": "H.F. NO. 1952 First Portion",
+        "description": "H.F. NO. 1952 First Portion CALENDAR FOR THE DAY Amendment",
+        "amendment": [
+          "Neu Brindley"
+        ],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+        "reason": "official_journal_text_match_pending_original_archival"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF1952:2021-04-16:5375:16",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+      "detailBodySha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+      "detailBodyBytes": 251016,
+      "receiptSha256": "fd1da487a49eb678cd82a142ef2a391627ddb741639e8a9a59be24d2bef572dd",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-16",
+      "detailPage": "5375",
+      "choice": "yea",
+      "yeas": 60,
+      "nays": 66,
+      "legacyComparison": {
+        "eventKey": "257:HF1952:2021-04-16:5375:16",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "23197632f7e455e998e7f99b19abf9f0bc526a771339da8c2f01edb6614b83d6",
+        "currentMotionSha256": "d4f83114402f9461598be63652239f367a230db023e606aa41a15ef8f53045a7",
+        "priorMotionLength": 2744,
+        "currentMotionLength": 20
+      },
+      "exactPanel": {
+        "heading": "H.F. NO. 1952 Second Portion",
+        "description": "H.F. NO. 1952 Second Portion CALENDAR FOR THE DAY Amendment",
+        "amendment": [
+          "Neu Brindley"
+        ],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+        "reason": "official_journal_text_match_pending_original_archival"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF1952:2021-04-16:5379:18",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+      "detailBodySha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+      "detailBodyBytes": 251016,
+      "receiptSha256": "fd1da487a49eb678cd82a142ef2a391627ddb741639e8a9a59be24d2bef572dd",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-16",
+      "detailPage": "5379",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 60,
+      "legacyComparison": {
+        "eventKey": "257:HF1952:2021-04-16:5379:18",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "3cf68190ba373db542c68ed8173a29612d84bf1f63fd53a372f14f9695a14262",
+        "currentMotionSha256": "ba6783a2cd095150e909950bdd7af724c7094503b52f8d1e054b3790802e4519",
+        "priorMotionLength": 1400,
+        "currentMotionLength": 151
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF1952:2021-04-16:5380:19",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+      "detailBodySha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+      "detailBodyBytes": 251016,
+      "receiptSha256": "fd1da487a49eb678cd82a142ef2a391627ddb741639e8a9a59be24d2bef572dd",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-16",
+      "detailPage": "5380",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 59,
+      "legacyComparison": {
+        "eventKey": "257:HF1952:2021-04-16:5380:19",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "5015706c9eadf37925ac6905915c28556e2df345f11cf1f43f05a0424a35934e",
+        "currentMotionSha256": "850c520eac9c6d457fba16d6922992160eb5fa16d28cc844f3a2c25eee5677d1",
+        "priorMotionLength": 2789,
+        "currentMotionLength": 151
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF1952:2021-04-16:5394:26",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+      "detailBodySha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+      "detailBodyBytes": 251016,
+      "receiptSha256": "fd1da487a49eb678cd82a142ef2a391627ddb741639e8a9a59be24d2bef572dd",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-16",
+      "detailPage": "5394",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 61,
+      "legacyComparison": {
+        "eventKey": "257:HF1952:2021-04-16:5394:26",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "4595d262841a0db262057c1575f8136a52b6d7c5d2c664eb77d5fb40ec45df70",
+        "currentMotionSha256": "ca3ce2104e80cf5235b16011197f2e91362214e6e90e5e8ceb2b6345af5b3d8a",
+        "priorMotionLength": 1428,
+        "currentMotionLength": 151
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6315:9",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6315",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 65,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6315:9",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "415850a86c6cb59ca5d29f75440e4734b43424db746eebfa73e4fe53699b0021",
+        "currentMotionSha256": "42621c6891299ec542674268092ed0721ecddc5ee58c3823395ddeecc6334f4a",
+        "priorMotionLength": 1434,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6316:10",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6316",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6316:10",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "db40a0e4b8da36454be15df3369421d691b514c8a42395c8d4c15d3e327ce09d",
+        "currentMotionSha256": "800c1153a4690aa3296e237b7cb72b3d7189631ad017ddf0234e63cc4a76bbed",
+        "priorMotionLength": 2848,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6317:11",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6317",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6317:11",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "c9c27824aaaf97908429c7d02df55c143a68f124954bacecdb5f8830128068f8",
+        "currentMotionSha256": "71bc20f06f8f3fd420a1e5a3fb1cef7af749faf75713fefe274f1fbc8d727ff0",
+        "priorMotionLength": 4255,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6318:12",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6318",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6318:12",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "817642b0ca876a5dd2d2f6e259a517f2beb999c29a5f55499ebdda58ce82a2c0",
+        "currentMotionSha256": "6433134ce51267a2bf86a42f5a7df3a5bbeb464e1aedbca5bc906d63c9680b44",
+        "priorMotionLength": 5669,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6319:13",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6319",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6319:13",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "f1563004efb0561fe74d45bfe9debd37d06315db4ae650e88826af38c60dfd28",
+        "currentMotionSha256": "e4daadb798024058256b709d2ecfae6ad74ea7fa9a0108164554307278da1c58",
+        "priorMotionLength": 7076,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6320:14",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6320",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6320:14",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "6bec0c776db62125e18afb1184921746c6677878f29d3d95a9e97621c0bb28da",
+        "currentMotionSha256": "639d50bb0f0296bf27e650d181aeb28c3aa041b6c3dc163a34dc50f648f06237",
+        "priorMotionLength": 8490,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6321:15",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6321",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 66,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6321:15",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "ce6f828460ec1fd8143e81b569eb55684d19b70252f12da587897561bf5f7541",
+        "currentMotionSha256": "f4c52a5ada5e307bcd41c3973353813e3d7750a528e3d330d643e21083350faf",
+        "priorMotionLength": 9904,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6322:16",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6322",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6322:16",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "f27185e7b019dfa2b9a0457d537b1579011bedbd416e75e004e461fd507c11e4",
+        "currentMotionSha256": "307694c6618c8184d2f7a0c2ec51b8a5b9d9e1dd8736d0e9038c602091a2386c",
+        "priorMotionLength": 11318,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6323:17",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6323",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6323:17",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "3eeb5dbe8b1311f1702c824eb20c15d1b7f43d85bf27cc140252fd64e91ed1d1",
+        "currentMotionSha256": "d44a6775ed7202c130420ece5c8142827644e075280d78391dc5aeb520b6324a",
+        "priorMotionLength": 12726,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6324:18",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6324",
+      "choice": "nay",
+      "yeas": 72,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6324:18",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "0e5a3d55b5a9f9c53ddb9b55d79211e27c4e056edda937222a4a6285149b0adf",
+        "currentMotionSha256": "70955766972b365359db60d177d0c2e928aef99aeacd7da9a6bd76bf042b3547",
+        "priorMotionLength": 14140,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF970:2021-04-21:6325:19",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+      "detailBodySha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+      "detailBodyBytes": 200022,
+      "receiptSha256": "4cfdaa70ebd128ee92916dc9393af3c3062922b4f3d92940e356516650603517",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6325",
+      "choice": "nay",
+      "yeas": 71,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:SF970:2021-04-21:6325:19",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "e37492240925733c775a290a6d7d1ccd2a27cf06f499eb82fa28f7ee7d029f5f",
+        "currentMotionSha256": "dccc32b492e672a13c7f70cf80ff251c627e717e937e1231f7ea159379b1bcfd",
+        "priorMotionLength": 15554,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF972:2021-04-21:6044:14",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+      "detailBodySha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+      "detailBodyBytes": 187702,
+      "receiptSha256": "565bd4534898661693abe7b5d2146bcf6da910539cd438858f5589153f465eb3",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6044",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:SF972:2021-04-21:6044:14",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "e86a6daf5042bc7d7479c3d35ee422d8bb98f265cc7cc32c666ccd91195979af",
+        "currentMotionSha256": "68f0753b7daad74b634f2f52f2e73473f981b435232028aa6b54abe8938d1000",
+        "priorMotionLength": 1430,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF972:2021-04-21:6045:15",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+      "detailBodySha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+      "detailBodyBytes": 187702,
+      "receiptSha256": "565bd4534898661693abe7b5d2146bcf6da910539cd438858f5589153f465eb3",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6045",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:SF972:2021-04-21:6045:15",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "44c2344a80e8163ca5b45acb537f9c4bd3b7d33a893771ff61994cd0db579dff",
+        "currentMotionSha256": "dd022ccbd343d36761c4a87b3666f96bc1bf0dab47deb9f91d15aeac38b71db8",
+        "priorMotionLength": 2821,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF972:2021-04-21:6046:16",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+      "detailBodySha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+      "detailBodyBytes": 187702,
+      "receiptSha256": "565bd4534898661693abe7b5d2146bcf6da910539cd438858f5589153f465eb3",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6046",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:SF972:2021-04-21:6046:16",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "20f0a7038a7401508a6357f8c3099ace1a9ebc43a8de8375fe2c79dd4ebf8554",
+        "currentMotionSha256": "20fea0740b3cd687a30fd70cd8733fb69938546031b1836d450fa3e865487e24",
+        "priorMotionLength": 4226,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF972:2021-04-21:6047:17",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+      "detailBodySha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+      "detailBodyBytes": 187702,
+      "receiptSha256": "565bd4534898661693abe7b5d2146bcf6da910539cd438858f5589153f465eb3",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-21",
+      "detailPage": "6047",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:SF972:2021-04-21:6047:17",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "18b78a359a1273484b6f4308ed551ca38016cd417de11cb6bc7a08f41cf96fef",
+        "currentMotionSha256": "a188ed033f96e780664831258093c054280d19c605a4cb876afb8b3ab0b97a92",
+        "priorMotionLength": 5632,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF1065:2021-04-19:5562:15",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1065",
+      "detailBodySha256": "751bc7199a39e29803f301332dfdd6056cbf888d8045445be64f38db480f8ec2",
+      "detailBodyBytes": 181915,
+      "receiptSha256": "98da17330fac4ea67237d4a7f7c08928f909d5e4bca92b3c3591e2c581bb0624",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-19",
+      "detailPage": "5562",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:HF1065:2021-04-19:5562:15",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "80cc3c094434b615b90d472fead6cf6d11035c2473897224f13c018874e5bfa6",
+        "currentMotionSha256": "98b1416bfc25c3ff242cb9291da40dbf190f1ee75b786dc9e2dec887cd6154cd",
+        "priorMotionLength": 1458,
+        "currentMotionLength": 159
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0419042.pdf",
+        "sha256": "ddfdc34350f7551747f60c81b3d195a57dd85f422d75e0afc18317d41857996c",
+        "bytes": 1597519,
+        "firstPrintedPage": 5562,
+        "lastPrintedPage": 5562,
+        "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+        "namedListSha256": "ff57d30ad91e599b291d1c06dbc5f3a65ad01c7636856047c87dfbcf99180cb2",
+        "journalContextSha256": "78ab4f1cdf14e72b351172edb5c09fe533625015e86db4901bf7948b84b4a47c",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11469:3",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+      "detailBodySha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+      "detailBodyBytes": 146876,
+      "receiptSha256": "5a68588259feb3957640933fa304c13313527c2c389d280dccd1d3b04131b228",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-04-26",
+      "detailPage": "11469",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:HF4293:2022-04-26:11469:3",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "045ee83c36aab946fb3f6cac32a55dac9442844ad99724db04a2e591d3dd324e",
+        "currentMotionSha256": "22876378bfe2ffcb9b0cfc216b50599c58e73ec17e2b60c3000520f22ce78d6f",
+        "priorMotionLength": 1509,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "firstPrintedPage": 11469,
+        "lastPrintedPage": 11469,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Moller stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Moller should stand.",
+        "namedListSha256": "3d7f2157223b87051361d83fbb50d0a01851e8c58837e2932e49895aa341465a",
+        "journalContextSha256": "1fc78e2811e13a1e6fb23f4d130f871c36d21b46ec82f0fa9b8ce7e2acf8c7d5",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11470:4",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+      "detailBodySha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+      "detailBodyBytes": 146876,
+      "receiptSha256": "5a68588259feb3957640933fa304c13313527c2c389d280dccd1d3b04131b228",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-04-26",
+      "detailPage": "11470",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:HF4293:2022-04-26:11470:4",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "a1626bdd6440dcf9a5ee0c625e20af1d25a83d3bf075418347062f6c9e79eb64",
+        "currentMotionSha256": "fe6f75c6826b62a4735bf0a37350c1324d79aeb215266e36b1b72da16b2e1f90",
+        "priorMotionLength": 2977,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "firstPrintedPage": 11470,
+        "lastPrintedPage": 11470,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Moller stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Moller should stand.",
+        "namedListSha256": "541b32a48b1ad0a5980ee190475affd13f51be35b1e19149299efc1782c6804a",
+        "journalContextSha256": "e8bf34c1c8a9b1c91b496fce529f77ac2ba4e87b9f1957e6b2cce57c852aa33e",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11478:9",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+      "detailBodySha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+      "detailBodyBytes": 146876,
+      "receiptSha256": "5a68588259feb3957640933fa304c13313527c2c389d280dccd1d3b04131b228",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-04-26",
+      "detailPage": "11478",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:HF4293:2022-04-26:11478:9",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "e635ffbb7eff28de76a2c8a6241cf741e98abbf406a64c3dea01beb35a708b55",
+        "currentMotionSha256": "f74a0e9236330bec4ec77a2d1607d3c934f07badee59d674e4caa80539e8e82f",
+        "priorMotionLength": 1516,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "firstPrintedPage": 11478,
+        "lastPrintedPage": 11479,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+        "namedListSha256": "a9d89c3e395b6ff8971e91d2066c58ae71d3dd6534e61fc365513aab7358b353",
+        "journalContextSha256": "bb7f73f21ab941c4127d7a7ec0195e262e184f0d8fbd5ea2c3b05ede5885f9b3",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF4410:2022-05-03:12671:6",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4410",
+      "detailBodySha256": "3f8a5bace72c8b8aa88b69cf4e3aefc8e8c696c0d91d73e321a849c18ca6dc66",
+      "detailBodyBytes": 146910,
+      "receiptSha256": "721cb8cf35e03e946a6acdc9e3d2d98304ff573e0334cfd761c9c4087bb7e41c",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-05-03",
+      "detailPage": "12671",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:SF4410:2022-05-03:12671:6",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "3a20f0dde1bfe58e46bdc0177dde319ccdac00dbf3c1c9fd808cef8f04120238",
+        "currentMotionSha256": "27e39c2bcbf36cb9ef8bc1e60c66a3d09349ef65192b907c1ff1c3ac6d41729f",
+        "priorMotionLength": 1512,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "DUAL_PARSER",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+        "sha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+        "bytes": 776365,
+        "firstPrintedPage": 12671,
+        "lastPrintedPage": 12671,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+        "namedListSha256": "589cc7b1e071d194c0e282a36d92028bc66d7c3bdd488f79a061081638b0a997",
+        "journalContextSha256": "ef12620af6d95ffa2c10ed232d93ecf1c448883b5d4edb87f21a5f148d447592",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-05.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF4410:2022-05-03:12672:7",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4410",
+      "detailBodySha256": "3f8a5bace72c8b8aa88b69cf4e3aefc8e8c696c0d91d73e321a849c18ca6dc66",
+      "detailBodyBytes": 146910,
+      "receiptSha256": "721cb8cf35e03e946a6acdc9e3d2d98304ff573e0334cfd761c9c4087bb7e41c",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-05-03",
+      "detailPage": "12672",
+      "choice": "nay",
+      "yeas": 66,
+      "nays": 65,
+      "legacyComparison": {
+        "eventKey": "257:SF4410:2022-05-03:12672:7",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "7134908ef3492ed40ecc67afb609b27b19e0303c9af67e0f637db629ec7f5988",
+        "currentMotionSha256": "ffa38d8ead6f14cf4ce3d85a082c48673eda240e3f1dad80e491877deac53625",
+        "priorMotionLength": 2988,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "DUAL_PARSER",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+        "sha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+        "bytes": 776365,
+        "firstPrintedPage": 12672,
+        "lastPrintedPage": 12672,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+        "namedListSha256": "603950f6c3c68b04e12a358d187337d5f3cc3c746c6feefdf138935b52d99598",
+        "journalContextSha256": "4ae5f69fa8ef07d0dd3fd27d274f55dd96351f051134613c1b9467f0ba1dab77",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-05.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF4410:2022-05-03:12673:8",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4410",
+      "detailBodySha256": "3f8a5bace72c8b8aa88b69cf4e3aefc8e8c696c0d91d73e321a849c18ca6dc66",
+      "detailBodyBytes": 146910,
+      "receiptSha256": "721cb8cf35e03e946a6acdc9e3d2d98304ff573e0334cfd761c9c4087bb7e41c",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-05-03",
+      "detailPage": "12673",
+      "choice": "nay",
+      "yeas": 66,
+      "nays": 66,
+      "legacyComparison": {
+        "eventKey": "257:SF4410:2022-05-03:12673:8",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "9017821b5693a0c5d70022a9d4304078eb48c6a7fa60254f7e8cae4b620acbcf",
+        "currentMotionSha256": "25d51aebbe388d5f1803d42712c983f060e5cda27a99568644093f66c0bf0078",
+        "priorMotionLength": 4464,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "DUAL_PARSER",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+        "sha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+        "bytes": 776365,
+        "firstPrintedPage": 12673,
+        "lastPrintedPage": 12673,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+        "namedListSha256": "865f00cd5f939e92d3997196f9fffa933a6f6861ef5303c858615dda13585436",
+        "journalContextSha256": "8d244db8d429bd8a9ec93b8d737dff0cae1a5de6f1e8347754819aa3cb3127c7",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-journal-corroboration-20261206-part-05.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF4410:2022-05-03:12673:9",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4410",
+      "detailBodySha256": "3f8a5bace72c8b8aa88b69cf4e3aefc8e8c696c0d91d73e321a849c18ca6dc66",
+      "detailBodyBytes": 146910,
+      "receiptSha256": "721cb8cf35e03e946a6acdc9e3d2d98304ff573e0334cfd761c9c4087bb7e41c",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-05-03",
+      "detailPage": "12673",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:SF4410:2022-05-03:12673:9",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "2b3b2c12887f1341a7678899aa24042de95a8aa22e5a03cc9bcffd377082ada9",
+        "currentMotionSha256": "40cb2230e2edb14fb5c6ffe048011ab3c4b9a5bc24e645111082302ab0678181",
+        "priorMotionLength": 5945,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+        "sha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+        "bytes": 776365,
+        "firstPrintedPage": 12673,
+        "lastPrintedPage": 12674,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+        "namedListSha256": "edf8b6caee9de9463c4b10dfb8323a6227401fc2d62e056d0273e3ea4a8e630f",
+        "journalContextSha256": "246a339bc8a52a0c37af02cbdd75f1d1905d99e6ad0666c565316f15b581a6b4",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12985:6",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+      "detailBodySha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+      "detailBodyBytes": 128776,
+      "receiptSha256": "9735925efdec4a14f8533b81ca8179ecbdc74b6b55d6ab6cf032138a03785d4f",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-05-04",
+      "detailPage": "12985",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:SF4091:2022-05-04:12985:6",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "02462992a865957b63af1f6a4f86bd189073048d06db66b3ae80e0ae22bef01e",
+        "currentMotionSha256": "067a06380d8818e1bbae36c406170f6faa11a78973c2776909bca0eb13eab3b2",
+        "priorMotionLength": 1479,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF4091:2022-05-04:12990:7",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+      "detailBodySha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+      "detailBodyBytes": 128776,
+      "receiptSha256": "9735925efdec4a14f8533b81ca8179ecbdc74b6b55d6ab6cf032138a03785d4f",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-05-04",
+      "detailPage": "12990",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:SF4091:2022-05-04:12990:7",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "f1649cc9fbe0a1d08834e44efc887e6a9203a17c53dd7543fbe91d646f22ed0c",
+        "currentMotionSha256": "59f4e773d8f700e1a867e67cce1f4441a17ce8e9d54e7549b484e273f5fc7a44",
+        "priorMotionLength": 2954,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6753:4",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+      "detailBodySha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+      "detailBodyBytes": 122923,
+      "receiptSha256": "f8fa7a6ea76f0a812ebe9ebd58eb557eb3b3236ebe07041308172e50b170f9b6",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-22",
+      "detailPage": "6753",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:SF959:2021-04-22:6753:4",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "35553d91aac1a0b282ebf7e1be603ac5accdd4bed9c2e55f9aa98aeaac192331",
+        "currentMotionSha256": "8533cf069489a31e26624d04c66a723180319e6035d92dd3974ffdf77bc044ff",
+        "priorMotionLength": 1434,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6755:5",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+      "detailBodySha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+      "detailBodyBytes": 122923,
+      "receiptSha256": "f8fa7a6ea76f0a812ebe9ebd58eb557eb3b3236ebe07041308172e50b170f9b6",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-22",
+      "detailPage": "6755",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 64,
+      "legacyComparison": {
+        "eventKey": "257:SF959:2021-04-22:6755:5",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "bc6e74e78290e90368432fa46432f59bd591b2ac820b41107bcd746b02fec3c4",
+        "currentMotionSha256": "7499b2c11ee76f3980f8c511836dcd60409e688ae39de5ecdb192714ed94ccb0",
+        "priorMotionLength": 2843,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF959:2021-04-22:6756:6",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+      "detailBodySha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+      "detailBodyBytes": 122923,
+      "receiptSha256": "f8fa7a6ea76f0a812ebe9ebd58eb557eb3b3236ebe07041308172e50b170f9b6",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-22",
+      "detailPage": "6756",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:SF959:2021-04-22:6756:6",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "4f54c939ce62c6e740bfc3b808b3b3e3eef608efc8f16957640eeaaf6c80dfce",
+        "currentMotionSha256": "569f2caf6be673e9841b747aef7cc4c3e4fa1ec1862fbf70cb6f53b4d573094d",
+        "priorMotionLength": 4248,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling",
+        "description": "Appeal Ruling Shall the decision of the Speaker stand",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF2677:2022-03-14:8192:2",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+      "detailBodySha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+      "detailBodyBytes": 123069,
+      "receiptSha256": "393c0b5776d4a5b218e31a132970f22c0c8137ae4d759de5e3e3c6457ae7e86f",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-03-14",
+      "detailPage": "8192",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 69,
+      "legacyComparison": {
+        "eventKey": "257:SF2677:2022-03-14:8192:2",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "685bd6b43860772e58ee3ae141253ca9bc6de96f54e98ac51195c1c3df22aaf5",
+        "currentMotionSha256": "fa33ad2afb9c4357477e96c0e7bd23dc860c13bfdb3f57ba38a7e83c672ae960",
+        "priorMotionLength": 1468,
+        "currentMotionLength": 129
+      },
+      "exactPanel": {
+        "heading": "Motion to Recess to Call of the Chair",
+        "description": "Motion to Recess to Call of the Chair Garofalo motion",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
+        "sha256": "2b8f2a01aaa3378bc09293b14ffc5940234103f60a5e94357ee3cea8f590ee65",
+        "bytes": 1172412,
+        "firstPrintedPage": 8192,
+        "lastPrintedPage": 8193,
+        "question": "The question was taken on the Garofalo motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "namedListSha256": "53791437d10e637e84ada6fe82b4553f8a1750498684656d9020bd862cc14f0a",
+        "journalContextSha256": "b7d40aab11d0006c0cbdb72df2837d8252611e41e250a79a064b245a57a69f7e",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_RECESS",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF1098:2021-04-20:5781:2",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1098",
+      "detailBodySha256": "01b97d257dd51ed653d72c63ef2210211990e88bde0853586557961c5ce7e3fc",
+      "detailBodyBytes": 117061,
+      "receiptSha256": "bc664f80f0865c64ff9a9d4c388f8bef47fa8e7200ceb1881c5f6e49b0f0ba4d",
+      "receiptRunId": "47992950853:1",
+      "date": "2021-04-20",
+      "detailPage": "5781",
+      "choice": "yea",
+      "yeas": 65,
+      "nays": 67,
+      "legacyComparison": {
+        "eventKey": "257:SF1098:2021-04-20:5781:2",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "fc9ee7c9ad2113dc1885476b045c84fc0089d09b72e9d38af6893261a35002ea",
+        "currentMotionSha256": "abc8f30122677c6df7c884dfb8e17e3243652f3d94469bb36bd21b5663dba082",
+        "priorMotionLength": 1508,
+        "currentMotionLength": 207
+      },
+      "exactPanel": {
+        "heading": "Point of Order",
+        "description": "Point of Order Is it the judgment of the House that the Davids point of order is well taken?",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0420043.htm",
+        "sha256": "01dcc686d96b757c4ff0b9a9ac1a36e5ac5cf7dade24dba548fa11fd76b2c865",
+        "bytes": 1743300,
+        "firstPrintedPage": 5781,
+        "lastPrintedPage": 5782,
+        "question": "The vote was taken on the question \"Is it the judgment of the House that the Davids point of order is well taken?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the Davids point of order was not well taken and the Berg amendment was in order.",
+        "namedListSha256": "8c951017848b960413902467eb7a1f86d06e0cc50048d4ce0a119954d2fbb526",
+        "journalContextSha256": "66027733c272a72d24e75f9405d36a00653ed4bb6b62aacab096acd6e37f51c9",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-motion-parity-replay-20261209.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_POINT_OF_ORDER",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF4062:2022-04-28:12416:3",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4062",
+      "detailBodySha256": "a04c814ddcc8a9d993af550218475a2fe49e6d654aef25f8c5097964eedfd75b",
+      "detailBodyBytes": 116872,
+      "receiptSha256": "efc35badee13813b7043132d87d5fd2d2f20b307bc81816be4d464ef9f4abbfe",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-04-28",
+      "detailPage": "12416",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:SF4062:2022-04-28:12416:3",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "97cfcb8be71ea7a71b8d807edfc6de24933a8f843740c66d352d6d72c77b4c12",
+        "currentMotionSha256": "c815f3b7364f505be82c95ef744e314757f03581a01925b4caadc682cf6a5913",
+        "priorMotionLength": 1476,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "OFFICIAL_CONFLICT",
+      "disposition": "MATERIAL_OFFICIAL_CONFLICT_HOLD",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0428098.htm",
+        "reason": "QUESTION_CHOICE_OUTCOME_CONFIRMED_TALLY_AND_ROSTER_CONFLICT_HELD"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:SF4062:2022-04-28:12417:4",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4062",
+      "detailBodySha256": "a04c814ddcc8a9d993af550218475a2fe49e6d654aef25f8c5097964eedfd75b",
+      "detailBodyBytes": 116872,
+      "receiptSha256": "efc35badee13813b7043132d87d5fd2d2f20b307bc81816be4d464ef9f4abbfe",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-04-28",
+      "detailPage": "12417",
+      "choice": "nay",
+      "yeas": 68,
+      "nays": 61,
+      "legacyComparison": {
+        "eventKey": "257:SF4062:2022-04-28:12417:4",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "3a9642e5be85ecc68dbf86ccbd662a2eb704264e82abc8a2ad305fdbeb70022e",
+        "currentMotionSha256": "15caf95e0f16ee0a69f1e73c88532a09de897293202bd27525bcde3a866fb252",
+        "priorMotionLength": 2940,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "TARGETED_OR_MANUAL",
+      "disposition": "EXACT_DETAIL_PANEL_REPAIRED_JOURNAL_PROOF_PENDING",
+      "verifiedJournal": null,
+      "exception": {
+        "journalUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0428098.htm",
+        "reason": "manual_official_journal_text_crossmatch"
+      },
+      "historicalClassification": null,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF4300:2022-04-27:11777:4",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4300",
+      "detailBodySha256": "3864b587ccca737f4749d2cedab28ef369e048252ae5a434ae66d52d4a94fdb9",
+      "detailBodyBytes": 111106,
+      "receiptSha256": "840ed965be934df10f417528a37aab935a947684ed2766fdb8ea0e0f5bdffdb7",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-04-27",
+      "detailPage": "11777",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 62,
+      "legacyComparison": {
+        "eventKey": "257:HF4300:2022-04-27:11777:4",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "26c2a4f00b738f81ae57563b6aad5452dd30d1dcd7ff28f33af0c61f25938b46",
+        "currentMotionSha256": "16c9aa2f9ee28bc67bf169b228f1d0f89a43486bdfcf3416ef2c967b22a7a4a6",
+        "priorMotionLength": 1483,
+        "currentMotionLength": 210
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0427097.pdf",
+        "sha256": "56e26a00262dd56f287d13931cf23a6b11e87421777d74155f283bba38cb5770",
+        "bytes": 1994744,
+        "firstPrintedPage": 11777,
+        "lastPrintedPage": 11778,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Olson, L., stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Olson, L., should stand.",
+        "namedListSha256": "14dc5bf851ec037d304abacf5b081df5b5af251e24236dc0402a28caeefe41f5",
+        "journalContextSha256": "c3d1d60111d7df45edfdf0a90a02ec771db940cc895ce9652be3d0f22ce5ce54",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:257:HF4366:2022-04-25:11185:2",
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4366",
+      "detailBodySha256": "58fada40ed3083d868d158f9a6855cf1296592adb3082e46e28603dc04c82bc2",
+      "detailBodyBytes": 105300,
+      "receiptSha256": "23a994273c73b607a0183577976c706bdd16e74979bbdf8a83476def55a01a4b",
+      "receiptRunId": "47992950853:1",
+      "date": "2022-04-25",
+      "detailPage": "11185",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 63,
+      "legacyComparison": {
+        "eventKey": "257:HF4366:2022-04-25:11185:2",
+        "fields": [
+          "motionText"
+        ],
+        "priorMotionSha256": "770b8cc31ee55911b06d2671f3651bb844d5c5c77c0fbc4859317bd4abaac235",
+        "currentMotionSha256": "5343b7cc1d40ceb62bccbed755ff2d4e38d4040d6b5161b0e31e790947be95ac",
+        "priorMotionLength": 1506,
+        "currentMotionLength": 218
+      },
+      "exactPanel": {
+        "heading": "Appeal Ruling of the Speaker",
+        "description": "Appeal Ruling of the Speaker Shall the decision of the Speaker stand as the judgment of the House",
+        "amendment": [],
+        "legacySpill": true,
+        "disposition": "confirmed_cross_panel_spill"
+      },
+      "tier": "FULL_ROSTER_AND_QUESTION",
+      "disposition": "STRONG_QUESTION_CORROBORATED_LEGACY_SPILL",
+      "verifiedJournal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0425095.pdf",
+        "sha256": "ee946b48f296d2b8ea559abcbfd11cb26bb8793af20c337a38776d3b364bea3c",
+        "bytes": 1464633,
+        "firstPrintedPage": 11185,
+        "lastPrintedPage": 11185,
+        "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Wolgamott stand as the judgment of the House?\" and the roll was called.",
+        "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Wolgamott should stand.",
+        "namedListSha256": "e5d1f86bac79890510317348baab08b586b6c1def52480f8f46d19be4316e126",
+        "journalContextSha256": "ce3404e5398e0cafe260c69327e4f3e1c8beff43bca9754cf17c24ea8bd6fe02",
+        "evidencePath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json"
+      },
+      "exception": null,
+      "historicalClassification": "PROCEDURAL_SPEAKER_RULING_APPEAL",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    }
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

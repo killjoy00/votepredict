@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "scope": "Source-owner reconciliation of observed House-6 terminal logs only. Not independent terminal clearance; previous independently cleared totals remain controlling.",
+  "runId": 48685912814,
+  "archiveJobId": 149649845716,
+  "activationHead": "223828207fc4aa894dbbd910386c8b21c74938a8",
+  "inputs": [
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-baseline-acceptance-crosswalk-20261207.json",
+      "blob": "4c9a7dcce1fbae7bd39d871aed53042cf04e0c24"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-strong-original-source-handoff-20261209.json",
+      "blob": "437cc29a63ef336137d158ede2692d7e33313ceb"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-house5-cleared-receipt-crosswalk-20261210.json",
+      "blob": "bbe9947548a82d82e215b1ebad615cdac9fe79f6"
+    }
+  ],
+  "terminalSummary": {
+    "batch": "government-house-6",
+    "targets": 29,
+    "attempted": 29,
+    "bytes": 2548180,
+    "rawBodiesRetained": 28,
+    "previouslyArchived": 0,
+    "failed": 1,
+    "verifiedExistingChoices": 28,
+    "newVotesInserted": 0,
+    "servingEvidenceCreated": 0
+  },
+  "independentClearance": null,
+  "summary": {
+    "frozenSources": 29,
+    "frozenChoices": 29,
+    "loggedRetained": 28,
+    "loggedExistingChoices": 28,
+    "failed": 1,
+    "loggedStrongBaselineChoices": 25,
+    "loggedBelowStrongBaselineChoices": 3,
+    "previousClearedOriginals": 142,
+    "previousClearedChoices": 490,
+    "provisionalIfIndependentlyCleared": {
+      "retainedDetailOriginals": 170,
+      "retainedBaselineChoices": 518,
+      "retainedStrongBaselineChoices": 355,
+      "strongWithoutDetailReceipt": 8,
+      "remainingDetailOriginals": 9,
+      "remainingChoices": 15
+    }
+  },
+  "sources": [
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4406",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "966746f6ae03cf4f1a29d73322bf2ae3dda9257e3d7b677cda54e454c33f22eb",
+      "bodySha256": "82f8ab4b7aa3a70e4982deff480e7f0ffca23007a4ce189572286e2c9671063b",
+      "bodyBytes": 87452,
+      "expectedBodySha256": "82f8ab4b7aa3a70e4982deff480e7f0ffca23007a4ce189572286e2c9671063b",
+      "baselineChoiceKeys": [
+        "15496:257:HF4406:2022-03-31:8722:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:HF4406:2022-03-31:8722:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "82f8ab4b7aa3a70e4982deff480e7f0ffca23007a4ce189572286e2c9671063b",
+        "bytes": 87452,
+        "choiceKeys": [
+          "15496:257:HF4406:2022-03-31:8722:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4670",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "b4b3f4bd335733c61b40238718823b5bdd1d31c3b065ba6017fb7bb1f4ce5a0c",
+      "bodySha256": "a6098fca0daf02b5d317fafb461718b753a11a9bcbda7261386c0669b57a5aae",
+      "bodyBytes": 87380,
+      "expectedBodySha256": "a6098fca0daf02b5d317fafb461718b753a11a9bcbda7261386c0669b57a5aae",
+      "baselineChoiceKeys": [
+        "15496:257:HF4670:2022-05-12:13094:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:HF4670:2022-05-12:13094:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "a6098fca0daf02b5d317fafb461718b753a11a9bcbda7261386c0669b57a5aae",
+        "bytes": 87380,
+        "choiceKeys": [
+          "15496:257:HF4670:2022-05-12:13094:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0151",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "703a0e25a2f37f1943b95f647d41876403e478d8f49979d9771c41a7f4761858",
+      "bodySha256": "2932ec2d9c0ce4713b0c4fd7f19fcaf535126cb1d018f8ab80a833706ec7beff",
+      "bodyBytes": 87453,
+      "expectedBodySha256": "2932ec2d9c0ce4713b0c4fd7f19fcaf535126cb1d018f8ab80a833706ec7beff",
+      "baselineChoiceKeys": [
+        "15496:257:SF151:2021-04-29:6895:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF151:2021-04-29:6895:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "2932ec2d9c0ce4713b0c4fd7f19fcaf535126cb1d018f8ab80a833706ec7beff",
+        "bytes": 87453,
+        "choiceKeys": [
+          "15496:257:SF151:2021-04-29:6895:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0263",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "26cd9acfcf5068ab783e88fa7065096b50b1ac16c833b16e5cf100efa3832d04",
+      "bodySha256": "b18be5314927aba36c4c594d521268d82575ea5a2671906c78233ba953007a27",
+      "bodyBytes": 87578,
+      "expectedBodySha256": "b18be5314927aba36c4c594d521268d82575ea5a2671906c78233ba953007a27",
+      "baselineChoiceKeys": [
+        "15496:257:SF263:2021-03-15:1171:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF263:2021-03-15:1171:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "b18be5314927aba36c4c594d521268d82575ea5a2671906c78233ba953007a27",
+        "bytes": 87578,
+        "choiceKeys": [
+          "15496:257:SF263:2021-03-15:1171:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0395",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "d94160af512b76d059aebc20f6b3bdcdf421c44917ce22feea043b3152651be3",
+      "bodySha256": "399ad7a77426d0e602e0c318cfae62501460eb2d818b7ac47d6bc1900462a06a",
+      "bodyBytes": 87450,
+      "expectedBodySha256": "399ad7a77426d0e602e0c318cfae62501460eb2d818b7ac47d6bc1900462a06a",
+      "baselineChoiceKeys": [
+        "15496:257:SF395:2021-03-18:1261:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF395:2021-03-18:1261:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "399ad7a77426d0e602e0c318cfae62501460eb2d818b7ac47d6bc1900462a06a",
+        "bytes": 87450,
+        "choiceKeys": [
+          "15496:257:SF395:2021-03-18:1261:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0440",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "d3cafb8df06232d9e6e34fa8e957eadbe431a4a05c30cc88cc7a1482c33c1628",
+      "bodySha256": "bd8d0bee42e43e14c7366f1e2f5dba100166c25c13f9cef6a10de10beff2b528",
+      "bodyBytes": 87468,
+      "expectedBodySha256": "bd8d0bee42e43e14c7366f1e2f5dba100166c25c13f9cef6a10de10beff2b528",
+      "baselineChoiceKeys": [
+        "15496:257:SF440:2021-03-18:1262:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF440:2021-03-18:1262:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "bd8d0bee42e43e14c7366f1e2f5dba100166c25c13f9cef6a10de10beff2b528",
+        "bytes": 87468,
+        "choiceKeys": [
+          "15496:257:SF440:2021-03-18:1262:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0443",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "2caea8d1d4164c1188f53bdaf294e449c30b32f13d329ac25438da8572c6f818",
+      "bodySha256": "a7ab765c6bc9453cffde5c32a88718925f39c33ec31aaaf18c7cb695a9d2f1fd",
+      "bodyBytes": 87450,
+      "expectedBodySha256": "a7ab765c6bc9453cffde5c32a88718925f39c33ec31aaaf18c7cb695a9d2f1fd",
+      "baselineChoiceKeys": [
+        "15496:257:SF443:2021-05-14:7078:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF443:2021-05-14:7078:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "a7ab765c6bc9453cffde5c32a88718925f39c33ec31aaaf18c7cb695a9d2f1fd",
+        "bytes": 87450,
+        "choiceKeys": [
+          "15496:257:SF443:2021-05-14:7078:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0475",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "591378138e7c2324b8b194eafa8ee3446c52bbb182bba013cdc4d3559e192fa0",
+      "bodySha256": "d571ae37abb1f32516b1aea0605cfcf7ae1de1962bef7f0793d5c4e87081fc2f",
+      "bodyBytes": 87489,
+      "expectedBodySha256": "d571ae37abb1f32516b1aea0605cfcf7ae1de1962bef7f0793d5c4e87081fc2f",
+      "baselineChoiceKeys": [
+        "15496:257:SF475:2021-02-25:646:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF475:2021-02-25:646:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "d571ae37abb1f32516b1aea0605cfcf7ae1de1962bef7f0793d5c4e87081fc2f",
+        "bytes": 87489,
+        "choiceKeys": [
+          "15496:257:SF475:2021-02-25:646:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0519",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "6fe651470d28523950b223984cc2726e36fae32221a04df22a8ad70a4eb4a91a",
+      "bodySha256": "3b078c7a0ce07281b19675e203f1e362bf8042f8a15dd0ab07031c7b7e73848d",
+      "bodyBytes": 87495,
+      "expectedBodySha256": "3b078c7a0ce07281b19675e203f1e362bf8042f8a15dd0ab07031c7b7e73848d",
+      "baselineChoiceKeys": [
+        "15496:257:SF519:2021-05-17:7121:1"
+      ],
+      "strongBaselineKeys": [],
+      "strongManifestPin": null,
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0659",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "df5a11b4036ca8f2cd1c25a09d9edc785195159a5e49855e8fa6c2558962d356",
+      "bodySha256": "490f6a2970086f4ae560bdd0f891bcb00de2b429c21606b3beeb9c39aa61b5ec",
+      "bodyBytes": 87456,
+      "expectedBodySha256": "490f6a2970086f4ae560bdd0f891bcb00de2b429c21606b3beeb9c39aa61b5ec",
+      "baselineChoiceKeys": [
+        "15496:257:SF659:2021-04-12:3704:1"
+      ],
+      "strongBaselineKeys": [],
+      "strongManifestPin": null,
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1020",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "d8d1d93a840535653e79f5b91c293c42049385b78238025cf2b0c4089c7df763",
+      "bodySha256": "67e6e3e23aa878b90289dd9094d2224527982815045982dc078eda21c2372532",
+      "bodyBytes": 87458,
+      "expectedBodySha256": "67e6e3e23aa878b90289dd9094d2224527982815045982dc078eda21c2372532",
+      "baselineChoiceKeys": [
+        "15496:257:SF1020:2021-04-29:6896:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF1020:2021-04-29:6896:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "67e6e3e23aa878b90289dd9094d2224527982815045982dc078eda21c2372532",
+        "bytes": 87458,
+        "choiceKeys": [
+          "15496:257:SF1020:2021-04-29:6896:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1091",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "4c65ef10e6b35db2999771c02c6e8a04a2e249809c60bbe2db9c746253cd5a9b",
+      "bodySha256": "6b4552351a9bcfa6cac44c97a4cc81f5bd2ce3553bcaeee2537ddea96eb41828",
+      "bodyBytes": 87459,
+      "expectedBodySha256": "6b4552351a9bcfa6cac44c97a4cc81f5bd2ce3553bcaeee2537ddea96eb41828",
+      "baselineChoiceKeys": [
+        "15496:257:SF1091:2021-05-14:7078:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF1091:2021-05-14:7078:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "6b4552351a9bcfa6cac44c97a4cc81f5bd2ce3553bcaeee2537ddea96eb41828",
+        "bytes": 87459,
+        "choiceKeys": [
+          "15496:257:SF1091:2021-05-14:7078:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1284",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "a755851bc7f187f3572df53146296b38e42c73718719ffb8987298d17212c63e",
+      "bodySha256": "3156274425089691a523ebd6804d90e6525b2e7d06f4f296b9d6cd6347378ca0",
+      "bodyBytes": 87457,
+      "expectedBodySha256": "3156274425089691a523ebd6804d90e6525b2e7d06f4f296b9d6cd6347378ca0",
+      "baselineChoiceKeys": [
+        "15496:257:SF1284:2021-05-14:7076:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF1284:2021-05-14:7076:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "3156274425089691a523ebd6804d90e6525b2e7d06f4f296b9d6cd6347378ca0",
+        "bytes": 87457,
+        "choiceKeys": [
+          "15496:257:SF1284:2021-05-14:7076:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1315",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "ae079a1c3cf15a143af55e8b1fbe6884380de3336f64ee827a44419bf4ae6830",
+      "bodySha256": "adf9b3759e02105f21ee2cd9225978d478695654043de5f5b4e1f543e265e8e8",
+      "bodyBytes": 87484,
+      "expectedBodySha256": "adf9b3759e02105f21ee2cd9225978d478695654043de5f5b4e1f543e265e8e8",
+      "baselineChoiceKeys": [
+        "15496:257:SF1315:2021-05-10:7004:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF1315:2021-05-10:7004:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "adf9b3759e02105f21ee2cd9225978d478695654043de5f5b4e1f543e265e8e8",
+        "bytes": 87484,
+        "choiceKeys": [
+          "15496:257:SF1315:2021-05-10:7004:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1354",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "3f7676e8eda31ff12eae54052a79f2b973e0ac737b90925eb2ad45df5b54921b",
+      "bodySha256": "c18bca0a64655e3735fa876a606cc52bb63596933d7801e5840c3ab0b41905ca",
+      "bodyBytes": 87539,
+      "expectedBodySha256": "c18bca0a64655e3735fa876a606cc52bb63596933d7801e5840c3ab0b41905ca",
+      "baselineChoiceKeys": [
+        "15496:257:SF1354:2021-03-23:1336:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF1354:2021-03-23:1336:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "c18bca0a64655e3735fa876a606cc52bb63596933d7801e5840c3ab0b41905ca",
+        "bytes": 87539,
+        "choiceKeys": [
+          "15496:257:SF1354:2021-03-23:1336:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1391",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "bef865cf8a8e849a22469ad67b332da26786413ad0070ab5cf26bff98ed2e357",
+      "bodySha256": "ae6efcae0c4eb35670e685c992843efbaabd707617b0ab7a9613f9a88e25cfe4",
+      "bodyBytes": 87502,
+      "expectedBodySha256": "ae6efcae0c4eb35670e685c992843efbaabd707617b0ab7a9613f9a88e25cfe4",
+      "baselineChoiceKeys": [
+        "15496:257:SF1391:2022-05-17:13173:1"
+      ],
+      "strongBaselineKeys": [],
+      "strongManifestPin": null,
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1712",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "cef63b4cc30a6263ec026e2b67254cc1bc59bfb986fcd2863ce791224ce98010",
+      "bodySha256": "51698bbd49f7e2ea4bd8957e823f51671c297a8ca5cda5f6574485630c5cce9c",
+      "bodyBytes": 87489,
+      "expectedBodySha256": "51698bbd49f7e2ea4bd8957e823f51671c297a8ca5cda5f6574485630c5cce9c",
+      "baselineChoiceKeys": [
+        "15496:257:SF1712:2021-05-15:7085:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF1712:2021-05-15:7085:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "51698bbd49f7e2ea4bd8957e823f51671c297a8ca5cda5f6574485630c5cce9c",
+        "bytes": 87489,
+        "choiceKeys": [
+          "15496:257:SF1712:2021-05-15:7085:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1782",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "90222b8b26746cd821ace7dbecf5bec6ad6ea348452ec2dce63603c86de451fd",
+      "bodySha256": "a04ae7b2f3188f0cbfad8ed2ee198771e0cbc99d6848f5dbf5b1693914de31e2",
+      "bodyBytes": 87442,
+      "expectedBodySha256": "a04ae7b2f3188f0cbfad8ed2ee198771e0cbc99d6848f5dbf5b1693914de31e2",
+      "baselineChoiceKeys": [
+        "15496:257:SF1782:2022-02-28:7936:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF1782:2022-02-28:7936:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "a04ae7b2f3188f0cbfad8ed2ee198771e0cbc99d6848f5dbf5b1693914de31e2",
+        "bytes": 87442,
+        "choiceKeys": [
+          "15496:257:SF1782:2022-02-28:7936:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1807",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "f29d2244c5c776c07c954a6238782d9d6e3be5cfa3feb1ba9d01e35c73934305",
+      "bodySha256": "241c4accf70e23b071abe30246bb1dc0a175b7826e3e7081336ca8a5f7696de8",
+      "bodyBytes": 87438,
+      "expectedBodySha256": "241c4accf70e23b071abe30246bb1dc0a175b7826e3e7081336ca8a5f7696de8",
+      "baselineChoiceKeys": [
+        "15496:257:SF1807:2021-05-14:7077:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF1807:2021-05-14:7077:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "241c4accf70e23b071abe30246bb1dc0a175b7826e3e7081336ca8a5f7696de8",
+        "bytes": 87438,
+        "choiceKeys": [
+          "15496:257:SF1807:2021-05-14:7077:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2736",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "08417b9e03e1036bf11a9ae9f178ce7095f98102dce995f28bb909d1e9fcbafc",
+      "bodySha256": "29bcda927c17f0234a6d3d4755564c12cca91213b8d298e4c1fb56b84ceedfa7",
+      "bodyBytes": 87504,
+      "expectedBodySha256": "29bcda927c17f0234a6d3d4755564c12cca91213b8d298e4c1fb56b84ceedfa7",
+      "baselineChoiceKeys": [
+        "15496:257:SF2736:2022-04-04:8788:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF2736:2022-04-04:8788:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "29bcda927c17f0234a6d3d4755564c12cca91213b8d298e4c1fb56b84ceedfa7",
+        "bytes": 87504,
+        "choiceKeys": [
+          "15496:257:SF2736:2022-04-04:8788:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2774",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "901d415c3ba60d451b34ca27a975984102d53fd6552930195cf56916f2af50f1",
+      "bodySha256": "98ac45d646fa36dafc8197fea70b41f2efe05955ea3ab6f2ea587f8afbb3ddc2",
+      "bodyBytes": 87436,
+      "expectedBodySha256": "98ac45d646fa36dafc8197fea70b41f2efe05955ea3ab6f2ea587f8afbb3ddc2",
+      "baselineChoiceKeys": [
+        "15496:257:SF2774:2022-02-24:7890:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF2774:2022-02-24:7890:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "98ac45d646fa36dafc8197fea70b41f2efe05955ea3ab6f2ea587f8afbb3ddc2",
+        "bytes": 87436,
+        "choiceKeys": [
+          "15496:257:SF2774:2022-02-24:7890:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2922",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "29e03f383dc9469020cf2f34a4efa6c96fe7d69364f11dac772b84dac1937c77",
+      "bodySha256": "92aab315cc7570314e51d847994781c11e9753ac599774a6353ecc7183f9f341",
+      "bodyBytes": 87502,
+      "expectedBodySha256": "92aab315cc7570314e51d847994781c11e9753ac599774a6353ecc7183f9f341",
+      "baselineChoiceKeys": [
+        "15496:257:SF2922:2022-05-17:13183:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF2922:2022-05-17:13183:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "92aab315cc7570314e51d847994781c11e9753ac599774a6353ecc7183f9f341",
+        "bytes": 87502,
+        "choiceKeys": [
+          "15496:257:SF2922:2022-05-17:13183:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2957",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "3ff8ab7b46aeb9af4668995e3197782ab75f90649a9fc8db7115a13ae1c62145",
+      "bodySha256": "87536048d0ffb609a06a00c355509d373a9ac21bee247428bdeb5fc7f4ffdae4",
+      "bodyBytes": 87480,
+      "expectedBodySha256": "87536048d0ffb609a06a00c355509d373a9ac21bee247428bdeb5fc7f4ffdae4",
+      "baselineChoiceKeys": [
+        "15496:257:SF2957:2022-02-24:7891:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF2957:2022-02-24:7891:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "87536048d0ffb609a06a00c355509d373a9ac21bee247428bdeb5fc7f4ffdae4",
+        "bytes": 87480,
+        "choiceKeys": [
+          "15496:257:SF2957:2022-02-24:7891:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3107",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "ce7b2084c5c8fafcf36a96d924cfcc1e95d307211e3e3846cb3412be69f2c25e",
+      "bodySha256": "8555bd3491df16fcfca6f1e0f37d64467362196e24f33488ed4b6ec9eefae3fd",
+      "bodyBytes": 87475,
+      "expectedBodySha256": "8555bd3491df16fcfca6f1e0f37d64467362196e24f33488ed4b6ec9eefae3fd",
+      "baselineChoiceKeys": [
+        "15496:257:SF3107:2022-05-20:13245:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF3107:2022-05-20:13245:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "8555bd3491df16fcfca6f1e0f37d64467362196e24f33488ed4b6ec9eefae3fd",
+        "bytes": 87475,
+        "choiceKeys": [
+          "15496:257:SF3107:2022-05-20:13245:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3288",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "8b1a8eedad2ab400c61d9591745dfe2ca289ca66d12b63abddf59b76632dc0ae",
+      "bodySha256": "b3d72c55337cbd8d947c816f332a6c982ee309b35d8138322e88f721bb070799",
+      "bodyBytes": 87404,
+      "expectedBodySha256": "b3d72c55337cbd8d947c816f332a6c982ee309b35d8138322e88f721bb070799",
+      "baselineChoiceKeys": [
+        "15496:257:SF3288:2022-05-18:13193:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF3288:2022-05-18:13193:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "b3d72c55337cbd8d947c816f332a6c982ee309b35d8138322e88f721bb070799",
+        "bytes": 87404,
+        "choiceKeys": [
+          "15496:257:SF3288:2022-05-18:13193:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3338",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "4773a81df106efa3c3b3cdec9fbec361002a91cbec7d6d4001f606c66b310a62",
+      "bodySha256": "5d5b31994d1c7e4f813cbc3fb0494346cdc43d41af8fa4d7b33c75727f0b1ec4",
+      "bodyBytes": 87473,
+      "expectedBodySha256": "5d5b31994d1c7e4f813cbc3fb0494346cdc43d41af8fa4d7b33c75727f0b1ec4",
+      "baselineChoiceKeys": [
+        "15496:257:SF3338:2022-05-20:13246:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF3338:2022-05-20:13246:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "5d5b31994d1c7e4f813cbc3fb0494346cdc43d41af8fa4d7b33c75727f0b1ec4",
+        "bytes": 87473,
+        "choiceKeys": [
+          "15496:257:SF3338:2022-05-20:13246:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3372",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "59b5cf6eb2c5234baad6ad8edcee891d6fbbb57edabae376a1d31b20528f07de",
+      "bodySha256": "a8e1e267eab39e9477d72eadc8ec2b32a851061d898d5ba8773546dc5c9cf019",
+      "bodyBytes": 87465,
+      "expectedBodySha256": "a8e1e267eab39e9477d72eadc8ec2b32a851061d898d5ba8773546dc5c9cf019",
+      "baselineChoiceKeys": [
+        "15496:257:SF3372:2022-03-24:8433:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF3372:2022-03-24:8433:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "a8e1e267eab39e9477d72eadc8ec2b32a851061d898d5ba8773546dc5c9cf019",
+        "bytes": 87465,
+        "choiceKeys": [
+          "15496:257:SF3372:2022-03-24:8433:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3503",
+      "terminalState": "archived_existing_choices_verified",
+      "receiptSha256": "20cb66a7c0bf2656099052d4c5118162c6186a7d61a79e7488c786c21227d934",
+      "bodySha256": "0a0e00970fd4912468f41afee3b0229b97bb4b33305ecd324fbb12f1a78f9ab3",
+      "bodyBytes": 87460,
+      "expectedBodySha256": "0a0e00970fd4912468f41afee3b0229b97bb4b33305ecd324fbb12f1a78f9ab3",
+      "baselineChoiceKeys": [
+        "15496:257:SF3503:2022-05-20:13248:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF3503:2022-05-20:13248:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "0a0e00970fd4912468f41afee3b0229b97bb4b33305ecd324fbb12f1a78f9ab3",
+        "bytes": 87460,
+        "choiceKeys": [
+          "15496:257:SF3503:2022-05-20:13248:1"
+        ]
+      },
+      "disposition": "PROVISIONAL_REUSE_AFTER_INDEPENDENT_CLEARANCE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0026",
+      "terminalState": "HOUSE_ORIGINAL_MOTION_MISMATCH",
+      "receiptSha256": null,
+      "bodySha256": null,
+      "bodyBytes": null,
+      "expectedBodySha256": "e269ed1561265b20282948c5d0078298558793d8d2d45df5b3955dda3e272125",
+      "baselineChoiceKeys": [
+        "15496:257:SF26:2021-01-28:249:1"
+      ],
+      "strongBaselineKeys": [
+        "15496:257:SF26:2021-01-28:249:1"
+      ],
+      "strongManifestPin": {
+        "sha256": "e269ed1561265b20282948c5d0078298558793d8d2d45df5b3955dda3e272125",
+        "bytes": 99042,
+        "choiceKeys": [
+          "15496:257:SF26:2021-01-28:248:1",
+          "15496:257:SF26:2021-01-28:249:1",
+          "15496:257:SF26:2021-01-28:249:2"
+        ]
+      },
+      "disposition": "MOTION_MISMATCH_RESEARCH_ONLY",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    }
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "activationAllowed": false
+}

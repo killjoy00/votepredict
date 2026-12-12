@@ -1,0 +1,52 @@
+// One exact remaining #1697 baseline PDF layout hold. Research only.
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {capture} from './probe-2027-minnesota-targeted-journal-questions.mjs';
+import {readPdf,fetchPdf,extractRolls,canonicalRoster} from './probe-2027-minnesota-journal-recovery.mjs';
+import {parseFrozenPanel,compatible} from './probe-2027-minnesota-journal-ambiguity.mjs';
+const root='docs/evaluation/source-proof/';
+const read=n=>JSON.parse(readFileSync(root+n+'.json','utf8'));
+const check=(v,m)=>{if(!v)throw Error(m)};
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const fold=s=>s.normalize('NFKC').replace(/\u00ad/g,'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/\s+/g,' ').trim();
+const safe={originalRetained:false,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,newStrongPromotion:false,activationAllowed:false};
+const key='15496:257:HF4293:2022-04-26:11479:10';
+const header='Those who voted in the negative were:';
+const question='The question was taken on the Olson, B., motion and the roll was called.';
+const tally=question+' There were 63 yeas and 70 nays as follows:';
+const name=/^(?:Spk\. )?[A-Z][\p{L}'-]*(?: [A-Z][\p{L}'-]*)?(?:, (?:[A-Z]\. ?){1,3})?$/u;
+const pin=(v,p)=>check(v.length===p.bytes&&sha(v)===p.sha256,'SOURCE_PIN_DRIFT');
+async function main(){
+ check(process.env.GITHUB_REPOSITORY==='killjoy00/votepredict'&&process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_HEAD_REF==='evidence/1697-mn-source-verification-checkpoint'&&process.env.GITHUB_RUN_ATTEMPT==='1'&&/^\d+$/.test(process.env.GITHUB_RUN_ID??'')&&!process.env.NEON_API_KEY&&!process.env.DATABASE_URL&&!process.env.NEON_DATABASE_URL&&!process.env.DATABASE_URL_UNPOOLED,'KEYLESS_GATE');
+ const old=read('2027-minnesota-final-baseline-layout-and-size-diagnostic-20261210');
+ const h=old.layoutRows.find(x=>x.key===key), t=read('2027-minnesota-baseline-residual-replay-20261210-shard-1').rows.find(x=>x.key===key);
+ check(old.runId===48707307240&&h.status==='HOLD_REVIEW_REQUIRED'&&h.matchesExact.length===0&&t.detailSourceUrl===h.detail.url&&t.journal.url===h.journal.url&&t.journal.sha256===h.journal.sha256&&t.detailBodySha256===h.detail.sha256,'SCOPE');
+ check(h.detail.url==='https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293'&&h.journal.url==='https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf'&&h.detail.bytes+h.journal.bytes<4194304&&h.detail.bytes<=2097152&&h.journal.bytes<=2097152,'URL_BUDGET');
+ const budget={bytes:0,requests:0,started:Date.now()};
+ const d=await capture(h.detail.url,budget);pin(d.raw,h.detail);
+ const panel=parseFrozenPanel(d.html,t);
+ for(const f of ['ordinal','description','amendment','canonicalRosterSha256','namedListSha256'])check(panel[f]===h.panel[f],'PANEL_DRIFT');
+ const raw=await fetchPdf(h.journal.url,budget);pin(raw,h.journal);
+ const parsed=readPdf(raw,h.journal.date,h.journal.day);
+ check(parsed.segments.length===1&&parsed.duplicatedPages.length===0,'PAGE_IDENTITY');
+ const original=parsed.segments[0].blocks;
+ const q=original.map((b,i)=>({b,i})).filter(x=>x.b.page===11479&&x.b.s===tally);check(q.length===1,'QUESTION_UNIQUE');
+ const n=original.map((b,i)=>({b,i})).filter(x=>x.b.page===11480&&x.b.s.startsWith(header+' '));check(n.length===1&&n[0].i===q[0].i+65&&original[n[0].i+1]?.s==='The motion did not prevail.','ADJACENCY');
+ const yes=original.slice(q[0].i+2,n[0].i).map(b=>b.s);check(original[q[0].i+1]?.s==='Those who voted in the affirmative were:'&&yes.length===63&&yes.every(s=>name.test(s)),'YES_ROSTER');
+ const first=parsed.firstPrintedPage,phys=11480-first+1;check(Number.isInteger(phys)&&phys>0&&phys<=parsed.headers,'PAGE_INDEX');
+ let temp,layout;
+ try{temp=mkdtempSync(join(tmpdir(),'mn-1697-inline-negative-'));const file=join(temp,'source.pdf');writeFileSync(file,raw,{mode:0o600});layout=execFileSync('pdftotext',['-f',String(phys),'-l',String(phys),'-layout',file,'-'],{encoding:'utf8',timeout:15000,maxBuffer:300000,stdio:['ignore','pipe','ignore']});}finally{if(temp)rmSync(temp,{recursive:true,force:true})}
+ const blocks=layout.split(/\n\s*\n/).filter(s=>fold(s)===n[0].b.s);check(blocks.length===1,'RAW_PARAGRAPH_PARITY');
+ const names=blocks[0].replace(header,'').split('\n').filter(s=>s.trim()).flatMap(s=>s.trim().split(/ {2,}|\t+/).map(fold).filter(Boolean));
+ check(names.length===70&&names.every(s=>name.test(s))&&fold(header+' '+names.join(' '))===n[0].b.s,'NEGATIVE_ROSTER');
+ check(canonicalRoster(yes,names)===panel.canonicalRosterSha256,'FULL_ROSTER_PARITY');
+ const transformed={...parsed,segments:[{...parsed.segments[0],blocks:[...original.slice(0,n[0].i),{page:11480,s:header},...names.map(s=>({page:11480,s})),...original.slice(n[0].i+1)]}]};
+ const matches=extractRolls(transformed).rolls.filter(x=>x.firstPrintedPage===11479&&x.lastPrintedPage===11480&&x.question===question&&x.yeas===63&&x.nays===70&&x.choices['15496']==='yea'&&x.canonicalRosterSha256===panel.canonicalRosterSha256);
+ check(matches.length===1,'EXACT_ROLL');
+ const anchor=h.context.anchor;check(anchor.page===11479&&original.slice(Math.max(0,q[0].i-10),q[0].i).some(b=>b.s===anchor.text&&sha(b.s)===anchor.sha256),'MOTION_ANCHOR');
+ console.log('MN_INLINE_RESULT '+JSON.stringify({key,priorRunId:old.runId,detail:h.detail,journal:h.journal,panel,originalNegativeBlock:{page:11480,text:n[0].b.s,sha256:sha(n[0].b.s)},rawParagraphSha256:sha(blocks[0]),yes,nay:names,exactMatch:{...matches[0],semantic:compatible(panel,matches[0])},anchor,status:'EXACT_ROSTER_CONTEXT_REVIEW_REQUIRED',...safe}));
+}
+main().catch(e=>{console.error('HOLD_DIAGNOSTIC '+String(e?.message??'error'));process.exitCode=1});

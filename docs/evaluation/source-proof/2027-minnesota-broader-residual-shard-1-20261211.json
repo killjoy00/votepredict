@@ -1,0 +1,3577 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "f3c4964f53b50040589f66d4c8fb04f877f89bf0",
+  "runId": 48926403547,
+  "protectedOperations": false,
+  "rawBodiesRetained": false,
+  "canonicalAdmission": false,
+  "serving": false,
+  "jobId": 150477860649,
+  "shard": 1,
+  "rows": [
+    {
+      "key": "15393:239:HF1863:2014-04-10:9767:2",
+      "bill": "HF1863",
+      "date": "2014-04-10",
+      "publisherPage": "9767",
+      "choice": "nay",
+      "yeas": 56,
+      "nays": 74,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1863",
+        "sha256": "eb6657fd61ac7c9bd3bace3a83782734e80df5e6e61308b17b7865249770434e",
+        "bytes": 111025
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0410087.htm",
+        "sha256": "6b85c1ec3763a093c43ca8bdf22b21a8bdbab3e6c5b19138cb115c795ef5ff35",
+        "bytes": 985683,
+        "date": "2014-04-10",
+        "day": 87,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "ROSTER_ON_OTHER_PAGE",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 1863 CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "A14-1111 Torkelson",
+        "canonicalRosterSha256": "45216d69dd6f97244ebb627a376ad438f66b5dbc6b7afc3f8044e0e25041d851",
+        "namedListSha256": "fa2f91b3a2d2d334c9969e83202d379cba33d6a7da1ecb12b36ba3600f22bc52"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 0,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:2184",
+          "firstPrintedPage": 9797,
+          "lastPrintedPage": 9797,
+          "question": "The question was taken on the amendment to the amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 74,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 9796,
+              "text": "Subd. 3. Report to governor. On or before October 1 of each odd-numbered year, the Environmental Quality Board commissioner of the Pollution Control Agency shall transmit to the governor a draft of the written report on the energy and environmental strategy of the state. The governor may change the report and may request additional information or data from any department or agency of the state responsible for issues listed in section 116D.10, clause (1). Any such requested additional information or data shall be prepared and submitted promptly to the governor."
+            },
+            {
+              "page": 9796,
+              "text": "Sec. 20. Minnesota Statutes 2012, section 216C.18, subdivision 2, is amended to read:"
+            },
+            {
+              "page": 9796,
+              "text": "Subd. 2. Draft report; public meeting. Prior to the preparation of a final report, the commissioner shall issue a draft report to the Environmental Quality Board and any person, upon request, and shall hold a public meeting. Notice of the public meeting shall be provided to each regional development commission."
+            },
+            {
+              "page": 9796,
+              "text": "Sec. 21. REVISOR'S INSTRUCTION."
+            },
+            {
+              "page": 9796,
+              "text": "The revisor of statutes shall change the term \"Environmental Quality Board,\" or \"board\" when referring thereto, to \"commissioner of natural resources,\" or \"commissioner\" wherever it appears in Minnesota Statutes, sections 116G.01 to 116G.14, and section 116G.151.\""
+            },
+            {
+              "page": 9796,
+              "text": "Page 5, delete section 4 and insert:"
+            },
+            {
+              "page": 9796,
+              "text": "\"Sec. 22. REPEALER."
+            },
+            {
+              "page": 9796,
+              "text": "(a) Minnesota Statutes 2012, sections 40A.122; 84.964; 103A.403; 103A.43; 103F.518, subdivision 11; 103F.614; 115A.32; 115A.33; 115A.34; 115A.35; 115A.36; 115A.37; 115A.38; 115A.39; 116C.02; 116C.03, subdivisions 1, 2a, 3a, and 6; 116C.04, subdivisions 1, 2, 3, 4, 7, 10, and 11; 116C.06; 116C.08; 116C.71, subdivisions 1c and 2a; 116C.711; 116C.712; 116C.721; 116C.722; 116C.724, subdivisions 2 and 3; and 473H.15, are repealed."
+            },
+            {
+              "page": 9796,
+              "text": "(b) Minnesota Statutes 2013 Supplement, section 116C.03, subdivisions 2, 4, and 5, are repealed.\""
+            },
+            {
+              "page": 9796,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 9796,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 9796,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "fcba90f87c632256ee53fd5e7b65be87828a66f180559ea285c7035ec749c001",
+          "canonicalRosterSha256": "45216d69dd6f97244ebb627a376ad438f66b5dbc6b7afc3f8044e0e25041d851",
+          "journalContextSha256": "7e8391b12affc289b83323c1142fbdecb7ca082b81619b18351315ef82dde873",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": null,
+            "expectedNested": true,
+            "actualNested": true,
+            "match": true
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 9791,
+              "index": 2088,
+              "text": "Torkelson moved to amend the Peppin amendment to H. F. No. 1863, the first engrossment, as amended, as follows:",
+              "sha256": "36d7f4d8e928300a6a8ce6a2d8366e2551ff832ad55b5c0bdbf8491e79003c7a",
+              "bills": [
+                "HF1863"
+              ]
+            },
+            "anchor": {
+              "page": 9791,
+              "index": 2088,
+              "text": "Torkelson moved to amend the Peppin amendment to H. F. No. 1863, the first engrossment, as amended, as follows:",
+              "sha256": "36d7f4d8e928300a6a8ce6a2d8366e2551ff832ad55b5c0bdbf8491e79003c7a",
+              "bills": [
+                "HF1863"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 9775,
+                "index": 1727,
+                "text": "H. F. No. 1863 was reported to the House.",
+                "sha256": "a6a609a89764fbf5dc4eda9ec9fa1313c4674716ed27343fc745cc2f18b557e5",
+                "bills": [
+                  "HF1863"
+                ]
+              },
+              {
+                "page": 9775,
+                "index": 1728,
+                "text": "Kahn moved to amend H. F. No. 1863, the first engrossment, as follows:",
+                "sha256": "2cc4076c6457ee0ed3afa5791ec26ed94d1605836c004b3020afbe0192545582",
+                "bills": [
+                  "HF1863"
+                ]
+              },
+              {
+                "page": 9776,
+                "index": 1865,
+                "text": "Barrett offered an amendment to H. F. No. 1863, the first engrossment, as amended.",
+                "sha256": "c8d29bb414d8945f77c91817d83e6c12ed39ca53d9369e988704ec6761bebdb5",
+                "bills": [
+                  "HF1863"
+                ]
+              },
+              {
+                "page": 9776,
+                "index": 1870,
+                "text": "Peppin moved to amend H. F. No. 1863, the first engrossment, as amended, as follows:",
+                "sha256": "bc1acad2950fc72408550cb1362e149c2fd59f54eeec99d1809c08c990cc566e",
+                "bills": [
+                  "HF1863"
+                ]
+              },
+              {
+                "page": 9791,
+                "index": 2088,
+                "text": "Torkelson moved to amend the Peppin amendment to H. F. No. 1863, the first engrossment, as amended, as follows:",
+                "sha256": "36d7f4d8e928300a6a8ce6a2d8366e2551ff832ad55b5c0bdbf8491e79003c7a",
+                "bills": [
+                  "HF1863"
+                ]
+              }
+            ],
+            "chainLength": 96,
+            "chainSha256": "2169e58282e19fb5902e399b858356f262322c964bd3d728b4c8343f69372b3b",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 9791,
+                "text": "Torkelson moved to amend the Peppin amendment to H. F. No. 1863, the first engrossment, as amended, as follows:",
+                "sha256": "36d7f4d8e928300a6a8ce6a2d8366e2551ff832ad55b5c0bdbf8491e79003c7a"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:HF2217:2014-04-10:9768:1",
+      "bill": "HF2217",
+      "date": "2014-04-10",
+      "publisherPage": "9768",
+      "choice": "yea",
+      "yeas": 126,
+      "nays": 1,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2217",
+        "sha256": "f9063cdf591168431421a48ad05950afab9e0a5b478fb9f4467ad33d567b42c7",
+        "bytes": 87459
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0410087.htm",
+        "sha256": "6b85c1ec3763a093c43ca8bdf22b21a8bdbab3e6c5b19138cb115c795ef5ff35",
+        "bytes": 985683,
+        "date": "2014-04-10",
+        "day": 87,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "ROSTER_ON_OTHER_PAGE",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2217 CALENDAR FOR THE DAY Passage, as amended by the Senate",
+        "amendment": "",
+        "canonicalRosterSha256": "3e1a6bd19a6d395aba675ee6b9dfaca0ee695259b5954eba9e21901962227cd4",
+        "namedListSha256": "7ce9428fa2dbc44aa5c4083f2395d066c3416acabd0576a85ccf03652bbb0311"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 0,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:182",
+          "firstPrintedPage": 9763,
+          "lastPrintedPage": 9764,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 126,
+          "nays": 1,
+          "choices": {
+            "15393": "yea",
+            "15496": null,
+            "15524": null
+          },
+          "bill": "HF2217",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 9763,
+            "text": "H. F. No. 2217, A bill for an act relating to state government; changing provisions in grants management process and contract management; providing an encumbrance exception in the grant process; amending Minnesota Statutes 2012, sections 16B.98, subdivision 5, by adding a subdivision; 16C.05, subdivision 2.",
+            "textSha256": "03cd39e48e3eea33b345285390201b205708a94618691f672d839aba50be2c00"
+          },
+          "contextTail": [
+            {
+              "page": 9762,
+              "text": "The bill was read for the first time."
+            },
+            {
+              "page": 9762,
+              "text": "Halverson moved that S. F. No. 1732 and H. F. No. 1960, now on the General Register, be referred to the Chief Clerk for comparison. The motion prevailed."
+            },
+            {
+              "page": 9763,
+              "text": "S. F. No. 2066, A bill for an act relating to state government; creating a Legislative Commission on Data Practices and Personal Data Privacy; proposing coding for new law in Minnesota Statutes, chapter 3."
+            },
+            {
+              "page": 9763,
+              "text": "The bill was read for the first time."
+            },
+            {
+              "page": 9763,
+              "text": "Holberg moved that S. F. No. 2066 and H. F. No. 2120, now on the General Register, be referred to the Chief Clerk for comparison. The motion prevailed."
+            },
+            {
+              "page": 9763,
+              "text": "CALENDAR FOR THE DAY"
+            },
+            {
+              "page": 9763,
+              "text": "H. F. No. 2217 was reported to the House."
+            },
+            {
+              "page": 9763,
+              "text": "Murphy, M., moved to amend H. F. No. 2217 as follows:"
+            },
+            {
+              "page": 9763,
+              "text": "Page 2, line 11, after the period, insert \"For a grant funded in whole or in part with state general obligation bond proceeds, an agency may permit incurring of expenses under this subdivision only with prior approval of the Commissioner of Management and Budget.\""
+            },
+            {
+              "page": 9763,
+              "text": "The motion prevailed and the amendment was adopted."
+            },
+            {
+              "page": 9763,
+              "text": "H. F. No. 2217, A bill for an act relating to state government; changing provisions in grants management process and contract management; providing an encumbrance exception in the grant process; amending Minnesota Statutes 2012, sections 16B.98, subdivision 5, by adding a subdivision; 16C.05, subdivision 2."
+            },
+            {
+              "page": 9763,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "63391036bd72c50f2fc6726c794963352075dbe38a1ee4ff84df587f82e2ab4d",
+          "canonicalRosterSha256": "3e1a6bd19a6d395aba675ee6b9dfaca0ee695259b5954eba9e21901962227cd4",
+          "journalContextSha256": "9efaf10ac3f9c1e1b3c125f5c63b64de1887ab947d77490b60170d6c8ac14c0e",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 9763,
+              "index": 180,
+              "text": "H. F. No. 2217, A bill for an act relating to state government; changing provisions in grants management process and contract management; providing an encumbrance exception in the grant process; amending Minnesota Statutes 2012, sections 16B.98, subdivision 5, by adding a subdivision; 16C.05, subdivision 2.",
+              "sha256": "03cd39e48e3eea33b345285390201b205708a94618691f672d839aba50be2c00",
+              "bills": [
+                "HF2217"
+              ]
+            },
+            "anchor": {
+              "page": 9763,
+              "index": 180,
+              "text": "H. F. No. 2217, A bill for an act relating to state government; changing provisions in grants management process and contract management; providing an encumbrance exception in the grant process; amending Minnesota Statutes 2012, sections 16B.98, subdivision 5, by adding a subdivision; 16C.05, subdivision 2.",
+              "sha256": "03cd39e48e3eea33b345285390201b205708a94618691f672d839aba50be2c00",
+              "bills": [
+                "HF2217"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 9763,
+                "index": 176,
+                "text": "H. F. No. 2217 was reported to the House.",
+                "sha256": "92295f81c6e6c58059ee35416af9101715ee67c7f6e6d8f471ac4db6985c64dc",
+                "bills": [
+                  "HF2217"
+                ]
+              },
+              {
+                "page": 9763,
+                "index": 177,
+                "text": "Murphy, M., moved to amend H. F. No. 2217 as follows:",
+                "sha256": "3ee75bfe6e0f5fb63bf586c9d82496f644725866cdd67a8db90448323faed549",
+                "bills": [
+                  "HF2217"
+                ]
+              },
+              {
+                "page": 9763,
+                "index": 180,
+                "text": "H. F. No. 2217, A bill for an act relating to state government; changing provisions in grants management process and contract management; providing an encumbrance exception in the grant process; amending Minnesota Statutes 2012, sections 16B.98, subdivision 5, by adding a subdivision; 16C.05, subdivision 2.",
+                "sha256": "03cd39e48e3eea33b345285390201b205708a94618691f672d839aba50be2c00",
+                "bills": [
+                  "HF2217"
+                ]
+              }
+            ],
+            "chainLength": 2,
+            "chainSha256": "d64130044fa3832bddb3f5bbec9039fb4af47aeb3848db8b7a8eda28076e3697",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 9763,
+                "text": "The bill was read for the third time, as amended, and placed upon its final passage.",
+                "sha256": "4427f84658ecc5e09c71343be13b821c1cc654de7802620b20d8217a81412c3b"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:HF1160:2013-04-19:3586:3",
+      "bill": "HF1160",
+      "date": "2013-04-19",
+      "publisherPage": "3586",
+      "choice": "nay",
+      "yeas": 59,
+      "nays": 69,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1160",
+        "sha256": "889a15144c3145c1df2566f850657d5e1647238652721da18a5a3abcee933516",
+        "bytes": 122521
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0419039.htm",
+        "sha256": "756e259a5997476e25843e8a48fc121120d5a70a03ecbec06e6f09a67fb9aa99",
+        "bytes": 1875598,
+        "date": "2013-04-19",
+        "day": 39,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 3,
+        "description": "H.F. NO. 1160 CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "H1160A14 Drazkowski",
+        "canonicalRosterSha256": "c8a776562f91b501d2799003c85f5adbd783971ba357d058cb68a8b3aff93a70",
+        "namedListSha256": "6cf9740e113ffb0fcb2bacb0006c2b597341e6df8c056d5bf2cddb021a8f2e90"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:1839",
+          "firstPrintedPage": 3586,
+          "lastPrintedPage": 3586,
+          "question": "The question was taken on the amendment to the amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+          "yeas": 59,
+          "nays": 69,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 3585,
+              "text": "Drazkowski moved to amend his amendment to H. F. No. 1160, the second engrossment, as follows:"
+            },
+            {
+              "page": 3585,
+              "text": "Page 1, after line 1, insert:"
+            },
+            {
+              "page": 3585,
+              "text": "\"Page 2, line 13, delete \"31,593,000\" and insert \"31,585,000\" and delete \"32,481,000\" and insert \"32,469,000\""
+            },
+            {
+              "page": 3585,
+              "text": "Page 3, line 1, delete \"10,547,000\" and insert \"10,545,000\" and delete \"10,932,000\" and insert \"10,927,000\""
+            },
+            {
+              "page": 3585,
+              "text": "Page 3, line 5, delete \"246,327,000\" and insert \"246,277,000\" and delete \"255,455,000\" and insert \"255,348,000\""
+            },
+            {
+              "page": 3586,
+              "text": "Page 4, line 1, before \"From\" insert \"(a) Transcripts.\""
+            },
+            {
+              "page": 3586,
+              "text": "Page 4, after line 3, insert:"
+            },
+            {
+              "page": 3586,
+              "text": "\"(b) Lawyer registration fee. The $75 increase in the annual lawyer registration fee allocated to the Board of Public Defense and imposed by administrative order no. ADM10-8002 is extended indefinitely. The state court administrator shall forward the fees to the commissioner of management and budget for deposit in the public defender fee account in the special revenue fund established in section 481.22.\"\""
+            },
+            {
+              "page": 3586,
+              "text": "Page 1, line 3, delete \"135\" and insert \"65\""
+            },
+            {
+              "page": 3586,
+              "text": "Page 1, after line 4, insert:"
+            },
+            {
+              "page": 3586,
+              "text": "\"Adjust amounts accordingly\""
+            },
+            {
+              "page": 3586,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "8b6fa5a30f48e46d4dd973d98d73ddbd48ecff9c52ba78122cee95ea5fa23586",
+          "canonicalRosterSha256": "c8a776562f91b501d2799003c85f5adbd783971ba357d058cb68a8b3aff93a70",
+          "journalContextSha256": "4e50ba6bc144dc45ed366e358c83ae67df0705d5e3a423533440c9c33f9ca51f",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "drazkowski",
+            "actor": null,
+            "expectedNested": true,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 3585,
+              "index": 1827,
+              "text": "Drazkowski moved to amend his amendment to H. F. No. 1160, the second engrossment, as follows:",
+              "sha256": "d15cf8de59f53623e237b38fd6093ef26623e6fe46a30802e5b9747cfbd74b87",
+              "bills": [
+                "HF1160"
+              ]
+            },
+            "anchor": {
+              "page": 3585,
+              "index": 1827,
+              "text": "Drazkowski moved to amend his amendment to H. F. No. 1160, the second engrossment, as follows:",
+              "sha256": "d15cf8de59f53623e237b38fd6093ef26623e6fe46a30802e5b9747cfbd74b87",
+              "bills": [
+                "HF1160"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 3583,
+                "index": 1528,
+                "text": "H. F. No. 1160 was reported to the House.",
+                "sha256": "e6a7030a98354c2ac4faae91fe5c4993c3f19606d5b32f8c083a765dfc5cf35c",
+                "bills": [
+                  "HF1160"
+                ]
+              },
+              {
+                "page": 3583,
+                "index": 1529,
+                "text": "Scott moved to amend H. F. No. 1160, the second engrossment, as follows:",
+                "sha256": "e5777589b36be2d83a22dc753132c2b9c1f2b3373e077c32def8cca0a8891aa2",
+                "bills": [
+                  "HF1160"
+                ]
+              },
+              {
+                "page": 3584,
+                "index": 1666,
+                "text": "O'Neill moved to amend H. F. No. 1160, the second engrossment, as follows:",
+                "sha256": "b25ac1d92495befd31ba7ef6b75039c2d4e106498613e0020b05e1fe64ee9368",
+                "bills": [
+                  "HF1160"
+                ]
+              },
+              {
+                "page": 3585,
+                "index": 1823,
+                "text": "Drazkowski moved to amend H. F. No. 1160, the second engrossment, as follows:",
+                "sha256": "f73ce3b8e566329bbed7d0f466f9eb5d3db748b3c3b47bc120b9974e324ad12f",
+                "bills": [
+                  "HF1160"
+                ]
+              },
+              {
+                "page": 3585,
+                "index": 1827,
+                "text": "Drazkowski moved to amend his amendment to H. F. No. 1160, the second engrossment, as follows:",
+                "sha256": "d15cf8de59f53623e237b38fd6093ef26623e6fe46a30802e5b9747cfbd74b87",
+                "bills": [
+                  "HF1160"
+                ]
+              }
+            ],
+            "chainLength": 12,
+            "chainSha256": "137e12ab7bc2929cf15f0f7840951f1a944fea6edd9805bd1f2565b16140ac21",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 3585,
+                "text": "Drazkowski moved to amend his amendment to H. F. No. 1160, the second engrossment, as follows:",
+                "sha256": "d15cf8de59f53623e237b38fd6093ef26623e6fe46a30802e5b9747cfbd74b87"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:SF671:2013-04-19:3606:1",
+      "bill": "SF671",
+      "date": "2013-04-19",
+      "publisherPage": "3606",
+      "choice": "nay",
+      "yeas": 58,
+      "nays": 71,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0671",
+        "sha256": "bb0481d57fe47d5efff681d911b2b1c392bf975c84e117c426e06c059ccfad4a",
+        "bytes": 128626
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0419039.htm",
+        "sha256": "756e259a5997476e25843e8a48fc121120d5a70a03ecbec06e6f09a67fb9aa99",
+        "bytes": 1875598,
+        "date": "2013-04-19",
+        "day": 39,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 671 CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "H0724A19 Drazkowski",
+        "canonicalRosterSha256": "b4127dd7a9d0269e92644bf30a6816fecb1c0bdfa8d4eff3630e7564eacfb0c5",
+        "namedListSha256": "75e40415ceed0ee1e5c57eadbf29b8d6fc3b6a736b6bd94a44144b3cc83db383"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:2867",
+          "firstPrintedPage": 3606,
+          "lastPrintedPage": 3606,
+          "question": "The question was taken on the amendment to the amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+          "yeas": 58,
+          "nays": 71,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 3605,
+              "text": "Page 10, after line 33, insert:"
+            },
+            {
+              "page": 3605,
+              "text": "\"Sec. 11. Minnesota Statutes 2012, section 260B.198, subdivision 7, is amended to read:"
+            },
+            {
+              "page": 3605,
+              "text": "(b) A prosecutor may appeal a continuance ordered in contravention of this subdivision. This subdivision does not extend the court's jurisdiction under section 260B.193 and does not apply to an extended jurisdiction juvenile proceeding."
+            },
+            {
+              "page": 3605,
+              "text": "EFFECTIVE DATE. This section is effective August 1, 2013, and applies to offenses committed on or after that date.\""
+            },
+            {
+              "page": 3606,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 3606,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 3606,
+              "text": "Drazkowski moved to amend the Mullery et al amendment to S. F. No. 671, the first engrossment, as amended, as follows:"
+            },
+            {
+              "page": 3606,
+              "text": "Page 1, line 12, delete \"up to three\" and insert \"one\""
+            },
+            {
+              "page": 3606,
+              "text": "Page 1, line 13, delete \"periods\" and insert \"period\" and delete \"each\""
+            },
+            {
+              "page": 3606,
+              "text": "Page 1, line 14, delete \"each\" and insert \"the\""
+            },
+            {
+              "page": 3606,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "c608c18807607aba88b5158fd9476a24312c54fd7ff05daeedb8bcae7355b07c",
+          "canonicalRosterSha256": "b4127dd7a9d0269e92644bf30a6816fecb1c0bdfa8d4eff3630e7564eacfb0c5",
+          "journalContextSha256": "aff1f093892436b01757e71a5a05c2cfbc86fc326f141f42b78a958408a9e5aa",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "drazkowski",
+            "actor": null,
+            "expectedNested": true,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 3606,
+              "index": 2862,
+              "text": "Drazkowski moved to amend the Mullery et al amendment to S. F. No. 671, the first engrossment, as amended, as follows:",
+              "sha256": "020f8c08df57ba51cecc6c6ebd166546cd452352d5c07666f1294277b4dd8e0d",
+              "bills": [
+                "SF671"
+              ]
+            },
+            "anchor": {
+              "page": 3606,
+              "index": 2862,
+              "text": "Drazkowski moved to amend the Mullery et al amendment to S. F. No. 671, the first engrossment, as amended, as follows:",
+              "sha256": "020f8c08df57ba51cecc6c6ebd166546cd452352d5c07666f1294277b4dd8e0d",
+              "bills": [
+                "SF671"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 3595,
+                "index": 2599,
+                "text": "S. F. No. 671 was reported to the House.",
+                "sha256": "927c592f0c38e444c5733835c4b9236cb65eb6d691ba0bc2d51b0bed84993ed3",
+                "bills": [
+                  "SF671"
+                ]
+              },
+              {
+                "page": 3595,
+                "index": 2600,
+                "text": "Paymar moved to amend S. F. No. 671, the first engrossment, as follows:",
+                "sha256": "776710eebfce35fad47994ebd7c113c674463f9909786f78b675d274a7d31d9c",
+                "bills": [
+                  "SF671"
+                ]
+              },
+              {
+                "page": 3603,
+                "index": 2822,
+                "text": "Paymar moved to amend S. F. No. 671, the first engrossment, as amended, as follows:",
+                "sha256": "0bb9894983dc4c0560c6ff612607131e20e9530d91643db17b3d5dc9ec367faf",
+                "bills": [
+                  "SF671"
+                ]
+              },
+              {
+                "page": 3603,
+                "index": 2825,
+                "text": "Paymar moved to amend S. F. No. 671, the first engrossment, as amended, as follows:",
+                "sha256": "0bb9894983dc4c0560c6ff612607131e20e9530d91643db17b3d5dc9ec367faf",
+                "bills": [
+                  "SF671"
+                ]
+              },
+              {
+                "page": 3605,
+                "index": 2854,
+                "text": "Mullery, Cornish and Paymar move to amend S. F. No. 671, the first engrossment, as amended, as follows:",
+                "sha256": "991c04e4906c432fdd188ee4962b02622aa9fdaa9181ee30ef12c7eab013b3b1",
+                "bills": [
+                  "SF671"
+                ]
+              },
+              {
+                "page": 3606,
+                "index": 2862,
+                "text": "Drazkowski moved to amend the Mullery et al amendment to S. F. No. 671, the first engrossment, as amended, as follows:",
+                "sha256": "020f8c08df57ba51cecc6c6ebd166546cd452352d5c07666f1294277b4dd8e0d",
+                "bills": [
+                  "SF671"
+                ]
+              }
+            ],
+            "chainLength": 5,
+            "chainSha256": "45840fe6d217f885483c7fdad95d2dcc54d20ec41c5c447b1697081529cee898",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 3606,
+                "text": "Drazkowski moved to amend the Mullery et al amendment to S. F. No. 671, the first engrossment, as amended, as follows:",
+                "sha256": "020f8c08df57ba51cecc6c6ebd166546cd452352d5c07666f1294277b4dd8e0d"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:SF1589:2013-04-20:3653:6",
+      "bill": "SF1589",
+      "date": "2013-04-20",
+      "publisherPage": "3653",
+      "choice": "yea",
+      "yeas": 67,
+      "nays": 62,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF1589",
+        "sha256": "06845105f3fd36281de84b28186f69828bbd33417c14d09682f12db91f2c822c",
+        "bytes": 168494
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0420040.htm",
+        "sha256": "9891a4d8174c5cf1f1b8bd00b8c8ac2bf051dcc4c1bb0db60602866c5a32a06c",
+        "bytes": 1030466,
+        "date": "2013-04-20",
+        "day": 40,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 6,
+        "description": "S.F. NO. 1589 Unofficial Eng. CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "S1589A38 Murphy, M.",
+        "canonicalRosterSha256": "4440973f2bef6a4bbd137e8bd00ba4fadadd3f67b633a4fe0935404ff16d9a2d",
+        "namedListSha256": "211809562ef63b3d0329a48f26999acfd30aa30792344d7f9bc45a3db3a40dfd"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:1555",
+          "firstPrintedPage": 3653,
+          "lastPrintedPage": 3653,
+          "question": "The question was taken on the amendment to the amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+          "yeas": 67,
+          "nays": 62,
+          "choices": {
+            "15393": "yea",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 3652,
+              "text": "Page 50, after line 25, insert:"
+            },
+            {
+              "page": 3652,
+              "text": "\"Sec. 13. NO DEBIT CARDS FOR REFUNDS."
+            },
+            {
+              "page": 3652,
+              "text": "The commissioner of revenue may not issue a debit card as payment for a refund due to a taxpayer before December 31, 2014. The commissioner of revenue must report by January 15, 2014, on potential data practices issues related to issuance of debit cards as payment for tax refunds. The report must include analysis of issues"
+            },
+            {
+              "page": 3653,
+              "text": "relating to collection, storage, and use of data, and access to data. The report must be sent to the chairs and ranking minority members of house and senate committees with jurisdiction over taxes, state government finance, and civil law, and to the chairs and ranking minority members of the data practices subcommittee of the house civil law committee.\""
+            },
+            {
+              "page": 3653,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 3653,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 3653,
+              "text": "Murphy, M., moved to amend the Holberg amendment to S. F. No. 1589, the unofficial engrossment, as amended, as follows:"
+            },
+            {
+              "page": 3653,
+              "text": "Page 1, line 4, delete \"NO\" and after \"REFUNDS\" insert \"REPORT\""
+            },
+            {
+              "page": 3653,
+              "text": "Page 1, delete line 5"
+            },
+            {
+              "page": 3653,
+              "text": "Page 1, line 6, delete everything before \"The\""
+            },
+            {
+              "page": 3653,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 3653,
+              "text": "The Speaker called Hortman to the Chair."
+            }
+          ],
+          "namedListSha256": "38316729b3335b331debf5bfab34cba27157ad318da3040dd4a37b15419c39c5",
+          "canonicalRosterSha256": "4440973f2bef6a4bbd137e8bd00ba4fadadd3f67b633a4fe0935404ff16d9a2d",
+          "journalContextSha256": "4c17f17fcbd4826f24ff0f0f4caa1363744b72b5f4fbfbdb9158fa69ab0080a6",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "murphy, m",
+            "actor": null,
+            "expectedNested": true,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 3653,
+              "index": 1549,
+              "text": "Murphy, M., moved to amend the Holberg amendment to S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+              "sha256": "294d5dd6da138f15011541e50752d1bd6c5fc891c2f5f07065b99e41d00cde2d",
+              "bills": [
+                "SF1589"
+              ]
+            },
+            "anchor": {
+              "page": 3653,
+              "index": 1549,
+              "text": "Murphy, M., moved to amend the Holberg amendment to S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+              "sha256": "294d5dd6da138f15011541e50752d1bd6c5fc891c2f5f07065b99e41d00cde2d",
+              "bills": [
+                "SF1589"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 3649,
+                "index": 1240,
+                "text": "Benson, M., withdrew his amendment, as amended, to S. F. No. 1589, the unofficial engrossment, as amended.",
+                "sha256": "013c282740e6326852a353c0f7e26fc8f2c96a13c0d3f7332a446b6555bccf08",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3649,
+                "index": 1241,
+                "text": "Sawatzky moved to amend S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "7c2a53a63eb797a8be500630d36dd5dce60aa130fabc9cf7ba9cd05b3457300f",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3650,
+                "index": 1377,
+                "text": "Peppin moved to amend S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "35a1328eda85ef0321c4ca6136f8e5d8625049a9f7283598a98fc2e71ef75a11",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3651,
+                "index": 1393,
+                "text": "Hansen moved to amend the Peppin amendment to S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "fb34bc0fc42cd40be45cc61839172c9af61b6cd43fa753bb0f9ac24429c54397",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3651,
+                "index": 1404,
+                "text": "Peppin withdrew her amendment, as amended, to S. F. No. 1589, the unofficial engrossment, as amended.",
+                "sha256": "b3b558607a6df68e8bd4b2c4afd16fc1aa4392f5de305c47a75752b8a7748bb3",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3651,
+                "index": 1405,
+                "text": "Dettmer offered an amendment to S. F. No. 1589, the unofficial engrossment, as amended.",
+                "sha256": "3c691d864b6e4cbfbb49aead93a9955fc1f5d9ea7186595481354270596ef063",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3652,
+                "index": 1542,
+                "text": "Holberg moved to amend S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "87d806eca31159004cf43e8e9955ef8626eb7a67ffc34480a4fd2700efe6afc4",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3653,
+                "index": 1549,
+                "text": "Murphy, M., moved to amend the Holberg amendment to S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "294d5dd6da138f15011541e50752d1bd6c5fc891c2f5f07065b99e41d00cde2d",
+                "bills": [
+                  "SF1589"
+                ]
+              }
+            ],
+            "chainLength": 6,
+            "chainSha256": "91a1ebb66396150882d96b25bfeb670c426bcb7df6805e1e984b0ec6dfd61320",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 3653,
+                "text": "Murphy, M., moved to amend the Holberg amendment to S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "294d5dd6da138f15011541e50752d1bd6c5fc891c2f5f07065b99e41d00cde2d"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:SF1589:2013-04-20:3655:8",
+      "bill": "SF1589",
+      "date": "2013-04-20",
+      "publisherPage": "3655",
+      "choice": "nay",
+      "yeas": 0,
+      "nays": 55,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF1589",
+        "sha256": "06845105f3fd36281de84b28186f69828bbd33417c14d09682f12db91f2c822c",
+        "bytes": 168494
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0420040.htm",
+        "sha256": "9891a4d8174c5cf1f1b8bd00b8c8ac2bf051dcc4c1bb0db60602866c5a32a06c",
+        "bytes": 1030466,
+        "date": "2013-04-20",
+        "day": 40,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "NO_FULL_ROSTER_MATCH",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 8,
+        "description": "S.F. NO. 1589 CALENDAR FOR THE DAY Amendment",
+        "amendment": "S1589A5 Anderson, S.",
+        "canonicalRosterSha256": "eda8cbb7aac725be4b808c8c9c718ca0a7ce09fa458111206f54756d2ed61f00",
+        "namedListSha256": "e84442846f558b7b795cbc1e83e9ca8c8bdb1ca21ee51bcacd1bd2b5eb00dd5a"
+      },
+      "status": "HOLD_NO_FULL_ROSTER",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 0,
+      "pageMatchCount": 0,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [],
+      "rosterMatchesTruncated": false,
+      "layoutEvidence": {
+        "total": 1,
+        "windows": [
+          {
+            "segment": 0,
+            "tallyBlockIndex": 1829,
+            "page": 3655,
+            "headings": [
+              {
+                "j": 5,
+                "s": "Those who voted in the negative were:"
+              }
+            ],
+            "blocks": [
+              {
+                "page": 3654,
+                "text": "Anderson, S., moved to amend S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "617d901fa70f9dec984780041ea03f3c9d63452370ef92f3b74dd79967622f24"
+              },
+              {
+                "page": 3654,
+                "text": "Page 34, line 5, delete \"the fiscal year beginning July 1 of the odd-numbered year\" and insert \"February 15 of the following year\"",
+                "sha256": "c29b6db0027c12d5ccefc50457f02d6bfe852927afbb0366fb8f36f9b56a3bc7"
+              },
+              {
+                "page": 3654,
+                "text": "Page 34, line 17, delete \"for the fiscal year starting on July 1\"",
+                "sha256": "eccddf03b73ac93abfbdd542e33c53719088837140338091871d5c81360b35c0"
+              },
+              {
+                "page": 3654,
+                "text": "A roll call was requested and properly seconded.",
+                "sha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73"
+              },
+              {
+                "page": 3655,
+                "text": "The question was taken on the Anderson, S., amendment and the roll was called. There were 0 yeas and 55 nays as follows:",
+                "sha256": "61fd2c932ad08aecf2949aa37ce12b886635f66ac6ddfdbc4bf5baf57ee30222"
+              },
+              {
+                "page": 3655,
+                "text": "Those who voted in the negative were:",
+                "sha256": "b346d70afecbecb35a94fd3c177ef5e10136ecad0df8e27d4e356331b7b992fc"
+              },
+              {
+                "page": 3655,
+                "text": "Allen",
+                "sha256": "1670f014790650707eee6c027de573361658cfec15010d58bbc70af14a3ebb8d"
+              },
+              {
+                "page": 3655,
+                "text": "Atkins",
+                "sha256": "a625199cc432cb3d1245c9c6027a43678caa6d093b19813e1572a89f0967adfb"
+              },
+              {
+                "page": 3655,
+                "text": "Benson, J.",
+                "sha256": "d4f8136e5677fd4f10ccc100ba933bd7672ca02a7ec799b267cc7db1d730f0e1"
+              },
+              {
+                "page": 3655,
+                "text": "Bernardy",
+                "sha256": "22a44aba6c526f7b543a3f1a4a981c3ea6bfe56c47bf82b612a3fa273c43d9e3"
+              },
+              {
+                "page": 3655,
+                "text": "Bly",
+                "sha256": "e0ebbb5a85f83bae40b94677dcfabed9a83faabc3627e01dbd0dd2a59fc36bf9"
+              },
+              {
+                "page": 3655,
+                "text": "Brynaert",
+                "sha256": "f5c47517fe54ee5090ef94b44b816a02b248b28469b344af461680f29c572d4c"
+              },
+              {
+                "page": 3655,
+                "text": "Clark",
+                "sha256": "baa4941d577137bd09abfca4f9d82e2d8f43ac76cc9a53ac58006f5341ee541d"
+              },
+              {
+                "page": 3655,
+                "text": "Davnie",
+                "sha256": "dbb1a2d1fe2f08271c6e0035a7703351619afe7fcfcb8c321047e50608b7cbe7"
+              },
+              {
+                "page": 3655,
+                "text": "Dehn, R.",
+                "sha256": "eabf4395106224cffefd52dff7970631663fb5673261315c6d721630fb8e25f7"
+              },
+              {
+                "page": 3655,
+                "text": "Dorholt",
+                "sha256": "48611c767cca7e35ac279cf50f6a712593591a6b1a741e85275d30639949289e"
+              },
+              {
+                "page": 3655,
+                "text": "Falk",
+                "sha256": "309f6bb9203fe9b2a960b094731d0b2a201baeae50f80ddcd4e0fd05a77997e5"
+              },
+              {
+                "page": 3655,
+                "text": "Faust",
+                "sha256": "b84cf1bf2ccd36dfb13947043dcbf706443e9c25846ed0793d3ed2fc989a17f8"
+              },
+              {
+                "page": 3655,
+                "text": "Freiberg",
+                "sha256": "ae67f9e541c5e47248cc8344775523f283b8b3376e630d0c9e3759360d239932"
+              },
+              {
+                "page": 3655,
+                "text": "Fritz",
+                "sha256": "4d9e4930d09c85b93ecfb782eab7c0b987b6d5b50ae648e18057434c6335f641"
+              },
+              {
+                "page": 3655,
+                "text": "Halverson",
+                "sha256": "a2d154ce3e4588a769cc8787cde7e98fbec6635db92fb51f16fdeee17d9cb7c7"
+              },
+              {
+                "page": 3655,
+                "text": "Hansen",
+                "sha256": "f299f553f362279e44d18a0d1e44949b6857be004e3529df1e7b38ef507b0300"
+              },
+              {
+                "page": 3655,
+                "text": "Hausman",
+                "sha256": "8a512d639893193d1260afd86506ffd637b04822eb4c3409324299ea053a2e40"
+              },
+              {
+                "page": 3655,
+                "text": "Hilstrom",
+                "sha256": "a3f3eb2469426a3f755d60931f3949398cffc449672de315852e3838567aabd7"
+              },
+              {
+                "page": 3655,
+                "text": "Hortman",
+                "sha256": "480b82b2d290a29a8890f6df019c2608e66ab876b0ab7426d633fccebb7a9f19"
+              },
+              {
+                "page": 3655,
+                "text": "Huntley",
+                "sha256": "a5b9a8b7c599b6aa6dcfdbc5171c36a90f30f0c648f4cd48ae995fd28df5c2ef"
+              },
+              {
+                "page": 3655,
+                "text": "Isaacson",
+                "sha256": "4ccc223a58442dc9e528807a53db7662f444667d94f9822cc564fcf48e9c7d25"
+              },
+              {
+                "page": 3655,
+                "text": "Johnson, C.",
+                "sha256": "76f5942d0147e57710f2bd3f9a9685d3dee1c60f4a174ab615f01d15f33d6e39"
+              },
+              {
+                "page": 3655,
+                "text": "Johnson, S.",
+                "sha256": "186ef73611d0310dc0cb17d35a456c4be14ba0335c54fe4d7db129f652687a41"
+              },
+              {
+                "page": 3655,
+                "text": "Kahn",
+                "sha256": "832a867161da5728d308811d700e3a1624d808bc610be9fae77fe6ce15135b62"
+              },
+              {
+                "page": 3655,
+                "text": "Laine",
+                "sha256": "d5fb1b6509b0557b7510459f83f4ae0370f9f4176d2f1411ba1dbeda0d87c05c"
+              },
+              {
+                "page": 3655,
+                "text": "Lenczewski",
+                "sha256": "2a92dd8be5b03f8e03757998c7855ba767c3b42fe9f59d314773adc66c6647db"
+              },
+              {
+                "page": 3655,
+                "text": "Lesch",
+                "sha256": "9372a7769891ed0ce6b713de607945c923aff9ce724aa18143d9765cf067c8ef"
+              },
+              {
+                "page": 3655,
+                "text": "Liebling",
+                "sha256": "726b29d44e64ac6e4ac610da623958b89292fcb80a8fef4ed6c1c471619caeec"
+              },
+              {
+                "page": 3655,
+                "text": "Lillie",
+                "sha256": "8e8b13cd04c34006bd020cc0603f1a24b54e15c6729dd27edb4e444f57f94fd6"
+              },
+              {
+                "page": 3655,
+                "text": "Loeffler",
+                "sha256": "1d9de3ce45b00cfe4282888788e82265569eec299a2c39f9b4b32994eae7c9dc"
+              },
+              {
+                "page": 3655,
+                "text": "Mahoney",
+                "sha256": "30cddbd5df79a5ccb0c1de8ab250422536684d85e79603a70137836034570d41"
+              },
+              {
+                "page": 3655,
+                "text": "Mariani",
+                "sha256": "4491af3f048b9f05e453d721e94ef72bf579f978f9df85bc01adac37c454e534"
+              },
+              {
+                "page": 3655,
+                "text": "Marquart",
+                "sha256": "8fc811460a5f26d874705f841156339ee6e813be2f1b9b1d363dc1a4f8db793c"
+              },
+              {
+                "page": 3655,
+                "text": "Masin",
+                "sha256": "0eebf6984ef27c8809396b928ffab7d0ed291ff4317b49151ac9a6838c3a59f6"
+              },
+              {
+                "page": 3655,
+                "text": "Metsa",
+                "sha256": "d9902b7a22c7305af85caf43488dd726f90fc66013d6f0290d8af85166c92678"
+              },
+              {
+                "page": 3655,
+                "text": "Morgan",
+                "sha256": "02281b3b5dd57c4643681b8b113c9d56e9b8f1dc8c30a5bba4c864bdd27d1ed7"
+              },
+              {
+                "page": 3655,
+                "text": "Murphy, E.",
+                "sha256": "0cedab60dfea9fa626f9a1df0aa3140ea95d391a4ea7c9d30d6778ec284419e7"
+              },
+              {
+                "page": 3655,
+                "text": "Nelson",
+                "sha256": "818d0e5ffae3c30dfbe68dbb57896728bc1598d0094467bb378db4cb21a1774c"
+              },
+              {
+                "page": 3655,
+                "text": "Newton",
+                "sha256": "33ebd52a27fb61999f34cceb03eb4750058a5536eaa405df862d8f9c074d4e9d"
+              },
+              {
+                "page": 3655,
+                "text": "Norton",
+                "sha256": "2bc42b202817bdab7d49506d291e3d9624ae0069087a8949c8fcb583c73772b1"
+              },
+              {
+                "page": 3655,
+                "text": "Persell",
+                "sha256": "8da455e5d76696d4c30a246ef25cda0907f097d9a4b6213e3081b661569fe01a"
+              },
+              {
+                "page": 3655,
+                "text": "Radinovich",
+                "sha256": "4c2bd7945530ffec54035599f4552c59c1ff8e44ae016a9709d30c5b417f44ce"
+              },
+              {
+                "page": 3655,
+                "text": "Rosenthal",
+                "sha256": "193bec2005e9f72d1111bd4923f39a23e2d093a2ca8c66f3886512e1218c83e1"
+              },
+              {
+                "page": 3655,
+                "text": "Sawatzky",
+                "sha256": "728d1d4641b7fbeb1b50de0beb6045567238ad4b65b806572c174ed3d3133d62"
+              },
+              {
+                "page": 3655,
+                "text": "Schoen",
+                "sha256": "353f8700d50d49a36c16897f06c1517b14e33be737de32df34c610d4e322b718"
+              },
+              {
+                "page": 3655,
+                "text": "Selcer",
+                "sha256": "395010c60e5ffe042ffc6646602c3ddeb70c06969ece7a8943bf2b9ba76b102e"
+              },
+              {
+                "page": 3655,
+                "text": "Simon",
+                "sha256": "7c6e1bf16286b2bcb2790eee9d42a406f0de86615436d85baf86efa3b7d9eb20"
+              },
+              {
+                "page": 3655,
+                "text": "Simonson",
+                "sha256": "886bfc224b2edeb1db72499beac3e3044260e9946e848dbba360701262488dab"
+              },
+              {
+                "page": 3655,
+                "text": "Slocum",
+                "sha256": "9a1d78bea9a6f979fc3afc9c63819961c08e618a4cab841c4f81f842612eff0e"
+              },
+              {
+                "page": 3655,
+                "text": "Sundin",
+                "sha256": "11a55e8cc9c740ece521ffb8f7cd86f0ddd93cf172b911bf47d2f12d55211f14"
+              },
+              {
+                "page": 3655,
+                "text": "Wagenius",
+                "sha256": "168b5cc87e9abcad9625c58558ca60b50d596690559f012c84516e509b5ee7ce"
+              },
+              {
+                "page": 3655,
+                "text": "Ward, J.E.",
+                "sha256": "56f82ad743d35be140f0580a1b8b614cfdd0d7ac480c57414775d22540344608"
+              },
+              {
+                "page": 3655,
+                "text": "Winkler",
+                "sha256": "1b8536633a3b378a1a1458719a7515053875bfb87ce4f4e1ba2c080ae9577106"
+              },
+              {
+                "page": 3655,
+                "text": "Yarusso",
+                "sha256": "5773e0a09a86622471ecea50a29aa4fc8a2bdd205532ef211b6faacf76cc30a1"
+              },
+              {
+                "page": 3655,
+                "text": "Spk. Thissen",
+                "sha256": "788504338cc4b6411bbb8ccf15bab336bde85748fd6a903aa8b72b3d27db663b"
+              },
+              {
+                "page": 3655,
+                "text": "The motion did not prevail and the amendment was not adopted.",
+                "sha256": "6497423608d9b54055a4813016b10170501a7c10f615ee03aa08df86c073842f"
+              },
+              {
+                "page": 3655,
+                "text": "MOTION FOR RECONSIDERATION",
+                "sha256": "e8854158163f02ecc6b078c64341ab22f6b1254edcd6ae7c2b5e532e997cc369"
+              },
+              {
+                "page": 3655,
+                "text": "Kahn moved that the vote whereby the Anderson, S., amendment to S. F. No. 1589, the unofficial engrossment, as amended, was not adopted be now reconsidered. The motion prevailed.",
+                "sha256": "f499759530e077755f4c331b832e632baecd7dc50698a301867e7b514c63b7ba"
+              },
+              {
+                "page": 3655,
+                "text": "The Anderson, S., amendment to S. F. No. 1589, the unofficial engrossment, as amended, was again reported to the House and reads as follows:",
+                "sha256": "482828df5fe549ecc37c5a38d4cefec43ff6d4264e66d5d74880bce46dddbb0a"
+              },
+              {
+                "page": 3655,
+                "text": "Page 34, line 5, delete \"the fiscal year beginning July 1 of the odd-numbered year\" and insert \"February 15 of the following year\"",
+                "sha256": "c29b6db0027c12d5ccefc50457f02d6bfe852927afbb0366fb8f36f9b56a3bc7"
+              },
+              {
+                "page": 3655,
+                "text": "Page 34, line 17, delete \"for the fiscal year starting on July 1\"",
+                "sha256": "eccddf03b73ac93abfbdd542e33c53719088837140338091871d5c81360b35c0"
+              },
+              {
+                "page": 3655,
+                "text": "A roll call was requested and properly seconded.",
+                "sha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73"
+              }
+            ],
+            "truncated": false,
+            "sequenceSha256": "75b71b0d3ceec66f2579ec5446953d95ae242026e936590a3dd25b92eab6baa4"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "key": "15393:239:SF1589:2013-04-20:3662:13",
+      "bill": "SF1589",
+      "date": "2013-04-20",
+      "publisherPage": "3662",
+      "choice": "yea",
+      "yeas": 73,
+      "nays": 56,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF1589",
+        "sha256": "06845105f3fd36281de84b28186f69828bbd33417c14d09682f12db91f2c822c",
+        "bytes": 168494
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0420040.htm",
+        "sha256": "9891a4d8174c5cf1f1b8bd00b8c8ac2bf051dcc4c1bb0db60602866c5a32a06c",
+        "bytes": 1030466,
+        "date": "2013-04-20",
+        "day": 40,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "ROSTER_ON_OTHER_PAGE",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 13,
+        "description": "S.F. NO. 1589 Unofficial Eng. Passage, as amended by the Senate",
+        "amendment": "",
+        "canonicalRosterSha256": "0fe73aee522750261025fecef9843e014f5f4d90d425da3bc4ff2753903f9758",
+        "namedListSha256": "82344bf909dfbbe3a82475a1738e467cd5c5b148091454db1d08f6c7e72b590f"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 0,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:2171",
+          "firstPrintedPage": 3657,
+          "lastPrintedPage": 3658,
+          "question": "The vote was taken on the question \"Shall the decision of Speaker pro tempore Hortman stand as the judgment of the House?\" and the roll was called.",
+          "outcome": "So it was the judgment of the House that the decision of Speaker pro tempore Hortman should stand.",
+          "yeas": 73,
+          "nays": 56,
+          "choices": {
+            "15393": "yea",
+            "15496": null,
+            "15524": null
+          },
+          "bill": "SF1589",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 3657,
+            "text": "O'Driscoll and Benson, M., offered an amendment to S. F. No. 1589, the unofficial engrossment, as amended.",
+            "textSha256": "2ff771225dc25ca767f02c5fb6ab48299ee6b58673148cc39a939bf347cf9482"
+          },
+          "contextTail": [
+            {
+              "page": 3657,
+              "text": "O'Driscoll and Benson, M., offered an amendment to S. F. No. 1589, the unofficial engrossment, as amended."
+            },
+            {
+              "page": 3657,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 3657,
+              "text": "Persell raised a point of order pursuant to rule 4.03, relating to Ways and Means Committee; Budget Resolution; Effect on Expenditure and Revenue Bills, that the O'Driscoll and Benson, M., amendment was not in order. Speaker pro tempore Hortman ruled the point of order well taken and the O'Driscoll and Benson, M., amendment out of order."
+            },
+            {
+              "page": 3657,
+              "text": "O'Driscoll appealed the decision of Speaker pro tempore Hortman."
+            },
+            {
+              "page": 3657,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "fe16e3834ae3fdb2afe29166aaa00cf7cea2680b77a66c8af9200167133a6bde",
+          "canonicalRosterSha256": "0fe73aee522750261025fecef9843e014f5f4d90d425da3bc4ff2753903f9758",
+          "journalContextSha256": "dd58176eedacdcaea79ff8f2be77873ce787188c5a21bf61775e8200592f9f25",
+          "semantic": {
+            "expected": "passage",
+            "actual": "appeal",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 3657,
+              "index": 2166,
+              "text": "O'Driscoll and Benson, M., offered an amendment to S. F. No. 1589, the unofficial engrossment, as amended.",
+              "sha256": "2ff771225dc25ca767f02c5fb6ab48299ee6b58673148cc39a939bf347cf9482",
+              "bills": [
+                "SF1589"
+              ]
+            },
+            "anchor": {
+              "page": 3657,
+              "index": 2166,
+              "text": "O'Driscoll and Benson, M., offered an amendment to S. F. No. 1589, the unofficial engrossment, as amended.",
+              "sha256": "2ff771225dc25ca767f02c5fb6ab48299ee6b58673148cc39a939bf347cf9482",
+              "bills": [
+                "SF1589"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 3653,
+                "index": 1549,
+                "text": "Murphy, M., moved to amend the Holberg amendment to S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "294d5dd6da138f15011541e50752d1bd6c5fc891c2f5f07065b99e41d00cde2d",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3654,
+                "index": 1688,
+                "text": "The question recurred on the Holberg amendment, as amended, to S. F. No. 1589, the unofficial engrossment, as amended. The motion prevailed and the amendment, as amended, was adopted.",
+                "sha256": "ecc30d5922ad0f7a69da10a7690a27041f16d4a2d57588bc257e306caa19a131",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3654,
+                "index": 1689,
+                "text": "O'Driscoll and Benson, M., moved to amend S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "7efd986fb9a33f9061a7ce994ddca28e42a8317e72e464ead0a31b290e395281",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3654,
+                "index": 1825,
+                "text": "Anderson, S., moved to amend S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "617d901fa70f9dec984780041ea03f3c9d63452370ef92f3b74dd79967622f24",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3655,
+                "index": 1888,
+                "text": "Kahn moved that the vote whereby the Anderson, S., amendment to S. F. No. 1589, the unofficial engrossment, as amended, was not adopted be now reconsidered. The motion prevailed.",
+                "sha256": "f499759530e077755f4c331b832e632baecd7dc50698a301867e7b514c63b7ba",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3655,
+                "index": 1889,
+                "text": "The Anderson, S., amendment to S. F. No. 1589, the unofficial engrossment, as amended, was again reported to the House and reads as follows:",
+                "sha256": "482828df5fe549ecc37c5a38d4cefec43ff6d4264e66d5d74880bce46dddbb0a",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3656,
+                "index": 2026,
+                "text": "Benson, M., moved to amend S. F. No. 1589, the unofficial engrossment, as amended, as follows:",
+                "sha256": "7cb3903c562c7aafa8a2a9e137ba59bbfd6560de05388cf7c5b7665d8f1daea8",
+                "bills": [
+                  "SF1589"
+                ]
+              },
+              {
+                "page": 3657,
+                "index": 2166,
+                "text": "O'Driscoll and Benson, M., offered an amendment to S. F. No. 1589, the unofficial engrossment, as amended.",
+                "sha256": "2ff771225dc25ca767f02c5fb6ab48299ee6b58673148cc39a939bf347cf9482",
+                "bills": [
+                  "SF1589"
+                ]
+              }
+            ],
+            "chainLength": 5,
+            "chainSha256": "cf5b130b7d9ff345e3eee5bb373f6809a9aa59b8834544adbb02781d951a7e04",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 3657,
+                "text": "O'Driscoll and Benson, M., offered an amendment to S. F. No. 1589, the unofficial engrossment, as amended.",
+                "sha256": "2ff771225dc25ca767f02c5fb6ab48299ee6b58673148cc39a939bf347cf9482"
+              },
+              {
+                "page": 3657,
+                "text": "POINT OF ORDER",
+                "sha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a"
+              },
+              {
+                "page": 3657,
+                "text": "Persell raised a point of order pursuant to rule 4.03, relating to Ways and Means Committee; Budget Resolution; Effect on Expenditure and Revenue Bills, that the O'Driscoll and Benson, M., amendment was not in order. Speaker pro tempore Hortman ruled the point of order well taken and the O'Driscoll and Benson, M., amendment out of order.",
+                "sha256": "0de31602c80eaf6e840c4e081f17f05baf398d6cc711bf60eb43f62926d72835"
+              },
+              {
+                "page": 3657,
+                "text": "O'Driscoll appealed the decision of Speaker pro tempore Hortman.",
+                "sha256": "9e3a4f0f15b4321124ac1417d67efd85726d5ed7f0687f22a19f2edd1ed90d7c"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:HF1233:2013-04-22:3682:6",
+      "bill": "HF1233",
+      "date": "2013-04-22",
+      "publisherPage": "3682",
+      "choice": "nay",
+      "yeas": 63,
+      "nays": 70,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+        "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+        "bytes": 348316
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422041.pdf",
+        "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+        "bytes": 1071695,
+        "date": "2013-04-22",
+        "day": 41,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-01.json",
+        "blob": "fd0436a608a178c45b3e81e6a66f34ec9b0d6c8a"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 6,
+        "description": "H.F. NO. 1233 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H1233A117 Norness",
+        "canonicalRosterSha256": "78c7db9c32e86f69b130eb38210ef4fe4b334fc6b7d76e231e752868d086d8ce",
+        "namedListSha256": "e76e3174904004c3d46bbec05876dcc1ef31e0f58126c55ddfab1c4da2199a4c"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:1200",
+          "firstPrintedPage": 3682,
+          "lastPrintedPage": 3682,
+          "question": "The question was taken on the Nornes amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 63,
+          "nays": 70,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": "HF1233",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 3679,
+            "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+            "textSha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70"
+          },
+          "contextTail": [
+            {
+              "page": 3681,
+              "text": "(G) will provide a broad range of senior services;"
+            },
+            {
+              "page": 3681,
+              "text": "(H) will provide emergency medical services that will coordinate care with regional providers of trauma services and licensed emergency ambulance services in order to enhance the continuity of care for emergency medical patients; and"
+            },
+            {
+              "page": 3681,
+              "text": "(I) will be completed by December 31, 2009, unless delayed by circumstances beyond the control of the entity holding the new hospital license; and"
+            },
+            {
+              "page": 3681,
+              "text": "(v) as of 30 days following submission of a written plan, the commissioner of health has not determined that the hospitals or health systems that will own or control the entity that will hold the new hospital license are unable to meet the criteria of this clause;"
+            },
+            {
+              "page": 3681,
+              "text": "(21) a project approved under section 144.553;"
+            },
+            {
+              "page": 3681,
+              "text": "(22) a project for the construction of a hospital with up to 25 beds in Cass County within a 20-mile radius of the state Ah-Gwah-Ching facility, provided the hospital's license holder is approved by the Cass County Board;"
+            },
+            {
+              "page": 3681,
+              "text": "(23) a project for an acute care hospital in Fergus Falls that will increase the bed capacity from 108 to 110 beds by increasing the rehabilitation bed capacity from 14 to 16 and closing a separately licensed 13-bed skilled nursing facility; or"
+            },
+            {
+              "page": 3681,
+              "text": "(24) notwithstanding section 144.552, a project for the construction and expansion of a specialty psychiatric hospital in Hennepin County for up to 50 beds, exclusively for patients who are under 21 years of age on the date of admission. The commissioner conducted a public interest review of the mental health needs of Minnesota and the Twin Cities metropolitan area in 2008. No further public interest review shall be conducted for the construction or expansion project under this clause; or"
+            },
+            {
+              "page": 3682,
+              "text": "(25) a project for the construction of a psychiatric hospital in the Perham Hospital District with up to 12 beds, intended primarily for patients who are 55 years of age and older on the date of admission.\""
+            },
+            {
+              "page": 3682,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 3682,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 3682,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "f92042529b691fd0226f18e1f6c6a35222037ae397c9dc967bd68602ecc3201b",
+          "canonicalRosterSha256": "78c7db9c32e86f69b130eb38210ef4fe4b334fc6b7d76e231e752868d086d8ce",
+          "journalContextSha256": "b08c3c753c5c6a6f3a892f3ed95c8c4753f944fdb2bd1c4bcf0c1e8e2a6952f4",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "norness",
+            "actor": "nornes",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 3679,
+              "index": 1151,
+              "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+              "sha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70",
+              "bills": [
+                "HF1233"
+              ]
+            },
+            "anchor": {
+              "page": 3679,
+              "index": 1151,
+              "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+              "sha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70",
+              "bills": [
+                "HF1233"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 3673,
+                "index": 794,
+                "text": "Gruenhagen moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "fae282151fe8cfdff130aa4b5f92e1e21dc1838f63ffd9614e8ace22c2781a60",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3674,
+                "index": 937,
+                "text": "Norton moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "840e04b0de2e42651e8c7350c932dc6926a571bbb843310593b0dd0f08dd2353",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3675,
+                "index": 966,
+                "text": "Huntley moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "578f3771d716f694dbb205847b072fb3492f1ca099f7b1bce4cd786f9ad79682",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3676,
+                "index": 982,
+                "text": "Kieffer and Ward, J.A., moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "c5ad1eec320e2974383c9dd3408d8cdd96e199c1caa0d799a98ea20088d9f064",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3677,
+                "index": 1125,
+                "text": "Abeler moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "509f2ccf50c97397540288d018e8b55eb4e87fd989693fd8130d806465c98f71",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3677,
+                "index": 1130,
+                "text": "Mullery moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "4b920e4c841a3cc9e6e9d30988975693ed88e87336beea669afe1ad347f4cd82",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3678,
+                "index": 1134,
+                "text": "Abeler moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "509f2ccf50c97397540288d018e8b55eb4e87fd989693fd8130d806465c98f71",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3679,
+                "index": 1151,
+                "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70",
+                "bills": [
+                  "HF1233"
+                ]
+              }
+            ],
+            "chainLength": 49,
+            "chainSha256": "72217b9b4616d566b11ce6329f76227f1cb4ba1cb5580299b80031d62bc6ef04",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 3679,
+                "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70"
+              },
+              {
+                "page": 3680,
+                "text": "(18) a project to add 20 licensed beds in existing space at a hospital in Hennepin County that closed 20 rehabilitation beds in 2002, provided that the beds are used only for rehabilitation in the hospital's current rehabilitation building. If the beds are used for another purpose or moved to another location, the hospital's licensed capacity is reduced by 20 beds;",
+                "sha256": "1d36f33ea9a2047e85c27bd7a3e6f6447e674d27496b165524bad132c63c27be"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:HF1233:2013-04-22:3683:7",
+      "bill": "HF1233",
+      "date": "2013-04-22",
+      "publisherPage": "3683",
+      "choice": "nay",
+      "yeas": 60,
+      "nays": 73,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+        "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+        "bytes": 348316
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422041.pdf",
+        "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+        "bytes": 1071695,
+        "date": "2013-04-22",
+        "day": 41,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "QUESTION_KIND_OR_ACTOR_UNRESOLVED",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-01.json",
+        "blob": "fd0436a608a178c45b3e81e6a66f34ec9b0d6c8a"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 7,
+        "description": "H.F. NO. 1233 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H1233A120 Norness",
+        "canonicalRosterSha256": "ed588c3b81aaab134a862a5da97fa13639206858b3917b0106434501c0ef0ca8",
+        "namedListSha256": "997aacd06ed53b22a8d82bce56fb6199e2627b378e61d43b0673f84c7e07e3fa"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:1343",
+          "firstPrintedPage": 3683,
+          "lastPrintedPage": 3683,
+          "question": "The question was taken on the Nornes amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 60,
+          "nays": 73,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": "HF1233",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 3682,
+            "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+            "textSha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70"
+          },
+          "contextTail": [
+            {
+              "page": 3682,
+              "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 3682,
+              "text": "Page 506, after line 5, insert:"
+            },
+            {
+              "page": 3682,
+              "text": "\"Northern Connections. Notwithstanding Minnesota Statutes, section 295.581, $100,000 in fiscal 2014 and $100,000 in fiscal year 2015 is appropriated from the health care access fund to the commissioner of"
+            },
+            {
+              "page": 3683,
+              "text": "human services for a grant to Northern Connections in Perham for a workforce program that provides one-stop supportive services to individuals as they transition into the workforce.\""
+            },
+            {
+              "page": 3683,
+              "text": "Amend the appropriations by the specified amounts and correct the totals and the appropriations by fund accordingly"
+            },
+            {
+              "page": 3683,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "847b443ed20dce29753eae45818af4a700133e04aabd0725f28279982bd39770",
+          "canonicalRosterSha256": "ed588c3b81aaab134a862a5da97fa13639206858b3917b0106434501c0ef0ca8",
+          "journalContextSha256": "361402a9293af564084bfe1abd317b3f33da2d26084ef5c8498910064a166374",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "norness",
+            "actor": "nornes",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 3682,
+              "index": 1337,
+              "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+              "sha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70",
+              "bills": [
+                "HF1233"
+              ]
+            },
+            "anchor": {
+              "page": 3682,
+              "index": 1337,
+              "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+              "sha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70",
+              "bills": [
+                "HF1233"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 3674,
+                "index": 937,
+                "text": "Norton moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "840e04b0de2e42651e8c7350c932dc6926a571bbb843310593b0dd0f08dd2353",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3675,
+                "index": 966,
+                "text": "Huntley moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "578f3771d716f694dbb205847b072fb3492f1ca099f7b1bce4cd786f9ad79682",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3676,
+                "index": 982,
+                "text": "Kieffer and Ward, J.A., moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "c5ad1eec320e2974383c9dd3408d8cdd96e199c1caa0d799a98ea20088d9f064",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3677,
+                "index": 1125,
+                "text": "Abeler moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "509f2ccf50c97397540288d018e8b55eb4e87fd989693fd8130d806465c98f71",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3677,
+                "index": 1130,
+                "text": "Mullery moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "4b920e4c841a3cc9e6e9d30988975693ed88e87336beea669afe1ad347f4cd82",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3678,
+                "index": 1134,
+                "text": "Abeler moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "509f2ccf50c97397540288d018e8b55eb4e87fd989693fd8130d806465c98f71",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3679,
+                "index": 1151,
+                "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3682,
+                "index": 1337,
+                "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70",
+                "bills": [
+                  "HF1233"
+                ]
+              }
+            ],
+            "chainLength": 6,
+            "chainSha256": "d5d316788e8d1187bdf0a0cf32ef5c836982524229d6f53794ba205389c08208",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 3682,
+                "text": "Nornes moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "d87b5e8b4dede777c030b5f90845dc3cec401481c372487d3c4b737494c3ea70"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:HF1233:2013-04-22:3696:15",
+      "bill": "HF1233",
+      "date": "2013-04-22",
+      "publisherPage": "3696",
+      "choice": "nay",
+      "yeas": 64,
+      "nays": 69,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+        "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+        "bytes": 348316
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422041.pdf",
+        "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+        "bytes": 1071695,
+        "date": "2013-04-22",
+        "day": 41,
+        "session": "239"
+      },
+      "priorDisposition": "HOLD_REPLAY_NONMATCH",
+      "priorReason": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-alternate-nonmatch-remaining-recovery-queue-20261210.json",
+        "blob": "b99cc78899019077ca15d16d468a88c85d815d1f"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 15,
+        "description": "H.F. NO. 1233 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H1233A165 Schomacker",
+        "canonicalRosterSha256": "90104d1a3784745af3b577933aff5ab536515638cddd71ead69da164b0475115",
+        "namedListSha256": "d565e4a3a8262c88feb7dd78b0a64b00974e9391c559422a8415d288649c59ff"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:2554",
+          "firstPrintedPage": 3696,
+          "lastPrintedPage": 3696,
+          "question": "The question recurred on the Schomacker amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 69,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "c1d04b875642b10fa90e767c2fe314e5f50a9bdc2b5a9438544602c07720d5f4",
+          "canonicalRosterSha256": "90104d1a3784745af3b577933aff5ab536515638cddd71ead69da164b0475115",
+          "journalContextSha256": "73024309fff5ec6c5dc19bb0fde035969179c4ed048386b7394f84785eb3d7fc",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "schomacker",
+            "actor": "schomacker",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 3695,
+              "index": 2410,
+              "text": "Schomacker moved to amend his amendment to H. F. No. 1233, the second engrossment, as amended, as follows:",
+              "sha256": "20ef7e3df2386fcbbdfa7c23883d4e48b25c50f832b3c3a61c1a12f1e28bce02",
+              "bills": [
+                "HF1233"
+              ]
+            },
+            "anchor": {
+              "page": 3695,
+              "index": 2410,
+              "text": "Schomacker moved to amend his amendment to H. F. No. 1233, the second engrossment, as amended, as follows:",
+              "sha256": "20ef7e3df2386fcbbdfa7c23883d4e48b25c50f832b3c3a61c1a12f1e28bce02",
+              "bills": [
+                "HF1233"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 3683,
+                "index": 1481,
+                "text": "Mack moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "50e8749f3c2189d7439543e85aebfa80859ea1a3bd26ad18f68a5ee955f421e7",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3684,
+                "index": 1623,
+                "text": "Abeler moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "509f2ccf50c97397540288d018e8b55eb4e87fd989693fd8130d806465c98f71",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3688,
+                "index": 1799,
+                "text": "Franson moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "3bb1bd6ebe37044d64aff77a8bc505649dd34e6705b0c8be27be8f3e14875237",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3690,
+                "index": 1958,
+                "text": "Schomacker moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "fe21b13e15c048495f20b6bd31c9652fb1f191a3cfea47ab0d48720ec6209ae8",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3691,
+                "index": 2101,
+                "text": "McDonald moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "cb63ca8a328ad781ac95aee3e7c8d375b234ee20e2ef86bde53a6ea9f806b135",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3692,
+                "index": 2251,
+                "text": "Albright moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "f2a469a0343cf93e242097afeba819bbefba572748a42592c2c651627c14ebf9",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3694,
+                "index": 2400,
+                "text": "Schomacker moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "fe21b13e15c048495f20b6bd31c9652fb1f191a3cfea47ab0d48720ec6209ae8",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3695,
+                "index": 2410,
+                "text": "Schomacker moved to amend his amendment to H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "20ef7e3df2386fcbbdfa7c23883d4e48b25c50f832b3c3a61c1a12f1e28bce02",
+                "bills": [
+                  "HF1233"
+                ]
+              }
+            ],
+            "chainLength": 144,
+            "chainSha256": "5bf0df777ef72a9ef4ff6d3f112ebc3a293a67bd3474a08a937150acf9f64023",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 3695,
+                "text": "Schomacker moved to amend his amendment to H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "20ef7e3df2386fcbbdfa7c23883d4e48b25c50f832b3c3a61c1a12f1e28bce02"
+              },
+              {
+                "page": 3695,
+                "text": "The motion did not prevail and the amendment to the amendment was not adopted.",
+                "sha256": "7e3b46f9728026e4b3041fa1ab9bf558dcb49f1b2ffc5a7eb6b3304841b236b1"
+              }
+            ],
+            "questions": [
+              {
+                "page": 3695,
+                "text": "The question was taken on the amendment to the amendment and the roll was called. There were 62 yeas and 71 nays as follows:",
+                "sha256": "503eef16916fbfb871f08b3d1b447bad1ccc83ccc184be5da7c31bae20364f6b"
+              }
+            ],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:HF1233:2013-04-22:3776:41",
+      "bill": "HF1233",
+      "date": "2013-04-22",
+      "publisherPage": "3776",
+      "choice": "nay",
+      "yeas": 67,
+      "nays": 67,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+        "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+        "bytes": 348316
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422041.pdf",
+        "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+        "bytes": 1071695,
+        "date": "2013-04-22",
+        "day": 41,
+        "session": "239"
+      },
+      "priorDisposition": "HOLD_REPLAY_NONMATCH",
+      "priorReason": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-alternate-nonmatch-remaining-recovery-queue-20261210.json",
+        "blob": "b99cc78899019077ca15d16d468a88c85d815d1f"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 41,
+        "description": "H.F. NO. 1233 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H1233A182 Zerwas",
+        "canonicalRosterSha256": "ae9cc7d108c8c85917e5d8daeef23259a59c9a1103bd96b02c060843ef754fd3",
+        "namedListSha256": "41bdfef405bc756207d4a06c85a9803c3d19220f14d654d3a8335f415dca41dd"
+      },
+      "status": "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 1,
+      "competingKeys": [],
+      "selected": {
+        "rollId": "0:7043",
+        "firstPrintedPage": 3776,
+        "lastPrintedPage": 3776,
+        "question": "The question was taken on the Zerwas amendment and the roll was called.",
+        "outcome": "The motion did not prevail and the amendment was not adopted.",
+        "yeas": 67,
+        "nays": 67,
+        "choices": {
+          "15393": "nay",
+          "15496": null,
+          "15524": null
+        },
+        "bill": "HF1233",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 3775,
+          "text": "Zerwas moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+          "textSha256": "cb7488874fb1d79be11b9a153213de95dd28cd3fcae19bd5fe8757bb7b7d034b"
+        },
+        "contextTail": [
+          {
+            "page": 3775,
+            "text": "Zerwas moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:"
+          },
+          {
+            "page": 3775,
+            "text": "Page 219, line 4, delete \"two\" and insert \"2.5\""
+          },
+          {
+            "page": 3775,
+            "text": "Page 220, line 9, delete \"two\" and insert \"2.5\""
+          },
+          {
+            "page": 3775,
+            "text": "Page 503, after line 17, insert:"
+          },
+          {
+            "page": 3775,
+            "text": "\"Home and Community-Based Services Rate Increase. Notwithstanding Minnesota Statutes, section 295.581, $7,535,000 in fiscal year 2014 and $8,727,000 in fiscal year 2015 is appropriated from the health care access fund to the commissioner of human services for a portion of the provider rate and grant increases under article 7, section 34.\""
+          },
+          {
+            "page": 3776,
+            "text": "Page 510, line 22, delete \"$20,000,000\" and insert \"$12,465,000\" Page 510, line 23, delete \"$25,000,000\" and insert \"$16,273,000\" Adjust amounts accordingly"
+          },
+          {
+            "page": 3776,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "8421b0c918d661cb8432c4f7e5d13c25af4288989358c509300e6f69c07c8650",
+        "canonicalRosterSha256": "ae9cc7d108c8c85917e5d8daeef23259a59c9a1103bd96b02c060843ef754fd3",
+        "journalContextSha256": "240412a082523ce815613cc4a51201beb0804be50eac9da3281ed2e80ea3329f"
+      },
+      "rosterMatches": [
+        {
+          "rollId": "0:7043",
+          "firstPrintedPage": 3776,
+          "lastPrintedPage": 3776,
+          "question": "The question was taken on the Zerwas amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 67,
+          "nays": 67,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": "HF1233",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 3775,
+            "text": "Zerwas moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+            "textSha256": "cb7488874fb1d79be11b9a153213de95dd28cd3fcae19bd5fe8757bb7b7d034b"
+          },
+          "contextTail": [
+            {
+              "page": 3775,
+              "text": "Zerwas moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 3775,
+              "text": "Page 219, line 4, delete \"two\" and insert \"2.5\""
+            },
+            {
+              "page": 3775,
+              "text": "Page 220, line 9, delete \"two\" and insert \"2.5\""
+            },
+            {
+              "page": 3775,
+              "text": "Page 503, after line 17, insert:"
+            },
+            {
+              "page": 3775,
+              "text": "\"Home and Community-Based Services Rate Increase. Notwithstanding Minnesota Statutes, section 295.581, $7,535,000 in fiscal year 2014 and $8,727,000 in fiscal year 2015 is appropriated from the health care access fund to the commissioner of human services for a portion of the provider rate and grant increases under article 7, section 34.\""
+            },
+            {
+              "page": 3776,
+              "text": "Page 510, line 22, delete \"$20,000,000\" and insert \"$12,465,000\" Page 510, line 23, delete \"$25,000,000\" and insert \"$16,273,000\" Adjust amounts accordingly"
+            },
+            {
+              "page": 3776,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "8421b0c918d661cb8432c4f7e5d13c25af4288989358c509300e6f69c07c8650",
+          "canonicalRosterSha256": "ae9cc7d108c8c85917e5d8daeef23259a59c9a1103bd96b02c060843ef754fd3",
+          "journalContextSha256": "240412a082523ce815613cc4a51201beb0804be50eac9da3281ed2e80ea3329f",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "zerwas",
+            "actor": "zerwas",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 3775,
+              "index": 7036,
+              "text": "Zerwas moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+              "sha256": "cb7488874fb1d79be11b9a153213de95dd28cd3fcae19bd5fe8757bb7b7d034b",
+              "bills": [
+                "HF1233"
+              ]
+            },
+            "anchor": {
+              "page": 3775,
+              "index": 7036,
+              "text": "Zerwas moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+              "sha256": "cb7488874fb1d79be11b9a153213de95dd28cd3fcae19bd5fe8757bb7b7d034b",
+              "bills": [
+                "HF1233"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 3770,
+                "index": 6462,
+                "text": "Mack moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "50e8749f3c2189d7439543e85aebfa80859ea1a3bd26ad18f68a5ee955f421e7",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3771,
+                "index": 6466,
+                "text": "Dean, M., moved to amend the Mack amendment to H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "25203594652790522273e02cde340ac98ea03a796bd856cc7e1f81206a32f2ea",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3771,
+                "index": 6598,
+                "text": "The question recurred on the Mack amendment to H. F. No. 1233, the second engrossment, as amended. The motion did not prevail and the amendment was not adopted.",
+                "sha256": "080f8f9e922a90f93a3f896b2a77a9806bb98ac3c89bf07009f3d814393799ad",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3772,
+                "index": 6599,
+                "text": "Drazkowski moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "39e0f778c7cc1c82cd2b95419e0cb2a6cb2d48b3cb0362902339e6d890bfad9a",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3773,
+                "index": 6742,
+                "text": "Drazkowski moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "39e0f778c7cc1c82cd2b95419e0cb2a6cb2d48b3cb0362902339e6d890bfad9a",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3773,
+                "index": 6752,
+                "text": "Liebling moved to amend the Drazkowski amendment to H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "ba0e2d9f706691ae595065af7b12dfb662f8b08bd1b44d22f0f4d377b58810da",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3775,
+                "index": 6899,
+                "text": "Pursuant to rule 2.05, Barrett was excused from voting on the Drazkowski amendment, as amended, to H. F. No. 1233, the second engrossment, as amended.",
+                "sha256": "bf67beb26722c420623605366e2eab22b2f9040a509047597a51db2990168ce7",
+                "bills": [
+                  "HF1233"
+                ]
+              },
+              {
+                "page": 3775,
+                "index": 7036,
+                "text": "Zerwas moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "cb7488874fb1d79be11b9a153213de95dd28cd3fcae19bd5fe8757bb7b7d034b",
+                "bills": [
+                  "HF1233"
+                ]
+              }
+            ],
+            "chainLength": 7,
+            "chainSha256": "a8ca81dfe2da254d494be8b015d9390a5f29c1801231320f3e1e48e1e417e9a9",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 3775,
+                "text": "Zerwas moved to amend H. F. No. 1233, the second engrossment, as amended, as follows:",
+                "sha256": "cb7488874fb1d79be11b9a153213de95dd28cd3fcae19bd5fe8757bb7b7d034b"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:HF2834:2014-04-22:9822:1",
+      "bill": "HF2834",
+      "date": "2014-04-22",
+      "publisherPage": "9822",
+      "choice": "nay",
+      "yeas": 57,
+      "nays": 74,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2834",
+        "sha256": "115b40623e3011bbd4874145ff9c1f850361b4166e328d520b65acd3bb5d283e",
+        "bytes": 99194
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422088.htm",
+        "sha256": "f6812939ec21f7c490eca5b5d3b7013e8bc70ddfa525318a50453099c23f7096",
+        "bytes": 869440,
+        "date": "2014-04-22",
+        "day": 88,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2834 CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "H2834A29 Peppin",
+        "canonicalRosterSha256": "bfd27799760749577171427319a65148d9ee961ed2ce9d5116e439fad9c0facb",
+        "namedListSha256": "29258013cd2d251da43e4d66bc5edad789b553f0c8e7512be309a73795af4a4d"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:1262",
+          "firstPrintedPage": 9822,
+          "lastPrintedPage": 9823,
+          "question": "The question was taken on the amendment to the amendment, as amended, and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment, as amended, was not adopted.",
+          "yeas": 57,
+          "nays": 74,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 9822,
+              "text": "(b) \"Homeowners association document\" includes the declaration, articles of incorporation, bylaws, and rules and regulations of:"
+            },
+            {
+              "page": 9822,
+              "text": "(1) a common interest community, as defined in section 515B.1-103(10), regardless of whether the common interest community is subject to chapter 515B; and"
+            },
+            {
+              "page": 9822,
+              "text": "(2) a residential community that is not a common interest community, as defined in section 515B.1-103(10)."
+            },
+            {
+              "page": 9822,
+              "text": "Subd. 2. Exceptions. (a) This section does not prohibit limitations narrowly tailored to protect health or safety."
+            },
+            {
+              "page": 9822,
+              "text": "(b) This section does not prohibit limitations that restrict:"
+            },
+            {
+              "page": 9822,
+              "text": "(1) the size of a sign to be displayed to a size customarily used on residential property;"
+            },
+            {
+              "page": 9822,
+              "text": "(2) the installation and display of a sign to a portion of the residential property to which the person who displays the sign has exclusive use; or"
+            },
+            {
+              "page": 9822,
+              "text": "(3) illuminating a sign."
+            },
+            {
+              "page": 9822,
+              "text": "(c) This section does not prohibit a requirement that a sign be displayed in a legal manner under Minnesota law, that the sign be in good condition and not altered or defaced, or that the sign not be affixed in a permanent manner to that portion of property to be maintained by another person or in a way that causes more than inconsequential damage to another person's property. A person who causes damage is liable for the repair costs."
+            },
+            {
+              "page": 9822,
+              "text": "Subd. 3. Applicability. (a) This section applies to all homeowners association documents executed on or after August 1, 2014."
+            },
+            {
+              "page": 9822,
+              "text": "(b) An association governed by a homeowners association document executed before August 1, 2014 may retain existing restrictions that conflict with this section by affirmative vote of the association, conducted no later than July 30, 2015. If a vote to retain the existing restrictions is unsuccessful or is not conducted by that date, the prohibitions contained in this section apply to the association's homeowners association document effective August 1, 2015.\"\""
+            },
+            {
+              "page": 9822,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "d1f6cae4c16241e35add1f85d8d899bfcc2b888930a3fdf37d8121a5f82bc8f7",
+          "canonicalRosterSha256": "bfd27799760749577171427319a65148d9ee961ed2ce9d5116e439fad9c0facb",
+          "journalContextSha256": "c6c2abd45b29be009a1a86ae02fe9863d36f32f1fff1a4d0b023fbe3c718db1c",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "peppin",
+            "actor": null,
+            "expectedNested": true,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 9821,
+              "index": 1245,
+              "text": "Peppin moved to amend the Hortman amendment, as amended, to H. F. No. 2834, the second engrossment, as amended, as follows:",
+              "sha256": "f7eed5274d9fa99021881c54339e875fe1572939175209f72d3e793ea6ffaeeb",
+              "bills": [
+                "HF2834"
+              ]
+            },
+            "anchor": {
+              "page": 9821,
+              "index": 1245,
+              "text": "Peppin moved to amend the Hortman amendment, as amended, to H. F. No. 2834, the second engrossment, as amended, as follows:",
+              "sha256": "f7eed5274d9fa99021881c54339e875fe1572939175209f72d3e793ea6ffaeeb",
+              "bills": [
+                "HF2834"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 9816,
+                "index": 1139,
+                "text": "H. F. No. 2834 was reported to the House.",
+                "sha256": "e31098b4eee07ff76a0e24c68608f2fdf25a011245e7b4a29b82135491e9e62f",
+                "bills": [
+                  "HF2834"
+                ]
+              },
+              {
+                "page": 9816,
+                "index": 1140,
+                "text": "Hortman moved to amend H. F. No. 2834, the second engrossment, as follows:",
+                "sha256": "da3bc782ec5772fe7a546676f5d2a7eb3854c7cb01effc5f4ca862e2ef2d5e1d",
+                "bills": [
+                  "HF2834"
+                ]
+              },
+              {
+                "page": 9817,
+                "index": 1165,
+                "text": "Hortman moved to amend H. F. No. 2834, the second engrossment, as amended, as follows:",
+                "sha256": "2be85b2f5ecfbdd5e1f228d3f635dce1bf5b2b00f9189af18eb304f5cac02463",
+                "bills": [
+                  "HF2834"
+                ]
+              },
+              {
+                "page": 9818,
+                "index": 1174,
+                "text": "Hortman moved to amend H. F. No. 2834, the second engrossment, as amended, as follows:",
+                "sha256": "2be85b2f5ecfbdd5e1f228d3f635dce1bf5b2b00f9189af18eb304f5cac02463",
+                "bills": [
+                  "HF2834"
+                ]
+              },
+              {
+                "page": 9819,
+                "index": 1197,
+                "text": "Hortman moved to amend her amendment to H. F. No. 2834, the second engrossment, as amended, as follows:",
+                "sha256": "b11d788b1a3d0b35cbfb954c7a2f543d8779666d770015215a9ab209e5be96bc",
+                "bills": [
+                  "HF2834"
+                ]
+              },
+              {
+                "page": 9819,
+                "index": 1201,
+                "text": "Hortman moved to amend her amendment, as amended, to H. F. No. 2834, the second engrossment, as amended, as follows:",
+                "sha256": "35fd6b22bf1b6734520ec293d2e732256a6bd984a0f7896b9314fad4af503c6f",
+                "bills": [
+                  "HF2834"
+                ]
+              },
+              {
+                "page": 9821,
+                "index": 1245,
+                "text": "Peppin moved to amend the Hortman amendment, as amended, to H. F. No. 2834, the second engrossment, as amended, as follows:",
+                "sha256": "f7eed5274d9fa99021881c54339e875fe1572939175209f72d3e793ea6ffaeeb",
+                "bills": [
+                  "HF2834"
+                ]
+              }
+            ],
+            "chainLength": 17,
+            "chainSha256": "9a6b5e72e2d3fc8e85d2a50b7a2eeb1ead989ddfb8dea6a1fa092f9353524ad3",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 9821,
+                "text": "Peppin moved to amend the Hortman amendment, as amended, to H. F. No. 2834, the second engrossment, as amended, as follows:",
+                "sha256": "f7eed5274d9fa99021881c54339e875fe1572939175209f72d3e793ea6ffaeeb"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:HF2668:2014-04-23:9842:1",
+      "bill": "HF2668",
+      "date": "2014-04-23",
+      "publisherPage": "9842",
+      "choice": "nay",
+      "yeas": 58,
+      "nays": 71,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2668",
+        "sha256": "a7ae5e16e12d40ec33f7e60c1ec0dc9b9f666c81cd7528e5a1000772441ade3c",
+        "bytes": 93325
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0423089.htm",
+        "sha256": "25fd8ddcfe0cb7b4510c19698e9c82ae9f9e729681ab61b2658935dfce5a9fd7",
+        "bytes": 505969,
+        "date": "2014-04-23",
+        "day": 89,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2668 CALENDAR FOR THE DAY Amendment to Amendment",
+        "amendment": "H2668A6 Drazkowski",
+        "canonicalRosterSha256": "e12a4d29b5bfb08ebbb6d4f8fb02536a6074c4d3b4654b5c8294166f29ca5990",
+        "namedListSha256": "de68471a43977d5f2975a66de8383d1357d56f30512a0fdb05e7177b6448754a"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 1,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:524",
+          "firstPrintedPage": 9842,
+          "lastPrintedPage": 9842,
+          "question": "The question was taken on the amendment to the amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+          "yeas": 58,
+          "nays": 71,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 9841,
+              "text": "Sec. 6. Minnesota Statutes 2012, section 486.10, subdivision 3, is amended to read:"
+            },
+            {
+              "page": 9841,
+              "text": "Subd. 3. Remedies. Through objection by a party to the proceedings and upon the court's or presiding officer's learning determination of a violation of subdivision 2, paragraph (a), the court or presiding officer may: (1) declare that the record for which the court reporting services were provided is void and may order that the legal proceeding be reconducted; or (2) impose sanctions against the party violating subdivision 2, paragraph (a), including civil contempt of court, costs, and reasonable attorney fees resulting from the violation. If the legal proceedings are reconducted, the parties who violate violated subdivision 2, paragraph (a), are jointly and severally liable for costs associated with reconducting the legal proceeding and preparing the new record. Costs include, but are not limited to, attorney, witness, and freelance court reporter appearance and transcript fees."
+            },
+            {
+              "page": 9841,
+              "text": "EFFECTIVE DATE. This section is effective August 1, 2014, and applies to legal proceedings commencing on or after that date.\""
+            },
+            {
+              "page": 9841,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 9841,
+              "text": "Drazkowski moved to amend the Hilstrom amendment to H. F. No. 2668, the first engrossment, as follows:"
+            },
+            {
+              "page": 9841,
+              "text": "Page 1, before line 3, insert:"
+            },
+            {
+              "page": 9842,
+              "text": "\"Sec. 5. [486.025] REMOTE COURTROOM MONITORING; PILOT PROJECTS; SAVINGS TRANSFER."
+            },
+            {
+              "page": 9842,
+              "text": "(a) A judicial district may conduct a pilot project utilizing remote courtroom monitoring as a means of electronically recording court proceedings under Minnesota Statutes, section 484.72. By January 15, 2016, any judicial district utilizing remote courtroom monitoring is requested to submit a report on the project to the chairs and ranking minority members of the senate and house of representative committees having jurisdiction over judiciary policy and funding."
+            },
+            {
+              "page": 9842,
+              "text": "(b) Any savings to the state courts derived from a reduction in costs or expenses for court reporter services shall be transferred each fiscal year to civil legal services to improve the access of low-income clients to legal representation in family law matters and distributed under Minnesota Statutes, section 480.242.\""
+            },
+            {
+              "page": 9842,
+              "text": "Page 2, after line 12, insert:"
+            },
+            {
+              "page": 9842,
+              "text": "\"Renumber the sections in sequence and correct the internal references\""
+            },
+            {
+              "page": 9842,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "47b77e7932b8cda9e77637af8c9df7db4af92d86be0b853b88ecaeab13701410",
+          "canonicalRosterSha256": "e12a4d29b5bfb08ebbb6d4f8fb02536a6074c4d3b4654b5c8294166f29ca5990",
+          "journalContextSha256": "0d61f229ecdf6d202ca5f7256a4e1a610d601cb84bc75fc026d2fc31eaa83563",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "drazkowski",
+            "actor": null,
+            "expectedNested": true,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 9841,
+              "index": 516,
+              "text": "Drazkowski moved to amend the Hilstrom amendment to H. F. No. 2668, the first engrossment, as follows:",
+              "sha256": "2c407d1e02fa3a8d831a07d360b73b899a88730797a9cc4eb1f6a29db18fcf89",
+              "bills": [
+                "HF2668"
+              ]
+            },
+            "anchor": {
+              "page": 9841,
+              "index": 516,
+              "text": "Drazkowski moved to amend the Hilstrom amendment to H. F. No. 2668, the first engrossment, as follows:",
+              "sha256": "2c407d1e02fa3a8d831a07d360b73b899a88730797a9cc4eb1f6a29db18fcf89",
+              "bills": [
+                "HF2668"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 9841,
+                "index": 501,
+                "text": "H. F. No. 2668 was reported to the House.",
+                "sha256": "b69f1a0599cacba8b4e7d65ac8565ee7544b536f28a67ce98a34f252350c8d8e",
+                "bills": [
+                  "HF2668"
+                ]
+              },
+              {
+                "page": 9841,
+                "index": 502,
+                "text": "Hilstrom moved to amend H. F. No. 2668, the first engrossment, as follows:",
+                "sha256": "84e6488745121de0fb3380c4613b55b454b7f04b52b010e4dc9c7f3048735edc",
+                "bills": [
+                  "HF2668"
+                ]
+              },
+              {
+                "page": 9841,
+                "index": 516,
+                "text": "Drazkowski moved to amend the Hilstrom amendment to H. F. No. 2668, the first engrossment, as follows:",
+                "sha256": "2c407d1e02fa3a8d831a07d360b73b899a88730797a9cc4eb1f6a29db18fcf89",
+                "bills": [
+                  "HF2668"
+                ]
+              }
+            ],
+            "chainLength": 8,
+            "chainSha256": "a1952757667e953c457cd6eaadc048a2b67f53fb32c48c0e48f835bafd5cfdd2",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 9841,
+                "text": "Drazkowski moved to amend the Hilstrom amendment to H. F. No. 2668, the first engrossment, as follows:",
+                "sha256": "2c407d1e02fa3a8d831a07d360b73b899a88730797a9cc4eb1f6a29db18fcf89"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    },
+    {
+      "key": "15393:239:HF2854:2014-04-23:9846:1",
+      "bill": "HF2854",
+      "date": "2014-04-23",
+      "publisherPage": "9846",
+      "choice": "yea",
+      "yeas": 130,
+      "nays": 0,
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2854",
+        "sha256": "b5abb122828bdc41470421fedd06f36a854ea60d2dcf641ec5ca1494b3ff0cab",
+        "bytes": 93290
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0423089.htm",
+        "sha256": "25fd8ddcfe0cb7b4510c19698e9c82ae9f9e729681ab61b2658935dfce5a9fd7",
+        "bytes": 505969,
+        "date": "2014-04-23",
+        "day": 89,
+        "session": "239"
+      },
+      "priorDisposition": "PRIOR_REPLAY_UNRESOLVED",
+      "priorReason": "ROSTER_ON_OTHER_PAGE",
+      "priorProof": {
+        "path": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+        "blob": "cb5fec27b8415eff72bd60d5cee0c7972cc8d8c5"
+      },
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2854 CALENDAR FOR THE DAY Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "ccb73e734fb81ddf9a3c529cd8e8901b7e345447ad4bfc07a56f3373f919a8b5",
+        "namedListSha256": "1c078b0ee0527a4247fca839500ec7231dff37bf7612a52ffcdb10bf71430498"
+      },
+      "status": "HOLD_CONTEXT_OR_LOCATOR",
+      "sourceIdentityClean": true,
+      "fullRosterCount": 1,
+      "pageMatchCount": 0,
+      "semanticCount": 0,
+      "competingKeys": [],
+      "selected": null,
+      "rosterMatches": [
+        {
+          "rollId": "0:1304",
+          "firstPrintedPage": 9851,
+          "lastPrintedPage": 9851,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed, as amended, and its title agreed to.",
+          "yeas": 130,
+          "nays": 0,
+          "choices": {
+            "15393": "yea",
+            "15496": null,
+            "15524": null
+          },
+          "bill": "HF2854",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 9850,
+            "text": "H. F. No. 2854, A bill for an act relating to commerce; removing or modifying obsolete, unnecessary, or redundant laws and rules administered by the Department of Commerce or the Public Utilities Commission; making conforming changes; amending Minnesota Statutes 2012, sections 16D.04, subdivisions 1, 4; 45.22; 45.23; 46.046, by adding a subdivision; 47.20, subdivision 7; 47.325; 47.78; 48.93, subdivisions 1, 3; 53A.06; 56.131, subdivision 1; 56.14; 58.115; 59C.10, subdivision 2; 60A.131; 72B.03; 72B.041, subdivision 1; 72B.08, subdivision 1; 72B.135, subdivision 2; 82.63, subdivision 6; 82A.03; 82A.05, subdivision 6; 82A.09, subdivision 2; 82A.10; 82A.111, subdivision 2; 82A.12, subdivision 1; 82A.14; 82A.22, subdivision 2; 82A.25; 82A.26; 82B.195, subdivisions 1, 2; 83.26, subdivision 2; 83.30, subdivision 1; 115C.113; 115C.13; 216C.03; 237.04; 237.14; 237.16, subdivisions 8, 12; 237.164; 237.17; 237.30; 237.46; 237.491; 237.69, subdivisions 1, 15, 16; 237.71; 239.011, subdivision 2; ",
+            "textSha256": "ddc7085f5b42614d04046ea2cfd33aea67341c253f3f5f416030214410006365"
+          },
+          "contextTail": [
+            {
+              "page": 9850,
+              "text": "Page 1, after line 5, insert:"
+            },
+            {
+              "page": 9850,
+              "text": "\"Page 35, line 15, delete the new language"
+            },
+            {
+              "page": 9850,
+              "text": "Page 35, line 16, strike \"would\" and insert \"shall\""
+            },
+            {
+              "page": 9850,
+              "text": "Page 35, line 30, strike \"The per access line fee used to collect\""
+            },
+            {
+              "page": 9850,
+              "text": "Page 35, strike lines 31 to 33\""
+            },
+            {
+              "page": 9850,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 9850,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 9850,
+              "text": "The motion prevailed and the amendment to the amendment was adopted."
+            },
+            {
+              "page": 9850,
+              "text": "The question recurred on the Hoppe and Atkins amendment, as amended, to H. F. No. 2854, the first engrossment, as amended. The motion prevailed and the amendment, as amended, was adopted."
+            },
+            {
+              "page": 9851,
+              "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "6d00a1f343dd3544c777a35de8acc1b438c83566bc03ebf25bd67f3eb1884814",
+          "canonicalRosterSha256": "ccb73e734fb81ddf9a3c529cd8e8901b7e345447ad4bfc07a56f3373f919a8b5",
+          "journalContextSha256": "984bead1ba54972627309c1f6cbb43ef1cddb1cd15c4aeb0cb4ef3d63b4aa1ef",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "nearestBillReference": {
+              "page": 9850,
+              "index": 1301,
+              "text": "H. F. No. 2854, A bill for an act relating to commerce; removing or modifying obsolete, unnecessary, or redundant laws and rules administered by the Department of Commerce or the Public Utilities Commission; making conforming changes; amending Minnesota Statutes 2012, sections 16D.04, subdivisions 1, 4; 45.22; 45.23; 46.046, by adding a subdivision; 47.20, subdivision 7; 47.325; 47.78; 48.93, subdivisions 1, 3; 53A.06; 56.131, subdivision 1; 56.14; 58.115; 59C.10, subdivision 2; 60A.131; 72B.03;",
+              "sha256": "ddc7085f5b42614d04046ea2cfd33aea67341c253f3f5f416030214410006365",
+              "bills": [
+                "HF2854"
+              ]
+            },
+            "anchor": {
+              "page": 9850,
+              "index": 1301,
+              "text": "H. F. No. 2854, A bill for an act relating to commerce; removing or modifying obsolete, unnecessary, or redundant laws and rules administered by the Department of Commerce or the Public Utilities Commission; making conforming changes; amending Minnesota Statutes 2012, sections 16D.04, subdivisions 1, 4; 45.22; 45.23; 46.046, by adding a subdivision; 47.20, subdivision 7; 47.325; 47.78; 48.93, subdivisions 1, 3; 53A.06; 56.131, subdivision 1; 56.14; 58.115; 59C.10, subdivision 2; 60A.131; 72B.03;",
+              "sha256": "ddc7085f5b42614d04046ea2cfd33aea67341c253f3f5f416030214410006365",
+              "bills": [
+                "HF2854"
+              ]
+            },
+            "anchorCandidates": [
+              {
+                "page": 9847,
+                "index": 1220,
+                "text": "Wills moved to amend H. F. No. 2854, the first engrossment, as follows:",
+                "sha256": "8a63bb2967ac9ad21668ff1d760605a5bb6cdc44f08017d55599c815d6acca51",
+                "bills": [
+                  "HF2854"
+                ]
+              },
+              {
+                "page": 9848,
+                "index": 1240,
+                "text": "Hortman moved to amend H. F. No. 2854, the first engrossment, as amended, as follows:",
+                "sha256": "54d19d626ab98ebdea459dcdf62e8a37f1a122cb4b92e67e18a0682d7a2f0d81",
+                "bills": [
+                  "HF2854"
+                ]
+              },
+              {
+                "page": 9849,
+                "index": 1261,
+                "text": "Poppe moved to amend the Hortman amendment to H. F. No. 2854, the first engrossment, as amended, as follows:",
+                "sha256": "85e7b295307d7ea66a92ac995fe0514a99799fc20b33b55c9130432b7578d281",
+                "bills": [
+                  "HF2854"
+                ]
+              },
+              {
+                "page": 9849,
+                "index": 1268,
+                "text": "The question recurred on the Hortman amendment, as amended, to H. F. No. 2854, the first engrossment, as amended. The motion prevailed and the amendment, as amended, was adopted.",
+                "sha256": "e3812a76f24ad020c9ba0d59089f8cbc06cf6a23ea075328bc4507af175fcbbc",
+                "bills": [
+                  "HF2854"
+                ]
+              },
+              {
+                "page": 9849,
+                "index": 1269,
+                "text": "Hoppe and Atkins moved to amend H. F. No. 2854, the first engrossment, as amended, as follows:",
+                "sha256": "56cf7eeb303c849ea3f6831ae1c083492929d915df23ae9c28a0c67e9231d9bd",
+                "bills": [
+                  "HF2854"
+                ]
+              },
+              {
+                "page": 9850,
+                "index": 1291,
+                "text": "Johnson, S., moved to amend the Hoppe and Atkins amendment to H. F. No. 2854, the first engrossment, as amended, as follows:",
+                "sha256": "4c2d377f503ee8bf85d7d11c57d3bb182f4e9a98c5cbf5335aadf08016985cdf",
+                "bills": [
+                  "HF2854"
+                ]
+              },
+              {
+                "page": 9850,
+                "index": 1300,
+                "text": "The question recurred on the Hoppe and Atkins amendment, as amended, to H. F. No. 2854, the first engrossment, as amended. The motion prevailed and the amendment, as amended, was adopted.",
+                "sha256": "7fccffd6e502850cf1ea73e635c4a4338a7b523e97c441fcc41c37ac7cd08af7",
+                "bills": [
+                  "HF2854"
+                ]
+              },
+              {
+                "page": 9850,
+                "index": 1301,
+                "text": "H. F. No. 2854, A bill for an act relating to commerce; removing or modifying obsolete, unnecessary, or redundant laws and rules administered by the Department of Commerce or the Public Utilities Commission; making conforming changes; amending Minnesota Statutes 2012, sections 16D.04, subdivisions 1, 4; 45.22; 45.23; 46.046, by adding a subdivision; 47.20, subdivision 7; 47.325; 47.78; 48.93, subdivisions 1, 3; 53A.06; 56.131, subdivision 1; 56.14; 58.115; 59C.10, subdivision 2; 60A.131; 72B.03;",
+                "sha256": "ddc7085f5b42614d04046ea2cfd33aea67341c253f3f5f416030214410006365",
+                "bills": [
+                  "HF2854"
+                ]
+              }
+            ],
+            "chainLength": 3,
+            "chainSha256": "4df52e20069705c2a20aa74f816eeb0cc82ca49f3598b07a570577605810891e",
+            "otherBillReferences": [],
+            "actions": [
+              {
+                "page": 9851,
+                "text": "The bill was read for the third time, as amended, and placed upon its final passage.",
+                "sha256": "4427f84658ecc5e09c71343be13b821c1cc654de7802620b20d8217a81412c3b"
+              }
+            ],
+            "questions": [],
+            "truncatedActions": false,
+            "truncatedQuestions": false
+          }
+        }
+      ],
+      "rosterMatchesTruncated": false
+    }
+  ],
+  "sources": [
+    {
+      "shard": 1,
+      "url": "https://www.house.mn.gov/cco/journals/2013-14/J0410087.htm",
+      "sha256": "6b85c1ec3763a093c43ca8bdf22b21a8bdbab3e6c5b19138cb115c795ef5ff35",
+      "bytes": 985683,
+      "date": "2014-04-10",
+      "day": 87,
+      "segments": [
+        {
+          "id": 0,
+          "first": 9759,
+          "last": 9802,
+          "pageCount": 44
+        }
+      ],
+      "headers": 44,
+      "issues": [],
+      "duplicates": [],
+      "stages": {
+        "tallies": 16,
+        "questions": 16,
+        "rosters": 16,
+        "outcomes": 16,
+        "explicitContext": 14
+      },
+      "layoutTransformations": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "shard": 1,
+      "url": "https://www.house.mn.gov/cco/journals/2013-14/J0419039.htm",
+      "sha256": "756e259a5997476e25843e8a48fc121120d5a70a03ecbec06e6f09a67fb9aa99",
+      "bytes": 1875598,
+      "date": "2013-04-19",
+      "day": 39,
+      "segments": [
+        {
+          "id": 0,
+          "first": 3507,
+          "last": 3618,
+          "pageCount": 112
+        }
+      ],
+      "headers": 112,
+      "issues": [],
+      "duplicates": [],
+      "stages": {
+        "tallies": 17,
+        "questions": 17,
+        "rosters": 17,
+        "outcomes": 17,
+        "explicitContext": 15
+      },
+      "layoutTransformations": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "shard": 1,
+      "url": "https://www.house.mn.gov/cco/journals/2013-14/J0420040.htm",
+      "sha256": "9891a4d8174c5cf1f1b8bd00b8c8ac2bf051dcc4c1bb0db60602866c5a32a06c",
+      "bytes": 1030466,
+      "date": "2013-04-20",
+      "day": 40,
+      "segments": [
+        {
+          "id": 0,
+          "first": 3619,
+          "last": 3662,
+          "pageCount": 44
+        }
+      ],
+      "headers": 44,
+      "issues": [],
+      "duplicates": [],
+      "stages": {
+        "tallies": 16,
+        "questions": 15,
+        "rosters": 14,
+        "outcomes": 14,
+        "explicitContext": 11
+      },
+      "layoutTransformations": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "shard": 1,
+      "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422041.pdf",
+      "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+      "bytes": 1071695,
+      "date": "2013-04-22",
+      "day": 41,
+      "segments": [
+        {
+          "id": 0,
+          "first": 3663,
+          "last": 3788,
+          "pageCount": 126
+        }
+      ],
+      "headers": 126,
+      "issues": [],
+      "duplicates": [],
+      "stages": {
+        "tallies": 49,
+        "questions": 49,
+        "rosters": 49,
+        "outcomes": 49,
+        "explicitContext": 38
+      },
+      "layoutTransformations": [
+        {
+          "segment": 0,
+          "index": 2554,
+          "page": 3696,
+          "sha256": "86c296f2faa8b0bde37580d010ae09d249f20e6f1c8e2dc0f335040e53f1fbb8",
+          "original": "The question recurred on the Schomacker amendment and the roll was called. There were 64 yeas and 69 nays as follows: Those who voted in the affirmative were:",
+          "parts": [
+            "The question recurred on the Schomacker amendment and the roll was called. There were 64 yeas and 69 nays as follows:",
+            "Those who voted in the affirmative were:"
+          ]
+        },
+        {
+          "segment": 0,
+          "index": 7042,
+          "page": 3776,
+          "sha256": "247c52a37d953e4b03adfcb06b05c7df7d8382ec6d78d924757443ac95cc5120",
+          "original": "The question was taken on the Zerwas amendment and the roll was called. There were 67 yeas and 67 nays as follows: Those who voted in the affirmative were:",
+          "parts": [
+            "The question was taken on the Zerwas amendment and the roll was called. There were 67 yeas and 67 nays as follows:",
+            "Those who voted in the affirmative were:"
+          ]
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "shard": 1,
+      "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422088.htm",
+      "sha256": "f6812939ec21f7c490eca5b5d3b7013e8bc70ddfa525318a50453099c23f7096",
+      "bytes": 869440,
+      "date": "2014-04-22",
+      "day": 88,
+      "segments": [
+        {
+          "id": 0,
+          "first": 9803,
+          "last": 9832,
+          "pageCount": 30
+        }
+      ],
+      "headers": 30,
+      "issues": [],
+      "duplicates": [],
+      "stages": {
+        "tallies": 15,
+        "questions": 15,
+        "rosters": 15,
+        "outcomes": 15,
+        "explicitContext": 14
+      },
+      "layoutTransformations": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    },
+    {
+      "shard": 1,
+      "url": "https://www.house.mn.gov/cco/journals/2013-14/J0423089.htm",
+      "sha256": "25fd8ddcfe0cb7b4510c19698e9c82ae9f9e729681ab61b2658935dfce5a9fd7",
+      "bytes": 505969,
+      "date": "2014-04-23",
+      "day": 89,
+      "segments": [
+        {
+          "id": 0,
+          "first": 9833,
+          "last": 9852,
+          "pageCount": 20
+        }
+      ],
+      "headers": 20,
+      "issues": [],
+      "duplicates": [],
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 8,
+        "outcomes": 8,
+        "explicitContext": 7
+      },
+      "layoutTransformations": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    }
+  ],
+  "summary": [
+    {
+      "shard": 1,
+      "targets": 14,
+      "requests": 15,
+      "bytes": 7591101,
+      "counts": {
+        "HOLD_CONTEXT_OR_LOCATOR": 12,
+        "HOLD_NO_FULL_ROSTER": 1,
+        "EXACT_ROSTER_CONTEXT_REVIEW_CANDIDATE": 1
+      },
+      "rawBodiesRetained": 0,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false,
+      "independentReviewRequired": true
+    }
+  ]
+}

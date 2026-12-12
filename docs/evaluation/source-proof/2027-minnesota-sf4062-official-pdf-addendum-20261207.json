@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2027-mn-official-pdf-conflict-addendum-v1",
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-07",
+  "eventKey": "257:SF4062:2022-04-28:12416:3",
+  "lrlId": "15496",
+  "priorReviewPath": "docs/evaluation/source-proof/2027-minnesota-sf4062-official-conflict-review-20261206.json",
+  "sourceIndexPath": "docs/evaluation/source-proof/2027-minnesota-journal-date-index-20261206.json",
+  "pdf": {
+    "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0428098.pdf",
+    "date": "2022-04-28",
+    "day": 98,
+    "totalPages": 642,
+    "printedPages": [
+      12416,
+      12417
+    ],
+    "pdfPagesOneBased": [
+      636,
+      637
+    ],
+    "inspection": "Visually inspected publisher-rendered page images, including full affirmative and negative lists, not just extracted text.",
+    "bodySha256": null,
+    "bodyBytes": null,
+    "statedTally": {
+      "yeas": 67,
+      "nays": 63
+    },
+    "namedListCounts": {
+      "yeas": 67,
+      "nays": 63
+    },
+    "duplicateAcrossLists": [],
+    "nameChoice": "nay",
+    "question": "Appeal of Speaker pro tempore Wolgamott's ruling on the Igo amendment to SF4062",
+    "outcome": "Chair's ruling stood",
+    "relevantDifferences": {
+      "Davids": "nay only",
+      "Sandstede": "nay only",
+      "Munson": "nay only"
+    }
+  },
+  "comparisons": {
+    "html": {
+      "statedTally": {
+        "yeas": 67,
+        "nays": 63
+      },
+      "namedListCounts": {
+        "yeas": 68,
+        "nays": 63
+      },
+      "duplicateAcrossLists": [
+        "Sandstede"
+      ],
+      "differenceFromPdf": "HTML includes Sandstede in affirmative list as well as negative list."
+    },
+    "voteDetail": {
+      "statedTally": {
+        "yeas": 68,
+        "nays": 62
+      },
+      "differenceFromPdf": "Detail places Davids in affirmative instead of negative list. Munson remains nay in every source."
+    }
+  },
+  "revisorContext": {
+    "url": "https://www.revisor.mn.gov/bills/92/2022/0/SF/4062/?body=house",
+    "finding": "Separate points of order at printed pages 12416 and 12417; final passage is later at page 12420. Revisor does not supply this appeal's named tally."
+  },
+  "correctionSearch": {
+    "status": "NO_SPECIFIC_CORRECTION_LOCATED",
+    "scope": "Targeted public searches for SF4062, printed page 12416, Davids/Sandstede, correction; not proof no correction exists."
+  },
+  "finding": "Printed journal PDF independently confirms a consistent 67–63 roster and the exact named choice/outcome. HTML has a transcription discrepancy; vote-detail panel has a different tally and member-side assignment. Do not overwrite or silently repair either source. Printed official journal is the best corroboration of the question and roster, but byte-level archival and explicit operator disposition of the contradictory detail remain necessary.",
+  "status": "PDF_VISUAL_REVIEW_CONFIRMS_OFFICIAL_JOURNAL_TALLY_DETAIL_CONFLICT_HELD",
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "archiveOperatorAction": "Retain indexed PDF, HTML and detail originals through approved path; preserve differing tallies, question locator, named choice, and reviewed publisher-authority disposition. No promotion under current exact cross-source parity gate."
+}

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {layoutBlocks} from '../scripts/probe-2027-minnesota-targeted-journal-pdf.mjs';
+import {matchJournal} from '../scripts/probe-2027-minnesota-targeted-journal-questions.mjs';
+const date='2021-04-16',pin={day:40,first:5365,pages:2};
+const page1='40TH DAY]     FRIDAY, APRIL 16, 2021        5365\n\nThe vote was taken on the question "Shall the decision of the Speaker stand as the judgment of the House?" and\n the roll was called. There were 2 yeas and 1 nays as follows:\n\nThose who voted in the affirmative were:\n\nAcomb      Other\n';
+const page2='5366     JOURNAL OF THE HOUSE          [40TH DAY\n\nThose who voted in the negative were:\n\nMunson\n\nSo it was the judgment of the House that the decision of the Speaker should stand.\n';
+const raw=page1+'\f'+page2+'\f';
+const target={lrlId:'15496',eventKey:'257:HF1952:2021-04-16:5366:9',bill:'HF1952',date,journalPage:'5366',choice:'nay',yeas:2,nays:1,publisherMotion:'Appeal Ruling of the Speaker Shall the decision of Speaker stand',sourceUrl:'https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952',bodySha256:'a'.repeat(64)};
+test('PDF pages independently identified and cross-page full roster matched',()=>{const r=matchJournal(layoutBlocks(raw,date,pin),date,40,[target]);assert.equal(r.results[0].status,'exact_page_tally_named_choice_question_outcome_crossmatch');assert.equal(r.results[0].firstPrintedPage,5365);assert.equal(r.results[0].lastPrintedPage,5366)});
+test('missing page, incorrect date, wrong printed number reject',()=>{assert.throws(()=>layoutBlocks(page1,date,pin),/PAGE_COUNT/);assert.throws(()=>layoutBlocks(raw.replace('APRIL 16','APRIL 17'),date,pin),/PRINTED_PAGE_IDENTITY/);assert.throws(()=>layoutBlocks(raw.replace('5366     JOURNAL','5367     JOURNAL'),date,pin),/PRINTED_PAGE_IDENTITY/)});
+test('duplicate name or incorrect choice holds',()=>{for(const text of [raw.replace('Other','Acomb'),raw.replace('Munson','Smith')])assert.equal(matchJournal(layoutBlocks(text,date,pin),date,40,[target]).results[0].status,'NO_EXACT_QUESTION_OUTCOME_MATCH')});

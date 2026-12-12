@@ -1,0 +1,1476 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "scope": "Baseline priority only: 143 distinct keys across 14 previously investigated capped journal routes, not a new acquisition queue or final irrecoverable exception. No cap change, range bypass, or duplicate acquisition.",
+  "inputs": [
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-baseline-acceptance-crosswalk-20261207.json",
+      "blob": "4c9a7dcce1fbae7bd39d871aed53042cf04e0c24"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-residual-candidate-census-after-manual-review-20261210.json",
+      "blob": "5925554c5b4f2db1a010eac621901eca2f772b56"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-alternate-nonmatch-remaining-recovery-queue-20261210.json",
+      "blob": "b99cc78899019077ca15d16d468a88c85d815d1f"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-size-held-alternate-route-review-20261209.json",
+      "blob": "e66a9cac0ea0bcaaf22bfd2c779c330a859cf737"
+    }
+  ],
+  "summary": {
+    "total": 143,
+    "hardSizeHeld": 115,
+    "manualOrTargeted": 28,
+    "routes": 14,
+    "topThreeKeys": 91
+  },
+  "routes": [
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.htm",
+      "legislativeDate": "2021-04-21",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421044.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:SF970:2021-04-21:6303:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6303",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6304:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6304",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6305:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6305",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6308:4",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6308",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6310:5",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6310",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6310:6",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6310",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6313:7",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6313",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6314:8",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6314",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6315:9",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6315",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6316:10",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6316",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6317:11",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6317",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6318:12",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6318",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6319:13",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6319",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6320:14",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6320",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6321:15",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6321",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6322:16",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6322",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6323:17",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6323",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6324:18",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6324",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-21:6325:19",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6325",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6026:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6026",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6028:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6028",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6029:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6029",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6030:4",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6030",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6031:5",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6031",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6032:6",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6032",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6033:7",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6033",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6034:8",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6034",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6035:9",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6035",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6036:10",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6036",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6037:11",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6037",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6040:12",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6040",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6042:13",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6042",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6044:14",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6044",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6045:15",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6045",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6046:16",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6046",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6047:17",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6047",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF972:2021-04-21:6048:18",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0972",
+          "priorDetailSha256": "c312ff1b0818abe71054c4db498bf5d77c9e875e3389b212e7cfc1221e23a931",
+          "printedPage": "6048",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.htm",
+      "legislativeDate": "2021-04-16",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0416040.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:HF1952:2021-04-16:5348:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5348",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5350:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5350",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5351:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5351",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5354:4",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5354",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5356:5",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5356",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5363:6",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5363",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5364:7",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5364",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5365:8",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5365",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5366:9",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5366",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5367:10",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5367",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5368:11",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5368",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5369:12",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5369",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5371:13",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5371",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5372:14",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5372",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5373:15",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5373",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5375:16",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5375",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5378:17",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5378",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5379:18",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5379",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5380:19",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5380",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5380:20",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5380",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5382:21",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5382",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5382:22",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5382",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5389:23",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5389",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5392:24",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5392",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5393:25",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5393",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5394:26",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5394",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5396:27",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5396",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1952:2021-04-16:5398:28",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "5398",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0425041.htm",
+      "legislativeDate": "2019-04-25",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0425041.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:249:HF2125:2019-04-25:4444:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4444",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4449:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4449",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4449:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4449",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4476:4",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4476",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4477:5",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4477",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4488:6",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4488",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4489:7",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4489",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4494:8",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4494",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4570:9",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4570",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4571:10",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4571",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4607:11",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4607",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4609:12",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4609",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:249:HF2125:2019-04-25:4611:13",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4611",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4444:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4444",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4449:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4449",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4449:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4449",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4476:4",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4476",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4477:5",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4477",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4488:6",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4488",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4489:7",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4489",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4494:8",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4494",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4570:9",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4570",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4571:10",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4571",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4607:11",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4607",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4609:12",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4609",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15524:249:HF2125:2019-04-25:4611:13",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF2125",
+          "priorDetailSha256": "223e2b0172c5a0c8a23ffd34ec3ea6e420ac4626226e3aead97f6e17abfa0212",
+          "printedPage": "4611",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.htm",
+      "legislativeDate": "2021-04-22",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0422045.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:HF729:2021-04-22:6758:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0729",
+          "priorDetailSha256": "337e1dc3dc5866991a92ee683dd3172d64d7ac81b17fe0a885cdd91c2c2b9f51",
+          "printedPage": "6758",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF991:2021-04-22:6557:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0991",
+          "priorDetailSha256": "34a6e1b84b290d3bff573bc39e03e18ca630d421cb0fa68e8f8186beb3244ecd",
+          "printedPage": "6557",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF991:2021-04-22:6559:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0991",
+          "priorDetailSha256": "34a6e1b84b290d3bff573bc39e03e18ca630d421cb0fa68e8f8186beb3244ecd",
+          "printedPage": "6559",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF958:2021-04-22:6364:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0958",
+          "priorDetailSha256": "5ff17942a4d347fe1e874e2d2477d6d4c62731b4ef860dd08f0dae8e23976880",
+          "printedPage": "6364",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF958:2021-04-22:6365:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0958",
+          "priorDetailSha256": "5ff17942a4d347fe1e874e2d2477d6d4c62731b4ef860dd08f0dae8e23976880",
+          "printedPage": "6365",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF959:2021-04-22:6746:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+          "priorDetailSha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+          "printedPage": "6746",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF959:2021-04-22:6747:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+          "priorDetailSha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+          "printedPage": "6747",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF959:2021-04-22:6752:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+          "priorDetailSha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+          "printedPage": "6752",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF959:2021-04-22:6753:4",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+          "priorDetailSha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+          "printedPage": "6753",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF959:2021-04-22:6755:5",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+          "priorDetailSha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+          "printedPage": "6755",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF959:2021-04-22:6756:6",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+          "priorDetailSha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+          "printedPage": "6756",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF959:2021-04-22:6757:7",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0959",
+          "priorDetailSha256": "1c76080cd4b028877f51fa2e97bcf85d7dcd0649c8a6d549420544e810726533",
+          "printedPage": "6757",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF970:2021-04-22:6326:20",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0970",
+          "priorDetailSha256": "b20f0732b897daee80b6d805c90c0fda6861214a62b74961efa0bdbb5035b26f",
+          "printedPage": "6326",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.htm",
+      "legislativeDate": "2022-05-04",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0504102.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:HF3669:2022-05-04:12692:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3669",
+          "priorDetailSha256": "cccab7ddf67281988dce1ddc2e751f19fa07c3e94c2e67ddd938b0d7032e205a",
+          "printedPage": "12692",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF4091:2022-05-04:12975:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+          "priorDetailSha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+          "printedPage": "12975",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF4091:2022-05-04:12975:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+          "priorDetailSha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+          "printedPage": "12975",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF4091:2022-05-04:12980:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+          "priorDetailSha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+          "printedPage": "12980",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF4091:2022-05-04:12983:4",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+          "priorDetailSha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+          "printedPage": "12983",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF4091:2022-05-04:12984:5",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+          "priorDetailSha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+          "printedPage": "12984",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF4091:2022-05-04:12985:6",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+          "priorDetailSha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+          "printedPage": "12985",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF4091:2022-05-04:12990:7",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+          "priorDetailSha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+          "printedPage": "12990",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF4091:2022-05-04:12992:8",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4091",
+          "priorDetailSha256": "1517a84333e08b884fff698bb894792a77cb9f40b88415920d5c56da090724d0",
+          "printedPage": "12992",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0415039.htm",
+      "legislativeDate": "2021-04-15",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0415039.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:HF1077:2021-04-15:4434:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1077",
+          "priorDetailSha256": "726fb738b1a219ce6655de67574312ff88473a0f9bd57c5b9f8072d28b2863e7",
+          "printedPage": "4434",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1077:2021-04-15:4435:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1077",
+          "priorDetailSha256": "726fb738b1a219ce6655de67574312ff88473a0f9bd57c5b9f8072d28b2863e7",
+          "printedPage": "4435",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1077:2021-04-15:4436:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1077",
+          "priorDetailSha256": "726fb738b1a219ce6655de67574312ff88473a0f9bd57c5b9f8072d28b2863e7",
+          "printedPage": "4436",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1079:2021-04-15:4430:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1079",
+          "priorDetailSha256": "36af9706d42cf82dbdcf222ac199fe47ecec31a537ccd605b42e1cd50740e8c4",
+          "printedPage": "4430",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1079:2021-04-15:4431:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1079",
+          "priorDetailSha256": "36af9706d42cf82dbdcf222ac199fe47ecec31a537ccd605b42e1cd50740e8c4",
+          "printedPage": "4431",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF975:2021-04-15:4428:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0975",
+          "priorDetailSha256": "13630f84e4a5afd501164e773fb871ebc4df7d853130d7cc78b82b2fd4f57f03",
+          "printedPage": "4428",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0412036.htm",
+      "legislativeDate": "2021-04-12",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0412036.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:HF164:2021-04-12:3699:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0164",
+          "priorDetailSha256": "69939bf1f391a01e8e929fb854e28587cde83b2aaa1d451d6392e63a19d9d30c",
+          "printedPage": "3699",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF164:2021-04-12:3700:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0164",
+          "priorDetailSha256": "69939bf1f391a01e8e929fb854e28587cde83b2aaa1d451d6392e63a19d9d30c",
+          "printedPage": "3700",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF164:2021-04-12:3701:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0164",
+          "priorDetailSha256": "69939bf1f391a01e8e929fb854e28587cde83b2aaa1d451d6392e63a19d9d30c",
+          "printedPage": "3701",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF1913:2021-04-12:3703:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1913",
+          "priorDetailSha256": "ae2e23ce3f8bec933de22c53c51bfa2bd789c6e16a3ecbfa96a439a38e5aa4b6",
+          "printedPage": "3703",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF609:2021-04-12:3702:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0609",
+          "priorDetailSha256": "d98edd46034b41782600e2f6d13d1f7ad1887ea5dbf69bd1b39c13f0cc7ba540",
+          "printedPage": "3702",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF659:2021-04-12:3704:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0659",
+          "priorDetailSha256": "490f6a2970086f4ae560bdd0f891bcb00de2b429c21606b3beeb9c39aa61b5ec",
+          "printedPage": "3704",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0517060.htm",
+      "legislativeDate": "2021-05-17",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0517060.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:HF1952:2021-05-17:7558:29",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1952",
+          "priorDetailSha256": "bf773b0d62abe7e219978b6e96a0fca8a58af2f98b1a819c5ce425253e452808",
+          "printedPage": "7558",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF2128:2021-05-17:7493:34",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+          "priorDetailSha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+          "printedPage": "7493",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF193:2021-05-17:7508:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0193",
+          "priorDetailSha256": "178be8b00c29ef3735e8a9d07b7d8db69bf524ddeecab18046ca3b9c21b90514",
+          "printedPage": "7508",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF519:2021-05-17:7121:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0519",
+          "priorDetailSha256": "3b078c7a0ce07281b19675e203f1e362bf8042f8a15dd0ab07031c7b7e73848d",
+          "printedPage": "7121",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF958:2021-05-17:7505:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0958",
+          "priorDetailSha256": "5ff17942a4d347fe1e874e2d2477d6d4c62731b4ef860dd08f0dae8e23976880",
+          "printedPage": "7505",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0428098.htm",
+      "legislativeDate": "2022-04-28",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0428098.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:SF4062:2022-04-28:12411:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4062",
+          "priorDetailSha256": "a04c814ddcc8a9d993af550218475a2fe49e6d654aef25f8c5097964eedfd75b",
+          "printedPage": "12411",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF4062:2022-04-28:12415:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4062",
+          "priorDetailSha256": "a04c814ddcc8a9d993af550218475a2fe49e6d654aef25f8c5097964eedfd75b",
+          "printedPage": "12415",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF4062:2022-04-28:12417:4",
+          "tier": "TARGETED_OR_MANUAL",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4062",
+          "priorDetailSha256": "a04c814ddcc8a9d993af550218475a2fe49e6d654aef25f8c5097964eedfd75b",
+          "printedPage": "12417",
+          "classification": "MANUAL_OR_TARGETED_SIZE_BOUND"
+        },
+        {
+          "key": "15496:257:SF4062:2022-04-28:12419:5",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4062",
+          "priorDetailSha256": "a04c814ddcc8a9d993af550218475a2fe49e6d654aef25f8c5097964eedfd75b",
+          "printedPage": "12419",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:SF4062:2022-04-28:12420:6",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4062",
+          "priorDetailSha256": "a04c814ddcc8a9d993af550218475a2fe49e6d654aef25f8c5097964eedfd75b",
+          "printedPage": "12420",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0515105.htm",
+      "legislativeDate": "2014-05-15",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0515105.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15393:239:HF1951:2014-05-15:11062:5",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1951",
+          "priorDetailSha256": "d0da783b332105b75f30a490b909a86d3834f26598b7dfc5605d247708ef8ea7",
+          "printedPage": "11062",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15393:239:SF2887:2014-05-15:10866:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2887",
+          "priorDetailSha256": "3c1f13718f79bc0456a097acf18d5e74942c9ccf42c3041951e349289fdffbe4",
+          "printedPage": "10866",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0407090.htm",
+      "legislativeDate": "2022-04-07",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0407090.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:HF3217:2022-04-07:9128:2",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3217",
+          "priorDetailSha256": "dc60317b688a1a4af37860574940346b4808e3e393d79f5490cc1cb3cf51bcc4",
+          "printedPage": "9128",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF3420:2022-04-07:9129:3",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3420",
+          "priorDetailSha256": "fce7c82ed22efee46a1241594b2478f2e9db2f395a8a76a02e69f49504081b61",
+          "printedPage": "9129",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421093.htm",
+      "legislativeDate": "2022-04-21",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0421093.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:257:HF3765:2022-04-21:10979:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3765",
+          "priorDetailSha256": "fe6c45f58c77342415e4ff5c7282269128c8a7384580c769ec6d5c13b1314c05",
+          "printedPage": "10979",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        },
+        {
+          "key": "15496:257:HF961:2022-04-21:10978:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0961",
+          "priorDetailSha256": "4c6e1d5678fbb67ce37f53ab779fd96675ea7950a5f7fe1a4c270e50c021d4f9",
+          "printedPage": "10978",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0516106.htm",
+      "legislativeDate": "2014-05-16",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0516106.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15393:239:HF1951:2014-05-16:11060:4",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1951",
+          "priorDetailSha256": "d0da783b332105b75f30a490b909a86d3834f26598b7dfc5605d247708ef8ea7",
+          "printedPage": "11060",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    },
+    {
+      "htmlUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0426087.htm",
+      "legislativeDate": "2018-04-26",
+      "priorHtmlState": "SIZE",
+      "priorAttempts": [
+        {
+          "format": "pdf",
+          "sourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0426087.pdf",
+          "state": "PDF_SIZE"
+        }
+      ],
+      "approvedAlternate": null,
+      "baselineKeys": [
+        {
+          "key": "15496:246:HF2908:2018-04-26:9615:1",
+          "tier": "HOLD",
+          "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF2908",
+          "priorDetailSha256": "47c20e60df21a34ad061d53f439aa1c3e0fbaf9a3c0b81dc48d301c503729a2f",
+          "printedPage": "9615",
+          "classification": "BOTH_INDEXED_FORMATS_SIZE_HELD"
+        }
+      ],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "activationAllowed": false
+    }
+  ],
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "newStrongPromotion": false,
+  "activationAllowed": false
+}

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "scope": "Dorholt/Cantrell/Munson historical research; four Munson/Cantrell keys, two motions",
+  "parentProof": {
+    "path": "docs/evaluation/source-proof/2027-minnesota-resolution-exact-replay-20261210.json",
+    "blob": "fcad360a2441c23aca8ca625fbc8069f8120cf13",
+    "commit": "40e115721c2e599f11d3b0e7dc216df7e3bec739"
+  },
+  "observedDate": "2026-12-11",
+  "method": "New official Revisor bill-status crosslinks to previously exact-pinned detail and unique full-roster journal matches. The rendered status is corroboration, not a new retained original or exact raw pin. No replay of the completed diagnostic.",
+  "rows": [
+    {
+      "key": "15496:254:HC1:2020-08-12:15:1",
+      "priorDisposition": "HOLD_EXPLICIT_DISCREPANCY",
+      "discrepancy": "DETAIL_DESCRIPTION_HR_VS_NATIVE_HC_AND_JOURNAL_HCR",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=254&BillNumber=HC0001",
+        "sha256": "53b75ce7229d88972893a91655b8923910cb4bbf7e2cc65ae2c1cf23282c7abd",
+        "bytes": 87500
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0812001.htm",
+        "sha256": "9b1ce212e4a7aaf0265e0b712a279cad30a0c39218a9149d71f51aedc359d254",
+        "bytes": 353873
+      },
+      "rollId": "0:831",
+      "journalPage": 15,
+      "detailPage": "15",
+      "choice": "yea",
+      "tally": [
+        61,
+        71
+      ],
+      "canonicalRosterSha256": "b3ef97e6477a8acfb8fce05d352f28fc6782f23c433dbe454e40d3b03ac16732",
+      "journalContextSha256": "c503a50312f86a29a7dee2db6f7356a6b5871d68e98d27222f6030db5e6b4bb4",
+      "question": "The question was taken on the Neu motion and the roll was called.",
+      "outcome": "The motion did not prevail.",
+      "billAnchor": {
+        "page": 15,
+        "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+        "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+      },
+      "action": "motion_to_suspend_rules_not_resolution_passage",
+      "officialStatus": {
+        "url": "https://www.revisor.mn.gov/bills/91/2020/3/HC/1/",
+        "revisorNumber": "20-9100",
+        "date": "2020-08-12",
+        "motionPage": 15,
+        "outcomePage": 15,
+        "tally": [
+          61,
+          71
+        ],
+        "linkedDetail": "https://www.house.mn.gov/votes/Details?BillNumber=HC0001&SessionKey=254",
+        "verification": "rendered official status and direct roll hyperlink inspected; no new raw body fingerprint claimed"
+      },
+      "proposedDisposition": "INDEPENDENT_REVIEW_REQUESTED_KEEP_EXISTING_CENSUS_HOLD_UNTIL_ADJUDICATED",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15524:254:HC1:2020-08-12:15:1",
+      "priorDisposition": "HOLD_EXPLICIT_DISCREPANCY",
+      "discrepancy": "DETAIL_DESCRIPTION_HR_VS_NATIVE_HC_AND_JOURNAL_HCR",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=254&BillNumber=HC0001",
+        "sha256": "53b75ce7229d88972893a91655b8923910cb4bbf7e2cc65ae2c1cf23282c7abd",
+        "bytes": 87500
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0812001.htm",
+        "sha256": "9b1ce212e4a7aaf0265e0b712a279cad30a0c39218a9149d71f51aedc359d254",
+        "bytes": 353873
+      },
+      "rollId": "0:831",
+      "journalPage": 15,
+      "detailPage": "15",
+      "choice": "nay",
+      "tally": [
+        61,
+        71
+      ],
+      "canonicalRosterSha256": "b3ef97e6477a8acfb8fce05d352f28fc6782f23c433dbe454e40d3b03ac16732",
+      "journalContextSha256": "c503a50312f86a29a7dee2db6f7356a6b5871d68e98d27222f6030db5e6b4bb4",
+      "question": "The question was taken on the Neu motion and the roll was called.",
+      "outcome": "The motion did not prevail.",
+      "billAnchor": {
+        "page": 15,
+        "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+        "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+      },
+      "action": "motion_to_suspend_rules_not_resolution_passage",
+      "officialStatus": {
+        "url": "https://www.revisor.mn.gov/bills/91/2020/3/HC/1/",
+        "revisorNumber": "20-9100",
+        "date": "2020-08-12",
+        "motionPage": 15,
+        "outcomePage": 15,
+        "tally": [
+          61,
+          71
+        ],
+        "linkedDetail": "https://www.house.mn.gov/votes/Details?BillNumber=HC0001&SessionKey=254",
+        "verification": "rendered official status and direct roll hyperlink inspected; no new raw body fingerprint claimed"
+      },
+      "proposedDisposition": "INDEPENDENT_REVIEW_REQUESTED_KEEP_EXISTING_CENSUS_HOLD_UNTIL_ADJUDICATED",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15496:255:HC1:2020-09-11:no-journal:1",
+      "priorDisposition": "HOLD_EXPLICIT_DISCREPANCY",
+      "discrepancy": "DETAIL_LOCATOR_ABSENT_JOURNAL_PAGE_13_UNIQUE",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=255&BillNumber=HC0001",
+        "sha256": "9eac07edc490d2b617c9e1dcccbdbef3d96a8bc872afe6a04867060cba29942a",
+        "bytes": 87470
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0911001.htm",
+        "sha256": "8da7b461dad1d5aa12c95be12d72e602fe3fd4021ec921b1f873f51cef26a573",
+        "bytes": 199778
+      },
+      "rollId": "0:280",
+      "journalPage": 13,
+      "detailPage": null,
+      "choice": "yea",
+      "tally": [
+        64,
+        67
+      ],
+      "canonicalRosterSha256": "dcd6196c27cbfade6ab6a26f4f2784c70bbcfec206a5eef9240e2a375ddbf7be",
+      "journalContextSha256": "d65eb8d189775c42e61aff5cefd395879f0e2799a1f6d115523b1ab531df8f3d",
+      "question": "The question recurred on the Neu motion and the roll was called.",
+      "outcome": "The motion did not prevail.",
+      "billAnchor": {
+        "page": 12,
+        "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+        "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+      },
+      "action": "motion_to_suspend_rules_not_resolution_passage",
+      "officialStatus": {
+        "url": "https://www.revisor.mn.gov/bills/91/2020/4/HC/1/",
+        "revisorNumber": "20-9182",
+        "date": "2020-09-11",
+        "motionPage": 12,
+        "outcomePage": 13,
+        "tally": [
+          64,
+          67
+        ],
+        "linkedDetail": "https://www.house.mn.gov/votes/Details?BillNumber=HC0001&SessionKey=255",
+        "verification": "rendered official status and direct roll hyperlink inspected; no new raw body fingerprint claimed"
+      },
+      "proposedDisposition": "INDEPENDENT_REVIEW_REQUESTED_KEEP_EXISTING_CENSUS_HOLD_UNTIL_ADJUDICATED",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15524:255:HC1:2020-09-11:no-journal:1",
+      "priorDisposition": "HOLD_EXPLICIT_DISCREPANCY",
+      "discrepancy": "DETAIL_LOCATOR_ABSENT_JOURNAL_PAGE_13_UNIQUE",
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=255&BillNumber=HC0001",
+        "sha256": "9eac07edc490d2b617c9e1dcccbdbef3d96a8bc872afe6a04867060cba29942a",
+        "bytes": 87470
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0911001.htm",
+        "sha256": "8da7b461dad1d5aa12c95be12d72e602fe3fd4021ec921b1f873f51cef26a573",
+        "bytes": 199778
+      },
+      "rollId": "0:280",
+      "journalPage": 13,
+      "detailPage": null,
+      "choice": "nay",
+      "tally": [
+        64,
+        67
+      ],
+      "canonicalRosterSha256": "dcd6196c27cbfade6ab6a26f4f2784c70bbcfec206a5eef9240e2a375ddbf7be",
+      "journalContextSha256": "d65eb8d189775c42e61aff5cefd395879f0e2799a1f6d115523b1ab531df8f3d",
+      "question": "The question recurred on the Neu motion and the roll was called.",
+      "outcome": "The motion did not prevail.",
+      "billAnchor": {
+        "page": 12,
+        "text": "Neu moved that the rules be so far suspended so that House Concurrent Resolution No. 1 be now considered and be placed upon its adoption.",
+        "textSha256": "11609e09b712f71d16ec69f68e2fba803bd7128914156a645b3abf96b2e733e1"
+      },
+      "action": "motion_to_suspend_rules_not_resolution_passage",
+      "officialStatus": {
+        "url": "https://www.revisor.mn.gov/bills/91/2020/4/HC/1/",
+        "revisorNumber": "20-9182",
+        "date": "2020-09-11",
+        "motionPage": 12,
+        "outcomePage": 13,
+        "tally": [
+          64,
+          67
+        ],
+        "linkedDetail": "https://www.house.mn.gov/votes/Details?BillNumber=HC0001&SessionKey=255",
+        "verification": "rendered official status and direct roll hyperlink inspected; no new raw body fingerprint claimed"
+      },
+      "proposedDisposition": "INDEPENDENT_REVIEW_REQUESTED_KEEP_EXISTING_CENSUS_HOLD_UNTIL_ADJUDICATED",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    }
+  ],
+  "counts": {
+    "keys": 4,
+    "motions": 2,
+    "newStrong": 0,
+    "newRetained": 0,
+    "unifiedCensusChanged": false
+  },
+  "reviewRequired": true,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

@@ -1,0 +1,4181 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "runId": 48601320356,
+  "sourceHead": "2b8a93f3a1c054772e2690f0046bbfd5bcea1383",
+  "planJobId": 149348348608,
+  "frozenShard": {
+    "shard": 4,
+    "keys": [
+      "15496:257:HF4293:2022-04-26:11460:1",
+      "15496:257:HF4293:2022-04-26:11461:2",
+      "15496:257:HF4293:2022-04-26:11473:6",
+      "15496:257:HF4293:2022-04-26:11479:10",
+      "15496:257:SF2677:2022-04-29:12455:7",
+      "15496:299:HF2:2021-06-26:515:1",
+      "15496:299:HF2:2021-06-26:541:10",
+      "15496:299:HF2:2021-06-26:547:15",
+      "15496:299:HF2:2021-06-26:no-journal:11",
+      "15496:299:SF2:2021-06-29:762:5",
+      "15496:299:SF2:2021-06-29:776:7"
+    ],
+    "distinctUrls": 8
+  },
+  "jobId": 149348427350,
+  "summary": {
+    "shard": 4,
+    "targets": 11,
+    "reviewable": 8,
+    "held": 3,
+    "requests": 8,
+    "bytes": 5105495,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+  },
+  "rows": [
+    {
+      "key": "15496:257:HF4293:2022-04-26:11460:1",
+      "lrlId": "15496",
+      "eventKey": "257:HF4293:2022-04-26:11460:1",
+      "bill": "HF4293",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 69,
+      "detailDate": "2022-04-26",
+      "detailPage": "11460",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+      "detailBodySha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+      "detailBodyBytes": 146876,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "format": "pdf",
+        "date": "2022-04-26",
+        "day": 96,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.htm"
+      },
+      "detailPinOrigins": [
+        "failed_tranche2"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 4293 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H4293A25 Nash",
+        "canonicalRosterSha256": "870abf18230c0e33e9b9439c1c36f749e41e34bcd1aa4b167ff4687180c0ac5f",
+        "namedListSha256": "aa7c6a8da916db067685524f7575d09530751805a2e65b812983aa430883dcf5"
+      },
+      "stages": {
+        "tallies": 10,
+        "questions": 10,
+        "rosters": 9,
+        "outcomes": 9,
+        "explicitContext": 9
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "OTHER_KNOWN_TUPLE_COMPETITOR",
+        "competingKeys": [
+          "15496:257:HF4293:2022-04-26:11461:2"
+        ],
+        "diag": {
+          "tupleCount": 1,
+          "rosterMatchCount": 1,
+          "semanticMatchCount": 1,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:4232",
+              "bill": "HF4293",
+              "firstPrintedPage": 11460,
+              "lastPrintedPage": 11461,
+              "question": "The question was taken on the Nash amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 11460,
+                "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+                "textSha256": "b530da59e3b53ec8f2c4d12d152323cd95cd6c0a09d8e6e42e7ff625278021d3"
+              },
+              "canonicalRosterSha256": "870abf18230c0e33e9b9439c1c36f749e41e34bcd1aa4b167ff4687180c0ac5f",
+              "journalContextSha256": "637517d1a7c92c2fa10661746a70a99a8f221ecb4c6875281ecb1ec70f4ba085",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "nash",
+                "actor": "nash",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4232",
+          "firstPrintedPage": 11460,
+          "lastPrintedPage": 11461,
+          "question": "The question was taken on the Nash amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11460,
+            "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "b530da59e3b53ec8f2c4d12d152323cd95cd6c0a09d8e6e42e7ff625278021d3"
+          },
+          "contextTail": [
+            {
+              "page": 11460,
+              "text": "The motion prevailed and the amendment was adopted."
+            },
+            {
+              "page": 11460,
+              "text": "Bahr moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 11460,
+              "text": "Page 103, after line 3, insert:"
+            },
+            {
+              "page": 11460,
+              "text": "\"Sec. 45. Minnesota Statutes 2020, section 204C.31, subdivision 3, is amended to read:"
+            },
+            {
+              "page": 11460,
+              "text": "Subd. 3. Duties of canvassing boards. The returns from every election held in this state must be reported to a legally constituted canvassing board. The duties of each canvassing board are limited to those duties specified in sections 204C.32 to 204C.39. A canvassing board may not certify its report on the results of an election until all duties of ballot reconciliation required by section 204C.20 and postelection review required by section 206.89 are complete.\""
+            },
+            {
+              "page": 11460,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 11460,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 11460,
+              "text": "The motion did not prevail and the amendment was not adopted."
+            },
+            {
+              "page": 11460,
+              "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 11460,
+              "text": "Page 28, line 12, delete everything after \"grants\""
+            },
+            {
+              "page": 11460,
+              "text": "Page 28, line 13, delete everything before the period"
+            },
+            {
+              "page": 11460,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "4068102a4f886db8bbd738cfb0c432dd6a4adfb022e2af501e75a5d489222cef",
+          "canonicalRosterSha256": "870abf18230c0e33e9b9439c1c36f749e41e34bcd1aa4b167ff4687180c0ac5f",
+          "journalContextSha256": "637517d1a7c92c2fa10661746a70a99a8f221ecb4c6875281ecb1ec70f4ba085",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "nash",
+            "actor": "nash",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 11460,
+              "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+              "textSha256": "b530da59e3b53ec8f2c4d12d152323cd95cd6c0a09d8e6e42e7ff625278021d3"
+            },
+            "chainSha256": "90d7e92261f578d0b2a1c838d3ab86be35caf1aaa5eec68e710014cceac3686b",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11460,
+                "text": "Subd. 3. Duties of canvassing boards. The returns from every election held in this state must be reported to a legally constituted canvassing board. The duties of each canvassing board are limited to those duties specified in sections 204C.32 to 204C.39. A canvassing board may not certify its report on the results of an election until all duties of ballot reconciliation required by section 204C.20 and postelection review required by section 206.89 are complete.\""
+              },
+              {
+                "page": 11460,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 11460,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 11460,
+                "text": "The motion did not prevail and the amendment was not adopted."
+              },
+              {
+                "page": 11460,
+                "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+              },
+              {
+                "page": 11460,
+                "text": "Page 28, line 12, delete everything after \"grants\""
+              },
+              {
+                "page": 11460,
+                "text": "Page 28, line 13, delete everything before the period"
+              },
+              {
+                "page": 11460,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:257:HF4293:2022-04-26:11461:2",
+          "page": "11461"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11461:2",
+      "lrlId": "15496",
+      "eventKey": "257:HF4293:2022-04-26:11461:2",
+      "bill": "HF4293",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 69,
+      "detailDate": "2022-04-26",
+      "detailPage": "11461",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+      "detailBodySha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+      "detailBodyBytes": 146876,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "format": "pdf",
+        "date": "2022-04-26",
+        "day": 96,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.htm"
+      },
+      "detailPinOrigins": [
+        "failed_tranche2"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 4293 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H4293A26 Nash",
+        "canonicalRosterSha256": "37cbdccf89e55ea964a25a8ac89566373886eb45167c1bd7dece1926c8d2497b",
+        "namedListSha256": "aebd6c712d378cdfc889108a156bc176310fff847440cc53fa77a3fab77cad2b"
+      },
+      "stages": {
+        "tallies": 10,
+        "questions": 10,
+        "rosters": 9,
+        "outcomes": 9,
+        "explicitContext": 9
+      },
+      "priorAssessment": {
+        "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND",
+        "match": {
+          "rollId": "0:4374",
+          "firstPrintedPage": 11461,
+          "lastPrintedPage": 11462,
+          "question": "The question was taken on the Nash amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11461,
+            "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "b530da59e3b53ec8f2c4d12d152323cd95cd6c0a09d8e6e42e7ff625278021d3"
+          },
+          "contextTail": [
+            {
+              "page": 11461,
+              "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 11461,
+              "text": "Page 28, line 8, before \"It\" insert \"(a)\""
+            },
+            {
+              "page": 11461,
+              "text": "Page 28, after line 15, insert:"
+            },
+            {
+              "page": 11461,
+              "text": "\"(b) No later than October 1 of each odd-numbered year, each state agency that received an appropriation to support a grant in the prior fiscal biennium must submit an administrative costs report to the chair and ranking minority member of the legislative committees with jurisdiction over the subject matter of the grant. The report must itemize the costs actually incurred by the agency in administering each grant, including but not limited to the number of employees assigned duties related to the grant.\""
+            },
+            {
+              "page": 11461,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "9306debce81d6de46a0a5fc169f56d9e3d2ee39e58ef42e5fc17d0a1f1e3e62a",
+          "canonicalRosterSha256": "37cbdccf89e55ea964a25a8ac89566373886eb45167c1bd7dece1926c8d2497b",
+          "journalContextSha256": "dbbc065204d0ce644d5320ed48b1900ff6f849ec3c2d4db91054017f3252b10c"
+        },
+        "diag": {
+          "tupleCount": 2,
+          "rosterMatchCount": 1,
+          "semanticMatchCount": 1,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:4374",
+              "bill": "HF4293",
+              "firstPrintedPage": 11461,
+              "lastPrintedPage": 11462,
+              "question": "The question was taken on the Nash amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 11461,
+                "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+                "textSha256": "b530da59e3b53ec8f2c4d12d152323cd95cd6c0a09d8e6e42e7ff625278021d3"
+              },
+              "canonicalRosterSha256": "37cbdccf89e55ea964a25a8ac89566373886eb45167c1bd7dece1926c8d2497b",
+              "journalContextSha256": "dbbc065204d0ce644d5320ed48b1900ff6f849ec3c2d4db91054017f3252b10c",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "nash",
+                "actor": "nash",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4374",
+          "firstPrintedPage": 11461,
+          "lastPrintedPage": 11462,
+          "question": "The question was taken on the Nash amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11461,
+            "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "b530da59e3b53ec8f2c4d12d152323cd95cd6c0a09d8e6e42e7ff625278021d3"
+          },
+          "contextTail": [
+            {
+              "page": 11461,
+              "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+            },
+            {
+              "page": 11461,
+              "text": "Page 28, line 8, before \"It\" insert \"(a)\""
+            },
+            {
+              "page": 11461,
+              "text": "Page 28, after line 15, insert:"
+            },
+            {
+              "page": 11461,
+              "text": "\"(b) No later than October 1 of each odd-numbered year, each state agency that received an appropriation to support a grant in the prior fiscal biennium must submit an administrative costs report to the chair and ranking minority member of the legislative committees with jurisdiction over the subject matter of the grant. The report must itemize the costs actually incurred by the agency in administering each grant, including but not limited to the number of employees assigned duties related to the grant.\""
+            },
+            {
+              "page": 11461,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "9306debce81d6de46a0a5fc169f56d9e3d2ee39e58ef42e5fc17d0a1f1e3e62a",
+          "canonicalRosterSha256": "37cbdccf89e55ea964a25a8ac89566373886eb45167c1bd7dece1926c8d2497b",
+          "journalContextSha256": "dbbc065204d0ce644d5320ed48b1900ff6f849ec3c2d4db91054017f3252b10c",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "nash",
+            "actor": "nash",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 11461,
+              "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+              "textSha256": "b530da59e3b53ec8f2c4d12d152323cd95cd6c0a09d8e6e42e7ff625278021d3"
+            },
+            "chainSha256": "78682d33ddbdf1c4ab3fba440832544ce5a460bb63b561885d6b23a031e5bac8",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11461,
+                "text": "Nelson, M."
+              },
+              {
+                "page": 11461,
+                "text": "Sundin"
+              },
+              {
+                "page": 11461,
+                "text": "The motion did not prevail and the amendment was not adopted."
+              },
+              {
+                "page": 11461,
+                "text": "Nash moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:"
+              },
+              {
+                "page": 11461,
+                "text": "Page 28, line 8, before \"It\" insert \"(a)\""
+              },
+              {
+                "page": 11461,
+                "text": "Page 28, after line 15, insert:"
+              },
+              {
+                "page": 11461,
+                "text": "\"(b) No later than October 1 of each odd-numbered year, each state agency that received an appropriation to support a grant in the prior fiscal biennium must submit an administrative costs report to the chair and ranking minority member of the legislative committees with jurisdiction over the subject matter of the grant. The report must itemize the costs actually incurred by the agency in administering each grant, including but not limited to the number of employees assigned duties related to the grant.\""
+              },
+              {
+                "page": 11461,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:257:HF4293:2022-04-26:11460:1",
+          "page": "11460"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11473:6",
+      "lrlId": "15496",
+      "eventKey": "257:HF4293:2022-04-26:11473:6",
+      "bill": "HF4293",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 70,
+      "detailDate": "2022-04-26",
+      "detailPage": "11473",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+      "detailBodySha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+      "detailBodyBytes": 146876,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "format": "pdf",
+        "date": "2022-04-26",
+        "day": 96,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.htm"
+      },
+      "detailPinOrigins": [
+        "failed_tranche2"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 6,
+        "description": "H.F. NO. 4293 CALENDAR FOR THE DAY Amendment",
+        "amendment": "H4293A33 Petersburg",
+        "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+        "namedListSha256": "2a1084ed95f805b9f1204ffc5e87372311a07e6836d71bdd1d33aa1f991bb9b6"
+      },
+      "stages": {
+        "tallies": 10,
+        "questions": 10,
+        "rosters": 9,
+        "outcomes": 9,
+        "explicitContext": 9
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 3,
+          "alternateCount": 2,
+          "alternates": [
+            {
+              "rollId": "0:4936",
+              "bill": "HF4293",
+              "firstPrintedPage": 11472,
+              "lastPrintedPage": 11472,
+              "question": "The question was taken on the West amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 11471,
+                "text": "West moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+                "textSha256": "f471d2f527bd22602992744e54cb424b1a8bf54dcf8c061c3c547c8cd15af3c8"
+              },
+              "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+              "journalContextSha256": "0022494d3dfee32c76e05b2afbeb512283baa90996eec7d3ce58f0af673a8349",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "petersburg",
+                "actor": "west",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            },
+            {
+              "rollId": "0:5233",
+              "bill": "HF4293",
+              "firstPrintedPage": 11474,
+              "lastPrintedPage": 11475,
+              "question": "The question was taken on the Heinrich amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 11473,
+                "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\"",
+                "textSha256": "c75e1fd1dbb3678eaa8a1114447a891c59f8c624450e7f2e5a2fada2519c4bc8"
+              },
+              "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+              "journalContextSha256": "5226e4e4a1e983f8ff56f4d7f3a30d2ac8bafedf3dba5fa6e0b0c7688e5ab8bf",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "petersburg",
+                "actor": "heinrich",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4936",
+          "firstPrintedPage": 11472,
+          "lastPrintedPage": 11472,
+          "question": "The question was taken on the West amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11471,
+            "text": "West moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "f471d2f527bd22602992744e54cb424b1a8bf54dcf8c061c3c547c8cd15af3c8"
+          },
+          "contextTail": [
+            {
+              "page": 11471,
+              "text": "Page 221, line 6, delete \"a motor\" and insert \"an all-electric\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 221, line 7, delete \"distance traveled or other\" and insert \"a\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, line 6, before \"The\" insert \"(a)\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, line 11, delete \"or\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, line 12, delete \"electric vehicles, as the terms are\" and insert \"as the term is\" and delete \"subdivisions\" and insert \"subdivision 1a; and\""
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, delete line 13"
+            },
+            {
+              "page": 11471,
+              "text": "Page 222, after line 15, insert:"
+            },
+            {
+              "page": 11471,
+              "text": "\"(b) The task force must not consider or develop recommendations that involve:"
+            },
+            {
+              "page": 11471,
+              "text": "(1) a road usage charge on the basis of vehicle miles traveled;"
+            },
+            {
+              "page": 11471,
+              "text": "(2) vehicle monitoring or tracking; or"
+            },
+            {
+              "page": 11471,
+              "text": "(3) imposition of a road usage charge on a vehicle other than an all-electric vehicle, as defined in Minnesota Statutes, section 169.011, subdivision 1a.\""
+            },
+            {
+              "page": 11471,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "0022494d3dfee32c76e05b2afbeb512283baa90996eec7d3ce58f0af673a8349",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "west",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11471,
+              "text": "West moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+              "textSha256": "f471d2f527bd22602992744e54cb424b1a8bf54dcf8c061c3c547c8cd15af3c8"
+            },
+            "chainSha256": "419d36e6a469609d68a276a1411e0989e4e9ef804939d93ea50f772bea3a9c4f",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11471,
+                "text": "Page 222, line 12, delete \"electric vehicles, as the terms are\" and insert \"as the term is\" and delete \"subdivisions\" and insert \"subdivision 1a; and\""
+              },
+              {
+                "page": 11471,
+                "text": "Page 222, delete line 13"
+              },
+              {
+                "page": 11471,
+                "text": "Page 222, after line 15, insert:"
+              },
+              {
+                "page": 11471,
+                "text": "\"(b) The task force must not consider or develop recommendations that involve:"
+              },
+              {
+                "page": 11471,
+                "text": "(1) a road usage charge on the basis of vehicle miles traveled;"
+              },
+              {
+                "page": 11471,
+                "text": "(2) vehicle monitoring or tracking; or"
+              },
+              {
+                "page": 11471,
+                "text": "(3) imposition of a road usage charge on a vehicle other than an all-electric vehicle, as defined in Minnesota Statutes, section 169.011, subdivision 1a.\""
+              },
+              {
+                "page": 11471,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:5233",
+          "firstPrintedPage": 11474,
+          "lastPrintedPage": 11475,
+          "question": "The question was taken on the Heinrich amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11473,
+            "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\"",
+            "textSha256": "c75e1fd1dbb3678eaa8a1114447a891c59f8c624450e7f2e5a2fada2519c4bc8"
+          },
+          "contextTail": [
+            {
+              "page": 11473,
+              "text": "The motion did not prevail and the amendment was not adopted."
+            },
+            {
+              "page": 11473,
+              "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\""
+            },
+            {
+              "page": 11474,
+              "text": "Page 157, delete lines 5 to 17"
+            },
+            {
+              "page": 11474,
+              "text": "Page 165, after line 5, insert:"
+            },
+            {
+              "page": 11474,
+              "text": "\"Subd. 3. State Patrol; Patrolling Highways -0- 51,000,000"
+            },
+            {
+              "page": 11474,
+              "text": "$27,700,000 in fiscal year 2023 is from the general fund for two twin engine helicopters for the State Patrol, including costs of acquisition, staff training, operations, and equipment. The proceeds from the sale of State Patrol aircraft as a result of this appropriation must be deposited in the general fund."
+            },
+            {
+              "page": 11474,
+              "text": "$1,700,000 in fiscal year 2023 is from the general fund for enhancements to aviation-based enforcement activities, including staff and equipment."
+            },
+            {
+              "page": 11474,
+              "text": "$21,600,000 in fiscal year 2023 is from the general fund for staff, training, and equipment costs of additional patrol troopers. This appropriation is available until June 30, 2025."
+            },
+            {
+              "page": 11474,
+              "text": "The base for the general fund is $17,037,000 in each of fiscal years 2024 and 2025.\""
+            },
+            {
+              "page": 11474,
+              "text": "Renumber the subdivisions in sequence"
+            },
+            {
+              "page": 11474,
+              "text": "Adjust amounts accordingly"
+            },
+            {
+              "page": 11474,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "14a2f33d455c8de5c8cebbeb136d5cffc0fb15ad5cfbb66fd7535ba9b3eab9ba",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "5226e4e4a1e983f8ff56f4d7f3a30d2ac8bafedf3dba5fa6e0b0c7688e5ab8bf",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "heinrich",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11473,
+              "text": "Heinrich moved to amend H. F. No. 4293, the second engrossment, as amended, as follows: Page 156, delete line 29 Page 156, line 30, delete \"(1)\" and insert \"(d)\"",
+              "textSha256": "c75e1fd1dbb3678eaa8a1114447a891c59f8c624450e7f2e5a2fada2519c4bc8"
+            },
+            "chainSha256": "3551e75a133a6309f3ea993605deef2cb284123252845b0eb6c556784d232f6b",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11474,
+                "text": "\"Subd. 3. State Patrol; Patrolling Highways -0- 51,000,000"
+              },
+              {
+                "page": 11474,
+                "text": "$27,700,000 in fiscal year 2023 is from the general fund for two twin engine helicopters for the State Patrol, including costs of acquisition, staff training, operations, and equipment. The proceeds from the sale of State Patrol aircraft as a result of this appropriation must be deposited in the general fund."
+              },
+              {
+                "page": 11474,
+                "text": "$1,700,000 in fiscal year 2023 is from the general fund for enhancements to aviation-based enforcement activities, including staff and equipment."
+              },
+              {
+                "page": 11474,
+                "text": "$21,600,000 in fiscal year 2023 is from the general fund for staff, training, and equipment costs of additional patrol troopers. This appropriation is available until June 30, 2025."
+              },
+              {
+                "page": 11474,
+                "text": "The base for the general fund is $17,037,000 in each of fiscal years 2024 and 2025.\""
+              },
+              {
+                "page": 11474,
+                "text": "Renumber the subdivisions in sequence"
+              },
+              {
+                "page": 11474,
+                "text": "Adjust amounts accordingly"
+              },
+              {
+                "page": 11474,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:5415",
+          "firstPrintedPage": 11478,
+          "lastPrintedPage": 11478,
+          "question": "The question was taken on the Torkelson amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4293",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 11475,
+            "text": "Torkelson moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+            "textSha256": "788e8fcb94bec7de00e550de0346448c6079aa4c54fb9ae8d34dd4bac2049d61"
+          },
+          "contextTail": [
+            {
+              "page": 11477,
+              "text": "(i) The revenue dedicated under paragraph (h) may not be used as a substitute for traditional sources of funding for the purposes specified, but the dedicated revenue shall supplement traditional sources of funding for those purposes. Land acquired with money deposited in the game and fish fund under paragraph (h) must be open to public hunting and fishing during the open season, except that in aquatic management areas or on lands where angling easements have been acquired, fishing may be prohibited during certain times of the year and hunting may be prohibited. At least 87 percent of the money deposited in the game and fish fund for improvement, enhancement, or protection of fish and wildlife resources under paragraph (h) must be allocated for field operations."
+            },
+            {
+              "page": 11477,
+              "text": "(j) The commissioner must deposit the revenues, including interest and penalties minus any refunds, derived from the sale of items regulated under section 624.20, subdivision 1, that may be sold to persons 18 years old or older and that are not prohibited from use by the general public under section 624.21, in the state treasury and credit:"
+            },
+            {
+              "page": 11477,
+              "text": "(1) 25 percent to the volunteer fire assistance grant account established under section 88.068;"
+            },
+            {
+              "page": 11477,
+              "text": "(2) 25 percent to the fire safety account established under section 297I.06, subdivision 3; and"
+            },
+            {
+              "page": 11477,
+              "text": "(3) the remainder to the general fund."
+            },
+            {
+              "page": 11477,
+              "text": "For purposes of this paragraph, the percentage of total sales and use tax revenue derived from the sale of items regulated under section 624.20, subdivision 1, that are allowed to be sold to persons 18 years old or older and are not prohibited from use by the general public under section 624.21, is a set percentage of the total sales and use tax revenues collected in the state, with the percentage determined under Laws 2017, First Special Session chapter 1, article 3, section 39."
+            },
+            {
+              "page": 11477,
+              "text": "(k) The revenues deposited under paragraphs (a) to (j) do not include the revenues, including interest and penalties, generated by the sales tax imposed under section 297A.62, subdivision 1a, which must be deposited as provided under the Minnesota Constitution, article XI, section 15."
+            },
+            {
+              "page": 11477,
+              "text": "EFFECTIVE DATE. This section is effective July 1, 2022.\""
+            },
+            {
+              "page": 11477,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 11477,
+              "text": "Adjust amounts accordingly"
+            },
+            {
+              "page": 11477,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 11477,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "11d59fd8833d33f1528f96eecab19991cee7ea590dd4b7cddcfca44af723cb08",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "petersburg",
+            "actor": "torkelson",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 11475,
+              "text": "Torkelson moved to amend H. F. No. 4293, the second engrossment, as amended, as follows:",
+              "textSha256": "788e8fcb94bec7de00e550de0346448c6079aa4c54fb9ae8d34dd4bac2049d61"
+            },
+            "chainSha256": "d45b2faeb6019b28d528f49f0536d11cd9e584a5f9408bdfcc2ae2c4fb076967",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 11477,
+                "text": "(3) the remainder to the general fund."
+              },
+              {
+                "page": 11477,
+                "text": "For purposes of this paragraph, the percentage of total sales and use tax revenue derived from the sale of items regulated under section 624.20, subdivision 1, that are allowed to be sold to persons 18 years old or older and are not prohibited from use by the general public under section 624.21, is a set percentage of the total sales and use tax revenues collected in the state, with the percentage determined under Laws 2017, First Special Session chapter 1, article 3, section 39."
+              },
+              {
+                "page": 11477,
+                "text": "(k) The revenues deposited under paragraphs (a) to (j) do not include the revenues, including interest and penalties, generated by the sales tax imposed under section 297A.62, subdivision 1a, which must be deposited as provided under the Minnesota Constitution, article XI, section 15."
+              },
+              {
+                "page": 11477,
+                "text": "EFFECTIVE DATE. This section is effective July 1, 2022.\""
+              },
+              {
+                "page": 11477,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 11477,
+                "text": "Adjust amounts accordingly"
+              },
+              {
+                "page": 11477,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 11477,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:257:HF4293:2022-04-26:11472:5",
+          "page": "11472"
+        },
+        {
+          "key": "15496:257:HF4293:2022-04-26:11474:7",
+          "page": "11474"
+        },
+        {
+          "key": "15496:257:HF4293:2022-04-26:11478:8",
+          "page": "11478"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11479:10",
+      "lrlId": "15496",
+      "eventKey": "257:HF4293:2022-04-26:11479:10",
+      "bill": "HF4293",
+      "choice": "yea",
+      "yeas": 63,
+      "nays": 70,
+      "detailDate": "2022-04-26",
+      "detailPage": "11479",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+      "detailBodySha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+      "detailBodyBytes": 146876,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "format": "pdf",
+        "date": "2022-04-26",
+        "day": 96,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.htm"
+      },
+      "detailPinOrigins": [
+        "failed_tranche2"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 10,
+        "description": "H.F. NO. 4293 CALENDAR FOR THE DAY Olson, B., motion Re-Referral",
+        "amendment": "",
+        "canonicalRosterSha256": "11ec3ad3079c2170ec5f5593eec18a86ebe587e1818dd8ae78e8f65a2020694d",
+        "namedListSha256": "79e8084775935a7ca83b9bd970510d62f7cd05b9c976eee16b3c10f3db007d30"
+      },
+      "stages": {
+        "tallies": 10,
+        "questions": 10,
+        "rosters": 9,
+        "outcomes": 9,
+        "explicitContext": 9
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "NO_FULL_ROSTER_MATCH",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 0,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "exactRosterMatches": [],
+      "knownCompetitors": [],
+      "status": "HOLD_NO_FULL_ROSTER",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:SF2677:2022-04-29:12455:7",
+      "lrlId": "15496",
+      "eventKey": "257:SF2677:2022-04-29:12455:7",
+      "bill": "SF2677",
+      "choice": "yea",
+      "yeas": 124,
+      "nays": 5,
+      "detailDate": "2022-04-29",
+      "detailPage": "12455",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+      "detailBodySha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+      "detailBodyBytes": 123069,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0429099.pdf",
+        "sha256": "bed5d3eb151f419f9b92da7e27dc794b927fc302f9a9845f165ca81d99681643",
+        "bytes": 1574254,
+        "format": "pdf",
+        "date": "2022-04-29",
+        "day": 99,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0429099.htm"
+      },
+      "detailPinOrigins": [
+        "failed_tranche2"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 7,
+        "description": "S.F. NO. 2677 MESSAGES FROM THE SENATE Repassage, as amended by Conference",
+        "amendment": "",
+        "canonicalRosterSha256": "ce6cef67079f9c1b5b2dc447c36bca951bea0bc2fafe97a2cda92494de8ca08b",
+        "namedListSha256": "083f842f9701ca156d7890785d1cdda4aace7bc26370098b808f664ed9d75a92"
+      },
+      "stages": {
+        "tallies": 7,
+        "questions": 7,
+        "rosters": 7,
+        "outcomes": 7,
+        "explicitContext": 7
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "NO_FULL_ROSTER_MATCH",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 0,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "exactRosterMatches": [],
+      "knownCompetitors": [],
+      "status": "HOLD_NO_FULL_ROSTER",
+      "visualReview": false
+    },
+    {
+      "key": "15496:299:HF2:2021-06-26:515:1",
+      "lrlId": "15496",
+      "eventKey": "299:HF2:2021-06-26:515:1",
+      "bill": "HF2",
+      "choice": "yea",
+      "yeas": 57,
+      "nays": 67,
+      "detailDate": "2021-06-26",
+      "detailPage": "515",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0002",
+      "detailBodySha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+      "detailBodyBytes": 173635,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.pdf",
+        "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+        "bytes": 495372,
+        "format": "pdf",
+        "date": "2021-06-26",
+        "day": 12,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2 CALENDAR FOR THE DAY Erickson motion Re-Referral",
+        "amendment": "",
+        "canonicalRosterSha256": "7b70caffb473aa3c7cb5c08f41b8f0c5e49a2f41479831d77186b5ad4d752e39",
+        "namedListSha256": "e57a490c2c21c9caf60b70690272ddbb0d2d1eb80a59140f8cb72ca1a6758956"
+      },
+      "stages": {
+        "tallies": 23,
+        "questions": 23,
+        "rosters": 23,
+        "outcomes": 23,
+        "explicitContext": 23
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "NO_FULL_ROSTER_MATCH",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 0,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "exactRosterMatches": [],
+      "knownCompetitors": [
+        {
+          "key": "15496:299:HF2:2021-06-26:522:5",
+          "page": "522"
+        }
+      ],
+      "status": "HOLD_NO_FULL_ROSTER",
+      "visualReview": false
+    },
+    {
+      "key": "15496:299:HF2:2021-06-26:541:10",
+      "lrlId": "15496",
+      "eventKey": "299:HF2:2021-06-26:541:10",
+      "bill": "HF2",
+      "choice": "yea",
+      "yeas": 56,
+      "nays": 68,
+      "detailDate": "2021-06-26",
+      "detailPage": "541",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0002",
+      "detailBodySha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+      "detailBodyBytes": 173635,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.pdf",
+        "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+        "bytes": 495372,
+        "format": "pdf",
+        "date": "2021-06-26",
+        "day": 12,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 10,
+        "description": "H.F. NO. 2 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Bennett",
+        "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+        "namedListSha256": "cdee4246a8c2aeda20f487e949d12cdc294386143fa901e370fbaee2213ca8f8"
+      },
+      "stages": {
+        "tallies": 23,
+        "questions": 23,
+        "rosters": 23,
+        "outcomes": 23,
+        "explicitContext": 23
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "OTHER_KNOWN_TUPLE_COMPETITOR",
+        "competingKeys": [
+          "15496:299:HF2:2021-06-26:no-journal:11"
+        ],
+        "diag": {
+          "tupleCount": 1,
+          "rosterMatchCount": 1,
+          "semanticMatchCount": 1,
+          "fullRosterAnywhere": 3,
+          "alternateCount": 2,
+          "alternates": [
+            {
+              "rollId": "0:2389",
+              "bill": "HF2",
+              "firstPrintedPage": 541,
+              "lastPrintedPage": 542,
+              "question": "The question was taken on the Bennett amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 540,
+                "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:",
+                "textSha256": "4a89d12f02c9c742018786ca1ce4acb54810e9b9cb190f1632e22b0006da0ea6"
+              },
+              "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+              "journalContextSha256": "a3398dfa84fdd49f9baa1798c93d1b0bbbae50cdff14598b1d671eb1d0aa3df4",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "bennett",
+                "actor": "bennett",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            },
+            {
+              "rollId": "0:2527",
+              "bill": "HF2",
+              "firstPrintedPage": 542,
+              "lastPrintedPage": 543,
+              "question": "The question was taken on the Kresha amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 542,
+                "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+                "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+              },
+              "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+              "journalContextSha256": "056958f9e11097bb156aba03fbcae33737d2c12e7f143ff467e6841023de9c79",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "bennett",
+                "actor": "kresha",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:2389",
+          "firstPrintedPage": 541,
+          "lastPrintedPage": 542,
+          "question": "The question was taken on the Bennett amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 540,
+            "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:",
+            "textSha256": "4a89d12f02c9c742018786ca1ce4acb54810e9b9cb190f1632e22b0006da0ea6"
+          },
+          "contextTail": [
+            {
+              "page": 540,
+              "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:"
+            },
+            {
+              "page": 540,
+              "text": "Page 11, after line 17, insert:"
+            },
+            {
+              "page": 541,
+              "text": "\"Section 1. Minnesota Statutes 2020, section 120B.11, subdivision 3, is amended to read:"
+            },
+            {
+              "page": 541,
+              "text": "(b) Each school board must establish a subcommittee of the district advisory committee to review and recommend curriculum, textbooks, and other instructional materials to the district advisory committee. The subcommittee must be comprised entirely of parents of students enrolled in the district. If the district advisory committee does not accept a recommendation of the subcommittee, it must send the school board a copy of the recommendations and a written explanation of the reasons it did not adopt the recommendation.\""
+            },
+            {
+              "page": 541,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 541,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 541,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 541,
+              "text": "Poston was excused for the remainder of today's session."
+            }
+          ],
+          "namedListSha256": "7bc98b304c0567c75b866482dd17b02ab4d8c96f335c44bce0f3393f995665d4",
+          "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+          "journalContextSha256": "a3398dfa84fdd49f9baa1798c93d1b0bbbae50cdff14598b1d671eb1d0aa3df4",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "bennett",
+            "actor": "bennett",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 540,
+              "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:",
+              "textSha256": "4a89d12f02c9c742018786ca1ce4acb54810e9b9cb190f1632e22b0006da0ea6"
+            },
+            "chainSha256": "c312383f06649185435c2935324b25eccaf66c5c1c6c386663e9ae59956b709e",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 540,
+                "text": "Page 11, after line 17, insert:"
+              },
+              {
+                "page": 541,
+                "text": "\"Section 1. Minnesota Statutes 2020, section 120B.11, subdivision 3, is amended to read:"
+              },
+              {
+                "page": 541,
+                "text": "Subd. 3. District advisory committee. (a) Each school board shall establish an advisory committee to ensure active community participation in all phases of planning and improving the instruction and curriculum affecting state and district academic standards, consistent with subdivision 2. A district advisory committee, to the extent possible, shall reflect the diversity of the district and its school sites, include teachers, parents, support staff, students, and other community residents, and provide translation to the extent appropriate and practicable. The district advisory committee shall pursue community support to accelerate the academic and native literacy and achievement of English learners with varied needs, from young children to adults, consistent with section 124D.59, subdivisions 2 and 2a. The district may establish site teams as subcommittees of the district advisory committee under subdivision 4. The district advisory committee shall recommend to the school board rigorous academic standards, student achievement goals and measures consistent with subdivision 1a and sections 120B.022, subdivisions 1a and 1b, and 120B.35, district assessments, means to improve students' equitable access to effective and more diverse teachers, and program evaluations. School sites may expand upon district evaluations of instruction, curriculum, assessments, or programs. Whenever possible, parents and other community residents shall comprise at least two-thirds of advisory committee "
+              },
+              {
+                "page": 541,
+                "text": "(b) Each school board must establish a subcommittee of the district advisory committee to review and recommend curriculum, textbooks, and other instructional materials to the district advisory committee. The subcommittee must be comprised entirely of parents of students enrolled in the district. If the district advisory committee does not accept a recommendation of the subcommittee, it must send the school board a copy of the recommendations and a written explanation of the reasons it did not adopt the recommendation.\""
+              },
+              {
+                "page": 541,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 541,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 541,
+                "text": "A roll call was requested and properly seconded."
+              },
+              {
+                "page": 541,
+                "text": "Poston was excused for the remainder of today's session."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:2527",
+          "firstPrintedPage": 542,
+          "lastPrintedPage": 543,
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 542,
+            "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+            "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+          },
+          "contextTail": [
+            {
+              "page": 542,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:"
+            },
+            {
+              "page": 542,
+              "text": "Page 45, after line 5, insert:"
+            },
+            {
+              "page": 542,
+              "text": "\"Sec. 3. Minnesota Statutes 2020, section 123B.02, is amended by adding a subdivision to read:"
+            },
+            {
+              "page": 542,
+              "text": "Subd. 25. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, a school board may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures."
+            },
+            {
+              "page": 542,
+              "text": "EFFECTIVE DATE. This section is effective July 1, 2021."
+            },
+            {
+              "page": 542,
+              "text": "Sec. 4. Minnesota Statutes 2020, section 124E.07, is amended by adding a subdivision to read:"
+            },
+            {
+              "page": 542,
+              "text": "Subd. 9. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, the board of directors may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures.\""
+            },
+            {
+              "page": 542,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 542,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 542,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "ce3a732fdc0e8ce10f37f2d870836eebb517dc16423bc2fda6b5a704170ada24",
+          "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+          "journalContextSha256": "056958f9e11097bb156aba03fbcae33737d2c12e7f143ff467e6841023de9c79",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "bennett",
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 542,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+              "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+            },
+            "chainSha256": "a1d69a30112e5e64fa94532b565221c6958989f99fc9666c3ac45e19bf9d07ec",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 542,
+                "text": "\"Sec. 3. Minnesota Statutes 2020, section 123B.02, is amended by adding a subdivision to read:"
+              },
+              {
+                "page": 542,
+                "text": "Subd. 25. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, a school board may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures."
+              },
+              {
+                "page": 542,
+                "text": "EFFECTIVE DATE. This section is effective July 1, 2021."
+              },
+              {
+                "page": 542,
+                "text": "Sec. 4. Minnesota Statutes 2020, section 124E.07, is amended by adding a subdivision to read:"
+              },
+              {
+                "page": 542,
+                "text": "Subd. 9. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, the board of directors may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures.\""
+              },
+              {
+                "page": 542,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 542,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 542,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:3090",
+          "firstPrintedPage": 547,
+          "lastPrintedPage": 548,
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 547,
+            "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+            "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+          },
+          "contextTail": [
+            {
+              "page": 547,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:"
+            },
+            {
+              "page": 547,
+              "text": "Page 45, after line 24, insert:"
+            },
+            {
+              "page": 547,
+              "text": "\"Subd. 3. School safety. (a) For school safety grants to school districts or charter schools:"
+            },
+            {
+              "page": 547,
+              "text": "$10,500,000 ..... 2022 $0 ..... 2023"
+            },
+            {
+              "page": 547,
+              "text": "(b) A district or charter school is eligible for a grant if it operates a site in a community experiencing an increase in crime. A district or charter school must use the grant funds to pay the costs incurred to contract for services to be provided by a police or sheriff's department."
+            },
+            {
+              "page": 547,
+              "text": "(c) Any balance in the first year does not cancel but is available in the second year.\""
+            },
+            {
+              "page": 547,
+              "text": "Page 60, line 27, delete \"30,837,000\" and insert \"20,337,000\""
+            },
+            {
+              "page": 547,
+              "text": "Page 61, line 8, after the semicolon, insert \"and\""
+            },
+            {
+              "page": 547,
+              "text": "Page 61, delete lines 9 and 10"
+            },
+            {
+              "page": 547,
+              "text": "Renumber the clauses in sequence"
+            },
+            {
+              "page": 547,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 547,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "35c73c01ef3309b37cb9cba413095b0440b4195fa359a719a9990ecda8b4bcaa",
+          "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+          "journalContextSha256": "879968600c5884c06eee696af0a099254cfec350e1f8e9d568a344fe18f4821f",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "bennett",
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 547,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+              "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+            },
+            "chainSha256": "a478caba596d0ac9734951993bcfb4c0c22628e7d95bfd72b1de55a28a2b5d92",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 547,
+                "text": "(b) A district or charter school is eligible for a grant if it operates a site in a community experiencing an increase in crime. A district or charter school must use the grant funds to pay the costs incurred to contract for services to be provided by a police or sheriff's department."
+              },
+              {
+                "page": 547,
+                "text": "(c) Any balance in the first year does not cancel but is available in the second year.\""
+              },
+              {
+                "page": 547,
+                "text": "Page 60, line 27, delete \"30,837,000\" and insert \"20,337,000\""
+              },
+              {
+                "page": 547,
+                "text": "Page 61, line 8, after the semicolon, insert \"and\""
+              },
+              {
+                "page": 547,
+                "text": "Page 61, delete lines 9 and 10"
+              },
+              {
+                "page": 547,
+                "text": "Renumber the clauses in sequence"
+              },
+              {
+                "page": 547,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 547,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:299:HF2:2021-06-26:547:15",
+          "page": "547"
+        },
+        {
+          "key": "15496:299:HF2:2021-06-26:no-journal:11",
+          "page": null
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:299:HF2:2021-06-26:547:15",
+      "lrlId": "15496",
+      "eventKey": "299:HF2:2021-06-26:547:15",
+      "bill": "HF2",
+      "choice": "yea",
+      "yeas": 56,
+      "nays": 68,
+      "detailDate": "2021-06-26",
+      "detailPage": "547",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0002",
+      "detailBodySha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+      "detailBodyBytes": 173635,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.pdf",
+        "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+        "bytes": 495372,
+        "format": "pdf",
+        "date": "2021-06-26",
+        "day": 12,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 15,
+        "description": "H.F. NO. 2 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Kresha",
+        "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+        "namedListSha256": "cdee4246a8c2aeda20f487e949d12cdc294386143fa901e370fbaee2213ca8f8"
+      },
+      "stages": {
+        "tallies": 23,
+        "questions": 23,
+        "rosters": 23,
+        "outcomes": 23,
+        "explicitContext": 23
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "OTHER_KNOWN_TUPLE_COMPETITOR",
+        "competingKeys": [
+          "15496:299:HF2:2021-06-26:no-journal:11"
+        ],
+        "diag": {
+          "tupleCount": 1,
+          "rosterMatchCount": 1,
+          "semanticMatchCount": 1,
+          "fullRosterAnywhere": 3,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:3090",
+              "bill": "HF2",
+              "firstPrintedPage": 547,
+              "lastPrintedPage": 548,
+              "question": "The question was taken on the Kresha amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 547,
+                "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+                "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+              },
+              "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+              "journalContextSha256": "879968600c5884c06eee696af0a099254cfec350e1f8e9d568a344fe18f4821f",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "kresha",
+                "actor": "kresha",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:2389",
+          "firstPrintedPage": 541,
+          "lastPrintedPage": 542,
+          "question": "The question was taken on the Bennett amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 540,
+            "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:",
+            "textSha256": "4a89d12f02c9c742018786ca1ce4acb54810e9b9cb190f1632e22b0006da0ea6"
+          },
+          "contextTail": [
+            {
+              "page": 540,
+              "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:"
+            },
+            {
+              "page": 540,
+              "text": "Page 11, after line 17, insert:"
+            },
+            {
+              "page": 541,
+              "text": "\"Section 1. Minnesota Statutes 2020, section 120B.11, subdivision 3, is amended to read:"
+            },
+            {
+              "page": 541,
+              "text": "(b) Each school board must establish a subcommittee of the district advisory committee to review and recommend curriculum, textbooks, and other instructional materials to the district advisory committee. The subcommittee must be comprised entirely of parents of students enrolled in the district. If the district advisory committee does not accept a recommendation of the subcommittee, it must send the school board a copy of the recommendations and a written explanation of the reasons it did not adopt the recommendation.\""
+            },
+            {
+              "page": 541,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 541,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 541,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 541,
+              "text": "Poston was excused for the remainder of today's session."
+            }
+          ],
+          "namedListSha256": "7bc98b304c0567c75b866482dd17b02ab4d8c96f335c44bce0f3393f995665d4",
+          "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+          "journalContextSha256": "a3398dfa84fdd49f9baa1798c93d1b0bbbae50cdff14598b1d671eb1d0aa3df4",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kresha",
+            "actor": "bennett",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 540,
+              "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:",
+              "textSha256": "4a89d12f02c9c742018786ca1ce4acb54810e9b9cb190f1632e22b0006da0ea6"
+            },
+            "chainSha256": "c312383f06649185435c2935324b25eccaf66c5c1c6c386663e9ae59956b709e",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 540,
+                "text": "Page 11, after line 17, insert:"
+              },
+              {
+                "page": 541,
+                "text": "\"Section 1. Minnesota Statutes 2020, section 120B.11, subdivision 3, is amended to read:"
+              },
+              {
+                "page": 541,
+                "text": "Subd. 3. District advisory committee. (a) Each school board shall establish an advisory committee to ensure active community participation in all phases of planning and improving the instruction and curriculum affecting state and district academic standards, consistent with subdivision 2. A district advisory committee, to the extent possible, shall reflect the diversity of the district and its school sites, include teachers, parents, support staff, students, and other community residents, and provide translation to the extent appropriate and practicable. The district advisory committee shall pursue community support to accelerate the academic and native literacy and achievement of English learners with varied needs, from young children to adults, consistent with section 124D.59, subdivisions 2 and 2a. The district may establish site teams as subcommittees of the district advisory committee under subdivision 4. The district advisory committee shall recommend to the school board rigorous academic standards, student achievement goals and measures consistent with subdivision 1a and sections 120B.022, subdivisions 1a and 1b, and 120B.35, district assessments, means to improve students' equitable access to effective and more diverse teachers, and program evaluations. School sites may expand upon district evaluations of instruction, curriculum, assessments, or programs. Whenever possible, parents and other community residents shall comprise at least two-thirds of advisory committee "
+              },
+              {
+                "page": 541,
+                "text": "(b) Each school board must establish a subcommittee of the district advisory committee to review and recommend curriculum, textbooks, and other instructional materials to the district advisory committee. The subcommittee must be comprised entirely of parents of students enrolled in the district. If the district advisory committee does not accept a recommendation of the subcommittee, it must send the school board a copy of the recommendations and a written explanation of the reasons it did not adopt the recommendation.\""
+              },
+              {
+                "page": 541,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 541,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 541,
+                "text": "A roll call was requested and properly seconded."
+              },
+              {
+                "page": 541,
+                "text": "Poston was excused for the remainder of today's session."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:2527",
+          "firstPrintedPage": 542,
+          "lastPrintedPage": 543,
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 542,
+            "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+            "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+          },
+          "contextTail": [
+            {
+              "page": 542,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:"
+            },
+            {
+              "page": 542,
+              "text": "Page 45, after line 5, insert:"
+            },
+            {
+              "page": 542,
+              "text": "\"Sec. 3. Minnesota Statutes 2020, section 123B.02, is amended by adding a subdivision to read:"
+            },
+            {
+              "page": 542,
+              "text": "Subd. 25. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, a school board may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures."
+            },
+            {
+              "page": 542,
+              "text": "EFFECTIVE DATE. This section is effective July 1, 2021."
+            },
+            {
+              "page": 542,
+              "text": "Sec. 4. Minnesota Statutes 2020, section 124E.07, is amended by adding a subdivision to read:"
+            },
+            {
+              "page": 542,
+              "text": "Subd. 9. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, the board of directors may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures.\""
+            },
+            {
+              "page": 542,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 542,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 542,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "ce3a732fdc0e8ce10f37f2d870836eebb517dc16423bc2fda6b5a704170ada24",
+          "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+          "journalContextSha256": "056958f9e11097bb156aba03fbcae33737d2c12e7f143ff467e6841023de9c79",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kresha",
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 542,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+              "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+            },
+            "chainSha256": "a1d69a30112e5e64fa94532b565221c6958989f99fc9666c3ac45e19bf9d07ec",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 542,
+                "text": "\"Sec. 3. Minnesota Statutes 2020, section 123B.02, is amended by adding a subdivision to read:"
+              },
+              {
+                "page": 542,
+                "text": "Subd. 25. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, a school board may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures."
+              },
+              {
+                "page": 542,
+                "text": "EFFECTIVE DATE. This section is effective July 1, 2021."
+              },
+              {
+                "page": 542,
+                "text": "Sec. 4. Minnesota Statutes 2020, section 124E.07, is amended by adding a subdivision to read:"
+              },
+              {
+                "page": 542,
+                "text": "Subd. 9. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, the board of directors may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures.\""
+              },
+              {
+                "page": 542,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 542,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 542,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:3090",
+          "firstPrintedPage": 547,
+          "lastPrintedPage": 548,
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 547,
+            "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+            "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+          },
+          "contextTail": [
+            {
+              "page": 547,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:"
+            },
+            {
+              "page": 547,
+              "text": "Page 45, after line 24, insert:"
+            },
+            {
+              "page": 547,
+              "text": "\"Subd. 3. School safety. (a) For school safety grants to school districts or charter schools:"
+            },
+            {
+              "page": 547,
+              "text": "$10,500,000 ..... 2022 $0 ..... 2023"
+            },
+            {
+              "page": 547,
+              "text": "(b) A district or charter school is eligible for a grant if it operates a site in a community experiencing an increase in crime. A district or charter school must use the grant funds to pay the costs incurred to contract for services to be provided by a police or sheriff's department."
+            },
+            {
+              "page": 547,
+              "text": "(c) Any balance in the first year does not cancel but is available in the second year.\""
+            },
+            {
+              "page": 547,
+              "text": "Page 60, line 27, delete \"30,837,000\" and insert \"20,337,000\""
+            },
+            {
+              "page": 547,
+              "text": "Page 61, line 8, after the semicolon, insert \"and\""
+            },
+            {
+              "page": 547,
+              "text": "Page 61, delete lines 9 and 10"
+            },
+            {
+              "page": 547,
+              "text": "Renumber the clauses in sequence"
+            },
+            {
+              "page": 547,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 547,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "35c73c01ef3309b37cb9cba413095b0440b4195fa359a719a9990ecda8b4bcaa",
+          "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+          "journalContextSha256": "879968600c5884c06eee696af0a099254cfec350e1f8e9d568a344fe18f4821f",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kresha",
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 547,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+              "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+            },
+            "chainSha256": "a478caba596d0ac9734951993bcfb4c0c22628e7d95bfd72b1de55a28a2b5d92",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 547,
+                "text": "(b) A district or charter school is eligible for a grant if it operates a site in a community experiencing an increase in crime. A district or charter school must use the grant funds to pay the costs incurred to contract for services to be provided by a police or sheriff's department."
+              },
+              {
+                "page": 547,
+                "text": "(c) Any balance in the first year does not cancel but is available in the second year.\""
+              },
+              {
+                "page": 547,
+                "text": "Page 60, line 27, delete \"30,837,000\" and insert \"20,337,000\""
+              },
+              {
+                "page": 547,
+                "text": "Page 61, line 8, after the semicolon, insert \"and\""
+              },
+              {
+                "page": 547,
+                "text": "Page 61, delete lines 9 and 10"
+              },
+              {
+                "page": 547,
+                "text": "Renumber the clauses in sequence"
+              },
+              {
+                "page": 547,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 547,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:299:HF2:2021-06-26:541:10",
+          "page": "541"
+        },
+        {
+          "key": "15496:299:HF2:2021-06-26:no-journal:11",
+          "page": null
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:299:HF2:2021-06-26:no-journal:11",
+      "lrlId": "15496",
+      "eventKey": "299:HF2:2021-06-26:no-journal:11",
+      "bill": "HF2",
+      "choice": "yea",
+      "yeas": 56,
+      "nays": 68,
+      "detailDate": "2021-06-26",
+      "detailPage": null,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0002",
+      "detailBodySha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+      "detailBodyBytes": 173635,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.pdf",
+        "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+        "bytes": 495372,
+        "format": "pdf",
+        "date": "2021-06-26",
+        "day": 12,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 11,
+        "description": "H.F. NO. 2 CALENDAR FOR THE DAY Amendment",
+        "amendment": "",
+        "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+        "namedListSha256": "cdee4246a8c2aeda20f487e949d12cdc294386143fa901e370fbaee2213ca8f8"
+      },
+      "stages": {
+        "tallies": 23,
+        "questions": 23,
+        "rosters": 23,
+        "outcomes": 23,
+        "explicitContext": 23
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "MULTIPLE_EXACT_QUESTIONS",
+        "diag": {
+          "tupleCount": 3,
+          "rosterMatchCount": 3,
+          "semanticMatchCount": 3,
+          "fullRosterAnywhere": 3,
+          "alternateCount": 3,
+          "alternates": [
+            {
+              "rollId": "0:2389",
+              "bill": "HF2",
+              "firstPrintedPage": 541,
+              "lastPrintedPage": 542,
+              "question": "The question was taken on the Bennett amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 540,
+                "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:",
+                "textSha256": "4a89d12f02c9c742018786ca1ce4acb54810e9b9cb190f1632e22b0006da0ea6"
+              },
+              "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+              "journalContextSha256": "a3398dfa84fdd49f9baa1798c93d1b0bbbae50cdff14598b1d671eb1d0aa3df4",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": null,
+                "actor": "bennett",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            },
+            {
+              "rollId": "0:2527",
+              "bill": "HF2",
+              "firstPrintedPage": 542,
+              "lastPrintedPage": 543,
+              "question": "The question was taken on the Kresha amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 542,
+                "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+                "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+              },
+              "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+              "journalContextSha256": "056958f9e11097bb156aba03fbcae33737d2c12e7f143ff467e6841023de9c79",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": null,
+                "actor": "kresha",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            },
+            {
+              "rollId": "0:3090",
+              "bill": "HF2",
+              "firstPrintedPage": 547,
+              "lastPrintedPage": 548,
+              "question": "The question was taken on the Kresha amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 547,
+                "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+                "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+              },
+              "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+              "journalContextSha256": "879968600c5884c06eee696af0a099254cfec350e1f8e9d568a344fe18f4821f",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": null,
+                "actor": "kresha",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:2389",
+          "firstPrintedPage": 541,
+          "lastPrintedPage": 542,
+          "question": "The question was taken on the Bennett amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 540,
+            "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:",
+            "textSha256": "4a89d12f02c9c742018786ca1ce4acb54810e9b9cb190f1632e22b0006da0ea6"
+          },
+          "contextTail": [
+            {
+              "page": 540,
+              "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:"
+            },
+            {
+              "page": 540,
+              "text": "Page 11, after line 17, insert:"
+            },
+            {
+              "page": 541,
+              "text": "\"Section 1. Minnesota Statutes 2020, section 120B.11, subdivision 3, is amended to read:"
+            },
+            {
+              "page": 541,
+              "text": "(b) Each school board must establish a subcommittee of the district advisory committee to review and recommend curriculum, textbooks, and other instructional materials to the district advisory committee. The subcommittee must be comprised entirely of parents of students enrolled in the district. If the district advisory committee does not accept a recommendation of the subcommittee, it must send the school board a copy of the recommendations and a written explanation of the reasons it did not adopt the recommendation.\""
+            },
+            {
+              "page": 541,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 541,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 541,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 541,
+              "text": "Poston was excused for the remainder of today's session."
+            }
+          ],
+          "namedListSha256": "7bc98b304c0567c75b866482dd17b02ab4d8c96f335c44bce0f3393f995665d4",
+          "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+          "journalContextSha256": "a3398dfa84fdd49f9baa1798c93d1b0bbbae50cdff14598b1d671eb1d0aa3df4",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "bennett",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 540,
+              "text": "Bennett moved to amend H. F. No. 2, the first engrossment, as follows:",
+              "textSha256": "4a89d12f02c9c742018786ca1ce4acb54810e9b9cb190f1632e22b0006da0ea6"
+            },
+            "chainSha256": "c312383f06649185435c2935324b25eccaf66c5c1c6c386663e9ae59956b709e",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 540,
+                "text": "Page 11, after line 17, insert:"
+              },
+              {
+                "page": 541,
+                "text": "\"Section 1. Minnesota Statutes 2020, section 120B.11, subdivision 3, is amended to read:"
+              },
+              {
+                "page": 541,
+                "text": "Subd. 3. District advisory committee. (a) Each school board shall establish an advisory committee to ensure active community participation in all phases of planning and improving the instruction and curriculum affecting state and district academic standards, consistent with subdivision 2. A district advisory committee, to the extent possible, shall reflect the diversity of the district and its school sites, include teachers, parents, support staff, students, and other community residents, and provide translation to the extent appropriate and practicable. The district advisory committee shall pursue community support to accelerate the academic and native literacy and achievement of English learners with varied needs, from young children to adults, consistent with section 124D.59, subdivisions 2 and 2a. The district may establish site teams as subcommittees of the district advisory committee under subdivision 4. The district advisory committee shall recommend to the school board rigorous academic standards, student achievement goals and measures consistent with subdivision 1a and sections 120B.022, subdivisions 1a and 1b, and 120B.35, district assessments, means to improve students' equitable access to effective and more diverse teachers, and program evaluations. School sites may expand upon district evaluations of instruction, curriculum, assessments, or programs. Whenever possible, parents and other community residents shall comprise at least two-thirds of advisory committee "
+              },
+              {
+                "page": 541,
+                "text": "(b) Each school board must establish a subcommittee of the district advisory committee to review and recommend curriculum, textbooks, and other instructional materials to the district advisory committee. The subcommittee must be comprised entirely of parents of students enrolled in the district. If the district advisory committee does not accept a recommendation of the subcommittee, it must send the school board a copy of the recommendations and a written explanation of the reasons it did not adopt the recommendation.\""
+              },
+              {
+                "page": 541,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 541,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 541,
+                "text": "A roll call was requested and properly seconded."
+              },
+              {
+                "page": 541,
+                "text": "Poston was excused for the remainder of today's session."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:2527",
+          "firstPrintedPage": 542,
+          "lastPrintedPage": 543,
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 542,
+            "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+            "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+          },
+          "contextTail": [
+            {
+              "page": 542,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:"
+            },
+            {
+              "page": 542,
+              "text": "Page 45, after line 5, insert:"
+            },
+            {
+              "page": 542,
+              "text": "\"Sec. 3. Minnesota Statutes 2020, section 123B.02, is amended by adding a subdivision to read:"
+            },
+            {
+              "page": 542,
+              "text": "Subd. 25. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, a school board may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures."
+            },
+            {
+              "page": 542,
+              "text": "EFFECTIVE DATE. This section is effective July 1, 2021."
+            },
+            {
+              "page": 542,
+              "text": "Sec. 4. Minnesota Statutes 2020, section 124E.07, is amended by adding a subdivision to read:"
+            },
+            {
+              "page": 542,
+              "text": "Subd. 9. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, the board of directors may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures.\""
+            },
+            {
+              "page": 542,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 542,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 542,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "ce3a732fdc0e8ce10f37f2d870836eebb517dc16423bc2fda6b5a704170ada24",
+          "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+          "journalContextSha256": "056958f9e11097bb156aba03fbcae33737d2c12e7f143ff467e6841023de9c79",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 542,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+              "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+            },
+            "chainSha256": "a1d69a30112e5e64fa94532b565221c6958989f99fc9666c3ac45e19bf9d07ec",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 542,
+                "text": "\"Sec. 3. Minnesota Statutes 2020, section 123B.02, is amended by adding a subdivision to read:"
+              },
+              {
+                "page": 542,
+                "text": "Subd. 25. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, a school board may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures."
+              },
+              {
+                "page": 542,
+                "text": "EFFECTIVE DATE. This section is effective July 1, 2021."
+              },
+              {
+                "page": 542,
+                "text": "Sec. 4. Minnesota Statutes 2020, section 124E.07, is amended by adding a subdivision to read:"
+              },
+              {
+                "page": 542,
+                "text": "Subd. 9. In-person learning. Notwithstanding chapter 12, or any executive order issued under the authority of that chapter, during a declared emergency and following an opportunity for public input, the board of directors may adopt a resolution to hold in-person classes and locally determine reasonable public health safety measures.\""
+              },
+              {
+                "page": 542,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 542,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 542,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:3090",
+          "firstPrintedPage": 547,
+          "lastPrintedPage": 548,
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 56,
+          "nays": 68,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 547,
+            "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+            "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+          },
+          "contextTail": [
+            {
+              "page": 547,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:"
+            },
+            {
+              "page": 547,
+              "text": "Page 45, after line 24, insert:"
+            },
+            {
+              "page": 547,
+              "text": "\"Subd. 3. School safety. (a) For school safety grants to school districts or charter schools:"
+            },
+            {
+              "page": 547,
+              "text": "$10,500,000 ..... 2022 $0 ..... 2023"
+            },
+            {
+              "page": 547,
+              "text": "(b) A district or charter school is eligible for a grant if it operates a site in a community experiencing an increase in crime. A district or charter school must use the grant funds to pay the costs incurred to contract for services to be provided by a police or sheriff's department."
+            },
+            {
+              "page": 547,
+              "text": "(c) Any balance in the first year does not cancel but is available in the second year.\""
+            },
+            {
+              "page": 547,
+              "text": "Page 60, line 27, delete \"30,837,000\" and insert \"20,337,000\""
+            },
+            {
+              "page": 547,
+              "text": "Page 61, line 8, after the semicolon, insert \"and\""
+            },
+            {
+              "page": 547,
+              "text": "Page 61, delete lines 9 and 10"
+            },
+            {
+              "page": 547,
+              "text": "Renumber the clauses in sequence"
+            },
+            {
+              "page": 547,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 547,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "35c73c01ef3309b37cb9cba413095b0440b4195fa359a719a9990ecda8b4bcaa",
+          "canonicalRosterSha256": "e6f749dff64d87d0cde557e65c6da609d760f579c9c26974646a900e14a311a9",
+          "journalContextSha256": "879968600c5884c06eee696af0a099254cfec350e1f8e9d568a344fe18f4821f",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "kresha",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 547,
+              "text": "Kresha moved to amend H. F. No. 2, the first engrossment, as follows:",
+              "textSha256": "6b57a53143fa860f4448589c058380aacca83eb7446644c7bce13b343d1ee121"
+            },
+            "chainSha256": "a478caba596d0ac9734951993bcfb4c0c22628e7d95bfd72b1de55a28a2b5d92",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 547,
+                "text": "(b) A district or charter school is eligible for a grant if it operates a site in a community experiencing an increase in crime. A district or charter school must use the grant funds to pay the costs incurred to contract for services to be provided by a police or sheriff's department."
+              },
+              {
+                "page": 547,
+                "text": "(c) Any balance in the first year does not cancel but is available in the second year.\""
+              },
+              {
+                "page": 547,
+                "text": "Page 60, line 27, delete \"30,837,000\" and insert \"20,337,000\""
+              },
+              {
+                "page": 547,
+                "text": "Page 61, line 8, after the semicolon, insert \"and\""
+              },
+              {
+                "page": 547,
+                "text": "Page 61, delete lines 9 and 10"
+              },
+              {
+                "page": 547,
+                "text": "Renumber the clauses in sequence"
+              },
+              {
+                "page": 547,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 547,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:299:HF2:2021-06-26:541:10",
+          "page": "541"
+        },
+        {
+          "key": "15496:299:HF2:2021-06-26:547:15",
+          "page": "547"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:299:SF2:2021-06-29:762:5",
+      "lrlId": "15496",
+      "eventKey": "299:SF2:2021-06-29:762:5",
+      "bill": "SF2",
+      "choice": "yea",
+      "yeas": 64,
+      "nays": 70,
+      "detailDate": "2021-06-29",
+      "detailPage": "762",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=SF0002",
+      "detailBodySha256": "f6b5a077455dd7db38e3e006ff2744cc366e371394f45d78e4bb16e22ce5d2c0",
+      "detailBodyBytes": 140723,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0629015.pdf",
+        "sha256": "35931405b526a8ec0007a70c5038c7407d24f3aafda46eb0bf31c97aa77448bc",
+        "bytes": 375077,
+        "format": "pdf",
+        "date": "2021-06-29",
+        "day": 15,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0629015.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 5,
+        "description": "S.F. NO. 2 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Neu Brindley",
+        "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+        "namedListSha256": "2a1084ed95f805b9f1204ffc5e87372311a07e6836d71bdd1d33aa1f991bb9b6"
+      },
+      "stages": {
+        "tallies": 20,
+        "questions": 20,
+        "rosters": 20,
+        "outcomes": 20,
+        "explicitContext": 18
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 10,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:1271",
+              "bill": "HF63",
+              "firstPrintedPage": 761,
+              "lastPrintedPage": 762,
+              "question": "The question was taken on the Nash amendment and the roll was called.",
+              "outcome": "The motion did not prevail and the amendment was not adopted.",
+              "billAnchor": {
+                "page": 761,
+                "text": "Nash moved to amend H. F. No. 63, the first engrossment, as amended, as follows:",
+                "textSha256": "aec2d19854d77543414e24dfc1b6de585eac01d61eb55972aec6e836b8b58aea"
+              },
+              "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+              "journalContextSha256": "cf038871362112d7c306de56d19c5e337245cdb3863860d71eee90b524adfb24",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "neu brindley",
+                "actor": "nash",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:482",
+          "firstPrintedPage": 753,
+          "lastPrintedPage": 754,
+          "question": "The question was taken on the Grossell amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF63",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 752,
+            "text": "Grossell moved to amend H. F. No. 63, the first engrossment, as amended, as follows:",
+            "textSha256": "cf9a4b491dfee30fe86cf86bfe6bd4ad693083ad8d7152629c2adb268f1fea25"
+          },
+          "contextTail": [
+            {
+              "page": 753,
+              "text": "\"Sec. 40. Minnesota Statutes 2020, section 609.6055, subdivision 2, is amended to read:"
+            },
+            {
+              "page": 753,
+              "text": "Subd. 2. Prohibited conduct; penalty. (a) Whoever enters or is found upon property containing a critical public service facility, utility, or pipeline, without claim of right or consent of one who has the right to give consent to be on the property, is guilty of a gross misdemeanor, if:"
+            },
+            {
+              "page": 753,
+              "text": "(1) the person refuses to depart from the property on the demand of one who has the right to give consent;"
+            },
+            {
+              "page": 753,
+              "text": "(2) within the past six months, the person had been told by one who had the right to give consent to leave the property and not to return, unless a person with the right to give consent has given the person permission to return; or"
+            },
+            {
+              "page": 753,
+              "text": "(3) the property is posted."
+            },
+            {
+              "page": 753,
+              "text": "(b) Whoever enters an underground structure that (1) contains a utility line or pipeline and (2) is not open to the public for pedestrian use, without claim of right or consent of one who has the right to give consent to be in the underground structure, is guilty of a gross misdemeanor. The underground structure does not need to be posted for this paragraph to apply."
+            },
+            {
+              "page": 753,
+              "text": "(c) Whoever intentionally recruits, trains, aids, advises, hires, counsels, or conspires with or otherwise procures another to commit a violation of paragraph (a) is guilty of a gross misdemeanor if a violation is committed and the person fails to make a reasonable effort to prevent the violation."
+            },
+            {
+              "page": 753,
+              "text": "EFFECTIVE DATE. This section is effective September 15, 2021, and applies to violations committed on or after that date.\""
+            },
+            {
+              "page": 753,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 753,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 753,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 753,
+              "text": "The Speaker called Olson, L., to the Chair."
+            }
+          ],
+          "namedListSha256": "1445f561e323e739db84ecf614e3503fd0b226acfa0a7925e16b792da0f61627",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "f73fd94290064afb83553e6f4608168eee795891631e4fa11c13a13b8576e5c1",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "grossell",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 753,
+                "text": "(3) the property is posted."
+              },
+              {
+                "page": 753,
+                "text": "(b) Whoever enters an underground structure that (1) contains a utility line or pipeline and (2) is not open to the public for pedestrian use, without claim of right or consent of one who has the right to give consent to be in the underground structure, is guilty of a gross misdemeanor. The underground structure does not need to be posted for this paragraph to apply."
+              },
+              {
+                "page": 753,
+                "text": "(c) Whoever intentionally recruits, trains, aids, advises, hires, counsels, or conspires with or otherwise procures another to commit a violation of paragraph (a) is guilty of a gross misdemeanor if a violation is committed and the person fails to make a reasonable effort to prevent the violation."
+              },
+              {
+                "page": 753,
+                "text": "EFFECTIVE DATE. This section is effective September 15, 2021, and applies to violations committed on or after that date.\""
+              },
+              {
+                "page": 753,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 753,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 753,
+                "text": "A roll call was requested and properly seconded."
+              },
+              {
+                "page": 753,
+                "text": "The Speaker called Olson, L., to the Chair."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:638",
+          "firstPrintedPage": 755,
+          "lastPrintedPage": 755,
+          "question": "The question was taken on the Johnson amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF63",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 754,
+            "text": "Johnson moved to amend H. F. No. 63, the first engrossment, as amended, as follows:",
+            "textSha256": "275e5f620c1abc363fd4a380ecc5f1cef36004de770ca922f20f0c3bb2d679b7"
+          },
+          "contextTail": [
+            {
+              "page": 754,
+              "text": "(1) the name of the offender;"
+            },
+            {
+              "page": 754,
+              "text": "(2) a description of the facts of the case;"
+            },
+            {
+              "page": 754,
+              "text": "(3) the applicable mandatory minimum sentence;"
+            },
+            {
+              "page": 754,
+              "text": "(4) the sentence imposed;"
+            },
+            {
+              "page": 754,
+              "text": "(5) whether the sentence was stayed or executed and, if stayed, the length of probation ordered;"
+            },
+            {
+              "page": 755,
+              "text": "(6) the name of the judge;"
+            },
+            {
+              "page": 755,
+              "text": "(7) the name of the chief prosecutor; and"
+            },
+            {
+              "page": 755,
+              "text": "(8) the person who recommended the reduced sentence."
+            },
+            {
+              "page": 755,
+              "text": "(c) The information required under paragraph (b) must be made publicly available on the website of the Sentencing Guidelines Commission.\""
+            },
+            {
+              "page": 755,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 755,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 755,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "b5494605cbf836d98d9723ea808b0f1f381e02f4a10f14cbeb539f0cfc93a764",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "johnson",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 754,
+                "text": "(5) whether the sentence was stayed or executed and, if stayed, the length of probation ordered;"
+              },
+              {
+                "page": 755,
+                "text": "(6) the name of the judge;"
+              },
+              {
+                "page": 755,
+                "text": "(7) the name of the chief prosecutor; and"
+              },
+              {
+                "page": 755,
+                "text": "(8) the person who recommended the reduced sentence."
+              },
+              {
+                "page": 755,
+                "text": "(c) The information required under paragraph (b) must be made publicly available on the website of the Sentencing Guidelines Commission.\""
+              },
+              {
+                "page": 755,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 755,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 755,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:790",
+          "firstPrintedPage": 756,
+          "lastPrintedPage": 757,
+          "question": "The question was taken on the Novotny amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF63",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 755,
+            "text": "Novotny moved to amend H. F. No. 63, the first engrossment, as amended, as follows:",
+            "textSha256": "bf85e9c7aff660aba44371777609bef14f73c8fe25628f6dfca080a9012e7fce"
+          },
+          "contextTail": [
+            {
+              "page": 756,
+              "text": "Page 6, line 6, delete \"2,927,000\" and insert \"3,327,000\" and delete \"3,083,000\" and insert \"3,483,000\""
+            },
+            {
+              "page": 756,
+              "text": "Page 7, after line 12, insert:"
+            },
+            {
+              "page": 756,
+              "text": "\"(c) Crime Prevention"
+            },
+            {
+              "page": 756,
+              "text": "$400,000 each year is for a grant to the Hennepin County Sheriff's Office. In coordination with other sheriffs' offices, police departments, and Metro Transit, the Hennepin County sheriff must use the funds to prevent and combat surging rates of violent crime, including murder, assault, and other crimes against the person, in the seven-county metropolitan area with a concentration of efforts in areas that have experienced the largest increase in violent crimes in fiscal year 2021. The Hennepin County sheriff may use these funds to reimburse or directly compensate peace officers from other jurisdictions who assist in crime prevention efforts coordinated by the sheriff. This is a onetime appropriation.\""
+            },
+            {
+              "page": 756,
+              "text": "Page 11, line 18, delete \"47,817,000\" and insert \"47,417,000\" and delete \"47,737,000\" and insert \"47,337,000\""
+            },
+            {
+              "page": 756,
+              "text": "Page 11, line 20, delete \"47,721,000\" and insert \"47,321,000\" and delete \"47,641,000\" and insert \"47,241,000\""
+            },
+            {
+              "page": 756,
+              "text": "Page 14, delete lines 7 to 10"
+            },
+            {
+              "page": 756,
+              "text": "Reletter the paragraphs in sequence"
+            },
+            {
+              "page": 756,
+              "text": "Page 68, delete section 47"
+            },
+            {
+              "page": 756,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 756,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 756,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "2f8d92f43c1e770421cd3f6ee4a5c6032882dc072a726746240ce043c577ffb6",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "novotny",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 756,
+                "text": "Page 11, line 18, delete \"47,817,000\" and insert \"47,417,000\" and delete \"47,737,000\" and insert \"47,337,000\""
+              },
+              {
+                "page": 756,
+                "text": "Page 11, line 20, delete \"47,721,000\" and insert \"47,321,000\" and delete \"47,641,000\" and insert \"47,241,000\""
+              },
+              {
+                "page": 756,
+                "text": "Page 14, delete lines 7 to 10"
+              },
+              {
+                "page": 756,
+                "text": "Reletter the paragraphs in sequence"
+              },
+              {
+                "page": 756,
+                "text": "Page 68, delete section 47"
+              },
+              {
+                "page": 756,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 756,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 756,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:1271",
+          "firstPrintedPage": 761,
+          "lastPrintedPage": 762,
+          "question": "The question was taken on the Nash amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF63",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 761,
+            "text": "Nash moved to amend H. F. No. 63, the first engrossment, as amended, as follows:",
+            "textSha256": "aec2d19854d77543414e24dfc1b6de585eac01d61eb55972aec6e836b8b58aea"
+          },
+          "contextTail": [
+            {
+              "page": 761,
+              "text": "Nash moved to amend H. F. No. 63, the first engrossment, as amended, as follows:"
+            },
+            {
+              "page": 761,
+              "text": "Page 39, after line 29, insert:"
+            },
+            {
+              "page": 761,
+              "text": "\"Sec. 12. Minnesota Statutes 2020, section 244.052, subdivision 4a, is amended to read:"
+            },
+            {
+              "page": 761,
+              "text": "Subd. 4a. Level III offenders; location of residence. (a) When an offender assigned to risk level III is released from confinement or a residential facility to reside in the community or changes residence while on supervised or conditional release, the agency responsible for the offender's supervision shall:"
+            },
+            {
+              "page": 761,
+              "text": "(i) take into consideration the proximity of the offender's residence to that of other level III offenders and;"
+            },
+            {
+              "page": 761,
+              "text": "(ii) take into consideration the proximity of the offender's residence to schools, day care centers, residences for vulnerable adults, and neighborhoods with a high density of children; and,"
+            },
+            {
+              "page": 761,
+              "text": "(iii) to the greatest extent feasible, shall mitigate the concentration of level III offenders and concentration of level III offenders near schools, day care centers, residences for vulnerable adults, and neighborhoods with a high density of children."
+            },
+            {
+              "page": 761,
+              "text": "(b) If the owner or property manager of a hotel, motel, lodging establishment, or apartment building has an agreement with an agency that arranges or provides shelter for victims of domestic abuse, the owner or property manager may not knowingly rent rooms to both level III offenders and victims of domestic abuse at the same time. If the owner or property manager has an agreement with an agency to provide housing to domestic abuse victims and discovers or is informed that a tenant is a level III offender after signing a lease or otherwise renting to the offender, the owner or property manager may evict the offender.\""
+            },
+            {
+              "page": 761,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 761,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 761,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "1445f561e323e739db84ecf614e3503fd0b226acfa0a7925e16b792da0f61627",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "cf038871362112d7c306de56d19c5e337245cdb3863860d71eee90b524adfb24",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "nash",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 761,
+                "text": "Subd. 4a. Level III offenders; location of residence. (a) When an offender assigned to risk level III is released from confinement or a residential facility to reside in the community or changes residence while on supervised or conditional release, the agency responsible for the offender's supervision shall:"
+              },
+              {
+                "page": 761,
+                "text": "(i) take into consideration the proximity of the offender's residence to that of other level III offenders and;"
+              },
+              {
+                "page": 761,
+                "text": "(ii) take into consideration the proximity of the offender's residence to schools, day care centers, residences for vulnerable adults, and neighborhoods with a high density of children; and,"
+              },
+              {
+                "page": 761,
+                "text": "(iii) to the greatest extent feasible, shall mitigate the concentration of level III offenders and concentration of level III offenders near schools, day care centers, residences for vulnerable adults, and neighborhoods with a high density of children."
+              },
+              {
+                "page": 761,
+                "text": "(b) If the owner or property manager of a hotel, motel, lodging establishment, or apartment building has an agreement with an agency that arranges or provides shelter for victims of domestic abuse, the owner or property manager may not knowingly rent rooms to both level III offenders and victims of domestic abuse at the same time. If the owner or property manager has an agreement with an agency to provide housing to domestic abuse victims and discovers or is informed that a tenant is a level III offender after signing a lease or otherwise renting to the offender, the owner or property manager may evict the offender.\""
+              },
+              {
+                "page": 761,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 761,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 761,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:1851",
+          "firstPrintedPage": 766,
+          "lastPrintedPage": 766,
+          "question": "The question was taken on the Dettmer amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 766,
+            "text": "Dettmer moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+            "textSha256": "fb820dc93a067bcd7fcb98abe9189c29044f778dd947c25ae98d4057827c6778"
+          },
+          "contextTail": [
+            {
+              "page": 765,
+              "text": "REPORT FROM THE COMMITTEE ON RULES AND LEGISLATIVE ADMINISTRATION"
+            },
+            {
+              "page": 765,
+              "text": "Winkler from the Committee on Rules and Legislative Administration, pursuant to rule 1.21, designated the following bill to be placed on the Supplemental Calendar for the Day for Tuesday, June 29, 2021:"
+            },
+            {
+              "page": 765,
+              "text": "S. F. No. 2."
+            },
+            {
+              "page": 766,
+              "text": "CALENDAR FOR THE DAY, Continued"
+            },
+            {
+              "page": 766,
+              "text": "S. F. No. 2 was reported to the House."
+            },
+            {
+              "page": 766,
+              "text": "Nelson, M., moved to amend S. F. No. 2, the unofficial engrossment, as follows:"
+            },
+            {
+              "page": 766,
+              "text": "Page 25, line 10, after \"design,\" insert \"rent loss,\""
+            },
+            {
+              "page": 766,
+              "text": "The motion prevailed and the amendment was adopted."
+            },
+            {
+              "page": 766,
+              "text": "Dettmer moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:"
+            },
+            {
+              "page": 766,
+              "text": "Page 15, line 19, delete \"$353,000\" and insert \"$500,000\""
+            },
+            {
+              "page": 766,
+              "text": "Page 17, line 30, delete \"$400,000\" and insert \"$253,000\""
+            },
+            {
+              "page": 766,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "b97674b673d0718b826b11dc5d42f58d796a1319225ec4189264615730d00348",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "dettmer",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 766,
+              "text": "Dettmer moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+              "textSha256": "fb820dc93a067bcd7fcb98abe9189c29044f778dd947c25ae98d4057827c6778"
+            },
+            "chainSha256": "7c57fa7ca2811a4a6913ffbdda0c56ad289d2190637783f6ca47914f390cc6ca",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 766,
+                "text": "S. F. No. 2 was reported to the House."
+              },
+              {
+                "page": 766,
+                "text": "Nelson, M., moved to amend S. F. No. 2, the unofficial engrossment, as follows:"
+              },
+              {
+                "page": 766,
+                "text": "Page 25, line 10, after \"design,\" insert \"rent loss,\""
+              },
+              {
+                "page": 766,
+                "text": "The motion prevailed and the amendment was adopted."
+              },
+              {
+                "page": 766,
+                "text": "Dettmer moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:"
+              },
+              {
+                "page": 766,
+                "text": "Page 15, line 19, delete \"$353,000\" and insert \"$500,000\""
+              },
+              {
+                "page": 766,
+                "text": "Page 17, line 30, delete \"$400,000\" and insert \"$253,000\""
+              },
+              {
+                "page": 766,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:1997",
+          "firstPrintedPage": 767,
+          "lastPrintedPage": 767,
+          "question": "The question was taken on the Lucero amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 767,
+            "text": "Lucero moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+            "textSha256": "632f5beb7096da352afb686f9781261346b49a2d8952d12afddca1b83408f343"
+          },
+          "contextTail": [
+            {
+              "page": 767,
+              "text": "Lucero moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:"
+            },
+            {
+              "page": 767,
+              "text": "Page 39, after line 15, insert:"
+            },
+            {
+              "page": 767,
+              "text": "\"Sec. 23. PANDEMIC-RELATED LICENSE REINSTATEMENTS."
+            },
+            {
+              "page": 767,
+              "text": "Notwithstanding Minnesota Statutes, section 12.45, any license revoked by a board or agency due to a violation of an executive order issued during a peacetime emergency related to the COVID-19 pandemic is reinstated."
+            },
+            {
+              "page": 767,
+              "text": "EFFECTIVE DATE. This section is effective retroactively from March 15, 2020.\""
+            },
+            {
+              "page": 767,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 767,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 767,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "880643fb793d080236aca96efcf6079d5f3fce452282330b8e46c61912455d0a",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "lucero",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 767,
+              "text": "Lucero moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+              "textSha256": "632f5beb7096da352afb686f9781261346b49a2d8952d12afddca1b83408f343"
+            },
+            "chainSha256": "48e84c1b5e8fe0af5ea0af62b7e9079e56bf6eec3a6c96c6ce3e5218e5cf028f",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 767,
+                "text": "Lucero moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:"
+              },
+              {
+                "page": 767,
+                "text": "Page 39, after line 15, insert:"
+              },
+              {
+                "page": 767,
+                "text": "\"Sec. 23. PANDEMIC-RELATED LICENSE REINSTATEMENTS."
+              },
+              {
+                "page": 767,
+                "text": "Notwithstanding Minnesota Statutes, section 12.45, any license revoked by a board or agency due to a violation of an executive order issued during a peacetime emergency related to the COVID-19 pandemic is reinstated."
+              },
+              {
+                "page": 767,
+                "text": "EFFECTIVE DATE. This section is effective retroactively from March 15, 2020.\""
+              },
+              {
+                "page": 767,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 767,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 767,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:2143",
+          "firstPrintedPage": 768,
+          "lastPrintedPage": 768,
+          "question": "The question was taken on the Lucero amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 768,
+            "text": "Lucero moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+            "textSha256": "632f5beb7096da352afb686f9781261346b49a2d8952d12afddca1b83408f343"
+          },
+          "contextTail": [
+            {
+              "page": 768,
+              "text": "Lucero moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:"
+            },
+            {
+              "page": 768,
+              "text": "Page 39, after line 2, insert:"
+            },
+            {
+              "page": 768,
+              "text": "\"Sec. 22. ROLLBACK OF PANDEMIC-RELATED FINES."
+            },
+            {
+              "page": 768,
+              "text": "Notwithstanding Minnesota Statutes, section 12.45, any fine levied and collected for a violation of an executive order issued during a peacetime emergency shall be reimbursed to the person or entity fined for the violation by the applicable board or agency as soon as practicable following enactment of this section."
+            },
+            {
+              "page": 768,
+              "text": "EFFECTIVE DATE. This section is effective retroactively from March 15, 2020.\""
+            },
+            {
+              "page": 768,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 768,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 768,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "9113cf222075b4604c414ee7add295e1669aeb8186ac2b14a5d0cd5df8515f25",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "lucero",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 768,
+              "text": "Lucero moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+              "textSha256": "632f5beb7096da352afb686f9781261346b49a2d8952d12afddca1b83408f343"
+            },
+            "chainSha256": "8e25d7b1819a784072454eb83946d20fc056ca6f463a516520207ddd62aad86c",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 768,
+                "text": "Lucero moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:"
+              },
+              {
+                "page": 768,
+                "text": "Page 39, after line 2, insert:"
+              },
+              {
+                "page": 768,
+                "text": "\"Sec. 22. ROLLBACK OF PANDEMIC-RELATED FINES."
+              },
+              {
+                "page": 768,
+                "text": "Notwithstanding Minnesota Statutes, section 12.45, any fine levied and collected for a violation of an executive order issued during a peacetime emergency shall be reimbursed to the person or entity fined for the violation by the applicable board or agency as soon as practicable following enactment of this section."
+              },
+              {
+                "page": 768,
+                "text": "EFFECTIVE DATE. This section is effective retroactively from March 15, 2020.\""
+              },
+              {
+                "page": 768,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 768,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 768,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:2295",
+          "firstPrintedPage": 769,
+          "lastPrintedPage": 770,
+          "question": "The question was taken on the Nash amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 769,
+            "text": "Nash moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+            "textSha256": "e3bf7f0e7566843aa3ba5d7a868ab57d145531d3c1e0b6c95e7bd7cb7ce1fb1a"
+          },
+          "contextTail": [
+            {
+              "page": 769,
+              "text": "\"Sec. 22. ROLLBACK OF PANDEMIC-RELATED FINES AND PENALTIES; LICENSE REINSTATEMENTS."
+            },
+            {
+              "page": 769,
+              "text": "Notwithstanding Minnesota Statutes, section 12.45, or any conflicting provisions of an executive order or law to the contrary, the maximum penalty for a willful violation of an executive order issued during a peacetime emergency related to the COVID-19 pandemic shall be a misdemeanor and a fine not to exceed $1,000. Any fine levied and collected for a violation of an executive order issued during a peacetime emergency in excess of the maximum fine amount provided in this section shall be reimbursed to the person or entity fined for the violation by the applicable board or agency in any amounts in excess of $1,000, as soon as practicable following enactment of this section. Any license revoked by a board or agency due to a violation of an executive order issued during a peacetime emergency related to the COVID-19 pandemic is reinstated."
+            },
+            {
+              "page": 769,
+              "text": "EFFECTIVE DATE. This section is effective retroactively from March 15, 2020.\""
+            },
+            {
+              "page": 769,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 769,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 769,
+              "text": "The motion did not prevail and the amendment was not adopted."
+            },
+            {
+              "page": 769,
+              "text": "Nash moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:"
+            },
+            {
+              "page": 769,
+              "text": "Page 58, line 5, before \"recorded\" insert \"video\""
+            },
+            {
+              "page": 769,
+              "text": "Page 58, line 8, before \"building\" insert \"government-owned\" and delete \", bolted\""
+            },
+            {
+              "page": 769,
+              "text": "Page 58, line 9, delete everything before the semicolon"
+            },
+            {
+              "page": 769,
+              "text": "Page 58, line 15, after \"ballot\" insert \", along with information describing the limitations on agent delivery of ballots as provided in section 203B.08\""
+            },
+            {
+              "page": 769,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "ccaf923cae042f5da9146db91371e770d2c7e0a8d4cd812e382095cf5ba11ac0",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "c267bde76b4e30b1a64670b17768b48a3a2e35748912d8ff6738c3ad64a136a5",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "nash",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 769,
+              "text": "Nash moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+              "textSha256": "e3bf7f0e7566843aa3ba5d7a868ab57d145531d3c1e0b6c95e7bd7cb7ce1fb1a"
+            },
+            "chainSha256": "6deb75fe54b806bdb22ba8d1bdc4d6a5d433695a2cfd436bd79684bdf0542830",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 769,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 769,
+                "text": "The motion did not prevail and the amendment was not adopted."
+              },
+              {
+                "page": 769,
+                "text": "Nash moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:"
+              },
+              {
+                "page": 769,
+                "text": "Page 58, line 5, before \"recorded\" insert \"video\""
+              },
+              {
+                "page": 769,
+                "text": "Page 58, line 8, before \"building\" insert \"government-owned\" and delete \", bolted\""
+              },
+              {
+                "page": 769,
+                "text": "Page 58, line 9, delete everything before the semicolon"
+              },
+              {
+                "page": 769,
+                "text": "Page 58, line 15, after \"ballot\" insert \", along with information describing the limitations on agent delivery of ballots as provided in section 203B.08\""
+              },
+              {
+                "page": 769,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:2464",
+          "firstPrintedPage": 772,
+          "lastPrintedPage": 773,
+          "question": "The question was taken on the Neu Brindley amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 770,
+            "text": "Neu Brindley moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+            "textSha256": "a31f0c8ea17b1985a9485e001acb1d6ba7720042e3c3ac6e844b3b6b0ce837d2"
+          },
+          "contextTail": [
+            {
+              "page": 771,
+              "text": "\"Sec. 14. Minnesota Statutes 2020, section 204C.15, subdivision 1, is amended to read:"
+            },
+            {
+              "page": 772,
+              "text": "voter shall not reveal to anyone the name of any candidate for whom the voter has voted or anything that took place while assisting the voter. Before permitting an individual to assist a voter, an election judge must document the individual's name, address, and telephone number and must require the individual to sign a statement certifying compliance with this subdivision. An individual who assists a voter in a manner not authorized by this section is guilty of a felony.\""
+            },
+            {
+              "page": 772,
+              "text": "Page 64, after line 10, insert:"
+            },
+            {
+              "page": 772,
+              "text": "\"Sec. 16. Minnesota Statutes 2020, section 211B.07, is amended to read:"
+            },
+            {
+              "page": 772,
+              "text": "211B.07 UNDUE INFLUENCE ON VOTERS PROHIBITED."
+            },
+            {
+              "page": 772,
+              "text": "A person may not directly or indirectly use or threaten force, coercion, violence, restraint, damage, harm, loss, including loss of employment or economic reprisal, undue influence, or temporal or spiritual injury against an individual to compel the individual to register to vote, to apply for an absentee ballot, or to vote for or against a candidate or ballot question. Abduction, duress, or fraud may not be used to obstruct or prevent the free exercise of the right to vote of a voter at a primary or election, or compel an individual to register to vote, or compel a voter to apply for an absentee ballot or vote at a primary or election. Violation of this section is a gross misdemeanor felony."
+            },
+            {
+              "page": 772,
+              "text": "Sec. 17. Minnesota Statutes 2020, section 211B.13, subdivision 1, is amended to read:"
+            },
+            {
+              "page": 772,
+              "text": "Subdivision 1. Bribery, advancing money, and treating prohibited. A person who willfully, directly or indirectly, advances, pays, gives, promises, or lends any money, food, liquor, clothing, entertainment, or other thing of monetary value, or who offers, promises, or endeavors to obtain any money, position, appointment, employment, or other valuable consideration, to or for a person, in order to induce a voter an individual to do any of the following: (1) to register to vote, (2) to refrain from voting, or (3) to vote in a particular way, or (4) to apply for an absentee ballot at an election, is guilty of a felony. This section does not prevent a candidate from stating publicly preference for or support of another candidate to be voted for at the same primary or election. Refreshments of food or nonalcoholic beverages having a value up to $5 consumed on the premises at a private gathering or public meeting are not prohibited under this section.\""
+            },
+            {
+              "page": 772,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 772,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 772,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "ccaf923cae042f5da9146db91371e770d2c7e0a8d4cd812e382095cf5ba11ac0",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "9577eeb330feded096c234592d50e4a7e58380d6b066c32615715f65fda820d0",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "neu brindley",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 770,
+              "text": "Neu Brindley moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+              "textSha256": "a31f0c8ea17b1985a9485e001acb1d6ba7720042e3c3ac6e844b3b6b0ce837d2"
+            },
+            "chainSha256": "e1fc7121511eed2ac68f336d363b7678b565d88ee2555e7bff03d7d4a3e27a20",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 772,
+                "text": "\"Sec. 16. Minnesota Statutes 2020, section 211B.07, is amended to read:"
+              },
+              {
+                "page": 772,
+                "text": "211B.07 UNDUE INFLUENCE ON VOTERS PROHIBITED."
+              },
+              {
+                "page": 772,
+                "text": "A person may not directly or indirectly use or threaten force, coercion, violence, restraint, damage, harm, loss, including loss of employment or economic reprisal, undue influence, or temporal or spiritual injury against an individual to compel the individual to register to vote, to apply for an absentee ballot, or to vote for or against a candidate or ballot question. Abduction, duress, or fraud may not be used to obstruct or prevent the free exercise of the right to vote of a voter at a primary or election, or compel an individual to register to vote, or compel a voter to apply for an absentee ballot or vote at a primary or election. Violation of this section is a gross misdemeanor felony."
+              },
+              {
+                "page": 772,
+                "text": "Sec. 17. Minnesota Statutes 2020, section 211B.13, subdivision 1, is amended to read:"
+              },
+              {
+                "page": 772,
+                "text": "Subdivision 1. Bribery, advancing money, and treating prohibited. A person who willfully, directly or indirectly, advances, pays, gives, promises, or lends any money, food, liquor, clothing, entertainment, or other thing of monetary value, or who offers, promises, or endeavors to obtain any money, position, appointment, employment, or other valuable consideration, to or for a person, in order to induce a voter an individual to do any of the following: (1) to register to vote, (2) to refrain from voting, or (3) to vote in a particular way, or (4) to apply for an absentee ballot at an election, is guilty of a felony. This section does not prevent a candidate from stating publicly preference for or support of another candidate to be voted for at the same primary or election. Refreshments of food or nonalcoholic beverages having a value up to $5 consumed on the premises at a private gathering or public meeting are not prohibited under this section.\""
+              },
+              {
+                "page": 772,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 772,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 772,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:2623",
+          "firstPrintedPage": 775,
+          "lastPrintedPage": 775,
+          "question": "The question was taken on the Quam amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 64,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF2",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 773,
+            "text": "Quam moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+            "textSha256": "2fa2751218e04ce107bb934167852206be68282c92a2ae4b61f89f824103f19c"
+          },
+          "contextTail": [
+            {
+              "page": 773,
+              "text": "(4) having a voter who is registered to vote in the precinct, or an employee employed by and working in a residential facility in the precinct and vouching for a resident in the facility, sign an oath in the presence of the election judge vouching that the voter or employee personally knows that the individual is a resident of the precinct. A voter who has been vouched for on election day may not sign a proof of residence oath vouching for any other individual on that election day. A voter who is registered to vote in the precinct may sign up to eight proof-of-"
+            },
+            {
+              "page": 774,
+              "text": "residence oaths on any election day. This limitation does not apply to an employee of a residential facility described in this clause. The secretary of state shall provide a form for election judges to use in recording the number of individuals for whom a voter signs proof-of-residence oaths on election day. The form must include space for the maximum number of individuals for whom a voter may sign proof-of-residence oaths. For each proof-of-residence oath, the form must include a statement that the individual: (i) is registered to vote in the precinct or is an employee of a residential facility in the precinct, (ii) personally knows that the voter is a resident of the precinct, and (iii) is making the statement on oath. The form must include a space for the voter's printed name, signature, telephone number, and address."
+            },
+            {
+              "page": 774,
+              "text": "The oath required by this subdivision and Minnesota Rules, part 8200.9939, must be attached to the voter registration application."
+            },
+            {
+              "page": 774,
+              "text": "(b) The operator of a residential facility shall prepare a list of the names of its employees currently working in the residential facility and the address of the residential facility. The operator shall certify the list and provide it to the appropriate county auditor no less than 20 days before each election for use in election day registration."
+            },
+            {
+              "page": 774,
+              "text": "(c) \"Residential facility\" means transitional housing as defined in section 256E.33, subdivision 1; a supervised living facility licensed by the commissioner of health under section 144.50, subdivision 6; a nursing home as defined in section 144A.01, subdivision 5; a residence registered with the commissioner of health as a housing with services establishment as defined in section 144D.01, subdivision 4; a veterans home operated by the board of directors of the Minnesota Veterans Homes under chapter 198; a residence licensed by the commissioner of human services to provide a residential program as defined in section 245A.02, subdivision 14; a residential facility for persons with a developmental disability licensed by the commissioner of human services under section 252.28; setting authorized to provide housing support as defined in section 256I.03, subdivision 3; a shelter for battered women as defined in section 611A.37, subdivision 4; or a supervised publicly or privately operated shelter or dwelling designed to provide temporary living accommodations for the homeless."
+            },
+            {
+              "page": 774,
+              "text": "(d) For tribal band members, an individual may prove residence for purposes of registering by:"
+            },
+            {
+              "page": 774,
+              "text": "(1) presenting an identification card issued by the tribal government of a tribe recognized by the Bureau of Indian Affairs, United States Department of the Interior, that contains the name, address, signature, and picture of the individual; or"
+            },
+            {
+              "page": 774,
+              "text": "(2) presenting an identification card issued by the tribal government of a tribe recognized by the Bureau of Indian Affairs, United States Department of the Interior, that contains the name, signature, and picture of the individual and also presenting one of the documents listed in Minnesota Rules, part 8200.5100, subpart 2, item B. For purposes of registration under this subdivision, the voter registration application must be printed on or affixed to a provisional ballot envelope and contain the information required by section 201.071, subdivision 1. An individual who registers on election day is entitled to cast a provisional ballot pursuant to section 204C.135."
+            },
+            {
+              "page": 774,
+              "text": "(e) (b) A county, school district, or municipality may require that an election judge responsible for election day registration initial each completed registration application.\""
+            },
+            {
+              "page": 774,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 774,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 774,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e2f344910bece21c9eb4852b76dec09c4e5400ea0bbd61628fcd1971b9dbd568",
+          "canonicalRosterSha256": "d1225b35d554d2ba711375b9009ecb7b610267b4f4d9cb735113aa686ed50be1",
+          "journalContextSha256": "32dba6c8d725081297bffe7b954f52c084d4313f72c815bd6d127e58fde772a7",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "neu brindley",
+            "actor": "quam",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 773,
+              "text": "Quam moved to amend S. F. No. 2, the unofficial engrossment, as amended, as follows:",
+              "textSha256": "2fa2751218e04ce107bb934167852206be68282c92a2ae4b61f89f824103f19c"
+            },
+            "chainSha256": "2b758c47e6792e6aafb0d9730c73ce7c87e6a8564683192adc3ae989344ea0ce",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 774,
+                "text": "(c) \"Residential facility\" means transitional housing as defined in section 256E.33, subdivision 1; a supervised living facility licensed by the commissioner of health under section 144.50, subdivision 6; a nursing home as defined in section 144A.01, subdivision 5; a residence registered with the commissioner of health as a housing with services establishment as defined in section 144D.01, subdivision 4; a veterans home operated by the board of directors of the Minnesota Veterans Homes under chapter 198; a residence licensed by the commissioner of human services to provide a residential program as defined in section 245A.02, subdivision 14; a residential facility for persons with a developmental disability licensed by the commissioner of human services under section 252.28; setting authorized to provide housing support as defined in section 256I.03, subdivision 3; a shelter for battered women as defined in section 611A.37, subdivision 4; or a supervised publicly or privately operated shelter or dwelling designed to provide temporary living accommodations for the homeless."
+              },
+              {
+                "page": 774,
+                "text": "(d) For tribal band members, an individual may prove residence for purposes of registering by:"
+              },
+              {
+                "page": 774,
+                "text": "(1) presenting an identification card issued by the tribal government of a tribe recognized by the Bureau of Indian Affairs, United States Department of the Interior, that contains the name, address, signature, and picture of the individual; or"
+              },
+              {
+                "page": 774,
+                "text": "(2) presenting an identification card issued by the tribal government of a tribe recognized by the Bureau of Indian Affairs, United States Department of the Interior, that contains the name, signature, and picture of the individual and also presenting one of the documents listed in Minnesota Rules, part 8200.5100, subpart 2, item B. For purposes of registration under this subdivision, the voter registration application must be printed on or affixed to a provisional ballot envelope and contain the information required by section 201.071, subdivision 1. An individual who registers on election day is entitled to cast a provisional ballot pursuant to section 204C.135."
+              },
+              {
+                "page": 774,
+                "text": "(e) (b) A county, school district, or municipality may require that an election judge responsible for election day registration initial each completed registration application.\""
+              },
+              {
+                "page": 774,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 774,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 774,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:299:SF2:2021-06-29:766:1",
+          "page": "766"
+        },
+        {
+          "key": "15496:299:SF2:2021-06-29:767:2",
+          "page": "767"
+        },
+        {
+          "key": "15496:299:SF2:2021-06-29:768:3",
+          "page": "768"
+        },
+        {
+          "key": "15496:299:SF2:2021-06-29:769:4",
+          "page": "769"
+        },
+        {
+          "key": "15496:299:SF2:2021-06-29:775:6",
+          "page": "775"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:299:SF2:2021-06-29:776:7",
+      "lrlId": "15496",
+      "eventKey": "299:SF2:2021-06-29:776:7",
+      "bill": "SF2",
+      "choice": "yea",
+      "yeas": 134,
+      "nays": 0,
+      "detailDate": "2021-06-29",
+      "detailPage": "776",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=SF0002",
+      "detailBodySha256": "f6b5a077455dd7db38e3e006ff2744cc366e371394f45d78e4bb16e22ce5d2c0",
+      "detailBodyBytes": 140723,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0629015.pdf",
+        "sha256": "35931405b526a8ec0007a70c5038c7407d24f3aafda46eb0bf31c97aa77448bc",
+        "bytes": 375077,
+        "format": "pdf",
+        "date": "2021-06-29",
+        "day": 15,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0629015.htm"
+      },
+      "detailPinOrigins": [
+        "frozen_acquisition_plan",
+        "checkpoint_additional_recovery",
+        "frozen_routed_target"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 7,
+        "description": "S.F. NO. 2 First Portion CALENDAR FOR THE DAY Amendment",
+        "amendment": "Winkler",
+        "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+        "namedListSha256": "e0a0ca2588376092b2917256715307ab9a357c3a07cafd69123c0566d9bfe1df"
+      },
+      "stages": {
+        "tallies": 20,
+        "questions": 20,
+        "rosters": 20,
+        "outcomes": 20,
+        "explicitContext": 18
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:2770",
+              "bill": null,
+              "firstPrintedPage": 776,
+              "lastPrintedPage": 776,
+              "question": "The question was taken on the first portion of the Winkler amendment and the roll was called.",
+              "outcome": "The motion prevailed and the first portion of the Winkler amendment was adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+              "journalContextSha256": "c390c7e288657b7b1beedf6f4afc69080e95eacb5216a36d081fc2a58b4557b0",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "winkler",
+                "actor": null,
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "exactRosterMatches": [
+        {
+          "rollId": "0:2770",
+          "firstPrintedPage": 776,
+          "lastPrintedPage": 776,
+          "question": "The question was taken on the first portion of the Winkler amendment and the roll was called.",
+          "outcome": "The motion prevailed and the first portion of the Winkler amendment was adopted.",
+          "yeas": 134,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 775,
+              "text": "Winkler offered an amendment to S. F. No. 2, the unofficial engrossment, as amended."
+            },
+            {
+              "page": 775,
+              "text": "Daudt requested a division of the Winkler amendment to S. F. No. 2, the unofficial engrossment, as amended."
+            },
+            {
+              "page": 775,
+              "text": "The first portion of the Winkler amendment to S. F. No. 2, the unofficial engrossment, as amended, reads as follows:"
+            },
+            {
+              "page": 775,
+              "text": "Page 39, delete section 23 and insert:"
+            },
+            {
+              "page": 775,
+              "text": "\"Sec. 23. TERMINATION OF PEACETIME EMERGENCY."
+            },
+            {
+              "page": 775,
+              "text": "Subdivision 1. Executive Order 20-01 peacetime emergency terminated. Effective July 1, 2021, at 11:59 p.m., and consistent with Minnesota Statutes, section 12.31, subdivision 2, paragraph (b), the peacetime emergency declared by Executive Order 20-01 issued March 13, 2020, is terminated."
+            },
+            {
+              "page": 775,
+              "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+            },
+            {
+              "page": 775,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 776,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "f036f262755013a7b55d3669c8fe98255c1c00635047e894df8e817576e68623",
+          "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+          "journalContextSha256": "c390c7e288657b7b1beedf6f4afc69080e95eacb5216a36d081fc2a58b4557b0",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "winkler",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 775,
+              "text": "The first portion of the Winkler amendment to S. F. No. 2, the unofficial engrossment, as amended, reads as follows:",
+              "textSha256": "37fa05126fd3c2da228e439b06ee5782444758de8c825f631caff139284e1534"
+            },
+            "chainSha256": "fabe792cf95d50c874aadbac20d3c25346ef1b529c8d72fbc0df0f7ee8525283",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 775,
+                "text": "Daudt requested a division of the Winkler amendment to S. F. No. 2, the unofficial engrossment, as amended."
+              },
+              {
+                "page": 775,
+                "text": "The first portion of the Winkler amendment to S. F. No. 2, the unofficial engrossment, as amended, reads as follows:"
+              },
+              {
+                "page": 775,
+                "text": "Page 39, delete section 23 and insert:"
+              },
+              {
+                "page": 775,
+                "text": "\"Sec. 23. TERMINATION OF PEACETIME EMERGENCY."
+              },
+              {
+                "page": 775,
+                "text": "Subdivision 1. Executive Order 20-01 peacetime emergency terminated. Effective July 1, 2021, at 11:59 p.m., and consistent with Minnesota Statutes, section 12.31, subdivision 2, paragraph (b), the peacetime emergency declared by Executive Order 20-01 issued March 13, 2020, is terminated."
+              },
+              {
+                "page": 775,
+                "text": "EFFECTIVE DATE. This section is effective the day following final enactment.\""
+              },
+              {
+                "page": 775,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 776,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    }
+  ],
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "newStrongPromotion": false,
+  "activationAllowed": false
+}

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "2027-minnesota-held-journal-recovery-index-v1",
+  "ownerIssue": 1697,
+  "sourceCommit": "6c3a3e667834745ac887990c80a6b77ed2d0000d",
+  "runId": 47737212940,
+  "summary": {
+    "sources": 63,
+    "targets": 1263,
+    "matched": 472,
+    "remaining": 791,
+    "requests": 67,
+    "bytes": 48683921
+  },
+  "remainingKeysByLastSourceState": {
+    "PARSED": 131,
+    "PDF_SIZE": 660
+  },
+  "sourceOutcomes": {
+    "PARSED": 33,
+    "PDF_SIZE": 30
+  },
+  "matchedByMember": {
+    "15393": 160,
+    "15496": 224,
+    "15524": 88
+  },
+  "resolutionSummary": {
+    "previousManualTextMatches": 4,
+    "newExactMachineMatches": 12,
+    "totalNamedResolutionCandidates": 16,
+    "allHaveQuestionOutcomeEvidence": true,
+    "missingPageCandidateMatches": [
+      {
+        "key": "15496:255:HC1:2020-09-11:no-journal:1",
+        "firstPrintedPage": 13,
+        "lastPrintedPage": 13,
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0911001.htm"
+      },
+      {
+        "key": "15524:255:HC1:2020-09-11:no-journal:1",
+        "firstPrintedPage": 13,
+        "lastPrintedPage": 13,
+        "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0911001.htm"
+      }
+    ],
+    "resolutionKeys": [
+      "15496:249:HC10:2020-04-28:7292:1",
+      "15524:249:HC10:2020-04-28:7292:1",
+      "15496:253:HR1:2020-07-20:187:1",
+      "15524:253:HR1:2020-07-20:187:1",
+      "15496:254:HC1:2020-08-12:15:1",
+      "15524:254:HC1:2020-08-12:15:1",
+      "15496:255:HC1:2020-09-11:no-journal:1",
+      "15524:255:HC1:2020-09-11:no-journal:1",
+      "15496:256:HC1:2020-10-12:13:1",
+      "15524:256:HC1:2020-10-12:13:1",
+      "15496:259:HC1:2020-12-14:23:1",
+      "15524:259:HC1:2020-12-14:23:1"
+    ]
+  },
+  "files": [
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-journal-held-recovery-20261206-part-01.json",
+      "commit": "7a1d4d23944d11060927bde7a4f097fa9a5501e5",
+      "shards": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-journal-held-recovery-20261206-part-02.json",
+      "commit": "d67fa9b3c67026e8869c0b0af43a8954f79980e9",
+      "shards": [
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "shards": [
+    {
+      "jobId": 146359942471,
+      "shard": 0,
+      "sources": 11,
+      "targets": 161,
+      "matched": 61,
+      "remaining": 100,
+      "requests": 13,
+      "bytes": 9314949,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146359942468,
+      "shard": 1,
+      "sources": 11,
+      "targets": 228,
+      "matched": 99,
+      "remaining": 129,
+      "requests": 11,
+      "bytes": 7837177,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146359942159,
+      "shard": 2,
+      "sources": 11,
+      "targets": 99,
+      "matched": 58,
+      "remaining": 41,
+      "requests": 11,
+      "bytes": 10277487,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146359942442,
+      "shard": 3,
+      "sources": 11,
+      "targets": 487,
+      "matched": 104,
+      "remaining": 383,
+      "requests": 11,
+      "bytes": 7575709,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146359942428,
+      "shard": 4,
+      "sources": 11,
+      "targets": 203,
+      "matched": 96,
+      "remaining": 107,
+      "requests": 11,
+      "bytes": 4743695,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146359942533,
+      "shard": 5,
+      "sources": 8,
+      "targets": 85,
+      "matched": 54,
+      "remaining": 31,
+      "requests": 10,
+      "bytes": 8934904,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    },
+    {
+      "jobId": 146359942464,
+      "shard": 6,
+      "sources": 6,
+      "targets": 12,
+      "matched": 12,
+      "remaining": 0,
+      "requests": 6,
+      "bytes": 4057717,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0
+    }
+  ],
+  "limitations": [
+    "The 472 recovered held-source rows are machine matches, not independent human review or archival receipts.",
+    "Resolution 12 rows were part of the original 377 unmatched/ambiguous queue, not an increase in candidate denominator; previous manual four are separate.",
+    "HTML page gaps are quarantined, no matching roll may cross a gap or duplicated page. PDF derived layout text, no visual review. Per-source and total byte caps unchanged.",
+    "Remaining source-size holds are not unavailable evidence. No production reads/writes or model changes."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

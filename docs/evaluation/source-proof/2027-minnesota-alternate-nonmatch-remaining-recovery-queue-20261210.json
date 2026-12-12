@@ -1,0 +1,3233 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "scope": "59 unresolved keys from completed replay; investigation only, not a protected acquisition queue. Existing source pins must be reused; no request/byte/shard cap bypass.",
+  "inputs": [
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-alternate-nonmatch-reconciliation-20261210.json",
+      "blob": "dc733cf6c0ca98e6f5c0a009ea5bebd9b68b8e33"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-alternate-nonmatch-manual-semantic-review-20261210.json",
+      "blob": "372b183541dc3da326ca3f001630d7292301143d"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-residual-candidate-census-after-alternate-replay-20261210.json",
+      "blob": "4711b3e93df1ef5050138b6f0f6b000ff1c5318e"
+    }
+  ],
+  "summary": {
+    "fullRosterSemanticHolds": 37,
+    "noFullRosterHolds": 22,
+    "baselinePriority": 5,
+    "distinctKeys": 59
+  },
+  "rows": [
+    {
+      "key": "15496:257:HF1065:2021-04-19:5618:16",
+      "baseline": true,
+      "priorTier": "HOLD",
+      "reasons": [
+        "EXPLICIT_BILL_CONTEXT_MISSING"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF1065",
+        "sha256": "751bc7199a39e29803f301332dfdd6056cbf888d8045445be64f38db480f8ec2",
+        "bytes": 181915,
+        "existingExactReferences": [
+          {
+            "sha256": "751bc7199a39e29803f301332dfdd6056cbf888d8045445be64f38db480f8ec2",
+            "bytes": 181915,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_VERIFIED_DETAIL_BODY",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0419042.pdf",
+        "sha256": "ddfdc34350f7551747f60c81b3d195a57dd85f422d75e0afc18317d41857996c",
+        "bytes": 1597519,
+        "existingExactReferences": [
+          {
+            "sha256": "ddfdc34350f7551747f60c81b3d195a57dd85f422d75e0afc18317d41857996c",
+            "bytes": 1597519,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:257:HF3438:2022-04-25:11170:2",
+      "baseline": true,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3438",
+        "sha256": "39743626a7c6eb274508665bd5ab5e72a03e24429d7680894b4e543d97eb0d59",
+        "bytes": 105056,
+        "existingExactReferences": [
+          {
+            "sha256": "39743626a7c6eb274508665bd5ab5e72a03e24429d7680894b4e543d97eb0d59",
+            "bytes": 105056,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_VERIFIED_DETAIL_BODY",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0425095.pdf",
+        "sha256": "ee946b48f296d2b8ea559abcbfd11cb26bb8793af20c337a38776d3b364bea3c",
+        "bytes": 1464633,
+        "existingExactReferences": [
+          {
+            "sha256": "ee946b48f296d2b8ea559abcbfd11cb26bb8793af20c337a38776d3b364bea3c",
+            "bytes": 1464633,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11473:6",
+      "baseline": true,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+        "sha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+        "bytes": 146876,
+        "existingExactReferences": [
+          {
+            "sha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+            "bytes": 146876,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_VERIFIED_DETAIL_BODY",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "existingExactReferences": [
+          {
+            "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+            "bytes": 2076489,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:257:HF4293:2022-04-26:11479:10",
+      "baseline": true,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF4293",
+        "sha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+        "bytes": 146876,
+        "existingExactReferences": [
+          {
+            "sha256": "ac46ebda30ddecb4eae534cfaf4b1107124b3a6f5c72f54a1646ccfac45ad92e",
+            "bytes": 146876,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_VERIFIED_DETAIL_BODY",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426096.pdf",
+        "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+        "bytes": 2076489,
+        "existingExactReferences": [
+          {
+            "sha256": "eba5c234ec19fb27a37cb5f404536b64f506e2fb2e20c339f2debe9ff1b65f8b",
+            "bytes": 2076489,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:257:SF2677:2022-04-29:12455:7",
+      "baseline": true,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+        "sha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+        "bytes": 123069,
+        "existingExactReferences": [
+          {
+            "sha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+            "bytes": 123069,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_VERIFIED_DETAIL_BODY",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0429099.pdf",
+        "sha256": "bed5d3eb151f419f9b92da7e27dc794b927fc302f9a9845f165ca81d99681643",
+        "bytes": 1574254,
+        "existingExactReferences": [
+          {
+            "sha256": "bed5d3eb151f419f9b92da7e27dc794b927fc302f9a9845f165ca81d99681643",
+            "bytes": 1574254,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF1233:2013-04-22:3696:15",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+        "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+        "bytes": 348316,
+        "existingExactReferences": [
+          {
+            "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+            "bytes": 348316,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+            "bytes": 348316,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422041.pdf",
+        "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+        "bytes": 1071695,
+        "existingExactReferences": [
+          {
+            "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+            "bytes": 1071695,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF1233:2013-04-22:3719:28",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+        "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+        "bytes": 348316,
+        "existingExactReferences": [
+          {
+            "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+            "bytes": 348316,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+            "bytes": 348316,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422041.pdf",
+        "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+        "bytes": 1071695,
+        "existingExactReferences": [
+          {
+            "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+            "bytes": 1071695,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF1233:2013-04-22:3720:29",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+        "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+        "bytes": 348316,
+        "existingExactReferences": [
+          {
+            "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+            "bytes": 348316,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+            "bytes": 348316,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422041.pdf",
+        "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+        "bytes": 1071695,
+        "existingExactReferences": [
+          {
+            "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+            "bytes": 1071695,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF1233:2013-04-22:3776:41",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1233",
+        "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+        "bytes": 348316,
+        "existingExactReferences": [
+          {
+            "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+            "bytes": 348316,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "32ba454cbe038a84233c28856a3509e6e2137609f99156ed6aa8ce4a55856df3",
+            "bytes": 348316,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0422041.pdf",
+        "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+        "bytes": 1071695,
+        "existingExactReferences": [
+          {
+            "sha256": "378e684df2bd46028d84f52808807067f1beb6a36f587defd99f291d6867a4a3",
+            "bytes": 1071695,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF1874:2014-05-07:10148:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF1874",
+        "sha256": "7920af6c691f57fa2e55d3fc4068a1fa3c6325a64bcc596cfd566c7537a0e507",
+        "bytes": 93377,
+        "existingExactReferences": [
+          {
+            "sha256": "7920af6c691f57fa2e55d3fc4068a1fa3c6325a64bcc596cfd566c7537a0e507",
+            "bytes": 93377,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "7920af6c691f57fa2e55d3fc4068a1fa3c6325a64bcc596cfd566c7537a0e507",
+            "bytes": 93377,
+            "origin": "frozen-original-plan:state-original-12",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0507099.pdf",
+        "sha256": "7791c3ff38dd9f44672b5ed63cb3b9d28915b8212c86abdb148859ed5819ed3a",
+        "bytes": 1171305,
+        "existingExactReferences": [
+          {
+            "sha256": "7791c3ff38dd9f44672b5ed63cb3b9d28915b8212c86abdb148859ed5819ed3a",
+            "bytes": 1171305,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF2180:2014-04-07:9657:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2180",
+        "sha256": "96ab5fbab2bd253e627deead687f309605896119006cb34cd4b18eceee9f12cf",
+        "bytes": 111219,
+        "existingExactReferences": [
+          {
+            "sha256": "96ab5fbab2bd253e627deead687f309605896119006cb34cd4b18eceee9f12cf",
+            "bytes": 111219,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "96ab5fbab2bd253e627deead687f309605896119006cb34cd4b18eceee9f12cf",
+            "bytes": 111219,
+            "origin": "frozen-original-plan:state-original-6",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0407084.htm",
+        "sha256": "1769a163d335e59130d4c76a7aeda840d60c78f1b35f0ed6ade67a4032acd4eb",
+        "bytes": 1584087,
+        "existingExactReferences": [
+          {
+            "sha256": "1769a163d335e59130d4c76a7aeda840d60c78f1b35f0ed6ade67a4032acd4eb",
+            "bytes": 1584087,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF2733:2014-04-08:9679:4",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2733",
+        "sha256": "6077212531425336ce7a923f37ec92c31ab201daa78a69ffc3f469a48be632b7",
+        "bytes": 110961,
+        "existingExactReferences": [
+          {
+            "sha256": "6077212531425336ce7a923f37ec92c31ab201daa78a69ffc3f469a48be632b7",
+            "bytes": 110961,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "6077212531425336ce7a923f37ec92c31ab201daa78a69ffc3f469a48be632b7",
+            "bytes": 110961,
+            "origin": "frozen-original-plan:state-original-6",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0408085.htm",
+        "sha256": "5dd0b472454e5a46d2427f749da14a2ce912c9e36203cc4bf25ff2e24bc25be3",
+        "bytes": 853303,
+        "existingExactReferences": [
+          {
+            "sha256": "5dd0b472454e5a46d2427f749da14a2ce912c9e36203cc4bf25ff2e24bc25be3",
+            "bytes": 853303,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF2733:2014-04-08:9696:3",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "PRINTED_PAGE_START_MISMATCH",
+        "EXPLICIT_BILL_CONTEXT_MISSING"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF2733",
+        "sha256": "6077212531425336ce7a923f37ec92c31ab201daa78a69ffc3f469a48be632b7",
+        "bytes": 110961,
+        "existingExactReferences": [
+          {
+            "sha256": "6077212531425336ce7a923f37ec92c31ab201daa78a69ffc3f469a48be632b7",
+            "bytes": 110961,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "6077212531425336ce7a923f37ec92c31ab201daa78a69ffc3f469a48be632b7",
+            "bytes": 110961,
+            "origin": "frozen-original-plan:state-original-6",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0408085.htm",
+        "sha256": "5dd0b472454e5a46d2427f749da14a2ce912c9e36203cc4bf25ff2e24bc25be3",
+        "bytes": 853303,
+        "existingExactReferences": [
+          {
+            "sha256": "5dd0b472454e5a46d2427f749da14a2ce912c9e36203cc4bf25ff2e24bc25be3",
+            "bytes": 853303,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator.",
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF3014:2014-04-07:9652:14",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF3014",
+        "sha256": "ec279d9ad04ef1473ad066461a2d866538dce497d720c37caa59dadddde3a550",
+        "bytes": 188107,
+        "existingExactReferences": [
+          {
+            "sha256": "ec279d9ad04ef1473ad066461a2d866538dce497d720c37caa59dadddde3a550",
+            "bytes": 188107,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "ec279d9ad04ef1473ad066461a2d866538dce497d720c37caa59dadddde3a550",
+            "bytes": 188107,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0407084.htm",
+        "sha256": "1769a163d335e59130d4c76a7aeda840d60c78f1b35f0ed6ade67a4032acd4eb",
+        "bytes": 1584087,
+        "existingExactReferences": [
+          {
+            "sha256": "1769a163d335e59130d4c76a7aeda840d60c78f1b35f0ed6ade67a4032acd4eb",
+            "bytes": 1584087,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF3014:2014-04-07:9652:15",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF3014",
+        "sha256": "ec279d9ad04ef1473ad066461a2d866538dce497d720c37caa59dadddde3a550",
+        "bytes": 188107,
+        "existingExactReferences": [
+          {
+            "sha256": "ec279d9ad04ef1473ad066461a2d866538dce497d720c37caa59dadddde3a550",
+            "bytes": 188107,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "ec279d9ad04ef1473ad066461a2d866538dce497d720c37caa59dadddde3a550",
+            "bytes": 188107,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0407084.htm",
+        "sha256": "1769a163d335e59130d4c76a7aeda840d60c78f1b35f0ed6ade67a4032acd4eb",
+        "bytes": 1584087,
+        "existingExactReferences": [
+          {
+            "sha256": "1769a163d335e59130d4c76a7aeda840d60c78f1b35f0ed6ade67a4032acd4eb",
+            "bytes": 1584087,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF316:2013-05-20:6434:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "INTERVENING_BILL_OR_QUESTION"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF0316",
+        "sha256": "f4d4af4aff60554d12559e16771c4222ec3b542a1e4d788d98922744d31a1f20",
+        "bytes": 93491,
+        "existingExactReferences": [
+          {
+            "sha256": "f4d4af4aff60554d12559e16771c4222ec3b542a1e4d788d98922744d31a1f20",
+            "bytes": 93491,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "f4d4af4aff60554d12559e16771c4222ec3b542a1e4d788d98922744d31a1f20",
+            "bytes": 93491,
+            "origin": "frozen-original-plan:state-original-11",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0520062.pdf",
+        "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+        "bytes": 1612399,
+        "existingExactReferences": [
+          {
+            "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+            "bytes": 1612399,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF3167:2014-04-04:9395:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF3167",
+        "sha256": "fb7e70fcfc175e0a8f8027b31f17040c70f2400b303f7faf7340baabdaf12686",
+        "bytes": 157185,
+        "existingExactReferences": [
+          {
+            "sha256": "fb7e70fcfc175e0a8f8027b31f17040c70f2400b303f7faf7340baabdaf12686",
+            "bytes": 157185,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "fb7e70fcfc175e0a8f8027b31f17040c70f2400b303f7faf7340baabdaf12686",
+            "bytes": 157185,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0404083.pdf",
+        "sha256": "c9eebfdd7cd6f2e681e6318a8f48c637377a1517e8cfb4c18ca0e54f336a9d32",
+        "bytes": 1789784,
+        "existingExactReferences": [
+          {
+            "sha256": "c9eebfdd7cd6f2e681e6318a8f48c637377a1517e8cfb4c18ca0e54f336a9d32",
+            "bytes": 1789784,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF3167:2014-04-04:9525:5",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MOTION_OR_ACTOR_NOT_PARSER_CORROBORATED"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF3167",
+        "sha256": "fb7e70fcfc175e0a8f8027b31f17040c70f2400b303f7faf7340baabdaf12686",
+        "bytes": 157185,
+        "existingExactReferences": [
+          {
+            "sha256": "fb7e70fcfc175e0a8f8027b31f17040c70f2400b303f7faf7340baabdaf12686",
+            "bytes": 157185,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "fb7e70fcfc175e0a8f8027b31f17040c70f2400b303f7faf7340baabdaf12686",
+            "bytes": 157185,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0404083.pdf",
+        "sha256": "c9eebfdd7cd6f2e681e6318a8f48c637377a1517e8cfb4c18ca0e54f336a9d32",
+        "bytes": 1789784,
+        "existingExactReferences": [
+          {
+            "sha256": "c9eebfdd7cd6f2e681e6318a8f48c637377a1517e8cfb4c18ca0e54f336a9d32",
+            "bytes": 1789784,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF3167:2014-04-04:9539:12",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF3167",
+        "sha256": "fb7e70fcfc175e0a8f8027b31f17040c70f2400b303f7faf7340baabdaf12686",
+        "bytes": 157185,
+        "existingExactReferences": [
+          {
+            "sha256": "fb7e70fcfc175e0a8f8027b31f17040c70f2400b303f7faf7340baabdaf12686",
+            "bytes": 157185,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "fb7e70fcfc175e0a8f8027b31f17040c70f2400b303f7faf7340baabdaf12686",
+            "bytes": 157185,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0404083.pdf",
+        "sha256": "c9eebfdd7cd6f2e681e6318a8f48c637377a1517e8cfb4c18ca0e54f336a9d32",
+        "bytes": 1789784,
+        "existingExactReferences": [
+          {
+            "sha256": "c9eebfdd7cd6f2e681e6318a8f48c637377a1517e8cfb4c18ca0e54f336a9d32",
+            "bytes": 1789784,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF5:2013-03-04:621:3",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "INTERVENING_BILL_OR_QUESTION"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF0005",
+        "sha256": "0ba3a7d542264dfaac94aaef68f374b2ac2f74bc5539820550a1bb116be04a1d",
+        "bytes": 245400,
+        "existingExactReferences": [
+          {
+            "sha256": "0ba3a7d542264dfaac94aaef68f374b2ac2f74bc5539820550a1bb116be04a1d",
+            "bytes": 245400,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "0ba3a7d542264dfaac94aaef68f374b2ac2f74bc5539820550a1bb116be04a1d",
+            "bytes": 245400,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0304020.pdf",
+        "sha256": "618acfa75e742d7ca222414ed2a2220847e1a8a2139e61c93ee2a68c4fc773c8",
+        "bytes": 962868,
+        "existingExactReferences": [
+          {
+            "sha256": "618acfa75e742d7ca222414ed2a2220847e1a8a2139e61c93ee2a68c4fc773c8",
+            "bytes": 962868,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF5:2013-03-04:670:25",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF0005",
+        "sha256": "0ba3a7d542264dfaac94aaef68f374b2ac2f74bc5539820550a1bb116be04a1d",
+        "bytes": 245400,
+        "existingExactReferences": [
+          {
+            "sha256": "0ba3a7d542264dfaac94aaef68f374b2ac2f74bc5539820550a1bb116be04a1d",
+            "bytes": 245400,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "0ba3a7d542264dfaac94aaef68f374b2ac2f74bc5539820550a1bb116be04a1d",
+            "bytes": 245400,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0304020.pdf",
+        "sha256": "618acfa75e742d7ca222414ed2a2220847e1a8a2139e61c93ee2a68c4fc773c8",
+        "bytes": 962868,
+        "existingExactReferences": [
+          {
+            "sha256": "618acfa75e742d7ca222414ed2a2220847e1a8a2139e61c93ee2a68c4fc773c8",
+            "bytes": 962868,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF664:2013-05-15:6523:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF0664",
+        "sha256": "6402b45e8499a9bc6b8b30ccf9f89d4b8574957e892a976ccb82db4a34a3e8f1",
+        "bytes": 87468,
+        "existingExactReferences": [
+          {
+            "sha256": "6402b45e8499a9bc6b8b30ccf9f89d4b8574957e892a976ccb82db4a34a3e8f1",
+            "bytes": 87468,
+            "origin": "frozen-original-plan:state-original-20",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0515057.pdf",
+        "sha256": "4dbf3f194bfe2793379235b0c3478e6cde75d33b2cbb38ec94c9a3cf076916be",
+        "bytes": 1591217,
+        "existingExactReferences": [
+          {
+            "sha256": "4dbf3f194bfe2793379235b0c3478e6cde75d33b2cbb38ec94c9a3cf076916be",
+            "bytes": 1591217,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:HF729:2013-05-15:4720:18",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MOTION_OR_ACTOR_NOT_PARSER_CORROBORATED",
+        "INTERVENING_BILL_OR_QUESTION"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF0729",
+        "sha256": "e33749fb3c176b7510a43d0ae1ec418d0c28d82564eea6408b5a76eea8c3a0b1",
+        "bytes": 194296,
+        "existingExactReferences": [
+          {
+            "sha256": "e33749fb3c176b7510a43d0ae1ec418d0c28d82564eea6408b5a76eea8c3a0b1",
+            "bytes": 194296,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "e33749fb3c176b7510a43d0ae1ec418d0c28d82564eea6408b5a76eea8c3a0b1",
+            "bytes": 194296,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0515057.pdf",
+        "sha256": "4dbf3f194bfe2793379235b0c3478e6cde75d33b2cbb38ec94c9a3cf076916be",
+        "bytes": 1591217,
+        "existingExactReferences": [
+          {
+            "sha256": "4dbf3f194bfe2793379235b0c3478e6cde75d33b2cbb38ec94c9a3cf076916be",
+            "bytes": 1591217,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:SF1654:2013-05-20:6511:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF1654",
+        "sha256": "7497a7229f099591f46e8d15c5677e3ee313f7d19755cbbdd049b74db3203d6f",
+        "bytes": 87456,
+        "existingExactReferences": [
+          {
+            "sha256": "7497a7229f099591f46e8d15c5677e3ee313f7d19755cbbdd049b74db3203d6f",
+            "bytes": 87456,
+            "origin": "frozen-original-plan:state-original-24",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0520062.pdf",
+        "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+        "bytes": 1612399,
+        "existingExactReferences": [
+          {
+            "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+            "bytes": 1612399,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:SF1656:2013-05-20:6441:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF1656",
+        "sha256": "159d3b3b43bd522f7dc6c58e31b970c7e1cb5030645a597f947515ece3289c4e",
+        "bytes": 87504,
+        "existingExactReferences": [
+          {
+            "sha256": "159d3b3b43bd522f7dc6c58e31b970c7e1cb5030645a597f947515ece3289c4e",
+            "bytes": 87504,
+            "origin": "frozen-original-plan:state-original-24",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0520062.pdf",
+        "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+        "bytes": 1612399,
+        "existingExactReferences": [
+          {
+            "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+            "bytes": 1612399,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:SF2162:2014-05-07:10429:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2162",
+        "sha256": "ba4ddfa71f8b258b08545a04d32399099ef83528c9833ce39dca6bcf1198cc91",
+        "bytes": 116883,
+        "existingExactReferences": [
+          {
+            "sha256": "ba4ddfa71f8b258b08545a04d32399099ef83528c9833ce39dca6bcf1198cc91",
+            "bytes": 116883,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "ba4ddfa71f8b258b08545a04d32399099ef83528c9833ce39dca6bcf1198cc91",
+            "bytes": 116883,
+            "origin": "frozen-original-plan:state-original-5",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0507099.pdf",
+        "sha256": "7791c3ff38dd9f44672b5ed63cb3b9d28915b8212c86abdb148859ed5819ed3a",
+        "bytes": 1171305,
+        "existingExactReferences": [
+          {
+            "sha256": "7791c3ff38dd9f44672b5ed63cb3b9d28915b8212c86abdb148859ed5819ed3a",
+            "bytes": 1171305,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:SF654:2013-05-15:6525:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0654",
+        "sha256": "4f3742c8849caa5ac48b38b7871d35042a3f69cb0adfe9e9c23afb59d995bc98",
+        "bytes": 93400,
+        "existingExactReferences": [
+          {
+            "sha256": "4f3742c8849caa5ac48b38b7871d35042a3f69cb0adfe9e9c23afb59d995bc98",
+            "bytes": 93400,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "4f3742c8849caa5ac48b38b7871d35042a3f69cb0adfe9e9c23afb59d995bc98",
+            "bytes": 93400,
+            "origin": "frozen-original-plan:state-original-13",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0515057.pdf",
+        "sha256": "4dbf3f194bfe2793379235b0c3478e6cde75d33b2cbb38ec94c9a3cf076916be",
+        "bytes": 1591217,
+        "existingExactReferences": [
+          {
+            "sha256": "4dbf3f194bfe2793379235b0c3478e6cde75d33b2cbb38ec94c9a3cf076916be",
+            "bytes": 1591217,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:SF778:2013-05-20:6340:17",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MOTION_OR_ACTOR_NOT_PARSER_CORROBORATED",
+        "INTERVENING_BILL_OR_QUESTION"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0778",
+        "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+        "bytes": 211148,
+        "existingExactReferences": [
+          {
+            "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+            "bytes": 211148,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+            "bytes": 211148,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0520062.pdf",
+        "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+        "bytes": 1612399,
+        "existingExactReferences": [
+          {
+            "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+            "bytes": 1612399,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:SF778:2013-05-20:6343:19",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0778",
+        "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+        "bytes": 211148,
+        "existingExactReferences": [
+          {
+            "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+            "bytes": 211148,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+            "bytes": 211148,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0520062.pdf",
+        "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+        "bytes": 1612399,
+        "existingExactReferences": [
+          {
+            "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+            "bytes": 1612399,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:SF778:2013-05-20:6343:20",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0778",
+        "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+        "bytes": 211148,
+        "existingExactReferences": [
+          {
+            "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+            "bytes": 211148,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+            "bytes": 211148,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0520062.pdf",
+        "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+        "bytes": 1612399,
+        "existingExactReferences": [
+          {
+            "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+            "bytes": 1612399,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15393:239:SF778:2013-05-20:6345:22",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0778",
+        "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+        "bytes": 211148,
+        "existingExactReferences": [
+          {
+            "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+            "bytes": 211148,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "cc0c6573f2c339cb97787e8f70eccedf296722e2cc9cf137207ecf109a5bed7e",
+            "bytes": 211148,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0520062.pdf",
+        "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+        "bytes": 1612399,
+        "existingExactReferences": [
+          {
+            "sha256": "5677b2659b5cc2aa64fac0e32927e6d2c8bf0c706ee3a0d1d8ababcdc06677eb",
+            "bytes": 1612399,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:246:SF3133:2018-03-19:7547:3",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3133",
+        "sha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+        "bytes": 116589,
+        "existingExactReferences": [
+          {
+            "sha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+            "bytes": 116589,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+            "bytes": 116589,
+            "origin": "frozen-original-plan:state-original-6",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0319072.htm",
+        "sha256": "dc358bab6edc0dcf9e14bd086e3f1a544d7dec9cf7fcf624a2129170bffde0a3",
+        "bytes": 1088890,
+        "existingExactReferences": [
+          {
+            "sha256": "dc358bab6edc0dcf9e14bd086e3f1a544d7dec9cf7fcf624a2129170bffde0a3",
+            "bytes": 1088890,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:246:SF3133:2018-03-19:7552:4",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "EXPLICIT_BILL_CONTEXT_MISSING"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3133",
+        "sha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+        "bytes": 116589,
+        "existingExactReferences": [
+          {
+            "sha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+            "bytes": 116589,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+            "bytes": 116589,
+            "origin": "frozen-original-plan:state-original-6",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0319072.htm",
+        "sha256": "dc358bab6edc0dcf9e14bd086e3f1a544d7dec9cf7fcf624a2129170bffde0a3",
+        "bytes": 1088890,
+        "existingExactReferences": [
+          {
+            "sha256": "dc358bab6edc0dcf9e14bd086e3f1a544d7dec9cf7fcf624a2129170bffde0a3",
+            "bytes": 1088890,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:246:SF3656:2018-05-03:10232:13",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3656",
+        "sha256": "a447c13094ea1afe9ba7c1d7b359477ef033e0efba4e5dff02657970786f2212",
+        "bytes": 185709,
+        "existingExactReferences": [
+          {
+            "sha256": "a447c13094ea1afe9ba7c1d7b359477ef033e0efba4e5dff02657970786f2212",
+            "bytes": 185709,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "a447c13094ea1afe9ba7c1d7b359477ef033e0efba4e5dff02657970786f2212",
+            "bytes": 185709,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2017-18/J0503091.pdf",
+        "sha256": "47716b5e9be60cf5cb979c2f94da97b473ce2759bc18d8be9fd6c827a29c219b",
+        "bytes": 1968779,
+        "existingExactReferences": [
+          {
+            "sha256": "47716b5e9be60cf5cb979c2f94da97b473ce2759bc18d8be9fd6c827a29c219b",
+            "bytes": 1968779,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:249:HF163:2020-05-17:8776:5",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF0163",
+        "sha256": "08c12d3c895eace6b4765308d05718700fa61472d6d6c15ff85a903341e10be9",
+        "bytes": 122797,
+        "existingExactReferences": [
+          {
+            "sha256": "08c12d3c895eace6b4765308d05718700fa61472d6d6c15ff85a903341e10be9",
+            "bytes": 122797,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "08c12d3c895eace6b4765308d05718700fa61472d6d6c15ff85a903341e10be9",
+            "bytes": 122797,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+        "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+        "bytes": 1518305,
+        "existingExactReferences": [
+          {
+            "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+            "bytes": 1518305,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:249:HF3204:2020-05-17:8780:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "EXPLICIT_BILL_CONTEXT_MISSING",
+        "CONFLICTING_PARSED_BILL"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF3204",
+        "sha256": "e6f2e94a3e8ef0479f6109019b903bfc9c0c9f6454962cca7d773ca797b4baae",
+        "bytes": 87420,
+        "existingExactReferences": [
+          {
+            "sha256": "e6f2e94a3e8ef0479f6109019b903bfc9c0c9f6454962cca7d773ca797b4baae",
+            "bytes": 87420,
+            "origin": "frozen-original-plan:state-original-16",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+        "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+        "bytes": 1518305,
+        "existingExactReferences": [
+          {
+            "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+            "bytes": 1518305,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence.",
+        "Resolve bill identity using authoritative chamber/file identifiers; preserve conflict if unresolved."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:249:HF400:2019-03-18:1384:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF0400",
+        "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+        "bytes": 145605,
+        "existingExactReferences": [
+          {
+            "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+            "bytes": 145605,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+            "bytes": 145605,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0318023.pdf",
+        "sha256": "5a92fc9d37767987f7b3833bd8355fc5aa067445e65142313452f7f2f2aa2d90",
+        "bytes": 1886265,
+        "existingExactReferences": [
+          {
+            "sha256": "5a92fc9d37767987f7b3833bd8355fc5aa067445e65142313452f7f2f2aa2d90",
+            "bytes": 1886265,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:249:HF400:2019-03-18:1385:3",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF0400",
+        "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+        "bytes": 145605,
+        "existingExactReferences": [
+          {
+            "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+            "bytes": 145605,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+            "bytes": 145605,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0318023.pdf",
+        "sha256": "5a92fc9d37767987f7b3833bd8355fc5aa067445e65142313452f7f2f2aa2d90",
+        "bytes": 1886265,
+        "existingExactReferences": [
+          {
+            "sha256": "5a92fc9d37767987f7b3833bd8355fc5aa067445e65142313452f7f2f2aa2d90",
+            "bytes": 1886265,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:249:SF13:2020-05-17:8782:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF0013",
+        "sha256": "8ce92470882eb5f67b0288a12253dd90d18211f61a07030b46db071a9e47d58d",
+        "bytes": 93320,
+        "existingExactReferences": [
+          {
+            "sha256": "8ce92470882eb5f67b0288a12253dd90d18211f61a07030b46db071a9e47d58d",
+            "bytes": 93320,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "8ce92470882eb5f67b0288a12253dd90d18211f61a07030b46db071a9e47d58d",
+            "bytes": 93320,
+            "origin": "frozen-original-plan:state-original-8",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+        "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+        "bytes": 1518305,
+        "existingExactReferences": [
+          {
+            "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+            "bytes": 1518305,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:251:HF13:2019-05-25:87:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "DATE_MISMATCH",
+        "INTERVENING_BILL_OR_QUESTION"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0013",
+        "sha256": "4b0bd003ebfb74196df9c0bc662a57ad13bc50eb239cef1ba0215b1910ea4178",
+        "bytes": 87315,
+        "existingExactReferences": [
+          {
+            "sha256": "4b0bd003ebfb74196df9c0bc662a57ad13bc50eb239cef1ba0215b1910ea4178",
+            "bytes": 87315,
+            "origin": "frozen-original-plan:state-original-18",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key.",
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:251:HF2:2019-05-25:47:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "DATE_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0002",
+        "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+        "bytes": 110357,
+        "existingExactReferences": [
+          {
+            "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+            "bytes": 110357,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+            "bytes": 110357,
+            "origin": "frozen-original-plan:state-original-4",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster.",
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:251:HF2:2019-05-25:48:3",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0002",
+        "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+        "bytes": 110357,
+        "existingExactReferences": [
+          {
+            "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+            "bytes": 110357,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+            "bytes": 110357,
+            "origin": "frozen-original-plan:state-original-4",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key.",
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:251:HF5:2019-05-25:32:8",
+      "baseline": false,
+      "priorTier": "TARGETED_OR_MANUAL",
+      "reasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+        "sha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+        "bytes": 127834,
+        "existingExactReferences": [
+          {
+            "sha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bytes": 127834,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bytes": 127834,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key.",
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:251:SF8:2019-05-25:37:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=SF0008",
+        "sha256": "c3c91580c4bd2a1b19202893e6e550232c872903249d2278d4da5a4c58cb87bd",
+        "bytes": 116354,
+        "existingExactReferences": [
+          {
+            "sha256": "c3c91580c4bd2a1b19202893e6e550232c872903249d2278d4da5a4c58cb87bd",
+            "bytes": 116354,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "c3c91580c4bd2a1b19202893e6e550232c872903249d2278d4da5a4c58cb87bd",
+            "bytes": 116354,
+            "origin": "frozen-original-plan:state-original-3",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key.",
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:299:HF2:2021-06-26:515:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0002",
+        "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+        "bytes": 173635,
+        "existingExactReferences": [
+          {
+            "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+            "bytes": 173635,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+            "bytes": 173635,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.pdf",
+        "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+        "bytes": 495372,
+        "existingExactReferences": [
+          {
+            "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+            "bytes": 495372,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:299:HF2:2021-06-26:541:10",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0002",
+        "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+        "bytes": 173635,
+        "existingExactReferences": [
+          {
+            "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+            "bytes": 173635,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+            "bytes": 173635,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.pdf",
+        "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+        "bytes": 495372,
+        "existingExactReferences": [
+          {
+            "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+            "bytes": 495372,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:299:HF2:2021-06-26:547:15",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0002",
+        "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+        "bytes": 173635,
+        "existingExactReferences": [
+          {
+            "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+            "bytes": 173635,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+            "bytes": 173635,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.pdf",
+        "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+        "bytes": 495372,
+        "existingExactReferences": [
+          {
+            "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+            "bytes": 495372,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:299:HF2:2021-06-26:no-journal:11",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "MISSING_DETAIL_PAGE",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=HF0002",
+        "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+        "bytes": 173635,
+        "existingExactReferences": [
+          {
+            "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+            "bytes": 173635,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "078c49f01691531dd026be10415977265668b7f841e9e60f6a4b330f7f71d6e1",
+            "bytes": 173635,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0626012.pdf",
+        "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+        "bytes": 495372,
+        "existingExactReferences": [
+          {
+            "sha256": "bb7b0c6cca73b45d8ddcecf19385ea335938dc9f1313e3077f842027b4ad1c77",
+            "bytes": 495372,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster.",
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15496:299:SF2:2021-06-29:762:5",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "KNOWN_COMPETING_TUPLE"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=299&BillNumber=SF0002",
+        "sha256": "f6b5a077455dd7db38e3e006ff2744cc366e371394f45d78e4bb16e22ce5d2c0",
+        "bytes": 140723,
+        "existingExactReferences": [
+          {
+            "sha256": "f6b5a077455dd7db38e3e006ff2744cc366e371394f45d78e4bb16e22ce5d2c0",
+            "bytes": 140723,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "f6b5a077455dd7db38e3e006ff2744cc366e371394f45d78e4bb16e22ce5d2c0",
+            "bytes": 140723,
+            "origin": "frozen-original-plan:state-original-3",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0629015.pdf",
+        "sha256": "35931405b526a8ec0007a70c5038c7407d24f3aafda46eb0bf31c97aa77448bc",
+        "bytes": 375077,
+        "existingExactReferences": [
+          {
+            "sha256": "35931405b526a8ec0007a70c5038c7407d24f3aafda46eb0bf31c97aa77448bc",
+            "bytes": 375077,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:249:HF163:2020-05-17:8776:5",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF0163",
+        "sha256": "08c12d3c895eace6b4765308d05718700fa61472d6d6c15ff85a903341e10be9",
+        "bytes": 122797,
+        "existingExactReferences": [
+          {
+            "sha256": "08c12d3c895eace6b4765308d05718700fa61472d6d6c15ff85a903341e10be9",
+            "bytes": 122797,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "08c12d3c895eace6b4765308d05718700fa61472d6d6c15ff85a903341e10be9",
+            "bytes": 122797,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+        "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+        "bytes": 1518305,
+        "existingExactReferences": [
+          {
+            "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+            "bytes": 1518305,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:249:HF3204:2020-05-17:8780:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "EXPLICIT_BILL_CONTEXT_MISSING",
+        "CONFLICTING_PARSED_BILL"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF3204",
+        "sha256": "e6f2e94a3e8ef0479f6109019b903bfc9c0c9f6454962cca7d773ca797b4baae",
+        "bytes": 87420,
+        "existingExactReferences": [
+          {
+            "sha256": "e6f2e94a3e8ef0479f6109019b903bfc9c0c9f6454962cca7d773ca797b4baae",
+            "bytes": 87420,
+            "origin": "frozen-original-plan:state-original-16",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+        "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+        "bytes": 1518305,
+        "existingExactReferences": [
+          {
+            "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+            "bytes": 1518305,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence.",
+        "Resolve bill identity using authoritative chamber/file identifiers; preserve conflict if unresolved."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:249:HF400:2019-03-18:1384:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF0400",
+        "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+        "bytes": 145605,
+        "existingExactReferences": [
+          {
+            "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+            "bytes": 145605,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+            "bytes": 145605,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0318023.pdf",
+        "sha256": "5a92fc9d37767987f7b3833bd8355fc5aa067445e65142313452f7f2f2aa2d90",
+        "bytes": 1886265,
+        "existingExactReferences": [
+          {
+            "sha256": "5a92fc9d37767987f7b3833bd8355fc5aa067445e65142313452f7f2f2aa2d90",
+            "bytes": 1886265,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:249:HF400:2019-03-18:1385:3",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=HF0400",
+        "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+        "bytes": 145605,
+        "existingExactReferences": [
+          {
+            "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+            "bytes": 145605,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "22c11b2ec6ee36603ab9acc9a1c61386bb2f8eb214cdadc72aa9b279f585f32c",
+            "bytes": 145605,
+            "origin": "frozen-original-plan:state-original-1",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0318023.pdf",
+        "sha256": "5a92fc9d37767987f7b3833bd8355fc5aa067445e65142313452f7f2f2aa2d90",
+        "bytes": 1886265,
+        "existingExactReferences": [
+          {
+            "sha256": "5a92fc9d37767987f7b3833bd8355fc5aa067445e65142313452f7f2f2aa2d90",
+            "bytes": 1886265,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:249:SF13:2020-05-17:8782:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "HOLD_NO_FULL_ROSTER"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF0013",
+        "sha256": "8ce92470882eb5f67b0288a12253dd90d18211f61a07030b46db071a9e47d58d",
+        "bytes": 93320,
+        "existingExactReferences": [
+          {
+            "sha256": "8ce92470882eb5f67b0288a12253dd90d18211f61a07030b46db071a9e47d58d",
+            "bytes": 93320,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "8ce92470882eb5f67b0288a12253dd90d18211f61a07030b46db071a9e47d58d",
+            "bytes": 93320,
+            "origin": "frozen-original-plan:state-original-8",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+        "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+        "bytes": 1518305,
+        "existingExactReferences": [
+          {
+            "sha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+            "bytes": 1518305,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_1746_REVIEW_QUEUE",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Compare exact printed roll and named roster against original detail without relaxing actor, motion, tally, or date requirements."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:251:HF13:2019-05-25:87:1",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "DATE_MISMATCH",
+        "INTERVENING_BILL_OR_QUESTION"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0013",
+        "sha256": "4b0bd003ebfb74196df9c0bc662a57ad13bc50eb239cef1ba0215b1910ea4178",
+        "bytes": 87315,
+        "existingExactReferences": [
+          {
+            "sha256": "4b0bd003ebfb74196df9c0bc662a57ad13bc50eb239cef1ba0215b1910ea4178",
+            "bytes": 87315,
+            "origin": "frozen-original-plan:state-original-18",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key.",
+        "Recover explicit bill, actor and parent/nested or recurring question context from the official journal sequence."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:251:HF2:2019-05-25:47:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "DATE_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0002",
+        "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+        "bytes": 110357,
+        "existingExactReferences": [
+          {
+            "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+            "bytes": 110357,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+            "bytes": 110357,
+            "origin": "frozen-original-plan:state-original-4",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Resolve competing tuples by exact amendment identifier, text chain, and one-to-one printed-roll binding; never assign solely from matching roster.",
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:251:HF2:2019-05-25:48:3",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0002",
+        "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+        "bytes": 110357,
+        "existingExactReferences": [
+          {
+            "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+            "bytes": 110357,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+            "bytes": 110357,
+            "origin": "frozen-original-plan:state-original-4",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key.",
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:251:HF5:2019-05-25:32:8",
+      "baseline": false,
+      "priorTier": "TARGETED_OR_MANUAL",
+      "reasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+        "sha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+        "bytes": 127834,
+        "existingExactReferences": [
+          {
+            "sha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bytes": 127834,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bytes": 127834,
+            "origin": "frozen-original-plan:state-original-2",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key.",
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    },
+    {
+      "key": "15524:251:SF8:2019-05-25:37:2",
+      "baseline": false,
+      "priorTier": "HOLD",
+      "reasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=SF0008",
+        "sha256": "c3c91580c4bd2a1b19202893e6e550232c872903249d2278d4da5a4c58cb87bd",
+        "bytes": 116354,
+        "existingExactReferences": [
+          {
+            "sha256": "c3c91580c4bd2a1b19202893e6e550232c872903249d2278d4da5a4c58cb87bd",
+            "bytes": 116354,
+            "origin": "strong-source-handoff",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          },
+          {
+            "sha256": "c3c91580c4bd2a1b19202893e6e550232c872903249d2278d4da5a4c58cb87bd",
+            "bytes": 116354,
+            "origin": "frozen-original-plan:state-original-3",
+            "disposition": "REUSE_FROZEN_BATCH_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+        "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+        "bytes": 804460,
+        "existingExactReferences": [
+          {
+            "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+            "bytes": 804460,
+            "origin": "strong-source-handoff",
+            "disposition": "NEW_OPERATOR_REVIEW_PIN",
+            "receiptSha256": null
+          }
+        ],
+        "conflictingReferences": [],
+        "disposition": "REUSE_EXISTING_PIN_NO_DUPLICATE_ACQUISITION"
+      },
+      "nextActions": [
+        "Verify official legislative sitting date versus civil-day date, including overnight proceedings, without rewriting canonical event key.",
+        "Obtain exact printed-page locator or independently evidenced page correction; preserve original locator."
+      ],
+      "status": "OPEN_RESEARCH_NOT_IRREDUCIBLE",
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false
+    }
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "activationAllowed": false
+}

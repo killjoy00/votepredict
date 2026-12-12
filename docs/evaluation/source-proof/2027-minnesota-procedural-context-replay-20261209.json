@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-09",
+  "sourceHead": "b23dbf87a4d46a98f81bc4191419903179fc71a4",
+  "workflowRunId": "48339432047",
+  "workflowJobId": "148429441490",
+  "scope": "Five event-specific procedural questions with exact frozen original bytes, unique canonical full-roster match, original tuple and explicit named motion context; no general matcher or admission change.",
+  "summary": {
+    "targets": 5,
+    "matched": 5,
+    "held": 0,
+    "sourceBodies": 8,
+    "bytes": 4606405,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+  },
+  "rows": [
+    {
+      "key": "15393:239:SF887:2013-05-01:4173:1",
+      "lrlId": "15393",
+      "eventKey": "239:SF887:2013-05-01:4173:1",
+      "bill": "SF887",
+      "detailDate": "2013-05-01",
+      "detailPage": "4173",
+      "choice": "nay",
+      "yeas": 56,
+      "nays": 71,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF0887",
+      "detailBodySha256": "3eae263990c11e88d88bb8ce7c9825b031bc68cbe8febff047b10ae1776b16a1",
+      "detailBodyBytes": 93259,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0501047.htm",
+      "journalBodySha256": "278840efe5aad261e4744a3b1bfd84f9438e38f7b34ba5ecec5599bacaa7114a",
+      "journalBodyBytes": 780001,
+      "legislativeDate": "2013-05-01",
+      "detailPinRecovered": false,
+      "priorEvidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-01.json",
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 887 CALENDAR FOR THE DAY Dean, M. motion Re-Referral",
+        "amendment": "",
+        "canonicalRosterSha256": "98d20ca24612bdf69e0a89bce8e0c6ac1959874e050a9380d727ff84e3bcf0a1",
+        "namedListSha256": "52e0d7f951ab823b6626abf2fbacd07b690c83820f2fe9170ec1337d752e75c8"
+      },
+      "status": "EXACT_EVENT_SPECIFIC_PROCEDURAL_CONTEXT",
+      "motionKind": "REREFERRAL",
+      "match": {
+        "rollId": "0:1154",
+        "firstPrintedPage": 4173,
+        "lastPrintedPage": 4173,
+        "question": "The question was taken on the Dean, M., motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "yeas": 56,
+        "nays": 71,
+        "choices": {
+          "15393": "nay",
+          "15496": null,
+          "15524": null
+        },
+        "bill": "SF887",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 4172,
+          "text": "Pursuant to rule 3.34, Dean, M., moved that S. F. No. 887, the fifth engrossment, as amended, be re-referred to the Committee on Rules and Legislative Administration.",
+          "textSha256": "22a55f4d2b65f5a3902cdd081d9532baf8c9f8bd3c518ecaae541d4cb4741568"
+        },
+        "contextTail": [
+          {
+            "page": 4172,
+            "text": "S. F. No. 887 was reported to the House."
+          },
+          {
+            "page": 4172,
+            "text": "Laine moved to amend S. F. No. 887, the fifth engrossment, as follows:"
+          },
+          {
+            "page": 4172,
+            "text": "Page 25, delete lines 29 and 30"
+          },
+          {
+            "page": 4172,
+            "text": "Correct the title numbers"
+          },
+          {
+            "page": 4172,
+            "text": "The motion prevailed and the amendment was adopted."
+          },
+          {
+            "page": 4172,
+            "text": "Pursuant to rule 3.34, Dean, M., moved that S. F. No. 887, the fifth engrossment, as amended, be re-referred to the Committee on Rules and Legislative Administration."
+          },
+          {
+            "page": 4172,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "52eb4086005c4a5b8cb8d44bf791de078fea4d207d3eb2e4df7bcf3e53c9fab8",
+        "canonicalRosterSha256": "98d20ca24612bdf69e0a89bce8e0c6ac1959874e050a9380d727ff84e3bcf0a1",
+        "journalContextSha256": "f105087e5d0c8d0768d5bcb3754461a180738f34f2d2bc2d60804ccf61330027"
+      },
+      "competitorKeys": [],
+      "fullRosterAnywhere": 1
+    },
+    {
+      "key": "15496:246:HF4133:2018-05-18:no-journal:3",
+      "lrlId": "15496",
+      "eventKey": "246:HF4133:2018-05-18:no-journal:3",
+      "bill": "HF4133",
+      "detailDate": "2018-05-18",
+      "detailPage": null,
+      "choice": "yea",
+      "yeas": 84,
+      "nays": 38,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4133",
+      "detailBodySha256": "392eee07d4be80e7275d6c5c3fd0ba6c01f0e5d335d796282cefc14cf648d195",
+      "detailBodyBytes": 104481,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0518100.htm",
+      "journalBodySha256": "bf3a16e9a83b32e3669b9f1d424818ad904090d3cfcf23dfc47f4d46f69d20ef",
+      "journalBodyBytes": 811557,
+      "legislativeDate": "2018-05-18",
+      "detailPinRecovered": true,
+      "priorEvidencePath": "docs/evaluation/source-proof/2027-minnesota-broad-replay-results-20261207-part-02.json",
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 3,
+        "description": "H.F. NO. 4133 MESSAGES FROM THE SENATE Motion to Concur",
+        "amendment": "",
+        "canonicalRosterSha256": "5513225bf3ffa130e7d6637e5d05d9671034505bc7e5f8788767a2a239520357",
+        "namedListSha256": "a960caed15a0b8d68005eaa2b48aff0145b1550d87aac74477e042d110d02a1e"
+      },
+      "status": "EXACT_EVENT_SPECIFIC_PROCEDURAL_CONTEXT",
+      "motionKind": "CONCURRENCE_MOTION",
+      "match": {
+        "rollId": "0:528",
+        "firstPrintedPage": 10772,
+        "lastPrintedPage": 10773,
+        "question": "The question was taken on the Anderson, P., motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "yeas": 84,
+        "nays": 38,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "HF4133",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 10772,
+          "text": "Anderson, P., moved that the House concur in the Senate amendments to H. F. No. 4133 and that the bill be repassed as amended by the Senate.",
+          "textSha256": "ac0c7d9ea67848477a2700e2f19d92416742c2b868976e90f97b6b3ffcf8109f"
+        },
+        "contextTail": [
+          {
+            "page": 10771,
+            "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+          },
+          {
+            "page": 10771,
+            "text": "H. F. No. 3422, A bill for an act relating to game and fish; modifying bait and equipment requirements for infested waters; amending Minnesota Statutes 2016, section 97C.345, subdivision 3a; Minnesota Statutes 2017 Supplement, section 84D.03, subdivisions 3, 4."
+          },
+          {
+            "page": 10771,
+            "text": "Cal R. Ludeman, Secretary of the Senate"
+          },
+          {
+            "page": 10771,
+            "text": "Fabian moved that the House refuse to concur in the Senate amendments to H. F. No. 3422, that the Speaker appoint a Conference Committee of 5 members of the House, and that the House requests that a like committee be appointed by the Senate to confer on the disagreeing votes of the two houses. The motion prevailed."
+          },
+          {
+            "page": 10771,
+            "text": "Hortman was excused between the hours of 12:30 p.m. and 5:30 p.m."
+          },
+          {
+            "page": 10772,
+            "text": "Mr. Speaker:"
+          },
+          {
+            "page": 10772,
+            "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+          },
+          {
+            "page": 10772,
+            "text": "H. F. No. 4133, A bill for an act relating to agriculture; making policy and technical changes to various agricultural provisions; modifying various agriculture programs and requirements; modifying the cottage foods exemption; modifying certain rulemaking authority; making changes to certain production incentive programs; amending Minnesota Statutes 2016, sections 17.117, subdivisions 1, 4, 11; 17.494; 17.4982, by adding subdivisions; 18.83, subdivision 7; 18B.34, subdivision 5; 25.33, subdivision 8; 28A.04, subdivision 1; 28A.08, subdivision 3; 28A.152, as amended; 29.26; 34A.11, subdivision 7; 41A.15, subdivision 10, by adding a subdivision; 41A.16, subdivisions 1, 4; 41A.17, subdivisions 1, 2, 3; 41A.18, subdivisions 1, 3; 41B.02, subdivision 10a; 41B.047, subdivisions 1, 3; 41B.049, subdivision 5; 41B.055, subdivision 3; 41B.057, subdivision 3; 103H.275, subdivision 1; Minnesota Statutes 2017 Supplement, sections 28A.05; 32D.13, by adding a subdivision; 32D.20, subdivision 2; 32D.22; proposing coding for new law in Minnesota Statutes, chapter 17; repealing Minnesota Statutes 2016, section 41A.15, subdivisions 2a, 2b."
+          },
+          {
+            "page": 10772,
+            "text": "Cal R. Ludeman, Secretary of the Senate"
+          },
+          {
+            "page": 10772,
+            "text": "CONCURRENCE AND REPASSAGE"
+          },
+          {
+            "page": 10772,
+            "text": "Anderson, P., moved that the House concur in the Senate amendments to H. F. No. 4133 and that the bill be repassed as amended by the Senate."
+          },
+          {
+            "page": 10772,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "162267f81dee2b8e468405ee2c1bb8a21e7fc79033c829dda0422c71dd592ffc",
+        "canonicalRosterSha256": "5513225bf3ffa130e7d6637e5d05d9671034505bc7e5f8788767a2a239520357",
+        "journalContextSha256": "c17f3e1abf524f0653d21a7f03ec55fac3fd84ee3908699a1bcd5e15d1c6083e"
+      },
+      "competitorKeys": [],
+      "fullRosterAnywhere": 1
+    },
+    {
+      "key": "15496:246:SF3133:2018-03-19:7539:1",
+      "lrlId": "15496",
+      "eventKey": "246:SF3133:2018-03-19:7539:1",
+      "bill": "SF3133",
+      "detailDate": "2018-03-19",
+      "detailPage": "7539",
+      "choice": "yea",
+      "yeas": 126,
+      "nays": 0,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=SF3133",
+      "detailBodySha256": "2612a7c5df6adeeab45e030c4ae8f05e03480564ff0a4d9c2530c248c8b8cfc1",
+      "detailBodyBytes": 116589,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0319072.htm",
+      "journalBodySha256": "dc358bab6edc0dcf9e14bd086e3f1a544d7dec9cf7fcf624a2129170bffde0a3",
+      "journalBodyBytes": 1088890,
+      "legislativeDate": "2018-03-19",
+      "detailPinRecovered": false,
+      "priorEvidencePath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-02.json",
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 3133 FIRST READING OF SENATE FILES Torkelson motion - Suspension of Rules",
+        "amendment": "",
+        "canonicalRosterSha256": "44057b1712eb7348e909212bf9920808d5109ded77eaf94f18135802d3f2bddb",
+        "namedListSha256": "c7384ab10ce1a6bd3e0103a4bb63140e265e52ef231433eae335d70f619eb938"
+      },
+      "status": "EXACT_EVENT_SPECIFIC_PROCEDURAL_CONTEXT",
+      "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION",
+      "match": {
+        "rollId": "0:1236",
+        "firstPrintedPage": 7539,
+        "lastPrintedPage": 7540,
+        "question": "The question was taken on the Torkelson motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "yeas": 126,
+        "nays": 0,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": null
+        },
+        "bill": "SF3133",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 7539,
+          "text": "Pursuant to Article IV, Section 19, of the Constitution of the state of Minnesota, Torkelson moved that the rule therein be suspended and an urgency be declared and that the rules of the House be so far suspended so that S. F. No. 3133 be given its second and third readings and be placed upon its final passage.",
+          "textSha256": "deadb8dd9237a8be5296ac647a9d1560fa6b6322f77b6f52ac590e4a83581d44"
+        },
+        "contextTail": [
+          {
+            "page": 7539,
+            "text": "MESSAGES FROM THE SENATE"
+          },
+          {
+            "page": 7539,
+            "text": "The following message was received from the Senate:"
+          },
+          {
+            "page": 7539,
+            "text": "Mr. Speaker:"
+          },
+          {
+            "page": 7539,
+            "text": "I hereby announce the passage by the Senate of the following Senate File, herewith transmitted:"
+          },
+          {
+            "page": 7539,
+            "text": "S. F. No. 3133."
+          },
+          {
+            "page": 7539,
+            "text": "Cal R. Ludeman, Secretary of the Senate"
+          },
+          {
+            "page": 7539,
+            "text": "FIRST READING OF SENATE BILLS"
+          },
+          {
+            "page": 7539,
+            "text": "S. F. No. 3133, A bill for an act relating to public safety; requiring the legislative auditor to appoint an information technology auditor to conduct an assessment of MNLARS; establishing a MNLARS steering committee; appropriating money."
+          },
+          {
+            "page": 7539,
+            "text": "The bill was read for the first time."
+          },
+          {
+            "page": 7539,
+            "text": "DECLARATION OF URGENCY"
+          },
+          {
+            "page": 7539,
+            "text": "Pursuant to Article IV, Section 19, of the Constitution of the state of Minnesota, Torkelson moved that the rule therein be suspended and an urgency be declared and that the rules of the House be so far suspended so that S. F. No. 3133 be given its second and third readings and be placed upon its final passage."
+          },
+          {
+            "page": 7539,
+            "text": "A roll call was requested and properly seconded."
+          }
+        ],
+        "namedListSha256": "7e545290f8ee1909005809565188ea29d47ecf5ea09a0cac36fb70bfe9e8c6d1",
+        "canonicalRosterSha256": "44057b1712eb7348e909212bf9920808d5109ded77eaf94f18135802d3f2bddb",
+        "journalContextSha256": "edeb603f195fde8f60481b4d837a069de5cf361d02712aa08ef73ca119e665fb"
+      },
+      "competitorKeys": [],
+      "fullRosterAnywhere": 1
+    },
+    {
+      "key": "15496:249:SF2898:2020-05-17:8750:1",
+      "lrlId": "15496",
+      "eventKey": "249:SF2898:2020-05-17:8750:1",
+      "bill": "SF2898",
+      "detailDate": "2020-05-17",
+      "detailPage": "8750",
+      "choice": "yea",
+      "yeas": 128,
+      "nays": 3,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF2898",
+      "detailBodySha256": "c899b52e993f2cf12dace7f2603feea7e2d98d3312f0bb0a6fe77a72f80dfe23",
+      "detailBodyBytes": 93323,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+      "journalBodySha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+      "journalBodyBytes": 1518305,
+      "legislativeDate": "2020-05-17",
+      "detailPinRecovered": false,
+      "priorEvidencePath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json",
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS S. F. No. 2898 Winkler motion",
+        "amendment": "",
+        "canonicalRosterSha256": "74065a2a446eed6e4b51a45125b7072d9d713abafbcea6584399ecb25b5dc7ac",
+        "namedListSha256": "252cfa4e282624dc3b880a50988f284a3471e6d37c7f6942b81031f731f8bcd3"
+      },
+      "status": "EXACT_EVENT_SPECIFIC_PROCEDURAL_CONTEXT",
+      "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION",
+      "match": {
+        "rollId": "0:177",
+        "firstPrintedPage": 8750,
+        "lastPrintedPage": 8750,
+        "question": "The question was taken on the Winkler motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "yeas": 128,
+        "nays": 3,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": "yea"
+        },
+        "bill": "SF2898",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 8750,
+          "text": "Pursuant to Article IV, Section 19, of the Constitution of the state of Minnesota, Winkler moved that the rule therein be suspended and an urgency be declared so that S. F. No. 2898 be given its second and third readings and be placed upon its final passage.",
+          "textSha256": "b76e0b39662e4d36854e528c21db2c58c5497ca557b5dc2e18d647cc88e8b741"
+        },
+        "contextTail": [
+          {
+            "page": 8749,
+            "text": "Be It Resolved, by the House of Representatives of the State of Minnesota, that it retains the use of parking lots C, D, N, and the state office building parking ramp for members and employees of the House of Representatives during the time between adjournment in 2020 and the convening of the House of Representatives in 2021. The Sergeant at Arms is directed to manage the use of the lots and ramp while the House of Representatives is adjourned. The Controller of the House may continue to deduct from the check of any legislator or legislative employee a sum adequate to cover the exercise of the parking privilege."
+          },
+          {
+            "page": 8749,
+            "text": "The motion prevailed and the resolution was adopted."
+          },
+          {
+            "page": 8749,
+            "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed."
+          },
+          {
+            "page": 8749,
+            "text": "RECESS"
+          },
+          {
+            "page": 8749,
+            "text": "RECONVENED"
+          },
+          {
+            "page": 8749,
+            "text": "The House reconvened and was called to order by the Speaker."
+          },
+          {
+            "page": 8749,
+            "text": "Lislegard was excused for the remainder of today's session."
+          },
+          {
+            "page": 8749,
+            "text": "MOTIONS AND RESOLUTIONS"
+          },
+          {
+            "page": 8749,
+            "text": "SUSPENSION OF RULES"
+          },
+          {
+            "page": 8749,
+            "text": "Winkler moved that the rules of the House be so far suspended so that S. F. No. 2898 be recalled from the State Government Finance Division, be given its second and third readings and be placed upon its final passage. The motion prevailed."
+          },
+          {
+            "page": 8750,
+            "text": "DECLARATION OF URGENCY"
+          },
+          {
+            "page": 8750,
+            "text": "Pursuant to Article IV, Section 19, of the Constitution of the state of Minnesota, Winkler moved that the rule therein be suspended and an urgency be declared so that S. F. No. 2898 be given its second and third readings and be placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "3cca67deb1e22178532ec92760df048214d2fdf2ae6bf3eb2737577585992695",
+        "canonicalRosterSha256": "74065a2a446eed6e4b51a45125b7072d9d713abafbcea6584399ecb25b5dc7ac",
+        "journalContextSha256": "e1415d00ae3ce9f41628a940729f37f6e1831c971c8011bc9c6ca1bddeb196e1"
+      },
+      "competitorKeys": [],
+      "fullRosterAnywhere": 1
+    },
+    {
+      "key": "15524:249:SF2898:2020-05-17:8750:1",
+      "lrlId": "15524",
+      "eventKey": "249:SF2898:2020-05-17:8750:1",
+      "bill": "SF2898",
+      "detailDate": "2020-05-17",
+      "detailPage": "8750",
+      "choice": "yea",
+      "yeas": 128,
+      "nays": 3,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=249&BillNumber=SF2898",
+      "detailBodySha256": "c899b52e993f2cf12dace7f2603feea7e2d98d3312f0bb0a6fe77a72f80dfe23",
+      "detailBodyBytes": 93323,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0517097.pdf",
+      "journalBodySha256": "2683b331055013d7765260bd9b51890c97da439e3d54b47dc11be1ffa0f07e8a",
+      "journalBodyBytes": 1518305,
+      "legislativeDate": "2020-05-17",
+      "detailPinRecovered": false,
+      "priorEvidencePath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-replay-results-20261207-part-03.json",
+      "originalRetained": false,
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "panel": {
+        "ordinal": 1,
+        "description": "MOTIONS AND RESOLUTIONS S. F. No. 2898 Winkler motion",
+        "amendment": "",
+        "canonicalRosterSha256": "74065a2a446eed6e4b51a45125b7072d9d713abafbcea6584399ecb25b5dc7ac",
+        "namedListSha256": "252cfa4e282624dc3b880a50988f284a3471e6d37c7f6942b81031f731f8bcd3"
+      },
+      "status": "EXACT_EVENT_SPECIFIC_PROCEDURAL_CONTEXT",
+      "motionKind": "CONSTITUTIONAL_URGENCY_AND_SUSPENSION",
+      "match": {
+        "rollId": "0:177",
+        "firstPrintedPage": 8750,
+        "lastPrintedPage": 8750,
+        "question": "The question was taken on the Winkler motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "yeas": 128,
+        "nays": 3,
+        "choices": {
+          "15393": null,
+          "15496": "yea",
+          "15524": "yea"
+        },
+        "bill": "SF2898",
+        "contextMethod": "explicit_local_reference_and_question_context",
+        "billAnchor": {
+          "page": 8750,
+          "text": "Pursuant to Article IV, Section 19, of the Constitution of the state of Minnesota, Winkler moved that the rule therein be suspended and an urgency be declared so that S. F. No. 2898 be given its second and third readings and be placed upon its final passage.",
+          "textSha256": "b76e0b39662e4d36854e528c21db2c58c5497ca557b5dc2e18d647cc88e8b741"
+        },
+        "contextTail": [
+          {
+            "page": 8749,
+            "text": "Be It Resolved, by the House of Representatives of the State of Minnesota, that it retains the use of parking lots C, D, N, and the state office building parking ramp for members and employees of the House of Representatives during the time between adjournment in 2020 and the convening of the House of Representatives in 2021. The Sergeant at Arms is directed to manage the use of the lots and ramp while the House of Representatives is adjourned. The Controller of the House may continue to deduct from the check of any legislator or legislative employee a sum adequate to cover the exercise of the parking privilege."
+          },
+          {
+            "page": 8749,
+            "text": "The motion prevailed and the resolution was adopted."
+          },
+          {
+            "page": 8749,
+            "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed."
+          },
+          {
+            "page": 8749,
+            "text": "RECESS"
+          },
+          {
+            "page": 8749,
+            "text": "RECONVENED"
+          },
+          {
+            "page": 8749,
+            "text": "The House reconvened and was called to order by the Speaker."
+          },
+          {
+            "page": 8749,
+            "text": "Lislegard was excused for the remainder of today's session."
+          },
+          {
+            "page": 8749,
+            "text": "MOTIONS AND RESOLUTIONS"
+          },
+          {
+            "page": 8749,
+            "text": "SUSPENSION OF RULES"
+          },
+          {
+            "page": 8749,
+            "text": "Winkler moved that the rules of the House be so far suspended so that S. F. No. 2898 be recalled from the State Government Finance Division, be given its second and third readings and be placed upon its final passage. The motion prevailed."
+          },
+          {
+            "page": 8750,
+            "text": "DECLARATION OF URGENCY"
+          },
+          {
+            "page": 8750,
+            "text": "Pursuant to Article IV, Section 19, of the Constitution of the state of Minnesota, Winkler moved that the rule therein be suspended and an urgency be declared so that S. F. No. 2898 be given its second and third readings and be placed upon its final passage."
+          }
+        ],
+        "namedListSha256": "3cca67deb1e22178532ec92760df048214d2fdf2ae6bf3eb2737577585992695",
+        "canonicalRosterSha256": "74065a2a446eed6e4b51a45125b7072d9d713abafbcea6584399ecb25b5dc7ac",
+        "journalContextSha256": "e1415d00ae3ce9f41628a940729f37f6e1831c971c8011bc9c6ca1bddeb196e1"
+      },
+      "competitorKeys": [],
+      "fullRosterAnywhere": 1
+    }
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

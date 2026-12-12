@@ -1,0 +1,1762 @@
+{
+  "schemaVersion": "2027-mn-recurrence-context-review-v1",
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-07",
+  "sourceCommit": "a21dfd30ed5ce1b02a83e7eec2769d615406857d",
+  "runId": 47878509839,
+  "jobId": 146836571765,
+  "summary": {
+    "rows": 6,
+    "journals": 4,
+    "requests": 8,
+    "bytes": 6212382,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0,
+    "exactReviewed": 4,
+    "held": 2,
+    "testsPassed": 14
+  },
+  "rows": [
+    {
+      "eventKey": "239:HF5:2013-03-14:1056:26",
+      "lrlId": "15393",
+      "bill": "HF5",
+      "choice": "nay",
+      "yeas": 65,
+      "nays": 68,
+      "detailDate": "2013-03-14",
+      "detailPage": "1056",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=HF0005",
+      "detailBodySha256": "0ba3a7d542264dfaac94aaef68f374b2ac2f74bc5539820550a1bb116be04a1d",
+      "detailBodyBytes": 245400,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2013-14/J0314026.htm",
+      "journalBodySha256": "c2879aa915047f37061f3ab4d0529667d38a45deb5e186f149055b1192d2fdd0",
+      "journalBodyBytes": 936353,
+      "legislativeDate": "2013-03-14",
+      "priorStatus": "PRIOR_MATCH_NOT_CORROBORATED",
+      "pinProvenance": null,
+      "panel": {
+        "ordinal": 26,
+        "description": "H.F. NO. 5 CONFERENCE COMMITTEE REPORT Motion to Reconsider",
+        "amendment": "",
+        "canonicalRosterSha256": "06a39f616f360a9dfaf05f1b5d3881b6da3fe6f822cf1ef25ea2818eba50864e",
+        "namedListSha256": "5324e9721eb63c7965bdeda4dbff6c9ca26c82b4c67fd19751e4c0f37d18bbbf"
+      },
+      "parity": {
+        "tupleCount": 1,
+        "rosterMatchCount": 1,
+        "semanticMatchCount": 1,
+        "match": {
+          "rollId": "0:1557",
+          "firstPrintedPage": 1056,
+          "lastPrintedPage": 1057,
+          "question": "The question recurred on the Garofalo motion to reconsider and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 65,
+          "nays": 68,
+          "choices": {
+            "15393": "nay",
+            "15496": null,
+            "15524": null
+          },
+          "bill": "HF5",
+          "contextMethod": "explicit_recurrence_bridge_review",
+          "billAnchor": {
+            "page": 1055,
+            "text": "Garofalo moved that the vote whereby the Abeler motion to refuse to adopt the report of the Conference Committee on H. F. No. 5 and that the bill be returned to the Conference Committee did not prevail be now reconsidered.",
+            "textSha256": "dcd68d0537064eaa3946d7cc8f0885d8bd31ed516654240bb003bd11f3b21695"
+          },
+          "contextTail": [
+            {
+              "page": 1056,
+              "text": "Wagenius"
+            },
+            {
+              "page": 1056,
+              "text": "Ward, J.A."
+            },
+            {
+              "page": 1056,
+              "text": "Ward, J.E."
+            },
+            {
+              "page": 1056,
+              "text": "Wills"
+            },
+            {
+              "page": 1056,
+              "text": "Winkler"
+            },
+            {
+              "page": 1056,
+              "text": "Woodard"
+            },
+            {
+              "page": 1056,
+              "text": "Yarusso"
+            },
+            {
+              "page": 1056,
+              "text": "Zellers"
+            },
+            {
+              "page": 1056,
+              "text": "Zerwas"
+            },
+            {
+              "page": 1056,
+              "text": "Spk. Thissen"
+            },
+            {
+              "page": 1056,
+              "text": "All members answered to the call and it was so ordered."
+            },
+            {
+              "page": 1056,
+              "text": "The Speaker resumed the Chair."
+            }
+          ],
+          "namedListSha256": "b684a36d8fe494ab9b9e2ec0972ab42bbb9ba2922e87d8d693f583072e3227bf",
+          "canonicalRosterSha256": "06a39f616f360a9dfaf05f1b5d3881b6da3fe6f822cf1ef25ea2818eba50864e",
+          "journalContextSha256": "f697ad99f219aa6a616964415f113de063e2d35725ebfcce6c00d235ad8585ea",
+          "semantic": {
+            "expected": "reconsider",
+            "actual": "reconsider",
+            "mover": null,
+            "actor": "garofalo",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        },
+        "alternatives": []
+      },
+      "alternateRosterCandidates": null,
+      "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "jobId": 146836571765,
+      "recurrenceReview": {
+        "reason": "Explicit Garofalo motion to reconsider the Abeler motion on the HF5 conference report, roll request, call of the House, resumption and failed named motion. No intervening bill or substantive decision.",
+        "scope": "manual source-context review; not automatic carry-forward",
+        "rangeSha256": "967eaad50ce8017a02324120ca154cc5c3fe4926d26d99542bae07d2b5b03e6f",
+        "anchorIndex": 1418,
+        "rollIndex": 1557,
+        "bridge": [
+          {
+            "index": 1418,
+            "page": 1055,
+            "text": "Garofalo moved that the vote whereby the Abeler motion to refuse to adopt the report of the Conference Committee on H. F. No. 5 and that the bill be returned to the Conference Committee did not prevail be now reconsidered.",
+            "textSha256": "dcd68d0537064eaa3946d7cc8f0885d8bd31ed516654240bb003bd11f3b21695",
+            "truncated": false,
+            "bills": [
+              "HF5"
+            ]
+          },
+          {
+            "index": 1419,
+            "page": 1055,
+            "text": "A roll call was requested and properly seconded.",
+            "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1420,
+            "page": 1056,
+            "text": "Call of the house",
+            "textSha256": "f362a921dd8b0ebf3b0eae7998b36118eb103c1c13efd4303a4d1a6df9234526",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1421,
+            "page": 1056,
+            "text": "On the motion of Murphy, E., and on the demand of 10 members, a call of the House was ordered. The following members answered to their names:",
+            "textSha256": "f50badb7f081e87e32082bcb79cafea2ad61524b3d3866d74e3b61d169f822f2",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1555,
+            "page": 1056,
+            "text": "All members answered to the call and it was so ordered.",
+            "textSha256": "fbd0569bcb9503b1b1fd91795758f2a982a465b6148015a916de183afb68d2d0",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1556,
+            "page": 1056,
+            "text": "The Speaker resumed the Chair.",
+            "textSha256": "1d2a3d721ca7821024de989d46189969e6f38e968f90eef2763e2b0ab9c4cee8",
+            "truncated": false,
+            "bills": []
+          }
+        ],
+        "siblings": [
+          {
+            "key": "15393:239:HF5:2013-03-14:1058:27",
+            "choice": "yea",
+            "yeas": 70,
+            "nays": 63,
+            "status": "TWO_PARSER_EXACT_AGREEMENT"
+          },
+          {
+            "key": "15393:239:HF5:2013-03-14:1059:28",
+            "choice": "yea",
+            "yeas": 72,
+            "nays": 61,
+            "status": "TWO_PARSER_EXACT_AGREEMENT"
+          }
+        ],
+        "priorCandidates": [
+          {
+            "rollId": "0:1557",
+            "question": "The question recurred on the Garofalo motion to reconsider and the roll was called.",
+            "canonicalRosterSha256": "06a39f616f360a9dfaf05f1b5d3881b6da3fe6f822cf1ef25ea2818eba50864e"
+          }
+        ]
+      }
+    },
+    {
+      "key": "15393:239:HF2402:2014-05-05:10142:5",
+      "status": "AMBIGUITY_REMAINS",
+      "reason": "Two publisher panels for three journal appeals with identical full rosters and overlapping printed pages. Publisher page cells use # links only; no unique question-level locator proven. Do not choose by proximity or chronology.",
+      "detailLocators": [
+        {
+          "ordinal": 1,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "H2402A47 Gruenhagen",
+            "62",
+            "68",
+            "10134",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 2,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "H2402A82 Anzelc",
+            "125",
+            "7",
+            "10134",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 3,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "A14-1164 Metsa",
+            "50",
+            "80",
+            "10139",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 4,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "H2402A69 Abeler",
+            "62",
+            "69",
+            "10141",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 5,
+          "summary": [
+            "HF2402",
+            "Appeal Ruling of the Speaker",
+            "",
+            "71",
+            "61",
+            "10142",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 6,
+          "summary": [
+            "HF2402",
+            "Appeal Ruling of the Speaker",
+            "",
+            "71",
+            "61",
+            "10143",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 7,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "Abeler",
+            "61",
+            "70",
+            "10144",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 8,
+          "summary": [
+            "HF2402",
+            "Appeal Ruling of the Speaker",
+            "",
+            "71",
+            "61",
+            "10145",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 9,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Passage, as amended",
+            "",
+            "86",
+            "46",
+            "10148",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 10,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CONFERENCE COMMITTEE REPORT Repassage, as amended by Conference",
+            "",
+            "93",
+            "35",
+            "11057",
+            "05/15/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "roll": {
+            "rollId": "0:4372",
+            "firstPrintedPage": 10142,
+            "lastPrintedPage": 10142,
+            "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+            "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+            "yeas": 71,
+            "nays": 61,
+            "choices": {
+              "15393": "yea",
+              "15496": null,
+              "15524": null
+            },
+            "bill": "HF2402",
+            "contextMethod": "explicit_local_reference_and_question_context",
+            "billAnchor": {
+              "page": 10141,
+              "text": "Mack offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "c4b69ac9bbd54c8578b1bf959acb0afc05b447e8085822417318f2e1d54f656c"
+            },
+            "contextTail": [
+              {
+                "page": 10141,
+                "text": "Mack offered an amendment to H. F. No. 2402, the first engrossment, as amended."
+              },
+              {
+                "page": 10141,
+                "text": "POINT OF ORDER"
+              },
+              {
+                "page": 10141,
+                "text": "Atkins raised a point of order pursuant to rule 4.03, relating to Ways and Means Committee; Budget Resolution; Effect on Expenditure and Revenue Bills, that the Mack amendment was not in order. The Speaker ruled the point of order well taken and the Mack amendment out of order."
+              },
+              {
+                "page": 10141,
+                "text": "Sanders appealed the decision of the Speaker."
+              },
+              {
+                "page": 10141,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ],
+            "namedListSha256": "07a1b12df200c3fb65113b5a4d9c7b1a8c3860e193df4a359369f6455839087e",
+            "canonicalRosterSha256": "30fc223052f72b0db1066da2a42b65118c30bceab0401867c52be67f2b5847b1",
+            "journalContextSha256": "24792fad64c7d2e533fc97dbf1d4eda8b8b3bd9ee89af4d0cc18f1dcac7fe1a9",
+            "semantic": {
+              "expected": "appeal",
+              "actual": "appeal",
+              "mover": null,
+              "actor": null,
+              "expectedNested": false,
+              "actualNested": false,
+              "match": true
+            }
+          },
+          "appealContext": [
+            {
+              "index": 4367,
+              "page": 10141,
+              "text": "Mack offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "c4b69ac9bbd54c8578b1bf959acb0afc05b447e8085822417318f2e1d54f656c",
+              "truncated": false,
+              "bills": [
+                "HF2402"
+              ]
+            },
+            {
+              "index": 4368,
+              "page": 10141,
+              "text": "POINT OF ORDER",
+              "textSha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4369,
+              "page": 10141,
+              "text": "Atkins raised a point of order pursuant to rule 4.03, relating to Ways and Means Committee; Budget Resolution; Effect on Expenditure and Revenue Bills, that the Mack amendment was not in order. The Speaker ruled the point of order well taken and the Mack amendment out of order.",
+              "textSha256": "c2a85cfbe914c7eeb722978a2f9bec66b7abcf953e7a439adb7f37783f1b241f",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4370,
+              "page": 10141,
+              "text": "Sanders appealed the decision of the Speaker.",
+              "textSha256": "b069364a63fa1026a3e1de18ff455e72295e63955264754062e68ad42d22e02a",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4371,
+              "page": 10141,
+              "text": "A roll call was requested and properly seconded.",
+              "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+              "truncated": false,
+              "bills": []
+            }
+          ]
+        },
+        {
+          "roll": {
+            "rollId": "0:4513",
+            "firstPrintedPage": 10142,
+            "lastPrintedPage": 10143,
+            "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+            "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+            "yeas": 71,
+            "nays": 61,
+            "choices": {
+              "15393": "yea",
+              "15496": null,
+              "15524": null
+            },
+            "bill": "HF2402",
+            "contextMethod": "explicit_local_reference_and_question_context",
+            "billAnchor": {
+              "page": 10142,
+              "text": "Dean, M., offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "439ec16fd41b7225884f57fdd9e6d6397da7e00930af4a27f77cddc75665dff7"
+            },
+            "contextTail": [
+              {
+                "page": 10142,
+                "text": "Dean, M., offered an amendment to H. F. No. 2402, the first engrossment, as amended."
+              },
+              {
+                "page": 10142,
+                "text": "POINT OF ORDER"
+              },
+              {
+                "page": 10142,
+                "text": "Atkins raised a point of order pursuant to rule 3.21 that the Dean, M., amendment was not in order. The Speaker ruled the point of order well taken and the Dean, M., amendment out of order."
+              },
+              {
+                "page": 10142,
+                "text": "Dean, M., appealed the decision of the Speaker."
+              },
+              {
+                "page": 10142,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ],
+            "namedListSha256": "07a1b12df200c3fb65113b5a4d9c7b1a8c3860e193df4a359369f6455839087e",
+            "canonicalRosterSha256": "30fc223052f72b0db1066da2a42b65118c30bceab0401867c52be67f2b5847b1",
+            "journalContextSha256": "069aea39e5c32969c3280e0b9b99ba2ec55b8a8220563c9949949d0f65898ad4",
+            "semantic": {
+              "expected": "appeal",
+              "actual": "appeal",
+              "mover": null,
+              "actor": null,
+              "expectedNested": false,
+              "actualNested": false,
+              "match": true
+            }
+          },
+          "appealContext": [
+            {
+              "index": 4508,
+              "page": 10142,
+              "text": "Dean, M., offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "439ec16fd41b7225884f57fdd9e6d6397da7e00930af4a27f77cddc75665dff7",
+              "truncated": false,
+              "bills": [
+                "HF2402"
+              ]
+            },
+            {
+              "index": 4509,
+              "page": 10142,
+              "text": "POINT OF ORDER",
+              "textSha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4510,
+              "page": 10142,
+              "text": "Atkins raised a point of order pursuant to rule 3.21 that the Dean, M., amendment was not in order. The Speaker ruled the point of order well taken and the Dean, M., amendment out of order.",
+              "textSha256": "6a17483bbc28eb2f332d1c955f635deb629d7d74544c097ee74483a3044f76d5",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4511,
+              "page": 10142,
+              "text": "Dean, M., appealed the decision of the Speaker.",
+              "textSha256": "16d69f095ed578d4b7ae8641ee0da688127a09272fa27260a28724d2885de64c",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4512,
+              "page": 10142,
+              "text": "A roll call was requested and properly seconded.",
+              "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+              "truncated": false,
+              "bills": []
+            }
+          ]
+        },
+        {
+          "roll": {
+            "rollId": "0:4654",
+            "firstPrintedPage": 10143,
+            "lastPrintedPage": 10144,
+            "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+            "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+            "yeas": 71,
+            "nays": 61,
+            "choices": {
+              "15393": "yea",
+              "15496": null,
+              "15524": null
+            },
+            "bill": "HF2402",
+            "contextMethod": "explicit_local_reference_and_question_context",
+            "billAnchor": {
+              "page": 10143,
+              "text": "Abeler offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "7ceb3d0f1f92bdfcaaf3b1b9203e5122a66344ec981d86deabf91a054f6aa6d8"
+            },
+            "contextTail": [
+              {
+                "page": 10143,
+                "text": "Abeler offered an amendment to H. F. No. 2402, the first engrossment, as amended."
+              },
+              {
+                "page": 10143,
+                "text": "POINT OF ORDER"
+              },
+              {
+                "page": 10143,
+                "text": "Atkins raised a point of order pursuant to rule 3.21 that the Abeler amendment was not in order. The Speaker ruled the point of order well taken and the Abeler amendment out of order."
+              },
+              {
+                "page": 10143,
+                "text": "Abeler appealed the decision of the Speaker."
+              },
+              {
+                "page": 10143,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ],
+            "namedListSha256": "07a1b12df200c3fb65113b5a4d9c7b1a8c3860e193df4a359369f6455839087e",
+            "canonicalRosterSha256": "30fc223052f72b0db1066da2a42b65118c30bceab0401867c52be67f2b5847b1",
+            "journalContextSha256": "eea525bf1eceb219e1930572ee8aedd21ac0c27264462e2d3f688aff33c65ccf",
+            "semantic": {
+              "expected": "appeal",
+              "actual": "appeal",
+              "mover": null,
+              "actor": null,
+              "expectedNested": false,
+              "actualNested": false,
+              "match": true
+            }
+          },
+          "appealContext": [
+            {
+              "index": 4649,
+              "page": 10143,
+              "text": "Abeler offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "7ceb3d0f1f92bdfcaaf3b1b9203e5122a66344ec981d86deabf91a054f6aa6d8",
+              "truncated": false,
+              "bills": [
+                "HF2402"
+              ]
+            },
+            {
+              "index": 4650,
+              "page": 10143,
+              "text": "POINT OF ORDER",
+              "textSha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4651,
+              "page": 10143,
+              "text": "Atkins raised a point of order pursuant to rule 3.21 that the Abeler amendment was not in order. The Speaker ruled the point of order well taken and the Abeler amendment out of order.",
+              "textSha256": "a94b7f1304b5be836cf1582540d303a17f90729032efa9c85942e5267ce30c8b",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4652,
+              "page": 10143,
+              "text": "Abeler appealed the decision of the Speaker.",
+              "textSha256": "d2c98794b3f1a08e539e25a4508a1c6287e66cf4047115a4919f376fc23cb6e8",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4653,
+              "page": 10143,
+              "text": "A roll call was requested and properly seconded.",
+              "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+              "truncated": false,
+              "bills": []
+            }
+          ]
+        }
+      ],
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15393:239:HF2402:2014-05-05:10143:6",
+      "status": "AMBIGUITY_REMAINS",
+      "reason": "Two publisher panels for three journal appeals with identical full rosters and overlapping printed pages. Publisher page cells use # links only; no unique question-level locator proven. Do not choose by proximity or chronology.",
+      "detailLocators": [
+        {
+          "ordinal": 1,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "H2402A47 Gruenhagen",
+            "62",
+            "68",
+            "10134",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 2,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "H2402A82 Anzelc",
+            "125",
+            "7",
+            "10134",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 3,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "A14-1164 Metsa",
+            "50",
+            "80",
+            "10139",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 4,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "H2402A69 Abeler",
+            "62",
+            "69",
+            "10141",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 5,
+          "summary": [
+            "HF2402",
+            "Appeal Ruling of the Speaker",
+            "",
+            "71",
+            "61",
+            "10142",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 6,
+          "summary": [
+            "HF2402",
+            "Appeal Ruling of the Speaker",
+            "",
+            "71",
+            "61",
+            "10143",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 7,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Amendment",
+            "Abeler",
+            "61",
+            "70",
+            "10144",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 8,
+          "summary": [
+            "HF2402",
+            "Appeal Ruling of the Speaker",
+            "",
+            "71",
+            "61",
+            "10145",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 9,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CALENDAR FOR THE DAY Passage, as amended",
+            "",
+            "86",
+            "46",
+            "10148",
+            "05/05/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        },
+        {
+          "ordinal": 10,
+          "summary": [
+            "HF2402",
+            "H.F. NO. 2402 CONFERENCE COMMITTEE REPORT Repassage, as amended by Conference",
+            "",
+            "93",
+            "35",
+            "11057",
+            "05/15/2014"
+          ],
+          "journalCellLinks": [
+            "#"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "roll": {
+            "rollId": "0:4372",
+            "firstPrintedPage": 10142,
+            "lastPrintedPage": 10142,
+            "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+            "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+            "yeas": 71,
+            "nays": 61,
+            "choices": {
+              "15393": "yea",
+              "15496": null,
+              "15524": null
+            },
+            "bill": "HF2402",
+            "contextMethod": "explicit_local_reference_and_question_context",
+            "billAnchor": {
+              "page": 10141,
+              "text": "Mack offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "c4b69ac9bbd54c8578b1bf959acb0afc05b447e8085822417318f2e1d54f656c"
+            },
+            "contextTail": [
+              {
+                "page": 10141,
+                "text": "Mack offered an amendment to H. F. No. 2402, the first engrossment, as amended."
+              },
+              {
+                "page": 10141,
+                "text": "POINT OF ORDER"
+              },
+              {
+                "page": 10141,
+                "text": "Atkins raised a point of order pursuant to rule 4.03, relating to Ways and Means Committee; Budget Resolution; Effect on Expenditure and Revenue Bills, that the Mack amendment was not in order. The Speaker ruled the point of order well taken and the Mack amendment out of order."
+              },
+              {
+                "page": 10141,
+                "text": "Sanders appealed the decision of the Speaker."
+              },
+              {
+                "page": 10141,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ],
+            "namedListSha256": "07a1b12df200c3fb65113b5a4d9c7b1a8c3860e193df4a359369f6455839087e",
+            "canonicalRosterSha256": "30fc223052f72b0db1066da2a42b65118c30bceab0401867c52be67f2b5847b1",
+            "journalContextSha256": "24792fad64c7d2e533fc97dbf1d4eda8b8b3bd9ee89af4d0cc18f1dcac7fe1a9",
+            "semantic": {
+              "expected": "appeal",
+              "actual": "appeal",
+              "mover": null,
+              "actor": null,
+              "expectedNested": false,
+              "actualNested": false,
+              "match": true
+            }
+          },
+          "appealContext": [
+            {
+              "index": 4367,
+              "page": 10141,
+              "text": "Mack offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "c4b69ac9bbd54c8578b1bf959acb0afc05b447e8085822417318f2e1d54f656c",
+              "truncated": false,
+              "bills": [
+                "HF2402"
+              ]
+            },
+            {
+              "index": 4368,
+              "page": 10141,
+              "text": "POINT OF ORDER",
+              "textSha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4369,
+              "page": 10141,
+              "text": "Atkins raised a point of order pursuant to rule 4.03, relating to Ways and Means Committee; Budget Resolution; Effect on Expenditure and Revenue Bills, that the Mack amendment was not in order. The Speaker ruled the point of order well taken and the Mack amendment out of order.",
+              "textSha256": "c2a85cfbe914c7eeb722978a2f9bec66b7abcf953e7a439adb7f37783f1b241f",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4370,
+              "page": 10141,
+              "text": "Sanders appealed the decision of the Speaker.",
+              "textSha256": "b069364a63fa1026a3e1de18ff455e72295e63955264754062e68ad42d22e02a",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4371,
+              "page": 10141,
+              "text": "A roll call was requested and properly seconded.",
+              "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+              "truncated": false,
+              "bills": []
+            }
+          ]
+        },
+        {
+          "roll": {
+            "rollId": "0:4513",
+            "firstPrintedPage": 10142,
+            "lastPrintedPage": 10143,
+            "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+            "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+            "yeas": 71,
+            "nays": 61,
+            "choices": {
+              "15393": "yea",
+              "15496": null,
+              "15524": null
+            },
+            "bill": "HF2402",
+            "contextMethod": "explicit_local_reference_and_question_context",
+            "billAnchor": {
+              "page": 10142,
+              "text": "Dean, M., offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "439ec16fd41b7225884f57fdd9e6d6397da7e00930af4a27f77cddc75665dff7"
+            },
+            "contextTail": [
+              {
+                "page": 10142,
+                "text": "Dean, M., offered an amendment to H. F. No. 2402, the first engrossment, as amended."
+              },
+              {
+                "page": 10142,
+                "text": "POINT OF ORDER"
+              },
+              {
+                "page": 10142,
+                "text": "Atkins raised a point of order pursuant to rule 3.21 that the Dean, M., amendment was not in order. The Speaker ruled the point of order well taken and the Dean, M., amendment out of order."
+              },
+              {
+                "page": 10142,
+                "text": "Dean, M., appealed the decision of the Speaker."
+              },
+              {
+                "page": 10142,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ],
+            "namedListSha256": "07a1b12df200c3fb65113b5a4d9c7b1a8c3860e193df4a359369f6455839087e",
+            "canonicalRosterSha256": "30fc223052f72b0db1066da2a42b65118c30bceab0401867c52be67f2b5847b1",
+            "journalContextSha256": "069aea39e5c32969c3280e0b9b99ba2ec55b8a8220563c9949949d0f65898ad4",
+            "semantic": {
+              "expected": "appeal",
+              "actual": "appeal",
+              "mover": null,
+              "actor": null,
+              "expectedNested": false,
+              "actualNested": false,
+              "match": true
+            }
+          },
+          "appealContext": [
+            {
+              "index": 4508,
+              "page": 10142,
+              "text": "Dean, M., offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "439ec16fd41b7225884f57fdd9e6d6397da7e00930af4a27f77cddc75665dff7",
+              "truncated": false,
+              "bills": [
+                "HF2402"
+              ]
+            },
+            {
+              "index": 4509,
+              "page": 10142,
+              "text": "POINT OF ORDER",
+              "textSha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4510,
+              "page": 10142,
+              "text": "Atkins raised a point of order pursuant to rule 3.21 that the Dean, M., amendment was not in order. The Speaker ruled the point of order well taken and the Dean, M., amendment out of order.",
+              "textSha256": "6a17483bbc28eb2f332d1c955f635deb629d7d74544c097ee74483a3044f76d5",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4511,
+              "page": 10142,
+              "text": "Dean, M., appealed the decision of the Speaker.",
+              "textSha256": "16d69f095ed578d4b7ae8641ee0da688127a09272fa27260a28724d2885de64c",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4512,
+              "page": 10142,
+              "text": "A roll call was requested and properly seconded.",
+              "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+              "truncated": false,
+              "bills": []
+            }
+          ]
+        },
+        {
+          "roll": {
+            "rollId": "0:4654",
+            "firstPrintedPage": 10143,
+            "lastPrintedPage": 10144,
+            "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+            "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+            "yeas": 71,
+            "nays": 61,
+            "choices": {
+              "15393": "yea",
+              "15496": null,
+              "15524": null
+            },
+            "bill": "HF2402",
+            "contextMethod": "explicit_local_reference_and_question_context",
+            "billAnchor": {
+              "page": 10143,
+              "text": "Abeler offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "7ceb3d0f1f92bdfcaaf3b1b9203e5122a66344ec981d86deabf91a054f6aa6d8"
+            },
+            "contextTail": [
+              {
+                "page": 10143,
+                "text": "Abeler offered an amendment to H. F. No. 2402, the first engrossment, as amended."
+              },
+              {
+                "page": 10143,
+                "text": "POINT OF ORDER"
+              },
+              {
+                "page": 10143,
+                "text": "Atkins raised a point of order pursuant to rule 3.21 that the Abeler amendment was not in order. The Speaker ruled the point of order well taken and the Abeler amendment out of order."
+              },
+              {
+                "page": 10143,
+                "text": "Abeler appealed the decision of the Speaker."
+              },
+              {
+                "page": 10143,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ],
+            "namedListSha256": "07a1b12df200c3fb65113b5a4d9c7b1a8c3860e193df4a359369f6455839087e",
+            "canonicalRosterSha256": "30fc223052f72b0db1066da2a42b65118c30bceab0401867c52be67f2b5847b1",
+            "journalContextSha256": "eea525bf1eceb219e1930572ee8aedd21ac0c27264462e2d3f688aff33c65ccf",
+            "semantic": {
+              "expected": "appeal",
+              "actual": "appeal",
+              "mover": null,
+              "actor": null,
+              "expectedNested": false,
+              "actualNested": false,
+              "match": true
+            }
+          },
+          "appealContext": [
+            {
+              "index": 4649,
+              "page": 10143,
+              "text": "Abeler offered an amendment to H. F. No. 2402, the first engrossment, as amended.",
+              "textSha256": "7ceb3d0f1f92bdfcaaf3b1b9203e5122a66344ec981d86deabf91a054f6aa6d8",
+              "truncated": false,
+              "bills": [
+                "HF2402"
+              ]
+            },
+            {
+              "index": 4650,
+              "page": 10143,
+              "text": "POINT OF ORDER",
+              "textSha256": "a4642a29de5492c8382e3721b474dc94db6f90ce2b4c59b1a82153643bea1f9a",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4651,
+              "page": 10143,
+              "text": "Atkins raised a point of order pursuant to rule 3.21 that the Abeler amendment was not in order. The Speaker ruled the point of order well taken and the Abeler amendment out of order.",
+              "textSha256": "a94b7f1304b5be836cf1582540d303a17f90729032efa9c85942e5267ce30c8b",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4652,
+              "page": 10143,
+              "text": "Abeler appealed the decision of the Speaker.",
+              "textSha256": "d2c98794b3f1a08e539e25a4508a1c6287e66cf4047115a4919f376fc23cb6e8",
+              "truncated": false,
+              "bills": []
+            },
+            {
+              "index": 4653,
+              "page": 10143,
+              "text": "A roll call was requested and properly seconded.",
+              "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+              "truncated": false,
+              "bills": []
+            }
+          ]
+        }
+      ],
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0
+    },
+    {
+      "eventKey": "246:HF4404:2018-05-14:no-journal:2",
+      "lrlId": "15496",
+      "bill": "HF4404",
+      "choice": "yea",
+      "yeas": 124,
+      "nays": 0,
+      "detailDate": "2018-05-14",
+      "detailPage": null,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4404",
+      "detailBodySha256": "1a1bb77150852357af6fce6b955e16c868907cf0f04bcece408c29bec5f272a3",
+      "detailBodyBytes": 110329,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+      "journalBodySha256": "d7cce3eb85fd6bfa84afd6b96fbb97c0d2d5d9a97814aa630c239352ed855675",
+      "journalBodyBytes": 2013861,
+      "legislativeDate": "2018-05-14",
+      "priorStatus": "AMBIGUOUS",
+      "pinProvenance": "2027-minnesota-detail-pin-provenance-crosswalk-20261207.json",
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 4404 CALENDAR FOR THE DAY Amendment",
+        "amendment": "",
+        "canonicalRosterSha256": "31ebfc1227367edfbcc9c7606af2d3f721d801a8def651bbafe82f9fc6010652",
+        "namedListSha256": "d9431024a54e66085596186be946a5380ed26d37d2421645a4d7f5e3f2286ab4"
+      },
+      "parity": {
+        "tupleCount": 1,
+        "rosterMatchCount": 1,
+        "semanticMatchCount": 1,
+        "match": {
+          "rollId": "0:1155",
+          "firstPrintedPage": 10441,
+          "lastPrintedPage": 10441,
+          "question": "The question recurred on the Grossell amendment, as amended, and the roll was called.",
+          "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+          "yeas": 124,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF4404",
+          "contextMethod": "explicit_recurrence_bridge_review",
+          "billAnchor": {
+            "page": 10438,
+            "text": "Grossell moved to amend H. F. No. 4404, the second engrossment, as follows:",
+            "textSha256": "eb7d8d92f40c0b2d798e5634e87b89675d5b64213dbe2a08a7cda63a5f1b797c"
+          },
+          "contextTail": [],
+          "namedListSha256": "c0ce15eeaf91c72ce89da85f5981ef4fde0803d07b4b29b01a5feccca0d11aab",
+          "canonicalRosterSha256": "31ebfc1227367edfbcc9c7606af2d3f721d801a8def651bbafe82f9fc6010652",
+          "journalContextSha256": "2bac1ad50128a80480b04666d690a4a57d8f69c7f98ab9a4a37a480cb80e3a9e",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "grossell",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        },
+        "alternatives": []
+      },
+      "alternateRosterCandidates": null,
+      "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "jobId": 146836571765,
+      "recurrenceReview": {
+        "reason": "Grossell's amendment explicitly names HF4404; Hortman's nested amendment expressly names Grossell's amendment and HF4404, passes, then the distinct parent amendment recurs as amended and passes. Same roster on the nested vote is assigned to ordinal 1 only.",
+        "scope": "manual source-context review; not automatic carry-forward",
+        "rangeSha256": "558460ccedc06b21d97099fc0da8b09c0d370b80eefcb84390af53b1852f4463",
+        "anchorIndex": 990,
+        "rollIndex": 1155,
+        "bridge": [
+          {
+            "index": 990,
+            "page": 10438,
+            "text": "Grossell moved to amend H. F. No. 4404, the second engrossment, as follows:",
+            "textSha256": "eb7d8d92f40c0b2d798e5634e87b89675d5b64213dbe2a08a7cda63a5f1b797c",
+            "truncated": false,
+            "bills": [
+              "HF4404"
+            ]
+          },
+          {
+            "index": 1015,
+            "page": 10439,
+            "text": "A roll call was requested and properly seconded.",
+            "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1016,
+            "page": 10439,
+            "text": "Hortman moved to amend the Grossell amendment to H. F. No. 4404, the second engrossment, as follows:",
+            "textSha256": "865bbcb60436698b5fb3e808f6807c4d2b74210afd051ee04641f9ea8a52f111",
+            "truncated": false,
+            "bills": [
+              "HF4404"
+            ]
+          },
+          {
+            "index": 1027,
+            "page": 10440,
+            "text": "A roll call was requested and properly seconded.",
+            "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1028,
+            "page": 10440,
+            "text": "The question was taken on the Hortman amendment to the Grossell amendment and the roll was called. There were 124 yeas and 0 nays as follows:",
+            "textSha256": "f23121de7c63ed53476345eca19c42f2cff64cf86081b6401f4d0bdcb14696a3",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1154,
+            "page": 10440,
+            "text": "The motion prevailed and the amendment to the amendment was adopted.",
+            "textSha256": "1c03018df89320fa56a2f7569e9c086bffc08c3f9ba9a61984ee590bc9fde6fe",
+            "truncated": false,
+            "bills": []
+          }
+        ],
+        "siblings": [
+          {
+            "key": "15496:246:HF4404:2018-05-14:no-journal:1",
+            "choice": "yea",
+            "yeas": 124,
+            "nays": 0,
+            "status": "AMBIGUOUS"
+          },
+          {
+            "key": "15496:246:HF4404:2018-05-14:no-journal:3",
+            "choice": "nay",
+            "yeas": 53,
+            "nays": 74,
+            "status": "PRIOR_MATCH_NOT_CORROBORATED"
+          },
+          {
+            "key": "15496:246:HF4404:2018-05-14:no-journal:4",
+            "choice": "yea",
+            "yeas": 97,
+            "nays": 29,
+            "status": "ADDITIONAL_MACHINE_CANDIDATE"
+          },
+          {
+            "key": "15496:246:HF4404:2018-05-14:no-journal:5",
+            "choice": "nay",
+            "yeas": 84,
+            "nays": 39,
+            "status": "TWO_PARSER_EXACT_AGREEMENT"
+          }
+        ],
+        "priorCandidates": [
+          {
+            "rollId": "0:1028",
+            "question": "The question was taken on the Hortman amendment to the Grossell amendment and the roll was called.",
+            "canonicalRosterSha256": "31ebfc1227367edfbcc9c7606af2d3f721d801a8def651bbafe82f9fc6010652"
+          },
+          {
+            "rollId": "0:1155",
+            "question": "The question recurred on the Grossell amendment, as amended, and the roll was called.",
+            "canonicalRosterSha256": "31ebfc1227367edfbcc9c7606af2d3f721d801a8def651bbafe82f9fc6010652"
+          }
+        ]
+      }
+    },
+    {
+      "eventKey": "246:HF4404:2018-05-14:no-journal:3",
+      "lrlId": "15496",
+      "bill": "HF4404",
+      "choice": "nay",
+      "yeas": 53,
+      "nays": 74,
+      "detailDate": "2018-05-14",
+      "detailPage": null,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF4404",
+      "detailBodySha256": "1a1bb77150852357af6fce6b955e16c868907cf0f04bcece408c29bec5f272a3",
+      "detailBodyBytes": 110329,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0514096.htm",
+      "journalBodySha256": "d7cce3eb85fd6bfa84afd6b96fbb97c0d2d5d9a97814aa630c239352ed855675",
+      "journalBodyBytes": 2013861,
+      "legislativeDate": "2018-05-14",
+      "priorStatus": "PRIOR_MATCH_NOT_CORROBORATED",
+      "pinProvenance": "2027-minnesota-detail-pin-provenance-crosswalk-20261207.json",
+      "panel": {
+        "ordinal": 3,
+        "description": "H.F. NO. 4404 CALENDAR FOR THE DAY Amendment",
+        "amendment": "",
+        "canonicalRosterSha256": "1020b329d8d4a1585422e02db68ae69fe843c201f3332d233ed7706d26d498f0",
+        "namedListSha256": "9ebe36e5d3ea0d93e48456c29c79021652eb3e76285d09ec0041fc6afb57bcea"
+      },
+      "parity": {
+        "tupleCount": 1,
+        "rosterMatchCount": 1,
+        "semanticMatchCount": 1,
+        "match": {
+          "rollId": "0:1422",
+          "firstPrintedPage": 10442,
+          "lastPrintedPage": 10443,
+          "question": "The question recurred on the Hansen amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 53,
+          "nays": 74,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF4404",
+          "contextMethod": "explicit_recurrence_bridge_review",
+          "billAnchor": {
+            "page": 10441,
+            "text": "Hansen moved to amend H. F. No. 4404, the second engrossment, as amended, as follows:",
+            "textSha256": "bddc5fa11eb7c7aaaac8dc2db849e5e67a7d1cfc3eb46ddf2f19fd17653a5f09"
+          },
+          "contextTail": [
+            {
+              "page": 10442,
+              "text": "Torkelson"
+            },
+            {
+              "page": 10442,
+              "text": "Uglem"
+            },
+            {
+              "page": 10442,
+              "text": "Urdahl"
+            },
+            {
+              "page": 10442,
+              "text": "Vogel"
+            },
+            {
+              "page": 10442,
+              "text": "Wagenius"
+            },
+            {
+              "page": 10442,
+              "text": "West"
+            },
+            {
+              "page": 10442,
+              "text": "Whelan"
+            },
+            {
+              "page": 10442,
+              "text": "Wills"
+            },
+            {
+              "page": 10442,
+              "text": "Youakim"
+            },
+            {
+              "page": 10442,
+              "text": "Zerwas"
+            },
+            {
+              "page": 10442,
+              "text": "Spk. Daudt"
+            },
+            {
+              "page": 10442,
+              "text": "All members answered to the call and it was so ordered."
+            }
+          ],
+          "namedListSha256": "d1fa025f20344d8ec6b2dd85d8df4cd5e2d360d8fa5adecb4a0b01e6b41f05fd",
+          "canonicalRosterSha256": "1020b329d8d4a1585422e02db68ae69fe843c201f3332d233ed7706d26d498f0",
+          "journalContextSha256": "e817f97b40134afd976b6e69ff0039318801b71de8074dcc88c2c2bfa04fd21b",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "hansen",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          }
+        },
+        "alternatives": []
+      },
+      "alternateRosterCandidates": null,
+      "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "jobId": 146836571765,
+      "recurrenceReview": {
+        "reason": "Hansen's motion to amend HF4404, roll request, call of the House and explicit recurrence of Hansen's amendment; no intervening bill or substantive decision.",
+        "scope": "manual source-context review; not automatic carry-forward",
+        "rangeSha256": "46b8d6e28a17a7040884c92fef6b602601ba0299345f68bed621bf6c963bc030",
+        "anchorIndex": 1282,
+        "rollIndex": 1422,
+        "bridge": [
+          {
+            "index": 1282,
+            "page": 10441,
+            "text": "Hansen moved to amend H. F. No. 4404, the second engrossment, as amended, as follows:",
+            "textSha256": "bddc5fa11eb7c7aaaac8dc2db849e5e67a7d1cfc3eb46ddf2f19fd17653a5f09",
+            "truncated": false,
+            "bills": [
+              "HF4404"
+            ]
+          },
+          {
+            "index": 1291,
+            "page": 10441,
+            "text": "A roll call was requested and properly seconded.",
+            "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1292,
+            "page": 10442,
+            "text": "CALL OF THE HOUSE",
+            "textSha256": "c80183054e4b25b2f75e0ffbb91e7425930400235983902c60490c401dfbffee",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1293,
+            "page": 10442,
+            "text": "On the motion of Hortman and on the demand of 10 members, a call of the House was ordered. The following members answered to their names:",
+            "textSha256": "98ff4004dea83a5f395bc50e41408ff04a9eeb14acdaa67d1ade294ab54ba6a5",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1421,
+            "page": 10442,
+            "text": "All members answered to the call and it was so ordered.",
+            "textSha256": "fbd0569bcb9503b1b1fd91795758f2a982a465b6148015a916de183afb68d2d0",
+            "truncated": false,
+            "bills": []
+          }
+        ],
+        "siblings": [
+          {
+            "key": "15496:246:HF4404:2018-05-14:no-journal:1",
+            "choice": "yea",
+            "yeas": 124,
+            "nays": 0,
+            "status": "AMBIGUOUS"
+          },
+          {
+            "key": "15496:246:HF4404:2018-05-14:no-journal:2",
+            "choice": "yea",
+            "yeas": 124,
+            "nays": 0,
+            "status": "AMBIGUOUS"
+          },
+          {
+            "key": "15496:246:HF4404:2018-05-14:no-journal:4",
+            "choice": "yea",
+            "yeas": 97,
+            "nays": 29,
+            "status": "ADDITIONAL_MACHINE_CANDIDATE"
+          },
+          {
+            "key": "15496:246:HF4404:2018-05-14:no-journal:5",
+            "choice": "nay",
+            "yeas": 84,
+            "nays": 39,
+            "status": "TWO_PARSER_EXACT_AGREEMENT"
+          }
+        ],
+        "priorCandidates": [
+          {
+            "rollId": "0:1422",
+            "question": "The question recurred on the Hansen amendment and the roll was called.",
+            "canonicalRosterSha256": "1020b329d8d4a1585422e02db68ae69fe843c201f3332d233ed7706d26d498f0"
+          }
+        ]
+      }
+    },
+    {
+      "eventKey": "246:HF1180:2018-05-16:no-journal:1",
+      "lrlId": "15496",
+      "bill": "HF1180",
+      "choice": "nay",
+      "yeas": 53,
+      "nays": 74,
+      "detailDate": "2018-05-16",
+      "detailPage": null,
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=246&BillNumber=HF1180",
+      "detailBodySha256": "64433575a0630e08467b75178371a0c6a593d08c48a82bd23091cf752713524c",
+      "detailBodyBytes": 87395,
+      "journalSourceUrl": "https://www.house.mn.gov/cco/journals/2017-18/J0516098.htm",
+      "journalBodySha256": "c18a60389ffc732abd655259140c52221e72d08da45b3fe764ee485a335b77d7",
+      "journalBodyBytes": 763360,
+      "legislativeDate": "2018-05-16",
+      "priorStatus": "PRIOR_MATCH_NOT_CORROBORATED",
+      "pinProvenance": "2027-minnesota-detail-pin-provenance-crosswalk-20261207.json",
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 1180 MOTIONS AND RESOLUTIONS Suspension of Rules",
+        "amendment": "",
+        "canonicalRosterSha256": "ad8be6e72fafd6a618d839d3c684b98e2ad45d7224f2f6dca5470bc59139b589",
+        "namedListSha256": "cd3888efdf682f8ff5d078b62186f979761ba7662876cfc2860f09b70a860180"
+      },
+      "parity": {
+        "tupleCount": 1,
+        "rosterMatchCount": 1,
+        "semanticMatchCount": 1,
+        "match": {
+          "rollId": "0:2101",
+          "firstPrintedPage": 10741,
+          "lastPrintedPage": 10741,
+          "question": "The question recurred on the Hornstein motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 53,
+          "nays": 74,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF1180",
+          "contextMethod": "explicit_recurrence_bridge_review",
+          "billAnchor": {
+            "page": 10740,
+            "text": "Hornstein moved that the rules be so far suspended so that H. F. No. 1180, now on the General Register, be given its third reading and be placed upon its final passage.",
+            "textSha256": "0d34f7d73279ca8ff030d6713e535ee58894c78a9f977cd1ad6313e44cf935ec"
+          },
+          "contextTail": [
+            {
+              "page": 10740,
+              "text": "Ward"
+            },
+            {
+              "page": 10740,
+              "text": "West"
+            },
+            {
+              "page": 10740,
+              "text": "Whelan"
+            },
+            {
+              "page": 10740,
+              "text": "Wills"
+            },
+            {
+              "page": 10740,
+              "text": "Youakim"
+            },
+            {
+              "page": 10740,
+              "text": "Zerwas"
+            },
+            {
+              "page": 10740,
+              "text": "Spk. Daudt"
+            },
+            {
+              "page": 10740,
+              "text": "All members answered to the call and it was so ordered."
+            },
+            {
+              "page": 10740,
+              "text": "The Speaker called Davids to the Chair."
+            },
+            {
+              "page": 10741,
+              "text": "CALL OF THE HOUSE LIFTED"
+            },
+            {
+              "page": 10741,
+              "text": "Garofalo moved that the call of the House be lifted. The motion prevailed and it was so ordered."
+            },
+            {
+              "page": 10741,
+              "text": "The Speaker resumed the Chair."
+            }
+          ],
+          "namedListSha256": "4af58e19a200c1d47626d169dd48c024d581dbcbf02adcde7db7dd0ff8bc1bc2",
+          "canonicalRosterSha256": "ad8be6e72fafd6a618d839d3c684b98e2ad45d7224f2f6dca5470bc59139b589",
+          "journalContextSha256": "2cb58ea40b0b4bd13c786ca2718c21d28e75370db703d65e2dcb8b8c04e8b1d8",
+          "semantic": {
+            "expected": "suspend",
+            "actual": null,
+            "mover": null,
+            "actor": "hornstein",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          }
+        },
+        "alternatives": []
+      },
+      "alternateRosterCandidates": null,
+      "status": "UNIQUE_FULL_ROSTER_AND_QUESTION_KIND",
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "jobId": 146836571765,
+      "recurrenceReview": {
+        "reason": "Hornstein expressly moves to suspend rules on HF1180, roll request, call and lifting of the call, then the same named motion recurs and fails. Suspension of rules is the actual question, not final passage.",
+        "scope": "manual source-context review; not automatic carry-forward",
+        "rangeSha256": "6a7f6ed8ee8728391d943dee5462d8f81f79cb5c53805599042800f1978dc3de",
+        "anchorIndex": 1965,
+        "rollIndex": 2101,
+        "bridge": [
+          {
+            "index": 1965,
+            "page": 10740,
+            "text": "Hornstein moved that the rules be so far suspended so that H. F. No. 1180, now on the General Register, be given its third reading and be placed upon its final passage.",
+            "textSha256": "0d34f7d73279ca8ff030d6713e535ee58894c78a9f977cd1ad6313e44cf935ec",
+            "truncated": false,
+            "bills": [
+              "HF1180"
+            ]
+          },
+          {
+            "index": 1966,
+            "page": 10740,
+            "text": "A roll call was requested and properly seconded.",
+            "textSha256": "51f54c103ca3433684eb50c26a59100dc699cdd26991a7da56cc509f9cb02f73",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1967,
+            "page": 10740,
+            "text": "CALL OF THE HOUSE",
+            "textSha256": "c80183054e4b25b2f75e0ffbb91e7425930400235983902c60490c401dfbffee",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 1968,
+            "page": 10740,
+            "text": "On the motion of Peppin and on the demand of 10 members, a call of the House was ordered. The following members answered to their names:",
+            "textSha256": "0bd9512022d470416e5c35aacff9e622115464d5413f2a530aeeb699363e3f6b",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 2096,
+            "page": 10740,
+            "text": "All members answered to the call and it was so ordered.",
+            "textSha256": "fbd0569bcb9503b1b1fd91795758f2a982a465b6148015a916de183afb68d2d0",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 2097,
+            "page": 10740,
+            "text": "The Speaker called Davids to the Chair.",
+            "textSha256": "c5d5d21e212c4360ad635943e7b1a645a9e6832bd90a2f90eea27301b5fed78a",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 2098,
+            "page": 10741,
+            "text": "CALL OF THE HOUSE LIFTED",
+            "textSha256": "1a94980240a6a19185f792a590896b041d05eb5fdaf590e3cea67a572617f536",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 2099,
+            "page": 10741,
+            "text": "Garofalo moved that the call of the House be lifted. The motion prevailed and it was so ordered.",
+            "textSha256": "bbd2ffab16ad8aa10e5c943cc033b1110d57d920cb15ce09ee1cd2a1056ce54f",
+            "truncated": false,
+            "bills": []
+          },
+          {
+            "index": 2100,
+            "page": 10741,
+            "text": "The Speaker resumed the Chair.",
+            "textSha256": "1d2a3d721ca7821024de989d46189969e6f38e968f90eef2763e2b0ab9c4cee8",
+            "truncated": false,
+            "bills": []
+          }
+        ],
+        "siblings": [],
+        "priorCandidates": [
+          {
+            "rollId": "0:2101",
+            "question": "The question recurred on the Hornstein motion and the roll was called.",
+            "canonicalRosterSha256": "ad8be6e72fafd6a618d839d3c684b98e2ad45d7224f2f6dca5470bc59139b589"
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Frozen detail and journal body hash and byte length verified in the keyless run; full roster and exact question/outcome rechecked against prior diagnostic.",
+    "Four manual explicit recurrence bridges; no generic carry-forward permitted. Two appeals remain held pending question-specific official locator.",
+    "No original archive retention or production admission verified."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

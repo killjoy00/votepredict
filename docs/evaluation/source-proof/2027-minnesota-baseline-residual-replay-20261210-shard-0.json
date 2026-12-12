@@ -1,0 +1,3767 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "runId": 48706403043,
+  "sourceHead": "a977baafc8635a7ce3a4c891c838c84db039b3b3",
+  "jobId": 149718582063,
+  "summary": {
+    "shard": 0,
+    "targets": 8,
+    "reviewable": 8,
+    "held": 0,
+    "requests": 12,
+    "bytes": 6102937,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0
+  },
+  "rows": [
+    {
+      "key": "15496:257:HF2128:2021-04-26:6772:1",
+      "lrlId": "15496",
+      "eventKey": "257:HF2128:2021-04-26:6772:1",
+      "bill": "HF2128",
+      "choice": "yea",
+      "yeas": 132,
+      "nays": 0,
+      "detailDate": "2021-04-26",
+      "detailPage": "6772",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBodySha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailBodyBytes": 281995,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+        "sha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+        "bytes": 1825615,
+        "format": "html",
+        "date": "2021-04-26",
+        "day": 46,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm"
+      },
+      "detailPinOrigins": [
+        "broad-replay-part-03"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 2128 CALENDAR FOR THE DAY Amendment First Portion",
+        "amendment": "Liebling",
+        "canonicalRosterSha256": "c3f16851c4b83ffcb12439622e2941b28330a6c618ba43814666606652f6d6ec",
+        "namedListSha256": "ff521e62f60856864e7d03f05fe543a0bad1e02c898592dd89627e92459b9273"
+      },
+      "stages": {
+        "tallies": 33,
+        "questions": 33,
+        "rosters": 33,
+        "outcomes": 33,
+        "explicitContext": 31
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:272",
+              "bill": null,
+              "firstPrintedPage": 6772,
+              "lastPrintedPage": 6772,
+              "question": "The question was taken on the first portion of the Liebling amendment and the roll was called.",
+              "outcome": "The motion prevailed and the first portion of the Liebling amendment was adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "c3f16851c4b83ffcb12439622e2941b28330a6c618ba43814666606652f6d6ec",
+              "journalContextSha256": "9e645239c8be0316cde81a9f8f1cca3367e99fe1d3f43547970d036c7405c159",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "liebling",
+                "actor": null,
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:272",
+          "firstPrintedPage": 6772,
+          "lastPrintedPage": 6772,
+          "question": "The question was taken on the first portion of the Liebling amendment and the roll was called.",
+          "outcome": "The motion prevailed and the first portion of the Liebling amendment was adopted.",
+          "yeas": 132,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 6771,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 6771,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 6772,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 6772,
+              "text": "Albright raised a point of order pursuant to rule 3.21 that the Liebling amendment was not in order. Speaker pro tempore Carlson ruled the point of order not well taken and the Liebling amendment in order."
+            },
+            {
+              "page": 6772,
+              "text": "Albright requested a division of the Liebling amendment to H. F. No. 2128, the third engrossment."
+            },
+            {
+              "page": 6772,
+              "text": "The first portion of the Liebling amendment to H. F. No. 2128, the third engrossment, reads as follows:"
+            },
+            {
+              "page": 6772,
+              "text": "Page 314, delete section 15"
+            },
+            {
+              "page": 6772,
+              "text": "Page 318, delete section 16"
+            },
+            {
+              "page": 6772,
+              "text": "Page 322, delete section 20"
+            },
+            {
+              "page": 6772,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 6772,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 6772,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "a0f02981455154bdc261648568e63bd1673b12de94356cff29a068899ebbdc66",
+          "canonicalRosterSha256": "c3f16851c4b83ffcb12439622e2941b28330a6c618ba43814666606652f6d6ec",
+          "journalContextSha256": "9e645239c8be0316cde81a9f8f1cca3367e99fe1d3f43547970d036c7405c159",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "liebling",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 6772,
+              "text": "The first portion of the Liebling amendment to H. F. No. 2128, the third engrossment, reads as follows:",
+              "textSha256": "577ba7a732efa731831087b2fb14715220a5433abdf21c166931aab3601e5b19"
+            },
+            "chainSha256": "0778c05ab7933ec86a55798eb5ccf5ab5e2e1b8f7be8a65b2c974f10728c40ee",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 6772,
+                "text": "Albright requested a division of the Liebling amendment to H. F. No. 2128, the third engrossment."
+              },
+              {
+                "page": 6772,
+                "text": "The first portion of the Liebling amendment to H. F. No. 2128, the third engrossment, reads as follows:"
+              },
+              {
+                "page": 6772,
+                "text": "Page 314, delete section 15"
+              },
+              {
+                "page": 6772,
+                "text": "Page 318, delete section 16"
+              },
+              {
+                "page": 6772,
+                "text": "Page 322, delete section 20"
+              },
+              {
+                "page": 6772,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 6772,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 6772,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 6772,
+          "text": "The question was taken on the first portion of the Liebling amendment and the roll was called. There were 132 yeas and 0 nays as follows:"
+        },
+        {
+          "page": 6772,
+          "text": "The motion prevailed and the first portion of the Liebling amendment was adopted."
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:272",
+          "firstPrintedPage": 6772,
+          "lastPrintedPage": 6772,
+          "question": "The question was taken on the first portion of the Liebling amendment and the roll was called.",
+          "outcome": "The motion prevailed and the first portion of the Liebling amendment was adopted.",
+          "yeas": 132,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 6771,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 6771,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 6772,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 6772,
+              "text": "Albright raised a point of order pursuant to rule 3.21 that the Liebling amendment was not in order. Speaker pro tempore Carlson ruled the point of order not well taken and the Liebling amendment in order."
+            },
+            {
+              "page": 6772,
+              "text": "Albright requested a division of the Liebling amendment to H. F. No. 2128, the third engrossment."
+            },
+            {
+              "page": 6772,
+              "text": "The first portion of the Liebling amendment to H. F. No. 2128, the third engrossment, reads as follows:"
+            },
+            {
+              "page": 6772,
+              "text": "Page 314, delete section 15"
+            },
+            {
+              "page": 6772,
+              "text": "Page 318, delete section 16"
+            },
+            {
+              "page": 6772,
+              "text": "Page 322, delete section 20"
+            },
+            {
+              "page": 6772,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 6772,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 6772,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "a0f02981455154bdc261648568e63bd1673b12de94356cff29a068899ebbdc66",
+          "canonicalRosterSha256": "c3f16851c4b83ffcb12439622e2941b28330a6c618ba43814666606652f6d6ec",
+          "journalContextSha256": "9e645239c8be0316cde81a9f8f1cca3367e99fe1d3f43547970d036c7405c159",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "liebling",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 6772,
+              "text": "The first portion of the Liebling amendment to H. F. No. 2128, the third engrossment, reads as follows:",
+              "textSha256": "577ba7a732efa731831087b2fb14715220a5433abdf21c166931aab3601e5b19"
+            },
+            "chainSha256": "0778c05ab7933ec86a55798eb5ccf5ab5e2e1b8f7be8a65b2c974f10728c40ee",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 6772,
+                "text": "Albright requested a division of the Liebling amendment to H. F. No. 2128, the third engrossment."
+              },
+              {
+                "page": 6772,
+                "text": "The first portion of the Liebling amendment to H. F. No. 2128, the third engrossment, reads as follows:"
+              },
+              {
+                "page": 6772,
+                "text": "Page 314, delete section 15"
+              },
+              {
+                "page": 6772,
+                "text": "Page 318, delete section 16"
+              },
+              {
+                "page": 6772,
+                "text": "Page 322, delete section 20"
+              },
+              {
+                "page": 6772,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 6772,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 6772,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:257:HF2128:2021-04-26:6828:31",
+          "page": "6828"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:HF2128:2021-04-26:6828:31",
+      "lrlId": "15496",
+      "eventKey": "257:HF2128:2021-04-26:6828:31",
+      "bill": "HF2128",
+      "choice": "yea",
+      "yeas": 132,
+      "nays": 0,
+      "detailDate": "2021-04-26",
+      "detailPage": "6828",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2128",
+      "detailBodySha256": "6f198371ddb1ec1f97be2f6f4a7eb0f4bd5e3d2d534afb1b099c97ae04f12355",
+      "detailBodyBytes": 281995,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm",
+        "sha256": "59b1550b5b576d2dee87e111ddef24e321cc38ff95651f1adbf9f8ef5fa3ca75",
+        "bytes": 1825615,
+        "format": "html",
+        "date": "2021-04-26",
+        "day": 46,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0426046.htm"
+      },
+      "detailPinOrigins": [
+        "broad-replay-part-03"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 31,
+        "description": "H.F. NO. 2128 CALENDAR FOR THE DAY Amendment",
+        "amendment": "Albright",
+        "canonicalRosterSha256": "b116a90c98eddd685d2f86ad95c9c2edee4a706307b4e407f1be070e600d0c71",
+        "namedListSha256": "30cb59b48f6845c53412de9135b21ff3f1bd978425fa6b4be77a7bfa551dd880"
+      },
+      "stages": {
+        "tallies": 33,
+        "questions": 33,
+        "rosters": 33,
+        "outcomes": 33,
+        "explicitContext": 31
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:4996",
+              "bill": null,
+              "firstPrintedPage": 6828,
+              "lastPrintedPage": 6828,
+              "question": "The question recurred on the Albright amendment, as amended, and the roll was called.",
+              "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "b116a90c98eddd685d2f86ad95c9c2edee4a706307b4e407f1be070e600d0c71",
+              "journalContextSha256": "664c0055781460acc8bf459e10e4cf0c295e8221161ade5fec6a03bbf01d50d5",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": "albright",
+                "actor": "albright",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:4704",
+          "firstPrintedPage": 6825,
+          "lastPrintedPage": 6826,
+          "question": "The question was taken on the Freiberg amendment to the Lucero amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment to the amendment was adopted.",
+          "yeas": 70,
+          "nays": 61,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF2128",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 6825,
+            "text": "Freiberg moved to amend the Lucero amendment to H. F. No. 2128, the third engrossment, as amended, as follows:",
+            "textSha256": "5dd281c3ebb2e043a31e7f53c7707fdfdcbb784a2a95468d8db3fb814546945b"
+          },
+          "contextTail": [
+            {
+              "page": 6825,
+              "text": "(b) In addition to any other remedy otherwise available under law, an individual may bring an action to assert a claim under this section and may recover compensatory damages; costs and disbursements, including the cost of investigation and attorney fees; and equitable relief as determined by the court."
+            },
+            {
+              "page": 6825,
+              "text": "Subd. 5. Action prohibited. The governor, a state agency, a local unit of government, a local political subdivision, and their agents, designees, and assigns are prohibited from taking any action to study, plan for, and implement vaccine passports, vaccine passes, or vaccine credentials.\""
+            },
+            {
+              "page": 6825,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 6825,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 6825,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 6825,
+              "text": "Freiberg moved to amend the Lucero amendment to H. F. No. 2128, the third engrossment, as amended, as follows:"
+            },
+            {
+              "page": 6825,
+              "text": "Page 1, line 3, delete everything after \"[144.0665]\" and insert \"COVID-19 VACCINES AND PUBLIC HEALTH MITIGATION STRATEGIES.\""
+            },
+            {
+              "page": 6825,
+              "text": "Page 1, delete lines 4 and 5"
+            },
+            {
+              "page": 6825,
+              "text": "Page 1, delete lines 15 to 23 and insert:"
+            },
+            {
+              "page": 6825,
+              "text": "\"Subd. 2. Study and report. Within the limits of available resources, the commissioner of health may examine the efficacy of vaccines and other evidence-based public health mitigation strategies, including public health mitigation strategies implemented statewide or by local units of government, in preventing or limiting the spread of COVID-19. As part of this examination, the commissioner may also examine the extent to which vaccine passports are used in the state and the effect of their use. By February 1, 2022, the commissioner may report to the legislature on findings of the examination and recommendations for public health mitigation strategies to develop or refine for future public health emergencies.\""
+            },
+            {
+              "page": 6825,
+              "text": "Page 2, delete lines 1 to 17"
+            },
+            {
+              "page": 6825,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "313fbae09c6ee2911a95f543ece35d712268c56c56f7dae2e48462c260990c09",
+          "canonicalRosterSha256": "e5550a1e11542fc5e58c837c76846e57a6b8404406c4ec9ce4fca0d6f617a84f",
+          "journalContextSha256": "5518d942697f7cb8283a481d2abb563092b2c161204d83bf3feaa2a64c2ccd5f",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "albright",
+            "actor": "freiberg",
+            "expectedNested": false,
+            "actualNested": true,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 6825,
+              "text": "Freiberg moved to amend the Lucero amendment to H. F. No. 2128, the third engrossment, as amended, as follows:",
+              "textSha256": "5dd281c3ebb2e043a31e7f53c7707fdfdcbb784a2a95468d8db3fb814546945b"
+            },
+            "chainSha256": "ca5519a6048b1c85a6c588636af993ed6adf99da95c7122c07f645fd6be6e1fe",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 6825,
+                "text": "A roll call was requested and properly seconded."
+              },
+              {
+                "page": 6825,
+                "text": "Freiberg moved to amend the Lucero amendment to H. F. No. 2128, the third engrossment, as amended, as follows:"
+              },
+              {
+                "page": 6825,
+                "text": "Page 1, line 3, delete everything after \"[144.0665]\" and insert \"COVID-19 VACCINES AND PUBLIC HEALTH MITIGATION STRATEGIES.\""
+              },
+              {
+                "page": 6825,
+                "text": "Page 1, delete lines 4 and 5"
+              },
+              {
+                "page": 6825,
+                "text": "Page 1, delete lines 15 to 23 and insert:"
+              },
+              {
+                "page": 6825,
+                "text": "\"Subd. 2. Study and report. Within the limits of available resources, the commissioner of health may examine the efficacy of vaccines and other evidence-based public health mitigation strategies, including public health mitigation strategies implemented statewide or by local units of government, in preventing or limiting the spread of COVID-19. As part of this examination, the commissioner may also examine the extent to which vaccine passports are used in the state and the effect of their use. By February 1, 2022, the commissioner may report to the legislature on findings of the examination and recommendations for public health mitigation strategies to develop or refine for future public health emergencies.\""
+              },
+              {
+                "page": 6825,
+                "text": "Page 2, delete lines 1 to 17"
+              },
+              {
+                "page": 6825,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:4860",
+          "firstPrintedPage": 6827,
+          "lastPrintedPage": 6828,
+          "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+          "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+          "yeas": 70,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF2128",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 6827,
+            "text": "Albright offered an amendment to the Albright amendment, as amended, to H. F. No. 2128, the third engrossment, as amended.",
+            "textSha256": "4fab2d4c19aa33b8ee425a856946113ab9572d3942a5b2aa1dcaa14e9ad26a1f"
+          },
+          "contextTail": [
+            {
+              "page": 6826,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 6826,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 6826,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 6827,
+              "text": "Liebling moved to amend the Albright amendment to H. F. No. 2128, the third engrossment, as amended, as follows:"
+            },
+            {
+              "page": 6827,
+              "text": "Page 1, line 5, delete \"shall\" and insert \"may, when not in conflict with federal law or regulation,\""
+            },
+            {
+              "page": 6827,
+              "text": "Page 1, line 13, delete \"shall\" and insert \"may, when not in conflict with federal law or regulation,\""
+            },
+            {
+              "page": 6827,
+              "text": "The motion prevailed and the amendment to the amendment was adopted."
+            },
+            {
+              "page": 6827,
+              "text": "Albright offered an amendment to the Albright amendment, as amended, to H. F. No. 2128, the third engrossment, as amended."
+            },
+            {
+              "page": 6827,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 6827,
+              "text": "Freiberg raised a point of order pursuant to rule 3.21(b) that the Albright amendment to the Albright amendment, as amended, was not in order. The Speaker ruled the point of order well taken and the Albright amendment to the Albright amendment, as amended, out of order."
+            },
+            {
+              "page": 6827,
+              "text": "Albright appealed the decision of the Speaker."
+            },
+            {
+              "page": 6827,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "c99e67bfae385472b413f9e9da4fa6480e4743598401929f2cda78f486c9192f",
+          "canonicalRosterSha256": "59dcc9749ff708e63ab92210798a059c4b4f390f979ecd30d02c77dfb6854df0",
+          "journalContextSha256": "301479284ab0499d5282a72f014775be5079b0c956cd535b39193cc1802b0cb6",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "appeal",
+            "mover": "albright",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 6827,
+              "text": "Albright offered an amendment to the Albright amendment, as amended, to H. F. No. 2128, the third engrossment, as amended.",
+              "textSha256": "4fab2d4c19aa33b8ee425a856946113ab9572d3942a5b2aa1dcaa14e9ad26a1f"
+            },
+            "chainSha256": "ad1547bd8d1ce34b7367b4b7cf5d54b192ed04afb196c0bf4d1dc95e6973fde4",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 6827,
+                "text": "Page 1, line 5, delete \"shall\" and insert \"may, when not in conflict with federal law or regulation,\""
+              },
+              {
+                "page": 6827,
+                "text": "Page 1, line 13, delete \"shall\" and insert \"may, when not in conflict with federal law or regulation,\""
+              },
+              {
+                "page": 6827,
+                "text": "The motion prevailed and the amendment to the amendment was adopted."
+              },
+              {
+                "page": 6827,
+                "text": "Albright offered an amendment to the Albright amendment, as amended, to H. F. No. 2128, the third engrossment, as amended."
+              },
+              {
+                "page": 6827,
+                "text": "POINT OF ORDER"
+              },
+              {
+                "page": 6827,
+                "text": "Freiberg raised a point of order pursuant to rule 3.21(b) that the Albright amendment to the Albright amendment, as amended, was not in order. The Speaker ruled the point of order well taken and the Albright amendment to the Albright amendment, as amended, out of order."
+              },
+              {
+                "page": 6827,
+                "text": "Albright appealed the decision of the Speaker."
+              },
+              {
+                "page": 6827,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:4996",
+          "firstPrintedPage": 6828,
+          "lastPrintedPage": 6828,
+          "question": "The question recurred on the Albright amendment, as amended, and the roll was called.",
+          "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+          "yeas": 132,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "deb9f027836e948f5581b7d569945e49a76f99844c4983a00c4f848e451e046b",
+          "canonicalRosterSha256": "b116a90c98eddd685d2f86ad95c9c2edee4a706307b4e407f1be070e600d0c71",
+          "journalContextSha256": "664c0055781460acc8bf459e10e4cf0c295e8221161ade5fec6a03bbf01d50d5",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "albright",
+            "actor": "albright",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 6827,
+              "text": "Albright offered an amendment to the Albright amendment, as amended, to H. F. No. 2128, the third engrossment, as amended.",
+              "textSha256": "4fab2d4c19aa33b8ee425a856946113ab9572d3942a5b2aa1dcaa14e9ad26a1f"
+            },
+            "chainSha256": "b5308bdd6a1a0a81ba276a3c744a25bf51c1d9326a3a7315b306ae069b619bfa",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 6827,
+                "text": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called. There were 70 yeas and 62 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 6828,
+                "text": "Schomacker"
+              },
+              {
+                "page": 6828,
+                "text": "Scott"
+              },
+              {
+                "page": 6828,
+                "text": "Swedzinski"
+              },
+              {
+                "page": 6828,
+                "text": "Theis"
+              },
+              {
+                "page": 6828,
+                "text": "Torkelson"
+              },
+              {
+                "page": 6828,
+                "text": "Urdahl"
+              },
+              {
+                "page": 6828,
+                "text": "West"
+              },
+              {
+                "page": 6828,
+                "text": "So it was the judgment of the House that the decision of the Speaker should stand."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:5136",
+          "firstPrintedPage": 6829,
+          "lastPrintedPage": 6829,
+          "question": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called.",
+          "outcome": "So it was the judgment of the House that the decision of the Speaker should stand.",
+          "yeas": 69,
+          "nays": 62,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": "HF2128",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 6828,
+            "text": "Scott offered an amendment to H. F. No. 2128, the third engrossment, as amended.",
+            "textSha256": "d3e5587080ce978492e666b51038d31135130db1214ef09d11b9df1d5a7f1010"
+          },
+          "contextTail": [
+            {
+              "page": 6828,
+              "text": "Scott offered an amendment to H. F. No. 2128, the third engrossment, as amended."
+            },
+            {
+              "page": 6828,
+              "text": "POINT OF ORDER"
+            },
+            {
+              "page": 6828,
+              "text": "Pinto raised a point of order pursuant to rule 3.21 that the Scott amendment was not in order. The Speaker ruled the point of order well taken and the Scott amendment out of order."
+            },
+            {
+              "page": 6828,
+              "text": "Scott appealed the decision of the Speaker."
+            },
+            {
+              "page": 6828,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "f6ae4d6bd6ae0bc2fbe9fdddfd664088dbd73613d728b98e9836bce42828958a",
+          "canonicalRosterSha256": "cc4aec7e72bdb8ffbd26c2ff5611eb053a32cedc63cb6272ad9c63c7c25e8c95",
+          "journalContextSha256": "f92b41a1bfe260f78f6bd59efe67f9795b9041b9a07efcd68b962efab8144fd2",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "appeal",
+            "mover": "albright",
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 6828,
+              "text": "Scott offered an amendment to H. F. No. 2128, the third engrossment, as amended.",
+              "textSha256": "d3e5587080ce978492e666b51038d31135130db1214ef09d11b9df1d5a7f1010"
+            },
+            "chainSha256": "b22fbf1d0a9b02fefb1c53becab51c79a2bc803d426eb72b75d853d5d37aea4d",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 6828,
+                "text": "Youakim"
+              },
+              {
+                "page": 6828,
+                "text": "Spk. Hortman"
+              },
+              {
+                "page": 6828,
+                "text": "The motion prevailed and the amendment, as amended, was adopted."
+              },
+              {
+                "page": 6828,
+                "text": "Scott offered an amendment to H. F. No. 2128, the third engrossment, as amended."
+              },
+              {
+                "page": 6828,
+                "text": "POINT OF ORDER"
+              },
+              {
+                "page": 6828,
+                "text": "Pinto raised a point of order pursuant to rule 3.21 that the Scott amendment was not in order. The Speaker ruled the point of order well taken and the Scott amendment out of order."
+              },
+              {
+                "page": 6828,
+                "text": "Scott appealed the decision of the Speaker."
+              },
+              {
+                "page": 6828,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 6826,
+          "text": "The motion prevailed and the amendment to the amendment was adopted."
+        },
+        {
+          "page": 6826,
+          "text": "Albright moved to amend H. F. No. 2128, the third engrossment, as amended, as follows:"
+        },
+        {
+          "page": 6827,
+          "text": "Liebling moved to amend the Albright amendment to H. F. No. 2128, the third engrossment, as amended, as follows:"
+        },
+        {
+          "page": 6827,
+          "text": "The motion prevailed and the amendment to the amendment was adopted."
+        },
+        {
+          "page": 6827,
+          "text": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called. There were 70 yeas and 62 nays as follows:"
+        },
+        {
+          "page": 6828,
+          "text": "The question recurred on the Albright amendment, as amended, and the roll was called. There were 132 yeas and 0 nays as follows:"
+        },
+        {
+          "page": 6828,
+          "text": "The motion prevailed and the amendment, as amended, was adopted."
+        },
+        {
+          "page": 6829,
+          "text": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called. There were 69 yeas and 62 nays as follows:"
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:4996",
+          "firstPrintedPage": 6828,
+          "lastPrintedPage": 6828,
+          "question": "The question recurred on the Albright amendment, as amended, and the roll was called.",
+          "outcome": "The motion prevailed and the amendment, as amended, was adopted.",
+          "yeas": 132,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "deb9f027836e948f5581b7d569945e49a76f99844c4983a00c4f848e451e046b",
+          "canonicalRosterSha256": "b116a90c98eddd685d2f86ad95c9c2edee4a706307b4e407f1be070e600d0c71",
+          "journalContextSha256": "664c0055781460acc8bf459e10e4cf0c295e8221161ade5fec6a03bbf01d50d5",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "albright",
+            "actor": "albright",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 6827,
+              "text": "Albright offered an amendment to the Albright amendment, as amended, to H. F. No. 2128, the third engrossment, as amended.",
+              "textSha256": "4fab2d4c19aa33b8ee425a856946113ab9572d3942a5b2aa1dcaa14e9ad26a1f"
+            },
+            "chainSha256": "b5308bdd6a1a0a81ba276a3c744a25bf51c1d9326a3a7315b306ae069b619bfa",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 6827,
+                "text": "The vote was taken on the question \"Shall the decision of the Speaker stand as the judgment of the House?\" and the roll was called. There were 70 yeas and 62 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 6828,
+                "text": "Schomacker"
+              },
+              {
+                "page": 6828,
+                "text": "Scott"
+              },
+              {
+                "page": 6828,
+                "text": "Swedzinski"
+              },
+              {
+                "page": 6828,
+                "text": "Theis"
+              },
+              {
+                "page": 6828,
+                "text": "Torkelson"
+              },
+              {
+                "page": 6828,
+                "text": "Urdahl"
+              },
+              {
+                "page": 6828,
+                "text": "West"
+              },
+              {
+                "page": 6828,
+                "text": "So it was the judgment of the House that the decision of the Speaker should stand."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:257:HF2128:2021-04-26:6772:1",
+          "page": "6772"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:HF2353:2022-05-17:13172:2",
+      "lrlId": "15496",
+      "eventKey": "257:HF2353:2022-05-17:13172:2",
+      "bill": "HF2353",
+      "choice": "yea",
+      "yeas": 134,
+      "nays": 0,
+      "detailDate": "2022-05-17",
+      "detailPage": "13172",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF2353",
+      "detailBodySha256": "84da8e56dd9bf851e94f48c8d3fe429086e5d04e237b286221666b4c00021035",
+      "detailBodyBytes": 93442,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0517110.htm",
+        "sha256": "474b7a1e8a546b4002e640433803f1f8505ebb3c6a9188daec1a0e8541105331",
+        "bytes": 429465,
+        "format": "html",
+        "date": "2022-05-17",
+        "day": 110,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0517110.htm"
+      },
+      "detailPinOrigins": [
+        "broad-replay-part-03"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 2353 MESSAGES FROM THE SENATE Repassage, as amended by the Senate",
+        "amendment": "",
+        "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+        "namedListSha256": "e0a0ca2588376092b2917256715307ab9a357c3a07cafd69123c0566d9bfe1df"
+      },
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 8,
+        "outcomes": 8,
+        "explicitContext": 8
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "ROSTER_ON_OTHER_PAGE",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 3,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "nearPageParsedRolls": [],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 13174,
+          "text": "Howard moved that S. F. No. 3107 be substituted for H. F. No. 2920 and that the House File be indefinitely postponed. The motion prevailed."
+        },
+        {
+          "page": 13174,
+          "text": "Kotyza-Witthuhn moved that S. F. No. 4108 be substituted for H. F. No. 4394 and that the House File be indefinitely postponed. The motion prevailed."
+        },
+        {
+          "page": 13174,
+          "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed."
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:175",
+          "firstPrintedPage": 13175,
+          "lastPrintedPage": 13176,
+          "question": "The question was taken on the repassage of the bill and the roll was called.",
+          "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+          "yeas": 134,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2353",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13175,
+            "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13.",
+            "textSha256": "282af6376841b1fb187e972b2182bdad06c1b1c25078c0ce1f74ce8739cce8ce"
+          },
+          "contextTail": [
+            {
+              "page": 13175,
+              "text": "Madam Speaker:"
+            },
+            {
+              "page": 13175,
+              "text": "I hereby announce the passage by the Senate of the following House File, herewith returned:"
+            },
+            {
+              "page": 13175,
+              "text": "H. F. No. 3379, A bill for an act relating to military affairs; changing a provision in the reenlistment and commissioning bonus program; amending Minnesota Statutes 2020, section 192.501, subdivision 1b."
+            },
+            {
+              "page": 13175,
+              "text": "Cal R. Ludeman, Secretary of the Senate"
+            },
+            {
+              "page": 13175,
+              "text": "Madam Speaker:"
+            },
+            {
+              "page": 13175,
+              "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+            },
+            {
+              "page": 13175,
+              "text": "H. F. No. 2353, A bill for an act relating to data practices; classifying education support service data; proposing coding for new law in Minnesota Statutes, chapter 13."
+            },
+            {
+              "page": 13175,
+              "text": "Cal R. Ludeman, Secretary of the Senate"
+            },
+            {
+              "page": 13175,
+              "text": "CONCURRENCE AND REPASSAGE"
+            },
+            {
+              "page": 13175,
+              "text": "Feist moved that the House concur in the Senate amendments to H. F. No. 2353 and that the bill be repassed as amended by the Senate. The motion prevailed."
+            },
+            {
+              "page": 13175,
+              "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13."
+            },
+            {
+              "page": 13175,
+              "text": "The bill was read for the third time, as amended by the Senate, and placed upon its repassage."
+            }
+          ],
+          "namedListSha256": "df6ffe8bfaefe964eea654bd799c92c72c80ddf4414ff49b3bfd027f48931adb",
+          "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+          "journalContextSha256": "7f3f440a282ff109aa6500a91697213721e8cb5b8643e24cd75e1a959b269d79",
+          "semantic": {
+            "expected": "repassage",
+            "actual": "repassage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 13175,
+              "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13.",
+              "textSha256": "282af6376841b1fb187e972b2182bdad06c1b1c25078c0ce1f74ce8739cce8ce"
+            },
+            "chainSha256": "8dbaa250aeb3d54a6f31d9c114ee895335ff9f751e1068d31ee52946623eae1a",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 13175,
+                "text": "Madam Speaker:"
+              },
+              {
+                "page": 13175,
+                "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+              },
+              {
+                "page": 13175,
+                "text": "H. F. No. 2353, A bill for an act relating to data practices; classifying education support service data; proposing coding for new law in Minnesota Statutes, chapter 13."
+              },
+              {
+                "page": 13175,
+                "text": "Cal R. Ludeman, Secretary of the Senate"
+              },
+              {
+                "page": 13175,
+                "text": "CONCURRENCE AND REPASSAGE"
+              },
+              {
+                "page": 13175,
+                "text": "Feist moved that the House concur in the Senate amendments to H. F. No. 2353 and that the bill be repassed as amended by the Senate. The motion prevailed."
+              },
+              {
+                "page": 13175,
+                "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13."
+              },
+              {
+                "page": 13175,
+                "text": "The bill was read for the third time, as amended by the Senate, and placed upon its repassage."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:479",
+          "firstPrintedPage": 13178,
+          "lastPrintedPage": 13179,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed and its title agreed to.",
+          "yeas": 134,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF1391",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13178,
+            "text": "S. F. No. 1391, A bill for an act relating to commerce; regulating debt settlement services providers; amending Minnesota Statutes 2020, sections 332A.02, subdivision 8, by adding subdivisions; 332B.02, subdivision 13.",
+            "textSha256": "0538e12a4ca9a7d2007f393eae7700757ca83748fed3e3dd8f73801af704d024"
+          },
+          "contextTail": [
+            {
+              "page": 13177,
+              "text": "Lillie moved that S. F. No. 3338 and H. F. No. 4031, now on the General Register, be referred to the Chief Clerk for comparison. The motion prevailed."
+            },
+            {
+              "page": 13178,
+              "text": "ANNOUNCEMENT BY THE SPEAKER"
+            },
+            {
+              "page": 13178,
+              "text": "PURSUANT TO RULE 1.15(c)"
+            },
+            {
+              "page": 13178,
+              "text": "A message from the Senate has been received requesting concurrence by the House to amendments adopted by the Senate to the following House Files:"
+            },
+            {
+              "page": 13178,
+              "text": "H. F. Nos. 3438 and 3805."
+            },
+            {
+              "page": 13178,
+              "text": "REPORT FROM THE COMMITTEE ON RULES"
+            },
+            {
+              "page": 13178,
+              "text": "AND LEGISLATIVE ADMINISTRATION"
+            },
+            {
+              "page": 13178,
+              "text": "Winkler from the Committee on Rules and Legislative Administration, pursuant to rules 1.21 and 3.33, designated the following bills to be placed on the Calendar for the Day for Thursday, May 19, 2022 and established a prefiling requirement for amendments offered to the following bills:"
+            },
+            {
+              "page": 13178,
+              "text": "H. F. Nos. 3775 and 3394."
+            },
+            {
+              "page": 13178,
+              "text": "CALENDAR FOR THE DAY"
+            },
+            {
+              "page": 13178,
+              "text": "S. F. No. 1391, A bill for an act relating to commerce; regulating debt settlement services providers; amending Minnesota Statutes 2020, sections 332A.02, subdivision 8, by adding subdivisions; 332B.02, subdivision 13."
+            },
+            {
+              "page": 13178,
+              "text": "The bill was read for the third time and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "df6ffe8bfaefe964eea654bd799c92c72c80ddf4414ff49b3bfd027f48931adb",
+          "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+          "journalContextSha256": "fcc2773034f42ea8bbd362944b3534a31240b81d98fb954b3c6d0fc700ca1eed",
+          "semantic": {
+            "expected": "repassage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 13175,
+              "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13.",
+              "textSha256": "282af6376841b1fb187e972b2182bdad06c1b1c25078c0ce1f74ce8739cce8ce"
+            },
+            "chainSha256": "68cf3f22714b27b9fd7d0e747e4c0d87de5f1a7a91190950e5e43b0f52f84010",
+            "interveningBills": [
+              "HF3285",
+              "SF1257",
+              "SF3338",
+              "HF4031",
+              "SF1391"
+            ],
+            "interveningQuestions": [
+              {
+                "page": 13175,
+                "text": "The question was taken on the repassage of the bill and the roll was called. There were 134 yeas and 0 nays as follows:"
+              },
+              {
+                "page": 13176,
+                "text": "The question was taken on the repassage of the bill and the roll was called. There were 80 yeas and 54 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 13178,
+                "text": "H. F. Nos. 3438 and 3805."
+              },
+              {
+                "page": 13178,
+                "text": "REPORT FROM THE COMMITTEE ON RULES"
+              },
+              {
+                "page": 13178,
+                "text": "AND LEGISLATIVE ADMINISTRATION"
+              },
+              {
+                "page": 13178,
+                "text": "Winkler from the Committee on Rules and Legislative Administration, pursuant to rules 1.21 and 3.33, designated the following bills to be placed on the Calendar for the Day for Thursday, May 19, 2022 and established a prefiling requirement for amendments offered to the following bills:"
+              },
+              {
+                "page": 13178,
+                "text": "H. F. Nos. 3775 and 3394."
+              },
+              {
+                "page": 13178,
+                "text": "CALENDAR FOR THE DAY"
+              },
+              {
+                "page": 13178,
+                "text": "S. F. No. 1391, A bill for an act relating to commerce; regulating debt settlement services providers; amending Minnesota Statutes 2020, sections 332A.02, subdivision 8, by adding subdivisions; 332B.02, subdivision 13."
+              },
+              {
+                "page": 13178,
+                "text": "The bill was read for the third time and placed upon its final passage."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:900",
+          "firstPrintedPage": 13181,
+          "lastPrintedPage": 13181,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed and its title agreed to.",
+          "yeas": 134,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF3850",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13180,
+            "text": "S. F. No. 3850, A bill for an act relating to civil law; clarifying indemnity application when insurance coverage exists; amending Minnesota Statutes 2020, section 604.21.",
+            "textSha256": "15089e01841d416c2af4ae9d13902b080657b3dc128eeb758e6a9d36dabcaf2e"
+          },
+          "contextTail": [
+            {
+              "page": 13180,
+              "text": "S. F. No. 3850, A bill for an act relating to civil law; clarifying indemnity application when insurance coverage exists; amending Minnesota Statutes 2020, section 604.21."
+            },
+            {
+              "page": 13181,
+              "text": "The bill was read for the third time and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "df6ffe8bfaefe964eea654bd799c92c72c80ddf4414ff49b3bfd027f48931adb",
+          "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+          "journalContextSha256": "49467146b50fd0dd889da9b4fb2c9ef281d96ae9da05f15c4c9c28b60f866b9b",
+          "semantic": {
+            "expected": "repassage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 13175,
+              "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13.",
+              "textSha256": "282af6376841b1fb187e972b2182bdad06c1b1c25078c0ce1f74ce8739cce8ce"
+            },
+            "chainSha256": "d3bdc9d817b4651f8dfcabe6a469e62adaf935a81a93ef18e70fdac977e1157a",
+            "interveningBills": [
+              "HF3285",
+              "SF1257",
+              "SF3338",
+              "HF4031",
+              "SF1391",
+              "HF2354",
+              "HF2665",
+              "SF3850"
+            ],
+            "interveningQuestions": [
+              {
+                "page": 13175,
+                "text": "The question was taken on the repassage of the bill and the roll was called. There were 134 yeas and 0 nays as follows:"
+              },
+              {
+                "page": 13176,
+                "text": "The question was taken on the repassage of the bill and the roll was called. There were 80 yeas and 54 nays as follows:"
+              },
+              {
+                "page": 13178,
+                "text": "The question was taken on the passage of the bill and the roll was called. There were 134 yeas and 0 nays as follows:"
+              },
+              {
+                "page": 13179,
+                "text": "The question was taken on the passage of the bill and the roll was called. There were 125 yeas and 8 nays as follows:"
+              },
+              {
+                "page": 13180,
+                "text": "The question was taken on the passage of the bill and the roll was called. There were 132 yeas and 0 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 13180,
+                "text": "Winkler"
+              },
+              {
+                "page": 13180,
+                "text": "Wolgamott"
+              },
+              {
+                "page": 13180,
+                "text": "Xiong, J."
+              },
+              {
+                "page": 13180,
+                "text": "Xiong, T."
+              },
+              {
+                "page": 13180,
+                "text": "Youakim"
+              },
+              {
+                "page": 13180,
+                "text": "The bill was passed and its title agreed to."
+              },
+              {
+                "page": 13180,
+                "text": "S. F. No. 3850, A bill for an act relating to civil law; clarifying indemnity application when insurance coverage exists; amending Minnesota Statutes 2020, section 604.21."
+              },
+              {
+                "page": 13181,
+                "text": "The bill was read for the third time and placed upon its final passage."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:HF3285:2022-05-17:13172:3",
+      "lrlId": "15496",
+      "eventKey": "257:HF3285:2022-05-17:13172:3",
+      "bill": "HF3285",
+      "choice": "yea",
+      "yeas": 80,
+      "nays": 54,
+      "detailDate": "2022-05-17",
+      "detailPage": "13172",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3285",
+      "detailBodySha256": "e5d7958dd2a28edf7937803f41f1d49abee16961b1b2eeed835f8400550eadd8",
+      "detailBodyBytes": 99060,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0517110.htm",
+        "sha256": "474b7a1e8a546b4002e640433803f1f8505ebb3c6a9188daec1a0e8541105331",
+        "bytes": 429465,
+        "format": "html",
+        "date": "2022-05-17",
+        "day": 110,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0517110.htm"
+      },
+      "detailPinOrigins": [
+        "broad-replay-part-03"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 3,
+        "description": "H.F. NO. 3285 MESSAGES FROM THE SENATE Repassage, as amended by the Senate",
+        "amendment": "",
+        "canonicalRosterSha256": "84538dfafc674a0468907e056fe96994ad4cfc67c70289ac5dbc9b00e2293668",
+        "namedListSha256": "9f10328b919466e6b9a027786b6fa01507683df2f27044f982926cd75a78dcae"
+      },
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 8,
+        "outcomes": 8,
+        "explicitContext": 8
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "ROSTER_ON_OTHER_PAGE",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "nearPageParsedRolls": [],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 13174,
+          "text": "Howard moved that S. F. No. 3107 be substituted for H. F. No. 2920 and that the House File be indefinitely postponed. The motion prevailed."
+        },
+        {
+          "page": 13174,
+          "text": "Kotyza-Witthuhn moved that S. F. No. 4108 be substituted for H. F. No. 4394 and that the House File be indefinitely postponed. The motion prevailed."
+        },
+        {
+          "page": 13174,
+          "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed."
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:320",
+          "firstPrintedPage": 13176,
+          "lastPrintedPage": 13177,
+          "question": "The question was taken on the repassage of the bill and the roll was called.",
+          "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+          "yeas": 80,
+          "nays": 54,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF3285",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13176,
+            "text": "H. F. No. 3285, A bill for an act relating to local government; authorizing online process for county land sales; modifying notice procedures for land sales; amending Minnesota Statutes 2020, section 373.01, subdivision 1.",
+            "textSha256": "837d55534b0edc7ec7edc60fb7b5c76a5051626058feda8adcd64483516092f3"
+          },
+          "contextTail": [
+            {
+              "page": 13176,
+              "text": "Madam Speaker:"
+            },
+            {
+              "page": 13176,
+              "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+            },
+            {
+              "page": 13176,
+              "text": "H. F. No. 3285, A bill for an act relating to local government; authorizing online process for county land sales; modifying notice procedures for land sales; amending Minnesota Statutes 2020, section 373.01, subdivision 1."
+            },
+            {
+              "page": 13176,
+              "text": "Cal R. Ludeman, Secretary of the Senate"
+            },
+            {
+              "page": 13176,
+              "text": "CONCURRENCE AND REPASSAGE"
+            },
+            {
+              "page": 13176,
+              "text": "Sandstede moved that the House concur in the Senate amendments to H. F. No. 3285 and that the bill be repassed as amended by the Senate. The motion prevailed."
+            },
+            {
+              "page": 13176,
+              "text": "H. F. No. 3285, A bill for an act relating to local government; authorizing online process for county land sales; modifying notice procedures for land sales; amending Minnesota Statutes 2020, section 373.01, subdivision 1."
+            },
+            {
+              "page": 13176,
+              "text": "The bill was read for the third time, as amended by the Senate, and placed upon its repassage."
+            }
+          ],
+          "namedListSha256": "d3ce43ce1857570e18cce91239fdfba1a3169dc3627448c1f6f889f3d8e050ca",
+          "canonicalRosterSha256": "84538dfafc674a0468907e056fe96994ad4cfc67c70289ac5dbc9b00e2293668",
+          "journalContextSha256": "cd8a345e355e221ba489b00721a57d3bf03617258ab8b82ba64efb0aa30dcb4e",
+          "semantic": {
+            "expected": "repassage",
+            "actual": "repassage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 13176,
+              "text": "H. F. No. 3285, A bill for an act relating to local government; authorizing online process for county land sales; modifying notice procedures for land sales; amending Minnesota Statutes 2020, section 373.01, subdivision 1.",
+              "textSha256": "837d55534b0edc7ec7edc60fb7b5c76a5051626058feda8adcd64483516092f3"
+            },
+            "chainSha256": "47b74fa4abee7aa0c16b1553ae8988762e2cf8728f1d5790fc2f17f5c5474ee8",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 13176,
+                "text": "Madam Speaker:"
+              },
+              {
+                "page": 13176,
+                "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+              },
+              {
+                "page": 13176,
+                "text": "H. F. No. 3285, A bill for an act relating to local government; authorizing online process for county land sales; modifying notice procedures for land sales; amending Minnesota Statutes 2020, section 373.01, subdivision 1."
+              },
+              {
+                "page": 13176,
+                "text": "Cal R. Ludeman, Secretary of the Senate"
+              },
+              {
+                "page": 13176,
+                "text": "CONCURRENCE AND REPASSAGE"
+              },
+              {
+                "page": 13176,
+                "text": "Sandstede moved that the House concur in the Senate amendments to H. F. No. 3285 and that the bill be repassed as amended by the Senate. The motion prevailed."
+              },
+              {
+                "page": 13176,
+                "text": "H. F. No. 3285, A bill for an act relating to local government; authorizing online process for county land sales; modifying notice procedures for land sales; amending Minnesota Statutes 2020, section 373.01, subdivision 1."
+              },
+              {
+                "page": 13176,
+                "text": "The bill was read for the third time, as amended by the Senate, and placed upon its repassage."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:SF1391:2022-05-17:13173:1",
+      "lrlId": "15496",
+      "eventKey": "257:SF1391:2022-05-17:13173:1",
+      "bill": "SF1391",
+      "choice": "yea",
+      "yeas": 134,
+      "nays": 0,
+      "detailDate": "2022-05-17",
+      "detailPage": "13173",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF1391",
+      "detailBodySha256": "ae6efcae0c4eb35670e685c992843efbaabd707617b0ab7a9613f9a88e25cfe4",
+      "detailBodyBytes": 87502,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0517110.htm",
+        "sha256": "474b7a1e8a546b4002e640433803f1f8505ebb3c6a9188daec1a0e8541105331",
+        "bytes": 429465,
+        "format": "html",
+        "date": "2022-05-17",
+        "day": 110,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0517110.htm"
+      },
+      "detailPinOrigins": [
+        "broad-replay-part-03"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 1391 CALENDAR FOR THE DAY Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+        "namedListSha256": "e0a0ca2588376092b2917256715307ab9a357c3a07cafd69123c0566d9bfe1df"
+      },
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 8,
+        "outcomes": 8,
+        "explicitContext": 8
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "ROSTER_ON_OTHER_PAGE",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 3,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:175",
+          "firstPrintedPage": 13175,
+          "lastPrintedPage": 13176,
+          "question": "The question was taken on the repassage of the bill and the roll was called.",
+          "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+          "yeas": 134,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2353",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13175,
+            "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13.",
+            "textSha256": "282af6376841b1fb187e972b2182bdad06c1b1c25078c0ce1f74ce8739cce8ce"
+          },
+          "contextTail": [
+            {
+              "page": 13175,
+              "text": "Madam Speaker:"
+            },
+            {
+              "page": 13175,
+              "text": "I hereby announce the passage by the Senate of the following House File, herewith returned:"
+            },
+            {
+              "page": 13175,
+              "text": "H. F. No. 3379, A bill for an act relating to military affairs; changing a provision in the reenlistment and commissioning bonus program; amending Minnesota Statutes 2020, section 192.501, subdivision 1b."
+            },
+            {
+              "page": 13175,
+              "text": "Cal R. Ludeman, Secretary of the Senate"
+            },
+            {
+              "page": 13175,
+              "text": "Madam Speaker:"
+            },
+            {
+              "page": 13175,
+              "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+            },
+            {
+              "page": 13175,
+              "text": "H. F. No. 2353, A bill for an act relating to data practices; classifying education support service data; proposing coding for new law in Minnesota Statutes, chapter 13."
+            },
+            {
+              "page": 13175,
+              "text": "Cal R. Ludeman, Secretary of the Senate"
+            },
+            {
+              "page": 13175,
+              "text": "CONCURRENCE AND REPASSAGE"
+            },
+            {
+              "page": 13175,
+              "text": "Feist moved that the House concur in the Senate amendments to H. F. No. 2353 and that the bill be repassed as amended by the Senate. The motion prevailed."
+            },
+            {
+              "page": 13175,
+              "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13."
+            },
+            {
+              "page": 13175,
+              "text": "The bill was read for the third time, as amended by the Senate, and placed upon its repassage."
+            }
+          ],
+          "namedListSha256": "df6ffe8bfaefe964eea654bd799c92c72c80ddf4414ff49b3bfd027f48931adb",
+          "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+          "journalContextSha256": "7f3f440a282ff109aa6500a91697213721e8cb5b8643e24cd75e1a959b269d79",
+          "semantic": {
+            "expected": "passage",
+            "actual": "repassage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 13175,
+                "text": "Madam Speaker:"
+              },
+              {
+                "page": 13175,
+                "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+              },
+              {
+                "page": 13175,
+                "text": "H. F. No. 2353, A bill for an act relating to data practices; classifying education support service data; proposing coding for new law in Minnesota Statutes, chapter 13."
+              },
+              {
+                "page": 13175,
+                "text": "Cal R. Ludeman, Secretary of the Senate"
+              },
+              {
+                "page": 13175,
+                "text": "CONCURRENCE AND REPASSAGE"
+              },
+              {
+                "page": 13175,
+                "text": "Feist moved that the House concur in the Senate amendments to H. F. No. 2353 and that the bill be repassed as amended by the Senate. The motion prevailed."
+              },
+              {
+                "page": 13175,
+                "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13."
+              },
+              {
+                "page": 13175,
+                "text": "The bill was read for the third time, as amended by the Senate, and placed upon its repassage."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 13174,
+          "text": "Howard moved that S. F. No. 3107 be substituted for H. F. No. 2920 and that the House File be indefinitely postponed. The motion prevailed."
+        },
+        {
+          "page": 13174,
+          "text": "Kotyza-Witthuhn moved that S. F. No. 4108 be substituted for H. F. No. 4394 and that the House File be indefinitely postponed. The motion prevailed."
+        },
+        {
+          "page": 13174,
+          "text": "Winkler moved that the House recess subject to the call of the Chair. The motion prevailed."
+        },
+        {
+          "page": 13175,
+          "text": "Feist moved that the House concur in the Senate amendments to H. F. No. 2353 and that the bill be repassed as amended by the Senate. The motion prevailed."
+        },
+        {
+          "page": 13175,
+          "text": "The question was taken on the repassage of the bill and the roll was called. There were 134 yeas and 0 nays as follows:"
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:175",
+          "firstPrintedPage": 13175,
+          "lastPrintedPage": 13176,
+          "question": "The question was taken on the repassage of the bill and the roll was called.",
+          "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+          "yeas": 134,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "HF2353",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13175,
+            "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13.",
+            "textSha256": "282af6376841b1fb187e972b2182bdad06c1b1c25078c0ce1f74ce8739cce8ce"
+          },
+          "contextTail": [
+            {
+              "page": 13175,
+              "text": "Madam Speaker:"
+            },
+            {
+              "page": 13175,
+              "text": "I hereby announce the passage by the Senate of the following House File, herewith returned:"
+            },
+            {
+              "page": 13175,
+              "text": "H. F. No. 3379, A bill for an act relating to military affairs; changing a provision in the reenlistment and commissioning bonus program; amending Minnesota Statutes 2020, section 192.501, subdivision 1b."
+            },
+            {
+              "page": 13175,
+              "text": "Cal R. Ludeman, Secretary of the Senate"
+            },
+            {
+              "page": 13175,
+              "text": "Madam Speaker:"
+            },
+            {
+              "page": 13175,
+              "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+            },
+            {
+              "page": 13175,
+              "text": "H. F. No. 2353, A bill for an act relating to data practices; classifying education support service data; proposing coding for new law in Minnesota Statutes, chapter 13."
+            },
+            {
+              "page": 13175,
+              "text": "Cal R. Ludeman, Secretary of the Senate"
+            },
+            {
+              "page": 13175,
+              "text": "CONCURRENCE AND REPASSAGE"
+            },
+            {
+              "page": 13175,
+              "text": "Feist moved that the House concur in the Senate amendments to H. F. No. 2353 and that the bill be repassed as amended by the Senate. The motion prevailed."
+            },
+            {
+              "page": 13175,
+              "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13."
+            },
+            {
+              "page": 13175,
+              "text": "The bill was read for the third time, as amended by the Senate, and placed upon its repassage."
+            }
+          ],
+          "namedListSha256": "df6ffe8bfaefe964eea654bd799c92c72c80ddf4414ff49b3bfd027f48931adb",
+          "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+          "journalContextSha256": "7f3f440a282ff109aa6500a91697213721e8cb5b8643e24cd75e1a959b269d79",
+          "semantic": {
+            "expected": "passage",
+            "actual": "repassage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": null,
+            "chainSha256": null,
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 13175,
+                "text": "Madam Speaker:"
+              },
+              {
+                "page": 13175,
+                "text": "I hereby announce the passage by the Senate of the following House File, herewith returned, as amended by the Senate, in which amendments the concurrence of the House is respectfully requested:"
+              },
+              {
+                "page": 13175,
+                "text": "H. F. No. 2353, A bill for an act relating to data practices; classifying education support service data; proposing coding for new law in Minnesota Statutes, chapter 13."
+              },
+              {
+                "page": 13175,
+                "text": "Cal R. Ludeman, Secretary of the Senate"
+              },
+              {
+                "page": 13175,
+                "text": "CONCURRENCE AND REPASSAGE"
+              },
+              {
+                "page": 13175,
+                "text": "Feist moved that the House concur in the Senate amendments to H. F. No. 2353 and that the bill be repassed as amended by the Senate. The motion prevailed."
+              },
+              {
+                "page": 13175,
+                "text": "H. F. No. 2353, A bill for an act relating to data practices; modifying certain education data provisions; classifying education support service data; amending Minnesota Statutes 2020, section 13.32, subdivision 1, by adding subdivisions; proposing coding for new law in Minnesota Statutes, chapter 13."
+              },
+              {
+                "page": 13175,
+                "text": "The bill was read for the third time, as amended by the Senate, and placed upon its repassage."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:479",
+          "firstPrintedPage": 13178,
+          "lastPrintedPage": 13179,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed and its title agreed to.",
+          "yeas": 134,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF1391",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13178,
+            "text": "S. F. No. 1391, A bill for an act relating to commerce; regulating debt settlement services providers; amending Minnesota Statutes 2020, sections 332A.02, subdivision 8, by adding subdivisions; 332B.02, subdivision 13.",
+            "textSha256": "0538e12a4ca9a7d2007f393eae7700757ca83748fed3e3dd8f73801af704d024"
+          },
+          "contextTail": [
+            {
+              "page": 13177,
+              "text": "Lillie moved that S. F. No. 3338 and H. F. No. 4031, now on the General Register, be referred to the Chief Clerk for comparison. The motion prevailed."
+            },
+            {
+              "page": 13178,
+              "text": "ANNOUNCEMENT BY THE SPEAKER"
+            },
+            {
+              "page": 13178,
+              "text": "PURSUANT TO RULE 1.15(c)"
+            },
+            {
+              "page": 13178,
+              "text": "A message from the Senate has been received requesting concurrence by the House to amendments adopted by the Senate to the following House Files:"
+            },
+            {
+              "page": 13178,
+              "text": "H. F. Nos. 3438 and 3805."
+            },
+            {
+              "page": 13178,
+              "text": "REPORT FROM THE COMMITTEE ON RULES"
+            },
+            {
+              "page": 13178,
+              "text": "AND LEGISLATIVE ADMINISTRATION"
+            },
+            {
+              "page": 13178,
+              "text": "Winkler from the Committee on Rules and Legislative Administration, pursuant to rules 1.21 and 3.33, designated the following bills to be placed on the Calendar for the Day for Thursday, May 19, 2022 and established a prefiling requirement for amendments offered to the following bills:"
+            },
+            {
+              "page": 13178,
+              "text": "H. F. Nos. 3775 and 3394."
+            },
+            {
+              "page": 13178,
+              "text": "CALENDAR FOR THE DAY"
+            },
+            {
+              "page": 13178,
+              "text": "S. F. No. 1391, A bill for an act relating to commerce; regulating debt settlement services providers; amending Minnesota Statutes 2020, sections 332A.02, subdivision 8, by adding subdivisions; 332B.02, subdivision 13."
+            },
+            {
+              "page": 13178,
+              "text": "The bill was read for the third time and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "df6ffe8bfaefe964eea654bd799c92c72c80ddf4414ff49b3bfd027f48931adb",
+          "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+          "journalContextSha256": "fcc2773034f42ea8bbd362944b3534a31240b81d98fb954b3c6d0fc700ca1eed",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 13178,
+              "text": "S. F. No. 1391, A bill for an act relating to commerce; regulating debt settlement services providers; amending Minnesota Statutes 2020, sections 332A.02, subdivision 8, by adding subdivisions; 332B.02, subdivision 13.",
+              "textSha256": "0538e12a4ca9a7d2007f393eae7700757ca83748fed3e3dd8f73801af704d024"
+            },
+            "chainSha256": "95dc59d1a20286ec686f0a0cf54052f67fd7fb08877ec07b440bf3fec4ac6751",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 13178,
+                "text": "H. F. Nos. 3438 and 3805."
+              },
+              {
+                "page": 13178,
+                "text": "REPORT FROM THE COMMITTEE ON RULES"
+              },
+              {
+                "page": 13178,
+                "text": "AND LEGISLATIVE ADMINISTRATION"
+              },
+              {
+                "page": 13178,
+                "text": "Winkler from the Committee on Rules and Legislative Administration, pursuant to rules 1.21 and 3.33, designated the following bills to be placed on the Calendar for the Day for Thursday, May 19, 2022 and established a prefiling requirement for amendments offered to the following bills:"
+              },
+              {
+                "page": 13178,
+                "text": "H. F. Nos. 3775 and 3394."
+              },
+              {
+                "page": 13178,
+                "text": "CALENDAR FOR THE DAY"
+              },
+              {
+                "page": 13178,
+                "text": "S. F. No. 1391, A bill for an act relating to commerce; regulating debt settlement services providers; amending Minnesota Statutes 2020, sections 332A.02, subdivision 8, by adding subdivisions; 332B.02, subdivision 13."
+              },
+              {
+                "page": 13178,
+                "text": "The bill was read for the third time and placed upon its final passage."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:900",
+          "firstPrintedPage": 13181,
+          "lastPrintedPage": 13181,
+          "question": "The question was taken on the passage of the bill and the roll was called.",
+          "outcome": "The bill was passed and its title agreed to.",
+          "yeas": 134,
+          "nays": 0,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF3850",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 13180,
+            "text": "S. F. No. 3850, A bill for an act relating to civil law; clarifying indemnity application when insurance coverage exists; amending Minnesota Statutes 2020, section 604.21.",
+            "textSha256": "15089e01841d416c2af4ae9d13902b080657b3dc128eeb758e6a9d36dabcaf2e"
+          },
+          "contextTail": [
+            {
+              "page": 13180,
+              "text": "S. F. No. 3850, A bill for an act relating to civil law; clarifying indemnity application when insurance coverage exists; amending Minnesota Statutes 2020, section 604.21."
+            },
+            {
+              "page": 13181,
+              "text": "The bill was read for the third time and placed upon its final passage."
+            }
+          ],
+          "namedListSha256": "df6ffe8bfaefe964eea654bd799c92c72c80ddf4414ff49b3bfd027f48931adb",
+          "canonicalRosterSha256": "8c085996f935d6f65b43ea1497cc12cc5470906f201b997517adf2582b1caf2f",
+          "journalContextSha256": "49467146b50fd0dd889da9b4fb2c9ef281d96ae9da05f15c4c9c28b60f866b9b",
+          "semantic": {
+            "expected": "passage",
+            "actual": "passage",
+            "mover": null,
+            "actor": null,
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 13178,
+              "text": "S. F. No. 1391, A bill for an act relating to commerce; regulating debt settlement services providers; amending Minnesota Statutes 2020, sections 332A.02, subdivision 8, by adding subdivisions; 332B.02, subdivision 13.",
+              "textSha256": "0538e12a4ca9a7d2007f393eae7700757ca83748fed3e3dd8f73801af704d024"
+            },
+            "chainSha256": "be151bdc25bb289255549640fb0b206d04bd6339e1365f27a9eb0555fdf9fd4d",
+            "interveningBills": [
+              "HF2354",
+              "HF2665",
+              "SF3850"
+            ],
+            "interveningQuestions": [
+              {
+                "page": 13178,
+                "text": "The question was taken on the passage of the bill and the roll was called. There were 134 yeas and 0 nays as follows:"
+              },
+              {
+                "page": 13179,
+                "text": "The question was taken on the passage of the bill and the roll was called. There were 125 yeas and 8 nays as follows:"
+              },
+              {
+                "page": 13180,
+                "text": "The question was taken on the passage of the bill and the roll was called. There were 132 yeas and 0 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 13180,
+                "text": "Winkler"
+              },
+              {
+                "page": 13180,
+                "text": "Wolgamott"
+              },
+              {
+                "page": 13180,
+                "text": "Xiong, J."
+              },
+              {
+                "page": 13180,
+                "text": "Xiong, T."
+              },
+              {
+                "page": 13180,
+                "text": "Youakim"
+              },
+              {
+                "page": 13180,
+                "text": "The bill was passed and its title agreed to."
+              },
+              {
+                "page": 13180,
+                "text": "S. F. No. 3850, A bill for an act relating to civil law; clarifying indemnity application when insurance coverage exists; amending Minnesota Statutes 2020, section 604.21."
+              },
+              {
+                "page": 13181,
+                "text": "The bill was read for the third time and placed upon its final passage."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:SF2677:2022-03-14:8193:3",
+      "lrlId": "15496",
+      "eventKey": "257:SF2677:2022-03-14:8193:3",
+      "bill": "SF2677",
+      "choice": "yea",
+      "yeas": 66,
+      "nays": 67,
+      "detailDate": "2022-03-14",
+      "detailPage": "8193",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF2677",
+      "detailBodySha256": "150f3db18b3c1302364aa7610bd0d546273c7dc85cbc5b193389eb946a369383",
+      "detailBodyBytes": 123069,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm",
+        "sha256": "2b8f2a01aaa3378bc09293b14ffc5940234103f60a5e94357ee3cea8f590ee65",
+        "bytes": 1172412,
+        "format": "html",
+        "date": "2022-03-14",
+        "day": 77,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0314077.htm"
+      },
+      "detailPinOrigins": [
+        "broad-replay-part-03"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 3,
+        "description": "S.F. NO. 2677 MOTIONS AND RESOLUTIONS Neu Brindley motion - Suspension of Rules",
+        "amendment": "",
+        "canonicalRosterSha256": "3d51f51b9178f769442f2f3e6d01ad790a44d7d2a680aaf74232f48c90fbe91a",
+        "namedListSha256": "77134a74a72b448f9b3f0a6af31e28be5167795850943ff9b2e4bdbc268c8610"
+      },
+      "stages": {
+        "tallies": 6,
+        "questions": 6,
+        "rosters": 6,
+        "outcomes": 6,
+        "explicitContext": 4
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:2492",
+              "bill": null,
+              "firstPrintedPage": 8193,
+              "lastPrintedPage": 8193,
+              "question": "The question recurred on the Neu Brindley motion and the roll was called.",
+              "outcome": "The motion did not prevail.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "3d51f51b9178f769442f2f3e6d01ad790a44d7d2a680aaf74232f48c90fbe91a",
+              "journalContextSha256": "f277b5a3331236166d8c11010c34355c7d3ff716486e703eabc1c167c32c51c5",
+              "semantic": {
+                "expected": "suspend",
+                "actual": null,
+                "mover": "neu brindley",
+                "actor": "neu brindley",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": false
+              }
+            }
+          ]
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:2355",
+          "firstPrintedPage": 8192,
+          "lastPrintedPage": 8193,
+          "question": "The question was taken on the Garofalo motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 64,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 8192,
+              "text": "Agbaje moved that the names of Youakim, Frazier, Fischer, Feist and Carlson be added as authors on H. F. No. 4226. The motion prevailed."
+            },
+            {
+              "page": 8192,
+              "text": "Gomez moved that the names of Youakim, Frazier, Fischer and Feist be added as authors on H. F. No. 4227. The motion prevailed."
+            },
+            {
+              "page": 8192,
+              "text": "Hassan moved that the name of Koegel be added as an author on House Resolution No. 10. The motion prevailed."
+            },
+            {
+              "page": 8192,
+              "text": "Berg moved that H. F. No. 3378 be recalled from the Committee on Education Finance and be re-referred to the Committee on Judiciary Finance and Civil Law. The motion prevailed."
+            },
+            {
+              "page": 8192,
+              "text": "Lillie moved that H. F. No. 3563 be recalled from the Committee on Education Finance and be re-referred to the Committee on Early Childhood Finance and Policy. The motion prevailed."
+            },
+            {
+              "page": 8192,
+              "text": "Morrison moved that H. F. No. 3887 be recalled from the Committee on Education Finance and be re-referred to the Committee on Health Finance and Policy. The motion prevailed."
+            },
+            {
+              "page": 8192,
+              "text": "Moran moved that H. F. No. 3545, now on the General Register, be re-referred to the Committee on Ways and Means. The motion prevailed."
+            },
+            {
+              "page": 8192,
+              "text": "MOTION TO SUSPEND RULES"
+            },
+            {
+              "page": 8192,
+              "text": "Neu Brindley moved that the rules of the House be so far suspended so that S. F. No. 2677 be recalled from the Committee on Workforce and Business Development Finance and Policy, be given its second and third readings and be placed upon its final passage."
+            },
+            {
+              "page": 8192,
+              "text": "A roll call was requested and properly seconded."
+            },
+            {
+              "page": 8192,
+              "text": "Garofalo moved that the House recess subject to the call of the Chair."
+            },
+            {
+              "page": 8192,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "3cf196c03f2cfa79c96a9df8bf392684c766ff5cae0c3b9839ade3a1267fc457",
+          "canonicalRosterSha256": "2b949e5a7de802bfc2d42adead8423b888b91f873a059be6181b6d3edc410c41",
+          "journalContextSha256": "b7d40aab11d0006c0cbdb72df2837d8252611e41e250a79a064b245a57a69f7e",
+          "semantic": {
+            "expected": "suspend",
+            "actual": null,
+            "mover": "neu brindley",
+            "actor": "garofalo",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 8192,
+              "text": "Neu Brindley moved that the rules of the House be so far suspended so that S. F. No. 2677 be recalled from the Committee on Workforce and Business Development Finance and Policy, be given its second and third readings and be placed upon its final passage.",
+              "textSha256": "d1d9610ee7e154b7404c11a1511bf0cae126107b68d75c9c447f1f5d212efd02"
+            },
+            "chainSha256": "08b30a5dabb93e8bb4ad373c4111c072af4f5e2759c53ad0e3bd130c041519c7",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 8192,
+                "text": "Lillie moved that H. F. No. 3563 be recalled from the Committee on Education Finance and be re-referred to the Committee on Early Childhood Finance and Policy. The motion prevailed."
+              },
+              {
+                "page": 8192,
+                "text": "Morrison moved that H. F. No. 3887 be recalled from the Committee on Education Finance and be re-referred to the Committee on Health Finance and Policy. The motion prevailed."
+              },
+              {
+                "page": 8192,
+                "text": "Moran moved that H. F. No. 3545, now on the General Register, be re-referred to the Committee on Ways and Means. The motion prevailed."
+              },
+              {
+                "page": 8192,
+                "text": "MOTION TO SUSPEND RULES"
+              },
+              {
+                "page": 8192,
+                "text": "Neu Brindley moved that the rules of the House be so far suspended so that S. F. No. 2677 be recalled from the Committee on Workforce and Business Development Finance and Policy, be given its second and third readings and be placed upon its final passage."
+              },
+              {
+                "page": 8192,
+                "text": "A roll call was requested and properly seconded."
+              },
+              {
+                "page": 8192,
+                "text": "Garofalo moved that the House recess subject to the call of the Chair."
+              },
+              {
+                "page": 8192,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:2492",
+          "firstPrintedPage": 8193,
+          "lastPrintedPage": 8193,
+          "question": "The question recurred on the Neu Brindley motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 66,
+          "nays": 67,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "dd7387bf651edec9cae7d1cadb2618732a96c1170acc82334bc8c9084dae2753",
+          "canonicalRosterSha256": "3d51f51b9178f769442f2f3e6d01ad790a44d7d2a680aaf74232f48c90fbe91a",
+          "journalContextSha256": "f277b5a3331236166d8c11010c34355c7d3ff716486e703eabc1c167c32c51c5",
+          "semantic": {
+            "expected": "suspend",
+            "actual": null,
+            "mover": "neu brindley",
+            "actor": "neu brindley",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 8192,
+              "text": "Neu Brindley moved that the rules of the House be so far suspended so that S. F. No. 2677 be recalled from the Committee on Workforce and Business Development Finance and Policy, be given its second and third readings and be placed upon its final passage.",
+              "textSha256": "d1d9610ee7e154b7404c11a1511bf0cae126107b68d75c9c447f1f5d212efd02"
+            },
+            "chainSha256": "43fbf7ed219b3604159b953df2d22013971f49867ecdc6758f67c1a34a18076d",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 8192,
+                "text": "The question was taken on the Garofalo motion and the roll was called. There were 64 yeas and 69 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 8193,
+                "text": "Wazlawik"
+              },
+              {
+                "page": 8193,
+                "text": "Winkler"
+              },
+              {
+                "page": 8193,
+                "text": "Wolgamott"
+              },
+              {
+                "page": 8193,
+                "text": "Xiong, J."
+              },
+              {
+                "page": 8193,
+                "text": "Xiong, T."
+              },
+              {
+                "page": 8193,
+                "text": "Youakim"
+              },
+              {
+                "page": 8193,
+                "text": "Spk. Hortman"
+              },
+              {
+                "page": 8193,
+                "text": "The motion did not prevail."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 8191,
+          "text": "Richardson moved that the names of Moran, Her and Morrison be added as authors on H. F. No. 3972. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Bahner moved that the name of Boldon be added as an author on H. F. No. 4008. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Bahner moved that the name of Boldon be added as an author on H. F. No. 4009. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Richardson moved that the name of Keeler be added as an author on H. F. No. 4074. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Grossell moved that the name of Poston be added as an author on H. F. No. 4083. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Schultz moved that the names of Bierman and Keeler be added as authors on H. F. No. 4096. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Hassan moved that the name of Keeler be added as an author on H. F. No. 4118. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Kresha moved that the name of Lislegard be added as an author on H. F. No. 4134. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Daudt moved that the names of Robbins, Novotny, Davids, Poston and Akland be added as authors on H. F. No. 4135. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Morrison moved that the name of Kotyza-Witthuhn be added as an author on H. F. No. 4146. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Dettmer moved that the name of Theis be added as an author on H. F. No. 4156. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Richardson moved that the name of Becker-Finn be added as an author on H. F. No. 4161. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Jordan moved that the names of Klevorn; Feist; Hollins; Moller; Kotyza-Witthuhn; Youakim; Bernardy; Reyer; Wolgamott; Morrison; Pryor; Greenman; Acomb; Wazlawik; Lee; Frazier; Poston; Heinrich; Berg; Freiberg; Franke; Boldon; Nelson, M.; Fischer and Her be added as authors on H. F. No. 4165. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Berg moved that the name of Lillie be added as an author on H. F. No. 4167. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Pinto moved that the name of Becker-Finn be added as an author on H. F. No. 4174. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Nelson, N., moved that the name of Theis be added as an author on H. F. No. 4176. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Stephenson moved that the name of Lillie be added as an author on H. F. No. 4180. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Lee moved that the name of Hornstein be added as an author on H. F. No. 4188. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Bahr moved that the names of Mueller, McDonald, Davids, Poston and Akland be added as authors on H. F. No. 4189. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Franson moved that the name of Rasmusson be added as an author on H. F. No. 4195. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Baker moved that the names of Freiberg and Moller be added as authors on H. F. No. 4219. The motion prevailed."
+        },
+        {
+          "page": 8191,
+          "text": "Keeler moved that the name of Becker-Finn be added as an author on H. F. No. 4223. The motion prevailed."
+        },
+        {
+          "page": 8192,
+          "text": "Agbaje moved that the names of Youakim, Frazier, Fischer, Feist and Carlson be added as authors on H. F. No. 4226. The motion prevailed."
+        },
+        {
+          "page": 8192,
+          "text": "Gomez moved that the names of Youakim, Frazier, Fischer and Feist be added as authors on H. F. No. 4227. The motion prevailed."
+        },
+        {
+          "page": 8192,
+          "text": "Hassan moved that the name of Koegel be added as an author on House Resolution No. 10. The motion prevailed."
+        },
+        {
+          "page": 8192,
+          "text": "Berg moved that H. F. No. 3378 be recalled from the Committee on Education Finance and be re-referred to the Committee on Judiciary Finance and Civil Law. The motion prevailed."
+        },
+        {
+          "page": 8192,
+          "text": "Lillie moved that H. F. No. 3563 be recalled from the Committee on Education Finance and be re-referred to the Committee on Early Childhood Finance and Policy. The motion prevailed."
+        },
+        {
+          "page": 8192,
+          "text": "Morrison moved that H. F. No. 3887 be recalled from the Committee on Education Finance and be re-referred to the Committee on Health Finance and Policy. The motion prevailed."
+        },
+        {
+          "page": 8192,
+          "text": "Moran moved that H. F. No. 3545, now on the General Register, be re-referred to the Committee on Ways and Means. The motion prevailed."
+        },
+        {
+          "page": 8192,
+          "text": "Neu Brindley moved that the rules of the House be so far suspended so that S. F. No. 2677 be recalled from the Committee on Workforce and Business Development Finance and Policy, be given its second and third readings and be placed upon its final passage."
+        },
+        {
+          "page": 8192,
+          "text": "Garofalo moved that the House recess subject to the call of the Chair."
+        },
+        {
+          "page": 8192,
+          "text": "The question was taken on the Garofalo motion and the roll was called. There were 64 yeas and 69 nays as follows:"
+        },
+        {
+          "page": 8193,
+          "text": "The motion did not prevail."
+        },
+        {
+          "page": 8193,
+          "text": "The question recurred on the Neu Brindley motion and the roll was called. There were 66 yeas and 67 nays as follows:"
+        },
+        {
+          "page": 8193,
+          "text": "The motion did not prevail."
+        },
+        {
+          "page": 8194,
+          "text": "Winkler moved that when the House adjourns today it adjourn until 3:30 p.m., Thursday, March 17, 2022. The motion prevailed."
+        },
+        {
+          "page": 8194,
+          "text": "Winkler moved that the House adjourn. The motion prevailed, and the Speaker declared the House stands adjourned until 3:30 p.m., Thursday, March 17, 2022."
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:2492",
+          "firstPrintedPage": 8193,
+          "lastPrintedPage": 8193,
+          "question": "The question recurred on the Neu Brindley motion and the roll was called.",
+          "outcome": "The motion did not prevail.",
+          "yeas": 66,
+          "nays": 67,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [],
+          "namedListSha256": "dd7387bf651edec9cae7d1cadb2618732a96c1170acc82334bc8c9084dae2753",
+          "canonicalRosterSha256": "3d51f51b9178f769442f2f3e6d01ad790a44d7d2a680aaf74232f48c90fbe91a",
+          "journalContextSha256": "f277b5a3331236166d8c11010c34355c7d3ff716486e703eabc1c167c32c51c5",
+          "semantic": {
+            "expected": "suspend",
+            "actual": null,
+            "mover": "neu brindley",
+            "actor": "neu brindley",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 8192,
+              "text": "Neu Brindley moved that the rules of the House be so far suspended so that S. F. No. 2677 be recalled from the Committee on Workforce and Business Development Finance and Policy, be given its second and third readings and be placed upon its final passage.",
+              "textSha256": "d1d9610ee7e154b7404c11a1511bf0cae126107b68d75c9c447f1f5d212efd02"
+            },
+            "chainSha256": "43fbf7ed219b3604159b953df2d22013971f49867ecdc6758f67c1a34a18076d",
+            "interveningBills": [],
+            "interveningQuestions": [
+              {
+                "page": 8192,
+                "text": "The question was taken on the Garofalo motion and the roll was called. There were 64 yeas and 69 nays as follows:"
+              }
+            ],
+            "tail": [
+              {
+                "page": 8193,
+                "text": "Wazlawik"
+              },
+              {
+                "page": 8193,
+                "text": "Winkler"
+              },
+              {
+                "page": 8193,
+                "text": "Wolgamott"
+              },
+              {
+                "page": 8193,
+                "text": "Xiong, J."
+              },
+              {
+                "page": 8193,
+                "text": "Xiong, T."
+              },
+              {
+                "page": 8193,
+                "text": "Youakim"
+              },
+              {
+                "page": 8193,
+                "text": "Spk. Hortman"
+              },
+              {
+                "page": 8193,
+                "text": "The motion did not prevail."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:SF3472:2022-03-24:8441:1",
+      "lrlId": "15496",
+      "eventKey": "257:SF3472:2022-03-24:8441:1",
+      "bill": "SF3472",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 60,
+      "detailDate": "2022-03-24",
+      "detailPage": "8441",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF3472",
+      "detailBodySha256": "5a9d2cf0058dff98b246fcab8d893085ae4e1af91aa3a065932a196948d88d8f",
+      "detailBodyBytes": 122587,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0324082.htm",
+        "sha256": "5fd49e7e13a3bb64a65fef59e849b971416fbfb1cf692bdb1666739c64715877",
+        "bytes": 944515,
+        "format": "html",
+        "date": "2022-03-24",
+        "day": 82,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0324082.htm"
+      },
+      "detailPinOrigins": [
+        "broad-replay-part-03"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 1,
+        "description": "S.F. NO. 3472 CALENDAR FOR THE DAY Amendment",
+        "amendment": "DEA3717 Stephenson",
+        "canonicalRosterSha256": "2a7744409db14b2c5a0bbc219e8db5ad47be20f442f6ae53da713541ea316ec5",
+        "namedListSha256": "29376bb301e19f74bd2c16295f622472509cd49183be68ae8b2afc0699ef2b7c"
+      },
+      "stages": {
+        "tallies": 8,
+        "questions": 8,
+        "rosters": 8,
+        "outcomes": 8,
+        "explicitContext": 7
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "PAGE_OR_BILL_CONTEXT_UNRESOLVED",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 1,
+          "alternateCount": 1,
+          "alternates": [
+            {
+              "rollId": "0:1221",
+              "bill": null,
+              "firstPrintedPage": 8441,
+              "lastPrintedPage": 8442,
+              "question": "The question was taken on the Stephenson amendment and the roll was called.",
+              "outcome": "The motion prevailed and the amendment was adopted.",
+              "billAnchor": null,
+              "canonicalRosterSha256": "2a7744409db14b2c5a0bbc219e8db5ad47be20f442f6ae53da713541ea316ec5",
+              "journalContextSha256": "f3bd1f4a4f2f67edc2dbe94cfbeb8ddc3e15d4d5662a8e3351f288cadde8e6c8",
+              "semantic": {
+                "expected": "amendment",
+                "actual": "amendment",
+                "mover": null,
+                "actor": "stephenson",
+                "expectedNested": false,
+                "actualNested": false,
+                "match": true
+              }
+            }
+          ]
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:1221",
+          "firstPrintedPage": 8441,
+          "lastPrintedPage": 8442,
+          "question": "The question was taken on the Stephenson amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment was adopted.",
+          "yeas": 69,
+          "nays": 60,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 8441,
+              "text": "(d) The commissioner shall present the proposal to the chairs and ranking minority members of the legislative committees with jurisdiction over health care policy and finance by December 15, 2023. The proposal must include recommendations on any legislative changes necessary to implement the public option. Any implementation of the proposal that requires a state financial contribution must be contingent on legislative approval."
+            },
+            {
+              "page": 8441,
+              "text": "Sec. 13. TRANSFER."
+            },
+            {
+              "page": 8441,
+              "text": "The commissioner of management and budget shall transfer $110,673,087 from the general fund to the health care access fund by June 30, 2024, for state basic health plan costs related to the loss of federal revenue associated with the extension of the premium security plan through plan year 2023. This is a onetime transfer."
+            },
+            {
+              "page": 8441,
+              "text": "EFFECTIVE DATE. This section is effective January 1, 2023, but only if the continuation of the state innovation waiver described in Laws 2021, First Special Session chapter 7, article 15, section 4, is approved and results in a loss of federal revenue for the state basic health plan for plan year 2023. The commissioner of management and budget shall notify the revisor of statutes upon this occurrence."
+            },
+            {
+              "page": 8441,
+              "text": "Sec. 14. APPROPRIATION."
+            },
+            {
+              "page": 8441,
+              "text": "(a) $500,000 in fiscal year 2023 is appropriated from the general fund to the commissioner of commerce to create and operate the Mental Health Parity and Substance Abuse Accountability Office."
+            },
+            {
+              "page": 8441,
+              "text": "(b) $3,929,000 in fiscal year 2023 is appropriated from the general fund to the commissioner of human services to compare health care service delivery and payment system models under section 11 and to develop proposals for a public option program under section 12. This money is available until June 30, 2024."
+            },
+            {
+              "page": 8441,
+              "text": "Sec. 15. REPEALER."
+            },
+            {
+              "page": 8441,
+              "text": "Minnesota Statutes 2020, section 62E.10, subdivision 2, is repealed.\""
+            },
+            {
+              "page": 8441,
+              "text": "Delete the title and insert:"
+            },
+            {
+              "page": 8441,
+              "text": "\"A bill for an act relating to state government; modifying the comprehensive health association; modifying the Minnesota premium security plan; modifying provisions governing health insurance; requiring certain additional coverage under health plans; establishing a Mental Health Parity and Substance Abuse Accountability Office; requiring a proposal for a public option; requiring a report; transferring money; appropriating money; amending Minnesota Statutes 2020, sections 62E.10, by adding a subdivision; 62E.23, subdivision 3; 62K.06, subdivision 2; 62Q.81, by adding a subdivision; 256B.0625, by adding a subdivision; 256L.03, subdivision 5; Laws 2017, chapter 13, article 1, section 15, as amended; Laws 2021, First Special Session chapter 7, article 15, section 3; proposing coding for new law in Minnesota Statutes, chapter 62Q; repealing Minnesota Statutes 2020, section 62E.10, subdivision 2.\""
+            },
+            {
+              "page": 8441,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "1736b8442cb5eb377954c3ee3017c1439c3c2232b32304491bbb29dfc36dfc55",
+          "canonicalRosterSha256": "2a7744409db14b2c5a0bbc219e8db5ad47be20f442f6ae53da713541ea316ec5",
+          "journalContextSha256": "f3bd1f4a4f2f67edc2dbe94cfbeb8ddc3e15d4d5662a8e3351f288cadde8e6c8",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "stephenson",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 8435,
+              "text": "Stephenson moved to amend S. F. No. 3472, the first engrossment, as follows:",
+              "textSha256": "fbeddea4aba8fcc4dea61b8aa9fa3594e795b5a897812537337df912be8c5fed"
+            },
+            "chainSha256": "340f3372d7e5f70d7ed9a598294551d34fb9143e82eb47c863d009c6ef375aa7",
+            "interveningBills": [
+              "HF3717"
+            ],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 8441,
+                "text": "Sec. 14. APPROPRIATION."
+              },
+              {
+                "page": 8441,
+                "text": "(a) $500,000 in fiscal year 2023 is appropriated from the general fund to the commissioner of commerce to create and operate the Mental Health Parity and Substance Abuse Accountability Office."
+              },
+              {
+                "page": 8441,
+                "text": "(b) $3,929,000 in fiscal year 2023 is appropriated from the general fund to the commissioner of human services to compare health care service delivery and payment system models under section 11 and to develop proposals for a public option program under section 12. This money is available until June 30, 2024."
+              },
+              {
+                "page": 8441,
+                "text": "Sec. 15. REPEALER."
+              },
+              {
+                "page": 8441,
+                "text": "Minnesota Statutes 2020, section 62E.10, subdivision 2, is repealed.\""
+              },
+              {
+                "page": 8441,
+                "text": "Delete the title and insert:"
+              },
+              {
+                "page": 8441,
+                "text": "\"A bill for an act relating to state government; modifying the comprehensive health association; modifying the Minnesota premium security plan; modifying provisions governing health insurance; requiring certain additional coverage under health plans; establishing a Mental Health Parity and Substance Abuse Accountability Office; requiring a proposal for a public option; requiring a report; transferring money; appropriating money; amending Minnesota Statutes 2020, sections 62E.10, by adding a subdivision; 62E.23, subdivision 3; 62K.06, subdivision 2; 62Q.81, by adding a subdivision; 256B.0625, by adding a subdivision; 256L.03, subdivision 5; Laws 2017, chapter 13, article 1, section 15, as amended; Laws 2021, First Special Session chapter 7, article 15, section 3; proposing coding for new law in Minnesota Statutes, chapter 62Q; repealing Minnesota Statutes 2020, section 62E.10, subdivision 2.\""
+              },
+              {
+                "page": 8441,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:1359",
+          "firstPrintedPage": 8442,
+          "lastPrintedPage": 8443,
+          "question": "The question was taken on the O'Driscoll amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 58,
+          "nays": 71,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF3472",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 8442,
+            "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:",
+            "textSha256": "841692edfad2adcde4043de4a06846de6d4f713e4f39f935b6615c78b67c1826"
+          },
+          "contextTail": [
+            {
+              "page": 8442,
+              "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:"
+            },
+            {
+              "page": 8442,
+              "text": "Page 5, delete section 7"
+            },
+            {
+              "page": 8442,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 8442,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 8442,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "e095d2572fbb5b0401e667e0d3418c32ebf264364721c238b6b81ac687673958",
+          "canonicalRosterSha256": "3a5d2f6963c6b61f5a9fed50b694be7fe65823772299e10e6c1d10da33355d6b",
+          "journalContextSha256": "bd4e9345d7ac541e11f1a4d6cd4f9efd340c3a7691fb505ec8e22fd327e3e50b",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "o'driscoll",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 8442,
+              "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:",
+              "textSha256": "841692edfad2adcde4043de4a06846de6d4f713e4f39f935b6615c78b67c1826"
+            },
+            "chainSha256": "7500ace96dd3bd23039345851d632f3ef976467d4a462942987f79c34415b131",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 8442,
+                "text": "Torkelson"
+              },
+              {
+                "page": 8442,
+                "text": "Urdahl"
+              },
+              {
+                "page": 8442,
+                "text": "The motion prevailed and the amendment was adopted."
+              },
+              {
+                "page": 8442,
+                "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:"
+              },
+              {
+                "page": 8442,
+                "text": "Page 5, delete section 7"
+              },
+              {
+                "page": 8442,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 8442,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 8442,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:1499",
+          "firstPrintedPage": 8443,
+          "lastPrintedPage": 8444,
+          "question": "The question was taken on the O'Driscoll amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 59,
+          "nays": 70,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF3472",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 8443,
+            "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:",
+            "textSha256": "841692edfad2adcde4043de4a06846de6d4f713e4f39f935b6615c78b67c1826"
+          },
+          "contextTail": [
+            {
+              "page": 8443,
+              "text": "Schomacker was excused for the remainder of today's session."
+            },
+            {
+              "page": 8443,
+              "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:"
+            },
+            {
+              "page": 8443,
+              "text": "Page 9, delete section 13 and insert:"
+            },
+            {
+              "page": 8443,
+              "text": "\"Sec. 13. TRANSFER."
+            },
+            {
+              "page": 8443,
+              "text": "The commissioner of management and budget shall transfer $110,673,087 from the general fund to the Minnesota premium security plan account in fiscal year 2023."
+            },
+            {
+              "page": 8443,
+              "text": "EFFECTIVE DATE. This section is effective upon federal approval of the continuation of the state innovation waiver described in Laws 2021, First Special Session chapter 7, article 15, section 4. The commissioner of commerce shall notify the revisor of statutes when federal approval is obtained.\""
+            },
+            {
+              "page": 8443,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "73a52c1ca0184c475341b497f883da15a4a31f9279cab5c8d272360654033130",
+          "canonicalRosterSha256": "5e3631d1cecb51da1c24298fe19b2638056cbccefb524f261c3ea18d0b53159d",
+          "journalContextSha256": "8926ea19e3f939b678e685548ed79a4765843a13bf0484e50541fde20b1440d4",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "o'driscoll",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 8443,
+              "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:",
+              "textSha256": "841692edfad2adcde4043de4a06846de6d4f713e4f39f935b6615c78b67c1826"
+            },
+            "chainSha256": "1c271722a26171159892fe8810e58b20c3e25e4667bcfb561509b8d654a6d452",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 8443,
+                "text": "The motion did not prevail and the amendment was not adopted."
+              },
+              {
+                "page": 8443,
+                "text": "Schomacker was excused for the remainder of today's session."
+              },
+              {
+                "page": 8443,
+                "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:"
+              },
+              {
+                "page": 8443,
+                "text": "Page 9, delete section 13 and insert:"
+              },
+              {
+                "page": 8443,
+                "text": "\"Sec. 13. TRANSFER."
+              },
+              {
+                "page": 8443,
+                "text": "The commissioner of management and budget shall transfer $110,673,087 from the general fund to the Minnesota premium security plan account in fiscal year 2023."
+              },
+              {
+                "page": 8443,
+                "text": "EFFECTIVE DATE. This section is effective upon federal approval of the continuation of the state innovation waiver described in Laws 2021, First Special Session chapter 7, article 15, section 4. The commissioner of commerce shall notify the revisor of statutes when federal approval is obtained.\""
+              },
+              {
+                "page": 8443,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 8441,
+          "text": "The question was taken on the Stephenson amendment and the roll was called. There were 69 yeas and 60 nays as follows:"
+        },
+        {
+          "page": 8442,
+          "text": "The motion prevailed and the amendment was adopted."
+        },
+        {
+          "page": 8442,
+          "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:"
+        },
+        {
+          "page": 8442,
+          "text": "The question was taken on the O'Driscoll amendment and the roll was called. There were 58 yeas and 71 nays as follows:"
+        },
+        {
+          "page": 8443,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        },
+        {
+          "page": 8443,
+          "text": "O'Driscoll moved to amend S. F. No. 3472, the first engrossment, as amended, as follows:"
+        },
+        {
+          "page": 8443,
+          "text": "The question was taken on the O'Driscoll amendment and the roll was called. There were 59 yeas and 70 nays as follows:"
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:1221",
+          "firstPrintedPage": 8441,
+          "lastPrintedPage": 8442,
+          "question": "The question was taken on the Stephenson amendment and the roll was called.",
+          "outcome": "The motion prevailed and the amendment was adopted.",
+          "yeas": 69,
+          "nays": 60,
+          "choices": {
+            "15393": null,
+            "15496": "nay",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 8441,
+              "text": "(d) The commissioner shall present the proposal to the chairs and ranking minority members of the legislative committees with jurisdiction over health care policy and finance by December 15, 2023. The proposal must include recommendations on any legislative changes necessary to implement the public option. Any implementation of the proposal that requires a state financial contribution must be contingent on legislative approval."
+            },
+            {
+              "page": 8441,
+              "text": "Sec. 13. TRANSFER."
+            },
+            {
+              "page": 8441,
+              "text": "The commissioner of management and budget shall transfer $110,673,087 from the general fund to the health care access fund by June 30, 2024, for state basic health plan costs related to the loss of federal revenue associated with the extension of the premium security plan through plan year 2023. This is a onetime transfer."
+            },
+            {
+              "page": 8441,
+              "text": "EFFECTIVE DATE. This section is effective January 1, 2023, but only if the continuation of the state innovation waiver described in Laws 2021, First Special Session chapter 7, article 15, section 4, is approved and results in a loss of federal revenue for the state basic health plan for plan year 2023. The commissioner of management and budget shall notify the revisor of statutes upon this occurrence."
+            },
+            {
+              "page": 8441,
+              "text": "Sec. 14. APPROPRIATION."
+            },
+            {
+              "page": 8441,
+              "text": "(a) $500,000 in fiscal year 2023 is appropriated from the general fund to the commissioner of commerce to create and operate the Mental Health Parity and Substance Abuse Accountability Office."
+            },
+            {
+              "page": 8441,
+              "text": "(b) $3,929,000 in fiscal year 2023 is appropriated from the general fund to the commissioner of human services to compare health care service delivery and payment system models under section 11 and to develop proposals for a public option program under section 12. This money is available until June 30, 2024."
+            },
+            {
+              "page": 8441,
+              "text": "Sec. 15. REPEALER."
+            },
+            {
+              "page": 8441,
+              "text": "Minnesota Statutes 2020, section 62E.10, subdivision 2, is repealed.\""
+            },
+            {
+              "page": 8441,
+              "text": "Delete the title and insert:"
+            },
+            {
+              "page": 8441,
+              "text": "\"A bill for an act relating to state government; modifying the comprehensive health association; modifying the Minnesota premium security plan; modifying provisions governing health insurance; requiring certain additional coverage under health plans; establishing a Mental Health Parity and Substance Abuse Accountability Office; requiring a proposal for a public option; requiring a report; transferring money; appropriating money; amending Minnesota Statutes 2020, sections 62E.10, by adding a subdivision; 62E.23, subdivision 3; 62K.06, subdivision 2; 62Q.81, by adding a subdivision; 256B.0625, by adding a subdivision; 256L.03, subdivision 5; Laws 2017, chapter 13, article 1, section 15, as amended; Laws 2021, First Special Session chapter 7, article 15, section 3; proposing coding for new law in Minnesota Statutes, chapter 62Q; repealing Minnesota Statutes 2020, section 62E.10, subdivision 2.\""
+            },
+            {
+              "page": 8441,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "1736b8442cb5eb377954c3ee3017c1439c3c2232b32304491bbb29dfc36dfc55",
+          "canonicalRosterSha256": "2a7744409db14b2c5a0bbc219e8db5ad47be20f442f6ae53da713541ea316ec5",
+          "journalContextSha256": "f3bd1f4a4f2f67edc2dbe94cfbeb8ddc3e15d4d5662a8e3351f288cadde8e6c8",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": null,
+            "actor": "stephenson",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 8435,
+              "text": "Stephenson moved to amend S. F. No. 3472, the first engrossment, as follows:",
+              "textSha256": "fbeddea4aba8fcc4dea61b8aa9fa3594e795b5a897812537337df912be8c5fed"
+            },
+            "chainSha256": "340f3372d7e5f70d7ed9a598294551d34fb9143e82eb47c863d009c6ef375aa7",
+            "interveningBills": [
+              "HF3717"
+            ],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 8441,
+                "text": "Sec. 14. APPROPRIATION."
+              },
+              {
+                "page": 8441,
+                "text": "(a) $500,000 in fiscal year 2023 is appropriated from the general fund to the commissioner of commerce to create and operate the Mental Health Parity and Substance Abuse Accountability Office."
+              },
+              {
+                "page": 8441,
+                "text": "(b) $3,929,000 in fiscal year 2023 is appropriated from the general fund to the commissioner of human services to compare health care service delivery and payment system models under section 11 and to develop proposals for a public option program under section 12. This money is available until June 30, 2024."
+              },
+              {
+                "page": 8441,
+                "text": "Sec. 15. REPEALER."
+              },
+              {
+                "page": 8441,
+                "text": "Minnesota Statutes 2020, section 62E.10, subdivision 2, is repealed.\""
+              },
+              {
+                "page": 8441,
+                "text": "Delete the title and insert:"
+              },
+              {
+                "page": 8441,
+                "text": "\"A bill for an act relating to state government; modifying the comprehensive health association; modifying the Minnesota premium security plan; modifying provisions governing health insurance; requiring certain additional coverage under health plans; establishing a Mental Health Parity and Substance Abuse Accountability Office; requiring a proposal for a public option; requiring a report; transferring money; appropriating money; amending Minnesota Statutes 2020, sections 62E.10, by adding a subdivision; 62E.23, subdivision 3; 62K.06, subdivision 2; 62Q.81, by adding a subdivision; 256B.0625, by adding a subdivision; 256L.03, subdivision 5; Laws 2017, chapter 13, article 1, section 15, as amended; Laws 2021, First Special Session chapter 7, article 15, section 3; proposing coding for new law in Minnesota Statutes, chapter 62Q; repealing Minnesota Statutes 2020, section 62E.10, subdivision 2.\""
+              },
+              {
+                "page": 8441,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    },
+    {
+      "key": "15496:257:SF4410:2022-05-03:12677:4",
+      "lrlId": "15496",
+      "eventKey": "257:SF4410:2022-05-03:12677:4",
+      "bill": "SF4410",
+      "choice": "yea",
+      "yeas": 62,
+      "nays": 69,
+      "detailDate": "2022-05-03",
+      "detailPage": "12677",
+      "detailSourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF4410",
+      "detailBodySha256": "3f8a5bace72c8b8aa88b69cf4e3aefc8e8c696c0d91d73e321a849c18ca6dc66",
+      "detailBodyBytes": 146910,
+      "journal": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm",
+        "sha256": "be95ac0169317ec4c55841ca5cd1cecd4948ca8dc41ff727cc9c019b23621159",
+        "bytes": 776365,
+        "format": "html",
+        "date": "2022-05-03",
+        "day": 101,
+        "htmlUrl": "https://www.house.mn.gov/cco/journals/2021-22/J0503101.htm"
+      },
+      "detailPinOrigins": [
+        "broad-replay-part-03"
+      ],
+      "priorTier": "HOLD",
+      "alternateParsedPins": [],
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "newStrongPromotion": false,
+      "panel": {
+        "ordinal": 4,
+        "description": "S.F. NO. 4410 CALENDAR FOR THE DAY Unofficial Eng. Amendment",
+        "amendment": "S4410A30 Kiel",
+        "canonicalRosterSha256": "6f658187738818e4fedb48919e1b478b55d0911ea96a95932e0c49a576b9fa2f",
+        "namedListSha256": "106e622da3d2df0d7c1f8c503e1bfa9458e2d6ed3b7c6e1d652da70d6034a5ae"
+      },
+      "stages": {
+        "tallies": 11,
+        "questions": 11,
+        "rosters": 11,
+        "outcomes": 11,
+        "explicitContext": 9
+      },
+      "priorAssessment": {
+        "status": "HOLD",
+        "reason": "ROSTER_ON_OTHER_PAGE",
+        "diag": {
+          "tupleCount": 0,
+          "rosterMatchCount": 0,
+          "semanticMatchCount": 0,
+          "fullRosterAnywhere": 2,
+          "alternateCount": 0,
+          "alternates": []
+        }
+      },
+      "nearPageParsedRolls": [
+        {
+          "rollId": "0:1798",
+          "firstPrintedPage": 12679,
+          "lastPrintedPage": 12679,
+          "question": "The question was taken on the Haley amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 63,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF4410",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12674,
+            "text": "Haley moved to amend S. F. No. 4410, the unofficial engrossment, as amended, as follows:",
+            "textSha256": "0ccb923e72c52134bc735192808d20ee503e17ff46c76fb2720e41d6cb28a3fc"
+          },
+          "contextTail": [
+            {
+              "page": 12678,
+              "text": "(c) Notwithstanding Minnesota Statutes, section 256B.4914, subdivision 5b, clause (2), as added by amendment in this act, on January 1, 2023, the commissioner shall adjust the data used to update the client and programming support, transportation, and program facility cost component values by using up to the most recently available data. If the estimated cost of fully implementing the rate adjustment in this paragraph exceeds the three-year appropriation target, the commissioner shall proportionately reduce the estimated change to component values to reach the target."
+            },
+            {
+              "page": 12678,
+              "text": "(d) Notwithstanding the provision in Minnesota Statutes, section 256B.4914, subdivision 5f, paragraph (a), as added by amendment in this act, requiring a biennial update of the competitive workforce factor, on January 1, 2024, the commissioner shall update the competitive workforce factor. If the estimated cost of fully implementing the rate adjustment in this paragraph exceeds the three-year appropriation target, the commissioner shall cap the increase in the competitive workforce factor to reach the target."
+            },
+            {
+              "page": 12678,
+              "text": "(e) Notwithstanding the provision in Minnesota Statutes, section 256B.4914, subdivision 5, paragraph (b), as amended in this act, on January 1, 2024, the commissioner shall update the base wage index in Minnesota Statutes, section 256B.4914, subdivision 5a, based on the most recently available wage data by SOC from the Bureau of Labor Statistics. If the estimated cost of fully implementing the rate adjustment in this paragraph exceeds the three‐year appropriation target, the commissioner shall proportionately reduce the estimated change to component values to reach the target."
+            },
+            {
+              "page": 12678,
+              "text": "(f) Notwithstanding the provision in Minnesota Statutes, section 256B.4914, subdivision 5b, as amended in this act, on January 1, 2024, the commissioner shall update the client and programming support, transportation, and program facility cost component values based on the most recently available wage data by SOC from the Bureau of Labor Statistics. If the estimated cost of fully implementing the rate adjustment in this paragraph exceeds the three‐year appropriation target, the commissioner shall proportionately reduce the estimated change to component values to reach the target."
+            },
+            {
+              "page": 12678,
+              "text": "Subd. 2. Spending requirements. A program or provider that receives a rate increase under this section is subject to the requirements of Minnesota Statutes, section 256B.4914, subdivision 5e.\""
+            },
+            {
+              "page": 12678,
+              "text": "Page 826, line 17, delete \"96,704,000\" and insert \"97,254,000\""
+            },
+            {
+              "page": 12678,
+              "text": "Page 827, line 13, delete \"$9,679,000\" and insert \"$9,789,000\""
+            },
+            {
+              "page": 12678,
+              "text": "Page 832, line 28, delete \"(75,208,000)\" and insert \"(69,562,000)\""
+            },
+            {
+              "page": 12678,
+              "text": "Page 854, line 2, delete \"6,501,000\" and insert \"305,000\""
+            },
+            {
+              "page": 12678,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 12678,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 12678,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "c69b713ea1093ccdd6148b5a2577cd9e33b03cf6209281e5574ade27ed40cfd6",
+          "canonicalRosterSha256": "fcda9e280688214d851da0494816483c238f9608a479a9a13f567dbfaf17e1ab",
+          "journalContextSha256": "fdb910c7e0c049e60895848d8ac3808a64ab7fd4329a06992a1cebfd5126a7e8",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kiel",
+            "actor": "haley",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 12674,
+              "text": "Haley moved to amend S. F. No. 4410, the unofficial engrossment, as amended, as follows:",
+              "textSha256": "0ccb923e72c52134bc735192808d20ee503e17ff46c76fb2720e41d6cb28a3fc"
+            },
+            "chainSha256": "e3345d588966efa5acaf027e476ff1983695172195a8867ff19e593960d49651",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 12678,
+                "text": "Subd. 2. Spending requirements. A program or provider that receives a rate increase under this section is subject to the requirements of Minnesota Statutes, section 256B.4914, subdivision 5e.\""
+              },
+              {
+                "page": 12678,
+                "text": "Page 826, line 17, delete \"96,704,000\" and insert \"97,254,000\""
+              },
+              {
+                "page": 12678,
+                "text": "Page 827, line 13, delete \"$9,679,000\" and insert \"$9,789,000\""
+              },
+              {
+                "page": 12678,
+                "text": "Page 832, line 28, delete \"(75,208,000)\" and insert \"(69,562,000)\""
+              },
+              {
+                "page": 12678,
+                "text": "Page 854, line 2, delete \"6,501,000\" and insert \"305,000\""
+              },
+              {
+                "page": 12678,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 12678,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 12678,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "nearPageRelevantBlocks": [
+        {
+          "page": 12679,
+          "text": "The question was taken on the Haley amendment and the roll was called. There were 63 yeas and 69 nays as follows:"
+        },
+        {
+          "page": 12679,
+          "text": "The motion did not prevail and the amendment was not adopted."
+        }
+      ],
+      "exactRosterMatches": [
+        {
+          "rollId": "0:540",
+          "firstPrintedPage": 12657,
+          "lastPrintedPage": 12657,
+          "question": "The question was taken on the Backer amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 62,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": "SF4410",
+          "contextMethod": "explicit_local_reference_and_question_context",
+          "billAnchor": {
+            "page": 12656,
+            "text": "Backer moved to amend S. F. No. 4410, the unofficial engrossment, as amended, as follows:",
+            "textSha256": "181d28118568038d849bb2e46033715d2c006abd267e475a336a3479747dc2dc"
+          },
+          "contextTail": [
+            {
+              "page": 12656,
+              "text": "Backer moved to amend S. F. No. 4410, the unofficial engrossment, as amended, as follows:"
+            },
+            {
+              "page": 12656,
+              "text": "Page 269, after line 17, insert:"
+            },
+            {
+              "page": 12656,
+              "text": "\"Section 1. Minnesota Statutes 2020, section 144E.35, is amended to read:"
+            },
+            {
+              "page": 12656,
+              "text": "144E.35 REIMBURSEMENT TO NONPROFIT AMBULANCE SERVICES FOR VOLUNTEER EDUCATION COSTS."
+            },
+            {
+              "page": 12656,
+              "text": "Subdivision 1. Repayment for volunteer education. A licensed ambulance service shall be reimbursed by the board for the necessary expense of the initial education of a volunteer ambulance attendant upon successful completion by the attendant of an EMT education course, or a continuing education course for EMT care, or both, which has been approved by the board, pursuant to section 144E.285. Reimbursement may include tuition, transportation, food, lodging, hourly payment for the time spent in the education course, and other necessary expenditures, except that in no instance shall a volunteer ambulance attendant be reimbursed more than $600 $900 for successful completion of an initial education course, and $275 $375 for successful completion of a continuing education course."
+            },
+            {
+              "page": 12656,
+              "text": "Subd. 2. Reimbursement provisions. Reimbursement will must be paid under provisions of this section when documentation is provided the board that the individual has served for one year from the date of the final certification exam as an active member of a Minnesota licensed ambulance service.\""
+            },
+            {
+              "page": 12657,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 12657,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 12657,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "af540351fe299251cc09a0f64ac201774a88e00df197c22593500c6a7fc77a3a",
+          "canonicalRosterSha256": "6f658187738818e4fedb48919e1b478b55d0911ea96a95932e0c49a576b9fa2f",
+          "journalContextSha256": "3fb25cfe46cf531549e42633070b40e2b6576db1f0f214777795045f4edbc8aa",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kiel",
+            "actor": "backer",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": false
+          },
+          "context": {
+            "anchor": {
+              "page": 12656,
+              "text": "Backer moved to amend S. F. No. 4410, the unofficial engrossment, as amended, as follows:",
+              "textSha256": "181d28118568038d849bb2e46033715d2c006abd267e475a336a3479747dc2dc"
+            },
+            "chainSha256": "d8bec942abe32e6e5ecab4ff37d7010f2b4f0b203dbee963191880d5cbfdcd60",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 12656,
+                "text": "Page 269, after line 17, insert:"
+              },
+              {
+                "page": 12656,
+                "text": "\"Section 1. Minnesota Statutes 2020, section 144E.35, is amended to read:"
+              },
+              {
+                "page": 12656,
+                "text": "144E.35 REIMBURSEMENT TO NONPROFIT AMBULANCE SERVICES FOR VOLUNTEER EDUCATION COSTS."
+              },
+              {
+                "page": 12656,
+                "text": "Subdivision 1. Repayment for volunteer education. A licensed ambulance service shall be reimbursed by the board for the necessary expense of the initial education of a volunteer ambulance attendant upon successful completion by the attendant of an EMT education course, or a continuing education course for EMT care, or both, which has been approved by the board, pursuant to section 144E.285. Reimbursement may include tuition, transportation, food, lodging, hourly payment for the time spent in the education course, and other necessary expenditures, except that in no instance shall a volunteer ambulance attendant be reimbursed more than $600 $900 for successful completion of an initial education course, and $275 $375 for successful completion of a continuing education course."
+              },
+              {
+                "page": 12656,
+                "text": "Subd. 2. Reimbursement provisions. Reimbursement will must be paid under provisions of this section when documentation is provided the board that the individual has served for one year from the date of the final certification exam as an active member of a Minnesota licensed ambulance service.\""
+              },
+              {
+                "page": 12657,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 12657,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 12657,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        },
+        {
+          "rollId": "0:861",
+          "firstPrintedPage": 12667,
+          "lastPrintedPage": 12668,
+          "question": "The question was taken on the Kiel amendment and the roll was called.",
+          "outcome": "The motion did not prevail and the amendment was not adopted.",
+          "yeas": 62,
+          "nays": 69,
+          "choices": {
+            "15393": null,
+            "15496": "yea",
+            "15524": null
+          },
+          "bill": null,
+          "contextMethod": null,
+          "billAnchor": null,
+          "contextTail": [
+            {
+              "page": 12667,
+              "text": "Page 854, line 2, delete \"6,501,000\" and insert \"-0-\""
+            },
+            {
+              "page": 12667,
+              "text": "Page 854, line 19, delete \"266,731,000\" and insert \"260,771,000\""
+            },
+            {
+              "page": 12667,
+              "text": "Page 854, line 22, delete \"259,187,000\" and insert \"253,227,000\""
+            },
+            {
+              "page": 12667,
+              "text": "Page 854, line 28, delete \"201,635,000\" and insert \"195,675,000\""
+            },
+            {
+              "page": 12667,
+              "text": "Page 865, line 14, delete \"$15,000,000\" and insert \"$9,040,000\""
+            },
+            {
+              "page": 12667,
+              "text": "Page 870, line 27, delete \"7,775,000\" and insert \"-0-\""
+            },
+            {
+              "page": 12667,
+              "text": "Page 870, delete lines 28 to 30"
+            },
+            {
+              "page": 12667,
+              "text": "Page 870, line 31, delete \"for\""
+            },
+            {
+              "page": 12667,
+              "text": "Page 870, line 32, delete \"this appropriation\""
+            },
+            {
+              "page": 12667,
+              "text": "Renumber the sections in sequence and correct the internal references"
+            },
+            {
+              "page": 12667,
+              "text": "Amend the title accordingly"
+            },
+            {
+              "page": 12667,
+              "text": "A roll call was requested and properly seconded."
+            }
+          ],
+          "namedListSha256": "af540351fe299251cc09a0f64ac201774a88e00df197c22593500c6a7fc77a3a",
+          "canonicalRosterSha256": "6f658187738818e4fedb48919e1b478b55d0911ea96a95932e0c49a576b9fa2f",
+          "journalContextSha256": "ea037167083984cd1a35bd4b9eec5b09e6601efcac50c2204d76f3b74315ac9f",
+          "semantic": {
+            "expected": "amendment",
+            "actual": "amendment",
+            "mover": "kiel",
+            "actor": "kiel",
+            "expectedNested": false,
+            "actualNested": false,
+            "match": true
+          },
+          "context": {
+            "anchor": {
+              "page": 12660,
+              "text": "Kiel moved to amend S. F. No. 4410, the unofficial engrossment, as amended, as follows:",
+              "textSha256": "8c53b43a451e72f4a6956f3a51a36024ad06678aec8df47b36de4b6e83423a3b"
+            },
+            "chainSha256": "9e99e138b82a7264ead57ce68500b640f6b3889045123cbc53160a178a0e87b6",
+            "interveningBills": [],
+            "interveningQuestions": [],
+            "tail": [
+              {
+                "page": 12667,
+                "text": "Page 865, line 14, delete \"$15,000,000\" and insert \"$9,040,000\""
+              },
+              {
+                "page": 12667,
+                "text": "Page 870, line 27, delete \"7,775,000\" and insert \"-0-\""
+              },
+              {
+                "page": 12667,
+                "text": "Page 870, delete lines 28 to 30"
+              },
+              {
+                "page": 12667,
+                "text": "Page 870, line 31, delete \"for\""
+              },
+              {
+                "page": 12667,
+                "text": "Page 870, line 32, delete \"this appropriation\""
+              },
+              {
+                "page": 12667,
+                "text": "Renumber the sections in sequence and correct the internal references"
+              },
+              {
+                "page": 12667,
+                "text": "Amend the title accordingly"
+              },
+              {
+                "page": 12667,
+                "text": "A roll call was requested and properly seconded."
+              }
+            ]
+          }
+        }
+      ],
+      "knownCompetitors": [
+        {
+          "key": "15496:257:SF4410:2022-05-03:12657:3",
+          "page": "12657"
+        }
+      ],
+      "status": "EXACT_ROSTER_REVIEW_REQUIRED",
+      "visualReview": false
+    }
+  ],
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "newStrongPromotion": false,
+  "activationAllowed": false
+}

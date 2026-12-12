@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": "2027-mn-special-session-hf5-source-alias-v1",
+  "ownerIssue": 1697,
+  "observedOn": "2026-12-06",
+  "runId": 47718746642,
+  "jobId": 146301131189,
+  "diagnosticHead": "eaca8bfaef5d5a62e5a8e571aef995c6e10e0f30",
+  "automation": {
+    "details": [
+      {
+        "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+        "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+        "bodyBytes": 127834,
+        "totalPanels": 8,
+        "rawBodyRetained": false
+      },
+      {
+        "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+        "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+        "bodyBytes": 127852,
+        "totalPanels": 8,
+        "rawBodyRetained": false
+      }
+    ],
+    "journals": [
+      {
+        "session": "252",
+        "date": "2020-06-12",
+        "day": 1,
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm",
+        "bodySha256": "e32f8505342751b0dc972331a60f2e3aeb50713ca2c8017e158242d591209572",
+        "bodyBytes": 623854,
+        "headers": 34,
+        "parsedRolls": 7,
+        "rawBodyRetained": false
+      }
+    ],
+    "holds": [
+      {
+        "session": "251",
+        "date": "2019-05-24",
+        "day": 1,
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "state": "SIZE"
+      }
+    ],
+    "groups": [
+      {
+        "lrlId": "15496",
+        "keys": [
+          "251:HF5:2020-06-12:23:1",
+          "252:HF5:2020-06-12:23:1"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H. F. No. 5",
+          "Winkler Motion to Declare Urgency"
+        ],
+        "publisherAmendment": [],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "keys": [
+          "251:HF5:2020-06-12:23:1",
+          "252:HF5:2020-06-12:23:1"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H. F. No. 5",
+          "Winkler Motion to Declare Urgency"
+        ],
+        "publisherAmendment": [],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "keys": [
+          "251:HF5:2020-06-12:23:2",
+          "252:HF5:2020-06-12:23:2"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H. F. No. 5",
+          "Passage"
+        ],
+        "publisherAmendment": [],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "keys": [
+          "251:HF5:2020-06-12:23:2",
+          "252:HF5:2020-06-12:23:2"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H. F. No. 5",
+          "Passage"
+        ],
+        "publisherAmendment": [],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "keys": [
+          "251:HF5:2019-05-25:24:3",
+          "252:HF5:2019-05-25:24:3"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "Swedzinski"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "keys": [
+          "251:HF5:2019-05-25:24:3",
+          "252:HF5:2019-05-25:24:3"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "Swedzinski"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "keys": [
+          "251:HF5:2019-05-25:26:4",
+          "252:HF5:2019-05-25:26:4"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "Torkelson"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "keys": [
+          "251:HF5:2019-05-25:26:4",
+          "252:HF5:2019-05-25:26:4"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "Torkelson"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "keys": [
+          "251:HF5:2019-05-25:27:5",
+          "252:HF5:2019-05-25:27:5"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "O'Driscoll"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "keys": [
+          "251:HF5:2019-05-25:27:5",
+          "252:HF5:2019-05-25:27:5"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "O'Driscoll"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "keys": [
+          "251:HF5:2019-05-25:28:6",
+          "252:HF5:2019-05-25:28:6"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "Davids"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "keys": [
+          "251:HF5:2019-05-25:28:6",
+          "252:HF5:2019-05-25:28:6"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "Davids"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "keys": [
+          "251:HF5:2019-05-25:30:7",
+          "252:HF5:2019-05-25:30:7"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "Hertaus"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "keys": [
+          "251:HF5:2019-05-25:30:7",
+          "252:HF5:2019-05-25:30:7"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Amendment"
+        ],
+        "publisherAmendment": [
+          "Hertaus"
+        ],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "keys": [
+          "251:HF5:2019-05-25:32:8",
+          "252:HF5:2019-05-25:32:8"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Passage"
+        ],
+        "publisherAmendment": [],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "keys": [
+          "251:HF5:2019-05-25:32:8",
+          "252:HF5:2019-05-25:32:8"
+        ],
+        "panelsEqual": true,
+        "publisherDescription": [
+          "H.F. NO. 5",
+          "Passage"
+        ],
+        "publisherAmendment": [],
+        "matchingJournalRolls": 0,
+        "status": "hold",
+        "canonicalKey": null,
+        "journal": null,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      }
+    ],
+    "summary": {
+      "groups": 16,
+      "confirmed": 0,
+      "held": 16,
+      "rawBodiesRetained": 0,
+      "newVotesInserted": 0,
+      "bytes": 879540
+    }
+  },
+  "manualReview": {
+    "sourceMethod": "official HTML publisher journal text; manually inspected bill context, named choices, tallies, question and disposition; normalized question/outcome labels; not archived or byte-pinned except 2020 journal probe",
+    "rows": [
+      {
+        "lrlId": "15496",
+        "canonicalCandidateKey": "252:HF5:2020-06-12:23:1",
+        "aliasCandidateKey": "251:HF5:2020-06-12:23:1",
+        "detailDate": "2020-06-12",
+        "journalLegislativeDate": "2020-06-12",
+        "bill": "HF5",
+        "choice": "yea",
+        "yeas": 132,
+        "nays": 1,
+        "detailPage": "23",
+        "printedPageRange": [
+          22,
+          23
+        ],
+        "question": "Winkler motion declaring urgency and suspending rules for HF5",
+        "outcome": "motion prevailed",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm",
+        "publisherLineLocators": {
+          "billContext": 1325,
+          "question": 1332,
+          "munson": 1507,
+          "cantrell": 1366,
+          "outcome": 1614
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2020-06-12:23:1"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2020-06-12:23:1"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "canonicalCandidateKey": "252:HF5:2020-06-12:23:1",
+        "aliasCandidateKey": "251:HF5:2020-06-12:23:1",
+        "detailDate": "2020-06-12",
+        "journalLegislativeDate": "2020-06-12",
+        "bill": "HF5",
+        "choice": "yea",
+        "yeas": 132,
+        "nays": 1,
+        "detailPage": "23",
+        "printedPageRange": [
+          22,
+          23
+        ],
+        "question": "Winkler motion declaring urgency and suspending rules for HF5",
+        "outcome": "motion prevailed",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm",
+        "publisherLineLocators": {
+          "billContext": 1325,
+          "question": 1332,
+          "munson": 1507,
+          "cantrell": 1366,
+          "outcome": 1614
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2020-06-12:23:1"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2020-06-12:23:1"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "canonicalCandidateKey": "252:HF5:2020-06-12:23:2",
+        "aliasCandidateKey": "251:HF5:2020-06-12:23:2",
+        "detailDate": "2020-06-12",
+        "journalLegislativeDate": "2020-06-12",
+        "bill": "HF5",
+        "choice": "nay",
+        "yeas": 129,
+        "nays": 5,
+        "detailPage": "23",
+        "printedPageRange": [
+          23,
+          24
+        ],
+        "question": "Final passage of HF5",
+        "outcome": "passed; title agreed to",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm",
+        "publisherLineLocators": {
+          "billContext": 1623,
+          "question": 1628,
+          "munson": 1911,
+          "cantrell": 1660,
+          "outcome": 1917
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2020-06-12:23:2"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2020-06-12:23:2"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "canonicalCandidateKey": "252:HF5:2020-06-12:23:2",
+        "aliasCandidateKey": "251:HF5:2020-06-12:23:2",
+        "detailDate": "2020-06-12",
+        "journalLegislativeDate": "2020-06-12",
+        "bill": "HF5",
+        "choice": "yea",
+        "yeas": 129,
+        "nays": 5,
+        "detailPage": "23",
+        "printedPageRange": [
+          23,
+          24
+        ],
+        "question": "Final passage of HF5",
+        "outcome": "passed; title agreed to",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0612001.htm",
+        "publisherLineLocators": {
+          "billContext": 1623,
+          "question": 1628,
+          "munson": 1911,
+          "cantrell": 1660,
+          "outcome": 1917
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2020-06-12:23:2"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2020-06-12:23:2"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": false,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:24:3",
+        "aliasCandidateKey": "252:HF5:2019-05-25:24:3",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "yea",
+        "yeas": 54,
+        "nays": 73,
+        "detailPage": "24",
+        "printedPageRange": [
+          23,
+          24
+        ],
+        "question": "Swedzinski amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 2075,
+          "question": 2121,
+          "munson": 2196,
+          "cantrell": 2254,
+          "outcome": 2390
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:24:3"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:24:3"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:24:3",
+        "aliasCandidateKey": "252:HF5:2019-05-25:24:3",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "nay",
+        "yeas": 54,
+        "nays": 73,
+        "detailPage": "24",
+        "printedPageRange": [
+          23,
+          24
+        ],
+        "question": "Swedzinski amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 2075,
+          "question": 2121,
+          "munson": 2196,
+          "cantrell": 2254,
+          "outcome": 2390
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:24:3"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:24:3"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:26:4",
+        "aliasCandidateKey": "252:HF5:2019-05-25:26:4",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "yea",
+        "yeas": 54,
+        "nays": 74,
+        "detailPage": "26",
+        "printedPageRange": [
+          25,
+          27
+        ],
+        "question": "Torkelson amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 2398,
+          "question": 2470,
+          "munson": 2545,
+          "cantrell": 2600,
+          "outcome": 2745
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:26:4"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:26:4"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:26:4",
+        "aliasCandidateKey": "252:HF5:2019-05-25:26:4",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "nay",
+        "yeas": 54,
+        "nays": 74,
+        "detailPage": "26",
+        "printedPageRange": [
+          25,
+          27
+        ],
+        "question": "Torkelson amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 2398,
+          "question": 2470,
+          "munson": 2545,
+          "cantrell": 2600,
+          "outcome": 2745
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:26:4"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:26:4"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:27:5",
+        "aliasCandidateKey": "252:HF5:2019-05-25:27:5",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "yea",
+        "yeas": 53,
+        "nays": 75,
+        "detailPage": "27",
+        "printedPageRange": [
+          27,
+          28
+        ],
+        "question": "O'Driscoll amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 2751,
+          "question": 2797,
+          "munson": 2870,
+          "cantrell": 2931,
+          "outcome": 3072
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:27:5"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:27:5"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:27:5",
+        "aliasCandidateKey": "252:HF5:2019-05-25:27:5",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "nay",
+        "yeas": 53,
+        "nays": 75,
+        "detailPage": "27",
+        "printedPageRange": [
+          27,
+          28
+        ],
+        "question": "O'Driscoll amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 2751,
+          "question": 2797,
+          "munson": 2870,
+          "cantrell": 2931,
+          "outcome": 3072
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:27:5"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:27:5"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:28:6",
+        "aliasCandidateKey": "252:HF5:2019-05-25:28:6",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "yea",
+        "yeas": 54,
+        "nays": 73,
+        "detailPage": "28",
+        "printedPageRange": [
+          28,
+          29
+        ],
+        "question": "Davids amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 3078,
+          "question": 3103,
+          "munson": 3178,
+          "cantrell": 3236,
+          "outcome": 3378
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:28:6"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:28:6"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:28:6",
+        "aliasCandidateKey": "252:HF5:2019-05-25:28:6",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "nay",
+        "yeas": 54,
+        "nays": 73,
+        "detailPage": "28",
+        "printedPageRange": [
+          28,
+          29
+        ],
+        "question": "Davids amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 3078,
+          "question": 3103,
+          "munson": 3178,
+          "cantrell": 3236,
+          "outcome": 3378
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:28:6"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:28:6"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:30:7",
+        "aliasCandidateKey": "252:HF5:2019-05-25:30:7",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "yea",
+        "yeas": 54,
+        "nays": 73,
+        "detailPage": "30",
+        "printedPageRange": [
+          29,
+          32
+        ],
+        "question": "Hertaus amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 3384,
+          "question": 3465,
+          "munson": 3546,
+          "cantrell": 3602,
+          "outcome": 3740
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:30:7"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:30:7"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:30:7",
+        "aliasCandidateKey": "252:HF5:2019-05-25:30:7",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "nay",
+        "yeas": 54,
+        "nays": 73,
+        "detailPage": "30",
+        "printedPageRange": [
+          29,
+          32
+        ],
+        "question": "Hertaus amendment to HF5",
+        "outcome": "motion failed; amendment not adopted",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 3384,
+          "question": 3465,
+          "munson": 3546,
+          "cantrell": 3602,
+          "outcome": 3740
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:30:7"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:30:7"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15496",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:32:8",
+        "aliasCandidateKey": "252:HF5:2019-05-25:32:8",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "nay",
+        "yeas": 74,
+        "nays": 54,
+        "detailPage": "32",
+        "printedPageRange": [
+          32,
+          33
+        ],
+        "question": "Final passage of HF5",
+        "outcome": "passed; title agreed to",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 3741,
+          "question": 3761,
+          "munson": 3989,
+          "cantrell": 3781,
+          "outcome": 4032
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:32:8"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:32:8"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "lrlId": "15524",
+        "canonicalCandidateKey": "251:HF5:2019-05-25:32:8",
+        "aliasCandidateKey": "252:HF5:2019-05-25:32:8",
+        "detailDate": "2019-05-25",
+        "journalLegislativeDate": "2019-05-24",
+        "bill": "HF5",
+        "choice": "yea",
+        "yeas": 74,
+        "nays": 54,
+        "detailPage": "32",
+        "printedPageRange": [
+          32,
+          33
+        ],
+        "question": "Final passage of HF5",
+        "outcome": "passed; title agreed to",
+        "sourceUrl": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.htm",
+        "publisherLineLocators": {
+          "billContext": 3741,
+          "question": 3761,
+          "munson": 3989,
+          "cantrell": 3781,
+          "outcome": 4032
+        },
+        "detailSources": [
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+            "bodySha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+            "bodyBytes": 127834,
+            "eventKey": "251:HF5:2019-05-25:32:8"
+          },
+          {
+            "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=HF0005",
+            "bodySha256": "7464f6b715ef61693b8efb2700301866c2b63c744497733337ee2d69b25ffe05",
+            "bodyBytes": 127852,
+            "eventKey": "252:HF5:2019-05-25:32:8"
+          }
+        ],
+        "fullDetailPanelEqualityVerified": true,
+        "manualJournalTextCrossmatch": true,
+        "automatedJournalRosterHashMatch": false,
+        "civilDateAmbiguity": true,
+        "originalRetained": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      }
+    ]
+  },
+  "summary": {
+    "sourceKeyOverlapGroups": 16,
+    "uniqueRolls": 8,
+    "rawChoiceKeys": 3058,
+    "duplicateAliasKeys": 16,
+    "deduplicatedKnownCandidates": 3042,
+    "perMember": {
+      "15393": 1026,
+      "15496": 1379,
+      "15524": 637
+    },
+    "manualTextMatchedUniqueChoices": 16,
+    "distinctDateAmbiguousChoices": 12
+  },
+  "limitations": [
+    "The strict automated full-roster journal hash crossmatch returned zero; 2019 HTML exceeded size cap; manual text review independently verified each targeted member's vote, tally, question and disposition. Do not claim automated roster parity or original retention.",
+    "Keep the 2019 detail civil date and journal legislative date separately; neither is silently replaced. Preserve aliases and both source pins. No production admission.",
+    "Eight same-session repeated tuples remain distinct unresolved occurrences, not collapsed."
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
