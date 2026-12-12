@@ -13,6 +13,7 @@ import {governmentOriginalHref} from '@/legislators/preseason-original-link';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
 import OlsonDecisionBrowser from '../olson-decision-browser';
+import {OlsonReviewedDecisions,reviewOlsonForDisplay} from '../olson-reviewed-decisions';
 import MinnesotaVoteBrowser from '../minnesota-vote-browser';
 import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay} from '@/legislators/preseason-minnesota-display';
 
@@ -55,7 +56,10 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
       const isOlson=member.lrlId==='15701';
       const rows=(params[0] as string[]).length?(await pool.query<OlsonOriginalRow>(isOlson?OLSON_RETAINED_ORIGINALS_SQL:GOVERNMENT_ORIGINALS_SQL,params)).rows:[];
       recovered=reviewGovernmentOriginals(member,rows);
-      if(isOlson)expandedOlson=reviewRetainedOlsonProfile(member,rows,recovered.documents);
+      if(isOlson){
+        const documents=recovered.documents;
+        expandedOlson=reviewOlsonForDisplay(()=>reviewRetainedOlsonProfile(member,rows,documents));
+      }
     }
   }catch{
     // Never present a source as retained when its independent linkage fails.
@@ -192,20 +196,6 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               <p>{recovered.choices.length} existing named Minnesota House choices replayed against {recovered.houseDocuments} retained source document(s). These can overlap the sampled historical records above; do not add the counts. Zero reviewed choices does not mean no prior service.</p>
               <p className={preview.note}>Named choice, date and printed tally matched. Exact motion text, substantive topic and outcome require further review; no forecasting use.</p>
               <MinnesotaVoteBrowser records={recoveredMinnesotaDisplay(recovered.choices)} evidenceKind="recovered" originalMemberId={member.lrlId}/>
-              {member.lrlId==='15701'?<><h3>Reviewed Michigan House votes</h3>
-              <p>Historical district 55 · Republican · 2011–12. These are historical questions, not 2027 positions.</p>
-              {expandedOlson?.state==='ready'?<>
-                <p>{expandedOlson.decisions.length} of {expandedOlson.floorReviewed+expandedOlson.committeeReviewed} reviewed individual historical decisions linked to exact retained originals ({expandedOlson.decisions.filter(v=>v.kind==='floor').length} floor, {expandedOlson.decisions.filter(v=>v.kind==='committee').length} committee).</p>
-                <p className={preview.note}>{expandedOlson.withheld} reviewed named decisions withheld pending retained-source/provenance checks. {expandedOlson.nonchoiceMarkers} unlisted markers are excluded, not inferred votes. Committee report dates are not necessarily action dates. This is historical display evidence only, not canonical vote admission or complete service.</p>
-                <OlsonDecisionBrowser records={expandedOlson.decisions} originalMemberId={member.lrlId}/>
-              </>:<>{recovered.michiganReviewUnavailable?<p>Michigan question review is temporarily unavailable.</p>:<p>{recovered.michiganChoices.length} of {recovered.michiganReviewedCount} reviewed individual floor choices linked to exact retained originals.{recovered.michiganWithheld?' '+recovered.michiganWithheld+' reviewed choice(s) withheld pending source or provenance checks.':''} This is a bounded review, not complete legislative service.</p>}
-              <OlsonDecisionBrowser records={recovered.michiganChoices.map(v=>({
-                key:v.key,kind:'floor',date:v.date,bill:v.bill,choice:v.choice as 'yea'|'nay',action:v.questionKind,
-                question:v.question,topic:v.topic,outcome:v.outcome,roll:v.roll,yeas:v.yeas,nays:v.nays,
-                journalNumber:v.journalNumber,firstPrintedPage:v.firstPrintedPage,lastPrintedPage:v.lastPrintedPage,
-                sourceUrl:v.sourceUrl,firstPdfPage:v.firstPdfPage,bodySha256:v.bodySha256,receiptSha:v.receiptSha,
-                method:'Reviewed question and exact pinned named list'
-              }))} originalMemberId={member.lrlId}/></>}</>:null}
               <h3>Retained government source documents</h3>
               {!recovered.documents.length?<p>No retained reviewed-source originals available for this category.</p>:recovered.documents.map(d=><details className={preview.record} key={d.sourceUrl}><summary><strong>{d.publisher}</strong> · Pages {d.pages.join('–')}</summary>
                 <p><a href={d.sourceUrl} target="_blank" rel="noreferrer">Official source ↗</a> · <a href={governmentOriginalHref(member.lrlId,d.receiptSha)}>Download verified retained PDF (owner only)</a> · {label(d.purpose)}. Source acquisition only; no individual choice or complete service claim is inferred.</p>
@@ -213,6 +203,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               </details>)}
               {recovered.held?<p className={preview.note}>{recovered.held} source record(s) excluded by provenance or duplicate checks.</p>:null}
             </>}
+            {member.lrlId==='15701'?<OlsonReviewedDecisions result={expandedOlson} noteClassName={preview.note}
+              renderDecisions={records=><OlsonDecisionBrowser records={records} originalMemberId={member.lrlId}/>}/>:null}
           </section>:null}
     </main>
   );

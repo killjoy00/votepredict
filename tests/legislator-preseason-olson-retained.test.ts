@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {OlsonReviewedDecisions,reviewOlsonForDisplay} from '../src/app/dashboard/legislators/preseason/olson-reviewed-decisions.js';
 import {Pool} from 'pg';
 import mapping from '../docs/evaluation/source-proof/2027-olson-retained-profile-display-20261212.json';
 import pdfs from '../docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json';
@@ -90,4 +93,32 @@ test('Olson retained SQL requires the exact independently verified start and ter
   await client.query('UPDATE evidence_content_blobs SET body=$2 WHERE sha256=$1',[mapping.ledger.startSha,Buffer.from(JSON.stringify({...start,day:'2026-12-05'}))]);
   assert.equal((await query()).olson_exact_ledger,false);
  }finally{client.release();await db.end();}
+});
+
+test('profile reviewed-decision section fails closed on unavailable, unapproved, invalid and thrown proof; ready-zero keeps all withheld',()=>{
+ const ready=review(fixtures)!;
+ const zero=review([])!;
+ assert.equal(ready.state,'ready');
+ let calls=0;
+ const render=(result:ReturnType<typeof reviewRetainedOlsonProfile>)=>renderToStaticMarkup(createElement(OlsonReviewedDecisions,{
+  result,renderDecisions:records=>{calls++;return createElement('div',{'data-testid':'reviewed-browser'},String(records.length));}
+ }));
+ for(const unavailable of [undefined,{...ready,state:'invalid' as const},{...ready,state:'not_approved' as const},
+   reviewOlsonForDisplay(()=>{throw Error('simulated adapter failure');})]){
+  const html=render(unavailable);
+  assert.match(html,/temporarily unavailable/);
+  assert.match(html,/All reviewed decisions are withheld/);
+  assert.doesNotMatch(html,/reviewed-browser|linked to exact retained originals|simulated adapter failure/);
+ }
+ assert.equal(calls,0);
+ const empty=render(zero);
+ assert.match(empty,/0 of 1756 reviewed individual historical decisions/);
+ assert.match(empty,/1756 reviewed named decisions withheld/);
+ assert.match(empty,/28 unlisted markers are excluded/);
+ assert.doesNotMatch(empty,/reviewed-browser|temporarily unavailable/);
+ assert.equal(calls,0);
+ const full=render(ready);
+ assert.match(full,/249 of 1756/);assert.match(full,/216 floor, 33 committee/);
+ assert.match(full,/1507 reviewed named decisions withheld/);assert.match(full,/reviewed-browser/);
+ assert.equal(calls,1);
 });

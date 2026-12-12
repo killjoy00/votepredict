@@ -27,10 +27,13 @@ test('expanded snapshot cannot self-authorize; owner-only route uses separate re
  assert.deepEqual(reviewExpandedOlsonHandoff(untrusted,undefined,[]).decisions,[]);
  const page=readFileSync('src/app/dashboard/legislators/preseason/[lrlId]/page.tsx','utf8');
  assert.doesNotMatch(page,/reviewExpandedOlsonHandoff|preseason-olson-expanded|2027-olson-profile-integration/);
- assert.match(page,/if\(isOlson\)expandedOlson=reviewRetainedOlsonProfile\(member,rows,recovered.documents\)/);
- assert.match(page,/expandedOlson\?\.state==='ready'/);
- assert.match(page,/OlsonDecisionBrowser records=\{recovered\.michiganChoices\.map/);
- assert.ok(page.indexOf('await requireOwner()')<page.indexOf('<OlsonDecisionBrowser'));
+ assert.match(page,/expandedOlson=reviewOlsonForDisplay\(\(\)=>reviewRetainedOlsonProfile\(member,rows,documents\)\)/);
+ assert.match(page,/<OlsonReviewedDecisions result=\{expandedOlson\}/);
+ assert.match(page,/renderDecisions=\{records=><OlsonDecisionBrowser records=\{records\}/);
+ assert.doesNotMatch(page,/recovered\.michigan(?:Choices|ReviewedCount|Withheld|ReviewUnavailable)/);
+ assert.ok(page.indexOf('await requireOwner()')<page.indexOf('<OlsonReviewedDecisions'));
+ assert.match(page,/Retained government source documents/);
+ assert.match(page,/sampledMinnesotaDisplay\(history.votes\)/);
 });
 
 const hash=(x:string)=>createHash('sha256').update(x).digest('hex');
