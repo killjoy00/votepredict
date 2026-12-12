@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {ROSTER_SHA,type ProjectedMember} from './preseason-preview';
 import {GOVERNMENT_ORIGINALS_SQL,type GovernmentOriginalRow,type RetainedGovernmentDocument} from './preseason-government-originals';
 import {reviewExpandedOlsonHandoff,type VerifiedOlsonOriginal} from './preseason-olson-expanded';
@@ -46,7 +47,9 @@ export const OLSON_RETAINED_ORIGINALS_SQL=String.raw`
 `;
 const obj=(v:unknown)=>v!==null&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:undefined;
 const sha=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
-const boundedMapping=()=>mapping.schemaVersion==='2027-olson-retained-profile-display-v1'&&mapping.ownerIssue===1685&&
+const mappingRaw=JSON.stringify(mapping,null,2)+'\n';
+const mappingValid=createHash('sha1').update('blob '+Buffer.byteLength(mappingRaw)+'\0').update(mappingRaw).digest('hex')==='4e664298e93d82c50c13c7a433a5845713f684ec';
+const boundedMapping=()=>mappingValid&&mapping.schemaVersion==='2027-olson-retained-profile-display-v1'&&mapping.ownerIssue===1685&&
  mapping.lrlId==='15701'&&mapping.handoffDigest===APPROVED_DIGEST&&mapping.independentMappingComment===7646223712&&
  mapping.canonicalWriteAllowed===false&&mapping.servingEligible===false&&mapping.modelWeight===0&&
  mapping.ledger.runId===RUN&&mapping.ledger.day===DAY&&mapping.ledger.batch===BATCH&&mapping.ledger.startSha===START&&mapping.ledger.terminalSha===END&&
