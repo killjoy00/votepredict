@@ -132,16 +132,21 @@ export function reviewExpandedOlsonHandoff(handoff:OlsonHandoff,approvedDigest:s
     (r.questionContextSha256!==p.questionContextSha256&&r.priorQuestionContextSha256!==p.questionContextSha256))return empty('invalid','Existing pinned choice or context lineage mismatch');
  }
  if(verifiedOriginals.length>188)return empty('invalid','Unbounded original proof set');
- const valid=new Map<string,VerifiedOlsonOriginal>(),seen=new Set<string>(),receiptUrls=new Map<string,string>();
+ // Count the complete bounded input before accepting any proof. A repeated
+ // source or receipt is ambiguous even if one of its occurrences fails another
+ // check. Never let iteration order choose which conflicting proof survives.
+ const sourceCounts=new Map<string,number>(),receiptCounts=new Map<string,number>();
+ for(const proof of verifiedOriginals){
+  sourceCounts.set(proof.sourceUrl,(sourceCounts.get(proof.sourceUrl)??0)+1);
+  if(sha(proof.receiptSha))receiptCounts.set(proof.receiptSha,(receiptCounts.get(proof.receiptSha)??0)+1);
+ }
+ const valid=new Map<string,VerifiedOlsonOriginal>();
  for(const proof of verifiedOriginals){
   const j=journals.get(proof.sourceUrl);
-  if(seen.has(proof.sourceUrl)){valid.delete(proof.sourceUrl);continue;}
-  seen.add(proof.sourceUrl);
-  if(!j||proof.lrlId!=='15701'||proof.bodySha256!==j.bodySha256||proof.bodyBytes!==j.bodyBytes||!sha(proof.receiptSha)||
+  if(sourceCounts.get(proof.sourceUrl)!==1||receiptCounts.get(proof.receiptSha)!==1||
+   !j||proof.lrlId!=='15701'||proof.bodySha256!==j.bodySha256||proof.bodyBytes!==j.bodyBytes||!sha(proof.receiptSha)||
    proof.originalHashVerified!==true||proof.receiptHashVerified!==true||proof.archiveCompleted!==true)continue;
-  const prior=receiptUrls.get(proof.receiptSha);
-  if(prior){valid.delete(prior);continue;}
-  receiptUrls.set(proof.receiptSha,proof.sourceUrl);valid.set(proof.sourceUrl,proof);
+  valid.set(proof.sourceUrl,proof);
  }
  const decisions:OlsonDecision[]=[];
  for(const {row:r,kind,journal:j} of rows){
