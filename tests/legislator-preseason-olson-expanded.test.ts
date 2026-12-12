@@ -19,7 +19,7 @@ test('full-term browser pagination is bounded and filters named decisions, not i
  assert.equal(filterOlsonDecisions(rows,{...DEFAULT_OLSON_FILTERS,query:'not a bill'},1).total,0);
  assert.equal(new Set(Array.from({length:71},(_,i)=>filterOlsonDecisions(rows,DEFAULT_OLSON_FILTERS,i+1).records).flat().map(r=>r.key)).size,1756);
 });
-test('expanded draft cannot self-authorize or enter the production profile',()=>{
+test('expanded snapshot cannot self-authorize; owner-only route uses separate retained proof adapter',()=>{
  const untrusted:OlsonHandoff={index:{originalRetained:true,servingEligible:false},floor:[{},{},{},{}],committee:{},nonchoices:{}};
  assert.equal(reviewExpandedOlsonHandoff(untrusted,undefined,[]).state,'not_approved');
  assert.equal(reviewExpandedOlsonHandoff(untrusted,'a'.repeat(64),[]).state,'not_approved');
@@ -27,6 +27,8 @@ test('expanded draft cannot self-authorize or enter the production profile',()=>
  assert.deepEqual(reviewExpandedOlsonHandoff(untrusted,undefined,[]).decisions,[]);
  const page=readFileSync('src/app/dashboard/legislators/preseason/[lrlId]/page.tsx','utf8');
  assert.doesNotMatch(page,/reviewExpandedOlsonHandoff|preseason-olson-expanded|2027-olson-profile-integration/);
+ assert.match(page,/if\(isOlson\)expandedOlson=reviewRetainedOlsonProfile\(member,rows,recovered.documents\)/);
+ assert.match(page,/expandedOlson\?\.state==='ready'/);
  assert.match(page,/OlsonDecisionBrowser records=\{recovered\.michiganChoices\.map/);
  assert.ok(page.indexOf('await requireOwner()')<page.indexOf('<OlsonDecisionBrowser'));
 });
