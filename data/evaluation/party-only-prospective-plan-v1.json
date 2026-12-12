@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "party-only-prospective-plan-v1",
+  "predeclaredOn": "2026-12-07",
+  "tracker": 287,
+  "session": "2027-2028",
+  "cohort": "same eligible system Quick Evidence cases and exact binary member-roll-call pairs, latest strictly pre-vote Quick revision, no fallback to an earlier revision",
+  "servesTraffic": false,
+  "outcomeUseAtCapture": "none",
+  "probability": "unweighted raw chamber/party historical YEA/(YEA+NAY) from the serving.partyHistory counts already sealed in the same immutable forecast-input-manifest-v1; if zero/missing use sealed chamber global rate, if zero use 0.5; no member history, analogue, evidence, bill text, party inferred stance, or outcome inputs",
+  "trainingSource": "existing serving Quick chamber prior passage history strictly before the revision calendar date as captured in manifest; no new training query, no retrospective backfill; retain original manifest and capture receipt",
+  "capture": "before vote date using actual clock, one immutable output per eligible revision; SHA-256 binds revision, original manifest hash, exact membership IDs, recorded party and counts, probabilities, passage rule, expected yes and passage probability; exclusive create; no post-outcome recreation",
+  "chamber": "same existing simulateChamber and frozen passage rule as paired Quick; no new calibration",
+  "scoring": "same exact eligible binary pairs, Brier, log loss (existing epsilon), accuracy, ECE via existing evaluation metrics, expected-yes MAE, passage Brier/accuracy; report missing comparator receipts as explicit exclusions, compare all models on same intersection, slices by chamber and frozen party",
+  "minimums": {
+    "resolvedForecasts": 40,
+    "memberOutcomes": 2000,
+    "directionalMembers": 50
+  },
+  "primaryProtocolChanged": false,
+  "automaticPromotion": false,
+  "liveCaptureAuthorized": false
+}
