@@ -8,6 +8,7 @@ import {previewRoster,ROSTER_SHA} from '../src/legislators/preseason-preview.js'
 import {governmentOriginalParams,reviewGovernmentOriginals,reviewPinnedOlsonChoices,olsonQuestionKind,type RetainedGovernmentDocument,type GovernmentOriginalRow} from '../src/legislators/preseason-government-originals.js';
 import house from '../docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json';
 import retry from '../docs/evaluation/source-proof/2027-minnesota-failed-tranche2-exact-replay-20261206.json';
+import house3 from '../docs/evaluation/source-proof/2027-minnesota-house3-exact-source-replay-20261209.json';
 import type {HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery';
 import pdfs from '../docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json';
 import probe from '../docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json';
@@ -137,4 +138,44 @@ test('historical original download is scoped to reviewed member, source, receipt
  assert.ok(route.indexOf('await requireOwner()')<route.indexOf('await readGovernmentOriginal'));
  assert.match(route,/private, no-store/);assert.match(route,/attachment; filename/);assert.match(route,/\.html\.txt/);
  assert.doesNotMatch(route,/fetch\s*\(/);
+});
+
+test('House-3 exact independently cleared retry displays nine historical choices only, with pinned aliases and receipts',()=>{
+ const person=previewRoster().find(m=>m.lrlId==='15496')!;
+ const docs=[...house.receiptDocuments,...house.canonicalDocuments] as unknown as HouseRecoveryDocument[];
+ const receipts:Record<string,string>={
+  HF0445:'ba147a6c60a337916af40452178a81b277dbfada025ad5a524c245a2b9ef1086',
+  HF1077:'8b0f825c469b5e83841fd58c2d5b6944232ff028c8e5e7f1ca69be9e80306e9d',
+  HF3035:'8a7ecef96326cb06d6812aed518a040137cc842a75aec94b90069595922759d0',
+ };
+ const rows:GovernmentOriginalRow[]=house3.sources.map(p=>{
+  const d=docs.find(x=>x.url===p.sourceUrl)!;
+  return {...row,receipt_sha:receipts[new URL(d.url).searchParams.get('BillNumber')!],value:{
+   schemaVersion:'2027-preseason-house-original-review-v1',ownerIssue:1697,rosterSha256:ROSTER_SHA,session:d.session,
+   sourceUrl:d.url,priorBodySha256:d.oldBodySha,priorDocumentReceiptSha256:d.receiptSha??null,
+   bodySha256:p.bodySha256,bodyBytes:p.bodyBytes,runId:'48877122671:1',exactByteMatch:true,
+   verifiedChoices:d.votes.map(v=>({lrlId:v.lrlId??d.lrlId,eventKey:v.eventKey,choice:v.choice,occurredOn:v.date,journalPage:v.journalPage,yeas:v.yeas,nays:v.nays,storedMotionSha256:createHash('sha256').update(v.motion).digest('hex'),historicalDistrict:v.district??d.district,historicalOffice:'Minnesota House',historicalParty:'R',priorReviewSha256:v.reviewSha??null})),
+   rawBodyRetained:true,storedMotionParityOnly:false,motionCompatibility:{schemaVersion:'2027-house3-exact-retention-v1',
+    proofBlob:'1c10da49249a7bfa7255226fd60382a394de70ef',scope:'exact_original_and_named_choice_tally_only',
+    motionParityExceptions:p.legacyComparisons.filter(c=>c.fields.includes('motionText')).length,questionAndOutcomeReviewRequired:true,
+    eventAliases:d.votes.flatMap(v=>{const c=p.legacyComparisons.find(c=>c.eventKey===v.eventKey)!;return c.panelEventKey!==v.eventKey?[{canonicalEventKey:v.eventKey,publisherPanelEventKey:c.panelEventKey}]:[];})},
+   exactMotionTextVerified:false,motionReviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0,availableBeforeObservationProved:false}};
+ });
+ const result=reviewGovernmentOriginals(person,rows);
+ assert.equal(result.houseDocuments,3);assert.equal(result.choices.length,9);
+ assert.equal(new Set(result.choices.map(c=>c.key)).size,9);
+ assert.ok(result.choices.every(c=>!('motionText' in c)&&!('outcome' in c)&&!('voteKind' in c)));
+ assert.equal(reviewGovernmentOriginals(member,rows).choices.length,0);
+ for(const first of rows){
+  const value=first.value as Record<string,unknown>,compat=value.motionCompatibility as Record<string,unknown>;
+  assert.ok(selectGovernmentOriginal(person,value.sourceUrl as string,first.receipt_sha,[first]));
+  for(const change of [{runId:'123:1'},{bodyBytes:1},{bodySha256:'a'.repeat(64)},{storedMotionParityOnly:true,motionCompatibility:undefined},
+   {motionCompatibility:{...compat,eventAliases:[{canonicalEventKey:'invalid',publisherPanelEventKey:'invalid'}]}},{motionCompatibility:{...compat,proofBlob:'a'.repeat(40)}},
+   {motionCompatibility:{...compat,questionAndOutcomeReviewRequired:false}},{exactMotionTextVerified:true},{canonicalWriteAllowed:true},{servingEligible:true},{verifiedChoices:[]}]){
+    assert.equal(reviewGovernmentOriginals(person,[{...first,value:{...value,...change}}]).choices.length,0);
+  }
+  for(const bad of [{...first,receipt_sha:'a'.repeat(64)},{...first,receipt_hash_ok:false},{...first,original_ok:false},{...first,archive_completed:false}])
+   assert.equal(reviewGovernmentOriginals(person,[bad]).choices.length,0);
+  assert.equal(reviewGovernmentOriginals(person,[first,first]).choices.length,0);
+ }
 });

@@ -106,3 +106,31 @@ test('owner historical reader reuses the actual disposable SQL and fails closed 
   assert.equal(await read(),undefined);
  }finally{client.release();await db.end();}
 });
+
+test('House-3 reader requires the exact independently reconciled start and terminal ledger hashes',async()=>{
+ const url=process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL;
+ if(!url)return;
+ if(!['localhost','127.0.0.1'].includes(new URL(url).hostname))throw Error('Requires disposable local PostgreSQL');
+ const db=new Pool({connectionString:url,max:1}),client=await db.connect();
+ try{
+  await client.query('CREATE TEMP TABLE evidence_content_blobs (sha256 text PRIMARY KEY, body bytea NOT NULL, media_type text NOT NULL, accepted_at timestamptz NOT NULL DEFAULT now())');
+  const store=async(value:unknown,type:string)=>storeBlob(client,Buffer.from(JSON.stringify(value)),type,true);
+  const runId='48877122671:1',day='2026-12-11',batch='government-house-3',sourceUrl='https://example.org/disposable-house3-receipt';
+  const raw=Buffer.from('disposable fixture');
+  const bodySha256=await storeBlob(client,raw,'application/octet-stream',true);
+  await store({sourceUrl,bodySha256,bodyBytes:raw.length,runId,storedMotionParityOnly:false},HOUSE_ORIGINAL_TYPE);
+  const query=async()=>(await client.query<{archive_completed:boolean}>(GOVERNMENT_ORIGINALS_SQL,[[sourceUrl],[HOUSE_ORIGINAL_TYPE,PRESEASON_RECEIPT_TYPE],PRESEASON_EVENT_TYPE])).rows[0].archive_completed;
+  const summary={batch,targets:29,attempted:3,bytes:327747,rawBodiesRetained:3,previouslyArchived:26,failed:0,verifiedExistingChoices:9,newVotesInserted:0,servingEvidenceCreated:0};
+  const terminal=governmentArchiveTerminalEvent(runId,day,summary);
+  assert.equal(await query(),false);
+  await store({schemaVersion:terminal.schemaVersion,runId,day:'2026-12-10',batch,state:'started',auth:terminal.auth},PRESEASON_EVENT_TYPE);
+  await store({...terminal,summary:{...summary,verifiedExistingChoices:8}},PRESEASON_EVENT_TYPE);
+  assert.equal(await query(),false);
+  const endHash=await store(terminal,PRESEASON_EVENT_TYPE);
+  assert.equal(endHash,'a0d9ee3535ffa6a5b00ee4aec11eb18f0611553059249101620bf7c498008a06');
+  assert.equal(await query(),false);
+  const startHash=await store({schemaVersion:terminal.schemaVersion,runId,day,batch,state:'started',auth:terminal.auth},PRESEASON_EVENT_TYPE);
+  assert.equal(startHash,'617d080c6beb8dbebbf5ddd6a760663e438b5f3e9c7ff56018db6631da8a4574');
+  assert.equal(await query(),true);
+ }finally{client.release();await db.end();}
+});
