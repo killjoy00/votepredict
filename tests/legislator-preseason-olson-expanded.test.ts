@@ -125,3 +125,34 @@ test('approved full-size fixture still fails closed on identity, duplicate keys,
  Object.assign(first,{priorQuestionContextSha256:first.questionContextSha256,questionContextSha256:'f'.repeat(64)});
  assert.equal(reviewExpandedOlsonHandoff(linked,olsonHandoffDigest(linked),proofs).decisions.length,1756);
 });
+
+test('ambiguous receipt reuse with an invalid occurrence withholds every implicated source regardless of input order',()=>{
+ const {handoff,proofs,floorSource,committeeSource}=fullFixture(),digest=olsonHandoffDigest(handoff);
+ const floor=proofs.find(p=>p.sourceUrl===floorSource.sourceUrl)!;
+ const committee=proofs.find(p=>p.sourceUrl===committeeSource.sourceUrl)!;
+ const others=proofs.filter(p=>p!==floor&&p!==committee);
+ // A wrong body hash, wrong identity, or unindexed URL does not make reuse
+ // of an otherwise valid receipt unambiguous. The unaffected pins survive.
+ for(const invalid of [
+  {...committee,receiptSha:floor.receiptSha,bodySha256:'f'.repeat(64)},
+  {...committee,receiptSha:floor.receiptSha,lrlId:'999'},
+  {...committee,receiptSha:floor.receiptSha,archiveCompleted:false},
+  {...committee,receiptSha:floor.receiptSha,sourceUrl:'https://example.org/unindexed.pdf'},
+ ]){
+  for(const ordered of [[floor,invalid],[invalid,floor]]){
+   const r=reviewExpandedOlsonHandoff(handoff,digest,[...others,...ordered]);
+   assert.equal(r.state,'ready',r.reason??'ambiguous proofs must not invalidate the remaining handoff');assert.equal(r.withheld,1540);
+   assert.equal(r.decisions.length,216);
+   assert.ok(r.decisions.every(d=>d.receiptSha!==floor.receiptSha));
+  }
+ }
+ // A second conflicting proof for the same source must not reserve a receipt
+ // which is simultaneously used by a different valid source.
+ const ambiguous={...floor,receiptSha:committee.receiptSha};
+ for(const ordered of [[floor,ambiguous,committee],[committee,ambiguous,floor],[ambiguous,floor,committee]]){
+  const r=reviewExpandedOlsonHandoff(handoff,digest,[...others,...ordered]);
+  assert.equal(r.state,'ready',r.reason??'ambiguous proofs must not invalidate the remaining handoff');assert.equal(r.withheld,1540);
+  assert.equal(r.decisions.length,216);
+  assert.ok(r.decisions.every(d=>d.sourceUrl!==floor.sourceUrl&&d.sourceUrl!==committee.sourceUrl));
+ }
+});
