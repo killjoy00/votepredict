@@ -125,6 +125,11 @@ Update this plan when a dated readback, release, capture, resolution or audit de
 - **Olson profile mapping PASS** ([7646223712](https://github.com/killjoy00/votepredict/issues/1698#issuecomment-7646223712)): nine exact retained PDF/receipt/ledger bindings, 249 distinct named choices (216 existing floor +33 committee), preserve literal URL and committee report-date qualification; no canonical/model eligibility. 1507 decisions/155 originals pending. Prepare exact adapter digest/CI and authenticated acceptance.
 - Overall readiness BLOCKED, but current pending scope decisions advanced. Auditor performed no protected execution, source acquisition, DB writes, deployment, or duplicate monitoring.
 
+### Superseding final application checkpoints (Dec 12, 00:22 CT)
+
+- #1761 repaired head 7e12e06c independently PASS [7646236920](https://github.com/killjoy00/votepredict/pull/1761#issuecomment-7646236920), actual 2850/2850; prior TS HOLD resolved. #1759 final SF0026 display-only head 239a5bae independently PASS [7646244570](https://github.com/killjoy00/votepredict/pull/1759#issuecomment-7646244570), actual 2853/2853; exact updated reader SQL on default-primary read-only rollback returned 179/179 valid originals and 533 existing choices, not deployed UI acceptance.
+- [Manager finite integration window decision 7646248815](https://github.com/killjoy00/votepredict/issues/1698#issuecomment-7646248815): priority #1741/#1759/#1761/#1746 only, 42 exact disjoint paths, no active main runs, 19/19 reconciled and zero locks at readback; archive owner must acknowledge idle boundary (or finish an intervening reservation), defer #1756 until terminal independent return. All four exact heads green; fresh combined CI and unmarked merge/push verification required. No protected activation, #1758/#1760 stack, or deployment in this window. Resume #1756 after release.
+
 [finance]: https://github.com/killjoy00/votepredict/issues/1693
 [finance-readback]: https://github.com/killjoy00/votepredict/issues/1693#issuecomment-7350545118
 [finance-handoff]: https://github.com/killjoy00/votepredict/issues/1693#issuecomment-7350953054
