@@ -1,0 +1,19 @@
+name: 1697 finite historical research offline preflight
+on:
+  push:
+    branches: [evidence/1697-mn-source-verification-checkpoint]
+permissions:
+  contents: read
+jobs:
+  verify-offline:
+    if: github.event.before == '3509c5ded8a450b8b1b43db247132e7dd22c5098' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node --test tests/2027-minnesota-finite-research.test.mjs tests/2027-minnesota-final-baseline-groups.test.mjs tests/2027-minnesota-broader-size-proposals.test.mjs
