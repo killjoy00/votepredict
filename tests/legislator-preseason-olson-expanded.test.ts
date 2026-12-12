@@ -141,7 +141,7 @@ test('ambiguous receipt reuse with an invalid occurrence withholds every implica
  ]){
   for(const ordered of [[floor,invalid],[invalid,floor]]){
    const r=reviewExpandedOlsonHandoff(handoff,digest,[...others,...ordered]);
-   assert.equal(r.state,'ready',r.reason);assert.equal(r.withheld,1540);
+   assert.equal(r.state,'ready',r.reason??'ambiguous proofs must not invalidate the remaining handoff');assert.equal(r.withheld,1540);
    assert.equal(r.decisions.length,216);
    assert.ok(r.decisions.every(d=>d.receiptSha!==floor.receiptSha));
   }
@@ -151,7 +151,7 @@ test('ambiguous receipt reuse with an invalid occurrence withholds every implica
  const ambiguous={...floor,receiptSha:committee.receiptSha};
  for(const ordered of [[floor,ambiguous,committee],[committee,ambiguous,floor],[ambiguous,floor,committee]]){
   const r=reviewExpandedOlsonHandoff(handoff,digest,[...others,...ordered]);
-  assert.equal(r.state,'ready',r.reason);assert.equal(r.withheld,1540);
+  assert.equal(r.state,'ready',r.reason??'ambiguous proofs must not invalidate the remaining handoff');assert.equal(r.withheld,1540);
   assert.equal(r.decisions.length,216);
   assert.ok(r.decisions.every(d=>d.sourceUrl!==floor.sourceUrl&&d.sourceUrl!==committee.sourceUrl));
  }
