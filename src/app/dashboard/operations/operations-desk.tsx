@@ -199,7 +199,7 @@ function ProspectiveShadowCapturePanel() {
   );
 }
 
-export function OutcomeResolutionQueue({ rows }: { rows: QueueRow[] }) {
+export function OutcomeResolutionQueue({ rows, releaseSmokeEnabled = false }: { rows: QueueRow[]; releaseSmokeEnabled?: boolean }) {
   const [openForecastId, setOpenForecastId] = useState<string | null>(null);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [loading, setLoading] = useState(false);
@@ -247,7 +247,7 @@ export function OutcomeResolutionQueue({ rows }: { rows: QueueRow[] }) {
 
   return (
     <div>
-      <ReleaseSmokePanel />
+      {releaseSmokeEnabled ? <ReleaseSmokePanel /> : <p role="status">Live release smoke is paused. Verify the signed-in interface and read-only evidence without creating fixtures or running Quick or Deep.</p>}
       <ProspectiveShadowCapturePanel />
       {rows.length === 0 ? (
         <div className="resolution-empty"><strong>No forecasts awaiting an official outcome.</strong><span>Link official passage votes here when available.</span></div>
