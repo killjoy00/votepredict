@@ -13,7 +13,7 @@ export const PRESEASON_EVENT_TYPE='application/vnd.votepredict.2027-preseason-ar
  * Every shared start consumes a slot, even a terminal partial failure.
  */
 export const HISTORICAL_DAILY_BATCH_LIMIT=10;
-export const historicalArchiveBatch=(batch:string)=>/^(government-document-1|government-house-[1-7]|state-original-(?:[1-9]|[12][0-9]|3[0-5])|supplemental-original-[1-4]|additional-mn-original-[1-6])$/.test(batch);
+export const historicalArchiveBatch=(batch:string)=>/^(government-document-1|government-house-[1-7]|state-original-(?:[1-9]|[12][0-9]|3[0-5]|olson-gambling-closeout)|supplemental-original-[1-4]|additional-mn-original-[1-6])$/.test(batch);
 export function validateArchiveDailySlot(batch:string,day:string,row:{day:string;starts:number;unreconciled:number}|undefined){
  const historical=historicalArchiveBatch(batch);
  if(!row||row.day!==day||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isSafeInteger(row.starts)||row.starts<0||row.unreconciled!==0||row.starts>=(historical?HISTORICAL_DAILY_BATCH_LIMIT:1)||(historical&&(day<'2026-12-06'||day>='2027-01-12')))throw Error('Preseason archive daily slot unavailable');

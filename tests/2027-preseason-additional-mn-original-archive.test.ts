@@ -35,7 +35,7 @@ test('additional marker is push-only and cannot mix other protected operations',
  const event=(message:string)=>({head_commit:{message}});
  const msg=ARCHIVE_MARKER+'\nVOTEPREDICT_PRESEASON_BATCH=additional-mn-original-1\n'+ADDITIONAL_MN_MARKER;
  assert.equal(selectAdditionalMnOriginalBatch('push',event(msg)),'additional-mn-original-1');
- for(const m of [msg.replace(ADDITIONAL_MN_MARKER,''),msg.replace(ARCHIVE_MARKER,''),msg.replace('original-1','original-7'),msg+'\n'+ADDITIONAL_MN_MARKER,msg+'\nVOTEPREDICT_PRESEASON_BATCH=state-original-1',msg+'\n'+SUPPLEMENTAL_MARKER,msg+'\nVOTEPREDICT_GAMBLING_FINANCE_READONLY_V1',msg+'\nVOTEPREDICT_PRESEASON_HOUSE6_EXACT_RETRY_V1'])assert.throws(()=>selectAdditionalMnOriginalBatch('push',event(m)),/ADDITIONAL_MN_APPROVAL/);
+ for(const m of [msg.replace(ADDITIONAL_MN_MARKER,''),msg.replace(ARCHIVE_MARKER,''),msg.replace('original-1','original-7'),msg+'\n'+ADDITIONAL_MN_MARKER,msg+'\nVOTEPREDICT_PRESEASON_BATCH=state-original-1',msg+'\n'+SUPPLEMENTAL_MARKER,msg+'\nVOTEPREDICT_GAMBLING_FINANCE_READONLY_V1',msg+'\nVOTEPREDICT_OLSON_GAMBLING_CLOSEOUT_20261213',msg+'\nVOTEPREDICT_PRESEASON_HOUSE6_EXACT_RETRY_V1'])assert.throws(()=>selectAdditionalMnOriginalBatch('push',event(m)),/ADDITIONAL_MN_APPROVAL/);
  assert.throws(()=>selectAdditionalMnOriginalBatch('workflow_dispatch',{inputs:{archive:true,archive_batch:'additional-mn-original-1'}}),/ADDITIONAL_MN_APPROVAL/);
  assert.equal(selectAdditionalMnOriginalBatch('push',event(ARCHIVE_MARKER+'\nVOTEPREDICT_PRESEASON_BATCH=supplemental-original-1')),null);
  assert.doesNotThrow(()=>validateArchiveDailySlot('additional-mn-original-6','2026-12-11',{day:'2026-12-11',starts:9,unreconciled:0}));

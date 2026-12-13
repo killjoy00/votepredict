@@ -63,7 +63,7 @@ export function selectAdditionalMnOriginalBatch(eventName:string|undefined,event
  const markers=lines.filter(s=>s===ADDITIONAL_MN_MARKER);
  const input=eventName==='workflow_dispatch'?(event.inputs as {archive_batch?:unknown}|undefined)?.archive_batch:selectors[0]?.slice('VOTEPREDICT_PRESEASON_BATCH='.length);
  if(!(typeof input==='string'&&input.startsWith('additional-mn-original-'))&&!markers.length)return null;
- if(eventName!=='push'||!isBatch(input)||selectors.length!==1||markers.length!==1||lines.filter(l=>l===ARCHIVE_MARKER).length!==1||lines.some(l=>/^VOTEPREDICT_PRESEASON_HOUSE\d+_EXACT_RETRY_V1$/.test(l)||l===SUPPLEMENTAL_MARKER||l==='VOTEPREDICT_GAMBLING_FINANCE_READONLY_V1'))throw Error('ADDITIONAL_MN_APPROVAL');
+ if(eventName!=='push'||!isBatch(input)||selectors.length!==1||markers.length!==1||lines.filter(l=>l===ARCHIVE_MARKER).length!==1||lines.some(l=>/^VOTEPREDICT_PRESEASON_HOUSE\d+_EXACT_RETRY_V1$/.test(l)||l===SUPPLEMENTAL_MARKER||l==='VOTEPREDICT_GAMBLING_FINANCE_READONLY_V1'||l==='VOTEPREDICT_OLSON_GAMBLING_CLOSEOUT_20261213'))throw Error('ADDITIONAL_MN_APPROVAL');
  return input;
 }
 export function verifyAdditionalMnCapture(pin:AdditionalMnPin,raw:Buffer){
