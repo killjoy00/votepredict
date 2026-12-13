@@ -14,6 +14,7 @@ import {buildHouse3RetryPins,HOUSE3_RETRY_MARKER} from '../src/operations/2027-p
 import {buildHouse6RetryPins,HOUSE6_RETRY_MARKER} from '../src/operations/2027-preseason-house6-exact-retry.js';
 import {parseSupplementalOriginalPlan,selectSupplementalOriginalBatch,captureSupplementalOriginal,archiveSupplementalOriginalBatch,type SupplementalPin} from '../src/operations/2027-preseason-supplemental-original-archive.js';
 import {parseAdditionalMnOriginalPlan,selectAdditionalMnOriginalBatch,captureAdditionalMnOriginal,archiveAdditionalMnOriginalBatch,type AdditionalMnPin} from '../src/operations/2027-preseason-additional-mn-original-archive.js';
+import {parseMnDetailPlan,selectMnDetailBatch,captureMnDetailOriginal,archiveMnDetailBatch} from '../src/operations/2027-preseason-mn-detail-original-archive.js';
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
 const roster=read('2027-preseason-roster-20261126.json'),pilot=JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json'));
 const initial=addRonnenbergTarget(buildPreseasonTargets(roster,JSON.parse(read('2027-incoming-evidence-manual-leads-20261126.json')),JSON.parse(read('2027-incoming-evidence-depth-review-20261126.json')),pilot),roster,pilot);
@@ -25,6 +26,35 @@ const governmentInventory=parseHouseRecoveryManifest(read('2027-incoming-house-o
 const stateOriginalInventory=parseStateOriginalPlan(read('2027-state-original-acquisition-plan-20261205.json'),buildStateDiscoveryShards(read('2027-incoming-michigan-house-journal-index-20261202.json'),read('2027-incoming-house-session-inventory-20261203.json')).flatMap(s=>s.targets),['2027-olson-remaining-journal-discovery-20261205.json',...['01-07','08-14','15-21','22-29'].map(n=>'2027-minnesota-state-discovery-'+n+'-20261205.json'),'2027-state-vote-exception-discovery-20261205.json'].map(read));
 const supplementalInventory=parseSupplementalOriginalPlan(read('2027-preseason-supplemental-original-review-20261208.json'),[...Object.values(governmentInventory).flat().map(p=>({url:p.url,sha:p.oldBodySha})),...stateOriginalInventory.flatMap(b=>b.sources.map(p=>({url:p.target.sourceUrl,sha:p.bodySha256})))]);
 const additionalMnInventory=parseAdditionalMnOriginalPlan(read('2027-additional-minnesota-original-review-20261211.json'),[...Object.values(governmentInventory).flat().map(p=>({url:p.url,sha:p.oldBodySha})),...stateOriginalInventory.flatMap(b=>b.sources.map(p=>({url:p.target.sourceUrl,sha:p.bodySha256}))),...supplementalInventory.flatMap(b=>b.sources.map(p=>({url:p.sourceUrl,sha:p.bodySha256})))],Object.values(governmentInventory).flat().map(p=>({url:p.url,sha:p.oldBodySha})));
+const mnDetailInventory=parseMnDetailPlan(read('2027-minnesota-frozen-detail-priority-packets-20261213.json'),stateOriginalInventory);
+async function runMnDetailOriginalArchive(id:string,day:string,runId:string,assertExactMain:()=>Promise<void>){
+ const batch=mnDetailInventory.find(b=>b.id===id);
+ if(!batch)throw Error('MN_DETAIL_SCOPE');
+ // Production absence, shared ledger and lock preflight is required before the
+ // marked activation; capture public bytes before obtaining owner credentials,
+ // as in the existing archive lanes. Recheck absence under the restricted lock.
+ await assertExactMain();
+ archiveStage='MN_DETAIL_CAPTURE';
+ const budget={started:Date.now(),bytes:0,requests:0};
+ const captured:Array<{entry:typeof batch.entries[number];data:Awaited<ReturnType<typeof captureMnDetailOriginal>>}>=[],failures:Array<{sourceUrl:string;state:string}>=[];
+ for(const entry of batch.entries){
+  try{captured.push({entry,data:await captureMnDetailOriginal(entry,batch,budget)});}
+  catch(e){const m=e instanceof Error?e.message:'';failures.push({sourceUrl:entry.source.target.sourceUrl,state:/^(?:MN_DETAIL|STATE_ORIGINAL)_[A-Z0-9_]+$/.test(m)?m:/timeout|aborted/i.test(m)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED'});}
+ }
+ if(!captured.length)throw Error('MN_DETAIL_NO_CAPTURE');
+ archiveStage='MN_DETAIL_CONNECTION';
+ const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
+ assertArchiveConnection(neon);
+ const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
+ try{
+  archiveStage='MN_DETAIL_TRANSACTION';
+  const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{await assertExactMain();return archiveMnDetailBatch(client,batch,mnDetailInventory,day,runId,captured,failures,budget);});
+  archiveStage='MN_DETAIL_COMMITTED';
+  console.log('PRESEASON_MN_DETAIL_SUMMARY '+JSON.stringify(result.summary));
+  for(const row of result.rows)console.log('PRESEASON_MN_DETAIL_RECEIPT '+JSON.stringify(row));
+  if(result.summary.failed)process.exitCode=1;
+ }finally{await db.end();}
+}
 async function runAdditionalMnOriginalArchive(id:string,day:string,runId:string,assertExactMain:()=>Promise<void>){
  archiveStage='ADDITIONAL_MN_CAPTURE';
  const batch=additionalMnInventory.find(b=>b.id===id);
@@ -143,10 +173,11 @@ async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[n
 let archiveStage='INIT';
 async function main(){
   if(process.argv.length!==3||!['--plan','--archive'].includes(process.argv[2]))throw Error('Invalid archive mode');
-  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),governmentHouseOriginalRecovery:GOVERNMENT_HOUSE_BATCHES.map(batch=>({batch,targets:governmentInventory[batch].length,existingChoices:governmentInventory[batch].reduce((n,d)=>n+d.namedCount,0)})),stateOriginalRecovery:stateOriginalInventory.map(b=>({batch:b.id,targets:b.sources.length,candidates:b.candidates,held:b.held,expectedBytes:b.bodyBytes})),supplementalOriginalRecovery:supplementalInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),additionalMnOriginalRecovery:additionalMnInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),olsonGamblingCloseout:{batch:OLSON_GAMBLING_CLOSEOUT_BATCH,targets:buildOlsonGamblingCloseoutBatch(stateOriginalInventory).sources.length,expectedBytes:844381},maxBytes:PRESEASON_LIMITS.maxBytes,historicalDailyBatchLimit:HISTORICAL_DAILY_BATCH_LIMIT,otherDailyBatchLimit:1,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
+  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),governmentHouseOriginalRecovery:GOVERNMENT_HOUSE_BATCHES.map(batch=>({batch,targets:governmentInventory[batch].length,existingChoices:governmentInventory[batch].reduce((n,d)=>n+d.namedCount,0)})),stateOriginalRecovery:stateOriginalInventory.map(b=>({batch:b.id,targets:b.sources.length,candidates:b.candidates,held:b.held,expectedBytes:b.bodyBytes})),supplementalOriginalRecovery:supplementalInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),additionalMnOriginalRecovery:additionalMnInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),mnDetailOriginalRecovery:mnDetailInventory.map(b=>({batch:b.id,targets:b.entries.length,expectedBytes:b.bodyBytes,manifestKeys:b.manifestKeys,sharedKeys:b.sharedKeys})),olsonGamblingCloseout:{batch:OLSON_GAMBLING_CLOSEOUT_BATCH,targets:buildOlsonGamblingCloseoutBatch(stateOriginalInventory).sources.length,expectedBytes:844381},maxBytes:PRESEASON_LIMITS.maxBytes,historicalDailyBatchLimit:HISTORICAL_DAILY_BATCH_LIMIT,otherDailyBatchLimit:1,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
   const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!,'utf8')) as Record<string,unknown>;
   archiveStage='APPROVAL';
   const {day,runId}=assertExistingArchiveRun(process.env,event,new Date());
+  const mnDetailBatch=selectMnDetailBatch(process.env.GITHUB_EVENT_NAME,event);
   const additionalMnBatch=selectAdditionalMnOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
   const supplementalBatch=selectSupplementalOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
   const stateOriginalBatch=selectStateOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
@@ -158,6 +189,7 @@ async function main(){
   archiveStage='EXACT_MAIN';
   await assertExactMain();
   if(process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT)throw Error('Configured VotePredict project mismatch');
+  if(mnDetailBatch){await runMnDetailOriginalArchive(mnDetailBatch,day,runId,assertExactMain);return;}
   if(additionalMnBatch){await runAdditionalMnOriginalArchive(additionalMnBatch,day,runId,assertExactMain);return;}
   if(supplementalBatch){await runSupplementalOriginalArchive(supplementalBatch,day,runId,assertExactMain);return;}
   if(stateOriginalBatch){await runStateOriginalArchive(stateOriginalBatch,day,runId,assertExactMain);return;}
@@ -238,7 +270,7 @@ main().catch((e:unknown)=>{
   'Archive transaction locked':'TRANSACTION_LOCK',
   'Invalid government archive terminal summary':'INVALID_TERMINAL_SUMMARY'
  };
- const code=allow[msg]??(/^(?:HOUSE_ORIGINAL|STATE_ORIGINAL|DISCOVERY|SUPPLEMENTAL|ADDITIONAL_MN)_[A-Z0-9_]{1,80}$/.test(msg)?msg:'UNCLASSIFIED');
+ const code=allow[msg]??(/^(?:HOUSE_ORIGINAL|STATE_ORIGINAL|DISCOVERY|SUPPLEMENTAL|ADDITIONAL_MN|MN_DETAIL)_[A-Z0-9_]{1,80}$/.test(msg)?msg:'UNCLASSIFIED');
  const sqlstate=typeof (e as {code?:unknown})?.code==='string'&&/^[0-9A-Z]{5}$/.test(String((e as {code?:unknown}).code))?String((e as {code?:unknown}).code):null;
  console.error('PRESEASON_ARCHIVE_FAILURE '+JSON.stringify({stage:archiveStage,code,sqlstate}));
  console.error('Existing Neon preseason archive failed closed; no successful commit claimed.');
