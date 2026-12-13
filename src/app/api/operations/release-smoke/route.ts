@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { floorTargetForChamber, forecastTargetDefinition } from '@/forecasting/targets';
 import { requireOwner } from '@/lib/auth/guard';
 import { pool } from '@/lib/db';
+import { executionPosture } from '@/operations/release-readiness';
 
 const FIXTURE_PREFIX = '[VotePredict release smoke]';
 const FIXTURE_TEXT = [
@@ -85,6 +86,11 @@ async function cheapestSupportedChamber(session: SessionRow): Promise<ChamberRow
 
 export async function POST() {
   const user = await requireOwner();
+  // This legacy harness creates a fixture and subsequently invokes Quick and Deep.
+  // A readiness deployment must not create or reuse a write-capable smoke fixture.
+  if (!executionPosture().forecastsEnabled) {
+    return NextResponse.json({ error: 'FORECAST_EXECUTION_PAUSED: live release smoke is disabled in readiness mode.' }, { status: 409 });
+  }
   const session = await currentSession();
   if (!session) return NextResponse.json({ error: 'No current legislative session is configured.' }, { status: 409 });
 

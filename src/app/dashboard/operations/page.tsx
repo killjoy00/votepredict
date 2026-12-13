@@ -9,6 +9,7 @@ import { OutcomeResolutionQueue } from './operations-desk';
 import { getProspectiveServingResults } from '@/operations/prospective-serving-results';
 import { ProspectiveServingResults } from './prospective-serving-results';
 import { ProductionReadinessPanel } from './production-readiness-panel';
+import { executionPosture } from '@/operations/release-readiness';
 
 export const dynamic = 'force-dynamic';
 
@@ -123,7 +124,7 @@ export default async function OperationsPage() {
         <section className="panel">
           <div className="panel-heading"><div><span className="kicker">Official outcomes</span><h2>Link official votes</h2></div><span>{queue.length} open</span></div>
           <p className="panel-copy">Select the official passage vote to score each forecast.</p>
-          <OutcomeResolutionQueue rows={queue} />
+          <OutcomeResolutionQueue rows={queue} releaseSmokeEnabled={executionPosture().forecastsEnabled} />
           <ProspectiveServingResults rows={prospectiveServingResults} />
         </section>
 
