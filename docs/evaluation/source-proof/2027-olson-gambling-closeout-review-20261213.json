@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2027-olson-gambling-closeout-review-v1",
-  "status": "pending_retention",
+  "status": "retained_verified",
   "ownerIssue": 1697,
   "lrlId": "15701",
   "sourcePlanBlob": "4b887039e37fc43c44a9cea938359fe287c201a3",
@@ -8,8 +8,8 @@
   "runId": "49133687564:1",
   "asOfChicago": "2026-12-13",
   "batch": "state-original-olson-gambling-closeout",
-  "startSha": "",
-  "terminalSha": "",
+  "startSha": "262cb401b58d72bc9a22d36ef1f229bf61cb481d66988132ea362f7945dbf562",
+  "terminalSha": "9abd46b2379b784455f7d55494f232050921073031d8bde537ba6a5371cf9470",
   "activationAllowed": false,
   "displayApproved": false,
   "offlineReviewOnly": true,
@@ -42,7 +42,7 @@
       ],
       "committee": [],
       "nonchoice": [],
-      "receipt": ""
+      "receipt": "44f5ed7b490f74699825fcd672d9dd0565f0b3959d55fa7e6a4dcb657641cc9b"
     },
     {
       "target": {
@@ -89,7 +89,7 @@
         "MI:House:2012-05-30:committee:227:38"
       ],
       "nonchoice": [],
-      "receipt": ""
+      "receipt": "eeb33ed89468994fbb715f919d8700780ed5766130904cdf1a90bace72faa3f8"
     },
     {
       "target": {
@@ -112,7 +112,7 @@
       ],
       "committee": [],
       "nonchoice": [],
-      "receipt": ""
+      "receipt": "3aeccc3327b5860ab3c4f86121bc9cbe050b4edadec6aadd2c6a792dfaa32a11"
     }
   ],
   "combinedNamed": 756,

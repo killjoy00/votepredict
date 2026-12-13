@@ -5,7 +5,7 @@ import type {VerifiedOlsonOriginal} from './preseason-olson-expanded';
 import type {OlsonDecision} from './preseason-olson-decisions';
 import mapping from '../../docs/evaluation/source-proof/2027-olson-gambling-closeout-review-20261213.json';
 
-// Third, separately bounded batch. Pending retention must never display decisions.
+// Third, separately bounded batch, retained in protected run 49133687564.
 // Runtime proof requires exact receipt, original and terminal ledger rows.
 const STATE='application/vnd.votepredict.2027-preseason-state-original-review+json';
 const PRIOR='application/vnd.votepredict.2027-preseason-source-review+json';
@@ -16,7 +16,7 @@ const ROSTER='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
 const sha=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const raw=JSON.stringify(mapping,null,2)+'\n', pins=mapping.additionalPins;
 const keys=pins.flatMap(p=>[...p.floor,...p.committee]);
-const valid=createHash('sha1').update('blob '+Buffer.byteLength(raw)+'\0').update(raw).digest('hex')==='5367e044a1de99b5be7c9df42bd9fcc61efbb603'&&
+const valid=createHash('sha1').update('blob '+Buffer.byteLength(raw)+'\0').update(raw).digest('hex')==='a23ca0382745a5aed4127bca6c32df6dc7375c6d'&&
  mapping.schemaVersion==='2027-olson-gambling-closeout-review-v1'&&mapping.status==='retained_verified'&&mapping.ownerIssue===1697&&mapping.lrlId==='15701'&&
  mapping.sourcePlanBlob==='4b887039e37fc43c44a9cea938359fe287c201a3'&&mapping.crosswalkBlob==='0f78bb90160c04f5134e20fe44a98454e9cd98c5'&&sha(START)&&sha(END)&&START!==END&&
  mapping.runId===RUN&&mapping.asOfChicago===DAY&&mapping.batch===BATCH&&mapping.startSha===START&&mapping.terminalSha===END&&
