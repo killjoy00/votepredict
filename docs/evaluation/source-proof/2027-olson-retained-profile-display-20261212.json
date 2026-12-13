@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "2027-olson-retained-profile-display-v1",
+  "ownerIssue": 1685,
+  "sourceReviewHead": "112cab75f41078ed8c0d456ef4e61c25c1f5f71c",
+  "independentMappingComment": 7646223712,
+  "operatorMappingComment": 7643616665,
+  "sourceBlobs": [
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-integration-index-20261206.json",
+      "sha": "5c46fdcdff07636d195aa58c3cc9369c0cc60ebd"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-floor-0-20261206.json",
+      "sha": "8940e88ed203975e611a7272d1c4215f98333a4e"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-floor-1-20261206.json",
+      "sha": "ed39d62e99fa0ef2641b198d8d47702b6d344327"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-floor-2-20261206.json",
+      "sha": "69f3f043635cc3ecbc4e6b7317986356a685e274"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-floor-3-20261206.json",
+      "sha": "22d027aa8d9db2805043adc98c890f1e06ab7c5d"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-committee-20261206.json",
+      "sha": "7b7844798643e38b8539794f9815f35d0935308a"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-olson-profile-nonchoices-20261206.json",
+      "sha": "306b450783239385aea9a1368584385c1ff8ee78"
+    }
+  ],
+  "handoffDigest": "f37836ba077ac7d09fcf309ee4fc431e9a3e5c3eec7131424af470d16d69b4cb",
+  "lrlId": "15701",
+  "ledger": {
+    "runId": "47663053740:1",
+    "day": "2026-12-06",
+    "batch": "government-document-1",
+    "startSha": "890ed4ed48b28000d66e1c44dfc4272a9932c5d43f0eca1cd465f332b22a4ec5",
+    "terminalSha": "cc52353c3b0d4cb77396d0c1a4bb6504c7d5537294af5fd735a70455cdcb0e75",
+    "summary": {
+      "batch": "government-document-1",
+      "targets": 18,
+      "attempted": 18,
+      "bytes": 4233680,
+      "rawBodiesRetained": 18,
+      "membersObserved": 6,
+      "previouslyArchived": 0,
+      "failed": 0,
+      "servingEvidenceCreated": 0
+    }
+  },
+  "summary": {
+    "retainedOriginals": 9,
+    "retainedFloor": 216,
+    "retainedCommittee": 33,
+    "withheldNamed": 1507,
+    "nonchoiceMarkers": 28
+  },
+  "pins": [
+    {
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-09-054.pdf",
+      "bodySha256": "47b27403385d6cbe42891063d26b9d2c34ba05aeb197bbdf920ee34e5a05e3d4",
+      "bodyBytes": 72078,
+      "receiptSha": "b6e9744b79cc3285c911029dadf7374d5e9a7b29bd33f14471a13db0f851e6b8",
+      "floor": 4,
+      "committee": 0
+    },
+    {
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/house/pdf/2011-HJ-12-01-096.pdf",
+      "bodySha256": "75717af8b9d91677f0b4781318ccdcc00f8e3d9833c9062be7944867651d2105",
+      "bodyBytes": 106082,
+      "receiptSha": "814c17261f4180511e7c134101055fd2a12b57a383796412a65f4061b33daac2",
+      "floor": 5,
+      "committee": 10
+    },
+    {
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-07-098.pdf",
+      "bodySha256": "c3ebdf2c1ec8d5b93ade5ce7c7c8f0ddeed4627fa6f7469d5c26b4920d8b1e8f",
+      "bodyBytes": 111463,
+      "receiptSha": "10e89d9716a97427acda3eaffb663fd8fa328643950fcb5c14c0cc6c72da93d6",
+      "floor": 6,
+      "committee": 13
+    },
+    {
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf",
+      "bodySha256": "558eb248cc08442c409897b530dca3bfdae5a0f23a6a3217dc0476b244fad79a",
+      "bodyBytes": 135504,
+      "receiptSha": "7107f514c4b6d7f45357be1e6a3ef7764137a2056dd97088d352321009c2c7eb",
+      "floor": 38,
+      "committee": 0
+    },
+    {
+      "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-21-017.pdf",
+      "bodySha256": "396717381e77474062d37468ee33f53d35cf1b24c847cb87bd8c97414daaeae8",
+      "bodyBytes": 67793,
+      "receiptSha": "dbddae4066af7cd344bb8f5e03ea3dc52dc69ea0fbfc8cb9fcccfe4d46e74466",
+      "floor": 7,
+      "committee": 0
+    },
+    {
+      "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf",
+      "bodySha256": "876a5c385906c7dd72d77362c4b7f646cd1e7e9cd37272d94af66d1b7467f2b1",
+      "bodyBytes": 230321,
+      "receiptSha": "94a210a8b4e03eeb1a1cb9e81bad7e8ef1046a64dd98d179a2dc70d65dcae536",
+      "floor": 49,
+      "committee": 0
+    },
+    {
+      "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-07-18-063.pdf",
+      "bodySha256": "d0efb3d3d98355c3306488f16378ec068e8c1711b5790435e649db353e5511ef",
+      "bodyBytes": 203816,
+      "receiptSha": "750680af3ba1901a1e970e5d509d693084913d7027e26ac24bba97a406c47e2a",
+      "floor": 13,
+      "committee": 0
+    },
+    {
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/house/pdf/2012-HJ-09-12-066.pdf",
+      "bodySha256": "fe9d30c59888682cfb24059e7be7898d2c57579a2e65209cab3af8a8232b70d7",
+      "bodyBytes": 84666,
+      "receiptSha": "dcc9c5b75e8db4755aa112133bf108a1b89909ecfddc1fe44cb9aa7edd4b2066",
+      "floor": 9,
+      "committee": 7
+    },
+    {
+      "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-13-082.pdf",
+      "bodySha256": "06ad9614321801aa7e6079c34e0729263c14d415a6b15001cca1dae8c49eb39e",
+      "bodyBytes": 322947,
+      "receiptSha": "d8c48987fcd5de9d29abcf0b91fcdd578467b02ff594c38fc6ae2714f29e15fb",
+      "floor": 85,
+      "committee": 3
+    }
+  ],
+  "canonicalWriteAllowed": false,
+  "servingEligible": false,
+  "modelWeight": 0
+}

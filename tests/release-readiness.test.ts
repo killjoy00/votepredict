@@ -150,3 +150,28 @@ test('Opening Day workflow keeps both exact-current-main preflights on the manua
   assert.ok(workflow.lastIndexOf(validate)>workflow.indexOf('name: Read production environment privately'));
   assert.ok(workflow.lastIndexOf(validate)<workflow.indexOf('name: Bootstrap and refresh live'));
 });
+
+test('readiness hides the live smoke control and rejects direct fixture requests before fixture access', () => {
+  for (const env of [{ VERCEL: '1' }, { VERCEL: '1', VOTEPREDICT_EXECUTION_MODE: 'active' },
+    { VOTEPREDICT_EXECUTION_MODE: 'readiness' }, { VOTEPREDICT_EXECUTION_MODE: 'paused' }]) {
+    assert.equal(executionPosture(env).forecastsEnabled, false);
+  }
+  assert.equal(executionPosture({}).forecastsEnabled, true);
+  const route = readFileSync('src/app/api/operations/release-smoke/route.ts', 'utf8');
+  const post = route.slice(route.indexOf('export async function POST()'));
+  const auth = post.indexOf('await requireOwner()');
+  const guard = post.indexOf('if (!executionPosture().forecastsEnabled)');
+  const lookup = post.indexOf('await currentSession()');
+  assert.ok(auth >= 0 && guard > auth && lookup > guard);
+  const denied = post.slice(guard, lookup);
+  assert.match(denied, /FORECAST_EXECUTION_PAUSED/);
+  assert.match(denied, /return NextResponse\.json/);
+  assert.match(denied, /status: 409/);
+  assert.doesNotMatch(denied, /pool\.|currentFixture\(|currentSession\(|INSERT INTO/);
+  const page = readFileSync('src/app/dashboard/operations/page.tsx', 'utf8');
+  assert.match(page, /releaseSmokeEnabled=\{executionPosture\(\).forecastsEnabled\}/);
+  const desk = readFileSync('src/app/dashboard/operations/operations-desk.tsx', 'utf8');
+  assert.match(desk, /releaseSmokeEnabled = false/);
+  assert.match(desk, /releaseSmokeEnabled \? <ReleaseSmokePanel \/> :/);
+  assert.match(desk, /Live release smoke is paused/);
+});
