@@ -1,5 +1,11 @@
 /** Read-only research presentation. No acquisition, model or scheduler imports. */
 import {pool} from '@/lib/db';
+import type {QueryResultRow} from 'pg';
+import {governmentOriginalParams,reviewGovernmentOriginals} from '@/legislators/preseason-government-originals';
+import {OLSON_RETAINED_ORIGINALS_SQL,reviewRetainedOlsonProfile,type OlsonOriginalRow} from '@/legislators/preseason-olson-retained';
+import {OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams,type OlsonStateOriginalRow} from '@/legislators/preseason-olson-state-retained';
+import {OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams,type OlsonGamblingOriginalRow} from '@/legislators/preseason-olson-gambling-retained';
+import {selectOlsonHistoricalGamblingDecisions,type OlsonHistoricalGamblingDecision} from '@/legislators/preseason-olson-gambling-evidence';
 import {GAMBLING_POLICY_PINS} from '@/evidence/2027-gambling-policy-pins';
 import {previewRoster,PREVIEW_ARCHIVE_SQL,archiveParams,reviewPreviewArchive,type ArchiveRow,type PolicyItem} from '@/legislators/preseason-preview';
 import {loadGamblingDashboard,type GamblingBillRecord} from './intelligence';
@@ -177,6 +183,7 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
   // Use the exact same accepted, archived policy review as the legislator
   // profile. No fixture-derived positions, raw-HTML interpretation or scoring.
   const projectedPolicies:Record<string,PolicyItem[]>={};
+  let projectedOlsonGambling:OlsonHistoricalGamblingDecision[]=[];
   if(needMembers&&session==='2027-2028-projected'){
     const roster=previewRoster();
     for(const pin of GAMBLING_POLICY_PINS){
@@ -184,6 +191,31 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
       if(!member)continue;
       const result=await client.query<ArchiveRow>(PREVIEW_ARCHIVE_SQL,archiveParams(member.lrlId));
       projectedPolicies[member.lrlId]=reviewPreviewArchive(member,result.rows).policies.filter(p=>p.topic===pin.statement.topic&&p.source===pin.sourceUrl&&p.bodySha===pin.sourceBodySha256&&p.exactQuote===pin.statement.exactQuote);
+    }
+    // Separately display retained Michigan history for the projected member.
+    // Do not put these noncanonical decisions into member totals, filters,
+    // statements, benchmarking, position classifications or forecasts.
+    const olson=roster.find(m=>m.lrlId==='15701');
+    if(olson){
+      // Preserve the read-only workspace transaction and prior valid batches
+      // if one of the three bounded proof reads fails.
+      const boundedRead=async <T extends QueryResultRow>(sql:string,params:unknown[]):Promise<T[]>=>{
+        await client.query('SAVEPOINT olson_gambling_read');
+        try{
+          const result=await client.query<T>(sql,params);
+          await client.query('RELEASE SAVEPOINT olson_gambling_read');
+          return result.rows;
+        }catch{
+          await client.query('ROLLBACK TO SAVEPOINT olson_gambling_read');
+          await client.query('RELEASE SAVEPOINT olson_gambling_read');
+          return [];
+        }
+      };
+      const old=await boundedRead<OlsonOriginalRow>(OLSON_RETAINED_ORIGINALS_SQL,governmentOriginalParams(olson.lrlId));
+      const state=await boundedRead<OlsonStateOriginalRow>(OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams());
+      const gambling=await boundedRead<OlsonGamblingOriginalRow>(OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams());
+      const reviewed=reviewRetainedOlsonProfile(olson,old,reviewGovernmentOriginals(olson,old).documents,state,gambling);
+      if(reviewed?.state==='ready')projectedOlsonGambling=selectOlsonHistoricalGamblingDecisions(olson.lrlId,reviewed.decisions);
     }
   }
   const voteCounts=needMembers?(await client.query<{membership_id:string;votes:number;yeas:number;nays:number;conflicts:number;held:number}>(MEMBER_VOTES_SQL,[allIds,GAMBLING_NAMED_CHOICE_HOLDS_JSON])).rows:[];
@@ -204,6 +236,6 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
   const forecasts=(view==='forecasts'||view==='overview'||view==='sports')?(await client.query<Forecast>(FORECASTS_SQL,[ownerId])).rows.filter(f=>f.bill_id?allIds.includes(f.bill_id):Boolean(classifyGamblingBill(f.label??'')?.scope==='direct')):[];
   const finance=view==='finance'?financeLeads((await client.query<FinanceRow>(FINANCE_SQL)).rows):[];
   const exactFinance=view==='finance'?(await client.query<ExactFinance>(EXACT_FINANCE_SQL)).rows.filter(r=>gamingFinanceLead(r.counterparty)):[];
-  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared,lrlIdentities,projectedPolicies};
+  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared,lrlIdentities,projectedPolicies,projectedOlsonGambling};
  }finally{try{await client.query('ROLLBACK');}finally{client.release();}}
 }

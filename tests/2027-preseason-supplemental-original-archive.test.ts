@@ -27,7 +27,7 @@ test('explicit push-only supplemental marker, exactly one selector, unchanged te
  const msg=ARCHIVE_MARKER+'\nVOTEPREDICT_PRESEASON_BATCH=supplemental-original-1\n'+SUPPLEMENTAL_MARKER;
  const event=(message:string)=>({head_commit:{message}});
  assert.equal(selectSupplementalOriginalBatch('push',event(msg)),'supplemental-original-1');
- for(const m of [msg.replace(SUPPLEMENTAL_MARKER,''),msg.replace(ARCHIVE_MARKER,''),msg.replace('original-1','original-5'),msg+'\n'+SUPPLEMENTAL_MARKER,msg+'\nVOTEPREDICT_PRESEASON_BATCH=government-house-6',msg+'\nVOTEPREDICT_PRESEASON_HOUSE6_EXACT_RETRY_V1',msg+'\nVOTEPREDICT_GAMBLING_FINANCE_READONLY_V1'])assert.throws(()=>selectSupplementalOriginalBatch('push',event(m)),/SUPPLEMENTAL_APPROVAL/);
+ for(const m of [msg.replace(SUPPLEMENTAL_MARKER,''),msg.replace(ARCHIVE_MARKER,''),msg.replace('original-1','original-5'),msg+'\n'+SUPPLEMENTAL_MARKER,msg+'\nVOTEPREDICT_PRESEASON_BATCH=government-house-6',msg+'\nVOTEPREDICT_PRESEASON_HOUSE6_EXACT_RETRY_V1',msg+'\nVOTEPREDICT_GAMBLING_FINANCE_READONLY_V1',msg+'\nVOTEPREDICT_OLSON_GAMBLING_CLOSEOUT_20261213'])assert.throws(()=>selectSupplementalOriginalBatch('push',event(m)),/SUPPLEMENTAL_APPROVAL/);
  assert.throws(()=>selectSupplementalOriginalBatch('workflow_dispatch',{inputs:{archive:true,archive_batch:'supplemental-original-1'}}),/SUPPLEMENTAL_APPROVAL/);
  assert.equal(selectSupplementalOriginalBatch('push',event(ARCHIVE_MARKER+'\nVOTEPREDICT_PRESEASON_BATCH=state-original-1')),null);
  assert.doesNotThrow(()=>validateArchiveDailySlot('supplemental-original-1','2026-12-11',{day:'2026-12-11',starts:9,unreconciled:0}));

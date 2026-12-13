@@ -9,7 +9,7 @@ import {buildEducationTargets,fetchEducationPdf,EDUCATION_KIND} from '../src/ope
 import {parseHouseRecoveryManifest,selectGovernmentHouseBatch,fetchHouseOriginal,archiveGovernmentHouseBatch,GOVERNMENT_HOUSE_BATCHES,parseHouse2RetryProof,HOUSE2_RETRY_MARKER,type HouseRetryPin,type HouseRecoveryDocument} from '../src/operations/2027-preseason-house-original-recovery.js';
 import {buildGovernmentPdfTargets,selectGovernmentPdfTargets,assertGovernmentPdfCapture,fetchGovernmentPdf,GOVERNMENT_PDF_KIND,GOVERNMENT_PDF_BATCH} from '../src/operations/2027-preseason-government-pdfs.js';
 import {buildStateDiscoveryShards} from '../src/operations/2027-preseason-state-vote-discovery.js';
-import {parseStateOriginalPlan,selectStateOriginalBatch,captureStateOriginal,archiveStateOriginalBatch,type StateOriginalPin} from '../src/operations/2027-preseason-state-original-archive.js';
+import {parseStateOriginalPlan,buildOlsonGamblingCloseoutBatch,OLSON_GAMBLING_CLOSEOUT_BATCH,selectStateOriginalBatch,captureStateOriginal,archiveStateOriginalBatch,type StateOriginalPin} from '../src/operations/2027-preseason-state-original-archive.js';
 import {buildHouse3RetryPins,HOUSE3_RETRY_MARKER} from '../src/operations/2027-preseason-house3-exact-retry.js';
 import {buildHouse6RetryPins,HOUSE6_RETRY_MARKER} from '../src/operations/2027-preseason-house6-exact-retry.js';
 import {parseSupplementalOriginalPlan,selectSupplementalOriginalBatch,captureSupplementalOriginal,archiveSupplementalOriginalBatch,type SupplementalPin} from '../src/operations/2027-preseason-supplemental-original-archive.js';
@@ -48,8 +48,9 @@ async function runSupplementalOriginalArchive(id:string,day:string,runId:string,
  }finally{await db.end();}
 }
 async function runStateOriginalArchive(id:string,day:string,runId:string,assertExactMain:()=>Promise<void>){
- const batch=stateOriginalInventory.find(b=>b.id===id);
+ const batch=id===OLSON_GAMBLING_CLOSEOUT_BATCH?buildOlsonGamblingCloseoutBatch(stateOriginalInventory):stateOriginalInventory.find(b=>b.id===id);
  if(!batch)throw Error('STATE_ORIGINAL_BATCH_SCOPE');
+ // The target-specific batch must validate all three captures before any DB access.
  const budget={started:Date.now()-(PRESEASON_LIMITS.runMs-180000),bytes:0,requests:0};
  const captured:Array<{pin:StateOriginalPin;data:Awaited<ReturnType<typeof captureStateOriginal>>}>=[],failures:Array<{sourceUrl:string;state:string}>=[];
  for(const pin of batch.sources){
@@ -57,6 +58,7 @@ async function runStateOriginalArchive(id:string,day:string,runId:string,assertE
   catch(e){const m=e instanceof Error?e.message:'';failures.push({sourceUrl:pin.target.sourceUrl,state:/^(?:STATE_ORIGINAL|DISCOVERY)_[A-Z0-9_]+$/.test(m)?m:/timeout|aborted/i.test(m)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED'});}
  }
  if(!captured.length)throw Error('No fingerprint-matched state originals captured');
+ if(id===OLSON_GAMBLING_CLOSEOUT_BATCH&&(captured.length!==3||failures.length||budget.requests!==3||budget.bytes!==844381))throw Error('STATE_ORIGINAL_OLSON_GAMBLING_INCOMPLETE');
  const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
  assertArchiveConnection(neon);
  const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
@@ -115,7 +117,7 @@ async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[n
 let archiveStage='INIT';
 async function main(){
   if(process.argv.length!==3||!['--plan','--archive'].includes(process.argv[2]))throw Error('Invalid archive mode');
-  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),governmentHouseOriginalRecovery:GOVERNMENT_HOUSE_BATCHES.map(batch=>({batch,targets:governmentInventory[batch].length,existingChoices:governmentInventory[batch].reduce((n,d)=>n+d.namedCount,0)})),stateOriginalRecovery:stateOriginalInventory.map(b=>({batch:b.id,targets:b.sources.length,candidates:b.candidates,held:b.held,expectedBytes:b.bodyBytes})),supplementalOriginalRecovery:supplementalInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),maxBytes:PRESEASON_LIMITS.maxBytes,historicalDailyBatchLimit:HISTORICAL_DAILY_BATCH_LIMIT,otherDailyBatchLimit:1,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
+  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),governmentHouseOriginalRecovery:GOVERNMENT_HOUSE_BATCHES.map(batch=>({batch,targets:governmentInventory[batch].length,existingChoices:governmentInventory[batch].reduce((n,d)=>n+d.namedCount,0)})),stateOriginalRecovery:stateOriginalInventory.map(b=>({batch:b.id,targets:b.sources.length,candidates:b.candidates,held:b.held,expectedBytes:b.bodyBytes})),supplementalOriginalRecovery:supplementalInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),olsonGamblingCloseout:{batch:OLSON_GAMBLING_CLOSEOUT_BATCH,targets:buildOlsonGamblingCloseoutBatch(stateOriginalInventory).sources.length,expectedBytes:844381},maxBytes:PRESEASON_LIMITS.maxBytes,historicalDailyBatchLimit:HISTORICAL_DAILY_BATCH_LIMIT,otherDailyBatchLimit:1,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
   const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!,'utf8')) as Record<string,unknown>;
   archiveStage='APPROVAL';
   const {day,runId}=assertExistingArchiveRun(process.env,event,new Date());
