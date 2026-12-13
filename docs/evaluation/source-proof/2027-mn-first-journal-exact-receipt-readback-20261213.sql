@@ -1,5 +1,6 @@
 -- Read-only primary verification for supplemental-original-1, not an acquisition or admission.
 -- Exact 29 journal pins and detail pins for the 264 candidate keys; no mutation.
+-- Historical document metadata with explicitly unretained body is not a duplicate original receipt. New journal absence still checks every receipt family.
 BEGIN;
 SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
 SELECT now() AS observed_at,current_database() AS db,current_setting('transaction_read_only') AS read_only,current_setting('transaction_isolation') AS isolation,pg_is_in_recovery() AS replica;
@@ -10,7 +11,7 @@ events AS MATERIALIZED (SELECT sha256,body,convert_from(body,'UTF8')::jsonb v FR
 checked AS (SELECT p.kind,p.url,p.sha,p.bytes,p.batch,
 EXISTS (SELECT 1 FROM evidence_content_blobs b WHERE b.sha256=p.sha) AS body_present,
 EXISTS (SELECT 1 FROM evidence_content_blobs b WHERE b.sha256=p.sha AND octet_length(b.body)=p.bytes AND encode(sha256(b.body),'hex')=b.sha256 AND b.media_type=CASE WHEN p.url LIKE '%.pdf' THEN 'application/pdf' ELSE 'application/octet-stream' END) AS body_valid,
-(SELECT count(*) FROM receipts r WHERE coalesce(r.v->>'sourceUrl',r.v->'receipt'->>'url')=p.url) AS receipt_count,
+(SELECT count(*) FROM receipts r WHERE coalesce(r.v->>'sourceUrl',r.v->'receipt'->>'url')=p.url AND NOT (p.kind='detail' AND r.media_type='application/vnd.votepredict.2027-preseason-historical-vote-document+json' AND r.v->>'schemaVersion'='2027-preseason-historical-vote-document-v1' AND r.v->>'rawBodyRetained'='false' AND r.v->>'servingEligible'='false' AND r.v->>'bodySha256' IS NULL AND r.v->>'runId' IS NULL AND encode(sha256(r.body),'hex')=r.sha256)) AS receipt_count,
 (SELECT count(*) FROM receipts r WHERE r.v->>'sourceUrl'=p.url AND r.media_type=p.media AND (p.receipt IS NULL OR r.sha256=p.receipt) AND encode(sha256(r.body),'hex')=r.sha256 AND r.v->>'bodySha256'=p.sha AND r.v->>'bodyBytes'=p.bytes::text AND r.v->>'rawBodyRetained'='true' AND r.v->>'servingEligible'='false' AND r.v->>'canonicalWriteAllowed'='false' AND r.v->>'modelWeight'='0'
 AND (p.kind='detail' OR (r.v->>'batch'=p.batch AND r.v->>'schemaVersion'='2027-preseason-supplemental-original-review-v1' AND r.v->>'ownerIssue'='1697' AND r.v->>'rosterSha256'='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd' AND r.v->>'proofBlob'=p.proof AND r.v->>'sourceKind'='mn_corroborating_journal' AND r.v->'referencedChoiceKeys'=p.keys AND r.v->>'reviewRequired'='true' AND r.v->>'semanticCertification'='false'))
 AND (SELECT count(*) FROM events s WHERE s.v->>'state'='started' AND s.v->>'runId'=r.v->>'runId' AND s.v->>'auth'='existing-protected-neon-role-switch' AND encode(sha256(s.body),'hex')=s.sha256 AND EXISTS(SELECT 1 FROM events t WHERE t.v->>'runId'=s.v->>'runId' AND t.v->>'batch'=s.v->>'batch' AND t.v->>'day'=s.v->>'day' AND t.v->>'state' IN ('completed','partial_failure') AND t.v->>'auth'='existing-protected-neon-role-switch' AND encode(sha256(t.body),'hex')=t.sha256 AND t.v->'summary'->>'servingEvidenceCreated'='0' AND (p.kind='detail' OR (t.v->>'batch'=p.batch AND t.v->'summary'->>'newVotesInserted'='0'))))=1) AS valid_receipts
