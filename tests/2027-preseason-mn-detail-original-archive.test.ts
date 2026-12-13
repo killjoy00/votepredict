@@ -41,7 +41,7 @@ const bodies=entries.map((e,i)=>{const b=Buffer.alloc(e.source.bodyBytes,i+1);e.
 const batch={...groups[0],entries},approved=[batch,...groups.slice(1)];
 test('75 simulated exact captures with original per-body, byte and time limits',async()=>{
  const budget={started:Date.now(),bytes:0,requests:0};let calls=0;
- const capture=async(e:typeof entries[number],i:number)=>captureMnDetailOriginal(e,batch,budget,(async()=>{calls++;const res=new Response(bodies[i],{status:200,headers:{'content-type':'text/html','content-length':String(bodies[i].length)}});Object.defineProperty(res,'url',{value:e.source.target.sourceUrl});return res;}) as typeof fetch,async()=>{});
+ const capture=async(e:typeof entries[number],i:number)=>captureMnDetailOriginal(e,batch,budget,(async()=>{calls++;const res=new Response(Uint8Array.from(bodies[i]),{status:200,headers:{'content-type':'text/html','content-length':String(bodies[i].length)}});Object.defineProperty(res,'url',{value:e.source.target.sourceUrl});return res;}) as typeof fetch,async()=>{});
  for(const [i,e] of entries.entries())await capture(e,i);
  assert.equal(calls,75);assert.equal(budget.requests,75);assert.equal(budget.bytes,9011673);
  await assert.rejects(capture(entries[0],0),/MN_DETAIL_BUDGET/);

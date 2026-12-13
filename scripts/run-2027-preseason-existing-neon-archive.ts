@@ -14,7 +14,7 @@ import {buildHouse3RetryPins,HOUSE3_RETRY_MARKER} from '../src/operations/2027-p
 import {buildHouse6RetryPins,HOUSE6_RETRY_MARKER} from '../src/operations/2027-preseason-house6-exact-retry.js';
 import {parseSupplementalOriginalPlan,selectSupplementalOriginalBatch,captureSupplementalOriginal,archiveSupplementalOriginalBatch,type SupplementalPin} from '../src/operations/2027-preseason-supplemental-original-archive.js';
 import {parseAdditionalMnOriginalPlan,selectAdditionalMnOriginalBatch,captureAdditionalMnOriginal,archiveAdditionalMnOriginalBatch,type AdditionalMnPin} from '../src/operations/2027-preseason-additional-mn-original-archive.js';
-import {parseMnDetailPlan,selectMnDetailBatch,captureMnDetailOriginal,archiveMnDetailBatch,assertMnDetailUnretained} from '../src/operations/2027-preseason-mn-detail-original-archive.js';
+import {parseMnDetailPlan,selectMnDetailBatch,captureMnDetailOriginal,archiveMnDetailBatch} from '../src/operations/2027-preseason-mn-detail-original-archive.js';
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
 const roster=read('2027-preseason-roster-20261126.json'),pilot=JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json'));
 const initial=addRonnenbergTarget(buildPreseasonTargets(roster,JSON.parse(read('2027-incoming-evidence-manual-leads-20261126.json')),JSON.parse(read('2027-incoming-evidence-depth-review-20261126.json')),pilot),roster,pilot);
@@ -30,27 +30,23 @@ const mnDetailInventory=parseMnDetailPlan(read('2027-minnesota-frozen-detail-pri
 async function runMnDetailOriginalArchive(id:string,day:string,runId:string,assertExactMain:()=>Promise<void>){
  const batch=mnDetailInventory.find(b=>b.id===id);
  if(!batch)throw Error('MN_DETAIL_SCOPE');
- archiveStage='MN_DETAIL_PREFLIGHT';
+ // Production absence, shared ledger and lock preflight is required before the
+ // marked activation; capture public bytes before obtaining owner credentials,
+ // as in the existing archive lanes. Recheck absence under the restricted lock.
+ await assertExactMain();
+ archiveStage='MN_DETAIL_CAPTURE';
+ const budget={started:Date.now(),bytes:0,requests:0};
+ const captured:Array<{entry:typeof batch.entries[number];data:Awaited<ReturnType<typeof captureMnDetailOriginal>>}>=[],failures:Array<{sourceUrl:string;state:string}>=[];
+ for(const entry of batch.entries){
+  try{captured.push({entry,data:await captureMnDetailOriginal(entry,batch,budget)});}
+  catch(e){const m=e instanceof Error?e.message:'';failures.push({sourceUrl:entry.source.target.sourceUrl,state:/^(?:MN_DETAIL|STATE_ORIGINAL)_[A-Z0-9_]+$/.test(m)?m:/timeout|aborted/i.test(m)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED'});}
+ }
+ if(!captured.length)throw Error('MN_DETAIL_NO_CAPTURE');
+ archiveStage='MN_DETAIL_CONNECTION';
  const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
  assertArchiveConnection(neon);
  const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
  try{
-  const reader=await db.connect();
-  try{
-   await reader.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
-   await assertArchiveDailySlot(reader,batch.id,day);
-   await assertMnDetailUnretained(reader,batch);
-   await reader.query('ROLLBACK');
-  }catch(e){await reader.query('ROLLBACK').catch(()=>{});throw e;}finally{reader.release();}
-  await assertExactMain();
-  archiveStage='MN_DETAIL_CAPTURE';
-  const budget={started:Date.now(),bytes:0,requests:0};
-  const captured:Array<{entry:typeof batch.entries[number];data:Awaited<ReturnType<typeof captureMnDetailOriginal>>}>=[],failures:Array<{sourceUrl:string;state:string}>=[];
-  for(const entry of batch.entries){
-   try{captured.push({entry,data:await captureMnDetailOriginal(entry,batch,budget)});}
-   catch(e){const m=e instanceof Error?e.message:'';failures.push({sourceUrl:entry.source.target.sourceUrl,state:/^(?:MN_DETAIL|STATE_ORIGINAL)_[A-Z0-9_]+$/.test(m)?m:/timeout|aborted/i.test(m)?'TIMEOUT':'SOURCE_UNAVAILABLE_OR_UNVERIFIED'});}
-  }
-  if(!captured.length)throw Error('MN_DETAIL_NO_CAPTURE');
   archiveStage='MN_DETAIL_TRANSACTION';
   const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{await assertExactMain();return archiveMnDetailBatch(client,batch,mnDetailInventory,day,runId,captured,failures,budget);});
   archiveStage='MN_DETAIL_COMMITTED';

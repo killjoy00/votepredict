@@ -19,7 +19,7 @@ const key=(x:unknown):x is string=>typeof x==='string'&&/^(15393|15496|15524):\d
 const integer=(x:unknown,min:number,max:number):x is number=>typeof x==='number'&&Number.isSafeInteger(x)&&x>=min&&x<=max;
 type DetailEntry={detailPinIndex:number;source:StateOriginalPin;frozenBatch:string;manifestLinkedKeys:string[];sharedBodyReviewKeys:string[];knownGamblingKeys:string[];linkedJournalSourceIndices:number[]};
 export type MnDetailBatch={id:string;entries:DetailEntry[];bodyBytes:number;manifestKeys:number;sharedKeys:number};
-function validPin(p:StateOriginalPin){
+function validPin(p:StateOriginalPin): asserts p is StateOriginalPin & {target:Extract<StateOriginalPin['target'],{kind:'mn'}>}{
  if(!p||p.target.kind!=='mn'||!/^https:\/\/www\.house\.mn\.gov\/Votes\/Details\?SessionKey=\d+&BillNumber=[HS]F\d+$/.test(p.target.sourceUrl)||!(/^[a-f0-9]{64}$/.test(p.bodySha256))||!integer(p.bodyBytes,300,PRESEASON_LIMITS.maxPageBytes)||!p.target.members.length||p.target.members.some(m=>!['15393','15496','15524'].includes(m)))throw Error('MN_DETAIL_PIN');
 }
 function validateBatch(b:MnDetailBatch){
@@ -32,7 +32,7 @@ function validateBatch(b:MnDetailBatch){
 export function parseMnDetailPlan(raw:string,frozen:readonly StateOriginalBatch[]):MnDetailBatch[]{
  if(createHash('sha1').update('blob '+Buffer.byteLength(raw)+'\0').update(raw).digest('hex')!==MN_DETAIL_PLAN_BLOB)throw Error('MN_DETAIL_PLAN_PIN');
  const q=JSON.parse(raw) as {schemaVersion:unknown;ownerIssue:number;summary:{frozenDetailPins:number;missingPositiveKeys:number;manifestLinkedKeys:number;sharedBodyReviewKeys:number;proposedBatches:number;bytes:number};batches:Array<{sources:DetailEntry[]}>;activationAllowed:boolean;servingEligible:boolean;canonicalWriteAllowed:boolean;modelWeight:number};
- if(q.ownerIssue!==1697||q.activationAllowed!==false||q.servingEligible!==false||q.canonicalWriteAllowed!==false||q.modelWeight!==0||q.batches.length!==23||q.summary.frozenDetailPins!==654||q.summary.missingPositiveKeys!==1650||q.summary.manifestLinkedKeys!==1194||q.summary.sharedBodyReviewKeys!==456||q.summary.proposedBatches!==23||q.summary.bytes!==61811332)throw Error('MN_DETAIL_PLAN_SCOPE');
+ if(q.schemaVersion!==1||q.ownerIssue!==1697||q.activationAllowed!==false||q.servingEligible!==false||q.canonicalWriteAllowed!==false||q.modelWeight!==0||q.batches.length!==23||q.summary.frozenDetailPins!==654||q.summary.missingPositiveKeys!==1650||q.summary.manifestLinkedKeys!==1194||q.summary.sharedBodyReviewKeys!==456||q.summary.proposedBatches!==23||q.summary.bytes!==61811332)throw Error('MN_DETAIL_PLAN_SCOPE');
  const inventory=new Map(frozen.flatMap(b=>b.sources.map(p=>[p.target.sourceUrl,{id:b.id,p}] as const)));
  if(frozen.length!==35||inventory.size!==1002)throw Error('MN_DETAIL_FROZEN_SCOPE');
  const entries=q.batches.flatMap(b=>b.sources);
@@ -82,8 +82,8 @@ export async function captureMnDetailOriginal(entry:DetailEntry,batch:MnDetailBa
 type Capture={entry:DetailEntry;data:{raw:Buffer;observedAt:string}};
 type Failure={sourceUrl:string;state:string};
 const receiptTypes=[STATE_ORIGINAL_RECEIPT_TYPE,'application/vnd.votepredict.2027-preseason-house-original-review+json','application/vnd.votepredict.2027-preseason-source-review+json','application/vnd.votepredict.2027-preseason-historical-vote-document+json','application/vnd.votepredict.2027-preseason-supplemental-original-review+json','application/vnd.votepredict.2027-preseason-additional-mn-original-review+json'];
-// Recheck absence in a read-only production preflight before network capture,
-// then repeat under the existing restricted write transaction lock.
+// Recheck absence under the existing restricted write transaction lock.
+// An external primary read-only preflight is required before activation.
 export async function assertMnDetailUnretained(client:Pick<PoolClient,'query'>,batch:MnDetailBatch){
  validateBatch(batch);
  const prior=(await client.query<{bodies:number;receipts:number}>("WITH r AS MATERIALIZED (SELECT convert_from(body,'UTF8')::jsonb v FROM evidence_content_blobs WHERE media_type=ANY($3::text[]) AND octet_length(body)<=131072) SELECT (SELECT count(*)::int FROM evidence_content_blobs WHERE sha256=ANY($1::text[])) bodies,(SELECT count(*)::int FROM r WHERE coalesce(v->>'sourceUrl',v->'receipt'->>'url')=ANY($2::text[])) receipts",[batch.entries.map(e=>e.source.bodySha256),batch.entries.map(e=>e.source.target.sourceUrl),receiptTypes])).rows[0];
