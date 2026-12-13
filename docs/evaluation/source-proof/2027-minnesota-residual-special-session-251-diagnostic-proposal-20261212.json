@@ -1,0 +1,975 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "sourceHead": "f29c77a7840393242554f02bc033dedcf17a8a6c",
+  "scope": "Offline residual partition and conditional one-journal diagnostic proposal; all 147 remain held, no source requests or semantic clearance.",
+  "inputs": [
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-residual-holds-v13-review-plan-20261212.json",
+      "blob": "75251ba515b16ff74437eb657df139e0840ada0a"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-independent-review-unified-index-v14-20261212.json",
+      "blob": "eca3103177621dc795a584f06a7894854edcb98d"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-residual-candidate-census-v14-20261212.json",
+      "blob": "9474cf9411ab2ce48b7d28dac5cbb6a44be7af2f"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-residual-offline-context-delta-20261212.json",
+      "blob": "de370da83ecf38b3801b8ef58d40befb47e7130f"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-residual-offline-literal-delta-20261212.json",
+      "blob": "ca72334760017570703465a627bce04c2d5010f8"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-alternate-nonmatch-replay-20261210-shard-3.json",
+      "blob": "7983f3c37d90fe593748b6159bfef89240d73805"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-alternate-semantic-disambiguation-20261211.json",
+      "blob": "30881f96dd8ef97b053c81f84693b062612aab75"
+    }
+  ],
+  "summary": {
+    "held": 147,
+    "priorFiniteProposals": 53,
+    "offlineContextProposals": 4,
+    "offlineLiteralProposals": 3,
+    "newSittingDiagnosticKeys": 10,
+    "newSittingDiagnosticDistinctEvents": 5,
+    "officialConflict": 1,
+    "otherResidual": 76,
+    "independentlyClearedStaged": 851,
+    "priorStrong": 2044
+  },
+  "partition": {
+    "existingFiniteProposalKeys": [
+      "15496:249:SF802:2019-04-30:5143:29",
+      "15496:249:SF802:2019-04-30:5143:30",
+      "15496:249:SF802:2019-04-30:5146:31",
+      "15496:249:SF802:2019-04-30:5147:32",
+      "15496:249:SF802:2019-04-30:5149:33",
+      "15496:249:SF802:2019-04-30:5150:34",
+      "15496:249:SF802:2019-04-30:5151:35",
+      "15524:249:SF802:2019-04-30:5143:29",
+      "15524:249:SF802:2019-04-30:5143:30",
+      "15524:249:SF802:2019-04-30:5146:31",
+      "15524:249:SF802:2019-04-30:5147:32",
+      "15524:249:SF802:2019-04-30:5149:33",
+      "15524:249:SF802:2019-04-30:5150:34",
+      "15524:249:SF802:2019-04-30:5151:35",
+      "15393:239:HF1214:2013-05-18:5588:1",
+      "15393:239:HF1243:2013-05-18:5430:2",
+      "15393:239:HF630:2013-05-18:5875:31",
+      "15393:239:HF630:2013-05-18:5875:32",
+      "15393:239:HF630:2013-05-18:5877:33",
+      "15393:239:HF819:2013-05-18:5429:2",
+      "15393:239:HF975:2013-05-18:5431:2",
+      "15393:239:HF976:2013-05-18:5715:5",
+      "15393:239:HF976:2013-05-18:5716:6",
+      "15393:239:SF489:2013-05-18:5585:3",
+      "15393:239:SF489:2013-05-18:5587:4",
+      "15393:239:SF778:2013-05-18:5881:2",
+      "15393:239:SF778:2013-05-18:5882:1",
+      "15393:239:SF778:2013-05-18:5882:3",
+      "15393:239:SF778:2013-05-18:5883:4",
+      "15393:239:SF778:2013-05-18:5884:5",
+      "15393:239:SF778:2013-05-18:5886:6",
+      "15393:239:SF778:2013-05-18:5887:7",
+      "15393:239:SF778:2013-05-18:5888:8",
+      "15393:239:SF778:2013-05-18:5889:9",
+      "15496:246:HF2835:2018-05-20:no-journal:3",
+      "15496:246:HF2899:2018-05-20:no-journal:2",
+      "15496:246:HF3422:2018-05-20:no-journal:2",
+      "15496:246:HF3423:2018-05-20:no-journal:2",
+      "15496:246:HF3463:2018-05-20:no-journal:2",
+      "15496:246:HF3660:2018-05-20:no-journal:2",
+      "15496:246:HF3972:2018-05-20:no-journal:2",
+      "15496:246:HF4425:2018-05-20:no-journal:2",
+      "15496:246:HF740:2018-05-20:no-journal:2",
+      "15496:246:HF947:2018-05-20:no-journal:2",
+      "15496:246:SF2620:2018-05-20:no-journal:1",
+      "15496:246:SF3062:2018-05-20:no-journal:1",
+      "15496:246:SF3656:2018-05-20:no-journal:17",
+      "15496:246:SF3656:2018-05-20:no-journal:18",
+      "15496:246:SF4075:2018-05-20:no-journal:1",
+      "15496:246:SF799:2018-05-20:no-journal:2",
+      "15496:246:HF3202:2018-05-19:no-journal:2",
+      "15496:246:SF3310:2018-05-19:no-journal:3",
+      "15496:246:SF3463:2018-05-19:no-journal:1"
+    ],
+    "existingOfflineProposalKeys": [
+      "15393:239:SF1360:2014-05-16:11236:1",
+      "15496:246:SF2484:2018-04-26:9615:1",
+      "15496:249:HF2414:2019-04-25:4428:21",
+      "15524:249:HF2414:2019-04-25:4428:21",
+      "15393:239:HF2835:2014-03-31:8586:2",
+      "15393:239:HF3302:2014-05-16:11841:1",
+      "15393:239:SF778:2013-05-19:5967:13"
+    ],
+    "newSittingDiagnosticKeys": [
+      "15496:251:HF13:2019-05-25:87:1",
+      "15496:251:HF2:2019-05-25:47:2",
+      "15496:251:HF2:2019-05-25:48:3",
+      "15496:251:HF5:2019-05-25:32:8",
+      "15496:251:SF8:2019-05-25:37:2",
+      "15524:251:HF13:2019-05-25:87:1",
+      "15524:251:HF2:2019-05-25:47:2",
+      "15524:251:HF2:2019-05-25:48:3",
+      "15524:251:HF5:2019-05-25:32:8",
+      "15524:251:SF8:2019-05-25:37:2"
+    ],
+    "officialConflictKeys": [
+      "15496:257:SF4062:2022-04-28:12416:3"
+    ],
+    "otherResidualKeys": [
+      "15393:239:HF1069:2013-05-14:4495:3",
+      "15393:239:HF1233:2013-04-22:3719:28",
+      "15393:239:HF1233:2013-04-22:3720:29",
+      "15393:239:HF1444:2013-05-19:5963:12",
+      "15393:239:HF1777:2014-03-06:6891:3",
+      "15393:239:HF1823:2013-05-17:4852:4",
+      "15393:239:HF1823:2013-05-17:4853:5",
+      "15393:239:HF2402:2014-05-05:10142:5",
+      "15393:239:HF2402:2014-05-05:10143:6",
+      "15393:239:HF2463:2014-03-20:7349:1",
+      "15393:239:HF2531:2014-04-25:9899:2",
+      "15393:239:HF270:2013-05-17:4849:3",
+      "15393:239:HF2733:2014-04-08:9696:3",
+      "15393:239:HF2834:2014-04-22:9822:1",
+      "15393:239:HF3167:2014-04-04:9539:12",
+      "15393:239:HF3172:2014-04-03:9319:2",
+      "15393:239:HF3172:2014-04-03:9336:10",
+      "15393:239:HF3172:2014-04-03:9337:11",
+      "15393:239:HF3172:2014-04-03:9339:13",
+      "15393:239:HF3172:2014-04-03:9342:15",
+      "15393:239:HF474:2013-05-17:4795:1",
+      "15393:239:HF5:2013-03-04:620:2",
+      "15393:239:HF5:2013-03-04:621:3",
+      "15393:239:HF630:2013-04-23:3824:12",
+      "15393:239:HF677:2013-04-24:3886:8",
+      "15393:239:HF729:2013-04-15:3079:11",
+      "15393:239:HF729:2013-05-15:4720:18",
+      "15393:239:HF853:2013-04-11:2347:2",
+      "15393:239:HF947:2013-05-01:4176:2",
+      "15393:239:HF956:2013-05-07:4367:4",
+      "15393:239:HF956:2013-05-07:4375:11",
+      "15393:239:HF956:2013-05-07:4376:12",
+      "15393:239:HF976:2013-04-18:3504:4",
+      "15393:239:SF1236:2013-04-25:3917:1",
+      "15393:239:SF1589:2013-04-20:3655:8",
+      "15393:239:SF1589:2013-04-20:3662:13",
+      "15393:239:SF1654:2013-05-20:6511:1",
+      "15393:239:SF1656:2013-05-20:6441:1",
+      "15393:239:SF2162:2014-05-07:10429:2",
+      "15393:239:SF541:2013-05-01:4167:1",
+      "15393:239:SF541:2013-05-01:4168:2",
+      "15393:239:SF778:2013-05-19:5962:11",
+      "15393:239:SF778:2013-05-20:6343:19",
+      "15393:239:SF778:2013-05-20:6343:20",
+      "15393:239:SF778:2013-05-20:6345:22",
+      "15496:246:HF3138:2018-05-01:9936:9",
+      "15496:246:HF4328:2018-04-26:9644:4",
+      "15496:246:HF817:2018-04-23:8907:1",
+      "15496:246:SF3133:2018-03-19:7547:3",
+      "15496:246:SF3133:2018-03-19:7552:4",
+      "15496:246:SF3656:2018-05-03:10232:13",
+      "15496:249:HF2208:2019-04-24:4246:31",
+      "15496:249:HF2400:2019-04-23:4033:12",
+      "15496:249:HF2400:2019-04-23:4143:13",
+      "15496:249:HF3204:2020-05-17:8780:1",
+      "15496:249:HF400:2019-03-18:1384:2",
+      "15496:249:HF400:2019-03-18:1385:3",
+      "15496:249:SF1757:2019-03-28:1697:1",
+      "15496:299:HF2:2021-06-26:no-journal:11",
+      "15496:299:HF4:2021-06-24:484:2",
+      "15496:299:HF4:2021-06-24:485:3",
+      "15496:299:HF4:2021-06-24:488:4",
+      "15496:299:HF6:2021-06-17:26:2",
+      "15496:299:HF6:2021-06-21:224:5",
+      "15496:299:HF63:2021-06-29:756:3",
+      "15496:299:SF2:2021-06-29:775:6",
+      "15496:299:SF2:2021-06-30:777:8",
+      "15496:299:SF2:2021-06-30:778:9",
+      "15496:299:SF2:2021-06-30:780:10",
+      "15524:249:HF2208:2019-04-24:4246:31",
+      "15524:249:HF2400:2019-04-23:4033:12",
+      "15524:249:HF2400:2019-04-23:4143:13",
+      "15524:249:HF3204:2020-05-17:8780:1",
+      "15524:249:HF400:2019-03-18:1384:2",
+      "15524:249:HF400:2019-03-18:1385:3",
+      "15524:249:SF1757:2019-03-28:1697:1"
+    ]
+  },
+  "proposal": {
+    "id": "special-session-251-sitting-locator",
+    "authorization": "PROPOSAL_ONLY_REQUIRES_SEPARATE_INDEPENDENT_APPROVAL",
+    "journal": {
+      "url": "https://www.house.mn.gov/cco/journals/2019-20/J0524001.pdf",
+      "sha256": "3462d5377b7896ec8edd652d4d13fecf1dc08cb3bc0c9d2af9cf2e77ec084489",
+      "bytes": 804460,
+      "date": "2019-05-24",
+      "day": 1,
+      "session": "251"
+    },
+    "maxRequests": 1,
+    "maxBytes": 804460,
+    "detailPinsReadOnly": [
+      {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0013",
+        "sha256": "4b0bd003ebfb74196df9c0bc662a57ad13bc50eb239cef1ba0215b1910ea4178",
+        "bytes": 87315
+      },
+      {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0002",
+        "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+        "bytes": 110357
+      },
+      {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+        "sha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+        "bytes": 127834
+      },
+      {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=SF0008",
+        "sha256": "c3c91580c4bd2a1b19202893e6e550232c872903249d2278d4da5a4c58cb87bd",
+        "bytes": 116354
+      }
+    ],
+    "keys": [
+      "15496:251:HF13:2019-05-25:87:1",
+      "15496:251:HF2:2019-05-25:47:2",
+      "15496:251:HF2:2019-05-25:48:3",
+      "15496:251:HF5:2019-05-25:32:8",
+      "15496:251:SF8:2019-05-25:37:2",
+      "15524:251:HF13:2019-05-25:87:1",
+      "15524:251:HF2:2019-05-25:47:2",
+      "15524:251:HF2:2019-05-25:48:3",
+      "15524:251:HF5:2019-05-25:32:8",
+      "15524:251:SF8:2019-05-25:37:2"
+    ],
+    "conditions": [
+      "Prefer existing exact retained original and owner-approved read-only proof if available; do not reacquire protected originals. If not available, request separately authorized keyless one-shot research of the single exact pinned journal only.",
+      "Verify exact source fingerprint, length, printed page identity, first special session sitting header and explicit midnight continuation or adjournment date; preserve the publisher civil date, legislative sitting date and literal page locators separately. Do not infer individual roll-call time.",
+      "Verify literal bill/actor and question/outcome in selected journal sequence, explicit publisher-page antecedent on adjacent-page cases, full unique roster and selected context parity against existing pinned detail replay; reject other roster-identical events and same-member competing keys.",
+      "No redirects, retries, fallback requests, detail re-fetch, wider parser/retention cap, new acquisition pin, canonical change or serving. If date/locator or identity cannot be demonstrated, keep affected rows held.",
+      "No active workflow or runner in this commit; separately reviewed exact-head first-attempt controls required before any request."
+    ]
+  },
+  "rows": [
+    {
+      "key": "15496:251:HF13:2019-05-25:87:1",
+      "member": "15496",
+      "bill": "HF13",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "87",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        87,
+        87
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0013",
+        "sha256": "4b0bd003ebfb74196df9c0bc662a57ad13bc50eb239cef1ba0215b1910ea4178",
+        "bytes": 87315
+      },
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 13 Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "06b7e316d9fdb6701c8bd106d0e77bf2e6475e94a23de080ba2f3c7d805422d6",
+        "namedListSha256": "f0418f5f22c9547ae5e8a84c1293d936f44dccd69e6cd2741f0fe68a541d1b65"
+      },
+      "selectedRollId": "0:5049",
+      "rosterSha256": "06b7e316d9fdb6701c8bd106d0e77bf2e6475e94a23de080ba2f3c7d805422d6",
+      "journalContextSha256": "cd76eff8558dd3819ac7f59aa3dca0b3b614ea27761e76bab7bb7f97d17feb61",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed, as amended, and its title agreed to.",
+      "choice": "yea",
+      "yeas": 127,
+      "nays": 0,
+      "parsedBill": null,
+      "billAnchor": null,
+      "contextTail": [
+        {
+          "page": 87,
+          "text": "H. F. No. 13, A bill for an act relating to legislative enactments; correcting miscellaneous oversights, inconsistencies, ambiguities, unintended results, and technical errors; amending Minnesota Statutes 2018, section 116J.8737, subdivision 5, as amended, if enacted; Laws 2019, chapter 64, article 1, section 3, subdivision 3; 2019 First Special Session H. F. No. 2, article 1, section 2, subdivision 2, if enacted; 2019 First Special Session S. F. No. 7, article 1, section 2, subdivision 2, if enacted; 2019 First Special Session S. F. 12, articles 2, section 72, if enacted; 14, sections 3, subdivision 2, if enacted; 11, if enacted."
+        },
+        {
+          "page": 87,
+          "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [],
+      "priorReasons": [
+        "DATE_MISMATCH",
+        "INTERVENING_BILL_OR_QUESTION"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15496:251:HF2:2019-05-25:47:2",
+      "member": "15496",
+      "bill": "HF2",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "47",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        48,
+        48
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0002",
+        "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+        "bytes": 110357
+      },
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 2 Amendment",
+        "amendment": "Zerwas",
+        "canonicalRosterSha256": "0d98af923c49c65db8cb97d3adf42b39fcf908fd0630e5656489ef042fb295e0",
+        "namedListSha256": "768c37ab65d2f8cf9ce60e719ce9bdb8c454470aece87233498d648b46ae246f"
+      },
+      "selectedRollId": "0:2737",
+      "rosterSha256": "0d98af923c49c65db8cb97d3adf42b39fcf908fd0630e5656489ef042fb295e0",
+      "journalContextSha256": "77b1756989abc27ff1eeff874a175fe5d0d0e33516848ba558499ef3e25faf76",
+      "question": "The question was taken on the Zerwas amendment and the roll was called.",
+      "outcome": "The motion did not prevail and the amendment was not adopted.",
+      "choice": "yea",
+      "yeas": 54,
+      "nays": 74,
+      "parsedBill": "HF2",
+      "billAnchor": {
+        "page": 44,
+        "text": "Zerwas moved to amend H. F. No. 2 as follows:",
+        "textSha256": "1d904f4377b241684afabb2ec53adba6a4fe85e43fdb001ef2c936a1b61876fd"
+      },
+      "contextTail": [
+        {
+          "page": 47,
+          "text": "Amend the title accordingly"
+        },
+        {
+          "page": 47,
+          "text": "A roll call was requested and properly seconded."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [
+        {
+          "rollId": "0:978",
+          "bill": "HF5",
+          "question": "The question was taken on the Torkelson amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:2142",
+          "bill": "SF8",
+          "question": "The question was taken on the Lucero amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:2280",
+          "bill": "SF8",
+          "question": "The question was taken on the O'Neill amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:3470",
+          "bill": "SF12",
+          "question": "The question was taken on the Baker amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4198",
+          "bill": "HF1",
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4337",
+          "bill": "HF1",
+          "question": "The question was taken on the Demuth amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4490",
+          "bill": "HF1",
+          "question": "The question was taken on the Bennett amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4630",
+          "bill": "HF1",
+          "question": "The question was taken on the O'Neill amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4778",
+          "bill": "HF1",
+          "question": "The question was taken on the Erickson amendment and the roll was called.",
+          "semanticMatch": false
+        }
+      ],
+      "priorReasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "DATE_MISMATCH"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15496:251:HF2:2019-05-25:48:3",
+      "member": "15496",
+      "bill": "HF2",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "48",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        49,
+        49
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0002",
+        "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+        "bytes": 110357
+      },
+      "panel": {
+        "ordinal": 3,
+        "description": "H.F. NO. 2 Amendment",
+        "amendment": "Swedzinski",
+        "canonicalRosterSha256": "f72c6cff9253569829b2245329d7936ebb04f0f06aa1b0bb87bd986cb4464ef2",
+        "namedListSha256": "58918bfa5496d8ae12446724d330a42100c0d9aa6fce89143339be3c46dddb0b"
+      },
+      "selectedRollId": "0:2876",
+      "rosterSha256": "f72c6cff9253569829b2245329d7936ebb04f0f06aa1b0bb87bd986cb4464ef2",
+      "journalContextSha256": "bf715f51d676440f6e371d28d7e7cd297a9e529efbdb14ff64724fb88f0d8ec2",
+      "question": "The question was taken on the Swedzinski amendment and the roll was called.",
+      "outcome": "The motion did not prevail and the amendment was not adopted.",
+      "choice": "yea",
+      "yeas": 52,
+      "nays": 75,
+      "parsedBill": "HF2",
+      "billAnchor": {
+        "page": 48,
+        "text": "Swedzinski moved to amend H. F. No. 2 as follows:",
+        "textSha256": "4709882e78c6690405c2167d2e68ec7cf09d146cbd9e71e5b4defc242f0d8a21"
+      },
+      "contextTail": [
+        {
+          "page": 48,
+          "text": "Amend the title accordingly"
+        },
+        {
+          "page": 48,
+          "text": "A roll call was requested and properly seconded."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [],
+      "priorReasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15496:251:HF5:2019-05-25:32:8",
+      "member": "15496",
+      "bill": "HF5",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "32",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        33,
+        33
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+        "sha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+        "bytes": 127834
+      },
+      "panel": {
+        "ordinal": 8,
+        "description": "H.F. NO. 5 Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "5aea9f166751cf753de2543992acffaf46365e6fbdb3b73045aa29ae007e2448",
+        "namedListSha256": "b3df62be7baf86b2fc7af0b25586ddb2f8a81130d09e9f45ca88cfcd2ed038bf"
+      },
+      "selectedRollId": "0:1551",
+      "rosterSha256": "5aea9f166751cf753de2543992acffaf46365e6fbdb3b73045aa29ae007e2448",
+      "journalContextSha256": "75a06c97212a38bbd88c35de0480bad01a3a433a998ff028150eca19cbcead22",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed and its title agreed to.",
+      "choice": "nay",
+      "yeas": 74,
+      "nays": 54,
+      "parsedBill": "HF5",
+      "billAnchor": {
+        "page": 31,
+        "text": "H. F. No. 5, A bill for an act relating to financing and operation of state and local government; providing conformity and nonconformity to certain federal tax law changes; modifying individual income and corporate franchise taxes, estate taxes, sales and use taxes, special and excise taxes, property taxes, local government aids, provisions related to local taxes, tax increment financing, and public finance, and other miscellaneous taxes and tax provisions; modifying indexing provisions; changing the starting point for state individual income tax calculation from federal taxable income to federal adjusted gross income; providing for various individual and corporate additions and subtractions to income; modifying certain allowances and adjustments to income; modifying individual income tax brackets; modifying certain income tax credits; modifying and allowing certain exemptions from sales and use taxes; establishing property tax exemptions; modifying agricultural homestead provisions; m",
+        "textSha256": "8400365edee2d4508e4b26a8b8663c5883cea4a5a91c926f5081079723510881"
+      },
+      "contextTail": [
+        {
+          "page": 32,
+          "text": "The bill was read for the third time and placed upon its final passage."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [],
+      "priorReasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15496:251:SF8:2019-05-25:37:2",
+      "member": "15496",
+      "bill": "SF8",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "37",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        38,
+        38
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=SF0008",
+        "sha256": "c3c91580c4bd2a1b19202893e6e550232c872903249d2278d4da5a4c58cb87bd",
+        "bytes": 116354
+      },
+      "panel": {
+        "ordinal": 2,
+        "description": "S.F. NO. 8 FIRST READING OF SENATE FILES Amendment",
+        "amendment": "Franson",
+        "canonicalRosterSha256": "fca821d8d374f59696515df2c91850f3703ebc70a44ec23b29210efa1ddbf030",
+        "namedListSha256": "7896ff4b05c7556c66df37b39ef824ddea487f02efd5b87963f60df907694164"
+      },
+      "selectedRollId": "0:1861",
+      "rosterSha256": "fca821d8d374f59696515df2c91850f3703ebc70a44ec23b29210efa1ddbf030",
+      "journalContextSha256": "abdbd179707da7ea77076867af77a22fee751dff5f9674e07ce199ad74acf3cc",
+      "question": "The question was taken on the Franson amendment and the roll was called.",
+      "outcome": "The motion did not prevail and the amendment was not adopted.",
+      "choice": "yea",
+      "yeas": 52,
+      "nays": 71,
+      "parsedBill": "SF8",
+      "billAnchor": {
+        "page": 37,
+        "text": "Franson moved to amend S. F. No. 8 as follows:",
+        "textSha256": "873464fa385ce95f599339fd846fc8c62d0058aa9eac6ace785fabef160a5ac3"
+      },
+      "contextTail": [
+        {
+          "page": 37,
+          "text": "Amend the title accordingly"
+        },
+        {
+          "page": 37,
+          "text": "A roll call was requested and properly seconded."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [],
+      "priorReasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15524:251:HF13:2019-05-25:87:1",
+      "member": "15524",
+      "bill": "HF13",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "87",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        87,
+        87
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0013",
+        "sha256": "4b0bd003ebfb74196df9c0bc662a57ad13bc50eb239cef1ba0215b1910ea4178",
+        "bytes": 87315
+      },
+      "panel": {
+        "ordinal": 1,
+        "description": "H.F. NO. 13 Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "06b7e316d9fdb6701c8bd106d0e77bf2e6475e94a23de080ba2f3c7d805422d6",
+        "namedListSha256": "f0418f5f22c9547ae5e8a84c1293d936f44dccd69e6cd2741f0fe68a541d1b65"
+      },
+      "selectedRollId": "0:5049",
+      "rosterSha256": "06b7e316d9fdb6701c8bd106d0e77bf2e6475e94a23de080ba2f3c7d805422d6",
+      "journalContextSha256": "cd76eff8558dd3819ac7f59aa3dca0b3b614ea27761e76bab7bb7f97d17feb61",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed, as amended, and its title agreed to.",
+      "choice": "yea",
+      "yeas": 127,
+      "nays": 0,
+      "parsedBill": null,
+      "billAnchor": null,
+      "contextTail": [
+        {
+          "page": 87,
+          "text": "H. F. No. 13, A bill for an act relating to legislative enactments; correcting miscellaneous oversights, inconsistencies, ambiguities, unintended results, and technical errors; amending Minnesota Statutes 2018, section 116J.8737, subdivision 5, as amended, if enacted; Laws 2019, chapter 64, article 1, section 3, subdivision 3; 2019 First Special Session H. F. No. 2, article 1, section 2, subdivision 2, if enacted; 2019 First Special Session S. F. No. 7, article 1, section 2, subdivision 2, if enacted; 2019 First Special Session S. F. 12, articles 2, section 72, if enacted; 14, sections 3, subdivision 2, if enacted; 11, if enacted."
+        },
+        {
+          "page": 87,
+          "text": "The bill was read for the third time, as amended, and placed upon its final passage."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [],
+      "priorReasons": [
+        "DATE_MISMATCH",
+        "INTERVENING_BILL_OR_QUESTION"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15524:251:HF2:2019-05-25:47:2",
+      "member": "15524",
+      "bill": "HF2",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "47",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        48,
+        48
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0002",
+        "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+        "bytes": 110357
+      },
+      "panel": {
+        "ordinal": 2,
+        "description": "H.F. NO. 2 Amendment",
+        "amendment": "Zerwas",
+        "canonicalRosterSha256": "0d98af923c49c65db8cb97d3adf42b39fcf908fd0630e5656489ef042fb295e0",
+        "namedListSha256": "768c37ab65d2f8cf9ce60e719ce9bdb8c454470aece87233498d648b46ae246f"
+      },
+      "selectedRollId": "0:2737",
+      "rosterSha256": "0d98af923c49c65db8cb97d3adf42b39fcf908fd0630e5656489ef042fb295e0",
+      "journalContextSha256": "77b1756989abc27ff1eeff874a175fe5d0d0e33516848ba558499ef3e25faf76",
+      "question": "The question was taken on the Zerwas amendment and the roll was called.",
+      "outcome": "The motion did not prevail and the amendment was not adopted.",
+      "choice": "nay",
+      "yeas": 54,
+      "nays": 74,
+      "parsedBill": "HF2",
+      "billAnchor": {
+        "page": 44,
+        "text": "Zerwas moved to amend H. F. No. 2 as follows:",
+        "textSha256": "1d904f4377b241684afabb2ec53adba6a4fe85e43fdb001ef2c936a1b61876fd"
+      },
+      "contextTail": [
+        {
+          "page": 47,
+          "text": "Amend the title accordingly"
+        },
+        {
+          "page": 47,
+          "text": "A roll call was requested and properly seconded."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [
+        {
+          "rollId": "0:978",
+          "bill": "HF5",
+          "question": "The question was taken on the Torkelson amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:2142",
+          "bill": "SF8",
+          "question": "The question was taken on the Lucero amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:2280",
+          "bill": "SF8",
+          "question": "The question was taken on the O'Neill amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:3470",
+          "bill": "SF12",
+          "question": "The question was taken on the Baker amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4198",
+          "bill": "HF1",
+          "question": "The question was taken on the Kresha amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4337",
+          "bill": "HF1",
+          "question": "The question was taken on the Demuth amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4490",
+          "bill": "HF1",
+          "question": "The question was taken on the Bennett amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4630",
+          "bill": "HF1",
+          "question": "The question was taken on the O'Neill amendment and the roll was called.",
+          "semanticMatch": false
+        },
+        {
+          "rollId": "0:4778",
+          "bill": "HF1",
+          "question": "The question was taken on the Erickson amendment and the roll was called.",
+          "semanticMatch": false
+        }
+      ],
+      "priorReasons": [
+        "MULTIPLE_FULL_ROSTER_MATCHES",
+        "DATE_MISMATCH"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15524:251:HF2:2019-05-25:48:3",
+      "member": "15524",
+      "bill": "HF2",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "48",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        49,
+        49
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0002",
+        "sha256": "60b401b84886909ef62127c81100929104515d351bced2ed2d96e15040a3bf78",
+        "bytes": 110357
+      },
+      "panel": {
+        "ordinal": 3,
+        "description": "H.F. NO. 2 Amendment",
+        "amendment": "Swedzinski",
+        "canonicalRosterSha256": "f72c6cff9253569829b2245329d7936ebb04f0f06aa1b0bb87bd986cb4464ef2",
+        "namedListSha256": "58918bfa5496d8ae12446724d330a42100c0d9aa6fce89143339be3c46dddb0b"
+      },
+      "selectedRollId": "0:2876",
+      "rosterSha256": "f72c6cff9253569829b2245329d7936ebb04f0f06aa1b0bb87bd986cb4464ef2",
+      "journalContextSha256": "bf715f51d676440f6e371d28d7e7cd297a9e529efbdb14ff64724fb88f0d8ec2",
+      "question": "The question was taken on the Swedzinski amendment and the roll was called.",
+      "outcome": "The motion did not prevail and the amendment was not adopted.",
+      "choice": "nay",
+      "yeas": 52,
+      "nays": 75,
+      "parsedBill": "HF2",
+      "billAnchor": {
+        "page": 48,
+        "text": "Swedzinski moved to amend H. F. No. 2 as follows:",
+        "textSha256": "4709882e78c6690405c2167d2e68ec7cf09d146cbd9e71e5b4defc242f0d8a21"
+      },
+      "contextTail": [
+        {
+          "page": 48,
+          "text": "Amend the title accordingly"
+        },
+        {
+          "page": 48,
+          "text": "A roll call was requested and properly seconded."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [],
+      "priorReasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15524:251:HF5:2019-05-25:32:8",
+      "member": "15524",
+      "bill": "HF5",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "32",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        33,
+        33
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=HF0005",
+        "sha256": "1816da05919dc2998b480f8360f92a2b790ea89fc14c590981362a327766656e",
+        "bytes": 127834
+      },
+      "panel": {
+        "ordinal": 8,
+        "description": "H.F. NO. 5 Passage",
+        "amendment": "",
+        "canonicalRosterSha256": "5aea9f166751cf753de2543992acffaf46365e6fbdb3b73045aa29ae007e2448",
+        "namedListSha256": "b3df62be7baf86b2fc7af0b25586ddb2f8a81130d09e9f45ca88cfcd2ed038bf"
+      },
+      "selectedRollId": "0:1551",
+      "rosterSha256": "5aea9f166751cf753de2543992acffaf46365e6fbdb3b73045aa29ae007e2448",
+      "journalContextSha256": "75a06c97212a38bbd88c35de0480bad01a3a433a998ff028150eca19cbcead22",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed and its title agreed to.",
+      "choice": "yea",
+      "yeas": 74,
+      "nays": 54,
+      "parsedBill": "HF5",
+      "billAnchor": {
+        "page": 31,
+        "text": "H. F. No. 5, A bill for an act relating to financing and operation of state and local government; providing conformity and nonconformity to certain federal tax law changes; modifying individual income and corporate franchise taxes, estate taxes, sales and use taxes, special and excise taxes, property taxes, local government aids, provisions related to local taxes, tax increment financing, and public finance, and other miscellaneous taxes and tax provisions; modifying indexing provisions; changing the starting point for state individual income tax calculation from federal taxable income to federal adjusted gross income; providing for various individual and corporate additions and subtractions to income; modifying certain allowances and adjustments to income; modifying individual income tax brackets; modifying certain income tax credits; modifying and allowing certain exemptions from sales and use taxes; establishing property tax exemptions; modifying agricultural homestead provisions; m",
+        "textSha256": "8400365edee2d4508e4b26a8b8663c5883cea4a5a91c926f5081079723510881"
+      },
+      "contextTail": [
+        {
+          "page": 32,
+          "text": "The bill was read for the third time and placed upon its final passage."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [],
+      "priorReasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    },
+    {
+      "key": "15524:251:SF8:2019-05-25:37:2",
+      "member": "15524",
+      "bill": "SF8",
+      "publisherDate": "2019-05-25",
+      "publisherPage": "37",
+      "journalSittingDate": "2019-05-24",
+      "selectedJournalPages": [
+        38,
+        38
+      ],
+      "detail": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=251&BillNumber=SF0008",
+        "sha256": "c3c91580c4bd2a1b19202893e6e550232c872903249d2278d4da5a4c58cb87bd",
+        "bytes": 116354
+      },
+      "panel": {
+        "ordinal": 2,
+        "description": "S.F. NO. 8 FIRST READING OF SENATE FILES Amendment",
+        "amendment": "Franson",
+        "canonicalRosterSha256": "fca821d8d374f59696515df2c91850f3703ebc70a44ec23b29210efa1ddbf030",
+        "namedListSha256": "7896ff4b05c7556c66df37b39ef824ddea487f02efd5b87963f60df907694164"
+      },
+      "selectedRollId": "0:1861",
+      "rosterSha256": "fca821d8d374f59696515df2c91850f3703ebc70a44ec23b29210efa1ddbf030",
+      "journalContextSha256": "abdbd179707da7ea77076867af77a22fee751dff5f9674e07ce199ad74acf3cc",
+      "question": "The question was taken on the Franson amendment and the roll was called.",
+      "outcome": "The motion did not prevail and the amendment was not adopted.",
+      "choice": "nay",
+      "yeas": 52,
+      "nays": 71,
+      "parsedBill": "SF8",
+      "billAnchor": {
+        "page": 37,
+        "text": "Franson moved to amend S. F. No. 8 as follows:",
+        "textSha256": "873464fa385ce95f599339fd846fc8c62d0058aa9eac6ace785fabef160a5ac3"
+      },
+      "contextTail": [
+        {
+          "page": 37,
+          "text": "Amend the title accordingly"
+        },
+        {
+          "page": 37,
+          "text": "A roll call was requested and properly seconded."
+        }
+      ],
+      "rejectedRosterIdenticalRolls": [],
+      "priorReasons": [
+        "DATE_MISMATCH",
+        "PRINTED_PAGE_START_MISMATCH"
+      ],
+      "disposition": "HOLD_PENDING_EXACT_SITTING_DATE_AND_LOCATOR_DIAGNOSTIC",
+      "independentReviewRequired": true,
+      "originalRetained": false,
+      "servingEligible": false,
+      "canonicalWriteAllowed": false,
+      "modelWeight": 0,
+      "activationAllowed": false,
+      "newStrongPromotion": false
+    }
+  ],
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "activationAllowed": false,
+  "newStrongPromotion": false,
+  "independentReviewRequired": true
+}
