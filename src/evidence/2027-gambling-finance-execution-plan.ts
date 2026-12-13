@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 // #1696 keyless validation for the exact bounded retained-original queue.
 import {ORGANIZATION_LEADS,buildGamblingFinanceScanPlan} from './2027-gambling-finance-schedule-review.js';
 type HistoricalLocator={reportVersionId:string;page:number;transactionLine:number;originalSha256:string;transactionLineSha256:string;sourceUrl:string;amendment:number;layout:string;status:string};
@@ -77,9 +78,10 @@ export function assertGamblingFinanceReadOnlyApproval(env:Record<string,string|u
 // #1696: narrower follow-up, not another scan. The base approval marker,
 // exact-main check and serialized protected environment remain mandatory.
 export const FINANCE_LAYOUT_REPLAY_MARKER='VOTEPREDICT_PRESEASON_FINANCE_EXACT_LAYOUT_REPLAY_V1';
-export function assertFinanceLayoutReplayMode(event:unknown,layoutOnly:boolean){
+export const FINANCE_LAYOUT_BRIDGE_MARKER='VOTEPREDICT_PRESEASON_FINANCE_LAYOUT_BRIDGE_V1';
+export function assertFinanceLayoutReplayMode(event:unknown,layoutOnly:boolean,bridgeOnly=false){
  const message=(event as {head_commit?:{message?:unknown}}|null)?.head_commit?.message;
- if(typeof message!=='string'||message.split(/\r?\n/).filter(l=>l===FINANCE_LAYOUT_REPLAY_MARKER).length!==(layoutOnly?1:0))throw Error('FINANCE_LAYOUT_REPLAY_APPROVAL');
+ if(typeof message!=='string'||message.split(/\r?\n/).filter(l=>l===FINANCE_LAYOUT_REPLAY_MARKER).length!==(layoutOnly?1:0)||message.split(/\r?\n/).filter(l=>l===FINANCE_LAYOUT_BRIDGE_MARKER).length!==(bridgeOnly?1:0)||layoutOnly&&bridgeOnly)throw Error('FINANCE_LAYOUT_REPLAY_APPROVAL');
 }
 export function exactHistoricalLayoutShards(plan:ReturnType<typeof validateExecutionQueue>){
  const out=plan.historical.map(shard=>shard.flatMap(g=>{
@@ -92,5 +94,36 @@ export function exactHistoricalLayoutShards(plan:ReturnType<typeof validateExecu
  }));
  const groups=out.flat(),pages=groups.flatMap(g=>g.pages),targets=pages.flatMap(p=>p.targets);
  if(groups.length!==38||pages.length!==46||targets.length!==52||targets.reduce((n,t)=>n+t.locators.length,0)!==56||targets.some(t=>t.requiredReview!=='strict_retained_page_text_match_visual_pending'))throw Error('FINANCE_LAYOUT_REPLAY_SCOPE');
+ return out;
+}
+
+export const FINANCE_BRIDGE_QUEUE='docs/evaluation/source-proof/2027-gambling-finance-layout-bridge-queue-20261211.json';
+export const FINANCE_BRIDGE_QUEUE_BLOB='6fe6a4fd742d95f1e1300f2ec86a4b7714ac75d2';
+type BridgeLocator={legacyRowKey:string;reportVersionId:string;originalSha256:string;page:number;transactionLine:number;transactionLineSha256:string;cachedMatchCount:number;disposition:string};
+const bridgeKey=(legacyRowKey:string,l:HistoricalLocator|BridgeLocator)=>JSON.stringify([legacyRowKey,l.reportVersionId,l.originalSha256,l.page,l.transactionLine,l.transactionLineSha256]);
+export function exactFinanceBridgeShards(plan:ReturnType<typeof validateExecutionQueue>,raw:string){
+ if(createHash('sha1').update('blob '+Buffer.byteLength(raw)+'\0').update(raw).digest('hex')!==FINANCE_BRIDGE_QUEUE_BLOB)throw Error('FINANCE_BRIDGE_QUEUE_PIN');
+ const q=JSON.parse(raw) as {schemaVersion:string;ownerIssue:number;sourceQueueBlob:string;priorDiagnosticRun:string;priorIndependentClearance:number;expectedLocators:number;eligibleLocators:number;heldLocators:number;verifiedTransactions:number;visualCertifications:number;servingEligible:boolean;canonicalWriteAllowed:boolean;modelWeight:number;locators:BridgeLocator[]};
+ if(q.schemaVersion!=='2027-finance-layout-bridge-queue-v1'||q.ownerIssue!==1696||q.sourceQueueBlob!=='3224b2a066980a7f09dbfd189609575c3cf8c9a6'||q.priorDiagnosticRun!=='48850626642'||q.priorIndependentClearance!==7632171670||q.expectedLocators!==56||q.eligibleLocators!==43||q.heldLocators!==13||q.verifiedTransactions!==0||q.visualCertifications!==0||q.servingEligible!==false||q.canonicalWriteAllowed!==false||q.modelWeight!==0||!Array.isArray(q.locators)||q.locators.length!==56)throw Error('FINANCE_BRIDGE_QUEUE_SCOPE');
+ const expected=new Set(exactHistoricalLayoutShards(plan).flatMap(s=>s.flatMap(g=>g.pages.flatMap(p=>p.targets.flatMap(t=>t.locators.map(l=>bridgeKey(t.legacyRowKey,l)))))));
+ const seen=new Set<string>(),allowed=new Set<string>();
+ for(const l of q.locators){
+  const k=bridgeKey(l.legacyRowKey,l);
+  if(!expected.has(k)||seen.has(k)||!Number.isSafeInteger(l.cachedMatchCount)||l.cachedMatchCount<1||l.disposition!==(l.cachedMatchCount===1?'eligible_for_unique_fresh_bridge_review':'duplicate_cached_row_hold'))throw Error('FINANCE_BRIDGE_LOCATOR_SCOPE');
+  seen.add(k);if(l.cachedMatchCount===1)allowed.add(k);
+ }
+ if(seen.size!==56||allowed.size!==43)throw Error('FINANCE_BRIDGE_COUNTS');
+ const out=exactHistoricalLayoutShards(plan).map(shard=>shard.flatMap(g=>{
+  const pages=g.pages.flatMap(p=>{
+   const targets=p.targets.flatMap(t=>{
+    const locators=t.locators.filter(l=>allowed.has(bridgeKey(t.legacyRowKey,l)));
+    return locators.length?[{...t,locators}]:[];
+   });
+   return targets.length?[{...p,targets,reportVersionIds:[...new Set(targets.flatMap(t=>t.locators.map(l=>l.reportVersionId)))],sourceUrls:[...new Set(targets.flatMap(t=>t.locators.map(l=>l.sourceUrl)))]}]:[];
+  });
+  return pages.length?[{sha:g.sha,pages}]:[];
+ }));
+ const groups=out.flat(),pages=groups.flatMap(g=>g.pages),targets=pages.flatMap(p=>p.targets);
+ if(groups.length!==31||pages.length!==36||new Set(targets.map(t=>t.legacyRowKey)).size!==39||targets.reduce((n,t)=>n+t.locators.length,0)!==43)throw Error('FINANCE_BRIDGE_SCOPE');
  return out;
 }
