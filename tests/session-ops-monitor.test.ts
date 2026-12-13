@@ -13,10 +13,18 @@ const budget=Object.fromEntries(Object.entries({
   vercelMemoryGBHours:['vercel-account','GB-hours'],vercelInvocations:['vercel-account','count'],
   vercelCdnRequests:['vercel-account','count'],vercelTransferGB:['vercel-account','GB'],
   vercelOriginTransferGB:['vercel-account','GB'],neonCUHours:['votepredict-neon','CU-hours'],
-  githubRunnerMinutes:['votepredict-github','minutes'],aiUsd:['votepredict-ai','USD']
+  neonLogicalStorageGB:['votepredict-neon','GB'],neonTransferGB:['votepredict-neon','GB'],
+  neonConnections:['votepredict-neon','count'],githubRunnerMinutes:['votepredict-github','minutes'],
+  githubCollectorRunnerMinutes:['votepredict-collector','minutes'],aiUsd:['votepredict-ai','USD']
 }).map(([k,[scope,unit]])=>[k,{...sample,scope,unit,periodKind:k.startsWith('vercel')?'rolling30d':'fixed',
   ...(k.startsWith('vercel')?{periodStart:'2026-12-14T16:00:00Z',periodEnd:asOf}:{})}]));
-const good={asOf,expectedDay:day,collectionExpected:true,receiptReadbackComplete:true,events:[start,done],budget};
+const good={asOf,expectedDay:day,collectionExpected:true,receiptReadbackComplete:true,receiptReadbackAt:asOf,events:[start,done],budget};
+const summerAsOf='2027-07-13T05:10:00Z',summerDay='2027-07-12';
+const summerStart={...start,day:summerDay,startedAt:'2027-07-12T05:00:00Z'};
+const summerDone={...done,day:summerDay,startedAt:summerStart.startedAt,finishedAt:'2027-07-12T05:01:00Z'};
+const summerBudget=Object.fromEntries(Object.entries(budget).map(([k,m])=>[k,{...m,observedAt:summerAsOf,
+  periodStart:k.startsWith('vercel')?'2027-06-13T05:10:00Z':'2027-07-01T00:00:00Z',
+  periodEnd:k.startsWith('vercel')?summerAsOf:'2027-08-01T00:00:00Z'}]));
 const fixtures: [string,unknown,string,string][]=[
   ['successful bounded receipt',good,'PASS','COMPLETED'],
   ['missing',{...good,events:[]},'BLOCKED','MISSING'],
@@ -40,6 +48,12 @@ const fixtures: [string,unknown,string,string][]=[
   ['future day',{...good,expectedDay:'2027-01-14'},'BLOCKED','UNVERIFIED'],
   ['invalid day',{...good,expectedDay:'2027-02-30'},'BLOCKED','UNVERIFIED'],
   ['start after success',{...good,events:[start,done,retryStart,{...retryDone,state:'partial_failure'}]},'BLOCKED','BLOCKED'],
+  ['missing receipt readback time',{...good,receiptReadbackAt:undefined},'BLOCKED','UNVERIFIED'],
+  ['receipt readback before Chicago day end',{...good,receiptReadbackAt:'2027-01-13T05:59:59Z'},'BLOCKED','UNVERIFIED'],
+  ['receipt readback stale',{...good,expectedDay:'2027-01-11',receiptReadbackAt:'2027-01-12T15:59:59Z',events:[]},'BLOCKED','UNVERIFIED'],
+  ['receipt recorded after readback',{...good,receiptReadbackAt:'2027-01-13T06:00:00Z',events:[{...start,startedAt:'2027-01-13T05:59:00Z'},{...done,startedAt:'2027-01-13T05:59:00Z',finishedAt:'2027-01-13T06:01:00Z'}]},'BLOCKED','BLOCKED'],
+  ['summer Chicago midnight valid',{...good,asOf:summerAsOf,expectedDay:summerDay,receiptReadbackAt:summerAsOf,events:[summerStart,summerDone],budget:summerBudget},'PASS','COMPLETED'],
+  ['summer UTC prior Chicago day',{...good,asOf:summerAsOf,expectedDay:summerDay,receiptReadbackAt:summerAsOf,events:[{...summerStart,startedAt:'2027-07-12T04:59:59Z'}],budget:summerBudget},'BLOCKED','BLOCKED'],
   ['current Chicago day',{...good,expectedDay:'2027-01-13'},'BLOCKED','UNVERIFIED'],
   ['impossible timestamp',{...good,asOf:'2027-02-30T16:00:00Z'},'BLOCKED','UNVERIFIED'],
   ['UTC date not Chicago day',{...good,events:[{...start,startedAt:'2027-01-12T05:59:59Z'}]},'BLOCKED','BLOCKED'],

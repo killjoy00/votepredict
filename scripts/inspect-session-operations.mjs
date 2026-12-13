@@ -6,7 +6,9 @@ function inspectSessionOperations(input) {
     vercelMemoryGBHours:['vercel-account','GB-hours'],vercelInvocations:['vercel-account','count'],
     vercelCdnRequests:['vercel-account','count'],vercelTransferGB:['vercel-account','GB'],
     vercelOriginTransferGB:['vercel-account','GB'],neonCUHours:['votepredict-neon','CU-hours'],
-    githubRunnerMinutes:['votepredict-github','minutes'],aiUsd:['votepredict-ai','USD']
+    neonLogicalStorageGB:['votepredict-neon','GB'],neonTransferGB:['votepredict-neon','GB'],
+    neonConnections:['votepredict-neon','count'],githubRunnerMinutes:['votepredict-github','minutes'],
+    githubCollectorRunnerMinutes:['votepredict-collector','minutes'],aiUsd:['votepredict-ai','USD']
   };
   const timestamp = v => {
     if(typeof v!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(v))return NaN;
@@ -23,18 +25,21 @@ function inspectSessionOperations(input) {
   const asOf=timestamp(input?.asOf);
   const invalid=()=>({status:'BLOCKED',collection:'UNVERIFIED',findings:['INVALID_INPUT'],budget:[],authorization:false});
   if(!input || !Number.isFinite(asOf) || !validDay(input.expectedDay) || input.expectedDay>=chicago(asOf) || typeof input.collectionExpected!=='boolean' || typeof input.receiptReadbackComplete!=='boolean' || !Array.isArray(input.events) || input.events.length>20) return invalid();
+  const readbackAt=timestamp(input.receiptReadbackAt);
+  const receiptFresh=Number.isFinite(readbackAt)&&readbackAt<=asOf&&asOf-readbackAt<=86400000&&chicago(readbackAt)>input.expectedDay;
+  const snapshotAt=receiptFresh?readbackAt:asOf;
   const findings=[];
   const add=code=>{if(!findings.includes(code))findings.push(code);};
   const runs=new Map();
   for(const e of input.events) {
     if(!e || e.day!==input.expectedDay || e.session!=='2027-2028' || typeof e.runId!=='string' || !/^[0-9]{1,20}:1$/.test(e.runId)) {add('INVALID_RECEIPT');continue;}
     const start=timestamp(e.startedAt);
-    if(!Number.isFinite(start)||start>asOf||chicago(start)!==e.day){add('INVALID_RECEIPT_TIME');continue;}
+    if(!Number.isFinite(start)||start>snapshotAt||chicago(start)!==e.day){add('INVALID_RECEIPT_TIME');continue;}
     const row=runs.get(e.runId)??{starts:[],terminals:[]};
     if(e.schemaVersion==='2027-collection-event-v1' && e.state==='started') row.starts.push(e);
     else if(e.schemaVersion==='2027-collection-report-v1' && ['completed_batch','partial_failure'].includes(e.state)){
       const end=timestamp(e.finishedAt);
-      if(!Number.isFinite(end)||end<start||end>asOf){add('INVALID_RECEIPT_TIME');continue;}
+      if(!Number.isFinite(end)||end<start||end>snapshotAt){add('INVALID_RECEIPT_TIME');continue;}
       if(end-start>12*60*1000)add('RUN_DURATION_EXCEEDED');
       const c=e.counters;
       if(!c||!['requests','archived','failed','bytes'].every(k=>Number.isSafeInteger(c[k])&&c[k]>=0)||
@@ -50,7 +55,7 @@ function inspectSessionOperations(input) {
     started+=row.starts.length;
     if(row.starts.length!==1||row.terminals.length>1){add('DUPLICATE_OR_ORPHAN_RECEIPT');continue;}
     const start=timestamp(row.starts[0].startedAt);
-    if(!row.terminals.length){interrupted++;windows.push({start,end:asOf});continue;}
+    if(!row.terminals.length){interrupted++;windows.push({start,end:snapshotAt});continue;}
     const end=row.terminals[0];
     if(end.startedAt!==row.starts[0].startedAt){add('MISMATCHED_RECEIPT');continue;}
     windows.push({start,end:timestamp(end.finishedAt),completed:end.state==='completed_batch'});
@@ -68,7 +73,7 @@ function inspectSessionOperations(input) {
   if(!input.collectionExpected && input.events.length)add('UNEXPECTED_COLLECTION');
   const invalidReceipts=findings.length>0;
   let collection='NOT_EXPECTED';
-  if(!input.receiptReadbackComplete){collection='UNVERIFIED';add('RECEIPT_READBACK_INCOMPLETE');}
+  if(!input.receiptReadbackComplete||!receiptFresh){collection='UNVERIFIED';if(!input.receiptReadbackComplete)add('RECEIPT_READBACK_INCOMPLETE');if(!receiptFresh)add('RECEIPT_READBACK_STALE_OR_INVALID');}
   else if(invalidReceipts)collection='BLOCKED';
   else if(input.collectionExpected){
     if(interrupted){collection='INTERRUPTED';add('COLLECTION_INTERRUPTED');}
