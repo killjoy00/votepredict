@@ -27,7 +27,7 @@ test('expanded snapshot cannot self-authorize; owner-only route uses separate re
  assert.deepEqual(reviewExpandedOlsonHandoff(untrusted,undefined,[]).decisions,[]);
  const page=readFileSync('src/app/dashboard/legislators/preseason/[lrlId]/page.tsx','utf8');
  assert.doesNotMatch(page,/reviewExpandedOlsonHandoff|preseason-olson-expanded|2027-olson-profile-integration/);
- assert.match(page,/expandedOlson=reviewOlsonForDisplay\(\(\)=>reviewRetainedOlsonProfile\(member,rows,documents\)\)/);
+ assert.match(page,/expandedOlson=reviewOlsonForDisplay\(\(\)=>reviewRetainedOlsonProfile\(member,rows,documents,stateRows\)\)/);
  assert.match(page,/<OlsonReviewedDecisions result=\{expandedOlson\}/);
  assert.match(page,/renderDecisions=\{records=><OlsonDecisionBrowser records=\{records\}/);
  assert.doesNotMatch(page,/recovered\.michigan(?:Choices|ReviewedCount|Withheld|ReviewUnavailable)/);

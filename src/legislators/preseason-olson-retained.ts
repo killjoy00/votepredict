@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {ROSTER_SHA,type ProjectedMember} from './preseason-preview';
 import {GOVERNMENT_ORIGINALS_SQL,type GovernmentOriginalRow,type RetainedGovernmentDocument} from './preseason-government-originals';
 import {reviewExpandedOlsonHandoff,type VerifiedOlsonOriginal} from './preseason-olson-expanded';
+import {reviewOlsonStateOriginals,matchesOlsonStateDecisions,type OlsonStateOriginalRow} from './preseason-olson-state-retained';
 import mapping from '../../docs/evaluation/source-proof/2027-olson-retained-profile-display-20261212.json';
 import part0 from '../../docs/evaluation/source-proof/2027-olson-profile-integration-index-20261206.json';
 import part1 from '../../docs/evaluation/source-proof/2027-olson-profile-floor-0-20261206.json';
@@ -59,7 +60,7 @@ const boundedMapping=()=>mappingValid&&mapping.schemaVersion==='2027-olson-retai
 
 // Only the owner-only dossier calls this with database rows and the existing
 // accepted documents. The archive pin is not a substitute for runtime proof.
-export function reviewRetainedOlsonProfile(member:ProjectedMember,rows:readonly OlsonOriginalRow[],documents:readonly RetainedGovernmentDocument[]){
+export function reviewRetainedOlsonProfile(member:ProjectedMember,rows:readonly OlsonOriginalRow[],documents:readonly RetainedGovernmentDocument[],stateRows:readonly OlsonStateOriginalRow[]=[]){
  if(member.lrlId!=='15701'||!boundedMapping()||rows.length>200)return;
  const counts=new Map<string,number>(),receiptCounts=new Map<string,number>();
  for(const row of rows){
@@ -84,12 +85,16 @@ export function reviewRetainedOlsonProfile(member:ProjectedMember,rows:readonly 
   proofs.push({lrlId:member.lrlId,sourceUrl:pin.sourceUrl,bodySha256:pin.bodySha256,bodyBytes:pin.bodyBytes,
    receiptSha:pin.receiptSha,originalHashVerified:true,receiptHashVerified:true,archiveCompleted:true});
  }
+ const stateProofs=reviewOlsonStateOriginals(member,stateRows);
+ if(stateProofs.some(p=>mapping.pins.some(q=>q.sourceUrl===p.sourceUrl||q.receiptSha===p.receiptSha)))return;
+ proofs.push(...stateProofs);
  const result=reviewExpandedOlsonHandoff(handoff,APPROVED_DIGEST,proofs);
  if(result.state==='ready'){
   const ready=new Set(proofs.map(p=>p.sourceUrl));
   if(result.floorReviewed!==1504||result.committeeReviewed!==252||result.nonchoiceMarkers!==28||
    result.decisions.some(d=>!ready.has(d.sourceUrl))||
-   result.decisions.length!==mapping.pins.filter(p=>ready.has(p.sourceUrl)).reduce((n,p)=>n+p.floor+p.committee,0))
+   !matchesOlsonStateDecisions(result.decisions,stateProofs)||
+   result.decisions.length!==mapping.pins.filter(p=>ready.has(p.sourceUrl)).reduce((n,p)=>n+p.floor+p.committee,0)+(stateProofs.length===14?474:0))
    return; // fail closed on a changed denominator
  }
  return result;
