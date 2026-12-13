@@ -3,6 +3,10 @@ import type {Pool} from 'pg';
 import {isIncoming,previewRoster} from './preseason-preview';
 import {governmentOriginalParams,GOVERNMENT_ORIGINALS_SQL,reviewGovernmentOriginals,type GovernmentOriginalRow} from './preseason-government-originals';
 
+import {OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams,isOlsonStateReceipt,reviewOlsonStateOriginals,type OlsonStateOriginalRow} from './preseason-olson-state-retained';
+
+import {OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams,isOlsonGamblingReceipt,reviewOlsonGamblingOriginals,type OlsonGamblingOriginalRow} from './preseason-olson-gambling-retained';
+
 const MAX_ORIGINAL=2097152;
 const MAX_RECEIPT=131072;
 const HOUSE_TYPE='application/vnd.votepredict.2027-preseason-house-original-review+json';
@@ -48,17 +52,30 @@ export async function readGovernmentOriginal(pool:Pick<Pool,'connect'>,lrlId:str
  try{
   await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');begun=true;
   await client.query("SET LOCAL statement_timeout='5s'");
-  const located=(await client.query<{source_url:string}>(`
-   WITH exact AS MATERIALIZED (
-    SELECT body FROM evidence_content_blobs WHERE sha256=$1 AND media_type=ANY($2::text[])
-     AND octet_length(body) BETWEEN 1 AND $3 AND encode(sha256(body),'hex')=sha256
-   ) SELECT convert_from(body,'UTF8')::jsonb->>'sourceUrl' AS source_url FROM exact
-     WHERE convert_from(body,'UTF8')::jsonb->>'sourceUrl'=ANY($4::text[])
-  `,[receiptSha,types,MAX_RECEIPT,urls])).rows;
-  if(located.length!==1||!(urls as string[]).includes(located[0].source_url))return;
-  const sourceUrl=located[0].source_url;
-  const rows=(await client.query<GovernmentOriginalRow>(GOVERNMENT_ORIGINALS_SQL,[[sourceUrl],types,eventType])).rows;
-  const selection=selectGovernmentOriginal(member,sourceUrl,receiptSha,rows);
+  let selection:OriginalSelection|undefined;
+  if(isOlsonGamblingReceipt(member,receiptSha)){
+   const rows=(await client.query<OlsonGamblingOriginalRow>(OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams())).rows;
+   const proof=reviewOlsonGamblingOriginals(member,rows).find(p=>p.receiptSha===receiptSha);
+   if(!proof)return;
+   selection={bodySha:proof.bodySha256,receiptSha:proof.receiptSha,bytes:proof.bodyBytes,mediaType:'application/pdf'};
+  }else if(isOlsonStateReceipt(member,receiptSha)){
+   const rows=(await client.query<OlsonStateOriginalRow>(OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams())).rows;
+   const proof=reviewOlsonStateOriginals(member,rows).find(p=>p.receiptSha===receiptSha);
+   if(!proof)return;
+   selection={bodySha:proof.bodySha256,receiptSha:proof.receiptSha,bytes:proof.bodyBytes,mediaType:'application/pdf'};
+  }else{
+   const located=(await client.query<{source_url:string}>(`
+    WITH exact AS MATERIALIZED (
+     SELECT body FROM evidence_content_blobs WHERE sha256=$1 AND media_type=ANY($2::text[])
+      AND octet_length(body) BETWEEN 1 AND $3 AND encode(sha256(body),'hex')=sha256
+    ) SELECT convert_from(body,'UTF8')::jsonb->>'sourceUrl' AS source_url FROM exact
+      WHERE convert_from(body,'UTF8')::jsonb->>'sourceUrl'=ANY($4::text[])
+   `,[receiptSha,types,MAX_RECEIPT,urls])).rows;
+   if(located.length!==1||!(urls as string[]).includes(located[0].source_url))return;
+   const sourceUrl=located[0].source_url;
+   const rows=(await client.query<GovernmentOriginalRow>(GOVERNMENT_ORIGINALS_SQL,[[sourceUrl],types,eventType])).rows;
+   selection=selectGovernmentOriginal(member,sourceUrl,receiptSha,rows);
+  }
   if(!selection)return;
   const originals=(await client.query<OriginalRow>(
    'SELECT sha256,media_type,body FROM evidence_content_blobs WHERE sha256=$1 AND media_type=$2 AND octet_length(body)=$3 AND octet_length(body)<=$4 LIMIT 2',
