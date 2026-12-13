@@ -13,6 +13,7 @@ import {governmentOriginalHref} from '@/legislators/preseason-original-link';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
 import {OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams,type OlsonStateOriginalRow} from '@/legislators/preseason-olson-state-retained';
+import {OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams,type OlsonGamblingOriginalRow} from '@/legislators/preseason-olson-gambling-retained';
 import OlsonDecisionBrowser from '../olson-decision-browser';
 import {OlsonReviewedDecisions,reviewOlsonForDisplay} from '../olson-reviewed-decisions';
 import MinnesotaVoteBrowser from '../minnesota-vote-browser';
@@ -65,7 +66,11 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         }catch{
           // Preserve the independently verified prior nine if the state batch is unavailable.
         }
-        expandedOlson=reviewOlsonForDisplay(()=>reviewRetainedOlsonProfile(member,rows,documents,stateRows));
+        let gamblingRows:OlsonGamblingOriginalRow[]=[];
+        try{gamblingRows=(await pool.query<OlsonGamblingOriginalRow>(OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams())).rows;}catch{
+          // Withhold only the new three-journal batch, retain prior independently bound originals.
+        }
+        expandedOlson=reviewOlsonForDisplay(()=>reviewRetainedOlsonProfile(member,rows,documents,stateRows,gamblingRows));
       }
     }
   }catch{

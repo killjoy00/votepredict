@@ -61,7 +61,7 @@ test('profile and original download use the same bounded state reader',()=>{
  const page=readFileSync('src/app/dashboard/legislators/preseason/[lrlId]/page.tsx','utf8');
  const access=readFileSync('src/legislators/preseason-government-original-access.ts','utf8');
  assert.match(page,/if\(isOlson\)\{/);
- assert.match(page,/reviewRetainedOlsonProfile\(member,rows,documents,stateRows\)/);
+ assert.match(page,/reviewRetainedOlsonProfile\(member,rows,documents,stateRows,gamblingRows\)/);
  assert.match(access,/if\(isOlsonStateReceipt\(member,receiptSha\)\)/);
  assert.match(access,/reviewOlsonStateOriginals\(member,rows\)\.find/);
  assert.match(access,/BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY/);

@@ -5,6 +5,8 @@ import {governmentOriginalParams,GOVERNMENT_ORIGINALS_SQL,reviewGovernmentOrigin
 
 import {OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams,isOlsonStateReceipt,reviewOlsonStateOriginals,type OlsonStateOriginalRow} from './preseason-olson-state-retained';
 
+import {OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams,isOlsonGamblingReceipt,reviewOlsonGamblingOriginals,type OlsonGamblingOriginalRow} from './preseason-olson-gambling-retained';
+
 const MAX_ORIGINAL=2097152;
 const MAX_RECEIPT=131072;
 const HOUSE_TYPE='application/vnd.votepredict.2027-preseason-house-original-review+json';
@@ -51,7 +53,12 @@ export async function readGovernmentOriginal(pool:Pick<Pool,'connect'>,lrlId:str
   await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');begun=true;
   await client.query("SET LOCAL statement_timeout='5s'");
   let selection:OriginalSelection|undefined;
-  if(isOlsonStateReceipt(member,receiptSha)){
+  if(isOlsonGamblingReceipt(member,receiptSha)){
+   const rows=(await client.query<OlsonGamblingOriginalRow>(OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams())).rows;
+   const proof=reviewOlsonGamblingOriginals(member,rows).find(p=>p.receiptSha===receiptSha);
+   if(!proof)return;
+   selection={bodySha:proof.bodySha256,receiptSha:proof.receiptSha,bytes:proof.bodyBytes,mediaType:'application/pdf'};
+  }else if(isOlsonStateReceipt(member,receiptSha)){
    const rows=(await client.query<OlsonStateOriginalRow>(OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams())).rows;
    const proof=reviewOlsonStateOriginals(member,rows).find(p=>p.receiptSha===receiptSha);
    if(!proof)return;

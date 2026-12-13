@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "2027-olson-gambling-closeout-review-v1",
+  "status": "pending_retention",
+  "ownerIssue": 1697,
+  "lrlId": "15701",
+  "sourcePlanBlob": "4b887039e37fc43c44a9cea938359fe287c201a3",
+  "crosswalkBlob": "0f78bb90160c04f5134e20fe44a98454e9cd98c5",
+  "runId": "49133687564:1",
+  "asOfChicago": "2026-12-13",
+  "batch": "state-original-olson-gambling-closeout",
+  "startSha": "",
+  "terminalSha": "",
+  "activationAllowed": false,
+  "displayApproved": false,
+  "offlineReviewOnly": true,
+  "canonicalWriteAllowed": false,
+  "servingEligible": false,
+  "modelWeight": 0,
+  "additionalPins": [
+    {
+      "target": {
+        "kind": "mi",
+        "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-07-066.pdf",
+        "year": 2011,
+        "number": 66,
+        "date": "2011-09-07",
+        "printedFirstPage": 2121
+      },
+      "bodySha256": "1e71ec3632850d1606b10e694629903b4d9cbfea55137433cc39e63daeeb6541",
+      "bodyBytes": 62448,
+      "candidates": 6,
+      "held": 0,
+      "priority": "named",
+      "sourceRunId": "47573315938",
+      "floor": [
+        "MI:House:2011-09-07:319",
+        "MI:House:2011-09-07:320",
+        "MI:House:2011-09-07:321",
+        "MI:House:2011-09-07:322",
+        "MI:House:2011-09-07:323",
+        "MI:House:2011-09-07:324"
+      ],
+      "committee": [],
+      "nonchoice": [],
+      "receipt": ""
+    },
+    {
+      "target": {
+        "kind": "mi",
+        "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-30-054.pdf",
+        "year": 2012,
+        "number": 54,
+        "date": "2012-05-30",
+        "printedFirstPage": 1007
+      },
+      "bodySha256": "75e9b3d3f1e3a649af92a094b54211d8c37ef804473e9e71295e058bc3aaa28f",
+      "bodyBytes": 694971,
+      "candidates": 18,
+      "held": 0,
+      "priority": "named",
+      "sourceRunId": "47573315938",
+      "floor": [
+        "MI:House:2012-05-30:314",
+        "MI:House:2012-05-30:315",
+        "MI:House:2012-05-30:316",
+        "MI:House:2012-05-30:317",
+        "MI:House:2012-05-30:318",
+        "MI:House:2012-05-30:319",
+        "MI:House:2012-05-30:320",
+        "MI:House:2012-05-30:321",
+        "MI:House:2012-05-30:322",
+        "MI:House:2012-05-30:323",
+        "MI:House:2012-05-30:324",
+        "MI:House:2012-05-30:325",
+        "MI:House:2012-05-30:326",
+        "MI:House:2012-05-30:327",
+        "MI:House:2012-05-30:328",
+        "MI:House:2012-05-30:329",
+        "MI:House:2012-05-30:330",
+        "MI:House:2012-05-30:331"
+      ],
+      "committee": [
+        "MI:House:2012-05-30:committee:223:38",
+        "MI:House:2012-05-30:committee:223:52",
+        "MI:House:2012-05-30:committee:224:52",
+        "MI:House:2012-05-30:committee:226:53",
+        "MI:House:2012-05-30:committee:227:6",
+        "MI:House:2012-05-30:committee:227:22",
+        "MI:House:2012-05-30:committee:227:38"
+      ],
+      "nonchoice": [],
+      "receipt": ""
+    },
+    {
+      "target": {
+        "kind": "mi",
+        "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-11-08-073.pdf",
+        "year": 2012,
+        "number": 73,
+        "date": "2012-11-08",
+        "printedFirstPage": 2247
+      },
+      "bodySha256": "b4bf946046da2ce3361dbf46bb4e44d18b541bb98562d994253dded1df0c3796",
+      "bodyBytes": 86962,
+      "candidates": 2,
+      "held": 0,
+      "priority": "named",
+      "sourceRunId": "47573315938",
+      "floor": [
+        "MI:House:2012-11-08:592",
+        "MI:House:2012-11-08:593"
+      ],
+      "committee": [],
+      "nonchoice": [],
+      "receipt": ""
+    }
+  ],
+  "combinedNamed": 756,
+  "remaining": 1000
+}
