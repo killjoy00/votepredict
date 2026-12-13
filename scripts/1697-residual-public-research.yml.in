@@ -1,0 +1,24 @@
+name: Minnesota residual journal diagnostics
+on:
+  push:
+    branches: [evidence/1697-mn-source-verification-checkpoint]
+    paths: [.github/workflows/1697-residual-public-research.yml]
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    if: github.repository == 'killjoy00/votepredict' && github.run_attempt == 1 && github.event.before == '@PREDECESSOR@'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: |
+          command -v pdfinfo
+          command -v pdftotext
+          node scripts/1697-residual-diagnostics.mjs '@PREDECESSOR@' '@APPROVAL_BLOB@'
