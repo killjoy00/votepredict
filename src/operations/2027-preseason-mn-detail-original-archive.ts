@@ -72,9 +72,11 @@ export async function captureMnDetailOriginal(entry:DetailEntry,batch:MnDetailBa
  const p=entry.source;validPin(p);
  if(budget.requests>=MN_DETAIL_SOURCE_LIMIT||budget.bytes+p.bodyBytes>PRESEASON_LIMITS.maxBytes||Date.now()-budget.started>=MN_DETAIL_CAPTURE_MS)throw Error('MN_DETAIL_BUDGET');
  const url=new URL(p.target.sourceUrl);await hostCheck(url);budget.requests++;
- const response=await fetcher(url,{method:'GET',redirect:'error',credentials:'omit',cache:'no-store',headers:{'user-agent':'VotePredict/2.0 bounded public historical Minnesota vote-detail originals',accept:'text/html','accept-encoding':'identity'},signal:AbortSignal.timeout(Math.max(1,Math.min(PRESEASON_LIMITS.timeoutMs,MN_DETAIL_CAPTURE_MS-(Date.now()-budget.started))))});
- const length=response.headers.get('content-length'),encoding=response.headers.get('content-encoding');
- if(response.status!==200||response.url!==p.target.sourceUrl||response.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='text/html'||(encoding&&encoding!=='identity')||(length!==null&&Number(length)!==p.bodyBytes)||!response.body){await response.body?.cancel();throw Error('MN_DETAIL_HTTP_PIN');}
+ const response=await fetcher(url,{method:'GET',redirect:'error',credentials:'omit',cache:'no-store',headers:{'user-agent':'VotePredict/2.0 bounded public historical state-legislature research',accept:'text/html'},signal:AbortSignal.timeout(Math.max(1,Math.min(PRESEASON_LIMITS.timeoutMs,MN_DETAIL_CAPTURE_MS-(Date.now()-budget.started))))});
+ // Match the existing state-discovery GET representation; a compressed wire length
+ // is not the decoded body length. The decoded bytes must still match the exact pin.
+ const length=response.headers.get('content-length');
+ if(response.status!==200||response.url!==p.target.sourceUrl||response.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='text/html'||(length!==null&&(!Number.isFinite(Number(length))||Number(length)>PRESEASON_LIMITS.maxPageBytes))||!response.body){await response.body?.cancel();throw Error('MN_DETAIL_HTTP_PIN');}
  const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0;
  try{for(;;){const x=await reader.read();if(x.done)break;size+=x.value.byteLength;budget.bytes+=x.value.byteLength;if(size>p.bodyBytes||budget.bytes>PRESEASON_LIMITS.maxBytes){await reader.cancel();throw Error('MN_DETAIL_SIZE');}chunks.push(x.value);}}finally{reader.releaseLock();}
  const raw=Buffer.concat(chunks);verifyStateOriginalCapture(p,raw);return {raw,observedAt:new Date().toISOString()};
