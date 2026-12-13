@@ -12,6 +12,7 @@ import { educationOriginalHref } from '@/legislators/preseason-education-origina
 import {governmentOriginalHref} from '@/legislators/preseason-original-link';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
+import {OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams,type OlsonStateOriginalRow} from '@/legislators/preseason-olson-state-retained';
 import OlsonDecisionBrowser from '../olson-decision-browser';
 import {OlsonReviewedDecisions,reviewOlsonForDisplay} from '../olson-reviewed-decisions';
 import MinnesotaVoteBrowser from '../minnesota-vote-browser';
@@ -58,7 +59,13 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
       recovered=reviewGovernmentOriginals(member,rows);
       if(isOlson){
         const documents=recovered.documents;
-        expandedOlson=reviewOlsonForDisplay(()=>reviewRetainedOlsonProfile(member,rows,documents));
+        let stateRows:OlsonStateOriginalRow[]=[];
+        try{
+          stateRows=(await pool.query<OlsonStateOriginalRow>(OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams())).rows;
+        }catch{
+          // Preserve the independently verified prior nine if the state batch is unavailable.
+        }
+        expandedOlson=reviewOlsonForDisplay(()=>reviewRetainedOlsonProfile(member,rows,documents,stateRows));
       }
     }
   }catch{
