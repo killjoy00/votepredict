@@ -55,6 +55,16 @@
       "path": "docs/evaluation/source-proof/2027-gambling-consolidated-reference-audit-20261207.json",
       "blob": "bcc1422030c9cda23b8e2b026952c3b14117f42f",
       "ref": "02da933025635c5543a3d52b81801420e0a1cef7"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
+      "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2",
+      "ref": "40bc40d441e70aa8cf57e042a280ead948f8d0e3"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g19-20261212.json",
+      "blob": "bf9e7f670c70417247c0f3181177ad8017f43e27",
+      "ref": "40bc40d441e70aa8cf57e042a280ead948f8d0e3"
     }
   ],
   "summary": {
@@ -88,10 +98,10 @@
       }
     },
     "byPriority": {
-      "P2_TRIAGE": 59,
-      "P1_CANDIDATE": 43,
-      "P3_CANDIDATE": 16,
-      "UNCLASSIFIED": 21,
+      "P2_TRIAGE": 60,
+      "P1_CANDIDATE": 56,
+      "P3_CANDIDATE": 21,
+      "UNCLASSIFIED": 2,
       "HOLD_OFFICIAL_CONFLICT": 1
     },
     "byPreparedScope": {
@@ -104,7 +114,8 @@
     },
     "knownGamblingProposalBillOverlapInClearedKeys": 5,
     "knownGamblingProposalBillOverlapInHeldKeys": 0,
-    "sourceRequests": 0
+    "sourceRequests": 0,
+    "frozenPanelMetadataRecovered": 19
   },
   "rules": [
     "Priority routing is provisional: a bill-level matrix overlap is a research lead, not exact vote/stance or topic evidence. Lack of overlap is not evidence of absence. The matrix is not exhaustive. Finite proof references are retained for additional offline screening. No new subject lookup or scope expansion.",
@@ -2321,17 +2332,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 2835 PETITIONS AND COMMUNICATIONS Veto Override",
+      "tally": [
+        79,
+        52
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2350,17 +2364,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 2899 CONFERENCE COMMITTEE REPORT Repassage",
+      "tally": [
+        131,
+        0
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P3_CANDIDATE",
+      "reason": "Unanimous publisher panel; confirm topic before deferral.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2408,17 +2425,20 @@
       "preparedScope": "no-journal-g19",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0519101.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 3202 MESSAGES FROM THE SENATE Repassage",
+      "tally": [
+        124,
+        0
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g19-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g19-20261212.json",
         "blob": "bf9e7f670c70417247c0f3181177ad8017f43e27"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P3_CANDIDATE",
+      "reason": "Unanimous publisher panel; confirm topic before deferral.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2437,17 +2457,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 3422 CONFERENCE COMMITTEE REPORT Repassage",
+      "tally": [
+        86,
+        42
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2466,17 +2489,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 3423 MESSAGES FROM THE SENATE Repassage",
+      "tally": [
+        95,
+        32
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2495,17 +2521,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 3463 MESSAGES FROM THE SENATE Repassage",
+      "tally": [
+        95,
+        34
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2524,17 +2553,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 3660 MESSAGES FROM THE SENATE Repassage",
+      "tally": [
+        119,
+        10
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2553,17 +2585,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 3972 CONFERENCE COMMITTEE REPORT Repassage",
+      "tally": [
+        119,
+        2
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2614,17 +2649,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 4425 MESSAGES FROM THE SENATE Repassage",
+      "tally": [
+        113,
+        17
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2643,17 +2681,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 740 CONFERENCE COMMITTEE REPORT Repassage",
+      "tally": [
+        126,
+        1
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2704,17 +2745,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "H.F. NO. 947 CONFERENCE COMMITTEE REPORT Repassage",
+      "tally": [
+        85,
+        42
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2733,17 +2777,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "S.F. NO. 2620 CALENDAR FOR THE DAY Passage",
+      "tally": [
+        131,
+        0
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P3_CANDIDATE",
+      "reason": "Unanimous publisher panel; confirm topic before deferral.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2762,17 +2809,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "S.F. NO. 3062 CALENDAR FOR THE DAY Passage",
+      "tally": [
+        127,
+        4
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2849,17 +2899,20 @@
       "preparedScope": "no-journal-g19",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0519101.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "S.F. NO. 3310 MESSAGES FROM THE SENATE Repassage",
+      "tally": [
+        125,
+        0
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g19-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g19-20261212.json",
         "blob": "bf9e7f670c70417247c0f3181177ad8017f43e27"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P3_CANDIDATE",
+      "reason": "Unanimous publisher panel; confirm topic before deferral.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2878,17 +2931,20 @@
       "preparedScope": "no-journal-g19",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0519101.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "S.F. NO. 3463 CALENDAR FOR THE DAY Passage",
+      "tally": [
+        77,
+        46
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g19-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g19-20261212.json",
         "blob": "bf9e7f670c70417247c0f3181177ad8017f43e27"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2933,17 +2989,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "S.F. NO. 3656 MESSAGES FROM THE SENATE Refuse to Adopt",
+      "tally": [
+        48,
+        77
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P2_TRIAGE",
+      "reason": "Contested publisher refusal to adopt; exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2962,17 +3021,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "S.F. NO. 3656 MESSAGES FROM THE SENATE Repassage",
+      "tally": [
+        76,
+        49
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -2991,17 +3053,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "S.F. NO. 4075 FIRST READING OF SENATE FILES Passage",
+      "tally": [
+        131,
+        0
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P3_CANDIDATE",
+      "reason": "Unanimous publisher panel; confirm topic before deferral.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
@@ -3020,17 +3085,20 @@
       "preparedScope": "no-journal-g11",
       "route": "https://www.house.mn.gov/cco/journals/2017-18/J0520102.htm",
       "kindHint": null,
-      "publisherPanel": null,
-      "tally": null,
+      "publisherPanel": "S.F. NO. 799 MESSAGES FROM THE SENATE Repassage",
+      "tally": [
+        84,
+        46
+      ],
       "topicLeads": [],
       "contextTopicLead": [],
-      "metadataSource": null,
+      "metadataSource": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
       "priorFiniteProof": {
         "path": "docs/evaluation/source-proof/2027-minnesota-finite-research-g11-20261212.json",
         "blob": "714f4c4397776980ed2edd2bb0896ade5d0833a2"
       },
-      "priority": "UNCLASSIFIED",
-      "reason": "Missing reliable existing vote-kind or tally metadata; screen subject before deferring.",
+      "priority": "P1_CANDIDATE",
+      "reason": "Contested publisher passage/repassage/veto override panel; journal locator not established, exact substantive question still required.",
       "originalVerifiedForAdmission": false,
       "servingEligible": false,
       "canonicalWriteAllowed": false,
