@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {archiveGamblingBatch,loadGamblingBatch,parseGamblingCapture,selectGamblingBatch,GAMBLING_CAPTURE_FILE,type GamblingBatch} from '../src/operations/2027-preseason-gambling-original-archive.js';
 import {Pool} from 'pg';
 import {buildPreseasonTargets,fetchPreseasonTarget,retainPreseasonSourceInTransaction,PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE,governmentArchiveTerminalEvent,assertArchiveDailySlot,HISTORICAL_DAILY_BATCH_LIMIT} from '../src/operations/2027-preseason-evidence-archive.js';
 import {assertExistingArchiveRun,assertArchiveConnection,withRestrictedArchiveTransaction,addRonnenbergTarget,ARCHIVE_OWNER,ARCHIVE_ROLE,ARCHIVE_PROJECT} from '../src/operations/2027-preseason-existing-neon-archive.js';
@@ -15,6 +16,7 @@ import {buildHouse6RetryPins,HOUSE6_RETRY_MARKER} from '../src/operations/2027-p
 import {parseSupplementalOriginalPlan,selectSupplementalOriginalBatch,captureSupplementalOriginal,archiveSupplementalOriginalBatch,type SupplementalPin} from '../src/operations/2027-preseason-supplemental-original-archive.js';
 import {parseAdditionalMnOriginalPlan,selectAdditionalMnOriginalBatch,captureAdditionalMnOriginal,archiveAdditionalMnOriginalBatch,type AdditionalMnPin} from '../src/operations/2027-preseason-additional-mn-original-archive.js';
 import {parseMnDetailPlan,selectMnDetailBatch,captureMnDetailOriginal,archiveMnDetailBatch} from '../src/operations/2027-preseason-mn-detail-original-archive.js';
+import {archiveMnOversizeBatch,captureMnOversizeOriginal,MN_OVERSIZE_PLAN_FILE,parseMnOversizePlan,selectMnOversizeBatch} from '../src/operations/2027-preseason-mn-oversize-original-archive.js';
 const read=(s:string)=>readFileSync('docs/evaluation/source-proof/'+s,'utf8');
 const roster=read('2027-preseason-roster-20261126.json'),pilot=JSON.parse(read('2027-incoming-evidence-pilot-20261126-part1.json'));
 const initial=addRonnenbergTarget(buildPreseasonTargets(roster,JSON.parse(read('2027-incoming-evidence-manual-leads-20261126.json')),JSON.parse(read('2027-incoming-evidence-depth-review-20261126.json')),pilot),roster,pilot);
@@ -27,6 +29,50 @@ const stateOriginalInventory=parseStateOriginalPlan(read('2027-state-original-ac
 const supplementalInventory=parseSupplementalOriginalPlan(read('2027-preseason-supplemental-original-review-20261208.json'),[...Object.values(governmentInventory).flat().map(p=>({url:p.url,sha:p.oldBodySha})),...stateOriginalInventory.flatMap(b=>b.sources.map(p=>({url:p.target.sourceUrl,sha:p.bodySha256})))]);
 const additionalMnInventory=parseAdditionalMnOriginalPlan(read('2027-additional-minnesota-original-review-20261211.json'),[...Object.values(governmentInventory).flat().map(p=>({url:p.url,sha:p.oldBodySha})),...stateOriginalInventory.flatMap(b=>b.sources.map(p=>({url:p.target.sourceUrl,sha:p.bodySha256}))),...supplementalInventory.flatMap(b=>b.sources.map(p=>({url:p.sourceUrl,sha:p.bodySha256})))],Object.values(governmentInventory).flat().map(p=>({url:p.url,sha:p.oldBodySha})));
 const mnDetailInventory=parseMnDetailPlan(read('2027-minnesota-frozen-detail-priority-packets-20261213.json'),stateOriginalInventory);
+const mnOversizePlan=parseMnOversizePlan(read(MN_OVERSIZE_PLAN_FILE));
+const gamblingPlan=parseGamblingCapture(read(GAMBLING_CAPTURE_FILE));
+async function runGamblingOriginalArchive(id:GamblingBatch,day:string,runId:string,assertExactMain:()=>Promise<void>){
+ if(!process.env.RUNNER_TEMP||day<'2026-12-14'||day>='2027-01-12')throw Error('GAMBLING_ARCHIVE_SCOPE');
+ archiveStage='GAMBLING_ARTIFACT_VERIFICATION';
+ const captured=loadGamblingBatch(gamblingPlan,id,process.env.RUNNER_TEMP+'/'+id);
+ archiveStage='GAMBLING_CONNECTION';
+ const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
+ assertArchiveConnection(neon);
+ const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
+ try{
+  archiveStage='GAMBLING_RESTRICTED_TRANSACTION';
+  const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
+   await assertExactMain();
+   return archiveGamblingBatch(client,gamblingPlan,id,day,runId,captured);
+  });
+  archiveStage='GAMBLING_COMMITTED';
+  console.log('PRESEASON_GAMBLING_ORIGINAL_SUMMARY '+JSON.stringify(result.summary));
+  for(const row of result.rows)console.log('PRESEASON_GAMBLING_ORIGINAL_RECEIPT '+JSON.stringify(row));
+ }finally{await db.end();}
+}
+
+async function runMnOversizeOriginalArchive(id:string,day:string,runId:string,assertExactMain:()=>Promise<void>){
+ const group=mnOversizePlan.groups.find(g=>g.id===id);
+ if(!group||day<'2026-12-15'||day>='2027-01-12')throw Error('MN_OVERSIZE_SCOPE');
+ archiveStage='MN_OVERSIZE_CAPTURE';
+ const budget={started:Date.now(),bytes:0,requests:0};
+ const captured:Array<Awaited<ReturnType<typeof captureMnOversizeOriginal>>>=[];
+ // No partial commits: a changed original stops the tranche before DB access.
+ for(const i of group.indices)captured.push(await captureMnOversizeOriginal(mnOversizePlan,id,mnOversizePlan.pins[i].url,budget));
+ archiveStage='MN_OVERSIZE_CONNECTION';
+ const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
+ assertArchiveConnection(neon);
+ const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
+ try{
+  archiveStage='MN_OVERSIZE_TRANSACTION';
+  const summary=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{
+   await assertExactMain();
+   return archiveMnOversizeBatch(client,mnOversizePlan,id,day,runId,captured,budget);
+  });
+  archiveStage='MN_OVERSIZE_COMMITTED';
+  console.log('PRESEASON_MN_OVERSIZE_ORIGINAL_SUMMARY '+JSON.stringify(summary));
+ }finally{await db.end();}
+}
 async function runMnDetailOriginalArchive(id:string,day:string,runId:string,assertExactMain:()=>Promise<void>){
  const batch=mnDetailInventory.find(b=>b.id===id);
  if(!batch)throw Error('MN_DETAIL_SCOPE');
@@ -173,15 +219,11 @@ async function runGovernmentHouseArchive(batch:typeof GOVERNMENT_HOUSE_BATCHES[n
 let archiveStage='INIT';
 async function main(){
   if(process.argv.length!==3||!['--plan','--archive'].includes(process.argv[2]))throw Error('Invalid archive mode');
-  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),governmentHouseOriginalRecovery:GOVERNMENT_HOUSE_BATCHES.map(batch=>({batch,targets:governmentInventory[batch].length,existingChoices:governmentInventory[batch].reduce((n,d)=>n+d.namedCount,0)})),stateOriginalRecovery:stateOriginalInventory.map(b=>({batch:b.id,targets:b.sources.length,candidates:b.candidates,held:b.held,expectedBytes:b.bodyBytes})),supplementalOriginalRecovery:supplementalInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),additionalMnOriginalRecovery:additionalMnInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),mnDetailOriginalRecovery:mnDetailInventory.map(b=>({batch:b.id,targets:b.entries.length,expectedBytes:b.bodyBytes,manifestKeys:b.manifestKeys,sharedKeys:b.sharedKeys})),olsonGamblingCloseout:{batch:OLSON_GAMBLING_CLOSEOUT_BATCH,targets:buildOlsonGamblingCloseoutBatch(stateOriginalInventory).sources.length,expectedBytes:844381},maxBytes:PRESEASON_LIMITS.maxBytes,historicalDailyBatchLimit:HISTORICAL_DAILY_BATCH_LIMIT,otherDailyBatchLimit:1,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
+  if(process.argv[2]==='--plan'){console.log(JSON.stringify({totalTargets:Object.values(inventory).flat().length,batches:ARCHIVE_BATCHES.map(batch=>({batch,targets:inventory[batch].length,members:new Set(inventory[batch].map(t=>t.lrlId)).size})),governmentHouseOriginalRecovery:GOVERNMENT_HOUSE_BATCHES.map(batch=>({batch,targets:governmentInventory[batch].length,existingChoices:governmentInventory[batch].reduce((n,d)=>n+d.namedCount,0)})),stateOriginalRecovery:stateOriginalInventory.map(b=>({batch:b.id,targets:b.sources.length,candidates:b.candidates,held:b.held,expectedBytes:b.bodyBytes})),supplementalOriginalRecovery:supplementalInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),additionalMnOriginalRecovery:additionalMnInventory.map(b=>({batch:b.id,targets:b.sources.length,referencedChoiceCount:b.referencedChoiceCount,expectedBytes:b.bodyBytes})),mnDetailOriginalRecovery:mnDetailInventory.map(b=>({batch:b.id,targets:b.entries.length,expectedBytes:b.bodyBytes,manifestKeys:b.manifestKeys,sharedKeys:b.sharedKeys})),mnOversizeOriginalRecovery:mnOversizePlan.groups.map(g=>({batch:g.id,targets:g.indices.length,expectedBytes:g.bytes})),gamblingOriginalRecovery:gamblingPlan.groups.map(g=>({batch:g.id,targets:g.pins.length,expectedBytes:g.bytes,artifactId:g.artifactId})),olsonGamblingCloseout:{batch:OLSON_GAMBLING_CLOSEOUT_BATCH,targets:buildOlsonGamblingCloseoutBatch(stateOriginalInventory).sources.length,expectedBytes:844381},maxBytes:PRESEASON_LIMITS.maxBytes,historicalDailyBatchLimit:HISTORICAL_DAILY_BATCH_LIMIT,otherDailyBatchLimit:1,archiveRole:ARCHIVE_ROLE,scheduleEnabled:false}));return;}
   const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!,'utf8')) as Record<string,unknown>;
   archiveStage='APPROVAL';
   const {day,runId}=assertExistingArchiveRun(process.env,event,new Date());
-  const mnDetailBatch=selectMnDetailBatch(process.env.GITHUB_EVENT_NAME,event);
-  const additionalMnBatch=selectAdditionalMnOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
-  const supplementalBatch=selectSupplementalOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
-  const stateOriginalBatch=selectStateOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
-  const governmentBatch=selectGovernmentHouseBatch(process.env.GITHUB_EVENT_NAME,event);
+  const gamblingBatch=selectGamblingBatch(process.env.GITHUB_EVENT_NAME,event);
   const assertExactMain=async()=>{
     const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000),redirect:'error'});
     if(!current.ok||(await current.json()).object?.sha!==process.env.GITHUB_SHA)throw Error('Reviewed archive revision is not current main');
@@ -189,6 +231,14 @@ async function main(){
   archiveStage='EXACT_MAIN';
   await assertExactMain();
   if(process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT)throw Error('Configured VotePredict project mismatch');
+  if(gamblingBatch){await runGamblingOriginalArchive(gamblingBatch,day,runId,assertExactMain);return;}
+  const mnOversizeBatch=selectMnOversizeBatch(process.env.GITHUB_EVENT_NAME,event);
+  const mnDetailBatch=selectMnDetailBatch(process.env.GITHUB_EVENT_NAME,event);
+  const additionalMnBatch=selectAdditionalMnOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
+  const supplementalBatch=selectSupplementalOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
+  const stateOriginalBatch=selectStateOriginalBatch(process.env.GITHUB_EVENT_NAME,event);
+  const governmentBatch=selectGovernmentHouseBatch(process.env.GITHUB_EVENT_NAME,event);
+  if(mnOversizeBatch){await runMnOversizeOriginalArchive(mnOversizeBatch,day,runId,assertExactMain);return;}
   if(mnDetailBatch){await runMnDetailOriginalArchive(mnDetailBatch,day,runId,assertExactMain);return;}
   if(additionalMnBatch){await runAdditionalMnOriginalArchive(additionalMnBatch,day,runId,assertExactMain);return;}
   if(supplementalBatch){await runSupplementalOriginalArchive(supplementalBatch,day,runId,assertExactMain);return;}
@@ -270,7 +320,7 @@ main().catch((e:unknown)=>{
   'Archive transaction locked':'TRANSACTION_LOCK',
   'Invalid government archive terminal summary':'INVALID_TERMINAL_SUMMARY'
  };
- const code=allow[msg]??(/^(?:HOUSE_ORIGINAL|STATE_ORIGINAL|DISCOVERY|SUPPLEMENTAL|ADDITIONAL_MN|MN_DETAIL)_[A-Z0-9_]{1,80}$/.test(msg)?msg:'UNCLASSIFIED');
+ const code=allow[msg]??(/^(?:HOUSE_ORIGINAL|STATE_ORIGINAL|DISCOVERY|SUPPLEMENTAL|ADDITIONAL_MN|MN_DETAIL|MN_OVERSIZE)_[A-Z0-9_]{1,80}$/.test(msg)?msg:'UNCLASSIFIED');
  const sqlstate=typeof (e as {code?:unknown})?.code==='string'&&/^[0-9A-Z]{5}$/.test(String((e as {code?:unknown}).code))?String((e as {code?:unknown}).code):null;
  console.error('PRESEASON_ARCHIVE_FAILURE '+JSON.stringify({stage:archiveStage,code,sqlstate}));
  console.error('Existing Neon preseason archive failed closed; no successful commit claimed.');
