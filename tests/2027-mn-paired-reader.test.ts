@@ -100,11 +100,13 @@ test('paired display and original downloads remain behind the existing owner bou
  const page=readFileSync('src/app/dashboard/legislators/preseason/[lrlId]/page.tsx','utf8');
  const route=readFileSync('src/app/api/legislators/preseason/[lrlId]/government-original/[receiptSha]/route.ts','utf8');
  const access=readFileSync('src/legislators/preseason-government-original-access.ts','utf8');
+ const response=readFileSync('src/legislators/preseason-government-original-response.ts','utf8');
  assert(page.indexOf('await requireOwner()')<page.indexOf('await readMinnesotaPairedVotes('));
- assert(route.indexOf('await requireOwner()')<route.indexOf('await readGovernmentOriginal('));
+ assert(route.includes('serveGovernmentOriginal(params,requireOwner,')&&route.includes('readGovernmentOriginal(pool,lrlId,receiptSha)'));
+ assert(response.indexOf('await requireOwner()')<response.indexOf('await readGovernmentOriginal('));
  assert(access.includes('selection=await selectMinnesotaPairedOriginal(client,lrlId,receiptSha)'));
  assert(access.includes('const body=verifiedGovernmentBody(selection,originals)'));
- assert(route.includes("'Cache-Control':'private, no-store, max-age=0'"));
+ assert(response.includes("'Cache-Control':'private, no-store, max-age=0'"));
 });
 
 test('gambling display only reuses three exact retained proposal references; does not infer from a bill identifier',()=>{
