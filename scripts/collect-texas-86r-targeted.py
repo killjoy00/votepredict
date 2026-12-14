@@ -2,6 +2,7 @@
 """86R targeted discovery for #1812; bounded, public and keyless."""
 import argparse
 import ftplib
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -199,12 +200,32 @@ def parse_report(data, member, role):
         raise ValueError("role/chamber mismatch")
     return declared, bills
 
+def membership_content_sha(data):
+    # Two independently retained originals differed only in HTML script nonces
+    # and the injected trailing Cloudflare challenge script. Never ignore actual
+    # legislative text, member links, dates or other HTML content.
+    pattern = rb'<script nonce="[A-Za-z0-9+/=]+">\(function\(\)\{function c\(\)\{var b=a\.contentDocument.*?window\.__CF\$cv\$params=.*?</script>(?=</body>)'
+    data, scripts = re.subn(pattern, b'', data, flags=re.S)
+    if scripts > 1:
+        raise ValueError("unexpected dynamic script count")
+    data = re.sub(rb'( nonce=")[A-Za-z0-9+/=]+(")', rb'\1[NONCE]\2', data)
+    return hashlib.sha256(data).hexdigest()
+
+
 def collect_reports(collector, inventories):
     members = cohort()
     # Fail closed if source evidence has changed since this cohort was reviewed.
     for key, sha in PINS.items():
-        if key not in inventories or inventories[key]["receipt"]["sha256"] != sha:
-            raise ValueError("reviewed 86R source changed or unavailable: " + key)
+        if key not in inventories:
+            raise ValueError("reviewed 86R source unavailable: " + key)
+        receipt = inventories[key]["receipt"]
+        if key == "membership":
+            # Keep every raw receipt; separately verify the stable content pin.
+            body = (collector.output / receipt["path"]).read_bytes()
+            if membership_content_sha(body) != "d7035a0541a139a0f224678dd67c33b6e4dd1c902cc468fb76854cfbd57c2873":
+                raise ValueError("reviewed 86R membership content changed")
+        elif receipt["sha256"] != sha:
+            raise ValueError("reviewed 86R source changed: " + key)
     id_names = {(int(re.search(r"\d+$", url)[0]), name) for url, name in inventories["membership"]["links"]}
     for member in members:
         if (member["lrlId"], member["historicalName"]) not in id_names:
