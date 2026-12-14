@@ -101,7 +101,7 @@ export function projectMinnesotaPairedVotes(id:string,actual:readonly PairRow[])
  exactRows(rows,actual);
  const votes=actual.map(r=>{
   const t=f.tuples.get(r.key)!;
-  const [,sessionKey,bill,publisherDate,page]=t.publisherPanel.split(':');
+  const [sessionKey,bill,publisherDate,page]=t.publisherPanel.split(':');
   return {key:t.canonical,publisherPanel:t.publisherPanel,bill,publisherDate,sessionKey,page,choice:t.choice,yeas:t.yeas,nays:t.nays,question:t.question,outcome:t.outcome,printedPages:t.printedPages,baseline:t.baseline,priorSemantic:t.priorSemantic,sharedSource:!t.manifestListed,aliasReview:t.aliasReview,layoutBlock:t.layoutBlock,
    detail:original(f.pins[t.detailIndex],r.detail_receipt,r.detail_run_id,r.detail_start_sha,r.detail_terminal_sha),
    journal:original(f.pins[t.journalIndex],r.journal_receipt,r.journal_run_id,r.journal_start_sha,r.journal_terminal_sha)} satisfies MinnesotaPairedVote;
