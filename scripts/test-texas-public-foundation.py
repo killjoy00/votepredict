@@ -49,6 +49,19 @@ class FoundationTests(unittest.TestCase):
         self.assertIsNone(hold["sourceName"])
         self.assertIn("house:1", out["anchorFailures"])
 
+    def test_actual_ftp_naming_and_wrapped_name(self):
+        for filename, number in (("HB 1.xml", 1), ("SB 247.xml", 247)):
+            self.assertEqual(int(m.BILL_XML.fullmatch(filename)[2]), number)
+        self.assertEqual(m.BILL_GROUP.fullmatch("HB00001_HB00099").groups(), ("HB", "00001", "00099"))
+        self.assertIsNone(m.BILL_GROUP.fullmatch("HB00001_SB00099"))
+        sample = ("STATE REPRESENTATIVE DISTRICT 97    19,041,684\n"
+                  "BETH LLEWELLYN                   DEM                 41,097         50.91 %\n"
+                  "MCLAUGHLIN\n"
+                  "OTHER CANDIDATE                 REP                 39,624         49.09 %\n"
+                  "                  Total 80,721\n")
+        races = m.parse_canvass(sample)
+        self.assertEqual(races["house:97"]["leader"]["sourceName"], "BETH LLEWELLYN MCLAUGHLIN")
+
     def test_duplicate_and_out_of_range_are_rejected(self):
         with self.assertRaises(ValueError):
             m.parse_canvass("STATE SENATOR, DISTRICT 1\nSTATE SENATOR, DISTRICT 1\n")
