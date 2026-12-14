@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import snapshot from '../docs/evaluation/source-proof/2027-mn-retained-acceptance-checkpoint-20261213.json';
 import {isMinnesotaPairedMember,isMinnesotaPairedReceipt,minnesotaPairedQuery,projectMinnesotaPairedVotes,withoutPairedLegacy,readMinnesotaPairedVotes,selectMinnesotaPairedOriginal} from '../src/legislators/preseason-minnesota-paired-reader';
-import type {Pool} from 'pg';
+import {Pool} from 'pg';
+import {readFileSync} from 'node:fs';
 
 type Input=Parameters<typeof projectMinnesotaPairedVotes>[1];
 const memberRows=(id:string)=>snapshot.results[6].rows.filter(r=>'key' in r&&typeof r.key==='string'&&r.key.startsWith(id+':')) as unknown as Input;
@@ -79,4 +80,28 @@ test('download selection checks a member-specific exact pair and rejects stale o
  const bad=mock('15393',true);
  await assert.rejects(selectMinnesotaPairedOriginal(bad.client as unknown as Parameters<typeof selectMinnesotaPairedOriginal>[0],'15393',receipt));
  assert.equal(await selectMinnesotaPairedOriginal(m.client as unknown as Parameters<typeof selectMinnesotaPairedOriginal>[0],'15701',receipt),undefined);
+});
+
+test('parameterized member query runs against a disposable empty archive and never substitutes the fixture',async()=>{
+ const url=process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL;if(!url)return;
+ if(!['localhost','127.0.0.1'].includes(new URL(url).hostname))throw Error('Requires disposable local PostgreSQL');
+ const db=new Pool({connectionString:url,max:1}),client=await db.connect();
+ try{
+  await client.query('CREATE TEMP TABLE evidence_content_blobs (sha256 text PRIMARY KEY, body bytea NOT NULL, media_type text NOT NULL)');
+  const q=minnesotaPairedQuery('15393');
+  await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+  try{assert.equal((await client.query(q.sql,q.parameters)).rowCount,0);}finally{await client.query('ROLLBACK');}
+  const scoped={connect:async()=>({query:client.query.bind(client),release:()=>{}})} as unknown as Pick<Pool,'connect'>;
+  await assert.rejects(readMinnesotaPairedVotes(scoped,'15393'));
+ }finally{client.release();await db.end();}
+});
+test('paired display and original downloads remain behind the existing owner boundary',()=>{
+ const page=readFileSync('src/app/dashboard/legislators/preseason/[lrlId]/page.tsx','utf8');
+ const route=readFileSync('src/app/api/legislators/preseason/[lrlId]/government-original/[receiptSha]/route.ts','utf8');
+ const access=readFileSync('src/legislators/preseason-government-original-access.ts','utf8');
+ assert(page.indexOf('await requireOwner()')<page.indexOf('await readMinnesotaPairedVotes('));
+ assert(route.indexOf('await requireOwner()')<route.indexOf('await readGovernmentOriginal('));
+ assert(access.includes('selection=await selectMinnesotaPairedOriginal(client,lrlId,receiptSha)'));
+ assert(access.includes('const body=verifiedGovernmentBody(selection,originals)'));
+ assert(route.includes("'Cache-Control':'private, no-store, max-age=0'"));
 });

@@ -7,6 +7,8 @@ import {OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams,isOlsonStateReceipt,r
 
 import {OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams,isOlsonGamblingReceipt,reviewOlsonGamblingOriginals,type OlsonGamblingOriginalRow} from './preseason-olson-gambling-retained';
 
+import {isMinnesotaPairedReceipt,selectMinnesotaPairedOriginal} from './preseason-minnesota-paired-reader';
+
 const MAX_ORIGINAL=2097152;
 const MAX_RECEIPT=131072;
 const HOUSE_TYPE='application/vnd.votepredict.2027-preseason-house-original-review+json';
@@ -47,13 +49,16 @@ export async function readGovernmentOriginal(pool:Pick<Pool,'connect'>,lrlId:str
  const member=previewRoster().find(m=>m.lrlId===lrlId);
  if(!member||!isIncoming(member))return;
  const [urls,types,eventType]=governmentOriginalParams(lrlId);
- if(!(urls as string[]).length)return;
+ const paired=isMinnesotaPairedReceipt(lrlId,receiptSha);
+ if(!paired&&!(urls as string[]).length)return;
  const client=await pool.connect();let begun=false;
  try{
   await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');begun=true;
   await client.query("SET LOCAL statement_timeout='5s'");
   let selection:OriginalSelection|undefined;
-  if(isOlsonGamblingReceipt(member,receiptSha)){
+  if(paired){
+   selection=await selectMinnesotaPairedOriginal(client,lrlId,receiptSha);
+  }else if(isOlsonGamblingReceipt(member,receiptSha)){
    const rows=(await client.query<OlsonGamblingOriginalRow>(OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams())).rows;
    const proof=reviewOlsonGamblingOriginals(member,rows).find(p=>p.receiptSha===receiptSha);
    if(!proof)return;
