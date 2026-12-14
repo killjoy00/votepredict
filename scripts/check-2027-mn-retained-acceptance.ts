@@ -22,7 +22,7 @@ type Batch={b:string;pins:number;expected_bytes:number;bodies:number;body_valid:
 type Ledger={batch:string;day:string;run_id:string;state:string;auth:string;sha256:string;hash_valid:boolean;summary:null|{batch:string;targets:number;attempted:number;bytes:number;failed:number;rawBodiesRetained:number;previouslyArchived:number;newVotesInserted:number;servingEvidenceCreated:number}};
 type DataRow=Record<string,unknown>;
 export type Readback={schemaVersion:string;aggregateSql:string;rowSql:string;results:{rows:DataRow[];totalRowCount:number;truncated:boolean}[]};
-function gitBlobSha(path:string){const b=readFileSync(path);return createHash('sha1').update('blob '+b.length+'\\0').update(b).digest('hex');}
+function gitBlobSha(path:string){const b=readFileSync(path);return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');}
 export function loadContract():Contract{
  assert.equal(gitBlobSha(CONTRACT_PATH),CONTRACT_SHA,'contract blob');
  assert.equal(gitBlobSha(AGGREGATE_PATH),AGGREGATE_SHA,'aggregate SQL blob');
@@ -30,7 +30,7 @@ export function loadContract():Contract{
  return JSON.parse(readFileSync(CONTRACT_PATH,'utf8')) as Contract;
 }
 const hash=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
-const run=(v:unknown):v is string=>typeof v==='string'&&/^\\d{1,20}:1$/.test(v);
+const run=(v:unknown):v is string=>typeof v==='string'&&/^\d{1,20}:1$/.test(v);
 const unique=<T>(values:T[],n:number,label:string)=>{assert.equal(values.length,n,label+' length');assert.equal(new Set(values).size,n,label+' distinct');};
 const sum=(a:number[])=>a.reduce((x,y)=>x+y,0);
 const members=['15393','15496','15524'];
@@ -73,7 +73,7 @@ export function checkReadback(c:Contract,s:Readback){
  const meta=single(1),daily=single(2);
  assert.equal(meta.read_only,'on');assert.equal(meta.isolation,'repeatable read');assert.equal(meta.replica,false);assert.equal(meta.db,'votepredict');
  assert(typeof meta.observed_at==='string'&&Number.isFinite(Date.parse(meta.observed_at)));
- assert(typeof daily.chicago_day==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(daily.chicago_day));
+ assert(typeof daily.chicago_day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(daily.chicago_day));
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(meta.observed_at));
  const part=(name:string)=>parts.find(x=>x.type===name)?.value;
  assert.equal(daily.chicago_day,[part('year'),part('month'),part('day')].join('-'));
