@@ -1,4 +1,4 @@
-name: One-shot #1696 priority gambling public originals
+name: One-shot #1696 two redirected Senate journal originals
 on:
   push:
     branches: [evidence/1696-existing-source-reconciliation-20261214]
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   public-capture:
-    if: github.repository == 'killjoy00/votepredict' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GAMBLING_1696_PUBLIC_CAPTURE_ONCE_20261214')
+    if: github.repository == 'killjoy00/votepredict' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GAMBLING_1696_SENATE_ALIAS_CAPTURE_ONCE_20261214')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -22,10 +22,10 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           ROOT = pathlib.Path("gambling-public-originals")
           ROOT.mkdir()
-          SOURCES = json.loads("[[\"sf2219-senate-journal-20240519.pdf\",\"https://www.senate.mn/journals/2023-2024/20240519119.pdf\",32,28283947],[\"sf3414-senate-journal-20250423.pdf\",\"https://www.senate.mn/journals/2025-2026/20250423023.pdf\",24,null],[\"sf2219-house-roll.html\",\"https://www.house.mn.gov/Votes/Details?SessionKey=300&BillNumber=SF2219\",4,null],[\"sf2219-house-journal-20240517.html\",\"https://www.house.mn.gov/cco/journals/2023-24/J0517117.htm\",24,null],[\"sf2219-house-journal-20240518.html\",\"https://www.house.mn.gov/cco/journals/2023-24/J0518118.htm\",24,null],[\"sf2219-version3.html\",\"https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/\",4,null],[\"hf1938-house-journal-20230427.html\",\"https://www.house.mn.gov/cco/journals/2023-24/J0427058.htm\",12,null],[\"hf1938-version2.html\",\"https://www.revisor.mn.gov/bills/93/2023/0/HF/1938/versions/2/\",8,null],[\"hf2000-minutes.html\",\"https://www.house.mn.gov/Committees/minutes/93024/100928\",4,null],[\"hf2000-attachment-1.pdf\",\"https://www.house.mn.gov/comm/docs/3awxKaF-qk2xwN8NYPWpYw.pdf\",8,null],[\"hf2000-attachment-2.pdf\",\"https://www.house.mn.gov/comm/docs/HAr0KS176EWNRpmPuxKM4w.pdf\",8,null],[\"hf2000-attachment-3.pdf\",\"https://www.house.mn.gov/comm/docs/Y9HpehdoO0q-GHYkDKqIzw.pdf\",8,null],[\"hf2000-attachment-4.pdf\",\"https://www.house.mn.gov/comm/docs/ijeKCeXaSU_25gzk3PA-uw.pdf\",8,null],[\"hf2000-version3.html\",\"https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/3/\",8,null],[\"sf4515-senate-journal-20260516.pdf\",\"https://www.mnsenate.gov/journals/2025-2026/20260516077.pdf\",24,null],[\"sf4515-status.html\",\"https://www.revisor.mn.gov/bills/94/2026/0/SF/4515/\",4,null],[\"sf4515-version1.html\",\"https://www.revisor.mn.gov/bills/94/2026/0/SF/4515/versions/1/\",4,null]]")
+          SOURCES = json.loads("[[\"sf2219-senate-journal-20240519.pdf\",\"https://www.mnsenate.gov/journals/2023-2024/20240519119.pdf\",32,28283947],[\"sf3414-senate-journal-20250423.pdf\",\"https://www.mnsenate.gov/journals/2025-2026/20250423023.pdf\",24,null]]")
           MIB = 1048576
-          assert len(SOURCES) == 17 and len({r[1] for r in SOURCES}) == 17
-          assert sum(r[2] for r in SOURCES) <= 208
+          assert len(SOURCES) == 2 and len({r[1] for r in SOURCES}) == 2
+          assert sum(r[2] for r in SOURCES) <= 56
           ALLOWED = {"www.senate.mn", "www.mnsenate.gov", "www.house.mn.gov", "www.revisor.mn.gov"}
           class ExactRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -87,7 +87,7 @@ jobs:
           # At most two concurrent public reads; exactly one request per source, no retries.
           with ThreadPoolExecutor(max_workers=2) as pool:
               results=list(pool.map(acquire,SOURCES))
-          manifest={"schema":"2027-gambling-public-original-capture-v1","scope":"17 exact public source URLs, no production access or admission","results":results,"captured":sum(r["status"].startswith("captured") for r in results),"held":sum(r["status"]=="held" for r in results),"captured_bytes":sum(r.get("bytes",0) for r in results)}
+          manifest={"schema":"2027-gambling-public-original-capture-v1","scope":"2 exact official Senate publisher redirects from run 49376891196, no production access or admission","results":results,"captured":sum(r["status"].startswith("captured") for r in results),"held":sum(r["status"]=="held" for r in results),"captured_bytes":sum(r.get("bytes",0) for r in results)}
           (ROOT/"capture-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
           print(json.dumps({k:v for k,v in manifest.items() if k!="results"},sort_keys=True),flush=True)
           # Fail visibly on zero successful captures; partial results are explicitly reported.
@@ -97,7 +97,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: gambling-1696-priority-public-originals-20261214
+          name: gambling-1696-senate-journal-originals-20261214
           path: gambling-public-originals/
           if-no-files-found: warn
           retention-days: 30
