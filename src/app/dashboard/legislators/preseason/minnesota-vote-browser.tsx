@@ -1,6 +1,6 @@
 'use client';
 import {useMemo,useState} from 'react';
-import {DEFAULT_MINNESOTA_FILTERS,MINNESOTA_PAGE_SIZE,filterMinnesotaDisplay,type MinnesotaDisplayVote,type MinnesotaFilters} from '@/legislators/preseason-minnesota-display';
+import {DEFAULT_MINNESOTA_FILTERS,MINNESOTA_PAGE_SIZE,filterMinnesotaDisplay,legacyTallyLabel,type MinnesotaDisplayVote,type MinnesotaFilters} from '@/legislators/preseason-minnesota-display';
 import preview from './preview.module.css';
 import {governmentOriginalHref} from '@/legislators/preseason-original-link';
 
@@ -25,7 +25,7 @@ export default function MinnesotaVoteBrowser({records,evidenceKind,originalMembe
   </div>
   <div className={preview.records}>{result.records.map(v=><details key={v.key} className={preview.record}>
    <summary><strong>{v.bill} · {v.choice==='yea'?'Yes':'No'}</strong> · {v.date} · {v.session}</summary>
-   <p>{v.session} · Minnesota House {v.district} · Journal page {v.page} · Printed tally {v.yeas} Yes / {v.nays} No</p>
+   <p>{v.session} · Minnesota House {v.district} · Journal page {v.page} · {legacyTallyLabel(v,originalMemberId)}</p>
    {v.kind==='sampled'?<>
     <p className={preview.note}>Printed name {v.sourceName}. Question, action type and outcome not independently verified. Do not infer passage or a policy position from this named choice.</p>
     <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Open official historical roll call ↗</a> · <a href={v.identityUrl} target="_blank" rel="noreferrer">LRL prior-service identity ↗</a></p>

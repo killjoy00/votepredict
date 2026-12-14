@@ -19,7 +19,7 @@ import {OlsonReviewedDecisions,reviewOlsonForDisplay} from '../olson-reviewed-de
 import MinnesotaVoteBrowser from '../minnesota-vote-browser';
 import MinnesotaPairedBrowser from '../minnesota-paired-browser';
 import {isMinnesotaPairedMember,readMinnesotaPairedVotes,withoutPairedLegacy} from '@/legislators/preseason-minnesota-paired-reader';
-import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay} from '@/legislators/preseason-minnesota-display';
+import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay,sampledEmptyMessage} from '@/legislators/preseason-minnesota-display';
 
 export const dynamic='force-dynamic';
 const money=(v:number|undefined)=>v===undefined?'Not verified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100);
@@ -78,6 +78,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   }catch{
     // Never present a source as retained when its independent linkage fails.
   }
+  const originalSampleCount=history?.votes.length??0;
   let paired:Awaited<ReturnType<typeof readMinnesotaPairedVotes>>;
   const pairedMember=isIncoming(member)&&isMinnesotaPairedMember(member.lrlId);
   if(pairedMember){
@@ -113,7 +114,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <a href="#policy"><span>Policy positions</span><strong>{archive?archive.policies.length:'Unavailable'}</strong><small>Candidate statements →</small></a>
         <a href="#finance"><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
         {pairedMember?<a href="#paired-votes"><span>Paired historical votes</span><strong>{paired?paired.votes.length:'Unavailable'}</strong><small>Reviewed historical questions →</small></a>:null}
-        <a href="#prior-votes"><span>Prior votes</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled voting records →</small></a>
+        <a href="#prior-votes"><span>{originalSampleCount>(history?.votes.length??0)?'Additional sampled votes':'Prior votes'}</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled voting records →</small></a>
         {isIncoming(member)?<a href="#government-originals"><span>Recovered originals</span><strong>{recovered?recovered.houseDocuments+recovered.documents.length:'Unavailable'}</strong><small>Retained source documents →</small></a>:null}
       </nav>
       <section id="district" className={preview.panel}>
@@ -217,7 +218,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
           <section id="prior-votes" className={preview.panel}>
             <span className={styles.kicker}>Sampled historical House votes</span>
             <h2>Prior legislative voting records</h2>
-            {!history?<p>Prior voting records are temporarily unavailable.</p>:!history.votes.length?<p>No reviewed historical votes available. Earlier service or votes may be missing.</p>:(
+            {!history?<p>Prior voting records are temporarily unavailable.</p>:!history.votes.length?<p>{sampledEmptyMessage(originalSampleCount)}</p>:(
               <>
                 <div className={preview.metrics}>
                   <div><span>Reviewed prior votes</span><strong>{history.votes.length}</strong><small>Sampled prior sessions only</small></div>
