@@ -1,0 +1,39 @@
+name: Texas public foundation discovery
+
+on:
+  pull_request:
+    paths:
+      - scripts/collect-texas-public-foundation.py
+      - scripts/test-texas-public-foundation.py
+      - data/texas/**
+      - .github/workflows/texas-public-foundation.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: texas-public-foundation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  public-sources:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1804-roster-history'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify offline parsing and scope
+        run: python3 scripts/test-texas-public-foundation.py
+      - name: Check PDF text extractor
+        run: command -v pdftotext
+      - name: Collect bounded official public source receipts
+        run: python3 scripts/collect-texas-public-foundation.py --output artifacts/texas-public-foundation
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-public-foundation-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-public-foundation/
+          if-no-files-found: warn
+          retention-days: 30
