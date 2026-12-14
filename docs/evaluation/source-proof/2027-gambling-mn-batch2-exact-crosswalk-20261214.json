@@ -1,0 +1,693 @@
+{
+  "schema": "2027-gambling-mn-batch2-exact-crosswalk-v1",
+  "qualification": "Reference-only exact join of already tuple-verified historical crosswalk to actual primary retained snapshot; formal batch 2 checker CI pending at creation. No production admission, current positions, or additional semantic research.",
+  "inputs": {
+    "auditBlob": "aec184ad1a79a21efa7c9a16205e05f59eaa7748",
+    "batch2SnapshotBlob": "a967c53f7e83f5fd8d55de889952cb807aae2114",
+    "checkerRun": "https://github.com/killjoy00/votepredict/actions/runs/49334847110"
+  },
+  "counts": {
+    "package": 5,
+    "direct": 4,
+    "sportsShared": 1,
+    "procedure_only": 2
+  },
+  "priorMatched": 4,
+  "totalMatched": 12,
+  "rows": [
+    {
+      "key": "15393:239:SF2642:2014-05-06:10194:1",
+      "lrlId": "15393",
+      "reference": "standalone-2014-SF2642-house-initial",
+      "topics": [
+        "charitable",
+        "electronic_pulltabs",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "lottery"
+      ],
+      "classification": "package",
+      "choice": "yea",
+      "date": "2014-05-06",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed, as amended, and its title agreed to.",
+      "tally": [
+        116,
+        13
+      ],
+      "qualification": "Whole version-specific bill only",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=239&BillNumber=SF2642",
+        "sha256": "87e129c86d14f3838ff916c9815f240aa13cc102c354ed99a1428045a45aeebd",
+        "bytes": 93360
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf",
+        "sha256": "56d374264843726b5d67a2f971d12b78a538b02afe7103d17912f386ff5a5b14",
+        "bytes": 1411404
+      },
+      "detailReceipt": "ab29e242905ce27a54740bce880ba20c9b6869bf1b20b26d8bd5fc66c5c77d5c",
+      "journalReceipt": "6d382fd77afddb66f57203788e4837f9d14dd407705113c6a30de4bee8faa97a",
+      "retainedInAcceptedBatch1": true,
+      "requiredBatch": "mn-detail-original-1",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15393:239:SF2642:2014-05-06:10194:1",
+        "canonical": "15393:239:SF2642:2014-05-06:10194:1",
+        "baseline": false,
+        "manifest_listed": true,
+        "detail_pin": 362,
+        "journal_pin": 53,
+        "proof_input": 4,
+        "proof_row": 613,
+        "detail_receipt": "ab29e242905ce27a54740bce880ba20c9b6869bf1b20b26d8bd5fc66c5c77d5c",
+        "journal_receipt": "6d382fd77afddb66f57203788e4837f9d14dd407705113c6a30de4bee8faa97a",
+        "detail_run_id": "49328966448:1",
+        "journal_run_id": "49180000410:1",
+        "detail_start_sha": "2517430a1da204567683c36df6b67714a19210cd67f7dc33dfdb79ddd417b42c",
+        "detail_terminal_sha": "c38844620babbe00fe70c6dcb1da42354e2d4b840d57d946c97b5ea9260c3db5",
+        "journal_start_sha": "d1d91ae5bf4daeb22a67bc63d524b64ccd43276e7859ffc9fe17903efd20b8c2",
+        "journal_terminal_sha": "f55231134dd10826887d930644b5aa17391f58abc3515a653f15653e93fcc289",
+        "detail_batch": "mn-detail-original-1",
+        "journal_batch": "additional-mn-original-1"
+      }
+    },
+    {
+      "key": "15524:252:SF45:2020-06-17:113:2",
+      "lrlId": "15524",
+      "reference": "standalone-2020-1-SF45-house-passage",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "classification": "direct",
+      "choice": "yea",
+      "date": "2020-06-17",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed and its title agreed to.",
+      "tally": [
+        131,
+        0
+      ],
+      "qualification": "Exact final passage",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=SF0045",
+        "sha256": "4cfd6ebcbb12faecc35c77758c06becb68a3331fc245404f5168212a86d677b6",
+        "bytes": 93326
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm",
+        "sha256": "e9d10f90876086eb212d4111222193906844848425324aee62f015ede03ca72b",
+        "bytes": 450299
+      },
+      "detailReceipt": null,
+      "journalReceipt": null,
+      "retainedInAcceptedBatch1": false,
+      "requiredBatch": "mn-detail-original-2",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15524:252:SF45:2020-06-17:113:2",
+        "canonical": "15524:252:SF45:2020-06-17:113:2",
+        "baseline": false,
+        "manifest_listed": true,
+        "detail_pin": 808,
+        "journal_pin": 807,
+        "proof_input": 6,
+        "proof_row": 384,
+        "detail_receipt": "e3d3c5094eff31b702452fa4faecab85b6db844461d391ff452394379dbe0dc5",
+        "journal_receipt": "128e8e4cfdef71e6e7090fbd4c0a5a1af7ddbc076e4f68996b12e2e35d8f80c0",
+        "detail_run_id": "49332925516:1",
+        "journal_run_id": "49180553934:1",
+        "detail_start_sha": "ba2a551df3e38d733e9664504ffc24be566818d4e51f716a681252220312a93b",
+        "detail_terminal_sha": "cf7d8afa177c41c455d029bccbeb6470f9cb6289c42c6ec2a14192a94259dd5f",
+        "journal_start_sha": "516df61867c195bd166f239d848c4c47cbf2dcc655930d60ca10ccff70b3fba3",
+        "journal_terminal_sha": "a12a38f9c17ea04dab7f2390d18ff904b1a6b652dee8ff8e42229d2f0e492de4",
+        "detail_batch": "mn-detail-original-2",
+        "journal_batch": "additional-mn-original-2"
+      }
+    },
+    {
+      "key": "15496:252:SF45:2020-06-17:113:2",
+      "lrlId": "15496",
+      "reference": "standalone-2020-1-SF45-house-passage",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "classification": "direct",
+      "choice": "yea",
+      "date": "2020-06-17",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed and its title agreed to.",
+      "tally": [
+        131,
+        0
+      ],
+      "qualification": "Exact final passage",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=SF0045",
+        "sha256": "4cfd6ebcbb12faecc35c77758c06becb68a3331fc245404f5168212a86d677b6",
+        "bytes": 93326
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm",
+        "sha256": "e9d10f90876086eb212d4111222193906844848425324aee62f015ede03ca72b",
+        "bytes": 450299
+      },
+      "detailReceipt": null,
+      "journalReceipt": null,
+      "retainedInAcceptedBatch1": false,
+      "requiredBatch": "mn-detail-original-2",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15496:252:SF45:2020-06-17:113:2",
+        "canonical": "15496:252:SF45:2020-06-17:113:2",
+        "baseline": false,
+        "manifest_listed": true,
+        "detail_pin": 808,
+        "journal_pin": 807,
+        "proof_input": 5,
+        "proof_row": 560,
+        "detail_receipt": "e3d3c5094eff31b702452fa4faecab85b6db844461d391ff452394379dbe0dc5",
+        "journal_receipt": "128e8e4cfdef71e6e7090fbd4c0a5a1af7ddbc076e4f68996b12e2e35d8f80c0",
+        "detail_run_id": "49332925516:1",
+        "journal_run_id": "49180553934:1",
+        "detail_start_sha": "ba2a551df3e38d733e9664504ffc24be566818d4e51f716a681252220312a93b",
+        "detail_terminal_sha": "cf7d8afa177c41c455d029bccbeb6470f9cb6289c42c6ec2a14192a94259dd5f",
+        "journal_start_sha": "516df61867c195bd166f239d848c4c47cbf2dcc655930d60ca10ccff70b3fba3",
+        "journal_terminal_sha": "a12a38f9c17ea04dab7f2390d18ff904b1a6b652dee8ff8e42229d2f0e492de4",
+        "detail_batch": "mn-detail-original-2",
+        "journal_batch": "additional-mn-original-2"
+      }
+    },
+    {
+      "key": "15496:257:HF3545:2022-03-31:8720:1",
+      "lrlId": "15496",
+      "reference": "V1",
+      "topics": [
+        "racing"
+      ],
+      "classification": "direct",
+      "choice": "nay",
+      "date": "2022-03-31",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed and its title agreed to.",
+      "tally": [
+        101,
+        30
+      ],
+      "qualification": "Exact breeder fund use passage",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3545",
+        "sha256": "f29c81c5c3f069d029481327473906374845fc613307de0e6224a7b0ea11313e",
+        "bytes": 87459
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0331086.htm",
+        "sha256": "4e9827b9c34e1dce71e1c0002881cb6d72cdfc00242cb21e1eb90e2461cdc8f0",
+        "bytes": 565056
+      },
+      "detailReceipt": "d526463df35689ccaa350f59bb8eb4687cae5db38e9cd3fd9fe69de0ba574ac3",
+      "journalReceipt": "df97b188e7fa986fba5bcb567e22cb5fd527f7dea7c9b5e2ce35af24b4d7ee3f",
+      "retainedInAcceptedBatch1": true,
+      "requiredBatch": "existing-detail",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15496:257:HF3545:2022-03-31:8720:1",
+        "canonical": "15496:257:HF3545:2022-03-31:8720:1",
+        "baseline": true,
+        "manifest_listed": true,
+        "detail_pin": 906,
+        "journal_pin": 887,
+        "proof_input": 5,
+        "proof_row": 718,
+        "detail_receipt": "d526463df35689ccaa350f59bb8eb4687cae5db38e9cd3fd9fe69de0ba574ac3",
+        "journal_receipt": "df97b188e7fa986fba5bcb567e22cb5fd527f7dea7c9b5e2ce35af24b4d7ee3f",
+        "detail_run_id": "47676209455:1",
+        "journal_run_id": "49166204519:1",
+        "detail_start_sha": "b00e1dbabae1d78b0be92bcab023d393c28a3a9f7f676fbe23c0f45e42ef227e",
+        "detail_terminal_sha": "602047f99347157bb67298f3cb262ef38238eeb3528e11d672ba77c8658e07cd",
+        "journal_start_sha": "a97fab41759ed11d80c1da8c5739987ec3bff412739c47e8f6d06f5d55b55d8c",
+        "journal_terminal_sha": "59a9f0bb0531ae552c12800ce31988c68557d07d4e24165334acf3631c8102aa",
+        "detail_batch": "existing-detail",
+        "journal_batch": "supplemental-original-1"
+      }
+    },
+    {
+      "key": "15496:257:HF778:2022-05-12:13100:1",
+      "lrlId": "15496",
+      "reference": "V2",
+      "topics": [
+        "tribal_exclusivity",
+        "tax_revenue_regulation",
+        "safeguards"
+      ],
+      "classification": "sportsShared",
+      "choice": "nay",
+      "date": "2022-05-12",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed, as amended, and its title agreed to.",
+      "tally": [
+        70,
+        57
+      ],
+      "qualification": "Sports owner; no separate gambling-provision inference",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778",
+        "sha256": "b58714a5f8e45040a40997a85e26d2a181f66d7044bbbac0933de10d1bb43150",
+        "bytes": 87414
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+        "sha256": "4d339c23909b7d6b03da14e69b849e301b5751ee627ffb79bf27f3f75ee39fcd",
+        "bytes": 358974
+      },
+      "detailReceipt": "fe283ed70cccedffdf327558ee2c6f483bef0b1a5b39afbba30ea04b9a48087e",
+      "journalReceipt": "adffb9089f1c561bc9c6c612b204864ab6afa16a8d9dd3dd62afc4838d1e63a4",
+      "retainedInAcceptedBatch1": true,
+      "requiredBatch": "existing-detail",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15496:257:HF778:2022-05-12:13100:1",
+        "canonical": "15496:257:HF778:2022-05-12:13100:1",
+        "baseline": true,
+        "manifest_listed": true,
+        "detail_pin": 947,
+        "journal_pin": 909,
+        "proof_input": 5,
+        "proof_row": 770,
+        "detail_receipt": "fe283ed70cccedffdf327558ee2c6f483bef0b1a5b39afbba30ea04b9a48087e",
+        "journal_receipt": "adffb9089f1c561bc9c6c612b204864ab6afa16a8d9dd3dd62afc4838d1e63a4",
+        "detail_run_id": "47676209455:1",
+        "journal_run_id": "49167421360:1",
+        "detail_start_sha": "b00e1dbabae1d78b0be92bcab023d393c28a3a9f7f676fbe23c0f45e42ef227e",
+        "detail_terminal_sha": "602047f99347157bb67298f3cb262ef38238eeb3528e11d672ba77c8658e07cd",
+        "journal_start_sha": "4e1eb01520c16f6fb2513ccd735243b74d785cde17857d1b57a77ccfd9f9017e",
+        "journal_terminal_sha": "de36ff70d9c2ba0761c59f66aa11ac745605702af23286c3240d621955661680",
+        "detail_batch": "existing-detail",
+        "journal_batch": "supplemental-original-2"
+      }
+    },
+    {
+      "key": "15496:257:SF151:2021-04-29:6895:1",
+      "lrlId": "15496",
+      "reference": "standalone-2021-SF151-house-passage",
+      "topics": [
+        "lottery"
+      ],
+      "classification": "direct",
+      "choice": "yea",
+      "date": "2021-04-29",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "outcome": "The bill was passed and its title agreed to.",
+      "tally": [
+        131,
+        0
+      ],
+      "qualification": "Exact lottery privacy passage",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0151",
+        "sha256": "2932ec2d9c0ce4713b0c4fd7f19fcaf535126cb1d018f8ab80a833706ec7beff",
+        "bytes": 87453
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2021-22/J0429049.htm",
+        "sha256": "4a878fbe843d2b0a9416c00d5129dcac495dd83937519ab7846cd2f53497ca67",
+        "bytes": 750621
+      },
+      "detailReceipt": "703a0e25a2f37f1943b95f647d41876403e478d8f49979d9771c41a7f4761858",
+      "journalReceipt": "20afcc45fb4f50268e0c36f5883d1dd01500915dc2db46fe9a23ee38a656a1c2",
+      "retainedInAcceptedBatch1": true,
+      "requiredBatch": "existing-detail",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15496:257:SF151:2021-04-29:6895:1",
+        "canonical": "15496:257:SF151:2021-04-29:6895:1",
+        "baseline": true,
+        "manifest_listed": true,
+        "detail_pin": 965,
+        "journal_pin": 850,
+        "proof_input": 5,
+        "proof_row": 795,
+        "detail_receipt": "703a0e25a2f37f1943b95f647d41876403e478d8f49979d9771c41a7f4761858",
+        "journal_receipt": "20afcc45fb4f50268e0c36f5883d1dd01500915dc2db46fe9a23ee38a656a1c2",
+        "detail_run_id": "48685912814:1",
+        "journal_run_id": "49166204519:1",
+        "detail_start_sha": "076071c049c3c88c4f5a4bdb4b1a3a9378b1d3d0e49cd769a4d65043ffb9a402",
+        "detail_terminal_sha": "370068432a5d874d3a9732183580c30fc90757d199a41d8ec0f9ca25919545ec",
+        "journal_start_sha": "a97fab41759ed11d80c1da8c5739987ec3bff412739c47e8f6d06f5d55b55d8c",
+        "journal_terminal_sha": "59a9f0bb0531ae552c12800ce31988c68557d07d4e24165334acf3631c8102aa",
+        "detail_batch": "existing-detail",
+        "journal_batch": "supplemental-original-1"
+      }
+    },
+    {
+      "key": "15524:253:HF3:2020-07-20:337:1",
+      "lrlId": "15524",
+      "reference": "governmentVotePackageHandoffs:0",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "classification": "package",
+      "choice": "nay",
+      "date": "2020-07-20",
+      "question": "The question was taken on the Davids amendment to the Davids amendment and the roll was called.",
+      "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+      "tally": [
+        58,
+        75
+      ],
+      "qualification": "Omnibus amendment; not individual provision stance",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+        "sha256": "ce8f0e9e92f3d581733ef8bee61c2ddfae48459842e0e975daaaa442bdadd1c7",
+        "bytes": 93407
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm",
+        "sha256": "7e96b443d0bc9041059c54977d17b8590f787e93d34710adc1a6741d5293db0b",
+        "bytes": 1921898
+      },
+      "detailReceipt": null,
+      "journalReceipt": null,
+      "retainedInAcceptedBatch1": false,
+      "requiredBatch": "mn-detail-original-2",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15524:253:HF3:2020-07-20:337:1",
+        "canonical": "15524:253:HF3:2020-07-20:337:1",
+        "baseline": false,
+        "manifest_listed": true,
+        "detail_pin": 812,
+        "journal_pin": 811,
+        "proof_input": 6,
+        "proof_row": 389,
+        "detail_receipt": "ab09cedadb3a0763f07cf6a436ce29372ca6a96a918f9b3d974b68151c455631",
+        "journal_receipt": "3ab3f78ea073b0dc51edfcf12c3a942deace71bf5faf6bcd2c2b56ce45ced71b",
+        "detail_run_id": "49332925516:1",
+        "journal_run_id": "49180553934:1",
+        "detail_start_sha": "ba2a551df3e38d733e9664504ffc24be566818d4e51f716a681252220312a93b",
+        "detail_terminal_sha": "cf7d8afa177c41c455d029bccbeb6470f9cb6289c42c6ec2a14192a94259dd5f",
+        "journal_start_sha": "516df61867c195bd166f239d848c4c47cbf2dcc655930d60ca10ccff70b3fba3",
+        "journal_terminal_sha": "a12a38f9c17ea04dab7f2390d18ff904b1a6b652dee8ff8e42229d2f0e492de4",
+        "detail_batch": "mn-detail-original-2",
+        "journal_batch": "additional-mn-original-2"
+      }
+    },
+    {
+      "key": "15496:253:HF3:2020-07-20:337:1",
+      "lrlId": "15496",
+      "reference": "governmentVotePackageHandoffs:0",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "classification": "package",
+      "choice": "yea",
+      "date": "2020-07-20",
+      "question": "The question was taken on the Davids amendment to the Davids amendment and the roll was called.",
+      "outcome": "The motion did not prevail and the amendment to the amendment was not adopted.",
+      "tally": [
+        58,
+        75
+      ],
+      "qualification": "Omnibus amendment; not individual provision stance",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+        "sha256": "ce8f0e9e92f3d581733ef8bee61c2ddfae48459842e0e975daaaa442bdadd1c7",
+        "bytes": 93407
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm",
+        "sha256": "7e96b443d0bc9041059c54977d17b8590f787e93d34710adc1a6741d5293db0b",
+        "bytes": 1921898
+      },
+      "detailReceipt": null,
+      "journalReceipt": null,
+      "retainedInAcceptedBatch1": false,
+      "requiredBatch": "mn-detail-original-2",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15496:253:HF3:2020-07-20:337:1",
+        "canonical": "15496:253:HF3:2020-07-20:337:1",
+        "baseline": false,
+        "manifest_listed": true,
+        "detail_pin": 812,
+        "journal_pin": 811,
+        "proof_input": 5,
+        "proof_row": 565,
+        "detail_receipt": "ab09cedadb3a0763f07cf6a436ce29372ca6a96a918f9b3d974b68151c455631",
+        "journal_receipt": "3ab3f78ea073b0dc51edfcf12c3a942deace71bf5faf6bcd2c2b56ce45ced71b",
+        "detail_run_id": "49332925516:1",
+        "journal_run_id": "49180553934:1",
+        "detail_start_sha": "ba2a551df3e38d733e9664504ffc24be566818d4e51f716a681252220312a93b",
+        "detail_terminal_sha": "cf7d8afa177c41c455d029bccbeb6470f9cb6289c42c6ec2a14192a94259dd5f",
+        "journal_start_sha": "516df61867c195bd166f239d848c4c47cbf2dcc655930d60ca10ccff70b3fba3",
+        "journal_terminal_sha": "a12a38f9c17ea04dab7f2390d18ff904b1a6b652dee8ff8e42229d2f0e492de4",
+        "detail_batch": "mn-detail-original-2",
+        "journal_batch": "additional-mn-original-2"
+      }
+    },
+    {
+      "key": "15524:252:SF45:2020-06-17:112:1",
+      "lrlId": "15524",
+      "reference": null,
+      "topics": [],
+      "classification": "procedure_only",
+      "choice": "yea",
+      "date": "2020-06-17",
+      "question": "The question was taken on the Winkler motion and the roll was called.",
+      "outcome": "The motion prevailed.",
+      "tally": [
+        130,
+        0
+      ],
+      "qualification": "Winkler motion, not passage",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=SF0045",
+        "sha256": "4cfd6ebcbb12faecc35c77758c06becb68a3331fc245404f5168212a86d677b6",
+        "bytes": 93326
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm",
+        "sha256": "e9d10f90876086eb212d4111222193906844848425324aee62f015ede03ca72b",
+        "bytes": 450299
+      },
+      "detailReceipt": null,
+      "journalReceipt": null,
+      "retainedInAcceptedBatch1": false,
+      "requiredBatch": "mn-detail-original-2",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15524:252:SF45:2020-06-17:112:1",
+        "canonical": "15524:252:SF45:2020-06-17:112:1",
+        "baseline": false,
+        "manifest_listed": true,
+        "detail_pin": 808,
+        "journal_pin": 807,
+        "proof_input": 6,
+        "proof_row": 383,
+        "detail_receipt": "e3d3c5094eff31b702452fa4faecab85b6db844461d391ff452394379dbe0dc5",
+        "journal_receipt": "128e8e4cfdef71e6e7090fbd4c0a5a1af7ddbc076e4f68996b12e2e35d8f80c0",
+        "detail_run_id": "49332925516:1",
+        "journal_run_id": "49180553934:1",
+        "detail_start_sha": "ba2a551df3e38d733e9664504ffc24be566818d4e51f716a681252220312a93b",
+        "detail_terminal_sha": "cf7d8afa177c41c455d029bccbeb6470f9cb6289c42c6ec2a14192a94259dd5f",
+        "journal_start_sha": "516df61867c195bd166f239d848c4c47cbf2dcc655930d60ca10ccff70b3fba3",
+        "journal_terminal_sha": "a12a38f9c17ea04dab7f2390d18ff904b1a6b652dee8ff8e42229d2f0e492de4",
+        "detail_batch": "mn-detail-original-2",
+        "journal_batch": "additional-mn-original-2"
+      }
+    },
+    {
+      "key": "15496:252:SF45:2020-06-17:112:1",
+      "lrlId": "15496",
+      "reference": null,
+      "topics": [],
+      "classification": "procedure_only",
+      "choice": "yea",
+      "date": "2020-06-17",
+      "question": "The question was taken on the Winkler motion and the roll was called.",
+      "outcome": "The motion prevailed.",
+      "tally": [
+        130,
+        0
+      ],
+      "qualification": "Winkler motion, not passage",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=252&BillNumber=SF0045",
+        "sha256": "4cfd6ebcbb12faecc35c77758c06becb68a3331fc245404f5168212a86d677b6",
+        "bytes": 93326
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm",
+        "sha256": "e9d10f90876086eb212d4111222193906844848425324aee62f015ede03ca72b",
+        "bytes": 450299
+      },
+      "detailReceipt": null,
+      "journalReceipt": null,
+      "retainedInAcceptedBatch1": false,
+      "requiredBatch": "mn-detail-original-2",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15496:252:SF45:2020-06-17:112:1",
+        "canonical": "15496:252:SF45:2020-06-17:112:1",
+        "baseline": false,
+        "manifest_listed": true,
+        "detail_pin": 808,
+        "journal_pin": 807,
+        "proof_input": 5,
+        "proof_row": 559,
+        "detail_receipt": "e3d3c5094eff31b702452fa4faecab85b6db844461d391ff452394379dbe0dc5",
+        "journal_receipt": "128e8e4cfdef71e6e7090fbd4c0a5a1af7ddbc076e4f68996b12e2e35d8f80c0",
+        "detail_run_id": "49332925516:1",
+        "journal_run_id": "49180553934:1",
+        "detail_start_sha": "ba2a551df3e38d733e9664504ffc24be566818d4e51f716a681252220312a93b",
+        "detail_terminal_sha": "cf7d8afa177c41c455d029bccbeb6470f9cb6289c42c6ec2a14192a94259dd5f",
+        "journal_start_sha": "516df61867c195bd166f239d848c4c47cbf2dcc655930d60ca10ccff70b3fba3",
+        "journal_terminal_sha": "a12a38f9c17ea04dab7f2390d18ff904b1a6b652dee8ff8e42229d2f0e492de4",
+        "detail_batch": "mn-detail-original-2",
+        "journal_batch": "additional-mn-original-2"
+      }
+    },
+    {
+      "key": "15496:253:HF3:2020-07-20:338:2",
+      "lrlId": "15496",
+      "reference": "governmentVotePackageHandoffs:1",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "classification": "package",
+      "choice": "nay",
+      "date": "2020-07-20",
+      "question": "The question was taken on the passage of the bill and the roll was called. There were 75 yeas and 57 nays as follows:",
+      "outcome": "Not having received the constitutionally required three-fifths vote, the bill, as amended, was not passed.",
+      "tally": [
+        75,
+        57
+      ],
+      "qualification": "Omnibus final passage as amended; 75–57 failed the required three-fifths threshold. Includes lawful gambling taxes, not an individual provision or current position.",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+        "sha256": "ce8f0e9e92f3d581733ef8bee61c2ddfae48459842e0e975daaaa442bdadd1c7",
+        "bytes": 93407
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm",
+        "sha256": "7e96b443d0bc9041059c54977d17b8590f787e93d34710adc1a6741d5293db0b",
+        "bytes": 1921898
+      },
+      "detailReceipt": null,
+      "journalReceipt": null,
+      "retainedInAcceptedBatch1": false,
+      "requiredBatch": "mn-detail-original-2",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15496:253:HF3:2020-07-20:338:2",
+        "canonical": "15496:253:HF3:2020-07-20:338:2",
+        "baseline": false,
+        "manifest_listed": false,
+        "detail_pin": 812,
+        "journal_pin": 811,
+        "proof_input": 7,
+        "proof_row": 490,
+        "detail_receipt": "ab09cedadb3a0763f07cf6a436ce29372ca6a96a918f9b3d974b68151c455631",
+        "journal_receipt": "3ab3f78ea073b0dc51edfcf12c3a942deace71bf5faf6bcd2c2b56ce45ced71b",
+        "detail_run_id": "49332925516:1",
+        "journal_run_id": "49180553934:1",
+        "detail_start_sha": "ba2a551df3e38d733e9664504ffc24be566818d4e51f716a681252220312a93b",
+        "detail_terminal_sha": "cf7d8afa177c41c455d029bccbeb6470f9cb6289c42c6ec2a14192a94259dd5f",
+        "journal_start_sha": "516df61867c195bd166f239d848c4c47cbf2dcc655930d60ca10ccff70b3fba3",
+        "journal_terminal_sha": "a12a38f9c17ea04dab7f2390d18ff904b1a6b652dee8ff8e42229d2f0e492de4",
+        "detail_batch": "mn-detail-original-2",
+        "journal_batch": "additional-mn-original-2"
+      }
+    },
+    {
+      "key": "15524:253:HF3:2020-07-20:338:2",
+      "lrlId": "15524",
+      "reference": "governmentVotePackageHandoffs:1",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "classification": "package",
+      "choice": "yea",
+      "date": "2020-07-20",
+      "question": "The question was taken on the passage of the bill and the roll was called. There were 75 yeas and 57 nays as follows:",
+      "outcome": "Not having received the constitutionally required three-fifths vote, the bill, as amended, was not passed.",
+      "tally": [
+        75,
+        57
+      ],
+      "qualification": "Omnibus final passage as amended; 75–57 failed the required three-fifths threshold. Includes lawful gambling taxes, not an individual provision or current position.",
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+        "sha256": "ce8f0e9e92f3d581733ef8bee61c2ddfae48459842e0e975daaaa442bdadd1c7",
+        "bytes": 93407
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm",
+        "sha256": "7e96b443d0bc9041059c54977d17b8590f787e93d34710adc1a6741d5293db0b",
+        "bytes": 1921898
+      },
+      "detailReceipt": null,
+      "journalReceipt": null,
+      "retainedInAcceptedBatch1": false,
+      "requiredBatch": "mn-detail-original-2",
+      "productionAdmission": false,
+      "retainedInBatch2Snapshot": true,
+      "batch2Binding": {
+        "key": "15524:253:HF3:2020-07-20:338:2",
+        "canonical": "15524:253:HF3:2020-07-20:338:2",
+        "baseline": false,
+        "manifest_listed": false,
+        "detail_pin": 812,
+        "journal_pin": 811,
+        "proof_input": 7,
+        "proof_row": 844,
+        "detail_receipt": "ab09cedadb3a0763f07cf6a436ce29372ca6a96a918f9b3d974b68151c455631",
+        "journal_receipt": "3ab3f78ea073b0dc51edfcf12c3a942deace71bf5faf6bcd2c2b56ce45ced71b",
+        "detail_run_id": "49332925516:1",
+        "journal_run_id": "49180553934:1",
+        "detail_start_sha": "ba2a551df3e38d733e9664504ffc24be566818d4e51f716a681252220312a93b",
+        "detail_terminal_sha": "cf7d8afa177c41c455d029bccbeb6470f9cb6289c42c6ec2a14192a94259dd5f",
+        "journal_start_sha": "516df61867c195bd166f239d848c4c47cbf2dcc655930d60ca10ccff70b3fba3",
+        "journal_terminal_sha": "a12a38f9c17ea04dab7f2390d18ff904b1a6b652dee8ff8e42229d2f0e492de4",
+        "detail_batch": "mn-detail-original-2",
+        "journal_batch": "additional-mn-original-2"
+      }
+    }
+  ],
+  "remainingPlan": {
+    "total": 824,
+    "memberCounts": {
+      "15393": 363,
+      "15496": 299,
+      "15524": 162
+    },
+    "batchCounts": {
+      "3": 150,
+      "4": 149,
+      "5": 75,
+      "6": 75,
+      "7": 126,
+      "8": 185,
+      "9": 64
+    }
+  },
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "productionAdmissionVerified": false
+}
