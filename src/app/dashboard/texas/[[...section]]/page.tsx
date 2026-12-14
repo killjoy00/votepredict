@@ -1,0 +1,78 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { requireOwner } from '@/lib/auth/guard';
+import {
+  TEXAS_DASHBOARD_ROUTES as routes, texasRouteKey, type DashboardRoute,
+} from '@/dashboard/navigation';
+import { getTexasRegularSession, TEXAS_CHAMBER_SEATS } from '@/sources/texas/sessions';
+import styles from '../../command-center.module.css';
+
+const sections: Record<DashboardRoute, { title: string; description: string; empty: string }> = {
+  home: { title: 'Legislative dashboard', description: 'Research the Texas Legislature and follow bills, legislators and forecasts.', empty: 'Texas data has not been loaded yet.' },
+  legislators: { title: 'Legislators', description: 'Texas House and Senate member profiles, voting records and public evidence.', empty: 'Texas legislator records have not been loaded yet.' },
+  preseason: { title: '2027 legislator profiles', description: 'Opening-session roster and incoming member research.', empty: 'The Texas opening roster has not been loaded or verified yet.' },
+  gambling: { title: 'Gambling intelligence', description: 'Texas gambling bills, recorded votes and public policy positions.', empty: 'Texas gambling evidence has not been loaded yet.' },
+  billComparison: { title: 'Bill version comparison', description: 'Compare official Texas bill versions.', empty: 'Texas bill records and versions have not been loaded yet.' },
+  forecasts: { title: 'Saved forecasts', description: 'Texas forecast history will appear here when forecasting is enabled.', empty: 'Texas forecasting is not enabled.' },
+  newForecast: { title: 'Floor forecast', description: 'Current chamber and member forecasting for Texas.', empty: 'Texas forecasting is not enabled. No forecast can be generated until the data, rules and model have been validated.' },
+  introduction: { title: 'Introduction forecast', description: 'Source-chamber passage forecasting at introduction.', empty: 'Texas introduction forecasting is not enabled.' },
+  operations: { title: 'Operations', description: 'Texas source coverage, data freshness and model readiness.', empty: 'Texas ingestion and forecast scoring have not been connected yet.' },
+};
+
+const homeSections = ['legislators', 'preseason', 'gambling', 'billComparison', 'forecasts', 'introduction', 'operations'] as const;
+
+/** Texas routes are intentionally a data-free workspace until state-scoped
+ * adapters and queries are connected. Never fall back to Minnesota loaders. */
+export default async function TexasWorkspacePage({ params }: { params: Promise<{ section?: string[] }> }) {
+  await requireOwner();
+  const { section } = await params;
+  const path = routes.home + (section?.length ? '/' + section.join('/') : '');
+  const key = texasRouteKey(path);
+  if (!key) notFound();
+  const current = sections[key];
+  const session = getTexasRegularSession('90R');
+
+  return (
+    <main className={styles.shell}>
+      <header className={styles.heading}>
+        <div>
+          <p className={styles.eyebrow}>Texas Legislature</p>
+          <h1>{current.title}</h1>
+          <p>{current.description}</p>
+        </div>
+        <div className={styles.sessionStatus}>
+          <span>2027 regular session</span>
+          <strong>90th Legislature</strong>
+          <small>{session.convenesOn} – {session.adjournsOn}</small>
+          <small>Workspace setup · data pending</small>
+        </div>
+      </header>
+      {key === 'home' ? (
+        <div className={styles.layout}>
+          <section className={styles.panel} aria-labelledby="texas-chambers-heading">
+            <div className={styles.panelHeading}><h2 id="texas-chambers-heading">Chambers</h2><Link prefetch={false} href={routes.legislators}>Directory →</Link></div>
+            <p className={styles.note}>Authorized seats, not a verified seated roster.</p>
+            <div className={styles.chambers}>
+              <article className={styles.chamber}><div className={styles.chamberTitle}><span>House</span><strong>{TEXAS_CHAMBER_SEATS.house}</strong></div></article>
+              <article className={styles.chamber}><div className={styles.chamberTitle}><span>Senate</span><strong>{TEXAS_CHAMBER_SEATS.senate}</strong></div></article>
+            </div>
+            <p className={styles.empty}>{sections.home.empty}</p>
+          </section>
+          {homeSections.map(item => (
+            <section className={styles.panel} key={item} aria-labelledby={'texas-' + item}>
+              <div className={styles.panelHeading}><h2 id={'texas-' + item}>{sections[item].title}</h2><Link prefetch={false} href={routes[item]}>Open →</Link></div>
+              <p className={styles.note}>{sections[item].description}</p>
+              <p className={styles.empty}>{sections[item].empty}</p>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <section className={styles.panel}>
+          <p className={styles.empty}>{current.empty}</p>
+          {key === 'legislators' && <p className={styles.note}><Link prefetch={false} href={routes.preseason}>2027 legislator profiles →</Link></p>}
+          <Link prefetch={false} href={routes.home} className={styles.secondaryButton}>Texas dashboard</Link>
+        </section>
+      )}
+    </main>
+  );
+}
