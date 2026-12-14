@@ -118,3 +118,24 @@ test('gambling display only reuses three exact retained proposal references; doe
  for(const changed of [{...v,question:'different'},{...v,namedDigest:'0'.repeat(64)},{...v,detail:{...v.detail,bodySha:'0'.repeat(64)}}])assert.equal(selectMinnesotaHistoricalGamblingDecisions('15496',[changed]).length,0);
  assert.equal(selectMinnesotaHistoricalGamblingDecisions('15496',[v,v]).length,0);
 });
+
+test('HF3 final passage is a distinct package-only bridge, pending actual paired receipts',()=>{
+ // Synthetic selector inputs from the immutable semantic contract, NOT live
+ // receipts. The actual 647-pair test above still must expose only three refs.
+ const contract=JSON.parse(readFileSync('docs/evaluation/source-proof/2027-mn-retained-acceptance-contract-20261213.json','utf8'));
+ for(const [id,choice] of [['15496','nay'],['15524','yea']] as const){
+  const key=id+':253:HF3:2020-07-20:338:2';
+  const r=contract.rows.find((x:{key:string})=>x.key===key);
+  const original=(i:number)=>({sourceUrl:contract.pins[i].url,bodySha:contract.pins[i].sha256,bytes:contract.pins[i].bytes,receiptSha:'synthetic',runId:'synthetic',startSha:'synthetic',terminalSha:'synthetic'});
+  const v:import('../src/legislators/preseason-minnesota-paired-reader').MinnesotaPairedVote={key,publisherPanel:r.publisherPanel,bill:'HF3',publisherDate:'2020-07-20',sessionKey:'253',page:'338',choice,yeas:75,nays:57,question:r.question,outcome:r.outcome,printedPages:r.printedPages,namedDigest:r.namedDigest,contextDigest:r.contextDigest,baseline:false,priorSemantic:'reviewed-staged',sharedSource:true,aliasReview:null,layoutBlock:r.layoutBlock,detail:original(r.detailIndex),journal:original(r.journalIndex)};
+  assert.equal(r.choice,choice);assert.equal(v.layoutBlock,3133);
+  const matches=selectMinnesotaHistoricalGamblingDecisions(id,[v]);
+  assert.equal(matches.length,1);assert.equal(matches[0].classification,'package');assert.equal(matches[0].reference,'governmentVotePackageHandoffs:1');
+  assert.match(matches[0].qualification,/failed the required three-fifths threshold/);
+  for(const changed of [{...v,layoutBlock:null},{...v,contextDigest:'0'.repeat(64)},{...v,choice:choice==='yea'?'nay' as const:'yea' as const},{...v,yeas:76},{...v,outcome:'passed'},{...v,journal:{...v.journal,bodySha:'0'.repeat(64)}},{...v,priorSemantic:'prior-strong' as const}]){
+   assert.equal(selectMinnesotaHistoricalGamblingDecisions(id,[changed]).length,0);
+  }
+  assert.equal(selectMinnesotaHistoricalGamblingDecisions('15393',[v]).length,0);
+  assert.equal(selectMinnesotaHistoricalGamblingDecisions(id,[v,v]).length,0);
+ }
+});
