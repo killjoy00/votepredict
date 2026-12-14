@@ -1,0 +1,2374 @@
+{
+  "schema": "2027-gambling-prioritized-32-source-reuse-disposition-v1",
+  "qualification": "Fresh exact original/receipt check against previously reviewed group queue, existing canonical linkage readback and preserved proposal references. All group dispositions are routing recommendations only; no new semantic admission, current positions, coverage increment, or acquisition authorization. Generic ledger misses on older policy receipts require existing policy provenance, not automatic reacquisition.",
+  "inputs": {
+    "queue": "fc643b87d372dd8299b0d0c08f967947cdd80853",
+    "sourceCensus": "d7f8da34eb381652cc930e7cdf691e7bbc4bdf61",
+    "canonicalCensus": "f2c822b8183369e41e8238b319f24b4391dd561c",
+    "baselineCrosswalk": "daa5e497b967eb643fc008103aed39a67e60659a",
+    "aliasCensus": "648fd3c507c436cb41b4b2bd66e43808cfdb8a30",
+    "mnFinal": "e4c01a529cc943e835322c8287072b1941769385"
+  },
+  "meta": {
+    "observed_at": "2026-12-14T19:25:08.127Z",
+    "db": "votepredict",
+    "replica": false,
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "summary": {
+    "groups": 32,
+    "urls": 34,
+    "byDisposition": {
+      "existing_canonical_metadata_no_verified_original_preflight": 19,
+      "reuse_exact_original_existing_policy_provenance_review": 3,
+      "reuse_exact_original_check_proposal_scope": 10
+    },
+    "distinctAffectedCells": 459,
+    "uniqueReferenceKeys": 36,
+    "groupsWithCanonicalRollLink": 10,
+    "uniqueExactReceiptCandidates": 13
+  },
+  "rows": [
+    {
+      "sourceGroup": "https://www.house.mn.gov/cco/journals/2023-24/J0517117.htm",
+      "urls": [
+        "https://www.house.mn.gov/cco/journals/2023-24/J0517117.htm"
+      ],
+      "affectedCells": [
+        "10123:racing",
+        "12268:racing",
+        "12269:racing",
+        "12282:racing",
+        "15301:racing",
+        "15314:racing",
+        "15347:racing",
+        "15360:racing",
+        "15366:racing",
+        "15396:racing",
+        "15398:racing",
+        "15409:racing",
+        "15428:racing",
+        "15429:racing",
+        "15435:racing",
+        "15436:racing",
+        "15441:racing",
+        "15444:racing",
+        "15450:racing",
+        "15458:racing",
+        "15468:racing",
+        "15500:racing",
+        "15505:racing",
+        "15507:racing",
+        "15510:racing",
+        "15512:racing",
+        "15513:racing",
+        "15515:racing",
+        "15517:racing",
+        "15518:racing",
+        "15523:racing",
+        "15526:racing",
+        "15527:racing",
+        "15528:racing",
+        "15529:racing",
+        "15531:racing",
+        "15533:racing",
+        "15534:racing",
+        "15535:racing",
+        "15538:racing",
+        "15540:racing",
+        "15542:racing",
+        "15544:racing",
+        "15549:racing",
+        "15551:racing",
+        "15552:racing",
+        "15553:racing",
+        "15561:racing",
+        "15563:racing",
+        "15567:racing",
+        "15568:racing",
+        "15571:racing",
+        "15572:racing",
+        "15573:racing",
+        "15575:racing",
+        "15576:racing",
+        "15591:racing",
+        "15592:racing",
+        "15593:racing",
+        "15594:racing",
+        "15595:racing",
+        "15596:racing",
+        "15597:racing",
+        "15600:racing",
+        "15601:racing",
+        "15602:racing",
+        "15603:racing",
+        "15604:racing",
+        "15605:racing",
+        "15606:racing",
+        "15608:racing",
+        "15609:racing",
+        "15611:racing",
+        "15614:racing",
+        "15617:racing",
+        "15618:racing",
+        "15619:racing",
+        "15620:racing",
+        "15621:racing",
+        "15622:racing",
+        "15623:racing",
+        "15625:racing",
+        "15626:racing"
+      ],
+      "referenceKeys": [
+        "baseline:V3"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.house.mn.gov/cco/journals/2023-24/J0517117.htm",
+          "id": "fe9393ca-46ae-4399-9241-47467e92a318",
+          "source_kind": "house_journal",
+          "fetched_at": "2026-09-10T01:00:30.173Z",
+          "http_status": 200,
+          "content_sha256": "188a84a1bbdb883671d66ce6998915ed9cd43cf6373c1402296229acc8107356",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "11"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V3",
+          "eventCandidates": [
+            {
+              "eventId": "1fba6252-4ac2-4328-86be-3b2e3ac840d5",
+              "sourceDocumentId": "fb12f627-34c5-42eb-adf7-08d8ec39013f",
+              "externalKey": "300:SF2219:2024-05-18:17964:1",
+              "hash": "9c945048096cfb6f9a21a54342b0f46297181dc0d85a754219af565685733dfa",
+              "motionText": "CALENDAR FOR THE DAY Passage",
+              "amendmentRef": null,
+              "journalPage": "17964"
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 83,
+          "exactStoredChoiceCount": 83
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/cco/journals/2023-24/J0518118.htm",
+      "urls": [
+        "https://www.house.mn.gov/cco/journals/2023-24/J0518118.htm"
+      ],
+      "affectedCells": [
+        "10123:racing",
+        "12268:racing",
+        "12269:racing",
+        "12282:racing",
+        "15301:racing",
+        "15314:racing",
+        "15347:racing",
+        "15360:racing",
+        "15366:racing",
+        "15396:racing",
+        "15398:racing",
+        "15409:racing",
+        "15428:racing",
+        "15429:racing",
+        "15435:racing",
+        "15436:racing",
+        "15441:racing",
+        "15444:racing",
+        "15450:racing",
+        "15458:racing",
+        "15468:racing",
+        "15500:racing",
+        "15505:racing",
+        "15507:racing",
+        "15510:racing",
+        "15512:racing",
+        "15513:racing",
+        "15515:racing",
+        "15517:racing",
+        "15518:racing",
+        "15523:racing",
+        "15526:racing",
+        "15527:racing",
+        "15528:racing",
+        "15529:racing",
+        "15531:racing",
+        "15533:racing",
+        "15534:racing",
+        "15535:racing",
+        "15538:racing",
+        "15540:racing",
+        "15542:racing",
+        "15544:racing",
+        "15549:racing",
+        "15551:racing",
+        "15552:racing",
+        "15553:racing",
+        "15561:racing",
+        "15563:racing",
+        "15567:racing",
+        "15568:racing",
+        "15571:racing",
+        "15572:racing",
+        "15573:racing",
+        "15575:racing",
+        "15576:racing",
+        "15591:racing",
+        "15592:racing",
+        "15593:racing",
+        "15594:racing",
+        "15595:racing",
+        "15596:racing",
+        "15597:racing",
+        "15600:racing",
+        "15601:racing",
+        "15602:racing",
+        "15603:racing",
+        "15604:racing",
+        "15605:racing",
+        "15606:racing",
+        "15608:racing",
+        "15609:racing",
+        "15611:racing",
+        "15614:racing",
+        "15617:racing",
+        "15618:racing",
+        "15619:racing",
+        "15620:racing",
+        "15621:racing",
+        "15622:racing",
+        "15623:racing",
+        "15625:racing",
+        "15626:racing"
+      ],
+      "referenceKeys": [
+        "baseline:V3"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.house.mn.gov/cco/journals/2023-24/J0518118.htm",
+          "id": "71debd0a-7ed3-4647-86e0-6506bf0e9ab3",
+          "source_kind": "house_journal",
+          "fetched_at": "2026-09-10T01:00:30.173Z",
+          "http_status": 200,
+          "content_sha256": "18fe9cf4d1bcba8467e4f53bdaea77bb9810dfe7a4fefb02c298fae152e7cc74",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V3",
+          "eventCandidates": [
+            {
+              "eventId": "1fba6252-4ac2-4328-86be-3b2e3ac840d5",
+              "sourceDocumentId": "fb12f627-34c5-42eb-adf7-08d8ec39013f",
+              "externalKey": "300:SF2219:2024-05-18:17964:1",
+              "hash": "9c945048096cfb6f9a21a54342b0f46297181dc0d85a754219af565685733dfa",
+              "motionText": "CALENDAR FOR THE DAY Passage",
+              "amendmentRef": null,
+              "journalPage": "17964"
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 83,
+          "exactStoredChoiceCount": 83
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/Votes/Details?SessionKey=300&BillNumber=SF2219",
+      "urls": [
+        "https://www.house.mn.gov/Votes/Details?SessionKey=300&BillNumber=SF2219"
+      ],
+      "affectedCells": [
+        "10123:racing",
+        "12268:racing",
+        "12269:racing",
+        "12282:racing",
+        "15301:racing",
+        "15314:racing",
+        "15347:racing",
+        "15360:racing",
+        "15366:racing",
+        "15396:racing",
+        "15398:racing",
+        "15409:racing",
+        "15428:racing",
+        "15429:racing",
+        "15435:racing",
+        "15436:racing",
+        "15441:racing",
+        "15444:racing",
+        "15450:racing",
+        "15458:racing",
+        "15468:racing",
+        "15500:racing",
+        "15505:racing",
+        "15507:racing",
+        "15510:racing",
+        "15512:racing",
+        "15513:racing",
+        "15515:racing",
+        "15517:racing",
+        "15518:racing",
+        "15523:racing",
+        "15526:racing",
+        "15527:racing",
+        "15528:racing",
+        "15529:racing",
+        "15531:racing",
+        "15533:racing",
+        "15534:racing",
+        "15535:racing",
+        "15538:racing",
+        "15540:racing",
+        "15542:racing",
+        "15544:racing",
+        "15549:racing",
+        "15551:racing",
+        "15552:racing",
+        "15553:racing",
+        "15561:racing",
+        "15563:racing",
+        "15567:racing",
+        "15568:racing",
+        "15571:racing",
+        "15572:racing",
+        "15573:racing",
+        "15575:racing",
+        "15576:racing",
+        "15591:racing",
+        "15592:racing",
+        "15593:racing",
+        "15594:racing",
+        "15595:racing",
+        "15596:racing",
+        "15597:racing",
+        "15600:racing",
+        "15601:racing",
+        "15602:racing",
+        "15603:racing",
+        "15604:racing",
+        "15605:racing",
+        "15606:racing",
+        "15608:racing",
+        "15609:racing",
+        "15611:racing",
+        "15614:racing",
+        "15617:racing",
+        "15618:racing",
+        "15619:racing",
+        "15620:racing",
+        "15621:racing",
+        "15622:racing",
+        "15623:racing",
+        "15625:racing",
+        "15626:racing"
+      ],
+      "referenceKeys": [
+        "baseline:V3"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.house.mn.gov/Votes/Details?SessionKey=300&BillNumber=SF2219",
+          "id": "fb12f627-34c5-42eb-adf7-08d8ec39013f",
+          "source_kind": "house_vote_detail",
+          "fetched_at": "2026-09-06T19:26:14.285Z",
+          "http_status": 200,
+          "content_sha256": "9c945048096cfb6f9a21a54342b0f46297181dc0d85a754219af565685733dfa",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "1",
+          "member_vote_rows": "129",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V3",
+          "eventCandidates": [
+            {
+              "eventId": "1fba6252-4ac2-4328-86be-3b2e3ac840d5",
+              "sourceDocumentId": "fb12f627-34c5-42eb-adf7-08d8ec39013f",
+              "externalKey": "300:SF2219:2024-05-18:17964:1",
+              "hash": "9c945048096cfb6f9a21a54342b0f46297181dc0d85a754219af565685733dfa",
+              "motionText": "CALENDAR FOR THE DAY Passage",
+              "amendmentRef": null,
+              "journalPage": "17964"
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 83,
+          "exactStoredChoiceCount": 83
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/cco/journals/2023-24/J0427058.htm",
+      "urls": [
+        "https://www.house.mn.gov/cco/journals/2023-24/J0427058.htm"
+      ],
+      "affectedCells": [
+        "12268:electronic_pulltabs",
+        "12269:electronic_pulltabs",
+        "12282:electronic_pulltabs",
+        "15301:electronic_pulltabs",
+        "15314:electronic_pulltabs",
+        "15347:electronic_pulltabs",
+        "15366:electronic_pulltabs",
+        "15396:electronic_pulltabs",
+        "15398:electronic_pulltabs",
+        "15409:electronic_pulltabs",
+        "15428:electronic_pulltabs",
+        "15429:electronic_pulltabs",
+        "15435:electronic_pulltabs",
+        "15436:electronic_pulltabs",
+        "15441:electronic_pulltabs",
+        "15444:electronic_pulltabs",
+        "15450:electronic_pulltabs",
+        "15458:electronic_pulltabs",
+        "15468:electronic_pulltabs",
+        "15476:electronic_pulltabs",
+        "15500:electronic_pulltabs",
+        "15505:electronic_pulltabs",
+        "15507:electronic_pulltabs",
+        "15510:electronic_pulltabs",
+        "15512:electronic_pulltabs",
+        "15513:electronic_pulltabs",
+        "15515:electronic_pulltabs",
+        "15517:electronic_pulltabs",
+        "15518:electronic_pulltabs",
+        "15523:electronic_pulltabs",
+        "15526:electronic_pulltabs",
+        "15527:electronic_pulltabs",
+        "15528:electronic_pulltabs",
+        "15529:electronic_pulltabs",
+        "15531:electronic_pulltabs",
+        "15533:electronic_pulltabs",
+        "15534:electronic_pulltabs",
+        "15535:electronic_pulltabs",
+        "15538:electronic_pulltabs",
+        "15540:electronic_pulltabs",
+        "15542:electronic_pulltabs",
+        "15544:electronic_pulltabs",
+        "15549:electronic_pulltabs",
+        "15551:electronic_pulltabs",
+        "15552:electronic_pulltabs",
+        "15553:electronic_pulltabs",
+        "15561:electronic_pulltabs",
+        "15563:electronic_pulltabs",
+        "15567:electronic_pulltabs",
+        "15568:electronic_pulltabs",
+        "15571:electronic_pulltabs",
+        "15572:electronic_pulltabs",
+        "15573:electronic_pulltabs",
+        "15575:electronic_pulltabs",
+        "15576:electronic_pulltabs",
+        "15591:electronic_pulltabs",
+        "15592:electronic_pulltabs",
+        "15593:electronic_pulltabs",
+        "15594:electronic_pulltabs",
+        "15595:electronic_pulltabs",
+        "15596:electronic_pulltabs",
+        "15597:electronic_pulltabs",
+        "15601:electronic_pulltabs",
+        "15602:electronic_pulltabs",
+        "15603:electronic_pulltabs",
+        "15604:electronic_pulltabs",
+        "15605:electronic_pulltabs",
+        "15606:electronic_pulltabs",
+        "15607:electronic_pulltabs",
+        "15608:electronic_pulltabs",
+        "15609:electronic_pulltabs",
+        "15611:electronic_pulltabs",
+        "15614:electronic_pulltabs",
+        "15617:electronic_pulltabs",
+        "15618:electronic_pulltabs",
+        "15619:electronic_pulltabs",
+        "15620:electronic_pulltabs",
+        "15621:electronic_pulltabs",
+        "15622:electronic_pulltabs",
+        "15623:electronic_pulltabs"
+      ],
+      "referenceKeys": [
+        "baseline:V20"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.house.mn.gov/cco/journals/2023-24/J0427058.htm",
+          "id": "a43f277e-6925-46ad-877a-2a5de59bcbf9",
+          "source_kind": "house_journal",
+          "fetched_at": "2026-09-10T01:00:30.173Z",
+          "http_status": 200,
+          "content_sha256": "fd80cc5703d162182f7f10e4c071a6a9bdd4b5a43a1a3c794254300063328989",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "28"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V20",
+          "eventCandidates": [],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 80,
+          "exactStoredChoiceCount": 0
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4515/",
+      "urls": [
+        "https://www.revisor.mn.gov/bills/94/2026/0/SF/4515/"
+      ],
+      "affectedCells": [
+        "10142:charitable",
+        "10403:charitable",
+        "10709:charitable",
+        "10772:charitable",
+        "15284:charitable",
+        "15317:charitable",
+        "15350:charitable",
+        "15380:charitable",
+        "15381:charitable",
+        "15382:charitable",
+        "15395:charitable",
+        "15438:charitable",
+        "15445:charitable",
+        "15455:charitable",
+        "15466:charitable",
+        "15473:charitable",
+        "15481:charitable",
+        "15483:charitable",
+        "15485:charitable",
+        "15487:charitable",
+        "15489:charitable",
+        "15491:charitable",
+        "15537:charitable",
+        "15541:charitable",
+        "15545:charitable",
+        "15555:charitable",
+        "15556:charitable",
+        "15557:charitable",
+        "15558:charitable",
+        "15559:charitable",
+        "15560:charitable",
+        "15564:charitable",
+        "15577:charitable",
+        "15579:charitable",
+        "15580:charitable",
+        "15582:charitable",
+        "15583:charitable",
+        "15584:charitable",
+        "15585:charitable",
+        "15588:charitable",
+        "15589:charitable",
+        "15620:charitable",
+        "15649:charitable",
+        "15651:charitable",
+        "15653:charitable"
+      ],
+      "referenceKeys": [
+        "baseline:A47",
+        "standalone:standalone-2026-SF4515-passage"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4515/",
+          "id": "33b56930-ea69-4d38-a001-159a5f03ba71",
+          "source_kind": "revisor_bill_status_process_history",
+          "fetched_at": "2026-09-23T10:16:25.592Z",
+          "http_status": 200,
+          "content_sha256": "783e054f19c2bb52f9b351accf4b03d0398e183c3e1972c60a935f80ba552362",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.senate.mn/journals/2025-2026/20260430067.pdf",
+      "urls": [
+        "https://www.mnsenate.gov/journals/2025-2026/20260430067.pdf",
+        "https://www.senate.mn/journals/2025-2026/20260430067.pdf"
+      ],
+      "affectedCells": [
+        "10142:online_emerging",
+        "10403:online_emerging",
+        "10709:online_emerging",
+        "10772:online_emerging",
+        "15284:online_emerging",
+        "15317:online_emerging",
+        "15350:online_emerging",
+        "15380:online_emerging",
+        "15381:online_emerging",
+        "15382:online_emerging",
+        "15395:online_emerging",
+        "15438:online_emerging",
+        "15445:online_emerging",
+        "15455:online_emerging",
+        "15466:online_emerging",
+        "15473:online_emerging",
+        "15481:online_emerging",
+        "15483:online_emerging",
+        "15485:online_emerging",
+        "15487:online_emerging",
+        "15489:online_emerging",
+        "15491:online_emerging",
+        "15537:online_emerging",
+        "15541:online_emerging",
+        "15545:online_emerging",
+        "15555:online_emerging",
+        "15556:online_emerging",
+        "15557:online_emerging",
+        "15558:online_emerging",
+        "15559:online_emerging",
+        "15560:online_emerging",
+        "15564:online_emerging",
+        "15577:online_emerging",
+        "15579:online_emerging",
+        "15580:online_emerging",
+        "15582:online_emerging",
+        "15583:online_emerging",
+        "15584:online_emerging",
+        "15585:online_emerging",
+        "15588:online_emerging",
+        "15589:online_emerging",
+        "15620:online_emerging",
+        "15649:online_emerging",
+        "15651:online_emerging",
+        "15653:online_emerging"
+      ],
+      "referenceKeys": [
+        "baseline:V16",
+        "baseline:V17"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.senate.mn/journals/2025-2026/20260430067.pdf",
+          "id": "1836674a-964f-4ad4-94d1-4bbeeb8f84c8",
+          "source_kind": "senate_journal_pdf",
+          "fetched_at": "2026-10-15T23:32:45.981Z",
+          "http_status": 200,
+          "content_sha256": "7de79be65ec512a0114b705e094e8ba8f55fef82ea4c4cefa4bb33473d616eb7",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        },
+        {
+          "source_url": "https://www.senate.mn/journals/2025-2026/20260430067.pdf",
+          "id": "19448379-b384-4db7-a132-e8e024830ee8",
+          "source_kind": "senate_journal_pdf",
+          "fetched_at": "2026-10-02T00:25:45.832Z",
+          "http_status": 200,
+          "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "19",
+          "member_vote_rows": "1252",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [
+        {
+          "requested_url": "https://www.mnsenate.gov/journals/2025-2026/20260430067.pdf",
+          "stored_url": "https://www.senate.mn/journals/2025-2026/20260430067.pdf",
+          "id": "1836674a-964f-4ad4-94d1-4bbeeb8f84c8",
+          "content_sha256": "7de79be65ec512a0114b705e094e8ba8f55fef82ea4c4cefa4bb33473d616eb7",
+          "body_exists": false,
+          "body_hash_match": false
+        },
+        {
+          "requested_url": "https://www.mnsenate.gov/journals/2025-2026/20260430067.pdf",
+          "stored_url": "https://www.senate.mn/journals/2025-2026/20260430067.pdf",
+          "id": "19448379-b384-4db7-a132-e8e024830ee8",
+          "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_exists": false,
+          "body_hash_match": false
+        }
+      ],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V16",
+          "eventCandidates": [
+            {
+              "eventId": "da0cde79-74d2-4d76-b31e-8bdbbe0ee95f",
+              "sourceDocumentId": "19448379-b384-4db7-a132-e8e024830ee8",
+              "externalKey": "302:SF4511:2026-04-30:senate:2",
+              "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "motionText": "The question was taken on the passage of the bill, as amended.",
+              "amendmentRef": null,
+              "journalPage": null
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 45,
+          "exactStoredChoiceCount": 45
+        },
+        {
+          "reference": "baseline:V17",
+          "eventCandidates": [
+            {
+              "eventId": "93ab77cc-de3a-4ac6-8469-84c65be79df6",
+              "sourceDocumentId": "19448379-b384-4db7-a132-e8e024830ee8",
+              "externalKey": "302:SF4474:2026-04-30:senate:3",
+              "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "motionText": "The question was taken on the passage of the bill.",
+              "amendmentRef": null,
+              "journalPage": null
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 44,
+          "exactStoredChoiceCount": 44
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.senate.mn/schedule/hearing_minutes.html?always_show_minutes=Y&hearing_id=18516&ls=93&type=minutes",
+      "urls": [
+        "https://www.senate.mn/schedule/hearing_minutes.html?always_show_minutes=Y&hearing_id=18516&ls=93&type=minutes"
+      ],
+      "affectedCells": [
+        "10142:tax_revenue_regulation",
+        "15564:tax_revenue_regulation",
+        "15577:tax_revenue_regulation"
+      ],
+      "referenceKeys": [
+        "baseline:V18"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.senate.mn/schedule/hearing_minutes.html?always_show_minutes=Y&hearing_id=18516&ls=93&type=minutes",
+          "id": "68353079-0c40-4886-8bf6-ed5077d4d9ce",
+          "source_kind": "senate_committee_minutes_html",
+          "fetched_at": "2026-10-15T23:31:06.064Z",
+          "http_status": 200,
+          "content_sha256": "120b2ffb6c10f26864375a9056d9535feacc004b2c19319243f2fb11dfb7c8eb",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "1",
+          "member_vote_rows": "10",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V18",
+          "eventCandidates": [
+            {
+              "eventId": "3461fb6f-4aad-4161-b232-98105fdd308e",
+              "sourceDocumentId": "68353079-0c40-4886-8bf6-ed5077d4d9ce",
+              "externalKey": "senate-committee-source-v1:14cfe27031c8c491c6b7394022fee80b7fd2ecead255e30ff4a5badd76826139",
+              "hash": "120b2ffb6c10f26864375a9056d9535feacc004b2c19319243f2fb11dfb7c8eb",
+              "motionText": "Senator Dibble offered the A110 Amendment. Senator Nelson requested a roll call and a roll call was granted.",
+              "amendmentRef": "A110",
+              "journalPage": null
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 3,
+          "exactStoredChoiceCount": 3
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/",
+      "urls": [
+        "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/"
+      ],
+      "affectedCells": [
+        "10123:online_emerging",
+        "15523:online_emerging",
+        "15549:online_emerging",
+        "15621:online_emerging",
+        "15625:online_emerging"
+      ],
+      "referenceKeys": [
+        "baseline:A24"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/",
+          "id": "9c2cfb12-7bb8-4a94-a3db-d643a43697bc",
+          "source_kind": "revisor_bill_status_process_history",
+          "fetched_at": "2026-09-23T06:39:03.351Z",
+          "http_status": 200,
+          "content_sha256": "ce41ab0646122222b3256c613510b5d9a84206d4e380d35d36f352d67abfea92",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        },
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/",
+          "id": "fb77d54f-5888-4b68-b3da-69f97ee857f2",
+          "source_kind": "official_bill_status",
+          "fetched_at": "2026-09-10T04:21:05.201Z",
+          "http_status": 200,
+          "content_sha256": "98ea4e4dd10970c91d80bff5692e6cc34dec91466a7e75cb46e4fe4583ba9a88",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "7"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-senate-district-53/",
+      "urls": [
+        "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-senate-district-53/"
+      ],
+      "affectedCells": [
+        "15698:safeguards",
+        "15698:sports"
+      ],
+      "referenceKeys": [
+        "baseline:15698:statement:0"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_existing_policy_provenance_review",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "45941461152:1",
+          "body_sha": "c76824e44fd34ca4a3d4f66836c57aad7ec401154c19318497b8cfa666c8c27c",
+          "body_bytes": "162631",
+          "media_type": "application/vnd.votepredict.2027-preseason-source-review+json",
+          "receipt_sha": "ddc5927a36521d871e2fbae503c7bad1f41643629d234261cd8cf5cfaaafb588",
+          "ledger_match": false,
+          "pdf_signature": false,
+          "exact_body_receipt": true,
+          "url": "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-senate-district-53/"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/",
+      "urls": [
+        "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/"
+      ],
+      "affectedCells": [
+        "15466:sports",
+        "15481:sports",
+        "15556:sports"
+      ],
+      "referenceKeys": [
+        "baseline:A19"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/",
+          "id": "71c190d4-0098-4abc-84ca-e405c007fd2d",
+          "source_kind": "revisor_bill_status_process_history",
+          "fetched_at": "2026-09-23T11:19:08.634Z",
+          "http_status": 200,
+          "content_sha256": "e8c076d387ec4eef988f7a8eaace39e7f204ebbdadd0923a8556328a8826cf3e",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        },
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/",
+          "id": "b3dd4f08-7b38-4a5f-95f7-395c4b2f3814",
+          "source_kind": "official_bill_status",
+          "fetched_at": "2026-09-10T04:21:05.102Z",
+          "http_status": 200,
+          "content_sha256": "a88620212db15f4201d5b9f30954324fe0ebac48ab0844363520f814fa1bd5d7",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "5"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.lrl.mn.gov/archive/minutes/senate/2024/comm/20240305/Comm_20240305_Minutes.pdf",
+      "urls": [
+        "https://www.lrl.mn.gov/archive/minutes/senate/2024/comm/20240305/Comm_20240305_Minutes.pdf"
+      ],
+      "affectedCells": [
+        "15541:safeguards"
+      ],
+      "referenceKeys": [
+        "sports:SB-SF1949-20240305-A91"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/comm/20240305/Comm_20240305_Minutes.pdf",
+          "id": "e8f534c1-1296-4b97-827b-7ada10c9d345",
+          "source_kind": "senate_committee_minutes",
+          "fetched_at": "2026-10-02T04:30:56.786Z",
+          "http_status": 200,
+          "content_sha256": "1aebcf21576da9c2b125940243c30be9ebd704fc8cac55533856606f6eaad511",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "7"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/members/profile/news/15552/41539",
+      "urls": [
+        "https://www.house.mn.gov/members/profile/news/15552/41539"
+      ],
+      "affectedCells": [
+        "15552:online_emerging"
+      ],
+      "referenceKeys": [
+        "baseline:15552:statement:0"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.house.mn.gov/members/profile/news/15552/41539",
+          "id": "5c1bd086-4a01-4826-9bf6-822b2ba1fc92",
+          "source_kind": "member_primary_article",
+          "fetched_at": "2026-09-19T23:44:12.606Z",
+          "http_status": 200,
+          "content_sha256": "0058eb55ce34329a2a7546aafe8a9db7b7f7afa20fe92dddd4e429bda35baf85",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "2"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm",
+      "urls": [
+        "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm"
+      ],
+      "affectedCells": [
+        "10123:charitable",
+        "10123:tax_revenue_regulation",
+        "12268:charitable",
+        "12268:tax_revenue_regulation",
+        "12269:charitable",
+        "12269:tax_revenue_regulation",
+        "12282:charitable",
+        "12282:tax_revenue_regulation",
+        "15301:charitable",
+        "15301:tax_revenue_regulation",
+        "15347:charitable",
+        "15347:tax_revenue_regulation",
+        "15350:charitable",
+        "15350:tax_revenue_regulation",
+        "15360:charitable",
+        "15360:tax_revenue_regulation",
+        "15366:charitable",
+        "15366:tax_revenue_regulation",
+        "15395:charitable",
+        "15395:tax_revenue_regulation",
+        "15396:charitable",
+        "15396:tax_revenue_regulation",
+        "15398:charitable",
+        "15398:tax_revenue_regulation",
+        "15428:charitable",
+        "15428:tax_revenue_regulation",
+        "15429:charitable",
+        "15429:tax_revenue_regulation",
+        "15435:charitable",
+        "15435:tax_revenue_regulation",
+        "15436:charitable",
+        "15436:tax_revenue_regulation",
+        "15438:charitable",
+        "15438:tax_revenue_regulation",
+        "15441:charitable",
+        "15441:tax_revenue_regulation",
+        "15444:charitable",
+        "15444:tax_revenue_regulation",
+        "15450:charitable",
+        "15450:tax_revenue_regulation",
+        "15455:charitable",
+        "15455:tax_revenue_regulation",
+        "15466:charitable",
+        "15466:tax_revenue_regulation",
+        "15468:charitable",
+        "15468:tax_revenue_regulation",
+        "15476:charitable",
+        "15476:tax_revenue_regulation",
+        "15496:charitable",
+        "15496:tax_revenue_regulation",
+        "15500:charitable",
+        "15500:tax_revenue_regulation",
+        "15505:charitable",
+        "15505:tax_revenue_regulation",
+        "15507:charitable",
+        "15507:tax_revenue_regulation",
+        "15510:charitable",
+        "15510:tax_revenue_regulation",
+        "15512:charitable",
+        "15512:tax_revenue_regulation",
+        "15513:charitable",
+        "15513:tax_revenue_regulation",
+        "15515:charitable",
+        "15515:tax_revenue_regulation",
+        "15517:charitable",
+        "15517:tax_revenue_regulation",
+        "15518:charitable",
+        "15518:tax_revenue_regulation",
+        "15523:charitable",
+        "15523:tax_revenue_regulation",
+        "15524:charitable",
+        "15524:tax_revenue_regulation",
+        "15526:charitable",
+        "15526:tax_revenue_regulation",
+        "15527:charitable",
+        "15527:tax_revenue_regulation",
+        "15528:charitable",
+        "15528:tax_revenue_regulation",
+        "15529:charitable",
+        "15529:tax_revenue_regulation",
+        "15531:charitable",
+        "15531:tax_revenue_regulation",
+        "15533:charitable",
+        "15533:tax_revenue_regulation",
+        "15534:charitable",
+        "15534:tax_revenue_regulation",
+        "15535:charitable",
+        "15535:tax_revenue_regulation"
+      ],
+      "referenceKeys": [
+        "standalone:standalone-2020-1-SF45-house-passage"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "49180553934:1",
+          "body_sha": "e9d10f90876086eb212d4111222193906844848425324aee62f015ede03ca72b",
+          "body_bytes": "450299",
+          "media_type": "application/vnd.votepredict.2027-preseason-additional-mn-original-review+json",
+          "receipt_sha": "128e8e4cfdef71e6e7090fbd4c0a5a1af7ddbc076e4f68996b12e2e35d8f80c0",
+          "ledger_match": true,
+          "pdf_signature": false,
+          "exact_body_receipt": true,
+          "url": "https://www.house.mn.gov/cco/journals/2019-20/J0617004.htm"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778",
+      "urls": [
+        "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778"
+      ],
+      "affectedCells": [
+        "10123:sports",
+        "12268:sports",
+        "12269:sports",
+        "12282:sports",
+        "15301:sports",
+        "15314:sports",
+        "15347:sports",
+        "15350:sports",
+        "15360:sports",
+        "15366:sports",
+        "15395:sports",
+        "15396:sports",
+        "15398:sports",
+        "15409:sports",
+        "15428:sports",
+        "15429:sports",
+        "15435:sports",
+        "15436:sports",
+        "15438:sports",
+        "15441:sports",
+        "15444:sports",
+        "15450:sports",
+        "15455:sports",
+        "15458:sports",
+        "15468:sports",
+        "15476:sports",
+        "15496:sports",
+        "15500:sports",
+        "15505:sports",
+        "15507:sports",
+        "15510:sports",
+        "15512:sports",
+        "15513:sports",
+        "15515:sports",
+        "15517:sports",
+        "15518:sports",
+        "15526:sports",
+        "15527:sports",
+        "15528:sports",
+        "15529:sports",
+        "15531:sports",
+        "15534:sports",
+        "15535:sports",
+        "15538:sports",
+        "15540:sports",
+        "15541:sports",
+        "15542:sports",
+        "15544:sports",
+        "15545:sports",
+        "15549:sports",
+        "15551:sports",
+        "15552:sports",
+        "15553:sports",
+        "15563:sports"
+      ],
+      "referenceKeys": [
+        "baseline:V2"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "47676209455:1",
+          "body_sha": "b58714a5f8e45040a40997a85e26d2a181f66d7044bbbac0933de10d1bb43150",
+          "body_bytes": "87414",
+          "media_type": "application/vnd.votepredict.2027-preseason-house-original-review+json",
+          "receipt_sha": "fe283ed70cccedffdf327558ee2c6f483bef0b1a5b39afbba30ea04b9a48087e",
+          "ledger_match": true,
+          "pdf_signature": false,
+          "exact_body_receipt": true,
+          "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778"
+        }
+      ],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778",
+          "id": "3e8eaa21-b670-4e06-b190-5d35a56f442a",
+          "source_kind": "house_vote_detail",
+          "fetched_at": "2026-09-06T19:33:51.352Z",
+          "http_status": 200,
+          "content_sha256": "b58714a5f8e45040a40997a85e26d2a181f66d7044bbbac0933de10d1bb43150",
+          "retained_body_found": true,
+          "retained_body_sha_match": true,
+          "body_bytes": 87414,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "1",
+          "member_vote_rows": "127",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V2",
+          "eventCandidates": [
+            {
+              "eventId": "cdf401e7-f048-4ef8-a07f-71d4be69b2f9",
+              "sourceDocumentId": "3e8eaa21-b670-4e06-b190-5d35a56f442a",
+              "externalKey": "257:HF778:2022-05-12:13100:1",
+              "hash": "b58714a5f8e45040a40997a85e26d2a181f66d7044bbbac0933de10d1bb43150",
+              "motionText": "CALENDAR FOR THE DAY Passage, as amended",
+              "amendmentRef": null,
+              "journalPage": "13100"
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 54,
+          "exactStoredChoiceCount": 54
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/",
+      "urls": [
+        "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/"
+      ],
+      "affectedCells": [
+        "10123:sports",
+        "12268:sports",
+        "12269:sports",
+        "12282:sports",
+        "15301:sports",
+        "15314:sports",
+        "15347:sports",
+        "15350:sports",
+        "15360:sports",
+        "15366:sports",
+        "15395:sports",
+        "15396:sports",
+        "15398:sports",
+        "15409:sports",
+        "15428:sports",
+        "15429:sports",
+        "15435:sports",
+        "15436:sports",
+        "15438:sports",
+        "15441:sports",
+        "15444:sports",
+        "15450:sports",
+        "15455:sports",
+        "15458:sports",
+        "15468:sports",
+        "15476:sports",
+        "15496:sports",
+        "15500:sports",
+        "15505:sports",
+        "15507:sports",
+        "15510:sports",
+        "15512:sports",
+        "15513:sports",
+        "15515:sports",
+        "15517:sports",
+        "15518:sports",
+        "15526:sports",
+        "15527:sports",
+        "15528:sports",
+        "15529:sports",
+        "15531:sports",
+        "15534:sports",
+        "15535:sports",
+        "15538:sports",
+        "15540:sports",
+        "15541:sports",
+        "15542:sports",
+        "15544:sports",
+        "15545:sports",
+        "15549:sports",
+        "15551:sports",
+        "15552:sports",
+        "15553:sports",
+        "15563:sports"
+      ],
+      "referenceKeys": [
+        "baseline:A39",
+        "baseline:V2"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/",
+          "id": "8d7a0534-989f-4be8-a571-ec1bd65909ac",
+          "source_kind": "revisor_bill_status_process_history",
+          "fetched_at": "2026-09-22T08:40:06.384Z",
+          "http_status": 200,
+          "content_sha256": "6bc076fd4e398812bcdc36bac15671217d9b305bec85fa68c870c56c743f622f",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V2",
+          "eventCandidates": [
+            {
+              "eventId": "cdf401e7-f048-4ef8-a07f-71d4be69b2f9",
+              "sourceDocumentId": "3e8eaa21-b670-4e06-b190-5d35a56f442a",
+              "externalKey": "257:HF778:2022-05-12:13100:1",
+              "hash": "b58714a5f8e45040a40997a85e26d2a181f66d7044bbbac0933de10d1bb43150",
+              "motionText": "CALENDAR FOR THE DAY Passage, as amended",
+              "amendmentRef": null,
+              "journalPage": "13100"
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 54,
+          "exactStoredChoiceCount": 54
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3545",
+      "urls": [
+        "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3545"
+      ],
+      "affectedCells": [
+        "10123:racing",
+        "12268:racing",
+        "12269:racing",
+        "12282:racing",
+        "15301:racing",
+        "15314:racing",
+        "15347:racing",
+        "15350:racing",
+        "15366:racing",
+        "15395:racing",
+        "15396:racing",
+        "15398:racing",
+        "15409:racing",
+        "15428:racing",
+        "15435:racing",
+        "15436:racing",
+        "15438:racing",
+        "15441:racing",
+        "15444:racing",
+        "15450:racing",
+        "15455:racing",
+        "15458:racing",
+        "15468:racing",
+        "15476:racing",
+        "15496:racing",
+        "15500:racing",
+        "15505:racing",
+        "15507:racing",
+        "15510:racing",
+        "15512:racing",
+        "15513:racing",
+        "15515:racing",
+        "15517:racing",
+        "15518:racing",
+        "15526:racing",
+        "15527:racing",
+        "15528:racing",
+        "15529:racing",
+        "15531:racing",
+        "15533:racing",
+        "15534:racing",
+        "15535:racing",
+        "15538:racing",
+        "15540:racing",
+        "15541:racing",
+        "15542:racing",
+        "15544:racing",
+        "15545:racing",
+        "15549:racing",
+        "15551:racing",
+        "15552:racing",
+        "15553:racing",
+        "15561:racing",
+        "15563:racing"
+      ],
+      "referenceKeys": [
+        "baseline:V1"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "47676209455:1",
+          "body_sha": "f29c81c5c3f069d029481327473906374845fc613307de0e6224a7b0ea11313e",
+          "body_bytes": "87459",
+          "media_type": "application/vnd.votepredict.2027-preseason-house-original-review+json",
+          "receipt_sha": "d526463df35689ccaa350f59bb8eb4687cae5db38e9cd3fd9fe69de0ba574ac3",
+          "ledger_match": true,
+          "pdf_signature": false,
+          "exact_body_receipt": true,
+          "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3545"
+        }
+      ],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF3545",
+          "id": "c7fa35e8-99f1-4705-a973-5833446e6bc4",
+          "source_kind": "house_vote_detail",
+          "fetched_at": "2026-09-06T19:40:37.707Z",
+          "http_status": 200,
+          "content_sha256": "f29c81c5c3f069d029481327473906374845fc613307de0e6224a7b0ea11313e",
+          "retained_body_found": true,
+          "retained_body_sha_match": true,
+          "body_bytes": 87459,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "1",
+          "member_vote_rows": "131",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V1",
+          "eventCandidates": [
+            {
+              "eventId": "666ea917-6149-4fdc-b3d9-513eaa3abac3",
+              "sourceDocumentId": "c7fa35e8-99f1-4705-a973-5833446e6bc4",
+              "externalKey": "257:HF3545:2022-03-31:8720:1",
+              "hash": "f29c81c5c3f069d029481327473906374845fc613307de0e6224a7b0ea11313e",
+              "motionText": "CALENDAR FOR THE DAY Passage",
+              "amendmentRef": null,
+              "journalPage": "8720"
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 54,
+          "exactStoredChoiceCount": 54
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/",
+      "urls": [
+        "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/"
+      ],
+      "affectedCells": [
+        "10123:racing",
+        "12268:racing",
+        "12269:racing",
+        "12282:racing",
+        "15301:racing",
+        "15314:racing",
+        "15347:racing",
+        "15350:racing",
+        "15366:racing",
+        "15395:racing",
+        "15396:racing",
+        "15398:racing",
+        "15409:racing",
+        "15428:racing",
+        "15435:racing",
+        "15436:racing",
+        "15438:racing",
+        "15441:racing",
+        "15444:racing",
+        "15450:racing",
+        "15455:racing",
+        "15458:racing",
+        "15468:racing",
+        "15476:racing",
+        "15496:racing",
+        "15500:racing",
+        "15505:racing",
+        "15507:racing",
+        "15510:racing",
+        "15512:racing",
+        "15513:racing",
+        "15515:racing",
+        "15517:racing",
+        "15518:racing",
+        "15526:racing",
+        "15527:racing",
+        "15528:racing",
+        "15529:racing",
+        "15531:racing",
+        "15533:racing",
+        "15534:racing",
+        "15535:racing",
+        "15538:racing",
+        "15540:racing",
+        "15541:racing",
+        "15542:racing",
+        "15544:racing",
+        "15545:racing",
+        "15549:racing",
+        "15551:racing",
+        "15552:racing",
+        "15553:racing",
+        "15561:racing",
+        "15563:racing"
+      ],
+      "referenceKeys": [
+        "baseline:V1"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/92/2022/0/HF/3545/",
+          "id": "cf78f19d-af4f-438a-bccb-3f48ce61c3bc",
+          "source_kind": "revisor_bill_status_process_history",
+          "fetched_at": "2026-09-22T06:46:26.661Z",
+          "http_status": 200,
+          "content_sha256": "4214512da212cfa25700922f9a3bed418a62f3cbff486f5a2f1629d99645fdc7",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V1",
+          "eventCandidates": [
+            {
+              "eventId": "666ea917-6149-4fdc-b3d9-513eaa3abac3",
+              "sourceDocumentId": "c7fa35e8-99f1-4705-a973-5833446e6bc4",
+              "externalKey": "257:HF3545:2022-03-31:8720:1",
+              "hash": "f29c81c5c3f069d029481327473906374845fc613307de0e6224a7b0ea11313e",
+              "motionText": "CALENDAR FOR THE DAY Passage",
+              "amendmentRef": null,
+              "journalPage": "8720"
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 54,
+          "exactStoredChoiceCount": 54
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/cco/journals/2013-14/J0514056.htm",
+      "urls": [
+        "https://www.house.mn.gov/cco/journals/2013-14/J0514056.htm"
+      ],
+      "affectedCells": [
+        "12268:charitable",
+        "12268:tax_revenue_regulation",
+        "12269:charitable",
+        "12269:tax_revenue_regulation",
+        "12282:charitable",
+        "12282:tax_revenue_regulation",
+        "15284:charitable",
+        "15284:tax_revenue_regulation",
+        "15314:charitable",
+        "15314:tax_revenue_regulation",
+        "15347:charitable",
+        "15347:tax_revenue_regulation",
+        "15350:charitable",
+        "15350:tax_revenue_regulation",
+        "15360:charitable",
+        "15360:tax_revenue_regulation",
+        "15366:charitable",
+        "15366:tax_revenue_regulation",
+        "15393:charitable",
+        "15393:tax_revenue_regulation",
+        "15395:charitable",
+        "15395:tax_revenue_regulation",
+        "15396:charitable",
+        "15396:tax_revenue_regulation",
+        "15398:charitable",
+        "15398:tax_revenue_regulation"
+      ],
+      "referenceKeys": [
+        "standalone:standalone-2013-SF1006-house-passage"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "49181778763:1",
+          "body_sha": "2e86e1dd67c733b310e1a1482164c437cba72f6d9a803d8a71173a1dc610f314",
+          "body_bytes": "604171",
+          "media_type": "application/vnd.votepredict.2027-preseason-additional-mn-original-review+json",
+          "receipt_sha": "f2591e8fa3330a15fb960827de66b2b3a38e12ed40e56edf5b62df2e322b321b",
+          "ledger_match": true,
+          "pdf_signature": false,
+          "exact_body_receipt": true,
+          "url": "https://www.house.mn.gov/cco/journals/2013-14/J0514056.htm"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.senate.mn/journals/2021-2022/20220503101.pdf",
+      "urls": [
+        "https://www.mnsenate.gov/journals/2021-2022/20220503101.pdf",
+        "https://www.senate.mn/journals/2021-2022/20220503101.pdf"
+      ],
+      "affectedCells": [
+        "10142:racing",
+        "10403:racing",
+        "10709:racing",
+        "10772:racing",
+        "15284:racing",
+        "15317:racing",
+        "15380:racing",
+        "15381:racing",
+        "15382:racing",
+        "15445:racing",
+        "15466:racing",
+        "15481:racing",
+        "15483:racing",
+        "15485:racing",
+        "15487:racing",
+        "15489:racing",
+        "15491:racing",
+        "15537:racing",
+        "15555:racing",
+        "15556:racing",
+        "15557:racing",
+        "15558:racing",
+        "15559:racing",
+        "15560:racing",
+        "15564:racing"
+      ],
+      "referenceKeys": [
+        "baseline:V4"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.senate.mn/journals/2021-2022/20220503101.pdf",
+          "id": "a1eb6b2f-9121-45e3-86a6-c3c59ab3808e",
+          "source_kind": "senate_journal_pdf",
+          "fetched_at": "2026-10-15T23:32:12.341Z",
+          "http_status": 200,
+          "content_sha256": "77572b5937abc3d37e077192c1baef184ea4c6933b0bb1e5cb4267c2e69c27c8",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        },
+        {
+          "source_url": "https://www.senate.mn/journals/2021-2022/20220503101.pdf",
+          "id": "aadf8d0c-9d0b-40d3-b97c-b407f8829666",
+          "source_kind": "senate_journal_pdf",
+          "fetched_at": "2026-10-02T01:42:17.792Z",
+          "http_status": 200,
+          "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "5",
+          "member_vote_rows": "330",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [
+        {
+          "requested_url": "https://www.mnsenate.gov/journals/2021-2022/20220503101.pdf",
+          "stored_url": "https://www.senate.mn/journals/2021-2022/20220503101.pdf",
+          "id": "a1eb6b2f-9121-45e3-86a6-c3c59ab3808e",
+          "content_sha256": "77572b5937abc3d37e077192c1baef184ea4c6933b0bb1e5cb4267c2e69c27c8",
+          "body_exists": false,
+          "body_hash_match": false
+        },
+        {
+          "requested_url": "https://www.mnsenate.gov/journals/2021-2022/20220503101.pdf",
+          "stored_url": "https://www.senate.mn/journals/2021-2022/20220503101.pdf",
+          "id": "aadf8d0c-9d0b-40d3-b97c-b407f8829666",
+          "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_exists": false,
+          "body_hash_match": false
+        }
+      ],
+      "knownBaselineRollLinks": [
+        {
+          "reference": "baseline:V4",
+          "eventCandidates": [
+            {
+              "eventId": "87ee5a85-b455-4804-8af0-ef1760b43ad6",
+              "sourceDocumentId": "aadf8d0c-9d0b-40d3-b97c-b407f8829666",
+              "externalKey": "257:HF3545:2022-05-03:senate:2",
+              "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "motionText": "The question was taken on the passage of the bill.",
+              "amendmentRef": null,
+              "journalPage": null
+            }
+          ],
+          "reviewStatus": "previously_source_reviewed",
+          "memberReferenceCount": 25,
+          "exactStoredChoiceCount": 25
+        }
+      ],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/",
+      "urls": [
+        "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/"
+      ],
+      "affectedCells": [
+        "15507:sports",
+        "15523:sports",
+        "15527:sports",
+        "15595:sports",
+        "15609:sports",
+        "15636:sports",
+        "15640:sports"
+      ],
+      "referenceKeys": [
+        "baseline:A02"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/",
+          "id": "5c718521-3635-419b-9880-fe5fcd2c69c8",
+          "source_kind": "official_bill_status",
+          "fetched_at": "2026-09-10T04:21:05.522Z",
+          "http_status": 200,
+          "content_sha256": "40774d919676c94fee6cd29a41d8bf377ce3912a3f4c78584112bf328ab1281e",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "9"
+        },
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/",
+          "id": "d8c51f2e-9cea-4feb-b8e8-bfce6b36897a",
+          "source_kind": "revisor_bill_status_process_history",
+          "fetched_at": "2026-09-23T02:39:58.558Z",
+          "http_status": 200,
+          "content_sha256": "2fcccfa0634f99e1c425ba7027bfb3ff2bfbbae42d07ae10a238007164421492",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+      "urls": [
+        "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm"
+      ],
+      "affectedCells": [
+        "15436:safeguards",
+        "15505:safeguards",
+        "15507:safeguards",
+        "15513:safeguards",
+        "15541:safeguards"
+      ],
+      "referenceKeys": [
+        "baseline:M1",
+        "baseline:M2",
+        "baseline:M3",
+        "baseline:M4",
+        "baseline:M5"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "49167421360:1",
+          "body_sha": "4d339c23909b7d6b03da14e69b849e301b5751ee627ffb79bf27f3f75ee39fcd",
+          "body_bytes": "358974",
+          "media_type": "application/vnd.votepredict.2027-preseason-supplemental-original-review+json",
+          "receipt_sha": "adffb9089f1c561bc9c6c612b204864ab6afa16a8d9dd3dd62afc4838d1e63a4",
+          "ledger_match": true,
+          "pdf_signature": false,
+          "exact_body_receipt": true,
+          "url": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm"
+        }
+      ],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.htm",
+          "id": "2f8f6e81-b9c5-4ad2-94e6-97fb55e219e5",
+          "source_kind": "house_journal",
+          "fetched_at": "2026-09-10T01:00:30.173Z",
+          "http_status": 200,
+          "content_sha256": "4d339c23909b7d6b03da14e69b849e301b5751ee627ffb79bf27f3f75ee39fcd",
+          "retained_body_found": true,
+          "retained_body_sha_match": true,
+          "body_bytes": 358974,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "17"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/",
+      "urls": [
+        "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/"
+      ],
+      "affectedCells": [
+        "10403:online_emerging",
+        "15466:online_emerging",
+        "15473:online_emerging",
+        "15541:online_emerging"
+      ],
+      "referenceKeys": [
+        "baseline:A05"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/",
+          "id": "4e46d53f-34a8-4367-a539-3889de78be18",
+          "source_kind": "official_bill_status",
+          "fetched_at": "2026-09-10T04:21:05.200Z",
+          "http_status": 200,
+          "content_sha256": "ece052aae5a2820cb77effbef84179b779880c367185c88f48ee580b2309d984",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "5"
+        },
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/",
+          "id": "8b41df13-ad08-497b-a168-21333300eb6e",
+          "source_kind": "revisor_bill_status_process_history",
+          "fetched_at": "2026-09-23T10:16:01.836Z",
+          "http_status": 200,
+          "content_sha256": "b19ef6fb4413bee42126d427359b312b585c815349472ce0b62de8380a2243a4",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/",
+      "urls": [
+        "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/"
+      ],
+      "affectedCells": [
+        "10123:online_emerging",
+        "15396:online_emerging",
+        "15523:online_emerging",
+        "15552:online_emerging"
+      ],
+      "referenceKeys": [
+        "baseline:A23"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/",
+          "id": "8c28b259-b486-4828-aba6-1a48357e4346",
+          "source_kind": "revisor_bill_status_process_history",
+          "fetched_at": "2026-09-23T06:41:11.909Z",
+          "http_status": 200,
+          "content_sha256": "9c59bfc914057074ce9e5544cf06c308fb43a7a47b959aa915f9be103c8a73f0",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        },
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/",
+          "id": "c9eabf53-216c-4b83-a890-f5fcc00bd1fa",
+          "source_kind": "official_bill_status",
+          "fetched_at": "2026-09-10T04:21:05.197Z",
+          "http_status": 200,
+          "content_sha256": "eb1d024afc263411113f745629f5abd9e2499506715698008d40b9ec8805f873",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "5"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/",
+      "urls": [
+        "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/"
+      ],
+      "affectedCells": [
+        "10403:online_emerging",
+        "15473:online_emerging",
+        "15541:online_emerging"
+      ],
+      "referenceKeys": [
+        "baseline:A04"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/",
+          "id": "5d0997b1-3263-4a24-80b1-f3f4fc21b8e7",
+          "source_kind": "official_bill_status",
+          "fetched_at": "2026-09-10T04:21:05.205Z",
+          "http_status": 200,
+          "content_sha256": "c50286db4f00c1fe898703f50beb06a3a03633514483b79f7905bbe0e045f37a",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "5"
+        },
+        {
+          "source_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/",
+          "id": "e462e320-c289-4fc4-b5ea-d2eda818e9ca",
+          "source_kind": "revisor_bill_status_process_history",
+          "fetched_at": "2026-09-23T10:12:11.056Z",
+          "http_status": 200,
+          "content_sha256": "d25024a86f741d3475621a1dc63e59347727622669052e4910c38d74ae2c0b4d",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "0"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf",
+      "urls": [
+        "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf"
+      ],
+      "affectedCells": [
+        "10123:lottery",
+        "10123:online_emerging"
+      ],
+      "referenceKeys": [
+        "standalone:standalone-2014-SF2642-Davids-lottery-amendment-motion"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "49180000410:1",
+          "body_sha": "56d374264843726b5d67a2f971d12b78a538b02afe7103d17912f386ff5a5b14",
+          "body_bytes": "1411404",
+          "media_type": "application/vnd.votepredict.2027-preseason-additional-mn-original-review+json",
+          "receipt_sha": "6d382fd77afddb66f57203788e4837f9d14dd407705113c6a30de4bee8faa97a",
+          "ledger_match": true,
+          "pdf_signature": true,
+          "exact_body_receipt": true,
+          "url": "https://www.house.mn.gov/cco/journals/2013-14/J0506098.pdf"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://kristyjanigoformn.com/priorities/",
+      "urls": [
+        "https://kristyjanigoformn.com/priorities/"
+      ],
+      "affectedCells": [
+        "15693:charitable",
+        "15693:tax_revenue_regulation"
+      ],
+      "referenceKeys": [
+        "baseline:15693:statement:0"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_existing_policy_provenance_review",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "46153502912:1",
+          "body_sha": "e6c7b80ffb4a69f9a9749793ec6a4dbc5c94d4ad1c1789fbef86203e46da1bfb",
+          "body_bytes": "228270",
+          "media_type": "application/vnd.votepredict.2027-preseason-source-review+json",
+          "receipt_sha": "531698ba8668ca03d9601c179bdde7ef7c05bc29508e2284e442d96001e03ba7",
+          "ledger_match": false,
+          "pdf_signature": false,
+          "exact_body_receipt": true,
+          "url": "https://kristyjanigoformn.com/priorities/"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://ivoterguide.com/candidate/94149",
+      "urls": [
+        "https://ivoterguide.com/candidate/94149"
+      ],
+      "affectedCells": [
+        "15658:general_expansion"
+      ],
+      "referenceKeys": [
+        "baseline:15658:statement:0"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_existing_policy_provenance_review",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "45941461152:1",
+          "body_sha": "ba6735366070e877c4c73143f97fe32015bd9bac1ac7c4d9cd636dfe1eb63ee8",
+          "body_bytes": "154889",
+          "media_type": "application/vnd.votepredict.2027-preseason-source-review+json",
+          "receipt_sha": "9a3ad00e923a4f707f320316e0930029ffc062651a4703792c44688847a112dc",
+          "ledger_match": false,
+          "pdf_signature": false,
+          "exact_body_receipt": true,
+          "url": "https://ivoterguide.com/candidate/94149"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.house.mn.gov/sessiondaily/Story/17445",
+      "urls": [
+        "https://www.house.mn.gov/sessiondaily/Story/17445"
+      ],
+      "affectedCells": [
+        "15350:safeguards"
+      ],
+      "referenceKeys": [
+        "baseline:15350:statement:0"
+      ],
+      "priorTriage": "check_existing_canonical_documents_and_aliases_first",
+      "disposition": "existing_canonical_metadata_no_verified_original_preflight",
+      "exactOriginalCandidates": [],
+      "canonicalDocuments": [
+        {
+          "source_url": "https://www.house.mn.gov/sessiondaily/Story/17445",
+          "id": "e2aa33cb-bd8b-4d52-b022-77ea22e734f1",
+          "source_kind": "official_news",
+          "fetched_at": "2026-09-10T04:21:05.315Z",
+          "http_status": 200,
+          "content_sha256": "90049f2cbbbe62ccc722ef8965811c44f4c10f48b2dc2ee1daad8d15102f251b",
+          "retained_body_found": false,
+          "retained_body_sha_match": null,
+          "body_bytes": null,
+          "text_rows": "0",
+          "exact_text_hash_rows": "0",
+          "vote_events": "0",
+          "member_vote_rows": "0",
+          "evidence_rows": "1"
+        }
+      ],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-21-017.pdf",
+      "urls": [
+        "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-21-017.pdf"
+      ],
+      "affectedCells": [
+        "15701:lottery"
+      ],
+      "referenceKeys": [
+        "baseline:15701:additionalGovernmentVoteLeads:0",
+        "baseline:15701:additionalGovernmentVoteLeads:4"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "47663053740:1",
+          "body_sha": "396717381e77474062d37468ee33f53d35cf1b24c847cb87bd8c97414daaeae8",
+          "body_bytes": "67793",
+          "media_type": "application/vnd.votepredict.2027-preseason-source-review+json",
+          "receipt_sha": "dbddae4066af7cd344bb8f5e03ea3dc52dc69ea0fbfc8cb9fcccfe4d46e74466",
+          "ledger_match": true,
+          "pdf_signature": true,
+          "exact_body_receipt": true,
+          "url": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-21-017.pdf"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf",
+      "urls": [
+        "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf"
+      ],
+      "affectedCells": [
+        "15701:lottery"
+      ],
+      "referenceKeys": [
+        "baseline:15701:additionalGovernmentVoteLeads:1"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "47663053740:1",
+          "body_sha": "876a5c385906c7dd72d77362c4b7f646cd1e7e9cd37272d94af66d1b7467f2b1",
+          "body_bytes": "230321",
+          "media_type": "application/vnd.votepredict.2027-preseason-source-review+json",
+          "receipt_sha": "94a210a8b4e03eeb1a1cb9e81bad7e8ef1046a64dd98d179a2dc70d65dcae536",
+          "ledger_match": true,
+          "pdf_signature": true,
+          "exact_body_receipt": true,
+          "url": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-07-18-063.pdf",
+      "urls": [
+        "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-07-18-063.pdf"
+      ],
+      "affectedCells": [
+        "15701:lottery"
+      ],
+      "referenceKeys": [
+        "baseline:15701:additionalGovernmentVoteLeads:2"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "47663053740:1",
+          "body_sha": "d0efb3d3d98355c3306488f16378ec068e8c1711b5790435e649db353e5511ef",
+          "body_bytes": "203816",
+          "media_type": "application/vnd.votepredict.2027-preseason-source-review+json",
+          "receipt_sha": "750680af3ba1901a1e970e5d509d693084913d7027e26ac24bba97a406c47e2a",
+          "ledger_match": true,
+          "pdf_signature": true,
+          "exact_body_receipt": true,
+          "url": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-07-18-063.pdf"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    },
+    {
+      "sourceGroup": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf",
+      "urls": [
+        "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf"
+      ],
+      "affectedCells": [
+        "15701:lottery"
+      ],
+      "referenceKeys": [
+        "baseline:15701:additionalGovernmentVoteLeads:5"
+      ],
+      "priorTriage": "reuse_retained_original_candidate_verify_exact_semantics",
+      "disposition": "reuse_exact_original_check_proposal_scope",
+      "exactOriginalCandidates": [
+        {
+          "run_id": "47663053740:1",
+          "body_sha": "558eb248cc08442c409897b530dca3bfdae5a0f23a6a3217dc0476b244fad79a",
+          "body_bytes": "135504",
+          "media_type": "application/vnd.votepredict.2027-preseason-source-review+json",
+          "receipt_sha": "7107f514c4b6d7f45357be1e6a3ef7764137a2056dd97088d352321009c2c7eb",
+          "ledger_match": true,
+          "pdf_signature": true,
+          "exact_body_receipt": true,
+          "url": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf"
+        }
+      ],
+      "canonicalDocuments": [],
+      "alternateDocumentCandidates": [],
+      "knownBaselineRollLinks": [],
+      "acquisitionAuthorized": false,
+      "productionAdmission": false
+    }
+  ],
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
