@@ -19,7 +19,7 @@ test('accepted paired reader preserves all actual member totals and exact prior 
  assert.equal(votes.filter(v=>v.baseline).length,388);
  assert.equal(votes.filter(v=>v.aliasReview!==null).length,3);
  const layout=votes.find(v=>v.layoutBlock!==null)!;
- assert.equal(layout.key,'15393:239:HF5:2013-03-04:670:25');assert.equal(layout.layoutBlock,5253);assert.equal(layout.choice,'yea');assert.equal(layout.yeas,72);assert.equal(layout.nays,58);
+ assert.equal(layout.key,'15393:239:HF5:2013-03-04:670:25');assert.equal(layout.layoutBlock,5253);assert.equal(layout.bill,'HF5');assert.equal(layout.publisherDate,'2013-03-04');assert.equal(layout.sessionKey,'239');assert.equal(layout.page,'670');assert.equal(layout.choice,'yea');assert.equal(layout.yeas,72);assert.equal(layout.nays,58);
 });
 test('paired reader rejects missing, duplicate, cross-member and altered receipt or tuple',()=>{
  const id='15393',rows=memberRows(id);
