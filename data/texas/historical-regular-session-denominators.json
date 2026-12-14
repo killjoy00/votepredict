@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "jurisdiction": "us-tx",
+  "asOf": "2026-12-14",
+  "sourceUrl": "https://www.lrl.texas.gov/sessions/billStatistics.cfm",
+  "scope": "Filed measures in regular sessions only. Counts are coverage targets, not downloaded, introduced, final passage or admitted training records.",
+  "sessions": [
+    {
+      "session": "87R",
+      "HB": 4671,
+      "SB": 2256,
+      "HJR": 163,
+      "SJR": 58,
+      "HCR": 119,
+      "SCR": 60,
+      "HR": 2100,
+      "SR": 572,
+      "total": 9999
+    },
+    {
+      "session": "88R",
+      "HB": 5413,
+      "SB": 2633,
+      "HJR": 206,
+      "SJR": 93,
+      "HCR": 123,
+      "SCR": 62,
+      "HR": 2543,
+      "SR": 734,
+      "total": 11807
+    },
+    {
+      "session": "89R",
+      "HB": 5644,
+      "SB": 3075,
+      "HJR": 208,
+      "SJR": 87,
+      "HCR": 168,
+      "SCR": 58,
+      "HR": 1540,
+      "SR": 723,
+      "total": 11503
+    }
+  ]
+}
