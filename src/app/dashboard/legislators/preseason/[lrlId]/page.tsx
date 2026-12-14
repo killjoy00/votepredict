@@ -19,7 +19,7 @@ import {OlsonReviewedDecisions,reviewOlsonForDisplay} from '../olson-reviewed-de
 import MinnesotaVoteBrowser from '../minnesota-vote-browser';
 import MinnesotaPairedBrowser from '../minnesota-paired-browser';
 import {isMinnesotaPairedMember,readMinnesotaPairedVotes,withoutPairedLegacy} from '@/legislators/preseason-minnesota-paired-reader';
-import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay,sampledEmptyMessage} from '@/legislators/preseason-minnesota-display';
+import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay,sampledEmptyMessage,hasDisputedTally} from '@/legislators/preseason-minnesota-display';
 
 export const dynamic='force-dynamic';
 const money=(v:number|undefined)=>v===undefined?'Not verified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100);
@@ -235,7 +235,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
             <h2>Recovered original voting records</h2>
             {!recovered?<p>Original verification is temporarily unavailable.</p>:<>
               <p>{recovered.choices.length} existing named Minnesota House choices from the legacy collection of {recovered.houseDocuments} retained source document(s). These can overlap the sampled historical records above; do not add the counts. Zero reviewed choices does not mean no prior service.</p>
-              <p className={preview.note}>Named choice, date and printed tally matched. Exact motion text, substantive topic and outcome require further review; no forecasting use.</p>
+              <p className={preview.note}>The named choice and date match the retained roll call.{recovered.choices.some(v=>hasDisputedTally(member.lrlId,v.key))?' The House journal gives a different tally for SF4062 on page 12416, so that tally is withheld.':''} Exact motion text, substantive topic and outcome require further review. These records are excluded from forecasts.</p>
               <MinnesotaVoteBrowser records={recoveredMinnesotaDisplay(recovered.choices)} evidenceKind="recovered" originalMemberId={member.lrlId}/>
               <h3>Retained government source documents</h3>
               {!recovered.documents.length?<p>No retained reviewed-source originals available for this category.</p>:recovered.documents.map(d=><details className={preview.record} key={d.sourceUrl}><summary><strong>{d.publisher}</strong> · Pages {d.pages.join('–')}</summary>

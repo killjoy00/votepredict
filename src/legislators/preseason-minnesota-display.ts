@@ -47,9 +47,6 @@ export function sampledEmptyMessage(originalSampleCount:number){
 
 // #1697 OFFICIAL_CONFLICT applies to one roll, even if paired records are unavailable.
 // Keep the legacy document accessible without presenting a disputed count as settled.
-export function legacyTallyLabel(v:Pick<MinnesotaDisplayVote,'kind'|'key'|'yeas'|'nays'>,memberId?:string){
- if(v.kind==='recovered'&&memberId==='15496'&&v.key==='257:SF4062:2022-04-28:12416:3'){
-  return 'Tally withheld. The House roll call and journal disagree.';
- }
- return 'Printed tally '+v.yeas+' Yes / '+v.nays+' No';
+export function hasDisputedTally(memberId:string|undefined,eventKey:string){
+ return memberId==='15496'&&eventKey==='257:SF4062:2022-04-28:12416:3';
 }
