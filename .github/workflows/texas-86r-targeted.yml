@@ -1,0 +1,29 @@
+name: Texas 86R targeted sponsorship discovery
+on:
+  pull_request:
+    paths:
+      - scripts/collect-texas-86r-targeted.py
+      - scripts/test-texas-86r-targeted.py
+      - .github/workflows/texas-86r-targeted.yml
+permissions:
+  contents: read
+concurrency:
+  group: texas-86r-targeted-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  public-sources:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1804-roster-history'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/collect-texas-86r-targeted.py --output artifacts/texas-86r-targeted
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-86r-targeted-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-86r-targeted/
+          if-no-files-found: warn
+          retention-days: 30
