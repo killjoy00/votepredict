@@ -27,7 +27,9 @@ RACE = re.compile(r"^\s*STATE\s+(SENATOR|REPRESENTATIVE),?\s+DISTRICT\s+(\d+)\b"
 CANDIDATE = re.compile(r"^\s*(.+?)\s{2,}(REP|DEM|LIB|GRE|IND|WRI|OTH|UNA)\s+([\d,]+)\s+[\d.]+\s*%\s*$", re.I)
 TOTAL = re.compile(r"^\s*Total\s+([\d,]+)\s*$", re.I)
 OTHER_OFFICE = re.compile(r"^\s*(?:U\.\s*S\.|JUSTICE,|JUDGE,|DISTRICT JUDGE|CHIEF JUSTICE|MEMBER,|COUNTY|RAILROAD|GOVERNOR|ATTORNEY GENERAL|LIEUTENANT GOVERNOR)\b", re.I)
-BILL_XML = re.compile(r"^(HB|SB)0*(\d+)\.xml$", re.I)
+BILL_XML = re.compile(r"^(HB|SB)\s*0*(\d+)\.xml$", re.I)
+BILL_GROUP = re.compile(r"^(HB|SB)(\d{5})_\1(\d{5})$", re.I)
+NAME_CONTINUATION = re.compile(r"^[A-Z][A-Z .\-\'()\"]{0,47}$")
 HTTP_SOURCES = {
     "canvass": CANVASS,
     "senate-directory": "https://senate.texas.gov/members.php?lang=en",
@@ -64,7 +66,8 @@ def parse_canvass(layout):
     races = {}
     current = None
     for page, body in enumerate(layout.split("\f"), 1):
-        for line in body.splitlines():
+        lines = body.splitlines()
+        for i, line in enumerate(lines):
             header = RACE.match(line)
             if header:
                 chamber = "senate" if header[1].upper() == "SENATOR" else "house"
@@ -90,8 +93,15 @@ def parse_canvass(layout):
                 continue
             candidate = CANDIDATE.match(line)
             if candidate:
+                raw_name = candidate[1]
+                # PDF continuation is flush-left, immediately after the vote row.
+                # A column-aligned total or new district header cannot match.
+                if i + 1 < len(lines) and NAME_CONTINUATION.fullmatch(lines[i + 1]):
+                    continuation = lines[i + 1]
+                    if not RACE.match(continuation) and not OTHER_OFFICE.match(continuation) and continuation not in ("TOTAL", "PAGE"):
+                        raw_name += " " + continuation
                 current["candidates"].append({
-                    "sourceName": normalized_name(candidate[1]),
+                    "sourceName": normalized_name(raw_name),
                     "party": candidate[2].upper(),
                     "votes": int(candidate[3].replace(",", "")),
                     "pdfPage": page,
@@ -156,6 +166,7 @@ class Collector:
         self.receipts = []
         self.failures = []
         self.total_bytes = 0
+        self.inventories = []
 
     def retain(self, label, source, data, suffix, details=None):
         if not data or self.total_bytes + len(data) > MAX_TOTAL:
@@ -232,46 +243,89 @@ class Collector:
                 self.ftp_file(ftp, f"{session}-history-index", base + "/billhistory/history.xml", 24 * MIB, ".xml")
             except Exception as exc:
                 self.fail(f"{session}-history-index", exc)
-                return
-            # Sample one group per chamber (not a claim of full coverage).
-            for chamber, prefix in (("house_bills", "HB"), ("senate_bills", "SB")):
-                label = f"{session}-{prefix}"
-                try:
-                    directory = base + "/billhistory/" + chamber
-                    groups = [g for g in self.names(ftp, directory) if re.fullmatch(r"[0-9]+(?:[-_][0-9]+)?", g)]
-                    if not groups:
-                        raise ValueError("no recognized numeric bill group; inspect directory layout")
-                    group = groups[0]
-                    files = self.names(ftp, directory + "/" + group)
-                    bills = [f for f in files if (m := BILL_XML.fullmatch(f)) and m[1].upper() == prefix]
-                    if not bills:
-                        raise ValueError("no recognized individual history files")
-                    filename = bills[0]
-                    self.ftp_file(ftp, label + "-history-sample", directory + "/" + group + "/" + filename, 2 * MIB, ".xml")
-                    # The actual introduced-text directory is independently checked
-                    # rather than inventing a version from bill history.
-                    text_dir = base + "/billtext/html/" + chamber + "/" + group
-                    num = int(BILL_XML.fullmatch(filename)[2])
-                    expected = f"{prefix}{num:05d}I.HTM"
+        # history.xml is a change index, not the full filed-bill denominator.
+        # Enumerate the officially published FTP directories, not public web pages.
+        for chamber, prefix in (("house_bills", "HB"), ("senate_bills", "SB")):
+            label = f"{session}-{prefix}"
+            directory = base + "/billhistory/" + chamber
+            records = {}
+            groups = []
+            expected = next(x[prefix] for x in json.loads(DENOMINATORS.read_text())["sessions"]
+                            if x["session"].lower() == session)
+            inventory = {"session": session.upper(), "chamber": prefix, "directory": "ftp://" + FTP_HOST + directory,
+                         "expectedFiledBills": expected, "observedAt": now(), "groups": groups,
+                         "records": [], "completeListing": False}
+            self.inventories.append(inventory)
+            try:
+                with ftplib.FTP(FTP_HOST, timeout=15) as ftp:
+                    ftp.login()
+                    names = self.names(ftp, directory)
+                    groups.extend(g for g in names if (m := BILL_GROUP.fullmatch(g)) and m[1].upper() == prefix)
+                    if not groups or len(groups) > 80:
+                        raise ValueError("unexpected group inventory: " + str(names[:12]))
+                    for group in groups:
+                        match = BILL_GROUP.fullmatch(group)
+                        low, high = int(match[2]), int(match[3])
+                        if not 1 <= low <= high <= 99999 or high - low > 100:
+                            raise ValueError("invalid bill group " + group)
+                        group_path = directory + "/" + group
+                        for filename in self.names(ftp, group_path):
+                            m = BILL_XML.fullmatch(filename)
+                            if not m or m[1].upper() != prefix:
+                                continue
+                            number = int(m[2])
+                            if not low <= number <= high or number in records:
+                                raise ValueError("out-of-range or duplicate bill " + filename)
+                            records[number] = {"bill": f"{prefix} {number}", "number": number,
+                                               "group": group, "path": group_path + "/" + filename}
+                        if len(records) > 10000:
+                            raise ValueError("bill inventory cap exceeded")
+                    inventory["completeListing"] = True
+            except Exception as exc:
+                self.fail(label + "-inventory", exc)
+            finally:
+                inventory["records"] = [records[n] for n in sorted(records)]
+                inventory["listedCount"] = len(records)
+                inventory["countDifference"] = len(records) - expected
+            if not records:
+                continue
+            first = records[min(records)]
+            try:
+                with ftplib.FTP(FTP_HOST, timeout=15) as ftp:
+                    ftp.login()
+                    self.ftp_file(ftp, label + "-history-sample", first["path"], 2 * MIB, ".xml")
+            except Exception as exc:
+                self.fail(label + "-history-sample", exc)
+            try:
+                with ftplib.FTP(FTP_HOST, timeout=15) as ftp:
+                    ftp.login()
+                    text_dir = base + "/billtext/html/" + chamber + "/" + first["group"]
+                    expected_name = f"{prefix}{first['number']:05d}I"
                     texts = self.names(ftp, text_dir)
-                    found = next((f for f in texts if f.upper() == expected), None)
-                    if found:
-                        self.ftp_file(ftp, label + "-introduced-text-sample", text_dir + "/" + found, 2 * MIB, ".html")
-                    else:
-                        self.fail(label + "-introduced-text-sample", "introduced HTML not found at inspected listing")
-                except Exception as exc:
-                    self.fail(label, exc)
-                    # Do not continue on a potentially desynchronized FTP stream.
-                    return
+                    found = next((f for f in texts if f.upper() in (expected_name + ".HTM", expected_name + ".HTML")), None)
+                    if not found:
+                        raise ValueError("introduced HTML not found; sample names " + str(texts[:8]))
+                    self.ftp_file(ftp, label + "-introduced-text-sample", text_dir + "/" + found, 2 * MIB, ".html")
+            except Exception as exc:
+                self.fail(label + "-introduced-text-sample", exc)
+        for name in ("housefiled.htm", "senatefiled.htm"):
+            try:
+                with ftplib.FTP(FTP_HOST, timeout=15) as ftp:
+                    ftp.login()
+                    self.ftp_file(ftp, f"{session}-{name}", base + "/reports/" + name, 8 * MIB, ".html")
+            except Exception as exc:
+                self.fail(f"{session}-{name}", exc)
 
     def write_manifest(self):
+        (self.output / "history-inventory.json").write_text(json.dumps(self.inventories, indent=2) + "\n")
+        summary = [{k: v for k, v in i.items() if k not in ("groups", "records")} for i in self.inventories]
         manifest = {"schemaVersion": 1, "scope": "bounded keyless discovery; no DB or model admission",
                     "completedAt": now(), "totalBytes": self.total_bytes,
-                    "receipts": self.receipts, "unresolved": self.failures,
+                    "receipts": self.receipts, "unresolved": self.failures, "historyInventory": summary,
                     "historicalCoverageTargets": json.loads(DENOMINATORS.read_text())}
         (self.output / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
         print(json.dumps({"retained": len(self.receipts), "bytes": self.total_bytes,
-                          "unresolved": self.failures}, ensure_ascii=False))
+                          "unresolved": self.failures, "inventory": summary}, ensure_ascii=False))
 
 
 def main():
