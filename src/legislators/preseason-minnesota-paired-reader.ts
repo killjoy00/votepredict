@@ -29,6 +29,28 @@ function pinned(name:string,digest:string){
  requireExact(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===digest,'immutable artifact mismatch');
  return bytes.toString('utf8');
 }
+// Keep the acceptance SQL and its exact Git pin unchanged. These scoped query
+// rewrites only precompute predicates, remove unrelated URLs/run IDs and replace
+// the correlated unique-receipt count with its equivalent window count. Never
+// filter on a *known* receipt digest before the all-receipts duplicate check.
+function optimizeScopedQuery(input:string){
+ let sql=input;
+ function replaceExact(before:string,after:string,expected=1){
+  const parts=sql.split(before);
+  requireExact(parts.length===expected+1,'scoped query rewrite shape');
+  sql=parts.join(after);
+ }
+ replaceExact("receipts AS MATERIALIZED (SELECT sha256,media_type,body,convert_from(body,'UTF8')::jsonb v","receipt_values AS MATERIALIZED (SELECT sha256,media_type,body,convert_from(body,'UTF8')::jsonb v");
+ replaceExact("events AS MATERIALIZED (SELECT sha256,body,convert_from(body,'UTF8')::jsonb v","receipts AS MATERIALIZED (SELECT sha256,media_type,v,coalesce(v->>'sourceUrl',v->'receipt'->>'url') AS source_url,encode(sha256(body),'hex')=sha256 AS hash_valid FROM receipt_values WHERE coalesce(v->>'sourceUrl',v->'receipt'->>'url') IN (SELECT u FROM pins)),\nevent_values AS MATERIALIZED (SELECT sha256,body,convert_from(body,'UTF8')::jsonb v");
+ replaceExact("checked AS MATERIALIZED (","events AS MATERIALIZED (SELECT sha256,v,encode(sha256(body),'hex')=sha256 AS hash_valid FROM event_values WHERE v->>'runId' IN (SELECT v->>'runId' FROM receipts)),\nchecked AS MATERIALIZED (");
+ replaceExact("encode(sha256(r.body),'hex')=r.sha256","r.hash_valid",3);
+ replaceExact("encode(sha256(s.body),'hex')=s.sha256","s.hash_valid",2);
+ replaceExact("encode(sha256(t.body),'hex')=t.sha256","t.hash_valid",2);
+ replaceExact("coalesce(r.v->>'sourceUrl',r.v->'receipt'->>'url')=p.u","r.source_url=p.u");
+ replaceExact("unique_receipts AS MATERIALIZED (SELECT * FROM verified_receipts v WHERE (SELECT count(*) FROM verified_receipts w WHERE w.i=v.i)=1)","unique_receipts AS MATERIALIZED (SELECT * FROM (SELECT v.*,count(*) OVER (PARTITION BY i) AS match_count FROM verified_receipts v) counted WHERE match_count=1)");
+ return sql;
+}
+
 let frozen:Frozen|undefined;
 function load():Frozen{
  if(frozen)return frozen;
@@ -48,7 +70,7 @@ function load():Frozen{
  const sqlPins=JSON.parse(source.slice(p0,p1).replaceAll("''","'")) as SqlPin[];
  const routeRows=JSON.parse(source.slice(r0,r1).replaceAll("''","'")) as SqlRoute[];
  const separator='\n), routes AS MATERIALIZED';
- const query=(source.slice(start,p0-1)+'$1'+source.slice(p1+1,r0-1)+'$2'+source.slice(r1+1,end)).replace(separator,'\n WHERE p.h IS NOT NULL'+separator);
+ const query=optimizeScopedQuery((source.slice(start,p0-1)+'$1'+source.slice(p1+1,r0-1)+'$2'+source.slice(r1+1,end)).replace(separator,'\n WHERE p.h IS NOT NULL'+separator));
  requireExact(query.includes('WHERE p.h IS NOT NULL')&&sqlPins.length===c.pins.length&&routeRows.length===c.rows.length,'query scope');
  const tuples=new Map(c.rows.map(x=>[x.key,x])),routes=new Map(routeRows.map(x=>[x.k,x]));
  requireExact(tuples.size===2297&&routes.size===2297&&new Set(expected.map(x=>x.canonical)).size===2297&&new Set(expected.map(x=>x.key)).size===2297,'unique keys');
