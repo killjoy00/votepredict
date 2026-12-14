@@ -89,6 +89,7 @@ export function checkReadback(c:Contract,s:Readback){
  for(const p of c.pins){assert(hash(p.sha256)&&Number.isInteger(p.bytes)&&p.bytes>0);const xs=pinBatches.get(p.batch)??[];xs.push(p);pinBatches.set(p.batch,xs);}
  unique(batches.map(x=>x.b),pinBatches.size,'batch census');
  const full=new Set<string>();
+ const startsByDay=new Map<string,number>();
  const terminalByBatch=new Map<string,{start:Ledger;terminal:Ledger}>();
  for(const batch of batches){
    const ps=pinBatches.get(batch.b);assert(ps,'unknown batch '+batch.b);
@@ -103,6 +104,14 @@ export function checkReadback(c:Contract,s:Readback){
    const start=events.find(e=>e.state==='started'),terminal=events.find(e=>e.state==='completed');assert(start&&terminal,'terminal success required '+batch.b);
    for(const e of events){assert(e.hash_valid===true&&hash(e.sha256)&&run(e.run_id));assert.equal(e.auth,'existing-protected-neon-role-switch');}
    assert.equal(start.run_id,terminal.run_id);assert.equal(start.day,terminal.day);assert.notEqual(start.sha256,terminal.sha256);
+   // The census covers only the planned batches. Other starts can count toward the daily total.
+   assert(typeof start.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(start.day),'ledger day format');
+   const date=new Date(start.day+'T00:00:00Z');
+   assert(Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===start.day,'invalid ledger day');
+   assert(start.day<=daily.chicago_day,'ledger day after snapshot');
+   const count=(startsByDay.get(start.day)??0)+1;
+   assert(count<=(start.day===daily.chicago_day?daily.starts:10),'ledger starts exceed daily count');
+   startsByDay.set(start.day,count);
    assert.equal(start.summary,null);
    const t=terminal.summary;assert(t,'terminal summary');
    assert.equal(t.batch,batch.b);assert.equal(t.targets,ps.length);assert.equal(t.attempted,ps.length);assert.equal(t.rawBodiesRetained,ps.length);
@@ -121,6 +130,22 @@ export function checkReadback(c:Contract,s:Readback){
  const rows=s.results[6].rows;
  unique(rows.map(x=>x.key),expected.length,'actual paired keys');
  unique(rows.map(x=>x.canonical),expected.length,'actual canonical keys');
+ // Pre-existing detail runs are outside the batch census. Each run still has one
+ // start and terminal event, including historical partial failures.
+ const eventsByRun=new Map<string,string>();
+ const runByEvent=new Map<string,string>();
+ function bindEvents(runId:string,start:string,terminal:string){
+   const pair=start+':'+terminal;
+   const previous=eventsByRun.get(runId);
+   assert(previous===undefined||previous===pair,'inconsistent ledger events for run');
+   eventsByRun.set(runId,pair);
+   for(const digest of [start,terminal]){
+     const owner=runByEvent.get(digest);
+     assert(owner===undefined||owner===runId,'ledger event reused across runs');
+     runByEvent.set(digest,runId);
+   }
+ }
+ for(const {start,terminal} of terminalByBatch.values())bindEvents(start.run_id,start.sha256,terminal.sha256);
  const pinBindings=new Map<number,string>();
  const receiptPins=new Map<string,number>();
  function bind(index:number,receipt:unknown,runId:unknown,start:unknown,terminal:unknown){
@@ -128,6 +153,7 @@ export function checkReadback(c:Contract,s:Readback){
    const p=c.pins[index];assert(p);
    if(p.batch==='existing-detail'){assert.equal(receipt,p.receipt);assert.equal(runId,p.run);}
    else{const e=terminalByBatch.get(p.batch);assert(e);assert.equal(runId,e.start.run_id);assert.equal(start,e.start.sha256);assert.equal(terminal,e.terminal.sha256);}
+   bindEvents(runId,start,terminal);
    const binding=[receipt,runId,start,terminal].join(':');
    if(pinBindings.has(index))assert.equal(pinBindings.get(index),binding,'inconsistent source receipt');else pinBindings.set(index,binding);
    if(receiptPins.has(receipt))assert.equal(receiptPins.get(receipt),index,'receipt used for different source');else receiptPins.set(receipt,index);

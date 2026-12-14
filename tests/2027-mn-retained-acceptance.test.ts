@@ -32,6 +32,37 @@ test('negative controls fail closed',()=>{
  ];
  for(const mutate of cases){const s=live();mutate(s);assert.throws(()=>checkReadback(c,s));}
 });
+test('ledger days and starts must fit the snapshot, allowing other batches in the daily total',()=>{
+ const original=live();
+ const daily=original.results[2].rows[0];
+ const starts=original.results[3].rows.filter(r=>r.section==='ledger'&&(r.result as {state:string}).state==='started');
+ assert.equal(starts.length,9);
+ assert.equal(daily.starts,10);
+ daily.starts=9;
+ assert.equal(checkReadback(c,original).paired,647);
+ daily.starts=8;
+ assert.throws(()=>checkReadback(c,original),/ledger starts exceed daily count/);
+ for(const day of ['2026-12-14','2026-11-31','',null]){
+  const s=live();
+  for(const row of s.results[3].rows){
+   const event=row.result as {batch:string;day:unknown};
+   if(row.section==='ledger'&&event.batch==='additional-mn-original-1')event.day=day;
+  }
+  assert.throws(()=>checkReadback(c,s),/ledger day/);
+ }
+});
+test('existing details sharing a run must agree on both events across distinct receipts',()=>{
+ for(const field of ['detail_start_sha','detail_terminal_sha']){
+  const s=live(),rows=s.results[6].rows;
+  const first=rows[0],other=rows.find(r=>r.detail_run_id===first.detail_run_id&&r.detail_receipt!==first.detail_receipt);
+  assert(other);
+  for(const row of rows)if(row.detail_receipt===other.detail_receipt)row[field]='f'.repeat(64);
+  assert.throws(()=>checkReadback(c,s),/inconsistent ledger events for run/);
+ }
+ const s=live(),rows=s.results[6].rows;
+ for(const row of rows)if(row.detail_run_id===rows[0].detail_run_id)row.detail_start_sha=rows[0].journal_start_sha;
+ assert.throws(()=>checkReadback(c,s),/ledger event reused across runs/);
+});
 // These are intentionally synthetic future captures, not production claims.
 function simulate(n:number){
  const s=live(),census=s.results[3].rows,rows=s.results[6].rows;
@@ -54,6 +85,13 @@ function simulate(n:number){
  s.results[3].totalRowCount=census.length;s.results[6].totalRowCount=rows.length;
  return s;
 }
+test('a prior day cannot contain more than ten planned starts',()=>{
+ const s=simulate(2);
+ for(const row of s.results[3].rows){
+  if(row.section==='ledger')(row.result as {day:string}).day='2026-12-13';
+ }
+ assert.throws(()=>checkReadback(c,s),/ledger starts exceed daily count/);
+});
 test('all nine synthetic future checkpoints agree with frozen projections',()=>{
  const projections=[1233,1473,1623,1772,1847,1922,2048,2233,2297];
  for(let i=1;i<=9;i++){const out=checkReadback(c,simulate(i));assert.equal(out.paired,projections[i-1]);assert.equal(out.baselinePaired,388);assert.equal(out.activationAllowed,false);}
