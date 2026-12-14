@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-14",
-  "sourceStatus": "web-inspected seed; original bytes not retained; not a verified seated roster",
+  "sourceStatus": "web-inspected seed; initial signed PDF retained in run 49414584085, artifact 16818034675; not a verified seated roster",
   "expectedSeats": {
     "house": 150,
     "senate": 31
@@ -81,11 +81,11 @@
       "sourceName": "KEITH BELL",
       "party": "REP",
       "votes": 44595,
-      "raceTotal": 79643,
+      "raceTotal": 77545,
       "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
       "sourcePdfPage": 17,
       "canvassDate": "2026-12-04",
-      "note": "Signed statewide canvass; certificate, identity crosswalk and qualification not independently verified."
+      "note": "Signed statewide canvass; certificate, identity crosswalk and qualification not independently verified. Race total corrected against original signed PDF."
     },
     {
       "jurisdiction": "us-tx",
@@ -100,11 +100,11 @@
       "sourceName": "COLE HEFNER",
       "party": "REP",
       "votes": 54287,
-      "raceTotal": 69033,
+      "raceTotal": 70546,
       "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
       "sourcePdfPage": 17,
       "canvassDate": "2026-12-04",
-      "note": "Signed statewide canvass; certificate, identity crosswalk and qualification not independently verified."
+      "note": "Signed statewide canvass; certificate, identity crosswalk and qualification not independently verified. Race total corrected against original signed PDF."
     },
     {
       "jurisdiction": "us-tx",
@@ -2110,11 +2110,11 @@
       "sourceName": "BOB HALL",
       "party": "REP",
       "votes": 180866,
-      "raceTotal": 352074,
+      "raceTotal": 352174,
       "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
       "sourcePdfPage": 14,
       "canvassDate": "2026-12-04",
-      "note": "Signed statewide canvass; certificate, identity crosswalk and qualification not independently verified."
+      "note": "Signed statewide canvass; certificate, identity crosswalk and qualification not independently verified. Race total corrected against original signed PDF."
     },
     {
       "jurisdiction": "us-tx",
