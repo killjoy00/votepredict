@@ -26,8 +26,14 @@ jobs:
           persist-credentials: false
       - name: Verify offline parsing and scope
         run: python3 scripts/test-texas-public-foundation.py
-      - name: Check PDF text extractor
-        run: command -v pdftotext
+      - name: Install PDF text extractor if needed
+        continue-on-error: true
+        run: |
+          if ! command -v pdftotext; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v pdftotext
       - name: Collect bounded official public source receipts
         run: python3 scripts/collect-texas-public-foundation.py --output artifacts/texas-public-foundation
       - uses: actions/upload-artifact@v7
