@@ -1,0 +1,58 @@
+name: One-shot #1696 captured Senate journal question review
+on:
+  push:
+    branches: [research/1696-gambling-coverage-20261214]
+    paths: ['.github/workflows/1696-senate-captured-journal-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-review:
+    if: github.repository == 'killjoy00/votepredict' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GAMBLING_CAPTURED_JOURNAL_TEXT_ONCE_20261214')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-senate-journal-originals-20261214
+          run-id: 49377101512
+          github-token: ${{ github.token }}
+          path: senate-originals
+      - run: command -v pdftotext && command -v pdftoppm || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Verify bytes and extract exact bill-question pages
+        run: |
+          python3 - <<'PY'
+          import hashlib,pathlib,subprocess,re,json
+          root=pathlib.Path("senate-originals")
+          out=pathlib.Path("senate-gambling-review")
+          out.mkdir()
+          sources=[
+           ("sf2219-senate-journal-20240519.pdf","fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",28283947,"2219"),
+           ("sf3414-senate-journal-20250423.pdf","6e0688282b51fbf43d7110d521e33e0f64eebe7d0fe4888a7bf3922d572495ce",3091023,"3414")
+          ]
+          for name,digest,size,bill in sources:
+           p=root/name
+           raw=p.read_bytes()
+           assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest and raw.startswith(b"%PDF-")
+           print("VERIFIED_ORIGINAL "+json.dumps({"name":name,"sha256":digest,"bytes":size}),flush=True)
+           pages=subprocess.check_output(["pdftotext","-layout",str(p),"-"]).decode("utf-8",errors="replace").split("\f")
+           hits=[i for i,t in enumerate(pages) if re.search(r"\bS\s*\.\s*F\s*\.\s*(?:No\s*\.\s*)?"+bill+r"\b",t,re.I) or (bill=="2219" and re.search(r"(?m)^\s*1800[0-2]\b",t))]
+           print("TARGET_PAGES "+json.dumps({"bill":bill,"total":len(pages)-1,"hits":[i+1 for i in hits]}),flush=True)
+           selected=sorted({j for i in hits for j in [i-1,i,i+1] if 0<=j<len(pages) and pages[j].strip()})
+           assert 0<len(selected)<=30,"Unexpected scope"
+           for i in selected:
+            # Preserve complete page layout and an image for later independent visual verification.
+            (out/f"{bill}-page-{i+1:04d}.txt").write_text(pages[i],encoding="utf8")
+            subprocess.run(["pdftoppm","-f",str(i+1),"-l",str(i+1),"-r","125","-png","-singlefile",str(p),str(out/f"{bill}-page-{i+1:04d}")],check=True)
+            print("PAGE_BEGIN "+json.dumps({"bill":bill,"pdf_page":i+1}),flush=True)
+            print(pages[i].strip(),flush=True)
+            print("PAGE_END",flush=True)
+          print("GAMBLING_PUBLIC_TEXT_REVIEW_COMPLETE",flush=True)
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: gambling-1696-senate-question-page-review
+          path: senate-gambling-review/
+          retention-days: 30
+          if-no-files-found: warn
