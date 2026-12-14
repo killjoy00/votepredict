@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import snapshot from '../docs/evaluation/source-proof/2027-mn-retained-acceptance-checkpoint-20261213.json';
+import {isMinnesotaPairedMember,isMinnesotaPairedReceipt,minnesotaPairedQuery,projectMinnesotaPairedVotes,withoutPairedLegacy,readMinnesotaPairedVotes,selectMinnesotaPairedOriginal} from '../src/legislators/preseason-minnesota-paired-reader';
+import type {Pool} from 'pg';
+
+type Input=Parameters<typeof projectMinnesotaPairedVotes>[1];
+const memberRows=(id:string)=>snapshot.results[6].rows.filter(r=>'key' in r&&typeof r.key==='string'&&r.key.startsWith(id+':')) as unknown as Input;
+test('accepted paired reader preserves all actual member totals and exact prior qualifications',()=>{
+ const results=[['15393',159,845],['15496',391,1015],['15524',97,437]] as const;
+ const votes=results.flatMap(([id,n,planned])=>{
+  const result=projectMinnesotaPairedVotes(id,memberRows(id));
+  assert.equal(result.votes.length,n);assert.equal(result.planned,planned);assert.equal(result.servingEligible,false);assert.equal(result.independentCertification,false);
+  return result.votes;
+ });
+ assert.equal(new Set(votes.map(v=>v.key)).size,647);
+ assert.equal(votes.filter(v=>v.sharedSource).length,143);
+ assert.equal(votes.filter(v=>v.priorSemantic==='reviewed-staged').length,105);
+ assert.equal(votes.filter(v=>v.baseline).length,388);
+ assert.equal(votes.filter(v=>v.aliasReview!==null).length,3);
+ const layout=votes.find(v=>v.layoutBlock!==null)!;
+ assert.equal(layout.key,'15393:239:HF5:2013-03-04:670:25');assert.equal(layout.layoutBlock,5253);assert.equal(layout.choice,'yea');assert.equal(layout.yeas,72);assert.equal(layout.nays,58);
+});
+test('paired reader rejects missing, duplicate, cross-member and altered receipt or tuple',()=>{
+ const id='15393',rows=memberRows(id);
+ assert.throws(()=>projectMinnesotaPairedVotes(id,rows.slice(1)));
+ assert.throws(()=>projectMinnesotaPairedVotes(id,[rows[0],...rows.slice(0,-1)]));
+ assert.throws(()=>projectMinnesotaPairedVotes(id,[memberRows('15496')[0],...rows.slice(1)]));
+ assert.throws(()=>projectMinnesotaPairedVotes(id,[{...rows[0],journal_receipt:'0'.repeat(64)},...rows.slice(1)]));
+ assert.throws(()=>projectMinnesotaPairedVotes(id,[{...rows[0],proof_row:9999},...rows.slice(1)]));
+ assert.throws(()=>projectMinnesotaPairedVotes('15701',[]));
+});
+test('member SQL scope binds only accepted routes and needed pins without reindexing',()=>{
+ const q=minnesotaPairedQuery('15524');
+ const [pins,routes]=q.parameters.map(v=>JSON.parse(v));
+ assert.equal(q.expectedCount,97);assert.equal(routes.length,97);assert.equal(pins.length,1074);
+ assert(routes.every((r:{k:string;d:number;j:number})=>r.k.startsWith('15524:')&&pins[r.d].h&&pins[r.j].h));
+ assert.equal(pins.filter((p:{h?:string})=>p.h).length,new Set(routes.flatMap((r:{d:number;j:number})=>[r.d,r.j])).size);
+ assert(q.sql.includes('jsonb_array_elements($1::jsonb)'));assert(q.sql.includes('jsonb_to_recordset($2::jsonb)'));
+ assert(q.sql.includes('WHERE p.h IS NOT NULL'));assert(!q.sql.includes('ROLLBACK;'));
+ const own=memberRows('15524')[0].detail_receipt;
+ assert(isMinnesotaPairedReceipt('15524',own));assert(!isMinnesotaPairedReceipt('15701',own));assert(!isMinnesotaPairedReceipt('15524','0'.repeat(64)));
+ assert.equal(minnesotaPairedQuery('15524',own).expectedCount,1);
+ assert(!isMinnesotaPairedMember('15701'));
+});
+test('exact canonical legacy dedup keeps alias ordinal distinct and never removes unrelated rows',()=>{
+ const paired=projectMinnesotaPairedVotes('15496',memberRows('15496')).votes;
+ const alias=paired.find(v=>v.key==='15496:257:HF3035:2022-03-03:7988:2')!;
+ assert.equal(alias.publisherPanel,'257:HF3035:2022-03-03:7988:5');
+ const old=[{key:'2021-2022:257:HF3035:2022-03-03:7988:2'},{key:'257:HF3035:2022-03-03:7988:5'},{key:'257:SF4062:2022-04-28:12416:3'}];
+ assert.deepEqual(withoutPairedLegacy('15496',old,[alias]),old.slice(1));
+});
+function mock(id:string,mutate=false,replica=false){
+ const log:string[]=[];let released=false;
+ const client={query:async(sql:string,parameters?:string[])=>{
+  log.push(sql);
+  if(sql.startsWith('SELECT current_database()'))return {rows:[{db:'votepredict',read_only:'on',isolation:'repeatable read',replica}]};
+  if(sql.startsWith('WITH pins')){
+   const wanted=new Set((JSON.parse(parameters![1]) as {k:string}[]).map(r=>r.k));
+   const rows=memberRows(id).filter(r=>wanted.has(r.key));
+   return {rows:mutate?rows.slice(1):rows};
+  }
+  return {rows:[]};
+ },release:()=>{released=true;}};
+ return {client,pool:{connect:async()=>client} as unknown as Pick<Pool,'connect'>,log,released:()=>released};
+}
+test('runtime reader uses fresh primary repeatable-read readonly query and rolls back on all outcomes',async()=>{
+ const good=mock('15393');const result=await readMinnesotaPairedVotes(good.pool,'15393');
+ assert.equal(result?.votes.length,159);assert.equal(good.log[0],'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');assert.equal(good.log.at(-1),'ROLLBACK');assert(good.released());
+ for(const bad of [mock('15393',true),mock('15393',false,true)]){
+  await assert.rejects(readMinnesotaPairedVotes(bad.pool,'15393'));
+  assert.equal(bad.log.at(-1),'ROLLBACK');assert(bad.released());
+ }
+});
+test('download selection checks a member-specific exact pair and rejects stale or unrelated receipt',async()=>{
+ const m=mock('15393'),r=memberRows('15393')[0],receipt=r.journal_receipt;
+ const selected=await selectMinnesotaPairedOriginal(m.client as unknown as Parameters<typeof selectMinnesotaPairedOriginal>[0],'15393',receipt);
+ assert.equal(selected?.receiptSha,receipt);assert(selected?.bodySha);assert(selected?.bytes);
+ const bad=mock('15393',true);
+ await assert.rejects(selectMinnesotaPairedOriginal(bad.client as unknown as Parameters<typeof selectMinnesotaPairedOriginal>[0],'15393',receipt));
+ assert.equal(await selectMinnesotaPairedOriginal(m.client as unknown as Parameters<typeof selectMinnesotaPairedOriginal>[0],'15701',receipt),undefined);
+});
