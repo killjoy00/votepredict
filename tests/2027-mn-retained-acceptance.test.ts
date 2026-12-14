@@ -32,6 +32,23 @@ test('negative controls fail closed',()=>{
  ];
  for(const mutate of cases){const s=live();mutate(s);assert.throws(()=>checkReadback(c,s));}
 });
+test('snapshot requires a real calendar instant and changes Chicago days at local midnight',()=>{
+ const s=live(),meta=s.results[1].rows[0],daily=s.results[2].rows[0];
+ for(const invalid of ['2027-02-30T12:00:00Z','2026-12-13T17:00:00','2026-12-13T24:00:00Z']){
+  meta.observed_at=invalid;
+  assert.throws(()=>checkReadback(c,s),/snapshot timestamp/);
+ }
+ meta.observed_at='2026-12-14T05:59:59.999Z';
+ assert.equal(checkReadback(c,s).chicagoDay,'2026-12-13');
+ meta.observed_at='2026-12-14T06:00:00Z';
+ assert.throws(()=>checkReadback(c,s));
+ daily.chicago_day='2026-12-14';
+ daily.starts=0;
+ for(const stamp of ['2026-12-14T06:00:00Z','2026-12-14 06:00:00.123456+00','2026-12-14T00:00:00-06:00']){
+  meta.observed_at=stamp;
+  assert.equal(checkReadback(c,s).chicagoDay,'2026-12-14');
+ }
+});
 test('ledger days and starts must fit the snapshot, allowing other batches in the daily total',()=>{
  const original=live();
  const daily=original.results[2].rows[0];
@@ -85,6 +102,22 @@ function simulate(n:number){
  s.results[3].totalRowCount=census.length;s.results[6].totalRowCount=rows.length;
  return s;
 }
+test('a planned batch cannot borrow an existing detail run even with matching event hashes',()=>{
+ const s=simulate(1),rows=s.results[6].rows,old=rows.find(r=>r.detail_batch==='existing-detail')!;
+ for(const r of rows)if(r.detail_batch==='mn-detail-original-1'){
+  r.detail_run_id=old.detail_run_id;
+  r.detail_start_sha=old.detail_start_sha;
+  r.detail_terminal_sha=old.detail_terminal_sha;
+ }
+ for(const row of s.results[3].rows){
+  const event=row.result as Record<string,unknown>;
+  if(row.section==='ledger'&&event.batch==='mn-detail-original-1'){
+   event.run_id=old.detail_run_id;
+   event.sha256=event.state==='started'?old.detail_start_sha:old.detail_terminal_sha;
+  }
+ }
+ assert.throws(()=>checkReadback(c,s),/reused an existing detail run/);
+});
 test('a prior day cannot contain more than ten planned starts',()=>{
  const s=simulate(2);
  for(const row of s.results[3].rows){
