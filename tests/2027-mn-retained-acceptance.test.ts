@@ -32,6 +32,54 @@ test('negative controls fail closed',()=>{
  ];
  for(const mutate of cases){const s=live();mutate(s);assert.throws(()=>checkReadback(c,s));}
 });
+test('snapshot requires a real calendar instant and changes Chicago days at local midnight',()=>{
+ const s=live(),meta=s.results[1].rows[0],daily=s.results[2].rows[0];
+ for(const invalid of ['2027-02-30T12:00:00Z','2026-12-13T17:00:00','2026-12-13T24:00:00Z']){
+  meta.observed_at=invalid;
+  assert.throws(()=>checkReadback(c,s),/snapshot timestamp/);
+ }
+ meta.observed_at='2026-12-14T05:59:59.999Z';
+ assert.equal(checkReadback(c,s).chicagoDay,'2026-12-13');
+ meta.observed_at='2026-12-14T06:00:00Z';
+ assert.throws(()=>checkReadback(c,s));
+ daily.chicago_day='2026-12-14';
+ daily.starts=0;
+ for(const stamp of ['2026-12-14T06:00:00Z','2026-12-14 06:00:00.123456+00','2026-12-14T00:00:00-06:00']){
+  meta.observed_at=stamp;
+  assert.equal(checkReadback(c,s).chicagoDay,'2026-12-14');
+ }
+});
+test('ledger days and starts must fit the snapshot, allowing other batches in the daily total',()=>{
+ const original=live();
+ const daily=original.results[2].rows[0];
+ const starts=original.results[3].rows.filter(r=>r.section==='ledger'&&(r.result as {state:string}).state==='started');
+ assert.equal(starts.length,9);
+ assert.equal(daily.starts,10);
+ daily.starts=9;
+ assert.equal(checkReadback(c,original).paired,647);
+ daily.starts=8;
+ assert.throws(()=>checkReadback(c,original),/ledger starts exceed daily count/);
+ for(const day of ['2026-12-14','2026-11-31','',null]){
+  const s=live();
+  for(const row of s.results[3].rows){
+   const event=row.result as {batch:string;day:unknown};
+   if(row.section==='ledger'&&event.batch==='additional-mn-original-1')event.day=day;
+  }
+  assert.throws(()=>checkReadback(c,s),/ledger day/);
+ }
+});
+test('existing details sharing a run must agree on both events across distinct receipts',()=>{
+ for(const field of ['detail_start_sha','detail_terminal_sha']){
+  const s=live(),rows=s.results[6].rows;
+  const first=rows[0],other=rows.find(r=>r.detail_run_id===first.detail_run_id&&r.detail_receipt!==first.detail_receipt);
+  assert(other);
+  for(const row of rows)if(row.detail_receipt===other.detail_receipt)row[field]='f'.repeat(64);
+  assert.throws(()=>checkReadback(c,s),/inconsistent ledger events for run/);
+ }
+ const s=live(),rows=s.results[6].rows;
+ for(const row of rows)if(row.detail_run_id===rows[0].detail_run_id)row.detail_start_sha=rows[0].journal_start_sha;
+ assert.throws(()=>checkReadback(c,s),/ledger event reused across runs/);
+});
 // These are intentionally synthetic future captures, not production claims.
 function simulate(n:number){
  const s=live(),census=s.results[3].rows,rows=s.results[6].rows;
@@ -54,6 +102,29 @@ function simulate(n:number){
  s.results[3].totalRowCount=census.length;s.results[6].totalRowCount=rows.length;
  return s;
 }
+test('a planned batch cannot borrow an existing detail run even with matching event hashes',()=>{
+ const s=simulate(1),rows=s.results[6].rows,old=rows.find(r=>r.detail_batch==='existing-detail')!;
+ for(const r of rows)if(r.detail_batch==='mn-detail-original-1'){
+  r.detail_run_id=old.detail_run_id;
+  r.detail_start_sha=old.detail_start_sha;
+  r.detail_terminal_sha=old.detail_terminal_sha;
+ }
+ for(const row of s.results[3].rows){
+  const event=row.result as Record<string,unknown>;
+  if(row.section==='ledger'&&event.batch==='mn-detail-original-1'){
+   event.run_id=old.detail_run_id;
+   event.sha256=event.state==='started'?old.detail_start_sha:old.detail_terminal_sha;
+  }
+ }
+ assert.throws(()=>checkReadback(c,s),/reused an existing detail run/);
+});
+test('a prior day cannot contain more than ten planned starts',()=>{
+ const s=simulate(2);
+ for(const row of s.results[3].rows){
+  if(row.section==='ledger')(row.result as {day:string}).day='2026-12-13';
+ }
+ assert.throws(()=>checkReadback(c,s),/ledger starts exceed daily count/);
+});
 test('all nine synthetic future checkpoints agree with frozen projections',()=>{
  const projections=[1233,1473,1623,1772,1847,1922,2048,2233,2297];
  for(let i=1;i<=9;i++){const out=checkReadback(c,simulate(i));assert.equal(out.paired,projections[i-1]);assert.equal(out.baselinePaired,388);assert.equal(out.activationAllowed,false);}

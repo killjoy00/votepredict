@@ -1,26 +1,27 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import snapshot from '../docs/evaluation/source-proof/2027-mn-retained-acceptance-checkpoint-20261213.json';
 import {isMinnesotaPairedMember,isMinnesotaPairedReceipt,minnesotaPairedQuery,projectMinnesotaPairedVotes,withoutPairedLegacy,readMinnesotaPairedVotes,selectMinnesotaPairedOriginal} from '../src/legislators/preseason-minnesota-paired-reader';
 import {Pool} from 'pg';
 import {selectMinnesotaHistoricalGamblingDecisions} from '../src/legislators/preseason-minnesota-gambling-evidence';
 import {readFileSync} from 'node:fs';
 
 type Input=Parameters<typeof projectMinnesotaPairedVotes>[1];
+const snapshot=JSON.parse(readFileSync('docs/evaluation/source-proof/2027-mn-retained-acceptance-batch9-actual-20261214.json','utf8')) as {results:{rows:Input}[]};
 const memberRows=(id:string)=>snapshot.results[6].rows.filter(r=>'key' in r&&typeof r.key==='string'&&r.key.startsWith(id+':')) as unknown as Input;
 test('accepted paired reader preserves all actual member totals and exact prior qualifications',()=>{
- const results=[['15393',159,845],['15496',391,1015],['15524',97,437]] as const;
+ const results=[['15393',845,845],['15496',1015,1015],['15524',437,437]] as const;
  const votes=results.flatMap(([id,n,planned])=>{
   const result=projectMinnesotaPairedVotes(id,memberRows(id));
   assert.equal(result.votes.length,n);assert.equal(result.planned,planned);assert.equal(result.servingEligible,false);assert.equal(result.independentCertification,false);
   return result.votes;
  });
- assert.equal(new Set(votes.map(v=>v.key)).size,647);
- assert.equal(votes.filter(v=>v.sharedSource).length,143);
- assert.equal(votes.filter(v=>v.priorSemantic==='reviewed-staged').length,105);
+ assert.equal(new Set(votes.map(v=>v.key)).size,2297);
+ assert.equal(votes.filter(v=>v.sharedSource).length,599);
+ assert.equal(votes.filter(v=>v.priorSemantic==='reviewed-staged').length,253);
  assert.equal(votes.filter(v=>v.baseline).length,388);
  assert.equal(votes.filter(v=>v.aliasReview!==null).length,3);
- const layout=votes.find(v=>v.layoutBlock!==null)!;
+ assert.equal(votes.filter(v=>v.layoutBlock!==null).length,12);
+ const layout=votes.find(v=>v.key==='15393:239:HF5:2013-03-04:670:25')!;
  assert.equal(layout.key,'15393:239:HF5:2013-03-04:670:25');assert.equal(layout.layoutBlock,5253);assert.equal(layout.bill,'HF5');assert.equal(layout.publisherDate,'2013-03-04');assert.equal(layout.sessionKey,'239');assert.equal(layout.page,'670');assert.equal(layout.choice,'yea');assert.equal(layout.yeas,72);assert.equal(layout.nays,58);
 });
 test('paired reader rejects missing, duplicate, cross-member and altered receipt or tuple',()=>{
@@ -35,7 +36,7 @@ test('paired reader rejects missing, duplicate, cross-member and altered receipt
 test('member SQL scope binds only accepted routes and needed pins without reindexing',()=>{
  const q=minnesotaPairedQuery('15524');
  const [pins,routes]=q.parameters.map(v=>JSON.parse(v));
- assert.equal(q.expectedCount,97);assert.equal(routes.length,97);assert.equal(pins.length,1074);
+ assert.equal(q.expectedCount,437);assert.equal(routes.length,437);assert.equal(pins.length,1074);
  assert(routes.every((r:{k:string;d:number;j:number})=>r.k.startsWith('15524:')&&pins[r.d].h&&pins[r.j].h));
  assert.equal(pins.filter((p:{h?:string})=>p.h).length,new Set(routes.flatMap((r:{d:number;j:number})=>[r.d,r.j])).size);
  assert(q.sql.includes('jsonb_array_elements($1::jsonb)'));assert(q.sql.includes('jsonb_to_recordset($2::jsonb)'));
@@ -68,7 +69,7 @@ function mock(id:string,mutate=false,replica=false){
 }
 test('runtime reader uses fresh primary repeatable-read readonly query and rolls back on all outcomes',async()=>{
  const good=mock('15393');const result=await readMinnesotaPairedVotes(good.pool,'15393');
- assert.equal(result?.votes.length,159);assert.equal(good.log[0],'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');assert.equal(good.log.at(-1),'ROLLBACK');assert(good.released());
+ assert.equal(result?.votes.length,845);assert.equal(good.log[0],'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');assert.equal(good.log.at(-1),'ROLLBACK');assert(good.released());
  for(const bad of [mock('15393',true),mock('15393',false,true)]){
   await assert.rejects(readMinnesotaPairedVotes(bad.pool,'15393'));
   assert.equal(bad.log.at(-1),'ROLLBACK');assert(bad.released());
@@ -109,21 +110,22 @@ test('paired display and original downloads remain behind the existing owner bou
  assert(response.includes("'Cache-Control':'private, no-store, max-age=0'"));
 });
 
-test('gambling display only reuses three exact retained proposal references; does not infer from a bill identifier',()=>{
- const votes=projectMinnesotaPairedVotes('15496',memberRows('15496')).votes;
- const refs=selectMinnesotaHistoricalGamblingDecisions('15496',votes);
- assert.deepEqual(refs.map(r=>r.decision.bill).sort(),['HF3545','HF778','SF151']);
- assert.equal(refs.find(r=>r.decision.bill==='HF778')?.classification,'sportsShared');
- assert.equal(selectMinnesotaHistoricalGamblingDecisions('15393',projectMinnesotaPairedVotes('15393',memberRows('15393')).votes).length,0);
- assert.equal(selectMinnesotaHistoricalGamblingDecisions('15524',projectMinnesotaPairedVotes('15524',memberRows('15524')).votes).length,0);
- const v=refs[0].decision;
+test('gambling display reuses all twelve exact retained proposal references and preserves classifications',()=>{
+ const refs=['15393','15496','15524'].flatMap(id=>selectMinnesotaHistoricalGamblingDecisions(id,projectMinnesotaPairedVotes(id,memberRows(id)).votes));
+ assert.deepEqual(refs.map(r=>[r.decision.key,r.classification,r.reference]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),[["15393:239:SF2642:2014-05-06:10194:1","package","standalone-2014-SF2642-house-initial"],["15496:252:SF45:2020-06-17:112:1","procedure_only",null],["15496:252:SF45:2020-06-17:113:2","direct","standalone-2020-1-SF45-house-passage"],["15496:253:HF3:2020-07-20:337:1","package","governmentVotePackageHandoffs:0"],["15496:253:HF3:2020-07-20:338:2","package","governmentVotePackageHandoffs:1"],["15496:257:HF3545:2022-03-31:8720:1","direct","V1"],["15496:257:HF778:2022-05-12:13100:1","sportsShared","V2"],["15496:257:SF151:2021-04-29:6895:1","direct","standalone-2021-SF151-house-passage"],["15524:252:SF45:2020-06-17:112:1","procedure_only",null],["15524:252:SF45:2020-06-17:113:2","direct","standalone-2020-1-SF45-house-passage"],["15524:253:HF3:2020-07-20:337:1","package","governmentVotePackageHandoffs:0"],["15524:253:HF3:2020-07-20:338:2","package","governmentVotePackageHandoffs:1"]]);
+ assert.equal(refs.filter(r=>r.classification==='direct').length,4);
+ assert.equal(refs.filter(r=>r.classification==='package').length,5);
+ assert.equal(refs.filter(r=>r.classification==='sportsShared').length,1);
+ assert.equal(refs.filter(r=>r.classification==='procedure_only').length,2);
+ const v=refs.find(r=>r.decision.key==='15496:257:HF3545:2022-03-31:8720:1')!.decision;
  for(const changed of [{...v,question:'different'},{...v,namedDigest:'0'.repeat(64)},{...v,detail:{...v.detail,bodySha:'0'.repeat(64)}}])assert.equal(selectMinnesotaHistoricalGamblingDecisions('15496',[changed]).length,0);
  assert.equal(selectMinnesotaHistoricalGamblingDecisions('15496',[v,v]).length,0);
+ for(const id of ['15393','15496','15524'])assert(!refs.some(r=>r.decision.key.startsWith(id+':')&&r.decision.bill==='SF1006'));
 });
 
-test('HF3 final passage is a distinct package-only bridge, pending actual paired receipts',()=>{
+test('HF3 final passage remains a distinct package-only bridge with exact literal-layout controls',()=>{
  // Synthetic selector inputs from the immutable semantic contract, NOT live
- // receipts. The actual 647-pair test above still must expose only three refs.
+ // receipts. The actual final snapshot test above independently exposes all twelve refs.
  const contract=JSON.parse(readFileSync('docs/evaluation/source-proof/2027-mn-retained-acceptance-contract-20261213.json','utf8'));
  for(const [id,choice] of [['15496','nay'],['15524','yea']] as const){
   const key=id+':253:HF3:2020-07-20:338:2';

@@ -10,9 +10,9 @@ import type {Pool,PoolClient} from 'pg';
 // is explicitly pinned. The same existing frozen originals are reused.
 const ROOT='docs/evaluation/source-proof';
 const CONTRACT='2027-mn-retained-acceptance-contract-20261213.json';
-const CHECKPOINT='2027-mn-retained-acceptance-checkpoint-20261213.json';
+const CHECKPOINT='2027-mn-retained-acceptance-batch9-actual-20261214.json';
 const ROW_SQL='2027-mn-full-frozen-plan-row-receipt-readback-20261213.sql';
-const HASHES={contract:'09e7ca211e46158161590b6410fb38cdcf81ba7b',checkpoint:'37ff1c2f87fc9320b7dc31805534a4982b60174d',sql:'41dc500359fcd18ab4297289bd3f469bd2b84bc1'};
+const HASHES={contract:'09e7ca211e46158161590b6410fb38cdcf81ba7b',checkpoint:'e4c01a529cc943e835322c8287072b1941769385',sql:'41dc500359fcd18ab4297289bd3f469bd2b84bc1'};
 const MAX_ORIGINAL=2097152;
 const MEMBERS=new Set(['15393','15496','15524']);
 const sha=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
@@ -37,7 +37,7 @@ function load():Frozen{
  const source=pinned(ROW_SQL,HASHES.sql);
  requireExact(c.schemaVersion==='mn-retained-acceptance-contract-v1'&&s.schemaVersion==='mn-retained-acceptance-readback-v1','schema');
  const expected=s.results[6].rows as PairRow[];
- requireExact(c.rows.length===2297&&c.pins.length===1074&&expected.length===647&&s.results[6].truncated===false&&s.results[6].totalRowCount===647,'frozen denominators');
+ requireExact(c.rows.length===2297&&c.pins.length===1074&&expected.length===2297&&s.results[6].truncated===false&&s.results[6].totalRowCount===2297,'frozen denominators');
  const meta=s.results[1].rows[0] as {observed_at:string};
  const start=source.indexOf('WITH pins AS MATERIALIZED (');
  const pm="jsonb_array_elements('",rm="jsonb_to_recordset('";
@@ -51,7 +51,7 @@ function load():Frozen{
  const query=(source.slice(start,p0-1)+'$1'+source.slice(p1+1,r0-1)+'$2'+source.slice(r1+1,end)).replace(separator,'\n WHERE p.h IS NOT NULL'+separator);
  requireExact(query.includes('WHERE p.h IS NOT NULL')&&sqlPins.length===c.pins.length&&routeRows.length===c.rows.length,'query scope');
  const tuples=new Map(c.rows.map(x=>[x.key,x])),routes=new Map(routeRows.map(x=>[x.k,x]));
- requireExact(tuples.size===2297&&routes.size===2297&&new Set(expected.map(x=>x.canonical)).size===647&&new Set(expected.map(x=>x.key)).size===647,'unique keys');
+ requireExact(tuples.size===2297&&routes.size===2297&&new Set(expected.map(x=>x.canonical)).size===2297&&new Set(expected.map(x=>x.key)).size===2297,'unique keys');
  for(let i=0;i<c.pins.length;i++){const a=c.pins[i],b=sqlPins[i];requireExact(a.url===b.u&&a.sha256===b.h&&a.bytes===b.n&&a.batch===b.b&&a.bytes>0&&a.bytes<=MAX_ORIGINAL&&sha(a.sha256),'source pin parity');}
  const planned=new Map<string,number>();
  for(const t of c.rows){
@@ -125,7 +125,7 @@ export async function readMinnesotaPairedVotes(pool:Pick<Pool,'connect'>,id:stri
  }finally{try{if(begun)await client.query('ROLLBACK');}finally{client.release();}}
 }
 export function isMinnesotaPairedReceipt(id:string,receipt:string){
- return isMinnesotaPairedMember(id)&&sha(receipt)&&scope(id,receipt).rows.length===1;
+ return isMinnesotaPairedMember(id)&&sha(receipt)&&load().expected.some(r=>r.key.startsWith(id+':')&&(r.detail_receipt===receipt||r.journal_receipt===receipt));
 }
 // Caller already owns a bounded read-only transaction and owner auth.
 // Recheck both sources of one member-specific accepted pair, not arbitrary blobs.

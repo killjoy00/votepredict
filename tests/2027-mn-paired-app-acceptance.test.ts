@@ -2,16 +2,16 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import snapshot from '../docs/evaluation/source-proof/2027-mn-retained-acceptance-checkpoint-20261213.json';
 import {projectMinnesotaPairedVotes,isMinnesotaPairedReceipt} from '../src/legislators/preseason-minnesota-paired-reader';
 import {minnesotaPairedView} from '../src/legislators/preseason-minnesota-paired-view';
 import {serveGovernmentOriginal} from '../src/legislators/preseason-government-original-response';
 import {verifiedGovernmentBody} from '../src/legislators/preseason-government-original-access';
 
 type Input=Parameters<typeof projectMinnesotaPairedVotes>[1];
+const snapshot=JSON.parse(readFileSync('docs/evaluation/source-proof/2027-mn-retained-acceptance-batch9-actual-20261214.json','utf8')) as {results:{rows:Input}[]};
 const votes=(id:string)=>projectMinnesotaPairedVotes(id,snapshot.results[6].rows.filter(r=>'key' in r&&typeof r.key==='string'&&r.key.startsWith(id+':')) as unknown as Input).votes;
 test('paired profile search, named-choice filter and pagination cover the exact accepted rows without duplicates',()=>{
- for(const [id,total] of [['15393',159],['15496',391],['15524',97]] as const){
+ for(const [id,total] of [['15393',845],['15496',1015],['15524',437]] as const){
   const rows=votes(id),first=minnesotaPairedView(rows,'','all',1);
   assert.equal(first.matchedCount,total);assert.equal(first.rows.length,25);assert.equal(first.first,1);assert.equal(first.last,25);
   assert.equal(first.pages,Math.ceil(total/25));
@@ -29,9 +29,10 @@ test('paired profile search, named-choice filter and pagination cover the exact 
   assert.equal(minnesotaPairedView(rows,'','all',-4).current,1);
  }
 });
-test('all existing paired download references are member-bound and the unique source denominator is 265',()=>{
+test('all existing paired download references are member-bound and the unique source denominator is 1051',()=>{
  const byMember=new Map(['15393','15496','15524'].map(id=>[id,new Set(votes(id).flatMap(v=>[v.detail.receiptSha,v.journal.receiptSha]))]));
- const all=new Set([...byMember.values()].flatMap(x=>[...x]));assert.equal(all.size,265);
+ const all=new Set([...byMember.values()].flatMap(x=>[...x]));assert.equal(all.size,1051);
+ assert.deepEqual([...byMember].map(([id,receipts])=>[id,receipts.size]),[['15393',412],['15496',634],['15524',283]]);
  for(const [id,receipts] of byMember){
   for(const receipt of all)assert.equal(isMinnesotaPairedReceipt(id,receipt),receipts.has(receipt));
   assert.equal(isMinnesotaPairedReceipt(id,'0'.repeat(64)),false);
