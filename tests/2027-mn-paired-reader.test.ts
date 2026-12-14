@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import snapshot from '../docs/evaluation/source-proof/2027-mn-retained-acceptance-checkpoint-20261213.json';
 import {isMinnesotaPairedMember,isMinnesotaPairedReceipt,minnesotaPairedQuery,projectMinnesotaPairedVotes,withoutPairedLegacy,readMinnesotaPairedVotes,selectMinnesotaPairedOriginal} from '../src/legislators/preseason-minnesota-paired-reader';
 import {Pool} from 'pg';
+import {selectMinnesotaHistoricalGamblingDecisions} from '../src/legislators/preseason-minnesota-gambling-evidence';
 import {readFileSync} from 'node:fs';
 
 type Input=Parameters<typeof projectMinnesotaPairedVotes>[1];
@@ -104,4 +105,16 @@ test('paired display and original downloads remain behind the existing owner bou
  assert(access.includes('selection=await selectMinnesotaPairedOriginal(client,lrlId,receiptSha)'));
  assert(access.includes('const body=verifiedGovernmentBody(selection,originals)'));
  assert(route.includes("'Cache-Control':'private, no-store, max-age=0'"));
+});
+
+test('gambling display only reuses three exact retained proposal references; does not infer from a bill identifier',()=>{
+ const votes=projectMinnesotaPairedVotes('15496',memberRows('15496')).votes;
+ const refs=selectMinnesotaHistoricalGamblingDecisions('15496',votes);
+ assert.deepEqual(refs.map(r=>r.decision.bill).sort(),['HF3545','HF778','SF151']);
+ assert.equal(refs.find(r=>r.decision.bill==='HF778')?.classification,'sportsShared');
+ assert.equal(selectMinnesotaHistoricalGamblingDecisions('15393',projectMinnesotaPairedVotes('15393',memberRows('15393')).votes).length,0);
+ assert.equal(selectMinnesotaHistoricalGamblingDecisions('15524',projectMinnesotaPairedVotes('15524',memberRows('15524')).votes).length,0);
+ const v=refs[0].decision;
+ for(const changed of [{...v,question:'different'},{...v,namedDigest:'0'.repeat(64)},{...v,detail:{...v.detail,bodySha:'0'.repeat(64)}}])assert.equal(selectMinnesotaHistoricalGamblingDecisions('15496',[changed]).length,0);
+ assert.equal(selectMinnesotaHistoricalGamblingDecisions('15496',[v,v]).length,0);
 });

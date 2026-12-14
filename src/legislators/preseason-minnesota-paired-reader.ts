@@ -92,7 +92,7 @@ function exactRows(expected:readonly PairRow[],actual:readonly PairRow[]){
  }
 }
 type Original={sourceUrl:string;bodySha:string;receiptSha:string;bytes:number;runId:string;startSha:string;terminalSha:string};
-export type MinnesotaPairedVote={key:string;publisherPanel:string;bill:string;publisherDate:string;sessionKey:string;page:string;choice:'yea'|'nay';yeas:number;nays:number;question:string;outcome:string;printedPages:number[];baseline:boolean;priorSemantic:'prior-strong'|'reviewed-staged';sharedSource:boolean;aliasReview:string|null;layoutBlock:number|null;detail:Original;journal:Original};
+export type MinnesotaPairedVote={key:string;publisherPanel:string;bill:string;publisherDate:string;sessionKey:string;page:string;choice:'yea'|'nay';yeas:number;nays:number;question:string;outcome:string;printedPages:number[];namedDigest:string;contextDigest:string;baseline:boolean;priorSemantic:'prior-strong'|'reviewed-staged';sharedSource:boolean;aliasReview:string|null;layoutBlock:number|null;detail:Original;journal:Original};
 function original(p:Pin,receiptSha:string,runId:string,startSha:string,terminalSha:string):Original{
  return {sourceUrl:p.url,bodySha:p.sha256,receiptSha,bytes:p.bytes,runId,startSha,terminalSha};
 }
@@ -102,7 +102,7 @@ export function projectMinnesotaPairedVotes(id:string,actual:readonly PairRow[])
  const votes=actual.map(r=>{
   const t=f.tuples.get(r.key)!;
   const [sessionKey,bill,publisherDate,page]=t.publisherPanel.split(':');
-  return {key:t.canonical,publisherPanel:t.publisherPanel,bill,publisherDate,sessionKey,page,choice:t.choice,yeas:t.yeas,nays:t.nays,question:t.question,outcome:t.outcome,printedPages:t.printedPages,baseline:t.baseline,priorSemantic:t.priorSemantic,sharedSource:!t.manifestListed,aliasReview:t.aliasReview,layoutBlock:t.layoutBlock,
+  return {key:t.canonical,publisherPanel:t.publisherPanel,bill,publisherDate,sessionKey,page,choice:t.choice,yeas:t.yeas,nays:t.nays,question:t.question,outcome:t.outcome,printedPages:t.printedPages,namedDigest:t.namedDigest,contextDigest:t.contextDigest,baseline:t.baseline,priorSemantic:t.priorSemantic,sharedSource:!t.manifestListed,aliasReview:t.aliasReview,layoutBlock:t.layoutBlock,
    detail:original(f.pins[t.detailIndex],r.detail_receipt,r.detail_run_id,r.detail_start_sha,r.detail_terminal_sha),
    journal:original(f.pins[t.journalIndex],r.journal_receipt,r.journal_run_id,r.journal_start_sha,r.journal_terminal_sha)} satisfies MinnesotaPairedVote;
  }).sort((a,b)=>b.publisherDate.localeCompare(a.publisherDate)||a.key.localeCompare(b.key));
