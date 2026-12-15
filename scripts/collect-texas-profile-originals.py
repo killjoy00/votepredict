@@ -116,8 +116,13 @@ def main(a):
     assert cohort['members']==t.cohort()+complete.ADDITIONS and cohort['summary']['reportsParsed']==312
     cohort_map={m['seatKey']:m for m in cohort['members']}
     assert len(cohort_map)==78
-    index_receipt=json.loads((a.cohort/'86r-source-indexes.json').read_text())['membership']['receipt']
-    assert prior[index_receipt['label']][0]==index_receipt and index_receipt['sha256']==t.PINS['membership']
+    index_bytes=(a.cohort/'86r-source-indexes.json').read_bytes()
+    # The completed 78-member artifact retains the later exact verified
+    # index snapshot, not the earlier discovery run's membership hash.
+    assert f.hashlib.sha256(index_bytes).hexdigest()==complete.PINS['86r-source-indexes.json']
+    index_receipt=json.loads(index_bytes)['membership']['receipt']
+    assert prior[index_receipt['label']][0]==index_receipt
+    assert [list(pair) for pair in t.links(prior[index_receipt['label']][1]) if re.fullmatch(r'memberDisplay\.cfm\?memberID=\s*\d+',pair[0],re.I)]==json.loads(index_bytes)['membership']['links']
     by_id=collections.defaultdict(lambda:collections.defaultdict(set))
     by_name=collections.defaultdict(set)
     for leg in (86,87,88,89):
