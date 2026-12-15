@@ -27,9 +27,15 @@ jobs:
           run-id: 49448469665
           github-token: ${{ github.token }}
           path: artifacts/cohort
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-bill-plan-2f4fd4db9c76c7ce7c48a5c5f30fb2b3d56b8bdc
+          run-id: 49448946387
+          github-token: ${{ github.token }}
+          path: artifacts/partial-plan
       - name: Verify pinned role receipts and reconcile only the targeted bill universe
         id: plan
-        run: python3 scripts/collect-texas-86r-bill-histories.py plan --prior artifacts/cohort --output artifacts/texas-86r-plan --github-output "$GITHUB_OUTPUT"
+        run: python3 scripts/collect-texas-86r-bill-histories.py plan --prior artifacts/cohort --resume artifacts/partial-plan --output artifacts/texas-86r-plan --github-output "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
