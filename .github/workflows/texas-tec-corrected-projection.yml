@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - scripts/verify-texas-tec-corrected-projections.py
+      - scripts/verify-texas-tec-archive.py
+      - scripts/test-texas-tec-private-bindings.py
       - research/texas-tec-private-join-aggregate-receipt-20261215.json
       - .github/workflows/texas-tec-corrected-projection.yml
 permissions:
@@ -26,6 +28,8 @@ jobs:
           path: retained
           persist-credentials: false
           sparse-checkout: research/source-archives/2026-12-14
+      - name: Synthetic account inventory regression
+        run: python3 scripts/test-texas-tec-private-bindings.py
       - name: Reverify all six exact report/filer projections with corrected independent loan pin
         run: |
           set -euo pipefail

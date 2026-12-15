@@ -10,6 +10,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import pathlib
 import re
 import stat
@@ -133,37 +134,73 @@ def detail_replay(body,kind,period,bindings=None):
         raise ValueError('Exact report/filer/seat/relationship projection mismatch: '+kind+' '+period)
     return {"type":kind.lower(),"period":period,"rows":total,"reports":len(counts),"projectionSha256":digest,"independentProjectionStatus":report_status,"seatProjectionSha256":seat_digest,
             "recognizedRelationships":dict(relationships)},set(r for r,f in counts),set(f for r,f in counts)
-def load_private_bindings(path,finance,identity):
-    # This optional local-only join requires the original exact private
-    # ledgers and the reviewed normalized report/filer/seat projection derived
-    # from them. No row contents are logged or written to the output.
-    if sha(finance.read_bytes())!=FINANCE_LEDGER_SHA or sha(identity.read_bytes())!=IDENTITY_LEDGER_SHA:
-        raise ValueError('Wrong original private ledger fingerprints')
-    data=json.loads(path.read_text())
-    if data.get('financeLedgerSha256')!=FINANCE_LEDGER_SHA or data.get('identityLedgerSha256')!=IDENTITY_LEDGER_SHA:
-        raise ValueError('Private projection not bound to exact ledger inputs')
-    rows=data['bindings']
-    if len(rows)!=5401:
-        raise ValueError('Private report denominator mismatch')
+def validate_private_bindings(data,f,i):
+    """Check complete report projection against full original account inventory."""
     direct='direct_candidate_or_officeholder'
     associated='associated_specific_purpose_committee_separate'
-    bindings={}
-    reports=set()
-    filers=collections.defaultdict(set)
-    seats=set()
-    rels=collections.Counter()
-    for r in rows:
-        report=scalar(r,('reportId',),'report')
-        filer=scalar(r,('filerId',),'filer')
-        seat=r.get('seatKey')
-        rel=r.get('relationship')
-        if not isinstance(seat,str) or not 1<=len(seat)<=128 or rel not in (direct,associated) or report in reports:
+    if data.get('privateResearchOnly') is not True or data.get('financeLedgerSha256')!=FINANCE_LEDGER_SHA or data.get('identityLedgerSha256')!=IDENTITY_LEDGER_SHA:
+        raise ValueError('Private projection not bound to exact ledger inputs')
+    if f['materializedFrom']['identityLedgerSha256']!=IDENTITY_LEDGER_SHA:
+        raise ValueError('Original ledger identity reference mismatch')
+    identities={row['seatKey']:row for row in i['seats']}
+    expected_seats={f'us-tx:90r:{ch}:{d}' for ch,n in [('house',150),('senate',31)] for d in range(1,n+1)}
+    if set(identities)!=expected_seats or len(i['seats'])!=181 or len({x['permanentLrlId'] for x in identities.values()})!=181 or len(f['seats'])!=181 or {x['seatKey'] for x in f['seats']}!=expected_seats:
+        raise ValueError('Original identity scope mismatch')
+    reports=f['reportsById']
+    accounts={}; expected={}; roles=collections.defaultdict(set)
+    def account(fid,seat,rel):
+        if fid in accounts:raise ValueError('Duplicate or overlapping original account')
+        accounts[fid]=(seat,rel);roles[rel].add(fid)
+    def bind(rid,seat,rel,allowed):
+        rid=scalar({'reportId':rid},('reportId',),'report')
+        report=reports[rid]
+        fid=scalar(report,('filerId',),'filer')
+        if rid in expected or scalar(report,('reportId',),'report')!=rid or fid not in allowed or accounts[fid]!=(seat,rel):
+            raise ValueError('Original report/account scope mismatch')
+        expected[rid]=(fid,seat,rel)
+    for row in f['seats']:
+        seat=row['seatKey']
+        if any(row[k]!=identities[seat][k] for k in ('permanentLrlId','party','chamber','district','rosterStatus')):
+            raise ValueError('Original seat identity mismatch')
+        direct_ids=set()
+        for entry in row['directFilers']:
+            fid=scalar(entry,('filerId',),'filer')
+            account(fid,seat,direct);direct_ids.add(fid)
+        if not direct_ids:raise ValueError('Missing direct account')
+        for rid in row['directReportIds']:bind(rid,seat,direct,direct_ids)
+        for entry in row['associatedSpecificPurposeCommittees']:
+            fid=scalar(entry,('spacFilerIdent',),'filer')
+            if scalar(entry,('candidateFilerIdent',),'filer') not in direct_ids:
+                raise ValueError('Committee association missing direct account')
+            account(fid,seat,associated)
+            for rid in entry['reportIds']:bind(rid,seat,associated,{fid})
+    if len(accounts)!=196 or len(roles[direct])!=182 or len(roles[associated])!=14 or roles[direct]&roles[associated]:
+        raise ValueError('Full original account inventory mismatch')
+    if len(expected)!=5401 or set(expected)!=set(reports):
+        raise ValueError('Original report index mismatch')
+    supplied={};rel_counts=collections.Counter();indexed=collections.defaultdict(set)
+    for row in data['bindings']:
+        if set(row)!={'reportId','filerId','seatKey','relationship'}:
+            raise ValueError('Unexpected private binding schema')
+        rid=scalar(row,('reportId',),'report');fid=scalar(row,('filerId',),'filer')
+        seat=row['seatKey'];rel=row['relationship']
+        if rid in supplied or rel not in (direct,associated) or seat not in identities:
             raise ValueError('Invalid or duplicate private binding')
-        reports.add(report);seats.add(seat);rels[rel]+=1;filers[rel].add(filer)
-        bindings[report,filer]=(seat,rel)
-    if len(seats)!=181 or rels!={direct:5137,associated:264} or len(filers[direct])!=182 or len(filers[associated])!=14 or filers[direct]&filers[associated]:
-        raise ValueError('Private seat/report/account denominator mismatch')
-    return bindings
+        supplied[rid]=(fid,seat,rel);rel_counts[rel]+=1;indexed[rel].add(fid)
+    # All 14 associated accounts belong in the inventory, but five have
+    # no indexed reports in this frozen snapshot. Do not invent bindings.
+    if supplied!=expected or len(data['bindings'])!=5401 or rel_counts!={direct:5137,associated:264} or len(indexed[direct])!=182 or len(indexed[associated])!=9 or len(roles[associated]-indexed[associated])!=5:
+        raise ValueError('Private report projection mismatch')
+    return {(rid,fid):(seat,rel) for rid,(fid,seat,rel) in supplied.items()}
+
+def load_private_bindings(path,finance,identity):
+    # Private inputs are never accepted by public Actions.
+    if os.environ.get('GITHUB_ACTIONS'):
+        raise ValueError('Private ledgers prohibited in Actions')
+    fb=finance.read_bytes();ib=identity.read_bytes()
+    if sha(fb)!=FINANCE_LEDGER_SHA or sha(ib)!=IDENTITY_LEDGER_SHA:
+        raise ValueError('Wrong original private ledger fingerprints')
+    return validate_private_bindings(json.loads(path.read_bytes()),json.loads(fb),json.loads(ib))
 
 def main(directory,output,bindings=None):
     # Verify pinned bytes against the independently supplied ledger manifest.

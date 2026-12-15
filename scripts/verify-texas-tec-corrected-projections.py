@@ -65,10 +65,13 @@ def main(args):
     v.DETAIL[LOAN]=(*old[:-1],corrected)
     supplied=(args.finance,args.identity)
     assert not any(supplied) or all(supplied)
+    assert args.bindings is None or all(supplied)
     bindings=None
     if all(supplied):
         assert not os.environ.get('GITHUB_ACTIONS'),'Private ledgers prohibited in Actions'
         bindings=derive(*supplied,receipt)
+        if args.bindings is not None:
+            assert v.load_private_bindings(args.bindings,args.finance,args.identity)==bindings
     with tempfile.TemporaryDirectory() as tmp:
         readback=pathlib.Path(tmp)/'original-verifier.json'
         v.main(args.archive,readback,bindings)
@@ -85,6 +88,6 @@ def main(args):
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     for flag in ('archive','output'):ap.add_argument('--'+flag,type=pathlib.Path,required=True)
-    for flag in ('finance','identity'):ap.add_argument('--'+flag,type=pathlib.Path)
+    for flag in ('finance','identity','bindings'):ap.add_argument('--'+flag,type=pathlib.Path)
     try:main(ap.parse_args())
     except Exception:raise SystemExit('Corrected projection verification failed a scope, source or private binding gate; no private row values emitted.')

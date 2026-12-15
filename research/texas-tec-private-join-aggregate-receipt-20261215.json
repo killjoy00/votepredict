@@ -21,5 +21,26 @@
   "amendmentChainExceptions": 90,
   "sourceScope": "Private local rehash and exact retained-source transaction replay, not independent full official bulk download.",
   "qualificationAdmitted": 0,
-  "production": false
+  "production": false,
+  "directAccountsWithIndexedReports": 182,
+  "associatedAccountsWithIndexedReports": 9,
+  "associatedAccountsWithoutIndexedReports": 5,
+  "independentHandoffBindingRowsMatched": 5401,
+  "independentHandoffMemberChecksumsMatched": 8,
+  "amendmentReview": {
+    "reviewed": 90,
+    "affidavitSupportedReconstructedLinks": 7,
+    "exceptionRowsWithSupportedRelationship": 13,
+    "chainMembershipOnly": 41,
+    "unresolved": 36,
+    "agencyExplicitNumericPredecessorLinks": 0
+  },
+  "provisionalIdentityReview": {
+    "originalPermanentIdsReconciled": 181,
+    "independentlyReplayedPublicProfiles": 165,
+    "additionalHandoffIdentityRecordsMatchingOriginal": 16,
+    "additionalSameSeat89REvidenceReported": 3,
+    "remainingSameSeatServiceEvidenceExceptions": 13,
+    "freshHandoffSourceBytesReplayed": false
+  }
 }
