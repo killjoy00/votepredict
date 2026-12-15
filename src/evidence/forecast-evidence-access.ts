@@ -73,7 +73,7 @@ export async function readForecastEvidence(db: Pick<Pool,'query'>, input: {
       ei.membership_id::text AS "sourceMembershipId",target.id::text AS "targetMembershipId",target.legislator_id::text AS "legislatorId",
       ei.bill_id::text AS "billId",ei.excerpt,ei.published_at::text AS "publishedAt",sd.fetched_at::text AS "fetchedAt",
       ei.metadata,sd.metadata AS "sourceMetadata",ei.extraction_version AS "extractionVersion"
-    FROM target CROSS JOIN scoped ei JOIN source_documents sd ON sd.id=ei.source_document_id
+    FROM target CROSS JOIN scoped ei JOIN source_documents sd ON sd.id=ei.source_document_id AND sd.jurisdiction_id=target.evidence_jurisdiction_id
     WHERE target.id=$1::uuid AND (ei.bill_id=$2::uuid OR ei.bill_id IS NULL)
       AND (($4='website_text' AND ei.metadata->>'experimentalWebsiteTextForHistoricalEvaluation'='true')
         OR ($4='finance' AND ei.metadata->>'subtype' IN ('candidate_contribution_record','candidate_expenditure_record','independent_expenditure_record') AND ei.metadata->>'year'=$5)
