@@ -1,0 +1,85 @@
+name: 2027 gambling roll correction protected read-only preflight
+on:
+  pull_request:
+    paths:
+      - 'scripts/*2027-gambling*correction*'
+      - 'scripts/replay-2027-gambling-research.mjs'
+      - 'tests/2027-gambling-roll-correction*.test.ts'
+      - '.github/workflows/2027-gambling-roll-correction-readonly.yml'
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_GAMBLING_ROLL_PREFLIGHT_V1') && 'votepredict-2027-preseason-archive' || format('votepredict-gambling-roll-preflight-{0}', github.sha) }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'killjoy00/votepredict'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-fund --no-audit
+      - run: node --import tsx --test tests/2027-gambling-roll-correction*.test.ts tests/2027-gambling-research-replay.test.ts
+      - run: node --import tsx scripts/run-2027-gambling-roll-correction-readonly.mjs --plan
+  readback:
+    needs: verify
+    if: >-
+      needs.verify.result == 'success' && github.repository == 'killjoy00/votepredict' &&
+      github.ref == 'refs/heads/main' && github.event_name == 'push' &&
+      github.run_attempt == 1 && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false &&
+      contains(github.event.head_commit.message, 'VOTEPREDICT_GAMBLING_ROLL_PREFLIGHT_V1')
+    environment: evidence-readonly-sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-fund --no-audit
+      - name: Confirm exact current main and activation line
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git log -1 --format=%B | grep -Fxc VOTEPREDICT_GAMBLING_ROLL_PREFLIGHT_V1)" = 1
+          test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+      - name: Exact primary read-only snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          VOTEPREDICT_NEON_PROJECT_ID: ${{ vars.VOTEPREDICT_NEON_PROJECT_ID }}
+          VOTEPREDICT_GAMBLING_ROLL_PREFLIGHT: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          mkdir -p roll-preflight-output
+          node --import tsx scripts/run-2027-gambling-roll-correction-readonly.mjs --read-only > roll-preflight-output/snapshot.json
+          test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gambling-roll-correction-readonly-snapshot
+          path: roll-preflight-output/snapshot.json
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: rm -rf roll-preflight-output

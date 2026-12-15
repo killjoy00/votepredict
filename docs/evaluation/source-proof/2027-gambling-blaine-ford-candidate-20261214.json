@@ -1,0 +1,165 @@
+{
+  "schema": "2027-gambling-blaine-ford-candidate-v1",
+  "issue": 1696,
+  "scope": "public official document verification candidate; not retained or admitted",
+  "member": {
+    "lrlId": "15691",
+    "name": "Chris Ford",
+    "seat": "senate:32",
+    "cohort": "incoming",
+    "historicalRole": "Blaine Ward 1 councilmember",
+    "identityUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15691"
+  },
+  "originals": [
+    {
+      "id": "2026-minutes",
+      "fileId": 4437,
+      "name": "blaine-20260601-minutes.pdf",
+      "sha256": "21fa9ea83146a851dbdf037bc443a15fb6128d0b74f359dacbc5212f2b3fdcda",
+      "bytes": 336962,
+      "pages": [
+        1,
+        8,
+        9
+      ],
+      "purpose": "June 1 ordinance final amended motion and attendance",
+      "url": "https://blainemn.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4437,plainText=false)"
+    },
+    {
+      "id": "2025-minutes",
+      "fileId": 2727,
+      "name": "blaine-20250519-minutes.pdf",
+      "sha256": "5d1fe382305365fe158b262ee7eb33929ab72cddd345cdffd556e52800541fca",
+      "bytes": 251718,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "purpose": "May 19 consent final vote, attendance, removed item and permit context",
+      "url": "https://blainemn.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2727,plainText=false)"
+    },
+    {
+      "id": "2025-packet",
+      "fileId": 2693,
+      "name": "blaine-20250519-packet.pdf",
+      "sha256": "75193ed4dcf6409b33b015f122d75f1c3705c901d9def64243a734e4483ae3fd",
+      "bytes": 19415849,
+      "pages": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "purpose": "exact ordinance version, rendered strike-through and insertion",
+      "url": "https://blainemn.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2693,plainText=false)"
+    },
+    {
+      "id": "2025-reconsideration",
+      "fileId": 2752,
+      "name": "blaine-20250602-minutes.pdf",
+      "sha256": "7bd7abcb9dd4e3aac8b05cdb457a69864e5cfa2a259edb52de9e337dac68e61d",
+      "bytes": 363491,
+      "pages": [
+        7,
+        8
+      ],
+      "purpose": "specific permit reconsideration context",
+      "url": "https://blainemn.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2752,plainText=false)"
+    }
+  ],
+  "webCorroboration": [
+    {
+      "url": "https://www.blainefestival.org/CivicAlerts.aspx?AID=3533&ARC=5743",
+      "kind": "official proposed ordinance text",
+      "limits": "not evidence of individual adoption vote"
+    },
+    {
+      "url": "https://www.openpublica.com/meetings/blaine-minnesota-city-council-2026-06-01-6adcb94b892584f580e4413a",
+      "kind": "secondary meeting summary",
+      "limits": "corroborates result but is not the official minutes"
+    }
+  ],
+  "records": [
+    {
+      "recordKey": "municipal:blainemn:2026-06-01:26-2604",
+      "date": "2026-06-01",
+      "item": "10.2",
+      "ordinance": "26-2604",
+      "choice": "yea",
+      "category": "direct",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceIds": [
+        "2026-minutes"
+      ],
+      "attribution": "fully accounted unanimous amended final motion, seven present; not separate recorded choices on individual provisions",
+      "scope": "municipal cap from four to five locations, local trade area license limits, waiver removal and transition for existing holders",
+      "recency": "2023_2026"
+    },
+    {
+      "recordKey": "municipal:blainemn:2025-05-19:25-2576",
+      "date": "2025-05-19",
+      "item": "7.4",
+      "ordinance": "25-2576",
+      "choice": "yea",
+      "category": "direct",
+      "topics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "sourceIds": [
+        "2025-minutes",
+        "2025-packet"
+      ],
+      "attribution": "bundled consent 5-0-1; Newland abstained, Fleming absent, Ford present; only item 7.5 removed",
+      "scope": "municipal employee/operator eligibility and permit duration; not wagering age or separately voted provisions",
+      "recency": "2023_2026"
+    },
+    {
+      "recordKey": "municipal:blainemn:2025-05-19:RES25-84",
+      "date": "2025-05-19",
+      "category": "motionContext",
+      "choice": "nay",
+      "topics": [
+        "charitable"
+      ],
+      "sourceIds": [
+        "2025-minutes"
+      ],
+      "scope": "opposed denial of particular applicant premises permit; no general ordinance inference",
+      "recency": "2023_2026"
+    },
+    {
+      "recordKey": "municipal:blainemn:2025-06-02:RES25-84-reconsideration",
+      "date": "2025-06-02",
+      "category": "motionContext",
+      "choice": "yea",
+      "topics": [
+        "charitable"
+      ],
+      "sourceIds": [
+        "2025-reconsideration"
+      ],
+      "scope": "specific applicant reconsideration; not another final permit approval",
+      "recency": "2023_2026"
+    }
+  ],
+  "excludedTopics": [
+    "sports",
+    "mobile_sports",
+    "retail_sports",
+    "tribal_exclusivity",
+    "casino_expansion",
+    "safeguards",
+    "electronic_pulltabs",
+    "general_expansion"
+  ],
+  "productionAdmissionVerified": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "issue": 1696,
+  "reviewDate": "2026-12-14",
+  "scope": "Supplemental targeted source retrieval; direct source verification by research agent, no separate independent-review handoff. No canonical admission.",
+  "baseline": {
+    "previousResearchCommit": "065be22742cf21a7c529c31ef8d2852106ecac8c",
+    "previousRegister": "docs/evaluation/source-proof/2027-gambling-incoming-targeted-source-review-20261214.json",
+    "priorAcceptedResearchOverlay": "docs/evaluation/source-proof/2027-gambling-hastings-named-policy-vote-20261214.json"
+  },
+  "summary": {
+    "incomingRoster": 51,
+    "membersWithDirectEvidenceBefore": 13,
+    "membersWithDirectEvidenceAfter": 13,
+    "zeroDirectBefore": 38,
+    "zeroDirectAfter": 38,
+    "distinctMembersReviewed": 10,
+    "uncoveredMembersReviewed": 9,
+    "newDirectCells": 0,
+    "newRecentDirectCells": 0,
+    "newIncomingDirectCells": 0,
+    "proposedDirectTotal": 795,
+    "proposedRecentDirectTotal": 551,
+    "proposedIncomingDirect": 33,
+    "denominator": 2613,
+    "incomingDenominator": 663,
+    "productionChanges": 0
+  },
+  "reviews": [
+    {
+      "lrlId": "15691",
+      "name": "Chris Ford",
+      "seat": "senate:32",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15691",
+      "status": "unresolved_named_choice",
+      "sources": [
+        {
+          "url": "https://blaine.myopenminnesota.org/meetings/2026-06-01-city-council-jun-1-2026-0c3f5907-155b-46bc-ba08-f06545b7c30b?t=4380",
+          "locator": "Index of June 1 meeting, item 10.2, discussion beginning 1:13:00; lists 10-page minutes and 324-page agenda",
+          "finding": "New archive route identifies the exact meeting and official-document targets; full source minutes and complete vote not retrievable through available interface.",
+          "use": "navigation lead only; no third-party transcript or summary admitted to model"
+        },
+        {
+          "url": "https://blainemn.portal.civicclerk.com/event/1260",
+          "finding": "Official event access unavailable"
+        },
+        {
+          "url": "https://blainemn.api.civicclerk.com/v1/EventsMedia/1260",
+          "finding": "Official media API inaccessible"
+        },
+        {
+          "url": "https://blainemn.podbean.com/page/2/",
+          "finding": "City recording route located; audio not inspected"
+        },
+        {
+          "url": "https://blainefestival.org/m/newsflash/Archive/Item/3533?arcId=5743",
+          "finding": "2025 proposed ordinance text changes duration of premises permits and operator age requirements; final adoption and individual vote not verified"
+        }
+      ],
+      "correction": "The prior event/1078/media reference is a January 6, 2025 oath/identity source, not the ordinance meeting; do not cite it as May 2025 vote evidence.",
+      "nextSource": "Approved June 1 2026 minutes, item 10.2 ORD 26-2604, full motion/tally and attendance/abstentions; May 2025 ORD 25-2576 final action and adopted ordinance; official recording if minutes not explicit."
+    },
+    {
+      "lrlId": "15697",
+      "name": "Simon Trautmann Cordova",
+      "seat": "senate:51",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697",
+      "status": "no_new_direct_evidence",
+      "sources": [
+        {
+          "url": "https://cms9files.revize.com/richfieldmn/03-23-2021%20City%20Council%20Meeting.pdf#page=12",
+          "finding": "Council packet records named votes on other topics; no gambling match in available text. Screenshot inaccessible."
+        },
+        {
+          "url": "https://www.richfieldmn.gov/DocumentCenter/View/1837/2026-Business-Licensensing-Fee-Schedule-PDF?bidId=#page=6",
+          "finding": "2026 fee schedule postdates reported 2018–2024 council service; cannot attribute."
+        }
+      ],
+      "nextSource": "Council minutes within actual term and separate gambling regulation motions."
+    },
+    {
+      "lrlId": "15660",
+      "name": "Chris Swanson",
+      "seat": "house:11A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15660",
+      "status": "no_new_direct_evidence",
+      "sources": [
+        {
+          "url": "https://www.cloquetmn.gov/our-city/agendas-minutes/city-council",
+          "finding": "Official meeting archive identified."
+        },
+        {
+          "url": "https://www.cloquetmn.gov/our-city/city-code",
+          "finding": "Official municipal code route; target Chapter 6 amendments during verified service rather than routine permits."
+        }
+      ]
+    },
+    {
+      "lrlId": "15675",
+      "name": "Tom McKee",
+      "seat": "house:37A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15675",
+      "status": "context_only",
+      "sources": [
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/corcoranmn/aff32815-0a47-11f0-ab6a-005056a89546-e6c9b79d-7fa6-4f72-b5bd-e42477520fd6-1757434955.pdf#page=105",
+          "finding": "September 11 2025 staff report describes use-of-proceeds and earlier allocations; not a named vote on general gambling policy. Screenshot inaccessible."
+        }
+      ],
+      "nextSource": "Chapter 116 amendment and original general use resolution, if any."
+    },
+    {
+      "lrlId": "15677",
+      "name": "Amáda Márquez Simula",
+      "seat": "house:39B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15677",
+      "status": "no_new_direct_evidence",
+      "sources": [
+        {
+          "url": "https://ivoterguide.com/candidate/96955/race/34479/election/1498",
+          "finding": "2026 questionnaire explicitly leaves gambling expansion question unanswered."
+        },
+        {
+          "url": "https://www.eastmetrovoterguide.com/amaacuteda-maacuterquez-simula.html",
+          "finding": "No direct gambling statement located."
+        },
+        {
+          "url": "https://swagit-attachments.granicus.com/uploads/video/agenda_file/154544/Agenda-City_Council_Meeting-February_14__2022_7.00_PM.pdf#page=2",
+          "finding": "Routine permit agenda item; not attributable substantive policy."
+        },
+        {
+          "url": "https://swagit-attachments.granicus.com/uploads/video/agenda_file/270386/8-28_ColumbiaHeightsCC.pdf#page=2",
+          "finding": "Routine permit agenda; no separate policy vote."
+        }
+      ]
+    },
+    {
+      "lrlId": "15687",
+      "name": "Jared J. Gapinski",
+      "seat": "senate:13",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15687",
+      "status": "context_only",
+      "sources": [
+        {
+          "url": "https://www.bentoncountymn.gov/AgendaCenter/ViewFile/Agenda/_05052026-1080?packet=true#page=2",
+          "finding": "Routine offsite permit agenda; not a substantive policy position."
+        }
+      ]
+    },
+    {
+      "lrlId": "15663",
+      "name": "Abdi Daisane",
+      "seat": "house:14A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15663",
+      "status": "questionnaire_nonresponse",
+      "sources": [
+        {
+          "url": "https://ivoterguide.com/candidate/85821/race/34388/election/1498",
+          "finding": "2026 exact-race gambling expansion question unanswered."
+        },
+        {
+          "url": "https://ivoterguide.com/candidate/85821/race/12126/election/1249",
+          "finding": "2024 archive has no gambling question in accessible text; do not label a gambling-specific nonresponse."
+        }
+      ]
+    },
+    {
+      "lrlId": "15673",
+      "name": "Jason Heaser",
+      "seat": "house:34A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15673",
+      "status": "questionnaire_nonresponse",
+      "sources": [
+        {
+          "url": "https://ivoterguide.com/candidate/95762/race/34408/election/1498",
+          "finding": "2026 exact-race gambling expansion question unanswered."
+        }
+      ]
+    },
+    {
+      "lrlId": "15695",
+      "name": "Krishnan Subrahmanian",
+      "seat": "senate:49",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695",
+      "status": "no_new_direct_evidence",
+      "sources": [
+        {
+          "url": "https://ballotpedia.org/Krish_Subrahmanian",
+          "finding": "Candidate-submitted September 2026 responses focus on other policy areas; no direct gambling statement located."
+        }
+      ]
+    },
+    {
+      "lrlId": "15680",
+      "name": "Jen Fox",
+      "seat": "house:41B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15680",
+      "status": "covered_member_supplement",
+      "sources": [
+        {
+          "url": "https://ivoterguide.com/candidate/86474/race/34481/election/1498",
+          "finding": "2026 gambling expansion question unanswered; no change to two previously recovered municipal topic cells."
+        },
+        {
+          "url": "https://ivoterguide.com/candidate/86474/race/12238/election/1249",
+          "finding": "2024 questionnaire has no gambling question in accessible text."
+        }
+      ]
+    }
+  ],
+  "records": [],
+  "retrievalRequestDraft": {
+    "status": "draft_only_not_sent",
+    "recipientRole": "Blaine City Clerk / public records custodian",
+    "text": "Please provide the approved City Council minutes and final adopted ordinance for June 1, 2026, item 10.2, Ordinance 26-2604, including the full motion, attendance, voting result and any abstentions or recusals. Please also provide the final action date, approved minutes and adopted text (or disposition) of Ordinance 25-2576, introduced in May 2025, regarding legalized gambling, with vote details. If the minutes do not identify the vote or fully account for participating members, please provide the relevant official recording segment or roll-call record."
+  },
+  "limitations": [
+    "No new directly attributable substantive position in this pass. No count change.",
+    "PDF source image access failed for relevant contextual records; no vote claimed from snippets.",
+    "Third-party meeting archive used only to locate official source targets, not for model inputs.",
+    "Candidate nonresponse and absence of topic do not imply support or opposition.",
+    "No requests transmitted, no production/model/release changes."
+  ]
+}
