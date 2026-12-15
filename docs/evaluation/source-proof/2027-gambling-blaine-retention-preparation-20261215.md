@@ -15,7 +15,7 @@ Four exact municipal PDFs, 20,368,020 bytes, already exist in the durable pinned
 
 ## Guarded implementation requirements
 
-Total fits 32 MiB batch budget; the 19,415,849-byte packet exceeds the ordinary 2 MiB per-page acquisition cap. The existing exact-pinned gambling archive parser accepts only its two frozen groups and three state publisher hosts. The shared historical batch selector does not accept a municipal group. Do not bypass these checks or change global cap. A narrowly scoped separate frozen-batch adapter and explicit selector, keyless artifact proof and disposable PostgreSQL transaction tests are prerequisites. No workflow or writer changes here.
+Total fits 32 MiB batch budget; the 19,415,849-byte packet exceeds the ordinary 2 MiB per-page acquisition cap. The existing exact-pinned gambling archive parser accepts only its two frozen groups and three state publisher hosts. The shared historical batch selector does not accept a municipal group. Do not bypass these checks or change global cap. A narrowly scoped separate frozen-batch adapter and explicit selector, keyless artifact proof and disposable PostgreSQL transaction tests are prerequisites. No production workflow or writer changes here. The PR-only keyless staging workflow exercises the frozen ZIP without production credentials, then deletes the temporary staged files.
 
 1. Reuse the exact verified ZIP via pinned Git object; bound decompression, check inventory and PDF signatures and exact fingerprints one-to-one. No source refetch; no execution of archive content.
 2. Reuse existing protected primary connection, shared advisory lock and daily ledger. Fresh primary repeatable-read verification: target hashes/receipt URLs and ledger absence, free Chicago-day slot, no active competing operation. If already retained, independently verify matching receipts rather than duplicate.
@@ -24,3 +24,7 @@ Total fits 32 MiB batch budget; the 19,415,849-byte packet exceeds the ordinary 
 5. Preserve original source/date/attribution, two direct local regulatory references and two contextual permit actions. No new present positions, serving or canonical admission, model weight or count change. No retained download UI until verified runtime admission.
 
 This is an unmarked preparation only, not executable production approval. No new archive run, external contact, forecast change or release.
+
+## Keyless staging implementation
+
+`python3 scripts/stage-2027-gambling-blaine-frozen-originals.py <exact ZIP> <new stage directory>` validates the pinned candidate/review Git blobs, ZIP Git and SHA-256 fingerprints, bounded archive inventory and one-to-one PDF fingerprints. Only fixed reviewed filenames and a provenance-only capture manifest are written; the manifest deliberately has no fabricated observation timestamp and false production flags. The PR-only job recomputes staged fingerprints and rejects changed ZIP bytes and duplicate destination. This is not the future protected database adapter or an archive receipt. No staged raw body is uploaded or committed.
