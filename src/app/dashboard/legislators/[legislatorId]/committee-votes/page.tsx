@@ -11,7 +11,7 @@ async function loadCommittee(id:string){
   const client=await pool.connect();
   try{
     await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    const identity=(await client.query<{name:string}>('SELECT name FROM legislators WHERE id=$1',[id])).rows[0];
+    const identity=(await client.query<{name:string}>("SELECT l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1",[id])).rows[0];
     if(!identity)return;
     const terms=(await client.query<VotingTerm>(VOTING_TERMS_SQL,[id])).rows;
     const accepted=(await client.query<CommitteeRecord>(ACCEPTED_COMMITTEE_SQL,[id])).rows;
