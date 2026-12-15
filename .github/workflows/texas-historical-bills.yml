@@ -1,0 +1,70 @@
+name: Texas historical bill acquisition
+
+on:
+  pull_request:
+    paths:
+      - scripts/collect-texas-historical-bills.py
+      - .github/workflows/texas-historical-bills.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-historical-bills-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reconcile:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1804-bill-bulk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Download exact prior original artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-6b5970f1c671d56d5d3f7e0f555e4ba487936816
+          run-id: 49415116106
+          github-token: ${{ github.token }}
+          path: artifacts/texas-prior
+      - name: Reconcile official filed reports by exact ID and retain complete metadata
+        run: python3 scripts/collect-texas-historical-bills.py reconcile --prior artifacts/texas-prior --output artifacts/texas-plan
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-filed-bill-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-plan/
+          if-no-files-found: error
+          retention-days: 30
+  collect:
+    needs: reconcile
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        session: [87R, 88R, 89R]
+        chamber: [HB, SB]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-6b5970f1c671d56d5d3f7e0f555e4ba487936816
+          run-id: 49415116106
+          github-token: ${{ github.token }}
+          path: artifacts/texas-prior
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-plan
+      - name: Capture first 25 bills in this chamber and session
+        run: python3 scripts/collect-texas-historical-bills.py collect --prior artifacts/texas-prior --plan artifacts/texas-plan --output artifacts/texas-bills --session ${{ matrix.session }} --chamber ${{ matrix.chamber }} --offset 0 --limit 25
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-bill-batch-${{ matrix.session }}-${{ matrix.chamber }}-0000-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-bills/
+          if-no-files-found: warn
+          retention-days: 30
