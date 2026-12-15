@@ -21,8 +21,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
-          name: texas-public-foundation-6b5970f1c671d56d5d3f7e0f555e4ba487936816
-          run-id: 49415116106
+          name: texas-public-foundation-48247d1856b64625f5bf8d7bfba28537b983fc66
+          run-id: 49448469610
           github-token: ${{ github.token }}
           path: artifacts/foundation
       - uses: actions/download-artifact@v8
