@@ -37,10 +37,20 @@ test('member reference display never treats SR33 or procedures as substantive ga
  const ford=projectedGamblingMember('15691','senate:32','DFL')!;
  assert.equal(ford.direct,2);assert.equal(ford.references.length,4);
  assert.equal(ford.references.filter(r=>r.category==='direct').length,2);
- assert.ok(ford.references.every(r=>!r.originalsRetained));
+ assert.ok(ford.references.every(r=>r.originalsRetained&&r.retentionKind==='municipal'&&r.sources.every(s=>/^[a-f0-9]{64}$/.test(s.receiptSha256??''))));
  assert.equal(ford.topics.find(t=>t.topic==='sports')?.code,'U');
 });
 test('owner guard stays before profile and workspace data loading; no new route',()=>{
  const paths=['src/app/dashboard/gambling/page.tsx','src/app/dashboard/legislators/preseason/[lrlId]/page.tsx'];
  for(const p of paths){const source=readFileSync(p,'utf8');assert.ok(source.includes('await requireOwner()'));assert.ok(source.includes('<ProjectedGamblingResearchMember'));}
+});
+
+test('owner-reviewed Seifert remains separate from independent evidence and named votes',()=>{
+ const overview=projectedGamblingCoverage();
+ assert.deepEqual(overview.ownerReviewedInclusive,{covered:165,direct:798,recent:553,incomingCovered:15,incomingDirect:36,incomingGaps:36,additionalStatements:1});
+ assert.deepEqual(overview.blaineRetention,{verified:true,originals:4,observedAt:'2026-12-15T19:24:19.465095Z'});
+ const s=projectedGamblingMember('15688','senate:15','R')!;
+ assert.equal(s.direct,0);assert.equal(s.references.length,0);assert.equal(s.ownerReviewedStatement?.topic,'charitable');assert.equal(s.ownerReviewedStatement?.direction,'support');assert.equal(s.ownerReviewedStatement?.independentlyVerified,false);assert.equal(s.topics.find(t=>t.topic==='electronic_pulltabs')?.code,'U');assert.equal(s.presentPosition,'unknown');assert.equal(s.productionAdmissionVerified,false);
+ assert.equal(projectedGamblingMember('15688','senate:15','DFL'),undefined);assert.equal(projectedGamblingMember('15691','senate:32','DFL')?.ownerReviewedStatement,undefined);
+ const view=readFileSync('src/app/dashboard/gambling/research-coverage.tsx','utf8');assert.match(view,/exact spoken words and timestamp not independently verified/);assert.match(view,/public reference links only/);
 });
