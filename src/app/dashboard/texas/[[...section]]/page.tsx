@@ -5,6 +5,7 @@ import {
   TEXAS_DASHBOARD_ROUTES as routes, texasRouteKey, type DashboardRoute,
 } from '@/dashboard/navigation';
 import { getTexasRegularSession, TEXAS_CHAMBER_SEATS } from '@/sources/texas/sessions';
+import { loadTexasCatalogCoverage } from '@/sources/texas/catalog-coverage';
 import styles from '../../command-center.module.css';
 
 const sections: Record<DashboardRoute, { title: string; description: string; empty: string }> = {
@@ -21,8 +22,7 @@ const sections: Record<DashboardRoute, { title: string; description: string; emp
 
 const homeSections = ['legislators', 'preseason', 'gambling', 'billComparison', 'forecasts', 'introduction', 'operations'] as const;
 
-/** Texas routes are intentionally a data-free workspace until state-scoped
- * adapters and queries are connected. Never fall back to Minnesota loaders. */
+/** Research-only state-scoped workspace. Never fall back to Minnesota loaders. */
 export default async function TexasWorkspacePage({ params }: { params: Promise<{ section?: string[] }> }) {
   await requireOwner();
   const { section } = await params;
@@ -31,6 +31,8 @@ export default async function TexasWorkspacePage({ params }: { params: Promise<{
   if (!key) notFound();
   const current = sections[key];
   const session = getTexasRegularSession('90R');
+  const showCoverage = key === 'home' || key === 'operations' || key === 'billComparison';
+  const coverage = showCoverage ? await loadTexasCatalogCoverage().catch(() => null) : null;
 
   return (
     <main className={styles.shell}>
@@ -44,9 +46,22 @@ export default async function TexasWorkspacePage({ params }: { params: Promise<{
           <span>2027 regular session</span>
           <strong>90th Legislature</strong>
           <small>{session.convenesOn} – {session.adjournsOn}</small>
-          <small>Workspace setup · data pending</small>
+          <small>Research workspace · forecasting disabled</small>
         </div>
       </header>
+      {showCoverage && (
+        <section className={styles.panel} aria-labelledby="texas-catalog-coverage">
+          <div className={styles.panelHeading}><h2 id="texas-catalog-coverage">Historical bill catalog</h2></div>
+          {coverage ? <>
+            <p className={styles.note}>{coverage.admitted.toLocaleString('en-US')} of {coverage.filed.toLocaleString('en-US')} official filed House and Senate bills admitted to this database. Metadata only; history, text and vote coverage are separate.</p>
+            <table>
+              <thead><tr><th>Session</th><th>Chamber</th><th>Catalog records</th><th>Filed bills</th></tr></thead>
+              <tbody>{coverage.rows.map(row => <tr key={row.session+'-'+row.chamber}><td>{row.year}</td><td>{row.chamber==='house'?'House':'Senate'}</td><td>{row.admitted.toLocaleString('en-US')}</td><td>{row.filed.toLocaleString('en-US')}</td></tr>)}</tbody>
+            </table>
+            <p className={styles.note}>2019 is a separate targeted cohort, not included in these totals. No Texas forecasts are active.</p>
+          </> : <p className={styles.empty}>Catalog coverage is unavailable; no coverage is inferred.</p>}
+        </section>
+      )}
       {key === 'home' ? (
         <div className={styles.layout}>
           <section className={styles.panel} aria-labelledby="texas-chambers-heading">
@@ -56,7 +71,7 @@ export default async function TexasWorkspacePage({ params }: { params: Promise<{
               <article className={styles.chamber}><div className={styles.chamberTitle}><span>House</span><strong>{TEXAS_CHAMBER_SEATS.house}</strong></div></article>
               <article className={styles.chamber}><div className={styles.chamberTitle}><span>Senate</span><strong>{TEXAS_CHAMBER_SEATS.senate}</strong></div></article>
             </div>
-            <p className={styles.empty}>{sections.home.empty}</p>
+            <p className={styles.empty}>{coverage && coverage.admitted > 0 ? 'Historical catalog records are available; roster and forecasts remain pending.' : sections.home.empty}</p>
           </section>
           {homeSections.map(item => (
             <section className={styles.panel} key={item} aria-labelledby={'texas-' + item}>
@@ -68,7 +83,7 @@ export default async function TexasWorkspacePage({ params }: { params: Promise<{
         </div>
       ) : (
         <section className={styles.panel}>
-          <p className={styles.empty}>{current.empty}</p>
+          <p className={styles.empty}>{key==='billComparison' && coverage && coverage.admitted > 0 ? 'Filed-bill metadata is available; text comparison requires admitted version originals.' : key==='operations' && coverage && coverage.admitted > 0 ? 'Catalog admission is connected; version, vote and forecast readiness remain separate.' : current.empty}</p>
           {key === 'legislators' && <p className={styles.note}><Link prefetch={false} href={routes.preseason}>2027 legislator profiles →</Link></p>}
           <Link prefetch={false} href={routes.home} className={styles.secondaryButton}>Texas dashboard</Link>
         </section>
