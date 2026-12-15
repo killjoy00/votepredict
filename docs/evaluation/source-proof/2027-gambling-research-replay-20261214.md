@@ -1,0 +1,9 @@
+# December 14 gambling research replay (#1696)
+
+This extends the immutable December 7 reference audit without rewriting it. It is a reference-only research handoff, not a new serving store or original-source admission. Run `node scripts/replay-2027-gambling-research.mjs`. The replay validates the Git blob fingerprint of every input, exact roster, source pointers, old-reference identity/category/choice, duplicate-free final cells, and final 201 × 13 status index. It fails closed on mismatch. All present positions remain unknown.
+
+- V13: remove 41 unrelated gambling associations only; official SR33 escort motion, 52–13. Preserve all 65 historic named choices; canonical event-to-bill repair still requires a guarded database plan.
+- V14: 41 associations reclassified procedural only; exact 15–50 failed re-referral. V11/V12: 37 substantive SF2219 repassage references and 37 procedural tabling references resolved at research level. Do not remove live named-choice holds before original admission and database readback.
+- 795 direct topic cells (550 recent), 163/201 members with direct evidence, 33/663 incoming direct cells, 13/51 incoming members covered. Recent count corrects a one-cell overcount in research checkpoints. Counts describe reviewed historical evidence, not present positions or production coverage. 517 replay operations include shared Michigan crosswalk; no duplicate evidence rows or new acquisition.
+
+Next: coordinate #1792 exact-original retention, #1787 historical reader integration, and existing serialized protected database correction. Preserve current named-choice display safeguards until source admission. No deployment, model, forecast or protected operation is initiated by this change. No separate independent-review requirement is added; ordinary CI and source/receipt verification remain required.

@@ -1,0 +1,185 @@
+{
+  "schema": "gambling_incoming_review_delta_v1",
+  "date": "2026-12-14",
+  "issue": 1696,
+  "scope": "Evidence-only continuation; no production admission, model or forecast changes. Historical candidate statements are not verified current positions or bill votes.",
+  "inputs": {
+    "priorReview": {
+      "commit": "562559325af4eded57889482ac67fbe9ea92fe92",
+      "path": "docs/evaluation/source-proof/2027-gambling-coverage-review-delta-20261214.json",
+      "blob": "525844d00b23b7d68e7e38c79e9d5a7003fcf2d8"
+    },
+    "baseline": {
+      "commit": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+      "path": "docs/evaluation/source-proof/2027-gambling-consolidated-reference-audit-20261207.json",
+      "blob": "bcc1422030c9cda23b8e2b026952c3b14117f42f"
+    },
+    "roster": {
+      "commit": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+      "path": "docs/evaluation/source-proof/2027-preseason-roster-20261126.json",
+      "blob": "3c67e79cc02d05d3fd3cbf0e2b635dfe7e544882"
+    }
+  },
+  "candidateStatements": [
+    {
+      "referenceId": "CAND-2026-MN-S44-ROSEMARK-GAMBLING",
+      "lrlId": "15694",
+      "name": "Samuel J. Rosemark",
+      "publishedName": "Sam Rosemark",
+      "seat": "senate:44",
+      "election": "2026 Minnesota general",
+      "electionDate": "2026-11-03",
+      "statementYear": 2026,
+      "statementDate": null,
+      "datePrecision": "year",
+      "sourceUrl": "https://ivoterguide.com/candidate/97102/race/34351/election/1498",
+      "locator": "Questionnaire > Values > I support the expansion of gambling in my state.",
+      "answer": "Agree",
+      "paraphrase": "Favors responsible Minnesota regulation and taxation of sports betting, consumer safeguards, and earmarked revenue for addiction prevention and treatment and other public needs; observes that online wagering already occurs.",
+      "evidenceType": "candidate_statement",
+      "bill": null,
+      "proposedTopics": [
+        {
+          "topic": "general_expansion",
+          "scope": "Qualified agreement with general expansion question, explanation focused on sports betting."
+        },
+        {
+          "topic": "sports",
+          "scope": "Support for regulated sports betting."
+        },
+        {
+          "topic": "tax_revenue_regulation",
+          "scope": "Support for taxation, regulation and dedicated revenue."
+        },
+        {
+          "topic": "safeguards",
+          "scope": "Support for consumer protection and addiction prevention/treatment funding."
+        }
+      ],
+      "priorStatuses": {
+        "general_expansion": "reviewed_unknown",
+        "sports": "reviewed_unknown",
+        "tax_revenue_regulation": "reviewed_unknown",
+        "safeguards": "reviewed_unknown"
+      },
+      "proposedNewDirectCells": 4,
+      "verification": "First-person questionnaire reviewed; name and seat matched pinned roster, four cells previously unknown; exact source URL absent from pinned matrix source routing. One source, four topic associations. Independent original-byte retention, provenance and admission not performed.",
+      "exclusions": [
+        "No inference of mobile-only or retail authorization, tribal exclusivity, specific safeguards legislation, tax rate, casino expansion, lottery or future vote. Online wagering observation is not an express channel-specific position.",
+        "Election date is not the submission date. No current position assigned."
+      ]
+    }
+  ],
+  "localContext": [
+    {
+      "referenceId": "LOCAL-BENTON-20260505-GAPINSKI-CONSENT",
+      "lrlId": "15687",
+      "name": "Jared J. Gapinski",
+      "seat": "senate:13",
+      "topic": "charitable",
+      "date": "2026-05-05",
+      "sourceUrl": "https://www.bentoncountymn.gov/AgendaCenter/ViewFile/Minutes/_05052026-1080",
+      "page": 1,
+      "locator": "Consent agenda items 1–5, item 4",
+      "action": "Seconded bundled consent agenda motion; unanimous passage with four commissioners present.",
+      "scope": "Included two off-site lawful-gambling applications for Sauk Rapids Sportsmen’s Club.",
+      "classification": "package_context_only",
+      "verification": "Official minutes text and rendered page reviewed; no separate named gambling roll.",
+      "newDirectCells": 0
+    },
+    {
+      "referenceId": "LOCAL-BENTON-20260519-GAPINSKI-CONSENT",
+      "lrlId": "15687",
+      "name": "Jared J. Gapinski",
+      "seat": "senate:13",
+      "topic": "charitable",
+      "date": "2026-05-19",
+      "sourceUrl": "https://www.bentoncountymn.gov/AgendaCenter/ViewFile/Minutes/_05192026-1082",
+      "page": 1,
+      "locator": "Attendance and consent agenda items 1–9",
+      "action": "Present at meeting; consent package passed unanimously; not the recorded mover or seconder of consent.",
+      "scope": "Included off-site gambling permit for Clear Lake Lions Club.",
+      "classification": "package_context_only",
+      "verification": "Official minutes text and rendered page reviewed; no separate named gambling roll.",
+      "newDirectCells": 0
+    }
+  ],
+  "holds": [
+    {
+      "lrlId": "15691",
+      "name": "Chris Ford",
+      "sourceUrl": "https://blainemn.portal.civicclerk.com/event/1260/overview",
+      "status": "Official June 1, 2026 meeting portal located; record inaccessible. Third-party account not sufficient for attributable vote."
+    },
+    {
+      "lrlId": "15680",
+      "name": "Jen Fox",
+      "status": "No verified separate named choice on Hastings lawful-gambling ordinance; retain lead."
+    },
+    {
+      "lrlId": "15688",
+      "name": "Braxton Seifert",
+      "sourceUrl": "https://vimeo.com/1181611136",
+      "status": "Candidate video located; actual statement/transcript unavailable; no classification."
+    },
+    {
+      "lrlId": "15675",
+      "name": "Tom McKee",
+      "status": "Draft agenda records not sufficient to establish vote."
+    },
+    {
+      "lrlId": "15677",
+      "name": "Amáda Márquez Simula",
+      "status": "July 8, 2024 consent agenda and mayor presiding not sufficient to establish individual gambling position."
+    }
+  ],
+  "negativeResearch": {
+    "scope": "Targeted 2026 voter-guide searches; do not interpret skipped or unanswered items as opposition.",
+    "examples": [
+      {
+        "name": "Cherie Johnson",
+        "sourceUrl": "https://ivoterguide.com/candidate/93447/race/34333/election/1498"
+      },
+      {
+        "name": "Karla Hult",
+        "sourceUrl": "https://ivoterguide.com/candidate/96947/race/34357/election/1498"
+      },
+      {
+        "name": "Mark Legvold",
+        "sourceUrl": "https://ivoterguide.com/candidate/95447/race/34365/election/1498"
+      },
+      {
+        "name": "Geri Theis",
+        "sourceUrl": "https://ivoterguide.com/candidate/93497/race/34456/election/1498"
+      },
+      {
+        "name": "Leah Hanson",
+        "sourceUrl": "https://ivoterguide.com/candidate/96195/race/34392/election/1498"
+      }
+    ],
+    "result": "All five examples explicitly did not answer gambling question; zero new direct cells."
+  },
+  "summary": {
+    "roster": 201,
+    "topics": 13,
+    "denominator": 2613,
+    "priorProposedDirect": 689,
+    "priorProposedRecentDirect": 437,
+    "priorIncomingDirect": 26,
+    "incomingDenominator": 663,
+    "newDistinctCandidateStatements": 1,
+    "proposedNewDirectCells": 4,
+    "proposedNewRecentDirectCells": 4,
+    "proposedTotalDirect": 693,
+    "proposedRecentDirect": 441,
+    "proposedIncomingDirect": 30,
+    "newLocalContextReferences": 2,
+    "newLocalContextMemberTopicPairs": 1,
+    "newCurrentPositions": 0
+  },
+  "limitations": [
+    "Candidate-year statement scope is general policy and topic-specific, not bill-specific. Counts conditional on independent admission under existing matrix semantics.",
+    "No original bytes or hashes retained in this checkpoint. No archive or canonical data writes. No merge to main. Do not modify PR #1792.",
+    "Retain prior 41 misattributed V13 association exclusions and other pending review items. This is not an exhaustive incoming-member review."
+  ]
+}

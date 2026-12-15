@@ -1,0 +1,3761 @@
+{
+  "schema": "votepredict.gambling_coverage_review_delta.v1",
+  "date": "2026-12-14",
+  "issue": 1696,
+  "scope": "Evidence-only review; independent of pending archive PR 1792. No present-position, production, model, serving, or archive admission claim.",
+  "inputs": {
+    "matrix": {
+      "ref": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+      "sha": "bcc1422030c9cda23b8e2b026952c3b14117f42f"
+    },
+    "roster": {
+      "ref": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+      "sha": "3c67e79cc02d05d3fd3cbf0e2b635dfe7e544882"
+    },
+    "priorAudit": "aec184ad1a79a21efa7c9a16205e05f59eaa7748",
+    "sourceExtractionRun": "https://github.com/killjoy00/votepredict/actions/runs/49401636907",
+    "captureRun": "https://github.com/killjoy00/votepredict/actions/runs/49377101512"
+  },
+  "rolls": [
+    {
+      "ref": "V11",
+      "key": "300:SF2219:2024-05-19:senate:1",
+      "topic": "racing",
+      "category": "direct_proposal_evidence",
+      "proposal": "SF2219",
+      "date": "2024-05-19",
+      "pages": [
+        18001,
+        18002
+      ],
+      "pdfPages": [
+        3,
+        4
+      ],
+      "yea": 36,
+      "nay": 25,
+      "question": "Repassage of SF2219 as amended: prohibit historical horse racing and specified activities at licensed racetracks; not a ban on all horse racing.",
+      "versionUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/",
+      "source": {
+        "sha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
+        "bytes": 28283947,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2023-2024/20240519119.pdf"
+      },
+      "verification": "Original artifact SHA-256/length matched; pdftotext layout checked question, named choices and Rule 40 proxy lists; exact original named-choice sets and stored vote choices match; rendered page artifact available but not independently visually inspected.",
+      "allHistoricalVotes": [
+        {
+          "lrlId": "10002",
+          "name": "Jim Abeler",
+          "printedName": "Abeler",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10013",
+          "name": "Bruce Douglas Anderson",
+          "printedName": "Anderson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15556",
+          "name": "Julia E. Coleman",
+          "printedName": "Coleman",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15326",
+          "name": "Gary H. Dahms",
+          "printedName": "Dahms",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15560",
+          "name": "Gene Dornink",
+          "printedName": "Dornink",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15479",
+          "name": "Rich Draheim",
+          "printedName": "Draheim",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15286",
+          "name": "Steve Drazkowski",
+          "printedName": "Drazkowski",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15558",
+          "name": "Zach Duckworth",
+          "printedName": "Duckworth",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15579",
+          "name": "Robert Farnsworth",
+          "printedName": "Farnsworth",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "printedName": "Green",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn Gruenhagen",
+          "printedName": "Gruenhagen",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "printedName": "Jasinski",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "printedName": "Johnson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "printedName": "Koran",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15581",
+          "name": "Michael E. Kreun",
+          "printedName": "Kreun",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "printedName": "Lang",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15438",
+          "name": "Eric Lucero",
+          "printedName": "Lucero",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15335",
+          "name": "Jeremy R. Miller",
+          "printedName": "Miller",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10778",
+          "name": "Carla J. Nelson",
+          "printedName": "Nelson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15386",
+          "name": "Eric R. Pratt",
+          "printedName": "Pratt",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "printedName": "Rarick",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15493",
+          "name": "Paul J. Utke",
+          "printedName": "Utke",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15388",
+          "name": "Bill Weber",
+          "printedName": "Weber",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15580",
+          "name": "Nathan Wesenberg",
+          "printedName": "Wesenberg",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey Westrom",
+          "printedName": "Westrom",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15545",
+          "name": "Liz Boldon",
+          "printedName": "Boldon",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15245",
+          "name": "Jim Carlson",
+          "printedName": "Carlson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "printedName": "Champion",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15478",
+          "name": "Steve A. Cwodzinski",
+          "printedName": "Cwodzinski",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "printedName": "Dibble",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15375",
+          "name": "Kari Dziedzic",
+          "printedName": "Dziedzic",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15559",
+          "name": "Omar Fateh",
+          "printedName": "Fateh",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "printedName": "Frentz",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15582",
+          "name": "Heather Gustafson",
+          "printedName": "Gustafson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15577",
+          "name": "Grant Hauschild",
+          "printedName": "Hauschild",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "printedName": "Hawj",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "printedName": "Hoffman",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15486",
+          "name": "Matt D. Klein",
+          "printedName": "Klein",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15466",
+          "name": "Mary K. Kunesh",
+          "printedName": "Kunesh",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15578",
+          "name": "Robert Kupec",
+          "printedName": "Kupec",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "printedName": "Latz",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10376",
+          "name": "Warren E. Limmer",
+          "printedName": "Limmer",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15525",
+          "name": "Alice Mann",
+          "printedName": "Mann",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "printedName": "Marty",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15473",
+          "name": "Erin K. Maye Quade",
+          "printedName": "Maye Quade",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15537",
+          "name": "Jennifer A McEwen",
+          "printedName": "McEwen",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15586",
+          "name": "Nicole Mitchell",
+          "printedName": "Mitchell",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15588",
+          "name": "Zaynab Mohamed",
+          "printedName": "Mohamed",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15503",
+          "name": "Kelly L. Morrison",
+          "printedName": "Morrison",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "printedName": "Murphy",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15589",
+          "name": "Clare Oumou Verbeten",
+          "printedName": "Oumou Verbeten",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10503",
+          "name": "Sandra L. Pappas",
+          "printedName": "Pappas",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15583",
+          "name": "Susan Pha",
+          "printedName": "Pha",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15557",
+          "name": "Lindsey Port",
+          "printedName": "Port",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15564",
+          "name": "Aric Putnam",
+          "printedName": "Putnam",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15541",
+          "name": "Jordan Rasmusson",
+          "printedName": "Rasmusson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10558",
+          "name": "Ann H. Rest",
+          "printedName": "Rest",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15584",
+          "name": "Judy Seeberger",
+          "printedName": "Seeberger",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15585",
+          "name": "Bonnie Westlin",
+          "printedName": "Westlin",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15389",
+          "name": "Melissa Halvorson Wiklund",
+          "printedName": "Wiklund",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15520",
+          "name": "Tou Xiong",
+          "printedName": "Xiong",
+          "choice": "yea"
+        }
+      ],
+      "projected": [
+        {
+          "lrlId": "15556",
+          "name": "Julia E. Coleman",
+          "seat": "senate:48",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15560",
+          "name": "Gene Dornink",
+          "seat": "senate:23",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15558",
+          "name": "Zach Duckworth",
+          "seat": "senate:57",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15579",
+          "name": "Robert Farnsworth",
+          "seat": "senate:7",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "seat": "senate:2",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn Gruenhagen",
+          "seat": "senate:17",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "seat": "senate:19",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "seat": "senate:1",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "seat": "senate:28",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "seat": "senate:16",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15438",
+          "name": "Eric Lucero",
+          "seat": "senate:30",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "seat": "senate:11",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15580",
+          "name": "Nathan Wesenberg",
+          "seat": "senate:10",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey Westrom",
+          "seat": "senate:12",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15545",
+          "name": "Liz Boldon",
+          "seat": "senate:25",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "seat": "senate:59",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "seat": "senate:61",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15559",
+          "name": "Omar Fateh",
+          "seat": "senate:62",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "seat": "senate:18",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15582",
+          "name": "Heather Gustafson",
+          "seat": "senate:36",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15577",
+          "name": "Grant Hauschild",
+          "seat": "senate:3",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "seat": "senate:67",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "seat": "senate:34",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15466",
+          "name": "Mary K. Kunesh",
+          "seat": "senate:39",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "seat": "senate:46",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "seat": "senate:40",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15473",
+          "name": "Erin K. Maye Quade",
+          "seat": "senate:56",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15537",
+          "name": "Jennifer A McEwen",
+          "seat": "senate:8",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15588",
+          "name": "Zaynab Mohamed",
+          "seat": "senate:63",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "seat": "senate:64",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15589",
+          "name": "Clare Oumou Verbeten",
+          "seat": "senate:66",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15583",
+          "name": "Susan Pha",
+          "seat": "senate:38",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15557",
+          "name": "Lindsey Port",
+          "seat": "senate:55",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15564",
+          "name": "Aric Putnam",
+          "seat": "senate:14",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15541",
+          "name": "Jordan Rasmusson",
+          "seat": "senate:9",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15584",
+          "name": "Judy Seeberger",
+          "seat": "senate:41",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "lrlId": "15585",
+          "name": "Bonnie Westlin",
+          "seat": "senate:42",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "direct_proposal_evidence",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        }
+      ],
+      "priorLeadRefs": 37
+    },
+    {
+      "ref": "V12",
+      "key": "300:SF2219:2024-05-19:senate:roll:b016ef4ed00d:1",
+      "topic": "racing",
+      "category": "procedural_only",
+      "proposal": "SF2219",
+      "date": "2024-05-19",
+      "pages": [
+        18001
+      ],
+      "pdfPages": [
+        3
+      ],
+      "yea": 24,
+      "nay": 36,
+      "question": "Gruenhagen motion to lay bill on the table; failed.",
+      "source": {
+        "sha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
+        "bytes": 28283947,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2023-2024/20240519119.pdf"
+      },
+      "verification": "Original artifact SHA-256/length matched; pdftotext layout checked question, named choices and Rule 40 proxy lists; exact original named-choice sets and stored vote choices match; rendered page artifact available but not independently visually inspected.",
+      "allHistoricalVotes": [
+        {
+          "lrlId": "15545",
+          "name": "Liz Boldon",
+          "printedName": "Boldon",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15245",
+          "name": "Jim Carlson",
+          "printedName": "Carlson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "printedName": "Champion",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15478",
+          "name": "Steve A. Cwodzinski",
+          "printedName": "Cwodzinski",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "printedName": "Dibble",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15375",
+          "name": "Kari Dziedzic",
+          "printedName": "Dziedzic",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15559",
+          "name": "Omar Fateh",
+          "printedName": "Fateh",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "printedName": "Frentz",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15582",
+          "name": "Heather Gustafson",
+          "printedName": "Gustafson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15577",
+          "name": "Grant Hauschild",
+          "printedName": "Hauschild",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "printedName": "Hawj",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "printedName": "Hoffman",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15486",
+          "name": "Matt D. Klein",
+          "printedName": "Klein",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15466",
+          "name": "Mary K. Kunesh",
+          "printedName": "Kunesh",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15578",
+          "name": "Robert Kupec",
+          "printedName": "Kupec",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "printedName": "Latz",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15525",
+          "name": "Alice Mann",
+          "printedName": "Mann",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "printedName": "Marty",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15473",
+          "name": "Erin K. Maye Quade",
+          "printedName": "Maye Quade",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15537",
+          "name": "Jennifer A McEwen",
+          "printedName": "McEwen",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15335",
+          "name": "Jeremy R. Miller",
+          "printedName": "Miller",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15586",
+          "name": "Nicole Mitchell",
+          "printedName": "Mitchell",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15588",
+          "name": "Zaynab Mohamed",
+          "printedName": "Mohamed",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15503",
+          "name": "Kelly L. Morrison",
+          "printedName": "Morrison",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "printedName": "Murphy",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15589",
+          "name": "Clare Oumou Verbeten",
+          "printedName": "Oumou Verbeten",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10503",
+          "name": "Sandra L. Pappas",
+          "printedName": "Pappas",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15583",
+          "name": "Susan Pha",
+          "printedName": "Pha",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15557",
+          "name": "Lindsey Port",
+          "printedName": "Port",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15564",
+          "name": "Aric Putnam",
+          "printedName": "Putnam",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15541",
+          "name": "Jordan Rasmusson",
+          "printedName": "Rasmusson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10558",
+          "name": "Ann H. Rest",
+          "printedName": "Rest",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15584",
+          "name": "Judy Seeberger",
+          "printedName": "Seeberger",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15585",
+          "name": "Bonnie Westlin",
+          "printedName": "Westlin",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15389",
+          "name": "Melissa Halvorson Wiklund",
+          "printedName": "Wiklund",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15520",
+          "name": "Tou Xiong",
+          "printedName": "Xiong",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10002",
+          "name": "Jim Abeler",
+          "printedName": "Abeler",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10013",
+          "name": "Bruce Douglas Anderson",
+          "printedName": "Anderson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15556",
+          "name": "Julia E. Coleman",
+          "printedName": "Coleman",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15326",
+          "name": "Gary H. Dahms",
+          "printedName": "Dahms",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15560",
+          "name": "Gene Dornink",
+          "printedName": "Dornink",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15479",
+          "name": "Rich Draheim",
+          "printedName": "Draheim",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15286",
+          "name": "Steve Drazkowski",
+          "printedName": "Drazkowski",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15558",
+          "name": "Zach Duckworth",
+          "printedName": "Duckworth",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15579",
+          "name": "Robert Farnsworth",
+          "printedName": "Farnsworth",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "printedName": "Green",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn Gruenhagen",
+          "printedName": "Gruenhagen",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "printedName": "Jasinski",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "printedName": "Johnson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "printedName": "Koran",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15581",
+          "name": "Michael E. Kreun",
+          "printedName": "Kreun",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "printedName": "Lang",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10376",
+          "name": "Warren E. Limmer",
+          "printedName": "Limmer",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15438",
+          "name": "Eric Lucero",
+          "printedName": "Lucero",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15386",
+          "name": "Eric R. Pratt",
+          "printedName": "Pratt",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "printedName": "Rarick",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15493",
+          "name": "Paul J. Utke",
+          "printedName": "Utke",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15388",
+          "name": "Bill Weber",
+          "printedName": "Weber",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15580",
+          "name": "Nathan Wesenberg",
+          "printedName": "Wesenberg",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey Westrom",
+          "printedName": "Westrom",
+          "choice": "yea"
+        }
+      ],
+      "projected": [
+        {
+          "lrlId": "15545",
+          "name": "Liz Boldon",
+          "seat": "senate:25",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "seat": "senate:59",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "seat": "senate:61",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15559",
+          "name": "Omar Fateh",
+          "seat": "senate:62",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "seat": "senate:18",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15582",
+          "name": "Heather Gustafson",
+          "seat": "senate:36",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15577",
+          "name": "Grant Hauschild",
+          "seat": "senate:3",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "seat": "senate:67",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "seat": "senate:34",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15466",
+          "name": "Mary K. Kunesh",
+          "seat": "senate:39",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "seat": "senate:46",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "seat": "senate:40",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15473",
+          "name": "Erin K. Maye Quade",
+          "seat": "senate:56",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15537",
+          "name": "Jennifer A McEwen",
+          "seat": "senate:8",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15588",
+          "name": "Zaynab Mohamed",
+          "seat": "senate:63",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "seat": "senate:64",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15589",
+          "name": "Clare Oumou Verbeten",
+          "seat": "senate:66",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15583",
+          "name": "Susan Pha",
+          "seat": "senate:38",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15557",
+          "name": "Lindsey Port",
+          "seat": "senate:55",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15564",
+          "name": "Aric Putnam",
+          "seat": "senate:14",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15541",
+          "name": "Jordan Rasmusson",
+          "seat": "senate:9",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15584",
+          "name": "Judy Seeberger",
+          "seat": "senate:41",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15585",
+          "name": "Bonnie Westlin",
+          "seat": "senate:42",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15556",
+          "name": "Julia E. Coleman",
+          "seat": "senate:48",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15560",
+          "name": "Gene Dornink",
+          "seat": "senate:23",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15558",
+          "name": "Zach Duckworth",
+          "seat": "senate:57",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15579",
+          "name": "Robert Farnsworth",
+          "seat": "senate:7",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "seat": "senate:2",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn Gruenhagen",
+          "seat": "senate:17",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "seat": "senate:19",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "seat": "senate:1",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "seat": "senate:28",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "seat": "senate:16",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15438",
+          "name": "Eric Lucero",
+          "seat": "senate:30",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "seat": "senate:11",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15580",
+          "name": "Nathan Wesenberg",
+          "seat": "senate:10",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10709",
+          "name": "Torrey Westrom",
+          "seat": "senate:12",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        }
+      ],
+      "priorLeadRefs": 37
+    },
+    {
+      "ref": "V14",
+      "key": "302:SF3414:2025-04-23:senate:roll:75c0d819f016:1",
+      "topic": "sports",
+      "category": "procedural_only",
+      "proposal": "SF3414",
+      "date": "2025-04-23",
+      "pages": [
+        3737,
+        3738
+      ],
+      "pdfPages": [
+        3,
+        4
+      ],
+      "yea": 15,
+      "nay": 50,
+      "question": "Frentz motion to withdraw SF3414 from State and Local Government and rerefer to Commerce and Consumer Protection; failed.",
+      "source": {
+        "sha256": "6e0688282b51fbf43d7110d521e33e0f64eebe7d0fe4888a7bf3922d572495ce",
+        "bytes": 3091023,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2025-2026/20250423.pdf"
+      },
+      "verification": "Original artifact SHA-256/length matched; pdftotext layout checked question, named choices and Rule 40 proxy lists; exact original named-choice sets and stored vote choices match; rendered page artifact available but not independently visually inspected.",
+      "allHistoricalVotes": [
+        {
+          "lrlId": "10002",
+          "name": "Jim Abeler",
+          "printedName": "Abeler",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10013",
+          "name": "Bruce Douglas Anderson",
+          "printedName": "Anderson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15455",
+          "name": "Calvin K. Bahr",
+          "printedName": "Bahr",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15545",
+          "name": "Liz Boldon",
+          "printedName": "Boldon",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15245",
+          "name": "Jim Carlson",
+          "printedName": "Carlson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15649",
+          "name": "Doron Clark",
+          "printedName": "Clark",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15556",
+          "name": "Julia E. Coleman",
+          "printedName": "Coleman",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15326",
+          "name": "Gary H. Dahms",
+          "printedName": "Dahms",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "printedName": "Dibble",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15560",
+          "name": "Gene Dornink",
+          "printedName": "Dornink",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15479",
+          "name": "Rich Draheim",
+          "printedName": "Draheim",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15286",
+          "name": "Steve Drazkowski",
+          "printedName": "Drazkowski",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15558",
+          "name": "Zach Duckworth",
+          "printedName": "Duckworth",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15579",
+          "name": "Robert Farnsworth",
+          "printedName": "Farnsworth",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15559",
+          "name": "Omar Fateh",
+          "printedName": "Fateh",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "printedName": "Green",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn Gruenhagen",
+          "printedName": "Gruenhagen",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "printedName": "Hawj",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "printedName": "Hoffman",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "printedName": "Housley",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15401",
+          "name": "Jeff R. Howe",
+          "printedName": "Howe",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "printedName": "Jasinski",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "printedName": "Johnson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15555",
+          "name": "Ann M Johnson Stewart",
+          "printedName": "Johnson Stewart",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "printedName": "Koran",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15581",
+          "name": "Michael E. Kreun",
+          "printedName": "Kreun",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15466",
+          "name": "Mary K. Kunesh",
+          "printedName": "Kunesh",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "printedName": "Lang",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15587",
+          "name": "Bill Lieske",
+          "printedName": "Lieske",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10376",
+          "name": "Warren E. Limmer",
+          "printedName": "Limmer",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15438",
+          "name": "Eric Lucero",
+          "printedName": "Lucero",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15525",
+          "name": "Alice Mann",
+          "printedName": "Mann",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "printedName": "Marty",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15491",
+          "name": "Andrew Mathews",
+          "printedName": "Mathews",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15473",
+          "name": "Erin K. Maye Quade",
+          "printedName": "Maye Quade",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15537",
+          "name": "Jennifer A McEwen",
+          "printedName": "McEwen",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15335",
+          "name": "Jeremy R. Miller",
+          "printedName": "Miller",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15586",
+          "name": "Nicole Mitchell",
+          "printedName": "Mitchell",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15588",
+          "name": "Zaynab Mohamed",
+          "printedName": "Mohamed",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10778",
+          "name": "Carla J. Nelson",
+          "printedName": "Nelson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15589",
+          "name": "Clare Oumou Verbeten",
+          "printedName": "Oumou Verbeten",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15583",
+          "name": "Susan Pha",
+          "printedName": "Pha",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15557",
+          "name": "Lindsey Port",
+          "printedName": "Port",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15386",
+          "name": "Eric R. Pratt",
+          "printedName": "Pratt",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "printedName": "Rarick",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15541",
+          "name": "Jordan Rasmusson",
+          "printedName": "Rasmusson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15493",
+          "name": "Paul J. Utke",
+          "printedName": "Utke",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15388",
+          "name": "Bill Weber",
+          "printedName": "Weber",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15580",
+          "name": "Nathan Wesenberg",
+          "printedName": "Wesenberg",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15389",
+          "name": "Melissa Halvorson Wiklund",
+          "printedName": "Wiklund",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "printedName": "Champion",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15478",
+          "name": "Steve A. Cwodzinski",
+          "printedName": "Cwodzinski",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "printedName": "Frentz",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15582",
+          "name": "Heather Gustafson",
+          "printedName": "Gustafson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15577",
+          "name": "Grant Hauschild",
+          "printedName": "Hauschild",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15486",
+          "name": "Matt D. Klein",
+          "printedName": "Klein",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15578",
+          "name": "Robert Kupec",
+          "printedName": "Kupec",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "printedName": "Latz",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "printedName": "Murphy",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10503",
+          "name": "Sandra L. Pappas",
+          "printedName": "Pappas",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15564",
+          "name": "Aric Putnam",
+          "printedName": "Putnam",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10558",
+          "name": "Ann H. Rest",
+          "printedName": "Rest",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15584",
+          "name": "Judy Seeberger",
+          "printedName": "Seeberger",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15585",
+          "name": "Bonnie Westlin",
+          "printedName": "Westlin",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15520",
+          "name": "Tou Xiong",
+          "printedName": "Xiong",
+          "choice": "yea"
+        }
+      ],
+      "projected": [
+        {
+          "lrlId": "15455",
+          "name": "Calvin K. Bahr",
+          "seat": "senate:31",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15545",
+          "name": "Liz Boldon",
+          "seat": "senate:25",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15649",
+          "name": "Doron Clark",
+          "seat": "senate:60",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15556",
+          "name": "Julia E. Coleman",
+          "seat": "senate:48",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "seat": "senate:61",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15560",
+          "name": "Gene Dornink",
+          "seat": "senate:23",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15558",
+          "name": "Zach Duckworth",
+          "seat": "senate:57",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15579",
+          "name": "Robert Farnsworth",
+          "seat": "senate:7",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15559",
+          "name": "Omar Fateh",
+          "seat": "senate:62",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "seat": "senate:2",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn Gruenhagen",
+          "seat": "senate:17",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "seat": "senate:67",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "seat": "senate:34",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "seat": "senate:33",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "seat": "senate:19",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "seat": "senate:1",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15555",
+          "name": "Ann M Johnson Stewart",
+          "seat": "senate:45",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "seat": "senate:28",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15466",
+          "name": "Mary K. Kunesh",
+          "seat": "senate:39",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "seat": "senate:16",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15438",
+          "name": "Eric Lucero",
+          "seat": "senate:30",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "seat": "senate:40",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15491",
+          "name": "Andrew Mathews",
+          "seat": "senate:27",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15473",
+          "name": "Erin K. Maye Quade",
+          "seat": "senate:56",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15537",
+          "name": "Jennifer A McEwen",
+          "seat": "senate:8",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15588",
+          "name": "Zaynab Mohamed",
+          "seat": "senate:63",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15589",
+          "name": "Clare Oumou Verbeten",
+          "seat": "senate:66",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15583",
+          "name": "Susan Pha",
+          "seat": "senate:38",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15557",
+          "name": "Lindsey Port",
+          "seat": "senate:55",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "seat": "senate:11",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15541",
+          "name": "Jordan Rasmusson",
+          "seat": "senate:9",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15580",
+          "name": "Nathan Wesenberg",
+          "seat": "senate:10",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "seat": "senate:59",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "seat": "senate:18",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15582",
+          "name": "Heather Gustafson",
+          "seat": "senate:36",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15577",
+          "name": "Grant Hauschild",
+          "seat": "senate:3",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "package_context_only",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "seat": "senate:46",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "seat": "senate:64",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15564",
+          "name": "Aric Putnam",
+          "seat": "senate:14",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "package_context_only",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15584",
+          "name": "Judy Seeberger",
+          "seat": "senate:41",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15585",
+          "name": "Bonnie Westlin",
+          "seat": "senate:42",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "procedural_only",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        }
+      ],
+      "priorLeadRefs": 41
+    },
+    {
+      "ref": "V13",
+      "key": "302:SF3414:2025-04-23:senate:roll:75c0d819f016:2",
+      "topic": "sports",
+      "category": "exclude_unrelated_misattribution",
+      "proposal": "Senate Resolution 33",
+      "date": "2025-04-23",
+      "pages": [
+        3738
+      ],
+      "pdfPages": [
+        4
+      ],
+      "yea": 52,
+      "nay": 13,
+      "question": "Adopt Senate Resolution 33 appointing a committee to escort the Governor to a Joint Convention; not SF3414.",
+      "correction": "Remove gambling association from V13 and hand off canonical event bill association review. Do not delete historically genuine vote choices.",
+      "source": {
+        "sha256": "6e0688282b51fbf43d7110d521e33e0f64eebe7d0fe4888a7bf3922d572495ce",
+        "bytes": 3091023,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2025-2026/20250423.pdf"
+      },
+      "verification": "Original artifact SHA-256/length matched; pdftotext layout checked question, named choices and Rule 40 proxy lists; exact original named-choice sets and stored vote choices match; rendered page artifact available but not independently visually inspected.",
+      "allHistoricalVotes": [
+        {
+          "lrlId": "10013",
+          "name": "Bruce Douglas Anderson",
+          "printedName": "Anderson",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15455",
+          "name": "Calvin K. Bahr",
+          "printedName": "Bahr",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15286",
+          "name": "Steve Drazkowski",
+          "printedName": "Drazkowski",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "printedName": "Green",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn Gruenhagen",
+          "printedName": "Gruenhagen",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15401",
+          "name": "Jeff R. Howe",
+          "printedName": "Howe",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "printedName": "Koran",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15587",
+          "name": "Bill Lieske",
+          "printedName": "Lieske",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15438",
+          "name": "Eric Lucero",
+          "printedName": "Lucero",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15491",
+          "name": "Andrew Mathews",
+          "printedName": "Mathews",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "printedName": "Rarick",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15493",
+          "name": "Paul J. Utke",
+          "printedName": "Utke",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15580",
+          "name": "Nathan Wesenberg",
+          "printedName": "Wesenberg",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "10002",
+          "name": "Jim Abeler",
+          "printedName": "Abeler",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15545",
+          "name": "Liz Boldon",
+          "printedName": "Boldon",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15245",
+          "name": "Jim Carlson",
+          "printedName": "Carlson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "printedName": "Champion",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15649",
+          "name": "Doron Clark",
+          "printedName": "Clark",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15556",
+          "name": "Julia E. Coleman",
+          "printedName": "Coleman",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15478",
+          "name": "Steve A. Cwodzinski",
+          "printedName": "Cwodzinski",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15326",
+          "name": "Gary H. Dahms",
+          "printedName": "Dahms",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "printedName": "Dibble",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15560",
+          "name": "Gene Dornink",
+          "printedName": "Dornink",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15479",
+          "name": "Rich Draheim",
+          "printedName": "Draheim",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15558",
+          "name": "Zach Duckworth",
+          "printedName": "Duckworth",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15579",
+          "name": "Robert Farnsworth",
+          "printedName": "Farnsworth",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15559",
+          "name": "Omar Fateh",
+          "printedName": "Fateh",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "printedName": "Frentz",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15582",
+          "name": "Heather Gustafson",
+          "printedName": "Gustafson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15577",
+          "name": "Grant Hauschild",
+          "printedName": "Hauschild",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "printedName": "Hawj",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "printedName": "Hoffman",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "printedName": "Housley",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "printedName": "Jasinski",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "printedName": "Johnson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15555",
+          "name": "Ann M Johnson Stewart",
+          "printedName": "Johnson Stewart",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15486",
+          "name": "Matt D. Klein",
+          "printedName": "Klein",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15581",
+          "name": "Michael E. Kreun",
+          "printedName": "Kreun",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15466",
+          "name": "Mary K. Kunesh",
+          "printedName": "Kunesh",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15578",
+          "name": "Robert Kupec",
+          "printedName": "Kupec",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "printedName": "Lang",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "printedName": "Latz",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10376",
+          "name": "Warren E. Limmer",
+          "printedName": "Limmer",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15525",
+          "name": "Alice Mann",
+          "printedName": "Mann",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "printedName": "Marty",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15473",
+          "name": "Erin K. Maye Quade",
+          "printedName": "Maye Quade",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15537",
+          "name": "Jennifer A McEwen",
+          "printedName": "McEwen",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15335",
+          "name": "Jeremy R. Miller",
+          "printedName": "Miller",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15586",
+          "name": "Nicole Mitchell",
+          "printedName": "Mitchell",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15588",
+          "name": "Zaynab Mohamed",
+          "printedName": "Mohamed",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "printedName": "Murphy",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10778",
+          "name": "Carla J. Nelson",
+          "printedName": "Nelson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15589",
+          "name": "Clare Oumou Verbeten",
+          "printedName": "Oumou Verbeten",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10503",
+          "name": "Sandra L. Pappas",
+          "printedName": "Pappas",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15583",
+          "name": "Susan Pha",
+          "printedName": "Pha",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15557",
+          "name": "Lindsey Port",
+          "printedName": "Port",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15386",
+          "name": "Eric R. Pratt",
+          "printedName": "Pratt",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15564",
+          "name": "Aric Putnam",
+          "printedName": "Putnam",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15541",
+          "name": "Jordan Rasmusson",
+          "printedName": "Rasmusson",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "10558",
+          "name": "Ann H. Rest",
+          "printedName": "Rest",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15584",
+          "name": "Judy Seeberger",
+          "printedName": "Seeberger",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15388",
+          "name": "Bill Weber",
+          "printedName": "Weber",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15585",
+          "name": "Bonnie Westlin",
+          "printedName": "Westlin",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15389",
+          "name": "Melissa Halvorson Wiklund",
+          "printedName": "Wiklund",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15520",
+          "name": "Tou Xiong",
+          "printedName": "Xiong",
+          "choice": "yea"
+        }
+      ],
+      "projected": [
+        {
+          "lrlId": "15455",
+          "name": "Calvin K. Bahr",
+          "seat": "senate:31",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15395",
+          "name": "Steve Green",
+          "seat": "senate:2",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15350",
+          "name": "Glenn Gruenhagen",
+          "seat": "senate:17",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15487",
+          "name": "Mark W. Koran",
+          "seat": "senate:28",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15438",
+          "name": "Eric Lucero",
+          "seat": "senate:30",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15491",
+          "name": "Andrew Mathews",
+          "seat": "senate:27",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15445",
+          "name": "Jason Rarick",
+          "seat": "senate:11",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15580",
+          "name": "Nathan Wesenberg",
+          "seat": "senate:10",
+          "cohort": "returning",
+          "choice": "nay",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15545",
+          "name": "Liz Boldon",
+          "seat": "senate:25",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "seat": "senate:59",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15649",
+          "name": "Doron Clark",
+          "seat": "senate:60",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15556",
+          "name": "Julia E. Coleman",
+          "seat": "senate:48",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10142",
+          "name": "D. Scott Dibble",
+          "seat": "senate:61",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15560",
+          "name": "Gene Dornink",
+          "seat": "senate:23",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15558",
+          "name": "Zach Duckworth",
+          "seat": "senate:57",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15579",
+          "name": "Robert Farnsworth",
+          "seat": "senate:7",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15559",
+          "name": "Omar Fateh",
+          "seat": "senate:62",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15481",
+          "name": "Nick A. Frentz",
+          "seat": "senate:18",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15582",
+          "name": "Heather Gustafson",
+          "seat": "senate:36",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15577",
+          "name": "Grant Hauschild",
+          "seat": "senate:3",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "package_context_only",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15380",
+          "name": "Foung Hawj",
+          "seat": "senate:67",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15381",
+          "name": "John A. Hoffman",
+          "seat": "senate:34",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15382",
+          "name": "Karin Housley",
+          "seat": "senate:33",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15483",
+          "name": "John R. Jasinski",
+          "seat": "senate:19",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15485",
+          "name": "Mark T. Johnson",
+          "seat": "senate:1",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15555",
+          "name": "Ann M Johnson Stewart",
+          "seat": "senate:45",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15466",
+          "name": "Mary K. Kunesh",
+          "seat": "senate:39",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15489",
+          "name": "Andrew R. Lang",
+          "seat": "senate:16",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10772",
+          "name": "Ronald Steven Latz",
+          "seat": "senate:46",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "10403",
+          "name": "John J. Marty",
+          "seat": "senate:40",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15473",
+          "name": "Erin K. Maye Quade",
+          "seat": "senate:56",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15537",
+          "name": "Jennifer A McEwen",
+          "seat": "senate:8",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15588",
+          "name": "Zaynab Mohamed",
+          "seat": "senate:63",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "seat": "senate:64",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15589",
+          "name": "Clare Oumou Verbeten",
+          "seat": "senate:66",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15583",
+          "name": "Susan Pha",
+          "seat": "senate:38",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15557",
+          "name": "Lindsey Port",
+          "seat": "senate:55",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15564",
+          "name": "Aric Putnam",
+          "seat": "senate:14",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "package_context_only",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15541",
+          "name": "Jordan Rasmusson",
+          "seat": "senate:9",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "direct_proposal_evidence",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15584",
+          "name": "Judy Seeberger",
+          "seat": "senate:41",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        },
+        {
+          "lrlId": "15585",
+          "name": "Bonnie Westlin",
+          "seat": "senate:42",
+          "cohort": "returning",
+          "choice": "yea",
+          "priorCellStatus": "unresolved_source_lead",
+          "existingRefMatched": true,
+          "proposedCategory": "exclude_unrelated_misattribution",
+          "newDirectCell": false,
+          "newRecentDirectCell": false
+        }
+      ],
+      "priorLeadRefs": 41
+    }
+  ],
+  "authorship": [
+    {
+      "lrlId": "15591",
+      "name": "Jim Joy",
+      "seat": "house:4B",
+      "cohort": "returning",
+      "bill": "HF1867",
+      "session": "2025-2026",
+      "topic": "lottery",
+      "proposalScope": "Lottery retailer contract eligibility and integrity provisions",
+      "action": "listed_author",
+      "date": "2025-03-05",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1867/",
+      "versionUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1867/versions/0/",
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "reviewed_unknown",
+      "newDirectCell": true,
+      "newRecentDirectCell": true
+    },
+    {
+      "lrlId": "15382",
+      "name": "Karin Housley",
+      "seat": "senate:33",
+      "cohort": "returning",
+      "bill": "SF4254",
+      "session": "2025-2026",
+      "topic": "lottery",
+      "proposalScope": "Set lottery retailer compensation rates and inflation adjustment",
+      "action": "listed_author",
+      "date": "2026-03-09",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4254/",
+      "versionUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4254/versions/0/",
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": true
+    },
+    {
+      "lrlId": "15626",
+      "name": "Bryan Lawrence",
+      "seat": "house:27B",
+      "cohort": "returning",
+      "bill": "HF4296",
+      "session": "2025-2026",
+      "topic": "lottery",
+      "proposalScope": "Companion lottery retailer compensation proposal",
+      "action": "listed_author",
+      "date": "2026-03-16",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4296/",
+      "versionUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4296/versions/0/",
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "reviewed_unknown",
+      "newDirectCell": true,
+      "newRecentDirectCell": true
+    },
+    {
+      "lrlId": "15481",
+      "name": "Nick A. Frentz",
+      "seat": "senate:18",
+      "cohort": "returning",
+      "bill": "SF4714",
+      "session": "2025-2026",
+      "topic": "racing",
+      "proposalScope": "Advance deposit wagering restrictions and in-state source-market fee allocation",
+      "action": "listed_author",
+      "date": "2026-03-23",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4714/",
+      "versionUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4714/versions/0/",
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": true
+    },
+    {
+      "lrlId": "15538",
+      "name": "John Burkel",
+      "seat": "house:1A",
+      "cohort": "returning",
+      "bill": "HF3581",
+      "session": "2025-2026",
+      "topic": "charitable",
+      "proposalScope": "County agricultural society exempt gambling prize limits",
+      "action": "listed_author",
+      "date": "2026-02-23",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/3581/",
+      "versionUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/3581/versions/0/",
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false
+    },
+    {
+      "lrlId": "15485",
+      "name": "Mark T. Johnson",
+      "seat": "senate:1",
+      "cohort": "returning",
+      "bill": "SF3948",
+      "session": "2025-2026",
+      "topic": "charitable",
+      "proposalScope": "Companion county agricultural society exempt gambling prize limits; bill status and companion text reviewed, Senate version not independently retrieved",
+      "action": "listed_author",
+      "date": "2026-02-26",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/3948/",
+      "versionUrl": null,
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false
+    },
+    {
+      "lrlId": "15577",
+      "name": "Grant Hauschild",
+      "seat": "senate:3",
+      "cohort": "returning",
+      "bill": "SF356",
+      "session": "2023-2024",
+      "topic": "lottery",
+      "proposalScope": "Lottery in-lieu tax distribution modification",
+      "action": "listed_author",
+      "date": "2023-01-17",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/356/",
+      "versionUrl": null,
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "reviewed_unknown",
+      "newDirectCell": true,
+      "newRecentDirectCell": true
+    },
+    {
+      "lrlId": "15380",
+      "name": "Foung Hawj",
+      "seat": "senate:67",
+      "cohort": "returning",
+      "bill": "SF356",
+      "session": "2023-2024",
+      "topic": "lottery",
+      "proposalScope": "Lottery in-lieu tax distribution modification",
+      "action": "listed_author",
+      "date": "2023-01-17",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/356/",
+      "versionUrl": null,
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": true
+    },
+    {
+      "lrlId": "15381",
+      "name": "John A. Hoffman",
+      "seat": "senate:34",
+      "cohort": "returning",
+      "bill": "SF356",
+      "session": "2023-2024",
+      "topic": "lottery",
+      "proposalScope": "Lottery in-lieu tax distribution modification",
+      "action": "listed_author",
+      "date": "2023-01-17",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/356/",
+      "versionUrl": null,
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": true
+    },
+    {
+      "lrlId": "15537",
+      "name": "Jennifer A McEwen",
+      "seat": "senate:8",
+      "cohort": "returning",
+      "bill": "SF356",
+      "session": "2023-2024",
+      "topic": "lottery",
+      "proposalScope": "Lottery in-lieu tax distribution modification",
+      "action": "listed_author",
+      "date": "2023-02-02",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/93/2023/0/SF/356/",
+      "versionUrl": null,
+      "verification": "Official bill status and exact historical session/chamber membership matched; bill-level authorship only, not a vote or current position.",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": true
+    }
+  ],
+  "incomingLeads": [
+    {
+      "lrlId": "15691",
+      "name": "Chris Ford",
+      "topic": "charitable",
+      "lead": "Blaine June 1 2026 ORD26-2604 lawful-gambling-location regulation; third-party summary reports unanimous approval, but named official minutes/roll not yet verified.",
+      "sourceUrl": "https://www.openpublica.com/meetings/blaine-minnesota-city-council-2026-06-01-6adcb94b892584f580e4413a",
+      "hold": "Obtain city official meeting record, exact motion, member vote; preserve municipal scope."
+    },
+    {
+      "lrlId": "15680",
+      "name": "Jen Fox",
+      "topic": "charitable",
+      "lead": "Hastings April 2023 local charitable gambling expenditures/fees proposal; procedural question reported, no substantive vote or support verified.",
+      "sourceUrl": "https://zeta.creativecirclecdn.com/paperboy/files/20230425-180017-hj-2023-04-27.pdf#page=2",
+      "hold": "Locate first and final readings and member vote; current ordinance is not evidence of her historical choice."
+    },
+    {
+      "lrlId": "15688",
+      "name": "Braxton Seifert",
+      "topic": "electronic_pulltabs",
+      "lead": "Previously known candidate pull-tabs video; exact statement/transcript not verified.",
+      "sourceUrl": "https://events.cd1gop.com/candidates/seifert",
+      "hold": "Review actual recording."
+    },
+    {
+      "lrlId": "15675",
+      "name": "Tom McKee",
+      "topic": "charitable",
+      "lead": "Corcoran raffle permit and contribution of gambling funds agenda items; draft resolutions, recorded choice unverified.",
+      "hold": "No position inference from draft or routine permits."
+    },
+    {
+      "lrlId": "15677",
+      "name": "Amáda Márquez Simula",
+      "topic": "charitable",
+      "lead": "Columbia Heights July 8 2024 church bingo/raffle consent agenda; not independently attributed roll or state proposal.",
+      "hold": "Keep municipal routine permit separate."
+    }
+  ],
+  "summary": {
+    "roster": 201,
+    "topics": 13,
+    "baselineDirect": 676,
+    "baselineRecentDirect": 392,
+    "validatedHistoricalNamedChoices": 251,
+    "projectedDirectRollRefs": 37,
+    "projectedAuthorshipRefs": 10,
+    "projectedProceduralRefs": 78,
+    "projectedMisattributedRefsToExclude": 41,
+    "proposedNewDirectCells": 13,
+    "proposedNewRecentDirectCells": 45,
+    "proposedDirectTotal": 689,
+    "proposedRecentDirectTotal": 437,
+    "incomingNewDirectCells": 0,
+    "allPresentPositionsRemainUnknown": true
+  },
+  "limitations": [
+    "All original retention/receipt and independent admission pending; public source version links for SF3948 and SF356 require further exact-version review, but bill-level sponsorship established.",
+    "SF3414 V13 invalid association, not a direct evidence reference in baseline; exclude rather than interpret as gambling vote.",
+    "Do not mutate canonical data from this audit. Keep local governance decisions and omnibus context separate. No main/PR #1792 modification."
+  ]
+}

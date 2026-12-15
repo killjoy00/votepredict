@@ -1,0 +1,4476 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "issue": 1696,
+  "scope": "research-only overlay and source review; not canonical, model input, or production admission",
+  "inputs": {
+    "baselineCommit": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+    "baselineBlob": "bcc1422030c9cda23b8e2b026952c3b14117f42f",
+    "rosterBlob": "3c67e79cc02d05d3fd3cbf0e2b635dfe7e544882",
+    "priorRollReviewCommit": "562559325af4eded57889482ac67fbe9ea92fe92",
+    "priorRollReviewBlob": "525844d00b23b7d68e7e38c79e9d5a7003fcf2d8",
+    "priorIncomingResearchCommit": "15f017241c1e7696863c7c83e3c4a7d146efa892"
+  },
+  "correction": {
+    "v13": {
+      "oldEventKey": "302:SF3414:2025-04-23:senate:roll:75c0d819f016:2",
+      "actualBill": "SR33",
+      "question": "Appointment of committee to escort governor to joint convention",
+      "date": "2025-04-23",
+      "tally": {
+        "yea": 52,
+        "nay": 13
+      },
+      "officialStatusUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SR/33/",
+      "source": {
+        "sha256": "6e0688282b51fbf43d7110d521e33e0f64eebe7d0fe4888a7bf3922d572495ce",
+        "bytes": 3091023,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2025-2026/20250423.pdf"
+      },
+      "pages": [
+        3738
+      ],
+      "originalNamedChoicesPreserved": 65,
+      "disposition": "exclude from gambling evidence; canonical event association correction requires owner-reviewed transaction and independent readback",
+      "operations": [
+        {
+          "lrlId": "15485",
+          "seat": "senate:1",
+          "name": "Mark T. Johnson",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15395",
+          "seat": "senate:2",
+          "name": "Steve Green",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "nay",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15577",
+          "seat": "senate:3",
+          "name": "Grant Hauschild",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15579",
+          "seat": "senate:7",
+          "name": "Robert D. Farnsworth",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15537",
+          "seat": "senate:8",
+          "name": "Jennifer A McEwen",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15541",
+          "seat": "senate:9",
+          "name": "Jordan Rasmusson",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15580",
+          "seat": "senate:10",
+          "name": "Nathan Wesenberg",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "nay",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15445",
+          "seat": "senate:11",
+          "name": "Jason Rarick",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "nay",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15564",
+          "seat": "senate:14",
+          "name": "Aric Putnam",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15489",
+          "seat": "senate:16",
+          "name": "Andrew R. Lang",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15350",
+          "seat": "senate:17",
+          "name": "Glenn H. Gruenhagen",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "nay",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15481",
+          "seat": "senate:18",
+          "name": "Nick A. Frentz",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15483",
+          "seat": "senate:19",
+          "name": "John R. Jasinski",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15560",
+          "seat": "senate:23",
+          "name": "Gene Dornink",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15545",
+          "seat": "senate:25",
+          "name": "Liz Boldon",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15491",
+          "seat": "senate:27",
+          "name": "Andrew Mathews",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "nay",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15487",
+          "seat": "senate:28",
+          "name": "Mark W. Koran",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "nay",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15438",
+          "seat": "senate:30",
+          "name": "Eric Lucero",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "nay",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15455",
+          "seat": "senate:31",
+          "name": "Calvin K. Bahr",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "nay",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15382",
+          "seat": "senate:33",
+          "name": "Karin Housley",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15381",
+          "seat": "senate:34",
+          "name": "John A. Hoffman",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15582",
+          "seat": "senate:36",
+          "name": "Heather Gustafson",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15583",
+          "seat": "senate:38",
+          "name": "Susan Pha",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15466",
+          "seat": "senate:39",
+          "name": "Mary K. Kunesh",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "10403",
+          "seat": "senate:40",
+          "name": "John J. Marty",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15584",
+          "seat": "senate:41",
+          "name": "Judy Seeberger",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15585",
+          "seat": "senate:42",
+          "name": "Bonnie S. Westlin",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15555",
+          "seat": "senate:45",
+          "name": "Ann M. Johnson Stewart",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "10772",
+          "seat": "senate:46",
+          "name": "Ronald Steven Latz",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15556",
+          "seat": "senate:48",
+          "name": "Julia E. Coleman",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15557",
+          "seat": "senate:55",
+          "name": "Lindsey Port",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15473",
+          "seat": "senate:56",
+          "name": "Erin K. Maye Quade",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15558",
+          "seat": "senate:57",
+          "name": "Zach Duckworth",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15317",
+          "seat": "senate:59",
+          "name": "Bobby Joe Champion",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15649",
+          "seat": "senate:60",
+          "name": "Doron Clark",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "10142",
+          "seat": "senate:61",
+          "name": "D. Scott Dibble",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15559",
+          "seat": "senate:62",
+          "name": "Omar Fateh",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15588",
+          "seat": "senate:63",
+          "name": "Zaynab Mohamed",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15284",
+          "seat": "senate:64",
+          "name": "Erin P. Murphy",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15589",
+          "seat": "senate:66",
+          "name": "Clare Oumou Verbeten",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        },
+        {
+          "lrlId": "15380",
+          "seat": "senate:67",
+          "name": "Foung Hawj",
+          "topic": "sports",
+          "recordKey": "baseline:V13",
+          "oldProposal": "SF3414",
+          "choice": "yea",
+          "operation": "exclude_unrelated_misattribution",
+          "actualProposal": "SR33",
+          "preserveHistoricalChoice": true
+        }
+      ]
+    },
+    "v14": {
+      "eventKey": "302:SF3414:2025-04-23:senate:roll:75c0d819f016:1",
+      "actualBill": "SF3414",
+      "question": "Frentz motion to withdraw SF3414 from State and Local Government and rerefer to Commerce and Consumer Protection; failed.",
+      "date": "2025-04-23",
+      "tally": {
+        "yea": 15,
+        "nay": 50
+      },
+      "source": {
+        "sha256": "6e0688282b51fbf43d7110d521e33e0f64eebe7d0fe4888a7bf3922d572495ce",
+        "bytes": 3091023,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2025-2026/20250423.pdf"
+      },
+      "pages": [
+        3737,
+        3738
+      ],
+      "originalNamedChoicesPreserved": 65,
+      "disposition": "separate withdrawal/re-referral; procedural-only",
+      "operations": [
+        {
+          "lrlId": "15485",
+          "seat": "senate:1",
+          "name": "Mark T. Johnson",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15395",
+          "seat": "senate:2",
+          "name": "Steve Green",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15577",
+          "seat": "senate:3",
+          "name": "Grant Hauschild",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "yea",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15579",
+          "seat": "senate:7",
+          "name": "Robert D. Farnsworth",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15537",
+          "seat": "senate:8",
+          "name": "Jennifer A McEwen",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15541",
+          "seat": "senate:9",
+          "name": "Jordan Rasmusson",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15580",
+          "seat": "senate:10",
+          "name": "Nathan Wesenberg",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15445",
+          "seat": "senate:11",
+          "name": "Jason Rarick",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15564",
+          "seat": "senate:14",
+          "name": "Aric Putnam",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "yea",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15489",
+          "seat": "senate:16",
+          "name": "Andrew R. Lang",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15350",
+          "seat": "senate:17",
+          "name": "Glenn H. Gruenhagen",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15481",
+          "seat": "senate:18",
+          "name": "Nick A. Frentz",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "yea",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15483",
+          "seat": "senate:19",
+          "name": "John R. Jasinski",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15560",
+          "seat": "senate:23",
+          "name": "Gene Dornink",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15545",
+          "seat": "senate:25",
+          "name": "Liz Boldon",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15491",
+          "seat": "senate:27",
+          "name": "Andrew Mathews",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15487",
+          "seat": "senate:28",
+          "name": "Mark W. Koran",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15438",
+          "seat": "senate:30",
+          "name": "Eric Lucero",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15455",
+          "seat": "senate:31",
+          "name": "Calvin K. Bahr",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15382",
+          "seat": "senate:33",
+          "name": "Karin Housley",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15381",
+          "seat": "senate:34",
+          "name": "John A. Hoffman",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15582",
+          "seat": "senate:36",
+          "name": "Heather Gustafson",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "yea",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15583",
+          "seat": "senate:38",
+          "name": "Susan Pha",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15466",
+          "seat": "senate:39",
+          "name": "Mary K. Kunesh",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "10403",
+          "seat": "senate:40",
+          "name": "John J. Marty",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15584",
+          "seat": "senate:41",
+          "name": "Judy Seeberger",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "yea",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15585",
+          "seat": "senate:42",
+          "name": "Bonnie S. Westlin",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "yea",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15555",
+          "seat": "senate:45",
+          "name": "Ann M. Johnson Stewart",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "10772",
+          "seat": "senate:46",
+          "name": "Ronald Steven Latz",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "yea",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15556",
+          "seat": "senate:48",
+          "name": "Julia E. Coleman",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15557",
+          "seat": "senate:55",
+          "name": "Lindsey Port",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15473",
+          "seat": "senate:56",
+          "name": "Erin K. Maye Quade",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15558",
+          "seat": "senate:57",
+          "name": "Zach Duckworth",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15317",
+          "seat": "senate:59",
+          "name": "Bobby Joe Champion",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "yea",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15649",
+          "seat": "senate:60",
+          "name": "Doron Clark",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "10142",
+          "seat": "senate:61",
+          "name": "D. Scott Dibble",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15559",
+          "seat": "senate:62",
+          "name": "Omar Fateh",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15588",
+          "seat": "senate:63",
+          "name": "Zaynab Mohamed",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15284",
+          "seat": "senate:64",
+          "name": "Erin P. Murphy",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "yea",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15589",
+          "seat": "senate:66",
+          "name": "Clare Oumou Verbeten",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        },
+        {
+          "lrlId": "15380",
+          "seat": "senate:67",
+          "name": "Foung Hawj",
+          "topic": "sports",
+          "recordKey": "baseline:V14",
+          "choice": "nay",
+          "oldCategory": "leads",
+          "newCategory": "procedural",
+          "operation": "reclassify_procedural_only"
+        }
+      ]
+    },
+    "replacementSportsCells": [
+      {
+        "lrlId": "15485",
+        "seat": "senate:1",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "SB-HF778-20220519-ADVANCE",
+              "choice": "abstain",
+              "type": "committee_advance_motion",
+              "origin": "sports",
+              "recordKey": "sports:SB-HF778-20220519-ADVANCE",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-19",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V5",
+              "choice": "nay",
+              "type": "procedural_rereferral_motion",
+              "origin": "sports",
+              "recordKey": "sports:V5",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-19",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15395",
+        "seat": "senate:2",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V2",
+              "choice": "nay",
+              "type": "reconciled_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V2",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-12",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15577",
+        "seat": "senate:3",
+        "topic": "sports",
+        "beforeStatus": "package_context_only",
+        "afterStatus": "package_context_only",
+        "replacementCell": {
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "yea",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V18",
+              "choice": "nay",
+              "type": "reconciled_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V18",
+              "proposal": "SF1949",
+              "session": "2023-2024",
+              "date": "2024-03-14",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "package",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15579",
+        "seat": "senate:7",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15537",
+        "seat": "senate:8",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A03",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A03",
+              "proposal": "SF5330",
+              "session": "2023-2024",
+              "date": "2024-04-18",
+              "dateKind": "author_action_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15541",
+        "seat": "senate:9",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "SB-SF1949-20240305-A78",
+              "choice": "offered_amendment",
+              "type": "amendment_motion",
+              "origin": "sports",
+              "recordKey": "sports:SB-SF1949-20240305-A78",
+              "proposal": "SF1949",
+              "session": "2023-2024",
+              "date": "2024-03-05",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "motionContext",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V2",
+              "choice": "nay",
+              "type": "reconciled_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V2",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-12",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15580",
+        "seat": "senate:10",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15445",
+        "seat": "senate:11",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15564",
+        "seat": "senate:14",
+        "topic": "sports",
+        "beforeStatus": "package_context_only",
+        "afterStatus": "package_context_only",
+        "replacementCell": {
+          "status": "package_context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "yea",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V18",
+              "choice": "nay",
+              "type": "reconciled_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V18",
+              "proposal": "SF1949",
+              "session": "2023-2024",
+              "date": "2024-03-14",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "package",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15489",
+        "seat": "senate:16",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V19",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": "2025-02-13",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15350",
+        "seat": "senate:17",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V2",
+              "choice": "nay",
+              "type": "reconciled_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V2",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-12",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15481",
+        "seat": "senate:18",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A14",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A14",
+              "proposal": "SF1949",
+              "session": "2023-2024",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A16",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A16",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A17",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A17",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A19",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": "2025-03-27",
+              "dateKind": "author_action_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "statement:0",
+              "choice": "conditional",
+              "type": "representative_statement",
+              "origin": "baseline",
+              "recordKey": "baseline:15481:statement:0",
+              "proposal": "Sports betting legalization discussion, February 3 2022 panel, no bill number identified",
+              "session": null,
+              "date": "2022-02-04",
+              "dateKind": "published_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "yea",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15483",
+        "seat": "senate:19",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A20",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A20",
+              "proposal": "SF2425",
+              "session": "2023-2024",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15560",
+        "seat": "senate:23",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15545",
+        "seat": "senate:25",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V2",
+              "choice": "yea",
+              "type": "reconciled_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V2",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-12",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15491",
+        "seat": "senate:27",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15487",
+        "seat": "senate:28",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V19",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": "2025-02-13",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15438",
+        "seat": "senate:30",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V2",
+              "choice": "nay",
+              "type": "reconciled_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V2",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-12",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15455",
+        "seat": "senate:31",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V19",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": "2025-02-13",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V2",
+              "choice": "yea",
+              "type": "reconciled_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V2",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-12",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15382",
+        "seat": "senate:33",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A20",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A20",
+              "proposal": "SF2425",
+              "session": "2023-2024",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A33",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A33",
+              "proposal": "SF410",
+              "session": "2021-2022",
+              "date": "2021-02-01",
+              "dateKind": "author_action_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A34",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A34",
+              "proposal": "SF574",
+              "session": "2021-2022",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A36",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A36",
+              "proposal": "SF1124",
+              "session": "2025-2026",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "statement:0",
+              "choice": "supportive",
+              "type": "representative_statement",
+              "origin": "baseline",
+              "recordKey": "baseline:15382:statement:0",
+              "proposal": "Regulated sports betting legalization in the 2023 session (pre-introduction)",
+              "session": null,
+              "date": "2023-01-09",
+              "dateKind": "published_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15381",
+        "seat": "senate:34",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15582",
+        "seat": "senate:36",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "yea",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V19",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": "2025-02-13",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15583",
+        "seat": "senate:38",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15466",
+        "seat": "senate:39",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A14",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A14",
+              "proposal": "SF1949",
+              "session": "2023-2024",
+              "date": "2023-02-21",
+              "dateKind": "author_action_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A19",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "10403",
+        "seat": "senate:40",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A03",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A03",
+              "proposal": "SF5330",
+              "session": "2023-2024",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A40",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A40",
+              "proposal": "SF978",
+              "session": "2025-2026",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "SB-HF778-20220519-ADVANCE",
+              "choice": "nay",
+              "type": "committee_advance_motion",
+              "origin": "sports",
+              "recordKey": "sports:SB-HF778-20220519-ADVANCE",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-19",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "statement:0",
+              "choice": "conditional",
+              "type": "representative_statement",
+              "origin": "baseline",
+              "recordKey": "baseline:10403:statement:0",
+              "proposal": "SF978 2025 sports betting only if substantial safeguards are included",
+              "session": null,
+              "date": "2025-02-03",
+              "dateKind": "published_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V5",
+              "choice": "yea",
+              "type": "procedural_rereferral_motion",
+              "origin": "sports",
+              "recordKey": "sports:V5",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-19",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15584",
+        "seat": "senate:41",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "yea",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15585",
+        "seat": "senate:42",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "yea",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15555",
+        "seat": "senate:45",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V19",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": "2025-02-13",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "10772",
+        "seat": "senate:46",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "yea",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15556",
+        "seat": "senate:48",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A17",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A17",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A19",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A20",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A20",
+              "proposal": "SF2425",
+              "session": "2023-2024",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A34",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A34",
+              "proposal": "SF574",
+              "session": "2021-2022",
+              "date": "2021-03-04",
+              "dateKind": "author_action_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A41",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A41",
+              "proposal": "SF3803",
+              "session": "2023-2024",
+              "date": "2024-02-19",
+              "dateKind": "author_action_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15557",
+        "seat": "senate:55",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15473",
+        "seat": "senate:56",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A03",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A03",
+              "proposal": "SF5330",
+              "session": "2023-2024",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A40",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A40",
+              "proposal": "SF978",
+              "session": "2025-2026",
+              "date": "2025-02-06",
+              "dateKind": "author_action_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "statement:0",
+              "choice": "opposed",
+              "type": "representative_statement",
+              "origin": "baseline",
+              "recordKey": "baseline:15473:statement:0",
+              "proposal": "Prospective sports betting legalization discussed October 2025",
+              "session": null,
+              "date": "2025-10-23",
+              "dateKind": "published_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V19",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": "2025-02-13",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15558",
+        "seat": "senate:57",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A41",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A41",
+              "proposal": "SF3803",
+              "session": "2023-2024",
+              "date": "2024-04-02",
+              "dateKind": "author_action_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "SB-SF1949-20240305-A95",
+              "choice": "offered_amendment",
+              "type": "amendment_motion",
+              "origin": "sports",
+              "recordKey": "sports:SB-SF1949-20240305-A95",
+              "proposal": "SF1949",
+              "session": "2023-2024",
+              "date": "2024-03-05",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "motionContext",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "SB-SF1949-20240305-A98",
+              "choice": "offered_amendment",
+              "type": "amendment_motion",
+              "origin": "sports",
+              "recordKey": "sports:SB-SF1949-20240305-A98",
+              "proposal": "SF1949",
+              "session": "2023-2024",
+              "date": "2024-03-05",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "motionContext",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15317",
+        "seat": "senate:59",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "SB-HF778-20220519-ADVANCE",
+              "choice": "nay",
+              "type": "committee_advance_motion",
+              "origin": "sports",
+              "recordKey": "sports:SB-HF778-20220519-ADVANCE",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-19",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "yea",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V5",
+              "choice": "yea",
+              "type": "procedural_rereferral_motion",
+              "origin": "sports",
+              "recordKey": "sports:V5",
+              "proposal": "HF778",
+              "session": "2021-2022",
+              "date": "2022-05-19",
+              "dateKind": "action_date",
+              "recency": "2018_2022",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15649",
+        "seat": "senate:60",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "10142",
+        "seat": "senate:61",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A03",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A03",
+              "proposal": "SF5330",
+              "session": "2023-2024",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A40",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A40",
+              "proposal": "SF978",
+              "session": "2025-2026",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "statement:0",
+              "choice": "opposed",
+              "type": "representative_statement",
+              "origin": "baseline",
+              "recordKey": "baseline:10142:statement:0",
+              "proposal": "May 2023 SF1949 sports wagering proposal",
+              "session": null,
+              "date": "2023-05-09",
+              "dateKind": "published_date",
+              "recency": "2023_2026",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V18",
+              "choice": "yea",
+              "type": "reconciled_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V18",
+              "proposal": "SF1949",
+              "session": "2023-2024",
+              "date": "2024-03-14",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "package",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15559",
+        "seat": "senate:62",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V19",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V19",
+              "proposal": "SF757",
+              "session": "2025-2026",
+              "date": "2025-02-13",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15588",
+        "seat": "senate:63",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15284",
+        "seat": "senate:64",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "yea",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15589",
+        "seat": "senate:66",
+        "topic": "sports",
+        "beforeStatus": "unresolved_source_lead",
+        "afterStatus": "context_only",
+        "replacementCell": {
+          "status": "context_only",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "nay",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      },
+      {
+        "lrlId": "15380",
+        "seat": "senate:67",
+        "topic": "sports",
+        "beforeStatus": "direct_proposal_evidence",
+        "afterStatus": "direct_proposal_evidence",
+        "replacementCell": {
+          "status": "direct_proposal_evidence",
+          "presentPosition": "unknown",
+          "productionAdmission": "not_certified",
+          "refs": [
+            {
+              "ref": "A14",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A14",
+              "proposal": "SF1949",
+              "session": "2023-2024",
+              "date": null,
+              "dateKind": null,
+              "recency": "undated",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "A33",
+              "choice": "listed_author",
+              "type": "sponsorship",
+              "origin": "baseline",
+              "recordKey": "baseline:A33",
+              "proposal": "SF410",
+              "session": "2021-2022",
+              "date": "2021-02-04",
+              "dateKind": "author_action_date",
+              "recency": "2018_2022",
+              "category": "direct",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V14",
+              "choice": "nay",
+              "type": "reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V14",
+              "proposal": "SF3414",
+              "session": "2025-2026",
+              "date": "2025-04-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            },
+            {
+              "ref": "V15",
+              "choice": "yea",
+              "type": "existing_reviewed_procedural_roll",
+              "origin": "baseline",
+              "recordKey": "baseline:V15",
+              "proposal": "SF4139",
+              "session": "2025-2026",
+              "date": "2026-03-23",
+              "dateKind": "action_date",
+              "recency": "2023_2026",
+              "category": "procedural",
+              "reviewLanes": [
+                "sports"
+              ]
+            }
+          ],
+          "conditionalOrConflictingRefs": []
+        }
+      }
+    ],
+    "transitionCounts": {
+      "unresolved_source_lead -> context_only": 22,
+      "direct_proposal_evidence -> direct_proposal_evidence": 17,
+      "package_context_only -> package_context_only": 2
+    },
+    "validation": {
+      "exactRosterIdentityAndChoiceMatch": true,
+      "noV13InReplacementCells": true,
+      "unchangedDirectCellStatus": true,
+      "allAffectedCurrentPositionsUnknown": true,
+      "allHistoricalChoicesPreserved": true,
+      "productionReadback": false
+    }
+  },
+  "incoming": {
+    "questionnairesWithoutAttributableAnswer": [
+      {
+        "lrlId": "15656",
+        "name": "Aaron Schweiger",
+        "seat": "house:3B",
+        "sourceUrl": "https://ivoterguide.com/candidate/95898/race/34444/election/1498",
+        "disposition": "no attributable gambling answer found in 2026 questionnaire",
+        "position": "unknown",
+        "newDirectCells": 0
+      },
+      {
+        "lrlId": "15661",
+        "name": "Tanja Goering",
+        "seat": "house:13A",
+        "sourceUrl": "https://ivoterguide.com/candidate/93731/race/34387/election/1498",
+        "disposition": "no attributable gambling answer found in 2026 questionnaire",
+        "position": "unknown",
+        "newDirectCells": 0
+      },
+      {
+        "lrlId": "15662",
+        "name": "Dawn Loberg",
+        "seat": "house:13B",
+        "sourceUrl": "https://ivoterguide.com/candidate/93733/race/34454/election/1498",
+        "disposition": "no attributable gambling answer found in 2026 questionnaire",
+        "position": "unknown",
+        "newDirectCells": 0
+      },
+      {
+        "lrlId": "15668",
+        "name": "Krist Wollum",
+        "seat": "house:21A",
+        "sourceUrl": "https://ivoterguide.com/candidate/93758/race/34395/election/1498",
+        "disposition": "no attributable gambling answer found in 2026 questionnaire",
+        "position": "unknown",
+        "newDirectCells": 0
+      },
+      {
+        "lrlId": "15679",
+        "name": "Cole Birkeland",
+        "seat": "house:41A",
+        "sourceUrl": "https://ivoterguide.com/candidate/95527/race/34415/election/1498",
+        "disposition": "no attributable gambling answer found in 2026 questionnaire",
+        "position": "unknown",
+        "newDirectCells": 0
+      },
+      {
+        "lrlId": "15664",
+        "name": "Bradley Hennen",
+        "seat": "house:15A",
+        "sourceUrl": "https://ivoterguide.com/candidate/93492/race/34389/election/1498",
+        "disposition": "no attributable gambling answer found in 2026 questionnaire",
+        "position": "unknown",
+        "newDirectCells": 0
+      },
+      {
+        "lrlId": "15671",
+        "name": "Chad Westberg",
+        "seat": "house:30B",
+        "sourceUrl": "https://ivoterguide.com/candidate/93499/race/34471/election/1498",
+        "disposition": "no attributable gambling answer found in 2026 questionnaire",
+        "position": "unknown",
+        "newDirectCells": 0
+      },
+      {
+        "lrlId": "15672",
+        "name": "Stacey Stout",
+        "seat": "house:33A",
+        "sourceUrl": "https://ivoterguide.com/candidate/93500/race/34407/election/1498",
+        "disposition": "no attributable gambling answer found in 2026 questionnaire",
+        "position": "unknown",
+        "newDirectCells": 0
+      },
+      {
+        "lrlId": "15687",
+        "name": "Jared J. Gapinski",
+        "seat": "senate:13",
+        "sourceUrl": "https://ivoterguide.com/candidate/94082/race/34320/election/1498",
+        "disposition": "no attributable gambling answer found in 2026 questionnaire",
+        "position": "unknown",
+        "newDirectCells": 0
+      }
+    ],
+    "statementReview": [
+      {
+        "id": "GULLEY-2026-09-23-REVIEW",
+        "lrlId": "15700",
+        "name": "Robyn Gulley",
+        "seat": "senate:65",
+        "date": "2026-09-23",
+        "sourceUrl": "https://weststpaulreader.com/2026/09/23/2026-election-minnesota-senate-district-65/",
+        "sourceType": "first-person published candidate questionnaire",
+        "statementSummary": "Conditional support for sports betting limited to existing tribal casinos; also supports Minnesota restrictions on prediction markets.",
+        "topics": [
+          {
+            "topic": "retail_sports",
+            "classification": "existing_direct",
+            "newDirectCell": false
+          },
+          {
+            "topic": "online_emerging",
+            "classification": "existing_direct",
+            "newDirectCell": false
+          },
+          {
+            "topic": "tribal_exclusivity",
+            "classification": "proposed_narrow_scope_reclassification_for_independent_review",
+            "qualification": "Explicit exclusivity for existing tribal casino venues only. Not a broad endorsement of all tribal exclusive online/operator licensing. Existing cell remains package until review.",
+            "newDirectCell": false
+          }
+        ],
+        "presentPosition": "unknown",
+        "productionAdmission": "not_certified"
+      }
+    ],
+    "qualification": "Search coverage is not evidence of absence. Do not code nonresponse as opposition or support."
+  },
+  "newStatements": [
+    {
+      "id": "JASINSKI-2026-12-10-NCLGS",
+      "lrlId": "15483",
+      "name": "John R. Jasinski",
+      "seat": "senate:19",
+      "date": "2026-12-10",
+      "published": "2026-12-11",
+      "sourceUrl": "https://www.covers.com/industry/minnesota-lawmaker-pushes-online-sports-betting-in-2027",
+      "sourceType": "attributed conference quotation in trade press; original video/transcript pending",
+      "topics": [
+        {
+          "topic": "sports",
+          "classification": "direct_historical_statement",
+          "newDirectCell": false,
+          "newRecentDirectCell": true
+        },
+        {
+          "topic": "mobile_sports",
+          "classification": "direct_historical_statement",
+          "newDirectCell": true,
+          "newRecentDirectCell": true
+        },
+        {
+          "topic": "tribal_exclusivity",
+          "classification": "context_only",
+          "qualification": "Reporter says he favors tribal operation, but no explicit exclusion of other licensees in the quoted remarks."
+        },
+        {
+          "topic": "tax_revenue_regulation",
+          "classification": "context_only",
+          "qualification": "Revenue projections and discussion of likely rate; no exact tax commitment."
+        }
+      ],
+      "statementSummary": "Plans to advance online sports betting legislation in 2027; supports online channel. No introduced 2027 bill or vote inferred.",
+      "presentPosition": "unknown",
+      "productionAdmission": "not_certified"
+    },
+    {
+      "id": "GULLEY-2026-09-23-REVIEW",
+      "lrlId": "15700",
+      "name": "Robyn Gulley",
+      "seat": "senate:65",
+      "date": "2026-09-23",
+      "sourceUrl": "https://weststpaulreader.com/2026/09/23/2026-election-minnesota-senate-district-65/",
+      "sourceType": "first-person published candidate questionnaire",
+      "statementSummary": "Conditional support for sports betting limited to existing tribal casinos; also supports Minnesota restrictions on prediction markets.",
+      "topics": [
+        {
+          "topic": "retail_sports",
+          "classification": "existing_direct",
+          "newDirectCell": false
+        },
+        {
+          "topic": "online_emerging",
+          "classification": "existing_direct",
+          "newDirectCell": false
+        },
+        {
+          "topic": "tribal_exclusivity",
+          "classification": "proposed_narrow_scope_reclassification_for_independent_review",
+          "qualification": "Explicit exclusivity for existing tribal casino venues only. Not a broad endorsement of all tribal exclusive online/operator licensing. Existing cell remains package until review.",
+          "newDirectCell": false
+        }
+      ],
+      "presentPosition": "unknown",
+      "productionAdmission": "not_certified"
+    }
+  ],
+  "committeeRolls": [
+    {
+      "id": "HF2000-2023-02-27-JUDICIARY-REFERRAL",
+      "bill": "HF2000",
+      "session": "2023-2024",
+      "date": "2023-02-27",
+      "sourceUrl": "https://www.house.mn.gov/committees/minutes/93004/90234",
+      "question": "Recommend referral to Judiciary Finance and Civil Law Committee",
+      "tally": {
+        "yea": 10,
+        "nay": 6
+      },
+      "adopted": true,
+      "category": "procedural_only",
+      "excludedAttendance": [
+        {
+          "name": "Jeff Dotseth",
+          "status": "absent"
+        }
+      ],
+      "allHistoricalVotes": [
+        {
+          "printedName": "Stephenson",
+          "historicalName": "Zack Stephenson",
+          "choice": "yea",
+          "projectedLrlId": "15507",
+          "projectedSeat": "house:35A"
+        },
+        {
+          "printedName": "Kotyza-Witthuhn",
+          "historicalName": "Carlie Kotyza-Witthuhn",
+          "choice": "yea",
+          "projectedLrlId": "15515",
+          "projectedSeat": "house:49B"
+        },
+        {
+          "printedName": "Bierman",
+          "historicalName": "Robert Bierman",
+          "choice": "yea",
+          "projectedLrlId": "15526",
+          "projectedSeat": "house:56A"
+        },
+        {
+          "printedName": "Cha",
+          "historicalName": "Ethan Cha",
+          "choice": "yea",
+          "projectedLrlId": "15621",
+          "projectedSeat": "house:47B"
+        },
+        {
+          "printedName": "Freiberg",
+          "historicalName": "Mike Freiberg",
+          "choice": "yea",
+          "projectedLrlId": "15398",
+          "projectedSeat": "senate:43"
+        },
+        {
+          "printedName": "Klevorn",
+          "historicalName": "Ginny Klevorn",
+          "choice": "yea",
+          "projectedLrlId": "15512",
+          "projectedSeat": "house:42B"
+        },
+        {
+          "printedName": "Koegel",
+          "historicalName": "Erin Koegel",
+          "choice": "yea",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Kraft",
+          "historicalName": "Larry Kraft",
+          "choice": "yea",
+          "projectedLrlId": "15619",
+          "projectedSeat": "house:46A"
+        },
+        {
+          "printedName": "Liebling",
+          "historicalName": "Tina Liebling",
+          "choice": "yea",
+          "projectedLrlId": "12268",
+          "projectedSeat": "house:24B"
+        },
+        {
+          "printedName": "Tabke",
+          "historicalName": "Brad Tabke",
+          "choice": "yea",
+          "projectedLrlId": "15523",
+          "projectedSeat": "house:54A"
+        },
+        {
+          "printedName": "O’Driscoll",
+          "historicalName": "Tim O’Driscoll",
+          "choice": "nay",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Daudt",
+          "historicalName": "Kurt Daudt",
+          "choice": "nay",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Neu Brindley",
+          "historicalName": "Anne Neu Brindley",
+          "choice": "nay",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Niska",
+          "historicalName": "Harry Niska",
+          "choice": "nay",
+          "projectedLrlId": "15608",
+          "projectedSeat": "house:31A"
+        },
+        {
+          "printedName": "Perryman",
+          "historicalName": "Bernie Perryman",
+          "choice": "nay",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Pfarr",
+          "historicalName": "Brian Pfarr",
+          "choice": "nay",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        }
+      ],
+      "projectedNamedChoices": 10,
+      "existingSameDateProceduralRefsToReconcile": 0,
+      "newDirectCells": 0,
+      "qualification": "Committee referral only; never infer policy support, opposition, or a final passage vote. Exact named choice and historical chamber preserved; projected roster matches by full name."
+    },
+    {
+      "id": "HF2000-2024-03-21-SUBSTITUTE-COMMERCE-REFERRAL",
+      "bill": "HF2000",
+      "session": "2023-2024",
+      "date": "2024-03-21",
+      "sourceUrl": "https://www.house.mn.gov/committees/minutes/93022/100769",
+      "question": "Substitute Commerce Finance and Policy Committee referral",
+      "tally": {
+        "yea": 5,
+        "nay": 8
+      },
+      "adopted": false,
+      "category": "procedural_only",
+      "excludedAttendance": [],
+      "allHistoricalVotes": [
+        {
+          "printedName": "Nash",
+          "historicalName": "Jim Nash",
+          "choice": "yea",
+          "projectedLrlId": "15441",
+          "projectedSeat": "house:48A"
+        },
+        {
+          "printedName": "Harder",
+          "historicalName": "Bobbie V. Harder",
+          "choice": "yea",
+          "projectedLrlId": "15601",
+          "projectedSeat": "house:17B"
+        },
+        {
+          "printedName": "Joy",
+          "historicalName": "Jim Joy",
+          "choice": "yea",
+          "projectedLrlId": "15591",
+          "projectedSeat": "house:4B"
+        },
+        {
+          "printedName": "Koznick",
+          "historicalName": "Jon Koznick",
+          "choice": "yea",
+          "projectedLrlId": "15436",
+          "projectedSeat": "house:57A"
+        },
+        {
+          "printedName": "Nadeau",
+          "historicalName": "Danny Nadeau",
+          "choice": "yea",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Klevorn",
+          "historicalName": "Ginny Klevorn",
+          "choice": "nay",
+          "projectedLrlId": "15512",
+          "projectedSeat": "house:42B"
+        },
+        {
+          "printedName": "Huot",
+          "historicalName": "John Huot",
+          "choice": "nay",
+          "projectedLrlId": "15527",
+          "projectedSeat": "house:56B"
+        },
+        {
+          "printedName": "Bahner",
+          "historicalName": "Kristin Bahner",
+          "choice": "nay",
+          "projectedLrlId": "15505",
+          "projectedSeat": "house:37B"
+        },
+        {
+          "printedName": "Berg",
+          "historicalName": "Kaela Berg",
+          "choice": "nay",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Freiberg",
+          "historicalName": "Mike Freiberg",
+          "choice": "nay",
+          "projectedLrlId": "15398",
+          "projectedSeat": "senate:43"
+        },
+        {
+          "printedName": "Hansen",
+          "historicalName": "Rick Hansen",
+          "choice": "nay",
+          "projectedLrlId": "12282",
+          "projectedSeat": "house:53B"
+        },
+        {
+          "printedName": "Her",
+          "historicalName": "Kaohly Vang Her",
+          "choice": "nay",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Newton",
+          "historicalName": "Jerry Newton",
+          "choice": "nay",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        }
+      ],
+      "projectedNamedChoices": 9,
+      "existingSameDateProceduralRefsToReconcile": 0,
+      "newDirectCells": 0,
+      "qualification": "Committee referral only; never infer policy support, opposition, or a final passage vote. Exact named choice and historical chamber preserved; projected roster matches by full name."
+    },
+    {
+      "id": "HF2000-2024-03-21-TAXES-REFERRAL",
+      "bill": "HF2000",
+      "session": "2023-2024",
+      "date": "2024-03-21",
+      "sourceUrl": "https://www.house.mn.gov/committees/minutes/93022/100769",
+      "question": "Refer HF2000 as amended to Taxes Committee",
+      "tally": {
+        "yea": 8,
+        "nay": 5
+      },
+      "adopted": true,
+      "category": "procedural_only",
+      "excludedAttendance": [],
+      "allHistoricalVotes": [
+        {
+          "printedName": "Klevorn",
+          "historicalName": "Ginny Klevorn",
+          "choice": "yea",
+          "projectedLrlId": "15512",
+          "projectedSeat": "house:42B"
+        },
+        {
+          "printedName": "Huot",
+          "historicalName": "John Huot",
+          "choice": "yea",
+          "projectedLrlId": "15527",
+          "projectedSeat": "house:56B"
+        },
+        {
+          "printedName": "Bahner",
+          "historicalName": "Kristin Bahner",
+          "choice": "yea",
+          "projectedLrlId": "15505",
+          "projectedSeat": "house:37B"
+        },
+        {
+          "printedName": "Berg",
+          "historicalName": "Kaela Berg",
+          "choice": "yea",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Freiberg",
+          "historicalName": "Mike Freiberg",
+          "choice": "yea",
+          "projectedLrlId": "15398",
+          "projectedSeat": "senate:43"
+        },
+        {
+          "printedName": "Hansen",
+          "historicalName": "Rick Hansen",
+          "choice": "yea",
+          "projectedLrlId": "12282",
+          "projectedSeat": "house:53B"
+        },
+        {
+          "printedName": "Her",
+          "historicalName": "Kaohly Vang Her",
+          "choice": "yea",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Newton",
+          "historicalName": "Jerry Newton",
+          "choice": "yea",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "printedName": "Nash",
+          "historicalName": "Jim Nash",
+          "choice": "nay",
+          "projectedLrlId": "15441",
+          "projectedSeat": "house:48A"
+        },
+        {
+          "printedName": "Harder",
+          "historicalName": "Bobbie V. Harder",
+          "choice": "nay",
+          "projectedLrlId": "15601",
+          "projectedSeat": "house:17B"
+        },
+        {
+          "printedName": "Joy",
+          "historicalName": "Jim Joy",
+          "choice": "nay",
+          "projectedLrlId": "15591",
+          "projectedSeat": "house:4B"
+        },
+        {
+          "printedName": "Koznick",
+          "historicalName": "Jon Koznick",
+          "choice": "nay",
+          "projectedLrlId": "15436",
+          "projectedSeat": "house:57A"
+        },
+        {
+          "printedName": "Nadeau",
+          "historicalName": "Danny Nadeau",
+          "choice": "nay",
+          "projectedLrlId": null,
+          "projectedSeat": null
+        }
+      ],
+      "projectedNamedChoices": 9,
+      "existingSameDateProceduralRefsToReconcile": 0,
+      "newDirectCells": 0,
+      "qualification": "Committee referral only; never infer policy support, opposition, or a final passage vote. Exact named choice and historical chamber preserved; projected roster matches by full name."
+    }
+  ],
+  "amendmentReviews": [
+    {
+      "id": "HF2000-2024-02-22-A18",
+      "date": "2024-02-22",
+      "sourceUrl": "https://www.house.mn.gov/Committees/minutes/93013/100576",
+      "agendaUrl": "https://www.house.mn.gov/schedules/02222024",
+      "mover": {
+        "lrlId": "15528",
+        "name": "Mohamud Noor"
+      },
+      "outcome": "adopted; minutes give no individual roll",
+      "topics": [
+        "sports",
+        "safeguards"
+      ],
+      "qualification": "Human Services Finance jurisdiction including problem-gambling provisions; exact A18 text inaccessible in this pass. Mover-only record staged, no inferred stance, no direct cell upgrade."
+    },
+    {
+      "id": "HF2000-2024-03-21-A21",
+      "date": "2024-03-21",
+      "sourceUrl": "https://www.house.mn.gov/committees/minutes/93022/100769",
+      "outcome": "8–4, one excused",
+      "disposition": "already represented by HF2000-2024-03-21-A21 in baseline; not counted again"
+    }
+  ],
+  "otherReviews": [
+    {
+      "topic": "casino_expansion",
+      "lrlId": "15703",
+      "name": "Austin Peterson",
+      "sourceUrl": "https://www.wdayradionow.com/news/local-news/minnesota-senate-candidate-austin-peterson-focuses-on-affordability-economic-development-and-political-balance-in-district-4-race/",
+      "date": "2026-10-21",
+      "disposition": "existing attributed conditional position on specific Moorhead project; no new cell and no statewide inference"
+    },
+    {
+      "topic": "casino_expansion",
+      "bill": "SF410",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/410/",
+      "disposition": "Cohasset municipal casino proposal; sole author Eichorn not in projected roster; no 2027 attribution"
+    },
+    {
+      "topic": "safeguards",
+      "lrlId": "15698",
+      "name": "Paul Cumings",
+      "sourceUrl": "https://weststpaulreader.com/2026/09/18/2026-election-minnesota-senate-district-53/",
+      "disposition": "previously attributed candidate sports/safeguards statement; no duplicate"
+    },
+    {
+      "topic": "online_emerging",
+      "bill": "SF4474",
+      "sourceUrl": "https://www.mnsenate.gov/schedule/hearing_minutes.html?always_show_minutes=Y&hearing_id=19796&ls=94&type=minutes",
+      "disposition": "American Legion testimony is by Tim Engstrom, not projected Kristy Janigo; exclude misattribution. Rasmusson referral motion is procedural, no individual named roll."
+    },
+    {
+      "topic": "sports",
+      "bill": "SF4139",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4139/",
+      "disposition": "2026 package; already represented; avoid treating referral as passage"
+    },
+    {
+      "topic": "tribal_exclusivity",
+      "bill": "HF3337",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/3337/",
+      "disposition": "existing authorship on racetrack and tribal operators; no duplicate associations; not broad gambling endorsement"
+    }
+  ],
+  "summary": {
+    "roster": 201,
+    "topics": 13,
+    "denominator": 2613,
+    "priorProposedDirect": 693,
+    "priorProposedRecentDirect": 441,
+    "priorProposedIncomingDirect": 30,
+    "excludedMisattributedReferences": 41,
+    "reclassifiedProceduralReferences": 41,
+    "affectedDistinctSportsCells": 41,
+    "additionalCommitteeRolls": 3,
+    "additionalHistoricalNamedChoices": 42,
+    "additionalProjectedNamedChoices": 28,
+    "newDirectCells": 1,
+    "newRecentDirectCells": 2,
+    "proposedDirectTotal": 694,
+    "proposedRecentDirectTotal": 443,
+    "proposedIncomingDirect": 30,
+    "allPresentPositionsRemainUnknown": true,
+    "productionChanges": 0
+  },
+  "handoff": {
+    "archive": "Reuse pinned original capture for V13/V14; independent visual/admission review still required. New web pages need original retention and receipt linking.",
+    "canonical": "Correct only exact V13 event association after verifying existing event identity and 65 choices. Do not delete choices, relabel V14 as substantive, or touch unrelated events. Verify 41 projected links removed and no residual gambling association; use existing serialized owner gate.",
+    "serving": "Existing date-level held-question display guard remains. Review supportsOsb interpretation of V14 procedural records separately before changing any serving code.",
+    "limitations": [
+      "No production DB write or independent production readback, merge, model change or deployment.",
+      "No original bytes acquired for newly reviewed web sources in this pass.",
+      "No new independently attributable incoming direct cell; Gulley narrow tribal venue qualification pending review, not counted.",
+      "A18 exact amendment text not retrieved; no new safeguards classification or casino-expansion direction inferred."
+    ]
+  }
+}
