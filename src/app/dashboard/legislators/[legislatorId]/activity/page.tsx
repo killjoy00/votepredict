@@ -18,7 +18,7 @@ async function loadActivity(id: string) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    const identity = (await client.query<{ name: string }>('SELECT name FROM legislators WHERE id = $1', [id])).rows[0];
+    const identity = (await client.query<{ name: string }>("SELECT l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1", [id])).rows[0];
     if (!identity) return undefined;
     const terms = (await client.query<ActivityTerm>(ACTIVITY_TERMS_SQL,[id])).rows;
     const receipts = (await client.query<AuthorReceipt>(AUTHOR_RECEIPTS_SQL,[id])).rows;
