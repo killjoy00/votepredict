@@ -105,7 +105,12 @@ def detail_replay(body,kind,period):
                 raise ValueError("Unrecognized account relationship category")
             relationships[rel]+=1
             seat=row.get('seatKey')
-            if not isinstance(seat,str) or not re.fullmatch(r'us-tx:90r:(house|senate):[1-9][0-9]*',seat):
+            # The ledger's raw seat-key spelling is an opaque identifier.
+            # Its exact identity is independently pinned by SEAT_PROJECTIONS;
+            # a guessed grammar can reject legitimate zero-padded seat keys.
+            # Never normalize the key, loosen the projection, or print its value.
+            if (not isinstance(seat,str) or not 1<=len(seat)<=128
+                    or seat!=seat.strip() or any(ord(c)<33 or ord(c)>126 for c in seat)):
                 raise ValueError('Missing or invalid Texas seat key')
             seat_counts[report,filer,seat,rel]+=1
     groups=[[report,filer,n] for (report,filer),n in counts.items()]
