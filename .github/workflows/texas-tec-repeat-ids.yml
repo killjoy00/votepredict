@@ -1,0 +1,44 @@
+name: Texas TEC repeated transaction ID reconciliation
+on:
+  pull_request:
+    paths:
+      - scripts/reconcile-texas-tec-repeat-ids.py
+      - .github/workflows/texas-tec-repeat-ids.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-tec-repeat-id-reconciliation
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1807-finance-duplicate-reconciliation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 31fb33f1a12d16f71e1e92f123587b8278826011
+          path: retained
+          persist-credentials: false
+          sparse-checkout: research/source-archives/2026-12-14
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-tec-source-admission-audit-4485ce1657792eba5f26132cfa8db84d5126e9a7
+          run-id: 49564039118
+          github-token: ${{ github.token }}
+          path: artifacts/prior
+      - name: Classify exact repeats, annotation-only differences, and conflicting source payloads
+        run: |
+          set -euo pipefail
+          test "$(git -C retained rev-parse HEAD)" = 31fb33f1a12d16f71e1e92f123587b8278826011
+          python3 scripts/reconcile-texas-tec-repeat-ids.py --archive retained/research/source-archives/2026-12-14 --prior artifacts/prior/source-admission-audit.json --output artifacts/repeat-id-reconciliation.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-tec-repeat-id-reconciliation-${{ github.event.pull_request.head.sha }}
+          path: artifacts/repeat-id-reconciliation.json
+          if-no-files-found: error
+          retention-days: 30
