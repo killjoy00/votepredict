@@ -18,6 +18,8 @@ test('concurrent workers cannot double-claim an overdue forecast; resolved and r
    INSERT INTO jurisdictions VALUES('mn','us-mn'),('tx','us-tx');
    CREATE TABLE chambers(id text,slug text,jurisdiction_id text);
    INSERT INTO chambers VALUES('house','house','mn'),('tx-house','house','tx');
+   CREATE TABLE legislative_sessions(id text,jurisdiction_id text);
+   INSERT INTO legislative_sessions VALUES('session','mn');
    CREATE TABLE bills(id text,session_id text);
    INSERT INTO bills VALUES('bill','session');
    CREATE TABLE memberships(id text,session_id text,chamber_id text);
@@ -42,6 +44,8 @@ test('concurrent workers cannot double-claim an overdue forecast; resolved and r
   // A deliberately narrow transaction-client double; the test owns and releases a.
   t.mock.method(appPool,'connect',async()=>({query:a.query.bind(a),release(){}}));
   assert.equal((await listSafeOutcomeCandidates('due','owner')).length,1);
+  assert.equal((await listSafeOutcomeCandidates('texas','owner')).length,0);
+  await assert.rejects(resolveSafeForecastOutcome({forecastId:'texas',ownerUserId:'owner',voteEventId:'vote'}));
   await assert.rejects(resolveSafeForecastOutcome({forecastId:'due',ownerUserId:'owner',voteEventId:'unknown'}));
   await a.query("UPDATE forecasts SET target_kind='enactment' WHERE id='due'");
   assert.equal((await listSafeOutcomeCandidates('due','owner')).length,0);
