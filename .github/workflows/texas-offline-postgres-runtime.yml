@@ -1,0 +1,31 @@
+name: Package official PostgreSQL offline rehearsal runtime
+on:
+  pull_request:
+    paths:
+      - scripts/package-texas-offline-postgres-runtime.sh
+      - .github/workflows/texas-offline-postgres-runtime.yml
+permissions:
+  contents: read
+concurrency:
+  group: texas-offline-postgres-runtime
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-offline-postgres-runtime-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: bash scripts/package-texas-offline-postgres-runtime.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: postgres-offline-runtime-${{ github.event.pull_request.head.sha }}
+          path: |
+            postgres18-trixie-runtime.tar.gz
+            postgres18-trixie-runtime.tar.gz.sha256
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7

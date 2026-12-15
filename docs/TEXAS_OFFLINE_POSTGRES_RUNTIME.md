@@ -1,0 +1,1 @@
+A disposable keyless workflow packages the Docker Official Image postgres:18-trixie runtime and its resolved image digest and hashes. It does not read any private input, connect to any database, or deploy. The resulting binary package is used only for a local isolated review replay, with networking disabled. No production install.
