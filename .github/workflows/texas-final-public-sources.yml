@@ -1,0 +1,56 @@
+name: Texas final 16 profile and seven correction affidavit originals
+on:
+  pull_request:
+    paths:
+      - scripts/verify-texas-final-public-sources.py
+      - research/texas-final-public-source-targets.json
+      - .github/workflows/texas-final-public-sources.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-final-public-sources
+  cancel-in-progress: false
+jobs:
+  profiles:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-final-profile-affidavit-originals-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-identity-prior-service-edc49305b6e1932254a39c34116c62ee367c9f93
+          run-id: 49598399213
+          github-token: ${{ github.token }}
+          path: artifacts/prior
+      - name: Replay retained sources and fetch official LRL and TLO originals
+        run: python3 scripts/verify-texas-final-public-sources.py profiles --prior artifacts/prior --output artifacts/profiles
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-final-profile-originals-${{ github.event.pull_request.head.sha }}
+          path: artifacts/profiles/
+          if-no-files-found: error
+          retention-days: 30
+  affidavits:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-final-profile-affidavit-originals-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Fetch seven exact public TEC originals and render evidence pages
+        run: |
+          command -v pdftotext && command -v pdftoppm || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+          python3 scripts/verify-texas-final-public-sources.py affidavits --output artifacts/affidavits
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-seven-affidavit-originals-${{ github.event.pull_request.head.sha }}
+          path: artifacts/affidavits/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,200 @@
+{
+  "scope": "Exact public official source targets only; no private ledger or report-seat joins",
+  "profiles": [
+    {
+      "district": 3,
+      "id": 5945,
+      "lrlName": "Kristen Cole Plaisance",
+      "tloCode": "A5050",
+      "tloName": "Kristen Plaisance",
+      "priorSha256": "4a9221a49ec121b02e4917e651f113f4bdc23df82a13e325fe4975d65d47640d",
+      "expected89R": false
+    },
+    {
+      "district": 28,
+      "id": 5949,
+      "lrlName": "Sandy N. Ibáñez",
+      "tloCode": "A4895",
+      "tloName": "Sandy Ibáñez",
+      "priorSha256": "e7248cc7fd7e29b297f455c4786d2b3e4a488ccb2c1f170608e14afbc1c5f09c",
+      "expected89R": false
+    },
+    {
+      "district": 51,
+      "id": 5884,
+      "lrlName": "Lulu Flores",
+      "tloCode": "A4150",
+      "tloName": "Lulu Flores",
+      "priorSha256": null,
+      "expected89R": true
+    },
+    {
+      "district": 52,
+      "id": 5958,
+      "lrlName": "Christopher R. Jimenez",
+      "tloCode": "A4910",
+      "tloName": "Christopher Jimenez",
+      "priorSha256": null,
+      "expected89R": false
+    },
+    {
+      "district": 55,
+      "id": 5982,
+      "lrlName": "Amelia Perdichi Rabroker",
+      "tloCode": "A5095",
+      "tloName": "Amelia Rabroker",
+      "priorSha256": "02059fce4840cd7ec3e84e3ff75d133709eab2f622062895ba5410c3aa6a73c1",
+      "expected89R": false
+    },
+    {
+      "district": 77,
+      "id": 5914,
+      "lrlName": "Vincent M. Perez",
+      "tloCode": "A4710",
+      "tloName": "Vincent Perez",
+      "priorSha256": null,
+      "expected89R": true
+    },
+    {
+      "district": 85,
+      "id": 5962,
+      "lrlName": "Dennis E. Geesaman",
+      "tloCode": "A4880",
+      "tloName": "Dennis Geesaman",
+      "priorSha256": null,
+      "expected89R": false
+    },
+    {
+      "district": 86,
+      "id": 5963,
+      "lrlName": "Holly L. Jeffreys",
+      "tloCode": "A4905",
+      "tloName": "Holly Jeffreys",
+      "priorSha256": "51b03be7804994e7f9705ba91bbcbeeb4dd49dc31bbd68dc6972952bad6cbd0e",
+      "expected89R": false
+    },
+    {
+      "district": 89,
+      "id": 5964,
+      "lrlName": "Angie Bree Carraway",
+      "tloCode": "A4840",
+      "tloName": "Angie Carraway",
+      "priorSha256": "69e4538b870881c1b20b892f658e37fcd3581cba73d9de743ce049777b84b916",
+      "expected89R": false
+    },
+    {
+      "district": 112,
+      "id": 5955,
+      "lrlName": "Zachary D. Herbert",
+      "tloCode": "A5105",
+      "tloName": "Zachary Herbert",
+      "priorSha256": null,
+      "expected89R": false
+    },
+    {
+      "district": 119,
+      "id": 5866,
+      "lrlName": "Liz Campos",
+      "tloCode": "A3950",
+      "tloName": "Liz Campos",
+      "priorSha256": null,
+      "expected89R": true
+    },
+    {
+      "district": 125,
+      "id": 5971,
+      "lrlName": "Adrian R. Reyna",
+      "tloCode": "A4975",
+      "tloName": "Adrian Reyna",
+      "priorSha256": "1e8788c1a2f72bb82be51ce3cc68ab3a1a42a80e0a1a51e8e4186c4cc9fed09f",
+      "expected89R": false
+    },
+    {
+      "district": 126,
+      "id": 5983,
+      "lrlName": "Stefanie M. Bord",
+      "tloCode": "A4815",
+      "tloName": "Stefanie Bord",
+      "priorSha256": "a3c1343e1cd94b36942905b46482547721a8d26e244b37d1f1e8d46bbe5df297",
+      "expected89R": false
+    },
+    {
+      "district": 127,
+      "id": 5972,
+      "lrlName": "Michelle L. Williams",
+      "tloCode": "A5085",
+      "tloName": "Michelle Williams",
+      "priorSha256": "4b6d8ec6d235d34dfc7f0bc28f00bba16a8be29faba4fa2a9ec5c84eabb5abb3",
+      "expected89R": false
+    },
+    {
+      "district": 131,
+      "id": 5974,
+      "lrlName": "Staci D. Childs",
+      "tloCode": "A4855",
+      "tloName": "Staci Childs",
+      "priorSha256": "b3283ee4afef1405093bab4c79415e98894a8b0c4f6f4fd7d9845b171e2f15ed",
+      "expected89R": false
+    },
+    {
+      "district": 150,
+      "id": 5979,
+      "lrlName": "A'Yonna L. Kellum",
+      "tloCode": "A4915",
+      "tloName": "A'Yonna Kellum",
+      "priorSha256": "d69264ce7586260ec802b240f8c852bba1c471e99eec5b2d7865641b4c14e930",
+      "expected89R": false
+    }
+  ],
+  "affidavits": [
+    {
+      "reportId": "100801664",
+      "year": 2020,
+      "sha256": "3a057701391135d36cfb1f8d6860669854e2f749d4215a3051a7d31b8e159510",
+      "bytes": 43599,
+      "anchor": "Changed the period covered"
+    },
+    {
+      "reportId": "100833655",
+      "year": 2021,
+      "sha256": "072b10e7f31c178ce119864175ade03e87fb5765c08d46e582f29f26ac73f62c",
+      "bytes": 949819,
+      "anchor": "original report was filed on August 25, 2021"
+    },
+    {
+      "reportId": "100891586",
+      "year": 2023,
+      "sha256": "015f262cd81fcfd918b70fdb40c459ca456cf8f6705bd9372a4bf44f09198885",
+      "bytes": 354089,
+      "anchor": "15th day after campaign treasurer"
+    },
+    {
+      "reportId": "101002085",
+      "year": 2025,
+      "sha256": "58b5db10883896271b4f116ba3b0f936fe19d32947951408c6a43baac18c471f",
+      "bytes": 511495,
+      "anchor": "Accidentally filed an A10 report"
+    },
+    {
+      "reportId": "101033493",
+      "year": 2026,
+      "sha256": "dd87b0307167fafdda43ca9029a38ec22d3d6497ce6829c55edd1a26167de008",
+      "bytes": 91051,
+      "anchor": "correct start date"
+    },
+    {
+      "reportId": "101041322",
+      "year": 2026,
+      "sha256": "5aa1626c44219ac90608262d0f0ca82cdfdcb2f8ea2eb9f21410d547216a179d",
+      "bytes": 41736,
+      "anchor": "one of the donations was from 2/23"
+    },
+    {
+      "reportId": "101072150",
+      "year": 2026,
+      "sha256": "29388b53f5a6eb12ab0ee939dd6c9465dbb8fe3e958afb5469eb0a67dd0fd717",
+      "bytes": 133667,
+      "anchor": "10/04/2026"
+    }
+  ]
+}
