@@ -1,0 +1,105 @@
+name: Texas historical wave five and continuation replay
+on:
+  pull_request:
+    paths:
+      - scripts/continue-texas-historical-wave-five.py
+      - .github/workflows/texas-historical-wave-five.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-historical-wave-five-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-history-continuation-wave5-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.gate.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/regular
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-bill-plan-efdab27af7991308ee8b780d72c2363c5122bf55
+          run-id: 49449584736
+          github-token: ${{ github.token }}
+          path: artifacts/older
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-history-wave-four-plan-0cc65463179ebd06061a2bd309efac3ed38933bd
+          run-id: 49562907690
+          github-token: ${{ github.token }}
+          path: artifacts/previous-plan
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: texas-history-wave-four-??R-??-*-0cc65463179ebd06061a2bd309efac3ed38933bd
+          run-id: 49562907690
+          github-token: ${{ github.token }}
+          path: artifacts/previous-wave
+      - name: Verify exact 33 wave-four shards and plan disjoint targets
+        id: gate
+        run: python3 scripts/continue-texas-historical-wave-five.py gate --regular artifacts/regular --older artifacts/older --previous-plan artifacts/previous-plan --wave artifacts/previous-wave --output artifacts/gate --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-history-wave-five-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/gate/continuation-plan.json
+          if-no-files-found: error
+          retention-days: 30
+  collect:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.gate.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/regular
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-bill-plan-efdab27af7991308ee8b780d72c2363c5122bf55
+          run-id: 49449584736
+          github-token: ${{ github.token }}
+          path: artifacts/older
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-6b5970f1c671d56d5d3f7e0f555e4ba487936816
+          run-id: 49415116106
+          github-token: ${{ github.token }}
+          path: artifacts/prior
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-history-wave-five-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/gate
+      - name: Acquire only approved work unit
+        env:
+          SESSION: ${{ matrix.session }}
+          CHAMBER: ${{ matrix.chamber }}
+          OFFSET: ${{ matrix.offset }}
+          LIMIT: ${{ matrix.limit }}
+          KIND: ${{ matrix.kind }}
+        run: python3 scripts/continue-texas-historical-wave-five.py collect --regular artifacts/regular --older artifacts/older --prior artifacts/prior --gate artifacts/gate --output artifacts/capture --session "$SESSION" --chamber "$CHAMBER" --offset "$OFFSET" --limit "$LIMIT" --kind "$KIND"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-history-wave-five-${{ matrix.session }}-${{ matrix.chamber }}-${{ matrix.offset }}-${{ github.event.pull_request.head.sha }}
+          path: artifacts/capture/
+          if-no-files-found: error
+          retention-days: 30
