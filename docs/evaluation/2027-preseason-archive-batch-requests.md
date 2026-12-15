@@ -230,6 +230,17 @@ Group 1 terminal [49566888150](https://github.com/killjoy00/votepredict/actions/
 
 Select only frozen group `mn-oversize-original-2` in plan blob `fca5ea32d39e2f29a2e175a03a1443de0f102115`: seven exact journal PDFs and six vote-detail originals, 25,052,739 bytes. Expected cumulative recovery pairs after both groups: 415, not a live result. Unmarked docs-only; require exact candidate/current-main CI and fresh primary capacity, receipt, ledger, target absence and competing-operation verification before the separate one-group squash. No change to role, cap, workflow, app, canonical vote, serving eligibility, model or deployment.
 
+## December 15 Chicago — Minnesota oversized-original group 3 (prepared, not activated)
+
+Group 2 [49569290280](https://github.com/killjoy00/votepredict/actions/runs/49569290280) passed first-attempt protected execution. Fresh primary repeatable-read read-only snapshot at 15:02:38 UTC verified 13/13 exact group-2 originals and receipts, 25,052,739 exact bytes, two hash-valid run events and no failures or canonical/serving writes. All 12 group-1 and 70 reused pins remained exact, 415 cumulative exact new pairs, 2 reconciled Chicago-day starts, no active archive locks, group 3 and 4 absent.
+
+Scope only frozen group `mn-oversize-original-3` in plan blob `fca5ea32d39e2f29a2e175a03a1443de0f102115`: seven exact PDFs and eleven exact vote-detail originals, 25,049,703 bytes. Expected cumulative verified pairs after independent readback: 480, not a live result. Unmarked docs-only request; require fresh exact CI and primary preflight, no competing protected operation, and first-attempt terminal reconciliation before any next batch. No cap, role, code, canonical, serving, forecast or release changes.
+
+## December 15 Chicago — Minnesota oversized-original group 4 (prepared, not activated)
+
+Group 3 [49572195539](https://github.com/killjoy00/votepredict/actions/runs/49572195539) passed first-attempt protected execution. Independent primary read-only snapshot 15:14:46 UTC verified 18/18 exact originals and receipts, 25,049,703 bytes, matching hash-valid started and completed events, no failures or canonical/serving writes; all 25 preceding new originals, all 70 reused bindings and 480 distinct route pairs were exact. December 15 Chicago: three reconciled starts, no granted archive lock, all 17 group-4 bodies and receipts absent.
+
+Prepare only frozen group `mn-oversize-original-4` in plan blob `fca5ea32d39e2f29a2e175a03a1443de0f102115`: seven exact journal PDFs and ten vote-detail originals, 24,998,991 bytes. Require fresh exact candidate/base CI and primary locks, capacity, ledger, pin/receipt absence and no competing protected job; use the same guarded path. Reconcile first-attempt terminal receipts independently, then all 586 route pairs, and independently reverify unchanged prior 2,297 bindings. No retention/admission for the 19 other positive holds or 140 unresolved candidates. No cap, role, code, production serving, app, forecast or release changes.
 
 ## Next available Chicago archive day — gambling original batch 2 (prepared, NOT activated)
 
