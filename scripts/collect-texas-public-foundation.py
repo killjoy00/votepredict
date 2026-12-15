@@ -126,7 +126,7 @@ def reconcile_seed(seed, races, source_sha):
         key = f"{seat['chamber']}:{seat['district']}"
         race = races.get(key)
         leader = race["leader"] if race else None
-        if seat["status"] == "canvass_leader":
+        if seat["status"] == "canvass_leader" or (seat["status"] == "recount_hold" and seat.get("sourceName")):
             if (not leader or normalized_name(seat["sourceName"]) != leader["sourceName"]
                     or seat["votes"] != leader["votes"] or seat["raceTotal"] != race["total"]
                     or seat["party"] != leader["party"]):
