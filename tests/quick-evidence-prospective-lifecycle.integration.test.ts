@@ -30,15 +30,19 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
     await client.query('CREATE SCHEMA ' + schema);
     await client.query('SET search_path TO ' + schema);
     await client.query(`
+      CREATE TABLE jurisdictions (id uuid PRIMARY KEY,slug text NOT NULL);
+      INSERT INTO jurisdictions VALUES ('10000000-0000-0000-0000-000000000099','us-mn');
       CREATE TABLE legislative_sessions (
         id uuid PRIMARY KEY,
         slug text NOT NULL,
-        starts_on date
+        starts_on date,
+        jurisdiction_id uuid NOT NULL DEFAULT '10000000-0000-0000-0000-000000000099'
       );
       CREATE TABLE chambers (
         id uuid PRIMARY KEY,
         slug text NOT NULL,
-        name text NOT NULL
+        name text NOT NULL,
+        jurisdiction_id uuid NOT NULL DEFAULT '10000000-0000-0000-0000-000000000099'
       );
       CREATE TABLE bills (
         id uuid PRIMARY KEY,
@@ -180,11 +184,11 @@ test('Quick prospective lifecycle rehearses capture, resolution, and sealed pair
     const priorEvidence3 = '10000000-0000-0000-0000-000000000021';
 
     await client.query(
-      "INSERT INTO legislative_sessions VALUES ($1, '2027-2028', '2027-01-01'),($2, '2025-2026', '2025-01-01')",
+      "INSERT INTO legislative_sessions(id,slug,starts_on) VALUES ($1, '2027-2028', '2027-01-01'),($2, '2025-2026', '2025-01-01')",
       [sessionId, priorSessionId],
     );
     await client.query(
-      "INSERT INTO chambers VALUES ($1, 'house', 'House')",
+      "INSERT INTO chambers(id,slug,name) VALUES ($1, 'house', 'House')",
       [chamberId],
     );
     await client.query(

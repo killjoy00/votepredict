@@ -2,7 +2,7 @@ import { and, asc, eq, ilike, or } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { requireOwner } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
-import { bills, legislativeSessions } from '@/lib/db/schema';
+import { bills, legislativeSessions, jurisdictions } from '@/lib/db/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +19,8 @@ export async function GET(request: Request) {
   const [currentSession] = await db
     .select({ id: legislativeSessions.id })
     .from(legislativeSessions)
-    .where(eq(legislativeSessions.isCurrent, true))
+    .innerJoin(jurisdictions, eq(jurisdictions.id, legislativeSessions.jurisdictionId))
+    .where(and(eq(legislativeSessions.isCurrent, true), eq(jurisdictions.slug, 'us-mn')))
     .limit(1);
 
   if (!currentSession) {

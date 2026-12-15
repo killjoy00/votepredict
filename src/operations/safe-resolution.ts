@@ -28,6 +28,7 @@ export async function ownerOperationsForecastOwner(forecastId: string, authentic
   const result = await pool.query<{owner_user_id:string}>(`
     SELECT f.owner_user_id FROM forecasts f
      WHERE ${OWNER_OPERATIONS_SCOPE_SQL}
+       AND EXISTS (SELECT 1 FROM chambers c JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn' WHERE c.id=f.target_chamber_id)
        AND f.id = $3 AND f.archived_at IS NULL
        AND f.target_type = 'bill'`, [authenticatedOwnerId, true, forecastId]);
   if (!result.rows[0]) throw new ScorecardError('NOT_FOUND','Forecast not found.');
@@ -44,6 +45,8 @@ async function candidates(db: Pick<Pool | PoolClient, 'query'>, forecastId: stri
       FROM forecasts f
       JOIN bills b ON b.id = f.bill_id
       JOIN chambers c ON c.id = f.target_chamber_id
+      JOIN legislative_sessions s ON s.id=b.session_id AND s.jurisdiction_id=c.jurisdiction_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       JOIN vote_events ve ON ${SAFE_PASSAGE_MATCH_SQL}
      WHERE f.id = $1 AND f.owner_user_id = $2
        AND f.target_type = 'bill' AND f.archived_at IS NULL
@@ -66,8 +69,8 @@ export async function resolveSafeForecastOutcome(input: {
   try {
     await client.query('BEGIN');
     const locked = await client.query(`
-      SELECT id FROM forecasts WHERE id=$1 AND owner_user_id=$2
-       AND target_type='bill' AND archived_at IS NULL FOR UPDATE`, [input.forecastId,input.ownerUserId]);
+      SELECT f.id FROM forecasts f JOIN chambers c ON c.id=f.target_chamber_id JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn' WHERE f.id=$1 AND f.owner_user_id=$2
+       AND f.target_type='bill' AND f.archived_at IS NULL FOR UPDATE OF f`, [input.forecastId,input.ownerUserId]);
     if (!locked.rows.length) throw new ScorecardError('NOT_FOUND','Forecast not found.');
     const existing = await client.query<{vote_event_id:string}>(`
       SELECT vote_event_id FROM forecast_resolutions WHERE forecast_id=$1`, [input.forecastId]);

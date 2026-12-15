@@ -18,7 +18,7 @@ export default async function ForecastAccuracyPage({params,searchParams}:{params
   let identity:{name:string}|undefined,rows:AccuracyRow[]=[];
   try{
     await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    identity=(await client.query<{name:string}>('SELECT name FROM legislators WHERE id=$1',[legislatorId])).rows[0];
+    identity=(await client.query<{name:string}>("SELECT l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1",[legislatorId])).rows[0];
     if(identity)rows=(await client.query<AccuracyRow>(MEMBER_ACCURACY_SQL,[legislatorId,user.id])).rows;
   }finally{try{await client.query('ROLLBACK');}finally{client.release();}}
   if(!identity)notFound();

@@ -28,6 +28,7 @@ export async function listOwnedForecasts(ownerUserId: string, limit = 50) {
            latest.research_mode AS latest_research_mode
       FROM forecasts f
       JOIN chambers c ON c.id = f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       LEFT JOIN bills b ON b.id = f.bill_id
       LEFT JOIN proposals p ON p.id = f.proposal_id
       LEFT JOIN forecast_revisions r ON r.forecast_id = f.id

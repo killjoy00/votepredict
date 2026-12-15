@@ -31,9 +31,10 @@ export async function POST(request: Request) {
       const eventResult = await pool.query<EventRow>(`
         SELECT ve.id AS vote_event_id
           FROM vote_events ve
-          JOIN bills b ON b.id = ve.bill_id
+          JOIN bills b ON b.id = ve.bill_id AND b.session_id=ve.session_id
           JOIN legislative_sessions s ON s.id = ve.session_id
-          JOIN chambers c ON c.id = ve.chamber_id
+          JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
+          JOIN chambers c ON c.id = ve.chamber_id AND c.jurisdiction_id=j.id
          WHERE s.slug = $1
            AND c.slug = $2
            AND upper(replace(b.identifier, ' ', '')) = upper(replace($3, ' ', ''))

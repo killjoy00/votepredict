@@ -355,9 +355,9 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                       {item.stance ? <span>{item.stance}</span> : null}
                       <span>{sourceKind(item.sourceQuality)}</span>
                       {item.publishedAt ? <span>{isCampaignFinanceSourceKind(item.sourceKind)
-                        ? `Record date ${date(item.publishedAt)} (publication date unverified)`
+                        ? `Stored evidence date ${date(item.publishedAt)} (not verified exact-report publication)`
                         : date(item.publishedAt)}</span> : null}
-                      {isCampaignFinanceSourceKind(item.sourceKind) ? <span>Finance · original publication date unverified</span> : null}
+                      {isCampaignFinanceSourceKind(item.sourceKind) ? <span>Financial context · historical public-by unverified</span> : null}
                     </div>
                     <strong>{item.claim}</strong>
                     {item.excerpt ? <p>“{item.excerpt}”</p> : null}
@@ -462,7 +462,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Campaign finance</span>
-                <h3>2025–26 campaign finance</h3>
+                <h3>Recent 2025–26 CFB-derived activity</h3>
               </div>
             </header>
             {finance ? (
@@ -518,7 +518,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                     </div>
                   </>
                 ) : null}
-                <p className={styles.note}>Totals summarize CFB activity, not audited filing balances. Independent spending is separate from contributions; a contributor’s employer is not necessarily a donor. Financial records do not establish voting intent.</p>
+                <p className={styles.note}>Totals summarize CFB activity, not audited filing balances. Independent spending is by third parties, separate from candidate contributions. A disclosed employer does not mean that employer gave the contribution. Financial context is not evidence of how a legislator will vote.</p>
               </>
             ) : <p className={styles.note}>No 2025–26 finance records available.</p>}
           </section>
@@ -527,7 +527,7 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <header className={styles.panelHeader}>
               <div>
                 <span className={styles.kicker}>Earlier election cycles</span>
-                <h3>Prior-cycle finance records under review</h3>
+                <h3>Stored prior-cycle finance eligibility (under audit)</h3>
               </div>
             </header>
             {priorCycleFinance.length > 0 ? (

@@ -1,0 +1,54 @@
+name: Texas catalog admission rehearsal
+on:
+  pull_request:
+    paths:
+      - src/sources/texas/catalog-admission.ts
+      - scripts/rehearse-texas-filed-catalog.ts
+      - .github/workflows/texas-catalog-admission-rehearsal.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-catalog-rehearsal-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rehearse:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1805-catalog-admission'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: votepredict
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d votepredict"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@localhost:5432/votepredict
+      VOTEPREDICT_INTEGRATION_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/votepredict
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-fund --no-audit
+      - run: npm run db:migrate
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/texas-filed-plan
+      - run: node --import tsx scripts/rehearse-texas-filed-catalog.ts artifacts/texas-filed-plan
+      - run: node --import tsx --test tests/bill-version-comparison.integration.test.ts

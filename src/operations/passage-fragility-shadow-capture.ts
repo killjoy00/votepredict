@@ -72,7 +72,8 @@ export async function captureProspectivePassageFragilityShadows(pool: Pool) {
       FROM forecast_revisions r
       JOIN forecasts f ON f.id = r.forecast_id
       JOIN legislative_sessions s ON s.id = f.session_id
-      JOIN chambers c ON c.id = f.target_chamber_id
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
+      JOIN chambers c ON c.id = f.target_chamber_id AND c.jurisdiction_id=j.id
      WHERE s.slug = $1
        AND c.slug = $2
        AND r.research_mode = 'quick'
