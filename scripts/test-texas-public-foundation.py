@@ -22,7 +22,10 @@ class FoundationTests(unittest.TestCase):
         self.assertTrue(all(x["personId"] is None and x["swornOn"] is None for x in seats))
         hold = next(x for x in seats if x["chamber"] == "house" and x["district"] == 61)
         self.assertEqual(hold["status"], "recount_hold")
-        self.assertIsNone(hold["sourceName"])
+        self.assertEqual(hold["sourceName"], "KERESA RICHARDSON")
+        self.assertEqual(hold["certificateStatus"], "withheld_pending_recount")
+        self.assertIsNone(hold["certifiedOn"])
+        self.assertIsNone(hold["swornOn"])
 
     def test_layout_page_break_and_totals(self):
         sample = ("STATE SENATOR, DISTRICT 1        19,041,684       1.69 %\n"
@@ -46,8 +49,20 @@ class FoundationTests(unittest.TestCase):
         out = m.reconcile_seed(json.loads(m.SEED.read_text()), races, "test")
         hold = next(x for x in out["seats"] if x["chamber"] == "house" and x["district"] == 61)
         self.assertEqual(hold["status"], "recount_hold")
-        self.assertIsNone(hold["sourceName"])
+        self.assertEqual(hold["sourceName"], "KERESA RICHARDSON")
+        self.assertEqual(hold["certificateStatus"], "withheld_pending_recount")
+        self.assertIsNone(hold["certifiedOn"])
+        self.assertIsNone(hold["swornOn"])
         self.assertIn("house:1", out["anchorFailures"])
+        self.assertNotIn("house:61", out["anchorFailures"])
+        # A conflicting later source must flag the provisional anchor, never certify it.
+        changed = m.parse_canvass(sample.replace("44,929", "44,946").replace("44,936", "44,919"))
+        revised = m.reconcile_seed(json.loads(m.SEED.read_text()), changed, "changed-source")
+        self.assertIn("house:61", revised["anchorFailures"])
+        held = next(x for x in revised["seats"] if x["seatKey"] == "us-tx:90r:house:61")
+        self.assertEqual(held["sourceName"], "KERESA RICHARDSON")
+        self.assertEqual(held["status"], "recount_hold")
+        self.assertIsNone(held["certifiedOn"])
 
     def test_actual_ftp_naming_and_wrapped_name(self):
         for filename, number in (("HB 1.xml", 1), ("SB 247.xml", 247)):
