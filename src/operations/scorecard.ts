@@ -105,6 +105,8 @@ export async function listOutcomeCandidates(forecastId: string, ownerUserId: str
            ve.motion_text,
            ve.external_key
       FROM forecasts f
+      JOIN chambers c ON c.id=f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       JOIN vote_events ve
         ON ve.bill_id = f.bill_id
        AND ve.chamber_id = f.target_chamber_id
@@ -148,6 +150,7 @@ async function resolvedForecasts(ownerUserId: string): Promise<ResolutionRow[]> 
       JOIN forecasts f ON f.id = fr.forecast_id
       JOIN bills b ON b.id = f.bill_id
       JOIN chambers c ON c.id = f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       JOIN vote_events ve ON ve.id = fr.vote_event_id
      WHERE f.owner_user_id = $1
      ORDER BY ve.occurred_on DESC, fr.resolved_at DESC`, [ownerUserId]);
