@@ -1,0 +1,37 @@
+{
+  "baseArchive": "77b77c52ada046084abb5a09003e1b9dca4827d5",
+  "sourceRun": 49641462403,
+  "sourceHead": "1b8699d625115d6d1610ddde862257e639e3e20d",
+  "artifacts": [
+    {
+      "id": 16925499495,
+      "name": "texas-amendment-source-shard-0-1b8699d625115d6d1610ddde862257e639e3e20d",
+      "bytes": 10073305,
+      "digest": "sha256:fb9fdf64e828ab911934f3d9cc2917cdf3137b4144a36ce6f67f2af6f308aa7e"
+    },
+    {
+      "id": 16927517434,
+      "name": "texas-amendment-source-shard-1-1b8699d625115d6d1610ddde862257e639e3e20d",
+      "bytes": 8170610,
+      "digest": "sha256:59cdff919d699232cb8e8b164c772e9dc5bb59d4823b984ed8b273b6d02413c0"
+    },
+    {
+      "id": 16926788260,
+      "name": "texas-amendment-source-shard-2-1b8699d625115d6d1610ddde862257e639e3e20d",
+      "bytes": 6738632,
+      "digest": "sha256:617bfdb3f8cc8eed8627248a78b9f86fa0713f6de7a406fb4a29c50c2012ddc9"
+    },
+    {
+      "id": 16928566280,
+      "name": "texas-amendment-source-shard-3-1b8699d625115d6d1610ddde862257e639e3e20d",
+      "bytes": 7505003,
+      "digest": "sha256:8d2d1d7fc9ea5febb225ac3613888d73992b56eafbbf5169590dfbd06932dd3f"
+    },
+    {
+      "id": 16925934637,
+      "name": "texas-amendment-source-shard-4-1b8699d625115d6d1610ddde862257e639e3e20d",
+      "bytes": 5920451,
+      "digest": "sha256:193b2a8e4d28bce166809882de69fee9d06c9c52173bce46467631f9a762fe77"
+    }
+  ]
+}
