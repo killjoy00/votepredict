@@ -1,0 +1,57 @@
+name: Texas profile and TEC PostgreSQL staging rehearsal
+on:
+  pull_request:
+    paths:
+      - research/texas-staging-postgres-schema.sql
+      - scripts/rehearse-texas-profile-finance-postgres.sql
+      - .github/workflows/texas-profile-finance-postgres.yml
+permissions:
+  contents: read
+concurrency:
+  group: texas-profile-finance-postgres-rehearsal
+  cancel-in-progress: false
+jobs:
+  rehearsal:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-profile-finance-postgres-rehearsal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: votepredict_texas_rehearsal
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d votepredict_texas_rehearsal"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@localhost:5432/votepredict_texas_rehearsal
+      VOTEPREDICT_INTEGRATION_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/votepredict_texas_rehearsal
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm run db:migrate
+      - name: Verify isolated scratch schema and synthetic production-scale fixture
+        run: |
+          set -euo pipefail
+          db="$DATABASE_URL_UNPOOLED"
+          test "$db" = "postgresql://postgres:postgres@localhost:5432/votepredict_texas_rehearsal"
+          # Compare canonical core table contents before/after the review schema rehearsal.
+          core="SELECT jsonb_build_object('jurisdictions',(SELECT count(*) FROM public.jurisdictions),'sessions',(SELECT count(*) FROM public.legislative_sessions),'memberships',(SELECT count(*) FROM public.memberships),'legislators',(SELECT count(*) FROM public.legislators),'bills',(SELECT count(*) FROM public.bills),'forecasts',(SELECT count(*) FROM public.forecasts),'evidence',(SELECT count(*) FROM public.evidence_items))"
+          psql "$db" -XAtc "$core" > before.txt
+          psql "$db" -X -f research/texas-staging-postgres-schema.sql
+          psql "$db" -X -f scripts/rehearse-texas-profile-finance-postgres.sql
+          psql "$db" -XAtc "$core" > after.txt
+          cmp before.txt after.txt
+          echo "Core application counts unchanged; no model or roster admission."
