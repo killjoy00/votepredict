@@ -136,9 +136,11 @@ test('historical original download is scoped to reviewed member, source, receipt
  assert.equal(governmentOriginalHref('../other',fixture.receipt_sha),undefined);
  assert.equal(governmentOriginalHref(member.lrlId,'../original'),undefined);
  const route=readFileSync('src/app/api/legislators/preseason/[lrlId]/government-original/[receiptSha]/route.ts','utf8');
- assert.ok(route.indexOf('await requireOwner()')<route.indexOf('await readGovernmentOriginal'));
- assert.match(route,/private, no-store/);assert.match(route,/attachment; filename/);assert.match(route,/\.html\.txt/);
- assert.doesNotMatch(route,/fetch\s*\(/);
+ const response=readFileSync('src/legislators/preseason-government-original-response.ts','utf8');
+ assert.ok(route.includes('serveGovernmentOriginal(params,requireOwner,')&&route.includes('readGovernmentOriginal(pool,lrlId,receiptSha)'));
+ assert.ok(response.indexOf('await requireOwner()')<response.indexOf('await readGovernmentOriginal'));
+ assert.match(response,/private, no-store/);assert.match(response,/attachment; filename/);assert.match(response,/\.html\.txt/);
+ assert.doesNotMatch(route+response,/fetch\s*\(/);
 });
 
 test('House-3 exact independently cleared retry displays nine historical choices only, with pinned aliases and receipts',()=>{

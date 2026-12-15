@@ -17,7 +17,9 @@ import {OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams,type OlsonGambl
 import OlsonDecisionBrowser from '../olson-decision-browser';
 import {OlsonReviewedDecisions,reviewOlsonForDisplay} from '../olson-reviewed-decisions';
 import MinnesotaVoteBrowser from '../minnesota-vote-browser';
-import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay} from '@/legislators/preseason-minnesota-display';
+import MinnesotaPairedBrowser from '../minnesota-paired-browser';
+import {isMinnesotaPairedMember,readMinnesotaPairedVotes,withoutPairedLegacy} from '@/legislators/preseason-minnesota-paired-reader';
+import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay,sampledEmptyMessage,hasDisputedTally} from '@/legislators/preseason-minnesota-display';
 
 export const dynamic='force-dynamic';
 const money=(v:number|undefined)=>v===undefined?'Not verified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100);
@@ -76,6 +78,20 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   }catch{
     // Never present a source as retained when its independent linkage fails.
   }
+  const originalSampleCount=history?.votes.length??0;
+  let paired:Awaited<ReturnType<typeof readMinnesotaPairedVotes>>;
+  const pairedMember=isIncoming(member)&&isMinnesotaPairedMember(member.lrlId);
+  if(pairedMember){
+    try{
+      paired=await readMinnesotaPairedVotes(pool,member.lrlId);
+      if(paired){
+        if(history)history={...history,votes:withoutPairedLegacy(member.lrlId,history.votes,paired.votes)};
+        if(recovered)recovered={...recovered,choices:withoutPairedLegacy(member.lrlId,recovered.choices,paired.votes)};
+      }
+    }catch{
+      // Preserve existing lower-tier records and mark paired evidence unavailable.
+    }
+  }
   const educationSource=archive?.policies.find(p=>p.sourceKind==='published_candidate_questionnaire'&&educationOriginalHref(member.lrlId,p.source))?.source;
   const educationHref=educationSource?educationOriginalHref(member.lrlId,educationSource):undefined;
   return (
@@ -97,7 +113,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <a href="#district"><span>Election context</span><strong>{district?.status==='reported_tally'?pct(district.leaderShare):'Unavailable'}</strong><small>Reported vote share →</small></a>
         <a href="#policy"><span>Policy positions</span><strong>{archive?archive.policies.length:'Unavailable'}</strong><small>Candidate statements →</small></a>
         <a href="#finance"><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
-        <a href="#prior-votes"><span>Prior votes</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled voting records →</small></a>
+        {pairedMember?<a href="#paired-votes"><span>Paired historical votes</span><strong>{paired?paired.votes.length:'Unavailable'}</strong><small>Reviewed historical questions →</small></a>:null}
+        <a href="#prior-votes"><span>{originalSampleCount>(history?.votes.length??0)?'Additional sampled votes':'Prior votes'}</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled voting records →</small></a>
         {isIncoming(member)?<a href="#government-originals"><span>Recovered originals</span><strong>{recovered?recovered.houseDocuments+recovered.documents.length:'Unavailable'}</strong><small>Retained source documents →</small></a>:null}
       </nav>
       <section id="district" className={preview.panel}>
@@ -186,10 +203,22 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
           {archive.held?<p className={preview.note}>{archive.held} record(s) excluded because identity or source verification is incomplete.</p>:null}
         </>
       )}
+          {pairedMember?<section id="paired-votes" className={preview.panel}>
+            <span className={styles.kicker}>Paired historical originals · reference only</span>
+            <h2>Reviewed Minnesota House voting records</h2>
+            {!paired?<p>Paired evidence is temporarily unavailable. The separate lower-tier records below may still be available.</p>:<>
+              <div className={preview.metrics}>
+                <div><span>Exact retained pairs</span><strong>{paired.votes.length} / {paired.planned}</strong><small>Planned frozen candidates, not all prior votes</small></div>
+                <div><span>Prior strong / reviewed staged</span><strong>{paired.votes.filter(v=>v.priorSemantic==='prior-strong').length} / {paired.votes.filter(v=>v.priorSemantic==='reviewed-staged').length}</strong><small>Inherited review scopes, not new independent certification</small></div>
+              </div>
+              <p className={preview.note}>Each named choice is bound to an exact retained roll-call and journal original, the previously reviewed question and outcome, and the accepted receipt checkpoint. Publisher vote date is shown; legislative sitting date may differ. These are historical reference records, not forecasts, current policy positions, or newly admitted official votes. Exact canonical overlaps are removed from the lower-tier lists; remaining lower-tier records can still overlap one another.</p>
+              <MinnesotaPairedBrowser records={paired.votes} memberId={member.lrlId}/>
+            </>}
+          </section>:null}
           <section id="prior-votes" className={preview.panel}>
             <span className={styles.kicker}>Sampled historical House votes</span>
             <h2>Prior legislative voting records</h2>
-            {!history?<p>Prior voting records are temporarily unavailable.</p>:!history.votes.length?<p>No reviewed historical votes available. Earlier service or votes may be missing.</p>:(
+            {!history?<p>Prior voting records are temporarily unavailable.</p>:!history.votes.length?<p>{sampledEmptyMessage(originalSampleCount)}</p>:(
               <>
                 <div className={preview.metrics}>
                   <div><span>Reviewed prior votes</span><strong>{history.votes.length}</strong><small>Sampled prior sessions only</small></div>
@@ -205,8 +234,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
             <span className={styles.kicker}>Historical government sources</span>
             <h2>Recovered original voting records</h2>
             {!recovered?<p>Original verification is temporarily unavailable.</p>:<>
-              <p>{recovered.choices.length} existing named Minnesota House choices replayed against {recovered.houseDocuments} retained source document(s). These can overlap the sampled historical records above; do not add the counts. Zero reviewed choices does not mean no prior service.</p>
-              <p className={preview.note}>Named choice, date and printed tally matched. Exact motion text, substantive topic and outcome require further review; no forecasting use.</p>
+              <p>{recovered.choices.length} existing named Minnesota House choices from the legacy collection of {recovered.houseDocuments} retained source document(s). These can overlap the sampled historical records above; do not add the counts. Zero reviewed choices does not mean no prior service.</p>
+              <p className={preview.note}>The named choice and date match the retained roll call.{recovered.choices.some(v=>hasDisputedTally(member.lrlId,v.key))?' The House journal gives a different tally for SF4062 on page 12416, so that tally is withheld.':''} Exact motion text, substantive topic and outcome require further review. These records are excluded from forecasts.</p>
               <MinnesotaVoteBrowser records={recoveredMinnesotaDisplay(recovered.choices)} evidenceKind="recovered" originalMemberId={member.lrlId}/>
               <h3>Retained government source documents</h3>
               {!recovered.documents.length?<p>No retained reviewed-source originals available for this category.</p>:recovered.documents.map(d=><details className={preview.record} key={d.sourceUrl}><summary><strong>{d.publisher}</strong> · Pages {d.pages.join('–')}</summary>

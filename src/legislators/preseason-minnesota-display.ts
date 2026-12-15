@@ -37,3 +37,16 @@ export function filterMinnesotaDisplay(records:readonly MinnesotaDisplayVote[],k
  const current=Math.min(pages,Math.max(1,Number.isFinite(page)?Math.trunc(page):1));
  return {records:matched.slice((current-1)*MINNESOTA_PAGE_SIZE,current*MINNESOTA_PAGE_SIZE),total:matched.length,available:scoped.length,sessions,pages,current};
 }
+
+// Called only after a successful history read with no remaining sample rows.
+export function sampledEmptyMessage(originalSampleCount:number){
+ return originalSampleCount>0
+  ? 'All sampled votes are included in the paired records above.'
+  : 'No sampled votes are available. Earlier service or votes may be missing.';
+}
+
+// #1697 OFFICIAL_CONFLICT applies to one roll, even if paired records are unavailable.
+// Keep the legacy document accessible without presenting a disputed count as settled.
+export function hasDisputedTally(memberId:string|undefined,eventKey:string){
+ return memberId==='15496'&&eventKey==='257:SF4062:2022-04-28:12416:3';
+}
