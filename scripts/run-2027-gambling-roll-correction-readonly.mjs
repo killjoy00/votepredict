@@ -6,9 +6,11 @@ import {ARCHIVE_PROJECT,assertArchiveConnection} from '../src/operations/2027-pr
 import {readGamblingCorrectionSnapshot,buildCorrectionPlan} from './plan-2027-gambling-roll-correction.mjs';
 import {assertProtectedRollPreflight,exactOriginalPins,readCorrectionOriginals} from './verify-2027-gambling-correction-originals.mjs';
 
+import {archivePlan,readArchivePreflight} from './verify-2027-gambling-archive-preflight.mjs';
+
 async function main(){
  if(process.argv.length===3&&process.argv[2]==='--plan'){
-  const p=buildCorrectionPlan();console.log(JSON.stringify({events:p.length,choices:p.reduce((n,r)=>n+r.choices.length,0),originals:exactOriginalPins().length,readOnly:true,writeReady:false}));return;
+  const p=buildCorrectionPlan();console.log(JSON.stringify({events:p.length,choices:p.reduce((n,r)=>n+r.choices.length,0),originals:exactOriginalPins().length,archiveSources:archivePlan().groups.reduce((n,g)=>n+g.pins.length,0),readOnly:true,writeReady:false}));return;
  }
  if(process.argv.length!==3||process.argv[2]!=='--read-only'||process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT||!process.env.NEON_API_KEY)throw Error('ROLL_PREFLIGHT_SCOPE');
  assertProtectedRollPreflight(process.env,JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH??'','utf8')));
@@ -26,8 +28,9 @@ async function main(){
     if(row?.read_only!=='on'||row.isolation!=='repeatable read'||row.recovery!==false)throw Error('ROLL_PREFLIGHT_READ_ONLY');
     const canonical=await readGamblingCorrectionSnapshot(client);
     const originals=await readCorrectionOriginals(client);
+    const archive=await readArchivePreflight(client);
     await client.query('ROLLBACK');
-    console.log(JSON.stringify({snapshot:row.snapshot,readOnly:true,primary:true,canonical,originals,writeReady:false},null,2));
+    console.log(JSON.stringify({snapshot:row.snapshot,readOnly:true,primary:true,canonical,originals,archive,writeReady:false},null,2));
    }catch(e){await client.query('ROLLBACK');throw e;}
   }finally{client.release();}
  }finally{await pool.end();}
