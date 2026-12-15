@@ -347,6 +347,9 @@ async function loadActiveMembers(sessionId: string, chamberId: string, asOfDate:
            m.district
       FROM memberships m
       JOIN legislators l ON l.id = m.legislator_id
+      JOIN legislative_sessions s ON s.id=m.session_id AND s.jurisdiction_id=l.jurisdiction_id
+      JOIN chambers c ON c.id=m.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
      WHERE m.session_id = $1
        AND m.chamber_id = $2
        AND (m.starts_on IS NULL OR m.starts_on <= $3::date)
@@ -376,7 +379,11 @@ async function loadHistoricalSupport(asOfDate: string, chamberId: string): Promi
            )::double precision AS decay180_total
       FROM member_votes mv
       JOIN vote_events ve ON ve.id = mv.vote_event_id
-      JOIN memberships m ON m.id = mv.membership_id
+      JOIN memberships m ON m.id = mv.membership_id AND m.session_id=ve.session_id AND m.chamber_id=ve.chamber_id
+      JOIN legislative_sessions s ON s.id=ve.session_id
+      JOIN chambers c ON c.id=ve.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
+      JOIN legislators l ON l.id=m.legislator_id AND l.jurisdiction_id=s.jurisdiction_id
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
      WHERE ve.is_passage = true
        AND ve.occurred_on < $1::date
        AND ve.chamber_id = $2
@@ -424,9 +431,10 @@ async function prefilterCandidateEvents(tokens: string[], asOfDate: string, targ
            b.metadata #>> '{revisor,companionIdentifier}' AS companion_identifier,
            lexical.hits::int AS lexical_hits
       FROM vote_events ve
-      JOIN bills b ON b.id = ve.bill_id
+      JOIN bills b ON b.id = ve.bill_id AND b.session_id=ve.session_id
       JOIN legislative_sessions s ON s.id = ve.session_id
-      JOIN chambers c ON c.id = ve.chamber_id
+      JOIN chambers c ON c.id = ve.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
       CROSS JOIN LATERAL (
         SELECT count(*) AS hits
           FROM unnest($2::text[]) token
@@ -517,7 +525,12 @@ async function loadAnalogueVotes(eventIds: readonly string[]): Promise<AnalogueV
            COALESCE(NULLIF(btrim(m.party), ''), 'UNKNOWN') AS party,
            mv.choice
       FROM member_votes mv
-      JOIN memberships m ON m.id = mv.membership_id
+      JOIN vote_events ve ON ve.id=mv.vote_event_id
+      JOIN memberships m ON m.id = mv.membership_id AND m.session_id=ve.session_id AND m.chamber_id=ve.chamber_id
+      JOIN legislative_sessions s ON s.id=ve.session_id
+      JOIN chambers c ON c.id=ve.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
+      JOIN legislators l ON l.id=m.legislator_id AND l.jurisdiction_id=s.jurisdiction_id
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
      WHERE mv.vote_event_id = ANY($1::uuid[])
        AND mv.choice IN ('yea', 'nay')`, [eventIds]);
   return result.rows;
