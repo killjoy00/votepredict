@@ -6,8 +6,6 @@ on:
       - .github/workflows/acquire-senate-campaign-archive-public-sources.yml
       - scripts/acquire-senate-campaign-public-archive-sources.ts
       - tests/senate-campaign-public-source-acquisition.test.ts
-  issue_comment:
-    types: [created]
 
 permissions:
   contents: read

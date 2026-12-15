@@ -1,8 +1,6 @@
 name: Lifecycle P2 audit
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
     inputs:
       enforce_gate:

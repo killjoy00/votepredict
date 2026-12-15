@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {previewRoster,ROSTER_SHA} from '../src/legislators/preseason-preview.js';
 import {historicalVotes,historicalVoteParams,type HistoricalRow} from '../src/legislators/preseason-historical-votes.js';
+import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay,filterMinnesotaDisplay,DEFAULT_MINNESOTA_FILTERS,MINNESOTA_PAGE_SIZE} from '../src/legislators/preseason-minnesota-display.js';
 const member=previewRoster().find(m=>m.lrlId==='15496')!;
 const batch='2026-11-26-incoming-historical-votes-v1',manifest='321117dae46cf6b08e5d546eb4e59328c657f6f0b3f7b536ccae9728e7503e29';
 const base={batch,pilotCommit:'cbf2c9cd6ac6062d07f50c05706f3d988868a3be',workflowRunId:'45934541467',workflowJobId:'140294611235',session:'2027-2028',rosterSha256:ROSTER_SHA,rosterStatus:'projected_not_activation_verified',rawBodyRetained:false,availableBeforeObservationProved:false,reviewRequired:true,servingEligible:false,canonicalWriteAllowed:false,modelWeight:0};
@@ -23,4 +25,41 @@ test('historical named receipts require exact pilot, source and identity linkage
 test('duplicate exact historical event receipts are held rather than counted twice',()=>{
   assert.equal(historicalVotes(member,[row,{...row,sha256:'d'.repeat(64)}]).votes.length,0);
   assert.equal(historicalVotes(member,[row,{...row,sha256:'d'.repeat(64)}]).held,2);
+});
+
+test('preseason sample display withholds legacy motion and action labels until independent review',()=>{
+ const page=readFileSync(new URL('../src/app/dashboard/legislators/preseason/[lrlId]/page.tsx',import.meta.url),'utf8');
+ const browser=readFileSync(new URL('../src/app/dashboard/legislators/preseason/minnesota-vote-browser.tsx',import.meta.url),'utf8');
+ assert.doesNotMatch(page+browser,/\{v\.motionText\}|label\(v\.voteKind\)/);
+ assert.match(browser,/Question, action type and outcome not independently verified/);
+ assert.match(page,/cross-roll attribution errors/);
+ assert.match(browser,/Printed tally \{v\.yeas\} Yes \/ \{v\.nays\} No/);
+ assert.ok(page.includes('records={sampledMinnesotaDisplay(history.votes)} evidenceKind="sampled"'));
+ assert.ok(page.includes('records={recoveredMinnesotaDisplay(recovered.choices)} evidenceKind="recovered"'));
+ assert.ok(page.indexOf('await requireOwner()')<page.indexOf('<MinnesotaVoteBrowser'));
+ const original=historicalVotes(member,[row]).votes[0];
+ const projected=sampledMinnesotaDisplay([{...original,motionText:'UNVERIFIED MOTION',voteKind:'UNVERIFIED ACTION'}])[0];
+ assert.ok(!('motionText' in projected)&&!('voteKind' in projected));
+ assert.equal(filterMinnesotaDisplay([projected],'sampled',{...DEFAULT_MINNESOTA_FILTERS,query:'UNVERIFIED'},1).total,0);
+ assert.equal(projected.sourceUrl,original.sourceUrl);
+});
+test('Minnesota vote browsers keep provenance separate and bound rendering for a large inventory',()=>{
+ const original=historicalVotes(member,[row]).votes[0];
+ const sampled=sampledMinnesotaDisplay(Array.from({length:3042},(_,i)=>({...original,key:'sample-'+i,billIdentifier:'HF'+(i+1),choice:i===3041?'nay':'yea',priorSession:i===3041?'2019-2020':'2017-2018'})));
+ const recovered=recoveredMinnesotaDisplay([{key:'sample-0',bill:'HF1',date:'2018-05-01',choice:'yea',session:'2017-2018',district:'23B',party:'R',page:'100',yeas:100,nays:1,sourceUrl:original.sourceUrl,bodySha:original.bodySha,receiptSha:original.reviewSha,exactByteMatch:false}]);
+ const mixed=[...sampled,...recovered];
+ const first=filterMinnesotaDisplay(mixed,'sampled',DEFAULT_MINNESOTA_FILTERS,1);
+ assert.equal(first.total,3042);
+ assert.equal(first.records.length,MINNESOTA_PAGE_SIZE);
+ assert.deepEqual(first.sessions,['2017-2018','2019-2020']);
+ const last=filterMinnesotaDisplay(mixed,'sampled',DEFAULT_MINNESOTA_FILTERS,9999);
+ assert.equal(last.current,122);assert.equal(last.records.length,17);
+ const all=Array.from({length:first.pages},(_,i)=>filterMinnesotaDisplay(mixed,'sampled',DEFAULT_MINNESOTA_FILTERS,i+1).records).flat();
+ assert.equal(all.length,3042);assert.equal(new Set(all.map(v=>v.key)).size,3042);
+ const match=filterMinnesotaDisplay(mixed,'sampled',{query:'HF3042',session:'2019-2020',choice:'nay'},99);
+ assert.equal(match.total,1);assert.equal(match.current,1);assert.equal(match.records[0].key,'sample-3041');
+ assert.equal(filterMinnesotaDisplay(mixed,'sampled',{...DEFAULT_MINNESOTA_FILTERS,query:'NOT A BILL'},1).total,0);
+ const replay=filterMinnesotaDisplay(mixed,'recovered',DEFAULT_MINNESOTA_FILTERS,1);
+ assert.equal(replay.total,1);assert.equal(replay.records[0].kind,'recovered');
+ assert.deepEqual(replay.records,recovered);
 });

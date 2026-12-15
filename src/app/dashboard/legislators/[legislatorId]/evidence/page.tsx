@@ -20,7 +20,7 @@ async function loadLibrary(legislatorId: string, input: LibraryParams) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    const identity = (await client.query<{ name: string }>('SELECT name FROM legislators WHERE id = $1', [legislatorId])).rows[0];
+    const identity = (await client.query<{ name: string }>("SELECT l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1", [legislatorId])).rows[0];
     if (!identity) return undefined;
     const facets = (await client.query<EvidenceFacet>(EVIDENCE_FACETS_SQL, [legislatorId])).rows;
     const summary = summarizeEvidenceFacets(facets);

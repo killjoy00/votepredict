@@ -26,3 +26,18 @@ test('failed forecast work is recorded and counted',async t=>{
  const result=await runScheduledForecasts(1,{listSafeOutcomeCandidates:async()=>[],resolveSafeForecastOutcome:async()=>{},updateForecast:async()=>{throw new Error('Source unavailable');}});
  assert.equal(result.failed,1);assert.ok(writes.some(s=>s.includes("status='failed'")));
 });
+
+test('ambiguous passage candidates are recorded as failed without forecasting or resolving',async t=>{
+ const writes:string[]=[];
+ t.mock.method(pool,'query',async(sql:string)=>{writes.push(sql);return {rows:sql.includes('WITH due')?[{forecast_id:'f',owner_user_id:'o',research_mode:'quick',run_id:'r'}]:[]};});
+ const first={id:'v1',occurredOn:'2027-02-01',yeaCount:70,nayCount:64,passed:true,motionText:'Passage',externalKey:'official1'};
+ let attempted=false;
+ const result=await runScheduledForecasts(1,{
+  listSafeOutcomeCandidates:async()=>[first,{...first,id:'v2',externalKey:'official2'}],
+  updateForecast:async()=>{attempted=true;throw Error('Unexpected forecast');},
+  resolveSafeForecastOutcome:async()=>{attempted=true;},
+ });
+ assert.equal(attempted,false);
+ assert.deepEqual(result,{claimed:1,completed:0,failed:1,resolved:0});
+ assert.ok(writes.some(s=>s.includes("status='failed'")));
+});

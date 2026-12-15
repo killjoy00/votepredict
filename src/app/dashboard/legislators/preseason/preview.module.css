@@ -45,7 +45,7 @@
 .record > article + article { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
 .records > h3 { margin: 14px 0 0; font-size: 17px; }
 .record code { white-space: normal; overflow-wrap: anywhere; }
-.overview { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 16px 0 20px; }
+.overview { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: 10px; margin: 16px 0 20px; }
 .overview a { display: grid; gap: 4px; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-strong); color: var(--ink); text-decoration: none; }
 .overview a:hover { border-color: var(--accent); background: var(--accent-soft); }
 .overview span { color: var(--muted); font-size: 12px; line-height: 1.35; }
@@ -59,3 +59,14 @@
  .panel,.hero { padding: 16px; }
 }
 @media(max-width:380px) { .metrics { grid-template-columns: minmax(0,1fr); } .overview a { padding: 12px; } }
+
+/* The decision list remains bounded on mobile even for a full term of records. */
+.olsonControls { display:grid; grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0; }
+.olsonControls label { display:grid; min-width:0; gap:5px; font-size:13px; font-weight:650; color:var(--muted); }
+.olsonControls input,.olsonControls select { min-width:0; width:100%; min-height:44px; padding:8px 10px; color:inherit; background:var(--panel-strong); border:1px solid var(--line); border-radius:8px; font-size:14px; box-sizing:border-box; }
+.olsonPager { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:12px 0; }
+.olsonPager button { min-height:44px; padding:8px 14px; background:var(--panel-strong); color:var(--ink); border:1px solid var(--line); border-radius:8px; font-weight:650; cursor:pointer; }
+.olsonPager button:disabled { opacity:.5; cursor:default; }
+.olsonControls :focus-visible,.olsonPager :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media(max-width:700px){.olsonControls{grid-template-columns:repeat(2,minmax(0,1fr))}.olsonControls label:first-child{grid-column:1/-1}}
+@media(max-width:380px){.olsonControls{grid-template-columns:minmax(0,1fr)}}

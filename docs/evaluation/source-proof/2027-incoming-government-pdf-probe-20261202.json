@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "2027-incoming-government-pdf-probe-v1",
+  "ownerIssue": 1697,
+  "sourceHead": "0b6d49c7d82e95d45b087c5e3333d0bf2f51df23",
+  "workflowRunId": "46942768859",
+  "jobId": "143683228202",
+  "observedAt": "2026-12-02T18:44:48.8011177Z",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "summary": {
+    "attempted": 26,
+    "bytes": 5018131,
+    "located": 18,
+    "targets": 26,
+    "rawBodyRetained": 0,
+    "newVotesInserted": 0
+  },
+  "results": [
+    {
+      "lrlId": "15675",
+      "sourceUrl": "https://corcoranmn.granicus.com/DocumentViewer.php?file=corcoranmn_8070ebfd62eb22c1d56273b57d793683.pdf&view=1",
+      "state": "GOVERNMENT_PDF_SIZE",
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15703",
+      "sourceUrl": "https://www.hawley.k12.mn.us/uploaded/email_files/1-27-25_Minutes.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "cae9568fb43fa3f5625845a1146ed478cd23877759becd6f09676503dde22895",
+      "bodyBytes": 41778,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15703",
+      "sourceUrl": "https://www.hawley.k12.mn.us/uploaded/email/10-27-25_Minutes.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "0ffb5fa8c860269ca12651c0365e8808c606b0f3608c04d51cb03f2ae0898d8c",
+      "bodyBytes": 80686,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15672",
+      "sourceUrl": "https://meetings.boardbook.org/Documents/DownloadPDF/b8384fcb-20db-4e97-b727-16fe4b35bb64?org=1077",
+      "state": "GOVERNMENT_PDF_HTTP_TYPE_OR_URL",
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15677",
+      "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/columbhtmn-pubu/MEET-Packet-b9bf1cd2709a42fe92d4f7345d5fee0a.pdf",
+      "state": "GOVERNMENT_PDF_SIZE",
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15701",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "558eb248cc08442c409897b530dca3bfdae5a0f23a6a3217dc0476b244fad79a",
+      "bodyBytes": 135504,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15701",
+      "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-21-017.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "396717381e77474062d37468ee33f53d35cf1b24c847cb87bd8c97414daaeae8",
+      "bodyBytes": 67793,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15701",
+      "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "876a5c385906c7dd72d77362c4b7f646cd1e7e9cd37272d94af66d1b7467f2b1",
+      "bodyBytes": 230321,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15701",
+      "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-07-18-063.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "d0efb3d3d98355c3306488f16378ec068e8c1711b5790435e649db353e5511ef",
+      "bodyBytes": 203816,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15700",
+      "sourceUrl": "https://regents.umn.edu/sites/regents.umn.edu/files/2025-03/minutes-feb2025.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "31a75524641eb2be29b8f4af7e525940e045fa449b924b48d56c6deb5c1bdbd7",
+      "bodyBytes": 525807,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15700",
+      "sourceUrl": "https://regents.umn.edu/sites/regents.umn.edu/files/2026-10/minutes-jul2026.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "765825a83936157d1feb9527fddc82b6475d94c4e0b11601e20b992230475735",
+      "bodyBytes": 94088,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15700",
+      "sourceUrl": "https://regents.umn.edu/sites/regents.umn.edu/files/2023-10/minutes-sep2023.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "9646efd53ab45e53a52ef0a232b153a164f11bd41e14b946c93d35c24dd32602",
+      "bodyBytes": 1186659,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15700",
+      "sourceUrl": "https://regents.umn.edu/sites/regents.umn.edu/files/2024-09/minutes-jul2024.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "6cede7374c518bacd6b568e7c9c0ffcf0386e58352ba589e8d22c8f8639612e8",
+      "bodyBytes": 192386,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15697",
+      "sourceUrl": "https://richfieldmn.gov/01-12-2021%20City%20Council%20Agenda.pdf",
+      "state": "SOURCE_UNAVAILABLE_OR_UNVERIFIED",
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15697",
+      "sourceUrl": "https://www.richfieldmn.gov/DocumentCenter/View/508/Staff-Report-and-Approved-Plans---January-22-2022-PDF",
+      "state": "GOVERNMENT_PDF_SIZE",
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15663",
+      "sourceUrl": "https://www.ci.stcloud.mn.us/Archive/ViewFile/Item/907",
+      "state": "GOVERNMENT_PDF_PRINTED_NAME_NOT_LOCATED",
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15663",
+      "sourceUrl": "https://www.ci.stcloud.mn.us/Archive/ViewFile/Item/978",
+      "state": "GOVERNMENT_PDF_PRINTED_NAME_NOT_LOCATED",
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15662",
+      "sourceUrl": "https://cms5.revize.com/revize/sartell/City%20Council%20Meetings/2017/052217ccp.pdf",
+      "state": "GOVERNMENT_PDF_SIZE",
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15668",
+      "sourceUrl": "https://cms2.revize.com/revize/lincolncountymn/Documents/Tourism/Township%20Board%20Listing.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "0725d8ca8c7fdd83564783164acc24074bf1552c1939c289074b8d1f20322ef2",
+      "bodyBytes": 161470,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15694",
+      "sourceUrl": "https://www.washingtoncountymn.gov/ArchiveCenter/ViewFile/ArchivedItem/2491",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "a418ae08df6cd301ba63ee8d03cb0a5900043ecabfa96f42e6a745a498389e2e",
+      "bodyBytes": 446178,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15687",
+      "sourceUrl": "https://www.bentoncountymn.gov/AgendaCenter/ViewFile/Minutes/_05192026-1082",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "180eda4813dbaea85afd3c352ff2bd4bea83edc738097ab1d3f1341e7d0593da",
+      "bodyBytes": 169958,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15701",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-09-054.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "47b27403385d6cbe42891063d26b9d2c34ba05aeb197bbdf920ee34e5a05e3d4",
+      "bodyBytes": 72078,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15701",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-07-098.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "c3ebdf2c1ec8d5b93ade5ce7c7c8f0ddeed4627fa6f7469d5c26b4920d8b1e8f",
+      "bodyBytes": 111463,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15701",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/house/pdf/2011-HJ-12-01-096.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "75717af8b9d91677f0b4781318ccdcc00f8e3d9833c9062be7944867651d2105",
+      "bodyBytes": 106082,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15701",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/house/pdf/2012-HJ-09-12-066.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "fe9d30c59888682cfb24059e7be7898d2c57579a2e65209cab3af8a8232b70d7",
+      "bodyBytes": 84666,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    },
+    {
+      "lrlId": "15701",
+      "sourceUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-13-082.pdf",
+      "state": "publisher_pdf_context_located",
+      "bodySha256": "06ad9614321801aa7e6079c34e0729263c14d415a6b15001cca1dae8c49eb39e",
+      "bodyBytes": 322947,
+      "rawBodyRetained": false,
+      "namedVoteVerified": false
+    }
+  ],
+  "rawBodyRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

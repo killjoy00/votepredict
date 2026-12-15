@@ -1,0 +1,3262 @@
+{
+  "schema": "2027-gambling-historical-licensing-and-fantasy-review-v1",
+  "date": "2026-12-14",
+  "issue": 1696,
+  "scope": "Research overlay only; no production admission, model, deployment, archive or canonical write.",
+  "inputs": {
+    "baseline": {
+      "commit": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+      "blob": "bcc1422030c9cda23b8e2b026952c3b14117f42f"
+    },
+    "roster": {
+      "commit": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+      "blob": "3c67e79cc02d05d3fd3cbf0e2b635dfe7e544882"
+    },
+    "priorDeltas": [
+      {
+        "commit": "562559325af4eded57889482ac67fbe9ea92fe92",
+        "blob": "525844d00b23b7d68e7e38c79e9d5a7003fcf2d8"
+      },
+      {
+        "commit": "15f017241c1e7696863c7c83e3c4a7d146efa892",
+        "blob": "eb879ef6e2b6d54a927472ec3c994033357f5668"
+      },
+      {
+        "commit": "bd35fa8386494594e131ebb62c03e61ce27d0955",
+        "blob": "50c2f9d27174ee9e00dcd89d6566c99c5b9c7f2a"
+      },
+      {
+        "commit": "f236158b08edcdf5c7d916b8e0a6764f45bbc8ce",
+        "blob": "a14ba8437b810f093038eec65721c98d5d55c11d"
+      }
+    ]
+  },
+  "summary": {
+    "priorProposedDirect": 695,
+    "priorProposedRecent": 447,
+    "priorProposedIncoming": 31,
+    "newDirectCells": 16,
+    "newDirectByTopic": {
+      "online_emerging": 13,
+      "tribal_exclusivity": 3
+    },
+    "newIncoming": 0,
+    "newRecent": 0,
+    "proposedDirectTotal": 711,
+    "proposedRecentDirectTotal": 447,
+    "proposedIncomingDirect": 31,
+    "denominator": 2613,
+    "incomingDenominator": 663,
+    "fullNamedHistoricalChoices": 145,
+    "projectedNamedPassageChoices": 20,
+    "projectedCommitteeChoices": 11,
+    "newDatedSponsorshipActions": 4,
+    "newCasinoMoverRecords": 1,
+    "incomingRegistered": 51,
+    "incomingNoDirectTopicsInReconciledMatrix": 39,
+    "productionChanges": 0
+  },
+  "records": [
+    {
+      "lrlId": "15301",
+      "name": "Paul H. Anderson",
+      "seat": "house:12A",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Anderson, P.",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301"
+    },
+    {
+      "lrlId": "15301",
+      "name": "Paul H. Anderson",
+      "seat": "house:12A",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Anderson, P.",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15428",
+      "name": "Jeff Backer",
+      "seat": "house:9A",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Backer",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15428"
+    },
+    {
+      "lrlId": "15428",
+      "name": "Jeff Backer",
+      "seat": "house:9A",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Backer",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15429",
+      "name": "Dave Baker",
+      "seat": "house:16B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "reviewed_unknown",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Baker",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15429"
+    },
+    {
+      "lrlId": "15429",
+      "name": "Dave Baker",
+      "seat": "house:16B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Baker",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "10123",
+      "name": "Gregory M. Davids",
+      "seat": "house:26B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Davids",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123"
+    },
+    {
+      "lrlId": "10123",
+      "name": "Gregory M. Davids",
+      "seat": "house:26B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Davids",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15347",
+      "name": "Mary Franson",
+      "seat": "house:12B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Franson",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347"
+    },
+    {
+      "lrlId": "15347",
+      "name": "Mary Franson",
+      "seat": "house:12B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Franson",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "12282",
+      "name": "Rick Hansen",
+      "seat": "house:53B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Hansen",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12282"
+    },
+    {
+      "lrlId": "12282",
+      "name": "Rick Hansen",
+      "seat": "house:53B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Hansen",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15436",
+      "name": "Jon Koznick",
+      "seat": "house:57A",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Koznick",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15436"
+    },
+    {
+      "lrlId": "15436",
+      "name": "Jon Koznick",
+      "seat": "house:57A",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Koznick",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "12269",
+      "name": "Leon M. Lillie",
+      "seat": "house:44B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Lillie",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269"
+    },
+    {
+      "lrlId": "12269",
+      "name": "Leon M. Lillie",
+      "seat": "house:44B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Lillie",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15360",
+      "name": "Joe McDonald",
+      "seat": "house:29A",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "McDonald",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15360"
+    },
+    {
+      "lrlId": "15360",
+      "name": "Joe McDonald",
+      "seat": "house:29A",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "McDonald",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15284",
+      "name": "Erin P. Murphy",
+      "seat": "senate:64",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Murphy, E.",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15284"
+    },
+    {
+      "lrlId": "15284",
+      "name": "Erin P. Murphy",
+      "seat": "senate:64",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "reviewed_unknown",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Murphy, E.",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15441",
+      "name": "Jim Nash",
+      "seat": "house:48A",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Nash",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15441"
+    },
+    {
+      "lrlId": "15441",
+      "name": "Jim Nash",
+      "seat": "house:48A",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Nash",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15444",
+      "name": "Dave Pinto",
+      "seat": "house:64B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Pinto",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15444"
+    },
+    {
+      "lrlId": "15444",
+      "name": "Dave Pinto",
+      "seat": "house:64B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Pinto",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15314",
+      "name": "Peggy Scott",
+      "seat": "house:31B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Scott",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15314"
+    },
+    {
+      "lrlId": "15314",
+      "name": "Peggy Scott",
+      "seat": "house:31B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Scott",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15450",
+      "name": "Cheryl Youakim",
+      "seat": "house:46B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Youakim",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15450"
+    },
+    {
+      "lrlId": "15450",
+      "name": "Cheryl Youakim",
+      "seat": "house:46B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "yea",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Youakim",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15398",
+      "name": "Mike Freiberg",
+      "seat": "senate:43",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Freiberg",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15398"
+    },
+    {
+      "lrlId": "15398",
+      "name": "Mike Freiberg",
+      "seat": "senate:43",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Freiberg",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15395",
+      "name": "Steve Green",
+      "seat": "senate:2",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Green",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15395"
+    },
+    {
+      "lrlId": "15395",
+      "name": "Steve Green",
+      "seat": "senate:2",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Green",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15350",
+      "name": "Glenn H. Gruenhagen",
+      "seat": "senate:17",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Gruenhagen",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15350"
+    },
+    {
+      "lrlId": "15350",
+      "name": "Glenn H. Gruenhagen",
+      "seat": "senate:17",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Gruenhagen",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15435",
+      "name": "Joshua Heintzeman",
+      "seat": "house:6B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Heintzeman",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15435"
+    },
+    {
+      "lrlId": "15435",
+      "name": "Joshua Heintzeman",
+      "seat": "house:6B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Heintzeman",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "12268",
+      "name": "Tina Liebling",
+      "seat": "house:24B",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Liebling",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12268"
+    },
+    {
+      "lrlId": "12268",
+      "name": "Tina Liebling",
+      "seat": "house:24B",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Liebling",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15438",
+      "name": "Eric Lucero",
+      "seat": "senate:30",
+      "cohort": "returning",
+      "topic": "online_emerging",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "House passage of paid fantasy contests regulatory bill, third engrossment; not ordinary sports betting or prediction markets.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "question": "final House passage",
+      "printedName": "Lucero",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "identitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15438"
+    },
+    {
+      "lrlId": "15438",
+      "name": "Eric Lucero",
+      "seat": "senate:30",
+      "cohort": "returning",
+      "topic": "safeguards",
+      "action": "nay",
+      "date": "2016-04-11",
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "proposalScope": "Same final passage package includes age, disclosure, fund segregation, audit and exclusion provisions; no independent vote on each safeguard.",
+      "category": "package_context_only",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF2540",
+      "printedName": "Lucero",
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/"
+    },
+    {
+      "lrlId": "15360",
+      "name": "Joe McDonald",
+      "seat": "house:29A",
+      "cohort": "returning",
+      "topic": "sports",
+      "action": "listed_initial_author",
+      "date": "2019-02-18",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/",
+      "proposalScope": "Original sports wagering proposal limits primary sports-pool licensing to qualifying tribes and site-linked wagering; location-limited mobile access, not statewide mobile authorization.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Supports this specific proposed licensing structure as a listed author only; not a vote or evidence of a current position.",
+      "bill": "HF1278",
+      "session": "2019-2020",
+      "versionUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/versions/0/",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15360"
+    },
+    {
+      "lrlId": "15360",
+      "name": "Joe McDonald",
+      "seat": "house:29A",
+      "cohort": "returning",
+      "topic": "tribal_exclusivity",
+      "action": "listed_initial_author",
+      "date": "2019-02-18",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/",
+      "proposalScope": "Original sports wagering proposal limits primary sports-pool licensing to qualifying tribes and site-linked wagering; location-limited mobile access, not statewide mobile authorization.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Supports this specific proposed licensing structure as a listed author only; not a vote or evidence of a current position.",
+      "bill": "HF1278",
+      "session": "2019-2020",
+      "versionUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/versions/0/",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15360"
+    },
+    {
+      "lrlId": "15476",
+      "name": "Nolan West",
+      "seat": "house:32A",
+      "cohort": "returning",
+      "topic": "sports",
+      "action": "listed_initial_author",
+      "date": "2019-02-18",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/",
+      "proposalScope": "Original sports wagering proposal limits primary sports-pool licensing to qualifying tribes and site-linked wagering; location-limited mobile access, not statewide mobile authorization.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Supports this specific proposed licensing structure as a listed author only; not a vote or evidence of a current position.",
+      "bill": "HF1278",
+      "session": "2019-2020",
+      "versionUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/versions/0/",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15476"
+    },
+    {
+      "lrlId": "15476",
+      "name": "Nolan West",
+      "seat": "house:32A",
+      "cohort": "returning",
+      "topic": "tribal_exclusivity",
+      "action": "listed_initial_author",
+      "date": "2019-02-18",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/",
+      "proposalScope": "Original sports wagering proposal limits primary sports-pool licensing to qualifying tribes and site-linked wagering; location-limited mobile access, not statewide mobile authorization.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Supports this specific proposed licensing structure as a listed author only; not a vote or evidence of a current position.",
+      "bill": "HF1278",
+      "session": "2019-2020",
+      "versionUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/versions/0/",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15476"
+    },
+    {
+      "lrlId": "15527",
+      "name": "John Huot",
+      "seat": "house:56B",
+      "cohort": "returning",
+      "topic": "sports",
+      "action": "author_added",
+      "date": "2019-02-21",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/",
+      "proposalScope": "Original sports wagering proposal limits primary sports-pool licensing to qualifying tribes and site-linked wagering; location-limited mobile access, not statewide mobile authorization.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Supports this specific proposed licensing structure as a listed author only; not a vote or evidence of a current position.",
+      "bill": "HF1278",
+      "session": "2019-2020",
+      "versionUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/versions/0/",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15527"
+    },
+    {
+      "lrlId": "15527",
+      "name": "John Huot",
+      "seat": "house:56B",
+      "cohort": "returning",
+      "topic": "tribal_exclusivity",
+      "action": "author_added",
+      "date": "2019-02-21",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/",
+      "proposalScope": "Original sports wagering proposal limits primary sports-pool licensing to qualifying tribes and site-linked wagering; location-limited mobile access, not statewide mobile authorization.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "package_context_only",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Supports this specific proposed licensing structure as a listed author only; not a vote or evidence of a current position.",
+      "bill": "HF1278",
+      "session": "2019-2020",
+      "versionUrl": "https://www.revisor.mn.gov/bills/91/2019/0/HF/1278/versions/0/",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15527"
+    },
+    {
+      "lrlId": "15382",
+      "name": "Karin Housley",
+      "seat": "senate:33",
+      "cohort": "returning",
+      "topic": "sports",
+      "action": "listed_initial_author",
+      "date": "2019-02-28",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/91/2019/0/SF/1894/",
+      "proposalScope": "Original sports wagering proposal includes tribes, racetracks and qualifying electronic sports wagering platform providers, rather than tribe-only licensing.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Authorship of introduction only; distinct from first engrossment; no inference of current opposition to tribal licensing.",
+      "bill": "SF1894",
+      "session": "2019-2020",
+      "versionUrl": "https://www.revisor.mn.gov/bills/91/2019/0/SF/1894/versions/0/",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382"
+    },
+    {
+      "lrlId": "15382",
+      "name": "Karin Housley",
+      "seat": "senate:33",
+      "cohort": "returning",
+      "topic": "tribal_exclusivity",
+      "action": "listed_initial_author",
+      "date": "2019-02-28",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/91/2019/0/SF/1894/",
+      "proposalScope": "Original sports wagering proposal includes tribes, racetracks and qualifying electronic sports wagering platform providers, rather than tribe-only licensing.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "reviewed_unknown",
+      "newDirectCell": true,
+      "newRecentDirectCell": false,
+      "qualification": "Authorship of introduction only; distinct from first engrossment; no inference of current opposition to tribal licensing.",
+      "bill": "SF1894",
+      "session": "2019-2020",
+      "versionUrl": "https://www.revisor.mn.gov/bills/91/2019/0/SF/1894/versions/0/",
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15382"
+    },
+    {
+      "lrlId": "10709",
+      "name": "Torrey N. Westrom",
+      "seat": "senate:12",
+      "cohort": "returning",
+      "topic": "casino_expansion",
+      "action": "moved_amendment",
+      "date": "2012-05-07",
+      "sourceUrl": "https://www.house.mn.gov/cco/journals/2011-12/J0507116.htm",
+      "proposalScope": "Proposed specific negotiated White Earth tribal-state casino and related stadium finance; amendment failed; no individually recorded roll located for this question.",
+      "category": "direct_proposal_evidence",
+      "priorCellStatus": "direct_proposal_evidence",
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "qualification": "Historical proposal-specific evidence only; no present position or prediction inferred.",
+      "bill": "HF1485",
+      "session": "2011-2012",
+      "journalPages": [
+        9732,
+        9733
+      ],
+      "memberSource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709"
+    }
+  ],
+  "rolls": [
+    {
+      "bill": "HF2540",
+      "session": "2015-2016",
+      "date": "2016-04-11",
+      "question": "final passage",
+      "status": "passed House",
+      "tally": {
+        "yea": 100,
+        "nay": 28
+      },
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2540&SessionKey=243",
+      "journalUrl": "https://www.house.mn.gov/cco/journals/2015-16/J0411081.pdf",
+      "journalPages": [
+        6853,
+        6854
+      ],
+      "versionUrl": "https://www.revisor.mn.gov/bills/89/2016/0/HF/2540/versions/3/",
+      "verification": "Compared official vote detail and visual PDF journal pages; all printed choices preserved; projected associations limited to historical full-name matches. Rarick surname ambiguous in LRL session listing and held, not guessed.",
+      "historicalIdentitySource": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=89",
+      "namedChoices": [
+        {
+          "printedName": "Albright",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Allen",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Anderson, C.",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Anderson, P.",
+          "choice": "yea",
+          "lrlId": "15301"
+        },
+        {
+          "printedName": "Anderson, S.",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Anzelc",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Applebaum",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Atkins",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Backer",
+          "choice": "yea",
+          "lrlId": "15428"
+        },
+        {
+          "printedName": "Baker",
+          "choice": "yea",
+          "lrlId": "15429"
+        },
+        {
+          "printedName": "Barrett",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Bennett",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Bernardy",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Carlson",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Christensen",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Cornish",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Daniels",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Daudt",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Davids",
+          "choice": "yea",
+          "lrlId": "10123"
+        },
+        {
+          "printedName": "Dettmer",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Ecklund",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Erhardt",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Erickson",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Fenton",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Flanagan",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Franson",
+          "choice": "yea",
+          "lrlId": "15347"
+        },
+        {
+          "printedName": "Garofalo",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Gunther",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hackbarth",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hamilton",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hansen",
+          "choice": "yea",
+          "lrlId": "12282"
+        },
+        {
+          "printedName": "Hertaus",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hilstrom",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hoppe",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hornstein",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hortman",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Howe",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Isaacson",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Johnson, C.",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Johnson, S.",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kelly",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kiel",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Knoblach",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Koznick",
+          "choice": "yea",
+          "lrlId": "15436"
+        },
+        {
+          "printedName": "Kresha",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Lien",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Lillie",
+          "choice": "yea",
+          "lrlId": "12269"
+        },
+        {
+          "printedName": "Loon",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Loonan",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Lueck",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Mack",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Mahoney",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Mariani",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Marquart",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Masin",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "McDonald",
+          "choice": "yea",
+          "lrlId": "15360"
+        },
+        {
+          "printedName": "McNamara",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Metsa",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Mullery",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Murphy, E.",
+          "choice": "yea",
+          "lrlId": "15284"
+        },
+        {
+          "printedName": "Nash",
+          "choice": "yea",
+          "lrlId": "15441"
+        },
+        {
+          "printedName": "Nelson",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Newberger",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Newton",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Nornes",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Norton",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "O'Driscoll",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "O'Neill",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Pelowski",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Peppin",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Persell",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Petersburg",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Peterson",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Pierson",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Pinto",
+          "choice": "yea",
+          "lrlId": "15444"
+        },
+        {
+          "printedName": "Poppe",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Pugh",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Rarick",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Rosenthal",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Runbeck",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Sanders",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Schoen",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Schomacker",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Scott",
+          "choice": "yea",
+          "lrlId": "15314"
+        },
+        {
+          "printedName": "Selcer",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Smith",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Sundin",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Swedzinski",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Theis",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Thissen",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Torkelson",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Uglem",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Urdahl",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Vogel",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Ward",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Whelan",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Wills",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Yarusso",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Youakim",
+          "choice": "yea",
+          "lrlId": "15450"
+        },
+        {
+          "printedName": "Zerwas",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Anderson, M.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Bly",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Considine",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Davnie",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Dean, M.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Dehn, R.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Drazkowski",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Freiberg",
+          "choice": "nay",
+          "lrlId": "15398"
+        },
+        {
+          "printedName": "Green",
+          "choice": "nay",
+          "lrlId": "15395"
+        },
+        {
+          "printedName": "Gruenhagen",
+          "choice": "nay",
+          "lrlId": "15350"
+        },
+        {
+          "printedName": "Hancock",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hausman",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Heintzeman",
+          "choice": "nay",
+          "lrlId": "15435"
+        },
+        {
+          "printedName": "Johnson, B.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kahn",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Laine",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Lesch",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Liebling",
+          "choice": "nay",
+          "lrlId": "12268"
+        },
+        {
+          "printedName": "Loeffler",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Lohmer",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Lucero",
+          "choice": "nay",
+          "lrlId": "15438"
+        },
+        {
+          "printedName": "Miller",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Moran",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Murphy, M.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Schultz",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Simonson",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Slocum",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Wagenius",
+          "choice": "nay",
+          "lrlId": null
+        }
+      ],
+      "exclusions": [
+        "2016 House floor study amendment on sports bookmaking has no named roll; do not conflate with HF2540 final passage.",
+        "No direct safeguards, conventional sports betting, casino or present-position inference from fantasy contest package."
+      ]
+    },
+    {
+      "bill": "HF5274",
+      "session": "2023-2024",
+      "date": "2024-04-09",
+      "question": "committee referral following consideration of racetrack wagering legislation",
+      "classification": "procedural_only",
+      "sourceUrl": "https://www.house.mn.gov/Committees/minutes/93004/100898",
+      "tally": {
+        "yea": 9,
+        "nay": 8
+      },
+      "namedChoices": [
+        {
+          "name": "Zack Stephenson",
+          "choice": "yea",
+          "lrlId": "15507",
+          "projectedSeat": "house:35A"
+        },
+        {
+          "name": "Carlie Kotyza-Witthuhn",
+          "choice": "yea",
+          "lrlId": "15515",
+          "projectedSeat": "house:49B"
+        },
+        {
+          "name": "Robert Bierman",
+          "choice": "yea",
+          "lrlId": "15526",
+          "projectedSeat": "house:56A"
+        },
+        {
+          "name": "Ethan Cha",
+          "choice": "yea",
+          "lrlId": "15621",
+          "projectedSeat": "house:47B"
+        },
+        {
+          "name": "Mike Freiberg",
+          "choice": "yea",
+          "lrlId": "15398",
+          "projectedSeat": "senate:43"
+        },
+        {
+          "name": "Ginny Klevorn",
+          "choice": "yea",
+          "lrlId": "15512",
+          "projectedSeat": "house:42B"
+        },
+        {
+          "name": "Erin Koegel",
+          "choice": "yea",
+          "lrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "name": "Larry Kraft",
+          "choice": "yea",
+          "lrlId": "15619",
+          "projectedSeat": "house:46A"
+        },
+        {
+          "name": "Tina Liebling",
+          "choice": "yea",
+          "lrlId": "12268",
+          "projectedSeat": "house:24B"
+        },
+        {
+          "name": "Tim O'Driscoll",
+          "choice": "nay",
+          "lrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "name": "Jeff Dotseth",
+          "choice": "nay",
+          "lrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "name": "Anne Neu Brindley",
+          "choice": "nay",
+          "lrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "name": "Harry Niska",
+          "choice": "nay",
+          "lrlId": "15608",
+          "projectedSeat": "house:31A"
+        },
+        {
+          "name": "Bernie Perryman",
+          "choice": "nay",
+          "lrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "name": "Brian Pfarr",
+          "choice": "nay",
+          "lrlId": null,
+          "projectedSeat": null
+        },
+        {
+          "name": "Isaac Schultz",
+          "choice": "nay",
+          "lrlId": "15597",
+          "projectedSeat": "house:10B"
+        },
+        {
+          "name": "Brad Tabke",
+          "choice": "nay",
+          "lrlId": "15523",
+          "projectedSeat": "house:54A"
+        }
+      ],
+      "qualification": "Earlier racetrack-related stage, not later rewritten sports betting package; no substantive positions counted."
+    }
+  ],
+  "incomingQueue": [
+    {
+      "lrlId": "15656",
+      "name": "Aaron Schweiger",
+      "seat": "house:3B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15656",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15657",
+      "name": "Erika Yoney",
+      "seat": "house:4A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15657",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15703",
+      "name": "Austin Peterson",
+      "seat": "senate:4",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15703",
+      "knownProposedDirectTopics": [
+        "casino_expansion"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15658",
+      "name": "Jonathan Claussen",
+      "seat": "house:5B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15658",
+      "knownProposedDirectTopics": [
+        "general_expansion"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15659",
+      "name": "Mark Striemer",
+      "seat": "house:10A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15659",
+      "knownProposedDirectTopics": [
+        "general_expansion"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15660",
+      "name": "Chris Swanson",
+      "seat": "house:11A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15660",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15661",
+      "name": "Tanja Goering",
+      "seat": "house:13A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15661",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15662",
+      "name": "Dawn Loberg",
+      "seat": "house:13B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15687",
+      "name": "Jared J. Gapinski",
+      "seat": "senate:13",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15687",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15663",
+      "name": "Abdi Daisane",
+      "seat": "house:14A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15663",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15393",
+      "name": "Zachary Dorholt",
+      "seat": "house:14B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15393",
+      "knownProposedDirectTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15664",
+      "name": "Bradley Hennen",
+      "seat": "house:15A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15664",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15665",
+      "name": "Geri Theis",
+      "seat": "house:15B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15665",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15688",
+      "name": "Braxton Seifert",
+      "seat": "senate:15",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15688",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15666",
+      "name": "Leah Hanson",
+      "seat": "house:18A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15666",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15667",
+      "name": "Sara Bertschinger",
+      "seat": "house:20B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15667",
+      "knownProposedDirectTopics": [
+        "general_expansion"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15668",
+      "name": "Krist Wollum",
+      "seat": "house:21A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15668",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15689",
+      "name": "Christopher R. Knoll",
+      "seat": "senate:21",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15689",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15496",
+      "name": "Jeremy Munson",
+      "seat": "senate:22",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
+      "knownProposedDirectTopics": [
+        "sports",
+        "racing",
+        "charitable",
+        "tax_revenue_regulation",
+        "lottery"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "safeguards",
+        "general_expansion"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15669",
+      "name": "Dominick Ronnenberg",
+      "seat": "house:23A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15669",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15702",
+      "name": "Simon Glaser",
+      "seat": "senate:24",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15702",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15670",
+      "name": "Dan Wilson",
+      "seat": "house:26A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15670",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15690",
+      "name": "Cherie Johnson",
+      "seat": "senate:26",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15690",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15671",
+      "name": "Chad Westberg",
+      "seat": "house:30B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15671",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15691",
+      "name": "Chris Ford",
+      "seat": "senate:32",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15691",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15672",
+      "name": "Stacey Stout",
+      "seat": "house:33A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15672",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15673",
+      "name": "Jason Heaser",
+      "seat": "house:34A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15673",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15692",
+      "name": "Angela Nelson",
+      "seat": "senate:35",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15692",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15674",
+      "name": "Jim DeMay",
+      "seat": "house:36A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15674",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15675",
+      "name": "Tom McKee",
+      "seat": "house:37A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15675",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15693",
+      "name": "Kristy A. Janigo",
+      "seat": "senate:37",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15693",
+      "knownProposedDirectTopics": [
+        "charitable",
+        "electronic_pulltabs",
+        "tax_revenue_regulation"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "casino_expansion",
+        "online_emerging",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15676",
+      "name": "Aaron Klemz",
+      "seat": "house:39A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15676",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15677",
+      "name": "Amáda Márquez Simula",
+      "seat": "house:39B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15677",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15678",
+      "name": "Aisha Elmquist",
+      "seat": "house:40A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15678",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15679",
+      "name": "Cole Birkeland",
+      "seat": "house:41A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15679",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15680",
+      "name": "Jen Fox",
+      "seat": "house:41B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15680",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15681",
+      "name": "Kyrstin Schuette",
+      "seat": "house:43A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15681",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15682",
+      "name": "Jess Lewis",
+      "seat": "house:43B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15682",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15694",
+      "name": "Samuel J. Rosemark",
+      "seat": "senate:44",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15694",
+      "knownProposedDirectTopics": [
+        "sports",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15695",
+      "name": "Krishnan Subrahmanian",
+      "seat": "senate:49",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15696",
+      "name": "Karla E. Hult",
+      "seat": "senate:50",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15696",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15697",
+      "name": "Simon Trautmann Cordova",
+      "seat": "senate:51",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15683",
+      "name": "Christos Jensen",
+      "seat": "house:52A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15683",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15698",
+      "name": "Paul Cumings",
+      "seat": "senate:53",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15698",
+      "knownProposedDirectTopics": [
+        "sports",
+        "safeguards"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15684",
+      "name": "Natalie Barnes",
+      "seat": "house:54B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15684",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15701",
+      "name": "Richard Olson",
+      "seat": "senate:54",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701",
+      "knownProposedDirectTopics": [
+        "lottery"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15524",
+      "name": "Hunter Cantrell",
+      "seat": "house:55B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15524",
+      "knownProposedDirectTopics": [
+        "charitable",
+        "tax_revenue_regulation"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15685",
+      "name": "Brian Cohn",
+      "seat": "house:57B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15685",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15699",
+      "name": "Mark O. Legvold",
+      "seat": "senate:58",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15699",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15686",
+      "name": "Sebastian Ellefson",
+      "seat": "house:65B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15686",
+      "knownProposedDirectTopics": [],
+      "reviewPriority": "first_priority_no_direct_topic_in_reconciled_matrix",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    },
+    {
+      "lrlId": "15700",
+      "name": "Robyn Gulley",
+      "seat": "senate:65",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700",
+      "knownProposedDirectTopics": [
+        "retail_sports",
+        "tribal_exclusivity",
+        "online_emerging"
+      ],
+      "reviewPriority": "remaining_uncovered_topics",
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ],
+      "status": "registered_for_second_pass_not_claimed_newly_reviewed"
+    }
+  ],
+  "incomingTargetedReview": [
+    {
+      "lrlId": "15673",
+      "name": "Jason Heaser",
+      "sourceUrl": "https://mhponline.org/2026_questionnaire/jason-heaser/",
+      "disposition": "Housing questionnaire; no gambling answer identified."
+    },
+    {
+      "lrlId": "15663",
+      "name": "Abdi Daisane",
+      "sourceUrl": "https://ballotpedia.org/Abdi_Daisane",
+      "disposition": "Biographical/candidate source; no direct gambling statement identified in targeted search."
+    },
+    {
+      "lrlId": "15691",
+      "name": "Chris Ford",
+      "sourceUrl": "https://blaine.myopenminnesota.org/officials/chris-ford",
+      "disposition": "Third-party local-government index, charitable grant/minutes leads, not independently attributable statewide gambling stance."
+    },
+    {
+      "lrlId": "15680",
+      "name": "Jen Fox",
+      "disposition": "Local council procedural question lead; underlying final vote and exact proposal not independently established."
+    },
+    {
+      "lrlId": "15675",
+      "name": "Tom McKee",
+      "disposition": "Draft agenda/resolution lead; no finalized individually attributable vote."
+    }
+  ],
+  "additionalHolds": [
+    {
+      "sourceUrl": "https://www.house.mn.gov/cco/journals/2011-12/J0507116.htm",
+      "bill": "HF1485",
+      "date": "2012-05-07",
+      "journalPages": [
+        9734,
+        9735
+      ],
+      "disposition": "Separate supplier background-check oversight amendment adopted without individually recorded roll. Separate state procurement/loan amendment failed 37–94; exact proposed provision is device procurement and financing, not generic casino expansion. Preserve as follow-up for named-choice mapping without duplicate coverage."
+    },
+    {
+      "sourceUrl": "https://www.house.mn.gov/committees/minutes/93028/100933",
+      "bill": "HF5274",
+      "date": "2024-05-10",
+      "disposition": "Voice amendment adoption and referral; no individually recorded amendment roll inferred."
+    }
+  ],
+  "limitations": [
+    "No new incoming direct evidence in this batch; 51-person queue is a roster-wide register, not a claim of a completed second-pass search.",
+    "The reconciled matrix topics omit separate cross-agent historical overlay cells already included in previous published aggregate; preserve previous total, do not re-add those cells. No overlap with this returning-member online or tribal proposal coverage observed in prior deltas.",
+    "2016 fantasy-sports and 2019 licensing author actions are historical, not recent; safeguards package associations do not increase direct coverage.",
+    "2012 casino amendment mover was already covered; no new casino expansion cell; no new direct safeguards roll.",
+    "Original retention, independent semantic admission and prior V13/V14 canonical correction remain pending. No changes to PR #1792, main, production or forecasting."
+  ]
+}

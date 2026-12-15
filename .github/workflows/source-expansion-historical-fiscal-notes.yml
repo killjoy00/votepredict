@@ -1,8 +1,6 @@
 name: Source expansion historical fiscal notes
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
     inputs:
       continuation:

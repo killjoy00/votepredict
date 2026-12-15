@@ -11,6 +11,7 @@ type QueueRow = {
   latestPassageProbability?: number;
   createdAt: string;
   candidateVotes: number;
+  prospectiveSystem?: boolean;
 };
 
 type Candidate = {
@@ -198,7 +199,7 @@ function ProspectiveShadowCapturePanel() {
   );
 }
 
-export function OutcomeResolutionQueue({ rows }: { rows: QueueRow[] }) {
+export function OutcomeResolutionQueue({ rows, releaseSmokeEnabled = false }: { rows: QueueRow[]; releaseSmokeEnabled?: boolean }) {
   const [openForecastId, setOpenForecastId] = useState<string | null>(null);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [loading, setLoading] = useState(false);
@@ -246,7 +247,7 @@ export function OutcomeResolutionQueue({ rows }: { rows: QueueRow[] }) {
 
   return (
     <div>
-      <ReleaseSmokePanel />
+      {releaseSmokeEnabled ? <ReleaseSmokePanel /> : <p role="status">Live release smoke is paused. Verify the signed-in interface and read-only evidence without creating fixtures or running Quick or Deep.</p>}
       <ProspectiveShadowCapturePanel />
       {rows.length === 0 ? (
         <div className="resolution-empty"><strong>No forecasts awaiting an official outcome.</strong><span>Link official passage votes here when available.</span></div>
@@ -255,17 +256,18 @@ export function OutcomeResolutionQueue({ rows }: { rows: QueueRow[] }) {
           {rows.map((row) => (
             <div className="resolution-row" key={row.forecastId}>
               <div className="resolution-summary">
-                <div><strong>{row.targetLabel}</strong><small>{row.chamberName} · latest r{row.latestRevisionNumber ?? '—'}</small></div>
+                <div><strong>{row.targetLabel}</strong><small>{row.chamberName} · latest r{row.latestRevisionNumber ?? '—'}{row.prospectiveSystem ? ' · Prospective Quick' : ''}</small></div>
                 <span>{percent(row.latestPassageProbability)}</span>
                 <small>{row.candidateVotes} candidate passage vote{row.candidateVotes === 1 ? '' : 's'}</small>
                 <button type="button" onClick={() => review(row.forecastId)} disabled={loading}>{openForecastId === row.forecastId ? 'Close' : 'Review outcome'}</button>
               </div>
               {openForecastId === row.forecastId ? (
                 <div className="candidate-list">
+                  {row.prospectiveSystem && candidates.length > 1 ? <p role="alert">Multiple passage candidates. Independent reconciliation is required; no vote has been linked.</p> : null}
                   {candidates.length === 0 ? <p>No official passage votes are available for this bill/chamber yet.</p> : candidates.map((candidate) => (
                     <div key={candidate.id} className="candidate-row">
                       <div><strong>{candidate.occurredOn} · {candidate.yeaCount}–{candidate.nayCount}</strong><small>{candidate.passed === null ? 'Outcome unresolved' : candidate.passed ? 'Passed' : 'Failed'} · {candidate.motionText}</small></div>
-                      <button type="button" onClick={() => resolve(row.forecastId, candidate.id)} disabled={loading}>Use this vote</button>
+                      <button type="button" onClick={() => resolve(row.forecastId, candidate.id)} disabled={loading || (row.prospectiveSystem && candidates.length !== 1)}>Use this vote</button>
                     </div>
                   ))}
                 </div>

@@ -133,7 +133,7 @@ test('no SQL source/evidence SELECT on transaction role mismatch, always rollbac
  assert.equal(sql.length,3);
 });
 test('workflow is protected owner-only, never runs from push/schedule/PR and uses no Vercel or DB write',()=>{
- const workflow=readFileSync('.github/workflows/audit-senate-campaign-neon-readonly-once.yml','utf8');
+ const workflow=readFileSync('research/workflows-archive/audit-senate-campaign-neon-readonly-once.yml','utf8');
  assert.match(workflow,/issue_comment:/);
  assert.match(workflow,/evidence-readonly-sandbox/);
  assert.match(workflow,/github\.event\.issue\.number == 864/);

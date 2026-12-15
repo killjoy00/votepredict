@@ -1,8 +1,6 @@
 name: Source expansion House committee attachment Wayback
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

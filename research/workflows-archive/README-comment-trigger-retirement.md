@@ -1,0 +1,5 @@
+# Retirement of repository-wide issue-comment triggers (2026-12-03)
+
+GitHub creates workflow runs for every issue comment before job conditions are evaluated. The legacy research workflows produced hundreds of failed or skipped runs, including 205 startup failures on December 2–3. Seventy-eight workflows with existing other triggers have only the `issue_comment` event removed; all job definitions, permissions, inputs and other triggers are unchanged. Seventy-six workflows whose only trigger was an issue comment are preserved byte-for-byte in this archive. Active 2027 evidence, deployment and CI workflow definitions are unchanged. No research data or production settings are modified.
+
+Do not restore a comment-triggered workflow directly to `.github/workflows`. If a historical task is needed again, review its original authorization and replay guards and design an explicit manual or narrowly scoped trigger with equivalent safeguards. Existing non-comment triggers remain available. The regression test rejects repository-wide comment triggers, including inline and list forms.

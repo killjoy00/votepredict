@@ -7,8 +7,6 @@ on:
       - tests/cfb-864-public-csv-original-auth-v1.test.ts
   push:
     branches: [main]
-  issue_comment:
-    types: [created]
 permissions:
   contents: read
 concurrency:

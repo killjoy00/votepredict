@@ -129,6 +129,7 @@ async function selectMembershipBatch(batchSize: number): Promise<MembershipBatch
       JOIN legislators l ON l.id=m.legislator_id
       JOIN legislative_sessions s ON s.id=m.session_id
       JOIN chambers c ON c.id=m.chamber_id
+     JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.id=l.jurisdiction_id AND j.id=c.jurisdiction_id AND j.slug='us-mn'
      WHERE s.is_current=true
        AND (m.starts_on IS NULL OR m.starts_on<=current_date)
        AND (m.ends_on IS NULL OR m.ends_on>=current_date)

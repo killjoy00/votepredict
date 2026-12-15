@@ -7,7 +7,7 @@ import { floorTargetForChamber, forecastTargetDefinition } from '@/forecasting/t
 import { requireOwner } from '@/lib/auth/guard';
 import { executionPosture } from '@/operations/release-readiness';
 import { db, pool } from '@/lib/db';
-import { bills, chambers, forecasts, forecastSchedules, legislativeSessions, proposals } from '@/lib/db/schema';
+import { bills, chambers, forecasts, forecastSchedules, legislativeSessions, proposals, jurisdictions } from '@/lib/db/schema';
 
 type CreateForecastBody = {
   sourceMode?: 'official' | 'proposal';
@@ -51,7 +51,8 @@ export async function POST(request: Request) {
       jurisdictionId: legislativeSessions.jurisdictionId,
     })
     .from(legislativeSessions)
-    .where(eq(legislativeSessions.isCurrent, true))
+    .innerJoin(jurisdictions, eq(jurisdictions.id, legislativeSessions.jurisdictionId))
+    .where(and(eq(legislativeSessions.isCurrent, true), eq(jurisdictions.slug, 'us-mn')))
     .limit(1);
 
   if (!session) return NextResponse.json({ error: 'No current legislative session is configured.' }, { status: 409 });

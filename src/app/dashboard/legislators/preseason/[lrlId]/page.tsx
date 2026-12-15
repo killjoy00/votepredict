@@ -1,12 +1,26 @@
 import Link from 'next/link';
+import {ProjectedGamblingResearchMember} from '@/app/dashboard/gambling/research-coverage';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import { pool } from '@/lib/db';
 import { archiveParams, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_URL, isIncoming,
-  PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, groupPolicyObservations, type ArchiveRow } from '@/legislators/preseason-preview';
+  PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, groupPolicyObservations, countPoliciesWithoutClearPosition, type ArchiveRow } from '@/legislators/preseason-preview';
 import { historicalVotes,HISTORICAL_VOTES_SQL,historicalVoteParams,type HistoricalRow } from '@/legislators/preseason-historical-votes';
+import {GOVERNMENT_ORIGINALS_SQL,governmentOriginalParams,reviewGovernmentOriginals} from '@/legislators/preseason-government-originals';
+import {OLSON_RETAINED_ORIGINALS_SQL,reviewRetainedOlsonProfile,type OlsonOriginalRow} from '@/legislators/preseason-olson-retained';
+import { lookupPreseasonHistoryLink } from '@/legislators/preseason-history-link';
+import { educationOriginalHref } from '@/legislators/preseason-education-original';
+import {governmentOriginalHref} from '@/legislators/preseason-original-link';
 import styles from '../../legislators.module.css';
 import preview from '../preview.module.css';
+import {OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams,type OlsonStateOriginalRow} from '@/legislators/preseason-olson-state-retained';
+import {OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams,type OlsonGamblingOriginalRow} from '@/legislators/preseason-olson-gambling-retained';
+import OlsonDecisionBrowser from '../olson-decision-browser';
+import {OlsonReviewedDecisions,reviewOlsonForDisplay} from '../olson-reviewed-decisions';
+import MinnesotaVoteBrowser from '../minnesota-vote-browser';
+import MinnesotaPairedBrowser from '../minnesota-paired-browser';
+import {isMinnesotaPairedMember,readMinnesotaPairedVotes,withoutPairedLegacy} from '@/legislators/preseason-minnesota-paired-reader';
+import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay,sampledEmptyMessage,hasDisputedTally} from '@/legislators/preseason-minnesota-display';
 
 export const dynamic='force-dynamic';
 const money=(v:number|undefined)=>v===undefined?'Not verified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100);
@@ -19,10 +33,10 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   const member=previewRoster().find(m=>m.lrlId===lrlId);
   if(!member)notFound();
   const district=districtFor(member);
-  const canonical=(await pool.query<{id:string}>(`
+  const canonical=await lookupPreseasonHistoryLink(async()=>(await pool.query<{id:string}>(`
     SELECT l.id FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id
-    WHERE j.slug='us-mn' AND l.external_key=$1
-  `,['lrl:'+member.lrlId])).rows[0];
+    WHERE j.slug='us-mn' AND l.external_key=$1 LIMIT 2
+  `,['lrl:'+member.lrlId])).rows);
   // Archive availability is independent of the pinned roster; fail visibly
   // without falling back to leads or claiming zero evidence.
   let archive:ReturnType<typeof reviewPreviewArchive>|undefined;
@@ -39,12 +53,54 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   }catch{
     // This separate receipt inventory must not hide the exact-source dossiers.
   }
+  let recovered:ReturnType<typeof reviewGovernmentOriginals>|undefined;
+  let expandedOlson:ReturnType<typeof reviewRetainedOlsonProfile>;
+  try{
+    if(isIncoming(member)){
+      const params=governmentOriginalParams(member.lrlId);
+      const isOlson=member.lrlId==='15701';
+      const rows=(params[0] as string[]).length?(await pool.query<OlsonOriginalRow>(isOlson?OLSON_RETAINED_ORIGINALS_SQL:GOVERNMENT_ORIGINALS_SQL,params)).rows:[];
+      recovered=reviewGovernmentOriginals(member,rows);
+      if(isOlson){
+        const documents=recovered.documents;
+        let stateRows:OlsonStateOriginalRow[]=[];
+        try{
+          stateRows=(await pool.query<OlsonStateOriginalRow>(OLSON_STATE_ORIGINALS_SQL,olsonStateOriginalParams())).rows;
+        }catch{
+          // Preserve the independently verified prior nine if the state batch is unavailable.
+        }
+        let gamblingRows:OlsonGamblingOriginalRow[]=[];
+        try{gamblingRows=(await pool.query<OlsonGamblingOriginalRow>(OLSON_GAMBLING_ORIGINALS_SQL,olsonGamblingOriginalParams())).rows;}catch{
+          // Withhold only the new three-journal batch, retain prior independently bound originals.
+        }
+        expandedOlson=reviewOlsonForDisplay(()=>reviewRetainedOlsonProfile(member,rows,documents,stateRows,gamblingRows));
+      }
+    }
+  }catch{
+    // Never present a source as retained when its independent linkage fails.
+  }
+  const originalSampleCount=history?.votes.length??0;
+  let paired:Awaited<ReturnType<typeof readMinnesotaPairedVotes>>;
+  const pairedMember=isIncoming(member)&&isMinnesotaPairedMember(member.lrlId);
+  if(pairedMember){
+    try{
+      paired=await readMinnesotaPairedVotes(pool,member.lrlId);
+      if(paired){
+        if(history)history={...history,votes:withoutPairedLegacy(member.lrlId,history.votes,paired.votes)};
+        if(recovered)recovered={...recovered,choices:withoutPairedLegacy(member.lrlId,recovered.choices,paired.votes)};
+      }
+    }catch{
+      // Preserve existing lower-tier records and mark paired evidence unavailable.
+    }
+  }
+  const educationSource=archive?.policies.find(p=>p.sourceKind==='published_candidate_questionnaire'&&educationOriginalHref(member.lrlId,p.source))?.source;
+  const educationHref=educationSource?educationOriginalHref(member.lrlId,educationSource):undefined;
   return (
     <main className={styles.shell}>
       <nav className={preview.nav} aria-label="Workspace navigation">
-        <Link href="/dashboard/legislators/preseason">← 2027 profiles</Link>
-        <Link href="/dashboard/legislators">Legislator directory</Link>
-        {canonical?<Link href={'/dashboard/legislators/'+canonical.id}>Legislative history</Link>:null}
+        <Link prefetch={false} href="/dashboard/legislators/preseason">← 2027 profiles</Link>
+        <Link prefetch={false} href="/dashboard/legislators">Legislator directory</Link>
+        {canonical.state==='linked'?<Link prefetch={false} href={'/dashboard/legislators/'+canonical.id}>Legislative history</Link>:null}
       </nav>
       <section className={preview.hero}>
         <span className={styles.kicker}>Projected 2027 member</span>
@@ -52,13 +108,16 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <p>{member.seat.replace(':',' · District ')} · {member.party} · {isIncoming(member)?'Incoming member':'Returning member'}</p>
         <p>Roster as of {PREVIEW_DATE} · {label(member.basis)} · {label(member.oathDateStatus)}. Not a confirmed seating record.</p>
         <a href={member.sourceUrl} target="_blank" rel="noreferrer">Legislative Reference Library ↗</a>
-        {canonical?<p><Link href={'/dashboard/legislators/'+canonical.id}>View prior legislative service →</Link></p>:<p>No verified link to an existing legislative profile.</p>}
+        {canonical.state==='linked'?<p><Link prefetch={false} href={'/dashboard/legislators/'+canonical.id}>View prior legislative service →</Link></p>:<p>{canonical.state==='unavailable'?'Legislative history link temporarily unavailable.':canonical.state==='ambiguous'?'Legislative history link withheld: identity match is ambiguous.':'No verified link to an existing legislative profile. This does not rule out earlier service.'}</p>}
       </section>
       <nav className={preview.overview} aria-label="Profile sections">
         <a href="#district"><span>Election context</span><strong>{district?.status==='reported_tally'?pct(district.leaderShare):'Unavailable'}</strong><small>Reported vote share →</small></a>
+        <a href="#gambling-research"><span>Gambling research</span><strong>13 topics</strong><small>Historical evidence →</small></a>
         <a href="#policy"><span>Policy positions</span><strong>{archive?archive.policies.length:'Unavailable'}</strong><small>Candidate statements →</small></a>
-        <a href={archive?"#finance":"#policy"}><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
-        <a href="#prior-votes"><span>Prior votes</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled voting records →</small></a>
+        <a href="#finance"><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
+        {pairedMember?<a href="#paired-votes"><span>Paired historical votes</span><strong>{paired?paired.votes.length:'Unavailable'}</strong><small>Reviewed historical questions →</small></a>:null}
+        <a href="#prior-votes"><span>{originalSampleCount>(history?.votes.length??0)?'Additional sampled votes':'Prior votes'}</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled voting records →</small></a>
+        {isIncoming(member)?<a href="#government-originals"><span>Recovered originals</span><strong>{recovered?recovered.houseDocuments+recovered.documents.length:'Unavailable'}</strong><small>Retained source documents →</small></a>:null}
       </nav>
       <section id="district" className={preview.panel}>
         <span className={styles.kicker}>Election and district context</span>
@@ -73,7 +132,11 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <p className={preview.note}>District results as reported on {DISTRICT_OBSERVATION_DATE}; final certification is not verified here.</p>
         <a href={DISTRICT_SOURCE_URL} target="_blank" rel="noreferrer">Open official district-results source ↗</a>
       </section>
-      {!archive?<section id="policy" className={preview.panel}><h2>Research temporarily unavailable</h2><p>Candidate statements and filings could not be loaded. Election information is still available.</p></section>:(
+      <section id="gambling-research" className={preview.panel}><span className={styles.kicker}>Historical research · reference only</span><h2>Gambling evidence</h2><ProjectedGamblingResearchMember id={member.lrlId} seat={member.seat} party={member.party}/><p><Link prefetch={false} href={'/dashboard/gambling?view=members&session=2027-2028-projected&q='+encodeURIComponent(member.name)}>Open gambling member research →</Link></p></section>
+      {!archive?<>
+        <section id="policy" className={preview.panel}><h2>Candidate policy records temporarily unavailable</h2><p>Reviewed candidate statements could not be loaded. This does not imply a position.</p></section>
+        <section id="finance" className={preview.panel}><h2>Campaign finance temporarily unavailable</h2><p>Official filing reviews could not be loaded. Amounts are unknown, not zero.</p></section>
+      </>:(
         <>
           <section id="policy" className={preview.panel}>
             <span className={styles.kicker}>Reviewed candidate statements</span>
@@ -84,7 +147,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                 <div className={preview.metrics}>
                   <div><span>Reviewed statements</span><strong>{archive.policies.length}</strong><small>Separate source statements</small></div>
                   <div><span>Topics covered</span><strong>{new Set(archive.policies.map(p=>p.topic)).size}</strong><small>Distinct topics</small></div>
-                  <div><span>No clear position</span><strong>{archive.policies.filter(p=>p.nonDirectional).length}</strong><small>Mixed or general statements</small></div>
+                  <div><span>No clear position</span><strong>{countPoliciesWithoutClearPosition(archive.policies)}</strong><small>Mixed, general or undecided statements</small></div>
                 </div>
                 {groupPolicyObservations(archive.policies).map(group=>(
                   <section key={group.kind} className={preview.records}>
@@ -96,8 +159,10 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
                           <article key={item.key}>
                             <p><strong>{item.nonDirectional?'No clear position':label(item.direction)}</strong>{item.paraphrase?' · '+item.paraphrase:''}</p>
                             {item.clarification?<p><strong>Review note:</strong> {item.clarification}</p>:null}
+                            {item.exactQuote?<p><q>{item.exactQuote}</q></p>:null}
                             <p className={preview.note}>Source: {item.locator} · Observed {item.observedAt.slice(0,10)} · Reviewed {item.reviewedOn.slice(0,10)}</p>
-                            <a href={item.source} target="_blank" rel="noreferrer">Original source ↗</a>
+                            <a href={item.source} target="_blank" rel="noreferrer">Publisher source ↗</a>
+                            {educationHref&&educationSource===item.source&&item.sourceKind==='published_candidate_questionnaire'?<p><a href={educationHref}>Open verified retained PDF (owner only)</a></p>:null}
                             {item.homepageSource?<p className={preview.note}>Attribution verified via <a href={item.homepageSource} target="_blank" rel="noreferrer">campaign website</a>.</p>:null}
                             <details className={preview.note}><summary>Source verification details</summary><p>Original SHA-256: <code>{item.bodySha}</code></p><p>Review SHA-256: <code>{item.reviewSha}</code></p><p>Review status: {label(item.reviewStatus)}</p></details>
                           </article>
@@ -116,6 +181,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               <div className={preview.records}>{archive.finances.map(item=>(
                 <article key={item.key} className={preview.record}>
                   <h3>Candidate committee {item.registration}</h3>
+                  <p>{item.filingVersion??'Filing version unavailable'}</p>
                   <div className={preview.metrics}>
                     <div><span>Reported receipts</span><strong>{money(item.receiptsCents)}</strong><small>Total from filing</small></div>
                     <div><span>Reported expenditures &amp; disbursements</span><strong>{money(item.detail?.disbursementsCents)}</strong><small>Cash, unpaid bills and in-kind</small></div>
@@ -140,36 +206,50 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
           {archive.held?<p className={preview.note}>{archive.held} record(s) excluded because identity or source verification is incomplete.</p>:null}
         </>
       )}
+          {pairedMember?<section id="paired-votes" className={preview.panel}>
+            <span className={styles.kicker}>Paired historical originals · reference only</span>
+            <h2>Reviewed Minnesota House voting records</h2>
+            {!paired?<p>Paired evidence is temporarily unavailable. The separate lower-tier records below may still be available.</p>:<>
+              <div className={preview.metrics}>
+                <div><span>Exact retained pairs</span><strong>{paired.votes.length} / {paired.planned}</strong><small>Planned frozen candidates, not all prior votes</small></div>
+                <div><span>Prior strong / reviewed staged</span><strong>{paired.votes.filter(v=>v.priorSemantic==='prior-strong').length} / {paired.votes.filter(v=>v.priorSemantic==='reviewed-staged').length}</strong><small>Inherited review scopes, not new independent certification</small></div>
+              </div>
+              <p className={preview.note}>Each named choice is bound to an exact retained roll-call and journal original, the previously reviewed question and outcome, and the accepted receipt checkpoint. Publisher vote date is shown; legislative sitting date may differ. These are historical reference records, not forecasts, current policy positions, or newly admitted official votes. Exact canonical overlaps are removed from the lower-tier lists; remaining lower-tier records can still overlap one another.</p>
+              <MinnesotaPairedBrowser records={paired.votes} memberId={member.lrlId}/>
+            </>}
+          </section>:null}
           <section id="prior-votes" className={preview.panel}>
             <span className={styles.kicker}>Sampled historical House votes</span>
             <h2>Prior legislative voting records</h2>
-            {!history?<p>Prior voting records are temporarily unavailable.</p>:!history.votes.length?<p>No reviewed historical votes available. Earlier service or votes may be missing.</p>:(
+            {!history?<p>Prior voting records are temporarily unavailable.</p>:!history.votes.length?<p>{sampledEmptyMessage(originalSampleCount)}</p>:(
               <>
                 <div className={preview.metrics}>
                   <div><span>Reviewed prior votes</span><strong>{history.votes.length}</strong><small>Sampled prior sessions only</small></div>
                   <div><span>Recorded Yes / No</span><strong>{history.votes.filter(v=>v.choice==='yea').length} / {history.votes.filter(v=>v.choice==='nay').length}</strong><small>Not a voting rate or a forecast</small></div>
                 </div>
-                {Array.from(new Set(history.votes.map(v=>v.priorSession))).map(session=>(
-                  <details className={preview.record} key={session}>
-                    <summary><strong>House {session}</strong> · {history.votes.filter(v=>v.priorSession===session).length} named records</summary>
-                    <div className={preview.records}>{history.votes.filter(v=>v.priorSession===session).map(v=>(
-                      <article key={v.key} className={preview.record}>
-                        <h3>{v.billIdentifier} · {v.choice==='yea'?'Yes':'No'}</h3>
-                        <p>{v.motionText}</p><p className={preview.note}>{v.occurredOn} · Prior district {v.priorDistrict} · Printed name {v.sourceName} · {label(v.voteKind)} · Journal page {v.journalPage} · Printed tally {v.yeaCount} Yes / {v.nayCount} No</p>
-                        <p><a href={v.sourceUrl} target="_blank" rel="noreferrer">Open official historical roll call ↗</a> · <a href={v.identityUrl} target="_blank" rel="noreferrer">LRL prior-service identity ↗</a></p>
-                        <details className={preview.note}><summary>Source verification details</summary>
-                          <p>Source checksum (original unavailable): <code>{v.bodySha}</code></p><p>Observed {v.observedAt}</p>
-                          <p>Document checksum: <code>{v.documentSha}</code></p><p>Review checksum: <code>{v.reviewSha}</code></p><p>Collection checksum: <code>{v.manifestSha}</code></p>
-                        </details>
-                      </article>
-                    ))}</div>
-                  </details>
-                ))}
+                <MinnesotaVoteBrowser records={sampledMinnesotaDisplay(history.votes)} evidenceKind="sampled"/>
               </>
             )}
             {history?.held?<p className={preview.note}>{history.held} historical record(s) excluded by source or duplicate checks.</p>:null}
-            <p className={preview.note}>These sampled records are for reference only; original responses are unavailable. They are excluded from official vote totals and forecasting.</p>
+            <p className={preview.note}>These sampled records are for reference only; the original capture retained only checksums. Earlier motion and action-type labels are withheld because source review found cross-roll attribution errors. Recovered originals, where available, appear separately below. They are excluded from official vote totals and forecasting.</p>
           </section>
+          {isIncoming(member)?<section id="government-originals" className={preview.panel}>
+            <span className={styles.kicker}>Historical government sources</span>
+            <h2>Recovered original voting records</h2>
+            {!recovered?<p>Original verification is temporarily unavailable.</p>:<>
+              <p>{recovered.choices.length} existing named Minnesota House choices from the legacy collection of {recovered.houseDocuments} retained source document(s). These can overlap the sampled historical records above; do not add the counts. Zero reviewed choices does not mean no prior service.</p>
+              <p className={preview.note}>The named choice and date match the retained roll call.{recovered.choices.some(v=>hasDisputedTally(member.lrlId,v.key))?' The House journal gives a different tally for SF4062 on page 12416, so that tally is withheld.':''} Exact motion text, substantive topic and outcome require further review. These records are excluded from forecasts.</p>
+              <MinnesotaVoteBrowser records={recoveredMinnesotaDisplay(recovered.choices)} evidenceKind="recovered" originalMemberId={member.lrlId}/>
+              <h3>Retained government source documents</h3>
+              {!recovered.documents.length?<p>No retained reviewed-source originals available for this category.</p>:recovered.documents.map(d=><details className={preview.record} key={d.sourceUrl}><summary><strong>{d.publisher}</strong> · Pages {d.pages.join('–')}</summary>
+                <p><a href={d.sourceUrl} target="_blank" rel="noreferrer">Official source ↗</a> · <a href={governmentOriginalHref(member.lrlId,d.receiptSha)}>Download verified retained PDF (owner only)</a> · {label(d.purpose)}. Source acquisition only; no individual choice or complete service claim is inferred.</p>
+                <p className={preview.note}>Original SHA-256: <code>{d.bodySha}</code> · Receipt SHA-256: <code>{d.receiptSha}</code></p>
+              </details>)}
+              {recovered.held?<p className={preview.note}>{recovered.held} source record(s) excluded by provenance or duplicate checks.</p>:null}
+            </>}
+            {member.lrlId==='15701'?<OlsonReviewedDecisions result={expandedOlson} noteClassName={preview.note}
+              renderDecisions={records=><OlsonDecisionBrowser records={records} originalMemberId={member.lrlId}/>}/>:null}
+          </section>:null}
     </main>
   );
 }

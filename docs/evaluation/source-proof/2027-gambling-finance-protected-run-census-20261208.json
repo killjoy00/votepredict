@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "2027-gambling-finance-protected-run-census-v1",
+  "ownerIssue": 1696,
+  "ownerPR": 1736,
+  "scope": "Operator machine-only output reconciliation, not the independent #1698 acceptance or visual transaction certification. No raw page text, PDF bytes, donor addresses, itemized amounts, new transaction records or credentials.",
+  "main": "085cfee6a835bdc15e023ca7910c2f81be487b9f",
+  "activationPR": 1743,
+  "run": {
+    "id": 48078399035,
+    "attempt": 1,
+    "verifyJob": 147519458915,
+    "originalsJob": 147519820177,
+    "conclusion": "success",
+    "cleanup": "success",
+    "readOnly": true
+  },
+  "artifact": {
+    "id": 16174308471,
+    "sizeBytes": 29114,
+    "sha256": "36eaf2c2cf54725bcf81e3504474d7234fd217a5a1d720adc4a8ec0f3fab2c26",
+    "expiresAt": "2026-12-15T14:12:33Z",
+    "files": [
+      {
+        "name": "current-1.json",
+        "bytes": 16576,
+        "sha256": "b5d70532ee788c314ac389c7bdcf9195a74b9f162e076aa3fac0847c398e154c"
+      },
+      {
+        "name": "current-2.json",
+        "bytes": 16329,
+        "sha256": "d37dcc8ab61588794d8abbc4aee62c6038a758376e845d25655883a7ed1d1480"
+      },
+      {
+        "name": "current-3.json",
+        "bytes": 16813,
+        "sha256": "e37b7e773e8c20fd702970e380092ddec86b68996e2fdd096b64a51d67a4ca5c"
+      },
+      {
+        "name": "current-4.json",
+        "bytes": 16808,
+        "sha256": "532cb34742c2389ff0489b3e0b6f01c7c8ad7191a2e91c20dab6e966f6001096"
+      },
+      {
+        "name": "current-5.json",
+        "bytes": 16328,
+        "sha256": "f2fe887f2aa6171863c1422e9720042cb587ec696a7a4ab5b3d7fe5c6356e158"
+      },
+      {
+        "name": "current-6.json",
+        "bytes": 16809,
+        "sha256": "c1faee0950bf049f2f61b48245ae40aa9ace5b5b6aa9d0e60443887804644bb0"
+      },
+      {
+        "name": "current-7.json",
+        "bytes": 18245,
+        "sha256": "c59cbfc7862cfb4f52bf18d0242dac9af2cdeed4f2dfad7a738aa713ccedb966"
+      },
+      {
+        "name": "current-8.json",
+        "bytes": 17773,
+        "sha256": "b52b411a105902bbba255f971eeecc8f1df46748fe31bea6585654073283af46"
+      },
+      {
+        "name": "current-9.json",
+        "bytes": 17032,
+        "sha256": "2b1d5257a17dd754b3d16d59deca7e1ddda1e1ba6973cc6e52ac3ae065eb46b5"
+      },
+      {
+        "name": "current-10.json",
+        "bytes": 17983,
+        "sha256": "b2855d506fa40cd845e34ef459ffd40da7af83caf98a58b84c140f108a1d9fae"
+      },
+      {
+        "name": "current-11.json",
+        "bytes": 1120,
+        "sha256": "4e7127539e993d43292f053b159f17c780588226ae29c7ffd47849269cc48fdc"
+      },
+      {
+        "name": "historical-1.json",
+        "bytes": 13108,
+        "sha256": "fa88ee4b032efe2f70f2aa62a4fc7e4195f71843b38563644dd31118e76cf8b2"
+      },
+      {
+        "name": "historical-2.json",
+        "bytes": 11924,
+        "sha256": "d5da6bfeb6da7b66665593b2a5a77842a9c3017670a2884676bd88f5287b0590"
+      },
+      {
+        "name": "historical-3.json",
+        "bytes": 11189,
+        "sha256": "a363a97db8d9de4758ba6225496eb399e12660037150599a82f17992ed173eae"
+      }
+    ]
+  },
+  "sourcePins": {
+    "queue": "3224b2a066980a7f09dbfd189609575c3cf8c9a6",
+    "baseline": "5e751d46dbc247a4d9278c30a871abe409b6ca86",
+    "censusValidator": "213fcbc176dc95a1c67293ab14832fbcd6cce460"
+  },
+  "tupleHashMethod": "For each scope below serialize each ordered tuple as compact UTF-8 JSON, sort lexically, join with LF (no trailing LF), and SHA-256. Compare exact expected manifest tuple sets with output tuple sets, not just counts.",
+  "tupleHashes": {
+    "currentFilingShardIdentity": {
+      "sha256": "942c1471d044e10cd498dbbc3bbfa4b8d628a91c68fb19d659319144636e5913",
+      "count": 201,
+      "tuple": [
+        "shard",
+        "lrlId",
+        "registration",
+        "originalSha256",
+        "reportUrl"
+      ]
+    },
+    "historicalOriginal": {
+      "sha256": "5017734f7b7ae8bcf15221eb2d8e5e8834473bbadbcc8058110a67d327c64b2c",
+      "count": 59,
+      "tuple": [
+        "shard",
+        "originalSha256"
+      ]
+    },
+    "historicalPage": {
+      "sha256": "5a7e92732f7fae4a4e12eb403303f3b43fb4d770200150bb34c1dbb917de68a2",
+      "count": 69,
+      "tuple": [
+        "shard",
+        "originalSha256",
+        "page"
+      ]
+    },
+    "historicalKey": {
+      "sha256": "b0850e087f8fe5baefb3ec52befade46e9552923261306ac24ddc6b2e3dd6734",
+      "count": 90,
+      "tuple": [
+        "shard",
+        "originalSha256",
+        "page",
+        "legacyRowKey"
+      ]
+    },
+    "historicalLocator": {
+      "sha256": "5317cb8b6873cbb838d4e7fb9473cfd4090f4933687016918bdd8d0c49877926",
+      "count": 90,
+      "tuple": [
+        "shard",
+        "originalSha256",
+        "page",
+        "legacyRowKey",
+        "requiredReview",
+        "locatorDigestMatches"
+      ],
+      "expectedLocatorCount": 94
+    }
+  },
+  "current": {
+    "filings": 201,
+    "pages": 2836,
+    "blankPages": 0,
+    "keywordLines": 35,
+    "locatorHits": 42,
+    "filingsWithHits": 37,
+    "nameAndRegistrationSameLine": 42,
+    "contributionPageHint": 40,
+    "ambiguousPageHint": 2,
+    "standaloneBlockAnchors": 0,
+    "blockCandidates": 0,
+    "blockHolds": 0,
+    "completeTransactionCoverage": false
+  },
+  "historical": {
+    "originals": 59,
+    "originalIntegrityHolds": 0,
+    "pages": 69,
+    "layoutTextReplayed": 69,
+    "extractionHolds": 0,
+    "cachedPages": 69,
+    "uniqueKeys": 90,
+    "strictTextKeys": 52,
+    "legacyGeometryKeys": 38,
+    "locatorDigestMatches": 94,
+    "machineRowCandidates": 0,
+    "missingKeysOutsideScope": 179
+  },
+  "diagnostic": {
+    "scope": "aggregate cached historical layout only, not re-extracted original visual evidence",
+    "locators": 94,
+    "fullIdentityWithExtraTokens": 94,
+    "exactStandaloneIdentity": 0,
+    "identityOneToThreeLinesBefore": 82,
+    "identityFourToThirtyLinesBefore": 12,
+    "strictDateFirst": 56,
+    "legacyDateFirst": 0,
+    "legacyLayoutHoldLocators": 38
+  },
+  "nextSteps": [
+    "Independent #1698 artifact census and primary terminal/no-write/lock readback required before the reserved finance window is released.",
+    "Targeted approved original-page inspection and exact identity/schedule/column geometry review required; never infer absence or relax to generic name proximity.",
+    "After clearance #1745 proceeds, no duplicate protected finance run. Recover 179 missing keys only through the separately approved nonhistorical queue after historical lane release or explicit reprioritization."
+  ],
+  "machineScanComplete": true,
+  "independentAuditComplete": false,
+  "visualCertifications": 0,
+  "verifiedTransactions": 0,
+  "productionAdmissionAllowed": false,
+  "positionInferenceAllowed": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}

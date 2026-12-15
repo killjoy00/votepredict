@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'docs/evaluation/source-proof/2027-education-questionnaire-leads-20261127.json'
+      - 'docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json'
+      - 'docs/evaluation/source-proof/2027-mn-oversize-original-plan-20261214.json'
+      - 'docs/evaluation/source-proof/2027-gambling-priority-public-originals-capture-20261214.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -13,6 +18,11 @@ on:
     paths:
       - 'docs/evaluation/2027-preseason-archive-batch-requests.md'
       - 'docs/evaluation/source-proof/2027-education-questionnaire-leads-20261127.json'
+      - 'docs/evaluation/source-proof/2027-incoming-house-original-recovery-baseline-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json'
+      - 'docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json'
+      - 'docs/evaluation/source-proof/2027-mn-oversize-original-plan-20261214.json'
+      - 'docs/evaluation/source-proof/2027-gambling-priority-public-originals-capture-20261214.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -30,12 +40,12 @@ on:
         type: choice
         required: true
         default: initial
-        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2]
+        options: [initial, pilot-1, pilot-2, pilot-3, education-1, education-2, policy-closeout-1, government-house-1, government-house-2, government-house-3, government-house-4, government-house-5, government-house-6, government-house-7, government-document-1, state-original-1, state-original-2, state-original-3, state-original-4, state-original-5, state-original-6, state-original-7, state-original-8, state-original-9, state-original-10, state-original-11, state-original-12, state-original-13, state-original-14, state-original-15, state-original-16, state-original-17, state-original-18, state-original-19, state-original-20, state-original-21, state-original-22, state-original-23, state-original-24, state-original-25, state-original-26, state-original-27, state-original-28, state-original-29, state-original-30, state-original-31, state-original-32, state-original-33, state-original-34, state-original-35]
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: votepredict-2027-preseason-archive
+  group: ${{ github.event_name == 'pull_request' && format('votepredict-2027-preseason-verify-pr-{0}', github.event.pull_request.number) || 'votepredict-2027-preseason-archive' }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -69,6 +79,41 @@ jobs:
       - run: npm run db:migrate
       - run: npm run check
       - run: node --import tsx scripts/run-2027-preseason-existing-neon-archive.ts --plan
+      - name: Download frozen gambling-original-1
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-existing-source-reconciliation-20261214' }}
+        uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-senate-journal-originals-20261214
+          run-id: 49377101512
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gambling-original-1
+      - name: Download frozen gambling-original-2
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-existing-source-reconciliation-20261214' }}
+        uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-priority-public-originals-20261214
+          run-id: 49376891196
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gambling-original-2
+      - name: Verify actual frozen gambling artifacts and rollback archive on disposable Postgres
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-existing-source-reconciliation-20261214' }}
+        run: node --import tsx scripts/run-2027-preseason-gambling-artifact-check.ts
+      - name: Check out exact frozen Blaine ZIP
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-blaine-retention-preparation-20261215' }}
+        uses: actions/checkout@v7
+        with:
+          ref: 31fb33f1a12d16f71e1e92f123587b8278826011
+          path: frozen-blaine-archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip
+      - name: Verify and stage four exact Blaine PDFs
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-blaine-retention-preparation-20261215' }}
+        run: python3 scripts/stage-2027-gambling-blaine-frozen-originals.py 'frozen-blaine-archive/research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip' "$RUNNER_TEMP/blaine-municipal-original-1"
+      - name: Check actual Blaine originals in disposable PostgreSQL and roll back
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-blaine-retention-preparation-20261215' }}
+        run: node --import tsx scripts/run-2027-preseason-blaine-artifact-check.ts
   archive:
     needs: verify
     if: >-
@@ -93,6 +138,35 @@ jobs:
           cache: npm
       - run: npm ci --no-fund --no-audit
       - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Download frozen gambling-original-1
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_GAMBLING_ORIGINAL_V1') && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BATCH=gambling-original-1') }}
+        uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-senate-journal-originals-20261214
+          run-id: 49377101512
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gambling-original-1
+      - name: Download frozen gambling-original-2
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_GAMBLING_ORIGINAL_V1') && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BATCH=gambling-original-2') }}
+        uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-priority-public-originals-20261214
+          run-id: 49376891196
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gambling-original-2
+      - name: Check out exact frozen Blaine ZIP
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BLAINE_MUNICIPAL_ORIGINAL_V1') && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BATCH=blaine-municipal-original-1') }}
+        uses: actions/checkout@v7
+        with:
+          ref: 31fb33f1a12d16f71e1e92f123587b8278826011
+          path: frozen-blaine-archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip
+      - name: Verify and stage four exact Blaine PDFs
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BLAINE_MUNICIPAL_ORIGINAL_V1') && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BATCH=blaine-municipal-original-1') }}
+        run: python3 scripts/stage-2027-gambling-blaine-frozen-originals.py 'frozen-blaine-archive/research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip' "$RUNNER_TEMP/blaine-municipal-original-1"
       - name: Use existing protected Neon authentication for bounded archive-only writes
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}

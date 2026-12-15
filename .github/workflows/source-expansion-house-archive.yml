@@ -1,8 +1,6 @@
 name: Source expansion House committee archive
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

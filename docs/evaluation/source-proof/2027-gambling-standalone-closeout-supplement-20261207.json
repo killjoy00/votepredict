@@ -1,0 +1,553 @@
+{
+  "schema": "one_time_standalone_gambling_closeout_supplement_v1",
+  "date": "2026-12-07",
+  "issue": 1696,
+  "targetPR": 1703,
+  "decision": "INDEPENDENT_RESEARCH_COMPLETE_HANDOFF_READY_PARENT_INTEGRATION_AND_ADMISSION_NOT_COMPLETE",
+  "priorCloseout": {
+    "commit": "ac23883228e9113893344815a60ebf606fcee91d",
+    "path": "docs/evaluation/source-proof/2027-gambling-standalone-closeout-20261207.json",
+    "blob": "02c8ad45b490f645633addf0649ffbd065d9eb38"
+  },
+  "originalHandoff": {
+    "commit": "2281feed0f109ba9d6a4aa911b888692d76c975c",
+    "path": "docs/evaluation/source-proof/2027-gambling-standalone-handoff-20261206.json",
+    "blob": "0f78bb90160c04f5134e20fe44a98454e9cd98c5"
+  },
+  "baseline": {
+    "commit": "e60e6e35eaaa8d9e685787bc3c6ac440cf701a48",
+    "path": "docs/evaluation/source-proof/2027-gambling-coverage-baseline-20261202.json",
+    "blob": "5e751d46dbc247a4d9278c30a871abe409b6ca86"
+  },
+  "recency": "Preserve every recovered record. More recent exact proposal evidence is generally more relevant; evidence before 2018 is substantially less relevant. No cutoff, deletion, exclusion, numeric decay or model-weight change authorized.",
+  "scope": "Final bounded comparison of superseding historical owner #1734 checkpoint against the pinned gambling inventory and previous exact crosswalks. This is not a full bill-text search, new evidence acquisition, independent admission, or determination that unrelated packages contain no gambling provisions. All historical candidates remain in their owner's ledger. No new independent coverage claimed.",
+  "historicalOwner": {
+    "pr": 1734,
+    "priorCommit": "ef3300d25eafb0f724b9c611c4b692fdb1a9385f",
+    "supersedingCommit": "30eef6d853ada0529e53a0fddf8041c0f72b98f5",
+    "reviewPath": "docs/evaluation/source-proof/2027-minnesota-recovered-roster-procedural-review-20261207.json",
+    "reviewBlob": "3574f63818735efeca9ea57b0904035c9dbb5347",
+    "packets": [
+      {
+        "lrlId": "15393",
+        "path": "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15393-20261207.json",
+        "oldBlob": "e1af5aa0f0bd05518c3a9593c40b112966f4ef2d",
+        "newBlob": "516701b13377a4522758e47ece33dd1bb1b7258e",
+        "oldKeys": 666,
+        "newKeys": 680,
+        "added": 14,
+        "removed": 0,
+        "changedCoreFields": 0
+      },
+      {
+        "lrlId": "15524",
+        "path": "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15524-20261207.json",
+        "oldBlob": "062b55eaab0c381a32668a8a8922a89334913bc8",
+        "newBlob": "32b4ff34cfa0136c6c24783f33caa43fdbc0013b",
+        "oldKeys": 410,
+        "newKeys": 413,
+        "added": 3,
+        "removed": 0,
+        "changedCoreFields": 0
+      },
+      {
+        "lrlId": "15496",
+        "path": "docs/evaluation/source-proof/2027-minnesota-strong-evidence-staging-15496-20261207.json",
+        "oldBlob": "51e9b535864db3e2887fcfc169df455b5ad9039b",
+        "newBlob": "36c40bbdca413a6b02af8c6dfb93941312ebac0d",
+        "oldKeys": 932,
+        "newKeys": 938,
+        "added": 6,
+        "removed": 0,
+        "changedCoreFields": 0
+      }
+    ],
+    "previousStrongKeys": 2008,
+    "currentStrongKeys": 2031,
+    "deltaKeys": 23,
+    "existingCrosswalk": [
+      {
+        "key": "15393:239:SF2642:2014-05-06:10194:1",
+        "disposition": "package",
+        "exactSourceAndQuestionMatch": true
+      },
+      {
+        "key": "15524:252:SF45:2020-06-17:113:2",
+        "disposition": "direct",
+        "exactSourceAndQuestionMatch": true
+      },
+      {
+        "key": "15524:253:HF3:2020-07-20:337:1",
+        "disposition": "package",
+        "exactSourceAndQuestionMatch": true
+      },
+      {
+        "key": "15524:252:SF45:2020-06-17:112:1",
+        "disposition": "procedure_only",
+        "exactSourceAndQuestionMatch": true
+      },
+      {
+        "key": "15496:252:SF45:2020-06-17:113:2",
+        "disposition": "direct",
+        "exactSourceAndQuestionMatch": true
+      },
+      {
+        "key": "15496:257:HF3545:2022-03-31:8720:1",
+        "disposition": "direct",
+        "exactSourceAndQuestionMatch": true
+      },
+      {
+        "key": "15496:257:HF778:2022-05-12:13100:1",
+        "disposition": "sportsShared",
+        "exactSourceAndQuestionMatch": true
+      },
+      {
+        "key": "15496:257:SF151:2021-04-29:6895:1",
+        "disposition": "direct",
+        "exactSourceAndQuestionMatch": true
+      },
+      {
+        "key": "15496:253:HF3:2020-07-20:337:1",
+        "disposition": "package",
+        "exactSourceAndQuestionMatch": true
+      },
+      {
+        "key": "15496:252:SF45:2020-06-17:112:1",
+        "disposition": "procedure_only",
+        "exactSourceAndQuestionMatch": true
+      }
+    ],
+    "knownGamblingIdentifiersScreened": 102,
+    "addedRecords": [
+      {
+        "key": "15393:239:HF1183:2013-05-15:4584:2",
+        "lrlId": "15393",
+        "bill": "HF1183",
+        "date": "2013-05-15",
+        "question": "The question was taken on the Kahn motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "REFUSAL_TO_CONCUR",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF1183:2013-05-20:6399:3",
+        "lrlId": "15393",
+        "bill": "HF1183",
+        "date": "2013-05-20",
+        "question": "The question was taken on the Kahn motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "CONFERENCE_REPORT_ADOPTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF2536:2014-05-07:10477:5",
+        "lrlId": "15393",
+        "bill": "HF2536",
+        "date": "2014-05-07",
+        "question": "The question recurred on the Melin motion that the House adopt the report of the Conference Committee o n H. F. No. 2536 and that the bill be repassed as amended by the Conference Committee and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "CONFERENCE_REPORT_ADOPTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF2948:2014-05-07:10498:2",
+        "lrlId": "15393",
+        "bill": "HF2948",
+        "date": "2014-05-07",
+        "question": "The question was taken on the Mahoney motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "CONFERENCE_REPORT_ADOPTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF3017:2014-04-08:9677:1",
+        "lrlId": "15393",
+        "bill": "HF3017",
+        "date": "2014-04-08",
+        "question": "The question was taken on the passage of the bill and the roll was called.",
+        "outcome": "The bill was passed, as amended, and its title agreed to.",
+        "ownerMotionKind": "EXACT_PUBLISHER_PASSAGE_TYPO",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF3158:2014-03-27:7910:1",
+        "lrlId": "15393",
+        "bill": "HF3158",
+        "date": "2014-03-27",
+        "question": "The question was taken on the McNamara motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "ownerMotionKind": "RECALL_AND_REREFER",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF729:2013-05-15:4720:17",
+        "lrlId": "15393",
+        "bill": "HF729",
+        "date": "2013-05-15",
+        "question": "The question was taken on the Garofalo motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "ownerMotionKind": "REFUSAL_TO_ADOPT_CONFERENCE_REPORT",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF779:2013-05-16:4733:6",
+        "lrlId": "15393",
+        "bill": "HF779",
+        "date": "2013-05-16",
+        "question": "The question was taken on the Atkins motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "CONCURRENCE_MOTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF826:2014-04-08:9672:19",
+        "lrlId": "15393",
+        "bill": "HF826",
+        "date": "2014-04-08",
+        "question": "The question recurred on the Davnie motion that the House concur in the Senate amendments to H. F. No. 826 and that the bill be repassed as amended by the Senate and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "CONCURRENCE_MOTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF92:2013-03-04:543:1",
+        "lrlId": "15393",
+        "bill": "HF92",
+        "date": "2013-03-04",
+        "question": "The question was taken on the adoption of the report from the Committee on Labor, Workplace and Regulated Industries relating to H. F. No. 92 and the roll was called.",
+        "outcome": "The motion prevailed and the report from the Committee on Labor, Workplace and Regulated Industries relating to H. F. No. 92 was adopted.",
+        "ownerMotionKind": "COMMITTEE_REPORT_ADOPTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:HF956:2013-03-18:1180:1",
+        "lrlId": "15393",
+        "bill": "HF956",
+        "date": "2013-03-18",
+        "question": "The question was taken on the adoption of the report from the Committee on Energy Policy relating to H. F. No. 956 and the roll was called.",
+        "outcome": "The report from the Committee on Energy Policy relating to H. F. No. 956 was adopted.",
+        "ownerMotionKind": "COMMITTEE_REPORT_ADOPTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:SF1270:2013-05-20:6335:11",
+        "lrlId": "15393",
+        "bill": "SF1270",
+        "date": "2013-05-20",
+        "question": "The question was taken on the Erhardt motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "CONFERENCE_REPORT_ADOPTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:SF2162:2014-05-07:10432:5",
+        "lrlId": "15393",
+        "bill": "SF2162",
+        "date": "2014-05-07",
+        "question": "The question was taken on the Drazkowski motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "ownerMotionKind": "REREFERRAL",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15393:239:SF840:2013-05-16:4778:2",
+        "lrlId": "15393",
+        "bill": "SF840",
+        "date": "2013-05-16",
+        "question": "The question was taken on the Hansen motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "CONFERENCE_REPORT_ADOPTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15524:249:HF4415:2020-05-17:8944:3",
+        "lrlId": "15524",
+        "bill": "HF4415",
+        "date": "2020-05-17",
+        "question": "The question was taken on the repassage of the bill and the roll was called.",
+        "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+        "ownerMotionKind": "REPASSAGE_AFTER_SENATE_AMENDMENTS",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15524:249:HF4601:2020-05-17:8779:2",
+        "lrlId": "15524",
+        "bill": "HF4601",
+        "date": "2020-05-17",
+        "question": "The question was taken on the repassage of the bill and the roll was called.",
+        "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+        "ownerMotionKind": "REPASSAGE_AFTER_SENATE_AMENDMENTS",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15524:249:SF278:2019-05-16:5889:2",
+        "lrlId": "15524",
+        "bill": "SF278",
+        "date": "2019-05-16",
+        "question": "The question was taken on the Mann motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "CONFERENCE_REPORT_ADOPTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15496:246:HF3030:2018-03-29:8029:1",
+        "lrlId": "15496",
+        "bill": "HF3030",
+        "date": "2018-03-29",
+        "question": "The question was taken on the Hortman motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "ownerMotionKind": "RULE_SUSPENSION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15496:249:HF4415:2020-05-17:8944:3",
+        "lrlId": "15496",
+        "bill": "HF4415",
+        "date": "2020-05-17",
+        "question": "The question was taken on the repassage of the bill and the roll was called.",
+        "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+        "ownerMotionKind": "REPASSAGE_AFTER_SENATE_AMENDMENTS",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15496:249:HF4601:2020-05-17:8779:2",
+        "lrlId": "15496",
+        "bill": "HF4601",
+        "date": "2020-05-17",
+        "question": "The question was taken on the repassage of the bill and the roll was called.",
+        "outcome": "The bill was repassed, as amended by the Senate, and its title agreed to.",
+        "ownerMotionKind": "REPASSAGE_AFTER_SENATE_AMENDMENTS",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15496:249:SF278:2019-05-16:5889:2",
+        "lrlId": "15496",
+        "bill": "SF278",
+        "date": "2019-05-16",
+        "question": "The question was taken on the Mann motion and the roll was called.",
+        "outcome": "The motion prevailed.",
+        "ownerMotionKind": "CONFERENCE_REPORT_ADOPTION",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15496:299:HF2:2021-06-26:516:2",
+        "lrlId": "15496",
+        "bill": "HF2",
+        "date": "2021-06-26",
+        "question": "The question was taken on the Demuth motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "ownerMotionKind": "REREFERRAL",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      },
+      {
+        "key": "15496:299:HF33:2021-06-26:533:5",
+        "lrlId": "15496",
+        "bill": "HF33",
+        "date": "2021-06-26",
+        "question": "The question was taken on the Daudt motion and the roll was called.",
+        "outcome": "The motion did not prevail.",
+        "ownerMotionKind": "REREFERRAL",
+        "knownGamblingBillIdentifierMatch": false,
+        "disposition": "not_linked_to_existing_gambling_inventory; retain in historical owner ledger; no standalone directional inference",
+        "originalsVerifiedForAdmission": false,
+        "servingEligible": false,
+        "canonicalWriteAllowed": false,
+        "modelWeight": 0
+      }
+    ]
+  },
+  "coverage": {
+    "members": 201,
+    "dispositions": 2010,
+    "directMembers": 147,
+    "incomingDirect": 10,
+    "returningDirect": 137,
+    "directCells": 559,
+    "directCellsByLatestDatedAction": {
+      "2023_2026": 324,
+      "2018_2022": 197,
+      "undated_only": 11,
+      "pre_2018": 27
+    },
+    "exceptionGroups": 28,
+    "newDirectMembers": 0,
+    "newDirectCells": 0
+  },
+  "remaining": {
+    "integrationOwner": "#1703; integrate exact pinned delta once into existing gambling workspace; preserve source scopes and recency metadata.",
+    "archiveOwner": "#1730 / authorized archive operator; serialized receipt/alias preflight, material 37 SF2219 holds, no new protected activation by this lane.",
+    "appOwner": "#1685; profile/workspace visibility, distinguish proposal-specific, package, procedure, unknown, historical age, and admission status.",
+    "auditOwner": "#1698; independent final source/coverage/application readback after integration.",
+    "parentStatus": "Open; prior PR snapshot #1703 not mergeable; current-main rebase, original retention, approved release and independent production readback not done by this lane.",
+    "reopenRule": "Only specific material evidence defect identified by integration owner or independent auditor. Do not pursue all unknowns or old roll gaps; stop independent research."
+  },
+  "verification": {
+    "checks": [
+      {
+        "name": "research branch is still pinned to prior closeout",
+        "pass": true
+      },
+      {
+        "name": "prior consolidated closeout, input and baseline blobs match",
+        "pass": true
+      },
+      {
+        "name": "15393 unique keys, no removed or changed prior question/choice/tally/fingerprints",
+        "pass": true
+      },
+      {
+        "name": "15524 unique keys, no removed or changed prior question/choice/tally/fingerprints",
+        "pass": true
+      },
+      {
+        "name": "15496 unique keys, no removed or changed prior question/choice/tally/fingerprints",
+        "pass": true
+      },
+      {
+        "name": "2008 to 2031 unique staged keys; exact 23 delta matches owner review",
+        "pass": true
+      },
+      {
+        "name": "ten previous crosswalks retain exact questions, choices, tallies, source URLs, byte lengths and fingerprints",
+        "pass": true
+      },
+      {
+        "name": "bounded inventory screen finds no identifier match",
+        "pass": true
+      },
+      {
+        "name": "all delta candidates are non-serving, non-admitted, zero model weight",
+        "pass": true
+      },
+      {
+        "name": "201 unique identities, 2010 dispositions, 559 direct cells, 147 members",
+        "pass": true
+      },
+      {
+        "name": "cohort coverage and date bands reconcile",
+        "pass": true
+      },
+      {
+        "name": "all present positions remain unknown, 28 exceptions routed",
+        "pass": true
+      }
+    ],
+    "fullCIExecuted": false,
+    "protectedRun": false,
+    "freshProductionReadback": false,
+    "canonicalWriteAllowed": false,
+    "servingEligible": false,
+    "modelWeight": 0
+  },
+  "completion": "Independent non-sports research is closed. Preserve the original closeout and existing exception routing. No further open-ended research; reopen only for a material defect identified by the integration owner or independent auditor."
+}

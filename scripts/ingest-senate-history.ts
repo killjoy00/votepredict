@@ -1,6 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Pool, type PoolClient } from 'pg';
 import { ensureVoteIngestSessionMetadata } from '../src/operations/vote-ingest-session-metadata.js';
+import { assertHistoricalJournalPersistenceAllowed } from '../src/sources/minnesota/senate-journal-correction-holds.js';
 import { fetchSenateJournal, listSenateJournalLinks, parseSenateJournalText, SENATE_JOURNAL_VOTE_PARSER_VERSION } from '../src/sources/minnesota/senate-journals.js';
 import { activeMembershipCandidates, reconcileHouseMemberName, senateJournalNameForms, type MembershipCandidate } from '../src/sources/minnesota/member-reconciliation.js';
 import { getMinnesotaHouseSession, MINNESOTA_HOUSE_HISTORICAL_SESSIONS, type MinnesotaHouseSession } from '../src/sources/minnesota/sessions.js';
@@ -139,6 +140,7 @@ async function persistJournal(
   pdfSha256: string,
   byteLength: number,
 ): Promise<{ votes: number; memberVotes: number; unresolved: number }> {
+  assertHistoricalJournalPersistenceAllowed(sourceUrl);
   const activeForJournal = occurredOn ? activeMembershipCandidates(roster, occurredOn) : roster;
   const knownMemberNames = [...new Set(activeForJournal.flatMap(senateJournalNameForms))];
   const events = parseSenateJournalText({ text, sessionKey: session.sessionKey, sourceUrl, occurredOn, knownMemberNames });
@@ -228,6 +230,7 @@ async function persistJournal(
 }
 
 async function runSession(pool: Pool | undefined, session: MinnesotaHouseSession, options: Options): Promise<number> {
+  if(session.slug==='2027-2028'&&!options.dryRun)throw Error('2027 canonical writes require the independently reviewed admission path; use --dry-run for inspection');
   const allJournals = await listSenateJournalLinks(session.slug);
   const journals = options.limit ? allJournals.slice(0, options.limit) : allJournals;
   let votes = 0;

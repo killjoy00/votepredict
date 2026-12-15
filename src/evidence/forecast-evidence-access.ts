@@ -60,7 +60,10 @@ export async function readForecastEvidence(db: Pick<Pool,'query'>, input: {
   if (input.family==='finance' && (!Number.isInteger(input.year)||input.year!<2000||input.year!>2100)) throw new Error('Finance access requires a bounded year');
   const rows=(await db.query<AccessibleEvidence>(`
     WITH target AS (
-      SELECT m.* FROM memberships m JOIN bills requested ON requested.id=$2::uuid AND requested.session_id=m.session_id
+      SELECT m.*,s.jurisdiction_id AS evidence_jurisdiction_id FROM memberships m JOIN bills requested ON requested.id=$2::uuid AND requested.session_id=m.session_id
+      JOIN legislative_sessions s ON s.id=m.session_id
+      JOIN legislators l ON l.id=m.legislator_id AND l.jurisdiction_id=s.jurisdiction_id
+      JOIN chambers c ON c.id=m.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
       WHERE m.id=$1::uuid
     ), scoped AS (
       SELECT ei.* FROM evidence_items ei JOIN memberships original ON original.id=ei.membership_id
@@ -73,7 +76,7 @@ export async function readForecastEvidence(db: Pick<Pool,'query'>, input: {
       ei.membership_id::text AS "sourceMembershipId",target.id::text AS "targetMembershipId",target.legislator_id::text AS "legislatorId",
       ei.bill_id::text AS "billId",ei.excerpt,ei.published_at::text AS "publishedAt",sd.fetched_at::text AS "fetchedAt",
       ei.metadata,sd.metadata AS "sourceMetadata",ei.extraction_version AS "extractionVersion"
-    FROM target CROSS JOIN scoped ei JOIN source_documents sd ON sd.id=ei.source_document_id
+    FROM target CROSS JOIN scoped ei JOIN source_documents sd ON sd.id=ei.source_document_id AND sd.jurisdiction_id=target.evidence_jurisdiction_id
     WHERE target.id=$1::uuid AND (ei.bill_id=$2::uuid OR ei.bill_id IS NULL)
       AND (($4='website_text' AND ei.metadata->>'experimentalWebsiteTextForHistoricalEvaluation'='true')
         OR ($4='finance' AND ei.metadata->>'subtype' IN ('candidate_contribution_record','candidate_expenditure_record','independent_expenditure_record') AND ei.metadata->>'year'=$5)

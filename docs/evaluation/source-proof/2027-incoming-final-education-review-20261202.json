@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "2027-incoming-final-education-review-v1",
+  "session": "2027-2028",
+  "batch": "2026-12-02-incoming-education-closeout",
+  "rosterSha256": "3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd",
+  "reviewedOn": "2026-12-02",
+  "reviewMethod": "manual_visual_review_exact_pdf_page_instructions_and_embedded_glyphs",
+  "sourceClaimedDate": null,
+  "sourceScreeningYear": 2026,
+  "records": [
+    {
+      "lrlId": "15679",
+      "seat": "house:41A",
+      "memberName": "Cole Birkeland",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/41A-Cole-Birkeland.pdf",
+      "sourceRunId": "46446775696:1",
+      "sourceReceiptSha256": "e22f6a12ee3af4eea42c888a883752774a7263d8e4454dd6496dd955f945aa76",
+      "sourceBodySha256": "97c668170861f397c06c366aec68544b1eebed03d6b24f59b879aefecfa2692d",
+      "sourceBodyBytes": 112122,
+      "observedAt": "2026-11-30T15:14:00.690Z",
+      "priorReviewSha256": "07582766acd70f15d413d8a992d69a8218441b30757d88932718eb18e49e665e",
+      "pageNumber": 6,
+      "questionNumber": 10,
+      "questionAnchor": "Q10. Education Minnesota believes in restoring fairness",
+      "statements": [
+        {
+          "topic": "school_funding_local_levy_reliance",
+          "direction": "support_reduction",
+          "paraphrase": "Reduce reliance on local levies for education; shift financing toward direct state funding.",
+          "exactQuote": "I support both moving away from the reliance on local levies/taxation to fund education."
+        },
+        {
+          "topic": "progressive_taxation_education_revenue",
+          "direction": "support_increase",
+          "paraphrase": "Raise revenue for education from the wealthiest corporations and households, including income, wealth, corporate franchise and progressive consumption tax options; precise design remains open.",
+          "exactQuote": "I also support increasing taxation on the wealthiest corporations and households"
+        },
+        {
+          "topic": "school_district_size_open_enrollment",
+          "direction": "support_with_conditions",
+          "paraphrase": "Support larger school districts and broader open enrollment, provided designs avoid disrupting or creating problems for students.",
+          "exactQuote": "I support increasing school district size and broadening open enrolment options across schools"
+        },
+        {
+          "topic": "school_funding_inflation_indexing",
+          "direction": "support",
+          "paraphrase": "Index future school funding to inflation, distinct from the prior general adequate-funding observation.",
+          "exactQuote": "I also support indexing future school funding to inflation"
+        }
+      ]
+    },
+    {
+      "lrlId": "15697",
+      "seat": "senate:51",
+      "memberName": "Simon Trautmann Cordova",
+      "sourceUrl": "https://www.edmnvotes.org/wp-content/uploads/2026/07/51-Simon-Trautmann-Cordova.pdf",
+      "sourceRunId": "46717276194:1",
+      "sourceReceiptSha256": "6812455f95a9823a822d280830cfc63d84747a1985e2c4f798310ad9e51c4880",
+      "sourceBodySha256": "bd4d947995fd6ce94e695d1e1a22e3dda5d99512a0ab3fba80ad8bfe4fbf995b",
+      "sourceBodyBytes": 101273,
+      "observedAt": "2026-12-01T18:43:06.469Z",
+      "priorReviewSha256": "c7f93ecfdc875b59320c9011c21b2d9377315ca1f8de97a7f70ce96a7e2b57cc",
+      "pageNumber": 7,
+      "questionNumber": 15,
+      "questionAnchor": "Q15. What individual or system-level decisions in education",
+      "statements": [
+        {
+          "topic": "standardized_testing_resource_allocation",
+          "direction": "support_with_conditions",
+          "paraphrase": "Treat standardized tests as one of several measures and use them to guide broad educational investment rather than punish individual students, teachers or schools.",
+          "exactQuote": "These tests should be used to inform where the state could invest more"
+        },
+        {
+          "topic": "nontraditional_education_state_standards",
+          "direction": "support",
+          "paraphrase": "Use testing as one useful measure for ensuring charter schools and homeschooled students continue to meet state standards.",
+          "exactQuote": "ensuring charter schools, homeschooled students, etc. continue to meet state standards."
+        }
+      ]
+    }
+  ]
+}

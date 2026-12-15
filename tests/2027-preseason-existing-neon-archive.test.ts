@@ -53,3 +53,13 @@ test('disposable PostgreSQL effective-role transaction restricts writes and rest
     assert.equal(await grantCount(),before);
   }finally{await db.query('DROP OWNED BY '+role);await db.query('DROP ROLE '+role);await db.end();}
 });
+
+test('original January 12 cutoff remains for every batch',()=>{
+ const sha='a'.repeat(40);
+ const env={GITHUB_REPOSITORY:'killjoy00/votepredict',GITHUB_REF:'refs/heads/main',GITHUB_WORKFLOW_REF:'killjoy00/votepredict/.github/workflows/2027-preseason-evidence-archive.yml@refs/heads/main',GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_RUN_ATTEMPT:'1',GITHUB_SHA:sha,GITHUB_RUN_ID:'123',VOTEPREDICT_2027_PRESEASON_CI_VERIFIED:'true'};
+ for(const b of ['state-original-35','government-document-1','government-house-1','policy-closeout-1','initial']){
+  const event={repository:{full_name:'killjoy00/votepredict',default_branch:'main'},inputs:{archive:'true',archive_batch:b}};
+  assert.equal(assertExistingArchiveRun(env,event,new Date('2027-01-11T12:00:00Z')).day,'2027-01-11');
+  assert.throws(()=>assertExistingArchiveRun(env,event,new Date('2027-01-12T06:00:00Z')));
+ }
+});

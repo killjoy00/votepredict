@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "ownerIssue": 1697,
+  "scope": "Only SF0026 failed House-6 detail original; public-only diagnostic, no retention/admission",
+  "diagnosticHead": "ddd005aae64c6db357bd56e943e9b4f007cb6bd6",
+  "runId": 48706234930,
+  "jobId": 149718047272,
+  "archiveFailureRunId": 48685912814,
+  "archiveFailureJobId": 149649845716,
+  "inputs": [
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-baseline-acceptance-crosswalk-20261207.json",
+      "blob": "4c9a7dcce1fbae7bd39d871aed53042cf04e0c24"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-baseline-ordinal-crosswalk-20261206.json",
+      "blob": "d0d0c7e2ed07d1c935983782446004af70d6425e"
+    },
+    {
+      "path": "docs/evaluation/source-proof/2027-minnesota-house6-provisional-receipt-crosswalk-20261210.json",
+      "blob": "c6ab86c55bb98b99c74a668b1e8c70a59c2d28d2"
+    }
+  ],
+  "summary": {
+    "targets": 1,
+    "attempted": 1,
+    "bytes": 99042,
+    "parsed": 1,
+    "matched": 1,
+    "holds": 0,
+    "exactBodies": 1,
+    "cleanPanels": 1,
+    "expectedPriorChoices": 1,
+    "rawBodiesRetained": 0,
+    "newVotesInserted": 0,
+    "servingEligible": false
+  },
+  "source": {
+    "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0026",
+    "bodySha256": "e269ed1561265b20282948c5d0078298558793d8d2d45df5b3955dda3e272125",
+    "bodyBytes": 99042,
+    "priorBodySha256": "e269ed1561265b20282948c5d0078298558793d8d2d45df5b3955dda3e272125",
+    "exactByteMatch": true,
+    "legacyParseError": false,
+    "legacyParsedEvents": 3,
+    "legacyComparisons": [
+      {
+        "eventKey": "257:SF26:2021-01-28:249:1",
+        "panelEventKey": "257:SF26:2021-01-28:249:3",
+        "strictEventKeyMismatch": true,
+        "fields": [],
+        "publisherDescription": [
+          "S.F. NO. 26",
+          "CALENDAR FOR THE DAY",
+          "Passage"
+        ],
+        "publisherAmendment": [],
+        "priorMotionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+        "currentMotionSha256": "24dd7a74d611e6ae070d54f2f10a5c281a9076a40b622e21b19889ef100785b6",
+        "priorMotionLength": 28,
+        "currentMotionLength": 28,
+        "storedMotion": "CALENDAR FOR THE DAY Passage",
+        "reparsedMotion": "CALENDAR FOR THE DAY Passage",
+        "storedVoteKind": "passage",
+        "reparsedVoteKind": "passage",
+        "member": "Munson",
+        "choice": "yea",
+        "date": "2021-01-28",
+        "journalPage": "249",
+        "yeas": 127,
+        "nays": 3
+      }
+    ],
+    "firstLegacyMismatch": null,
+    "totalPanels": 3,
+    "priorChoices": 1,
+    "matched": 1,
+    "records": [
+      {
+        "lrlId": "15496",
+        "eventKey": "257:SF26:2021-01-28:249:3",
+        "status": "named_choice_and_tally_match",
+        "mismatchingFields": [],
+        "legacyMotionLength": 28,
+        "legacySpill": false,
+        "motionDisposition": "exact_label_match",
+        "publisherHeading": "S.F. NO. 26",
+        "publisherMotion": "CALENDAR FOR THE DAY Passage",
+        "publisherAmendment": [],
+        "requiresJournal": true,
+        "questionAndOutcomeVerified": false
+      }
+    ],
+    "sourcePanelHolds": [],
+    "servingEligible": false,
+    "canonicalWriteAllowed": false,
+    "modelWeight": 0,
+    "rawBodyRetained": false,
+    "archiveAdmissionAllowed": false
+  },
+  "existingStagedJournal": {
+    "url": "https://www.house.mn.gov/cco/journals/2021-22/J0128008.htm",
+    "sha256": "f7faf204f2223f7adcc8360aa6e2fe1344fe83eba9550f6d15e90ef46f3155c4",
+    "bytes": 725499,
+    "firstPrintedPage": 249,
+    "lastPrintedPage": 250,
+    "question": "The question was taken on the passage of the bill and the roll was called.",
+    "outcome": "The bill was passed and its title agreed to."
+  },
+  "priorStrongTier": "DUAL_PARSER",
+  "canonicalKey": "15496:257:SF26:2021-01-28:249:1",
+  "exactAlias": {
+    "lrlId": "15496",
+    "legacyEventKey": "257:SF26:2021-01-28:249:1",
+    "panelEventKey": "257:SF26:2021-01-28:249:3",
+    "sourceUrl": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0026",
+    "bill": "SF26",
+    "date": "2021-01-28",
+    "journalPage": "249",
+    "choice": "yea",
+    "yeas": 127,
+    "nays": 3,
+    "status": "unique_exact_tuple_panel_ordinal_crosswalk",
+    "candidatePanelKeys": [],
+    "publisherDescription": [
+      "S.F. NO. 26",
+      "CALENDAR FOR THE DAY",
+      "Passage"
+    ],
+    "publisherAmendment": [],
+    "publisherHeading": "S.F. NO. 26",
+    "oldMotion": "CALENDAR FOR THE DAY Passage",
+    "questionAndOutcomeVerified": false,
+    "originalRetained": false,
+    "servingEligible": false,
+    "bodySha256": "e269ed1561265b20282948c5d0078298558793d8d2d45df5b3955dda3e272125",
+    "bodyBytes": 99042,
+    "sourceKeyCrosswalkVerified": true,
+    "semanticReviewRequired": true
+  },
+  "excludedOtherPanels": [
+    {
+      "panelEventKey": "257:SF26:2021-01-28:248:1",
+      "choice": "nay",
+      "yeas": 70,
+      "nays": 60,
+      "status": "EXCLUDED_FROM_THIS_BASELINE_RETENTION_RETRY"
+    },
+    {
+      "panelEventKey": "257:SF26:2021-01-28:249:2",
+      "choice": "nay",
+      "yeas": 69,
+      "nays": 60,
+      "status": "EXCLUDED_FROM_THIS_BASELINE_RETENTION_RETRY"
+    }
+  ],
+  "disposition": "SOURCE_SPECIFIC_ALIAS_ONLY_RETENTION_REVIEW_REQUIRED",
+  "qualification": "Stored and replayed motion text and vote kind match exactly at current panel 3; no semantic waiver or canonical-key change. Archive failure category was motion mismatch; the exact replay identifies a prior ordinal mismatch, not a fresh proof of the production runner's internal failure cause. Operator must independently compare actual verifier and review exact alias-only retention implementation. No original retained or new admission.",
+  "originalRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "activationAllowed": false
+}

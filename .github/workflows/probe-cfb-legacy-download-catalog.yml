@@ -1,8 +1,6 @@
 name: Probe #514 legacy CFB download catalog
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

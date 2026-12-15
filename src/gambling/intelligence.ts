@@ -1,6 +1,7 @@
 import { loadCurrentCampaignFinanceContext } from '@/evidence/campaign-finance-store';
 import type { CampaignFinanceMemberContext } from '@/evidence/campaign-finance-snapshot';
 import { pool } from '@/lib/db';
+import {gamblingQuestionLabel,isHeldGamblingNamedChoice,reviewedGamblingQuestion,benchmarkQuestionEligible} from './evidence-display';
 import {
   classifyGamblingBill,
   gamblingTopicLabel,
@@ -39,8 +40,9 @@ export interface GamblingVoteRecord {
   occurredOn: string;
   chamberName: string;
   voteKind: string;
+  motionText?: string;
   isPassage: boolean;
-  choice: 'yea' | 'nay';
+  choice: string | null;
   yeaCount: number;
   nayCount: number;
   otherCount: number;
@@ -51,7 +53,7 @@ export interface GamblingPublicRecord {
   topic: GamblingTopic;
   label: string;
   detail: string;
-  sourceUrl: string;
+  sourceUrl?: string;
   occurredOn?: string;
 }
 
@@ -157,8 +159,13 @@ type BenchmarkVoteDbRow = {
   legislator_id: string;
   benchmark_key: string;
   identifier: string;
-  choice: 'yea' | 'nay';
+  session_slug:string;
+  choice: 'yea' | 'nay' | null;
   occurred_on: string;
+  is_passage:boolean;
+  yea_count:number;
+  nay_count:number;
+  source_url:string|null;
 };
 
 type VoteDbRow = {
@@ -171,8 +178,9 @@ type VoteDbRow = {
   occurred_on: string;
   chamber_name: string;
   vote_kind: string;
+  motion_text: string;
   is_passage: boolean;
-  choice: 'yea' | 'nay';
+  choice: string | null;
   yea_count: number;
   nay_count: number;
   other_count: number;
@@ -397,10 +405,11 @@ async function loadGamblingBills(): Promise<GamblingBillRecord[]> {
            vs.last_vote
       FROM bills b
       JOIN legislative_sessions s ON s.id = b.session_id
+      JOIN jurisdictions j ON j.id = s.jurisdiction_id AND j.slug = 'us-mn'
       LEFT JOIN latest_version lv ON lv.bill_id = b.id
       LEFT JOIN vote_summary vs ON vs.bill_id = b.id
-     WHERE lower(COALESCE(b.title, '')) LIKE ANY($1::text[])
-        OR lower(COALESCE(lv.raw_text, '')) LIKE ANY($1::text[])
+     WHERE (lower(COALESCE(b.title, '')) LIKE ANY($1::text[])
+        OR lower(COALESCE(lv.raw_text, '')) LIKE ANY($1::text[]))
      ORDER BY s.starts_on, b.identifier`, [SEARCH_PATTERNS]);
 
   return result.rows.flatMap((row) => {
@@ -434,9 +443,10 @@ async function loadCurrentMembers(): Promise<CurrentMemberDbRow[]> {
            c.slug AS chamber_slug,
            c.name AS chamber_name
       FROM legislative_sessions s
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
       JOIN memberships m ON m.session_id = s.id
-      JOIN legislators l ON l.id = m.legislator_id
-      JOIN chambers c ON c.id = m.chamber_id
+      JOIN legislators l ON l.id = m.legislator_id AND l.jurisdiction_id=j.id
+      JOIN chambers c ON c.id = m.chamber_id AND c.jurisdiction_id=j.id
      WHERE s.is_current = true
        AND (m.starts_on IS NULL OR m.starts_on <= current_date)
        AND (m.ends_on IS NULL OR m.ends_on >= current_date)
@@ -444,8 +454,7 @@ async function loadCurrentMembers(): Promise<CurrentMemberDbRow[]> {
   return result.rows;
 }
 
-async function loadBenchmarkVotes(): Promise<BenchmarkVoteDbRow[]> {
-  const result = await pool.query<BenchmarkVoteDbRow>(`
+export const BENCHMARK_VOTES_SQL=`
     WITH benchmark_def(session_slug, identifier, benchmark_key) AS (
       VALUES
         ('2021-2022', 'HF778', 'sports-betting-2022'),
@@ -453,26 +462,34 @@ async function loadBenchmarkVotes(): Promise<BenchmarkVoteDbRow[]> {
         ('2025-2026', 'SF4474', 'sweepstakes-2026'),
         ('2025-2026', 'SF4511', 'prediction-markets-2026')
     )
-    SELECT DISTINCT ON (m.legislator_id, bd.benchmark_key)
-           m.legislator_id,
-           bd.benchmark_key,
-           b.identifier,
-           mv.choice,
-           ve.occurred_on::text
+    , choices AS (
+      SELECT m.legislator_id,bd.benchmark_key,b.identifier,s.slug AS session_slug,ve.id AS event_id,
+             CASE WHEN count(DISTINCT mv.choice)=1 THEN min(mv.choice) END AS choice,
+             ve.occurred_on,ve.is_passage,ve.yea_count,ve.nay_count,sd.source_url
       FROM benchmark_def bd
-      JOIN legislative_sessions s ON s.slug = bd.session_slug
-      JOIN bills b ON b.session_id = s.id AND b.identifier = bd.identifier
-      JOIN vote_events ve ON ve.bill_id = b.id
-      JOIN member_votes mv ON mv.vote_event_id = ve.id
-      JOIN memberships m ON m.id = mv.membership_id
-     WHERE mv.choice IN ('yea', 'nay')
-     ORDER BY m.legislator_id, bd.benchmark_key, ve.occurred_on DESC`);
+      JOIN legislative_sessions s ON s.slug=bd.session_slug
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug=$1
+      JOIN bills b ON b.session_id=s.id AND b.identifier=bd.identifier
+      JOIN vote_events ve ON ve.bill_id=b.id AND ve.session_id=s.id
+      JOIN source_documents sd ON sd.id=ve.source_document_id
+      JOIN member_votes mv ON mv.vote_event_id=ve.id
+      JOIN memberships m ON m.id=mv.membership_id AND m.session_id=ve.session_id AND m.chamber_id=ve.chamber_id
+      GROUP BY m.legislator_id,bd.benchmark_key,b.identifier,s.slug,ve.id,sd.source_url
+    ), latest AS (
+      SELECT *,dense_rank() OVER(PARTITION BY legislator_id,benchmark_key ORDER BY occurred_on DESC) AS recency
+      FROM choices
+    ), unique_latest AS (
+      SELECT *,count(*) OVER(PARTITION BY legislator_id,benchmark_key) AS same_day_events FROM latest WHERE recency=1 AND is_passage=true
+    ) SELECT legislator_id,benchmark_key,identifier,session_slug,choice,occurred_on::text,is_passage,yea_count,nay_count,source_url
+      FROM unique_latest WHERE same_day_events=1`;
+async function loadBenchmarkVotes(): Promise<BenchmarkVoteDbRow[]> {
+  const result = await pool.query<BenchmarkVoteDbRow>(BENCHMARK_VOTES_SQL,['us-mn']);
   return result.rows;
 }
 
 function benchmarkVoteSignal(row: BenchmarkVoteDbRow): TribalAlignmentSignal | undefined {
   const benchmark = TRIBAL_GAMING_BENCHMARKS.find((item) => item.benchmarkKey === row.benchmark_key);
-  if (!benchmark?.preferredChoice) return undefined;
+  if (!benchmark?.preferredChoice||!benchmarkQuestionEligible(row.identifier,row.session_slug,row.occurred_on,row.yea_count,row.nay_count,row.source_url,row.is_passage,row.choice)||(row.choice!=='yea'&&row.choice!=='nay')) return undefined;
   return {
     benchmarkKey: benchmark.benchmarkKey,
     label: `${benchmark.label}: ${row.choice.toUpperCase()} vote`,
@@ -496,12 +513,8 @@ function signalsForMember(member: CurrentMemberDbRow, benchmarkVotes: readonly B
   return [...voteSignals, ...sponsorshipSignal(member.name)];
 }
 
-async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBillRecord[]): Promise<GamblingVoteRecord[]> {
-  const substantiveBills = bills.filter((bill) => bill.scope !== 'mention');
-  const billIds = substantiveBills.map((bill) => bill.billId);
-  if (billIds.length === 0) return [];
-  const byId = new Map(substantiveBills.map((bill) => [bill.billId, bill]));
-  const result = await pool.query<VoteDbRow>(`
+// Count a stored roll once, including conflicts and non-directional choices.
+export const MEMBER_PROFILE_VOTES_SQL=`
     SELECT ve.id AS vote_event_id,
            b.id AS bill_id,
            s.slug AS session_slug,
@@ -511,8 +524,9 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
            ve.occurred_on::text,
            c.name AS chamber_name,
            ve.vote_kind,
+           ve.motion_text,
            ve.is_passage,
-           mv.choice,
+           CASE WHEN count(DISTINCT mv.choice)=1 THEN min(mv.choice) END AS choice,
            ve.yea_count,
            ve.nay_count,
            ve.other_count
@@ -525,8 +539,14 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
       JOIN chambers c ON c.id = ve.chamber_id
      WHERE m.legislator_id = $1
        AND ve.bill_id = ANY($2::uuid[])
-       AND mv.choice IN ('yea', 'nay')
-     ORDER BY ve.occurred_on DESC, b.identifier`, [legislatorId, billIds]);
+     GROUP BY ve.id,b.id,s.slug,c.name,sd.source_url
+     ORDER BY ve.occurred_on DESC, b.identifier, ve.id`;
+async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBillRecord[]): Promise<GamblingVoteRecord[]> {
+  const substantiveBills = bills.filter((bill) => bill.scope !== 'mention');
+  const billIds = substantiveBills.map((bill) => bill.billId);
+  if (billIds.length === 0) return [];
+  const byId = new Map(substantiveBills.map((bill) => [bill.billId, bill]));
+  const result = await pool.query<VoteDbRow>(MEMBER_PROFILE_VOTES_SQL,[legislatorId,billIds]);
   return result.rows.flatMap((row) => {
     const bill = byId.get(row.bill_id);
     if (!bill) return [];
@@ -542,8 +562,9 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
       occurredOn: row.occurred_on,
       chamberName: row.chamber_name,
       voteKind: row.vote_kind,
+      motionText: row.motion_text,
       isPassage: row.is_passage,
-      choice: row.choice,
+      choice: isHeldGamblingNamedChoice(row.identifier,row.session_slug,row.occurred_on)?null:row.choice,
       yeaCount: row.yea_count,
       nayCount: row.nay_count,
       otherCount: row.other_count,
@@ -554,16 +575,21 @@ async function loadMemberVotes(legislatorId: string, bills: readonly GamblingBil
 function publicVoteRecords(votes: readonly GamblingVoteRecord[]): GamblingPublicRecord[] {
   const latestByBill = new Map<string, GamblingVoteRecord>();
   for (const vote of votes) {
-    if (!latestByBill.has(vote.billId)) latestByBill.set(vote.billId, vote);
+    // Do not promote currently held individual choices into
+    // the proposal summary. Canonical stored votes remain unchanged.
+    if (!isHeldGamblingNamedChoice(vote.identifier,vote.sessionSlug,vote.occurredOn)&&(vote.choice==='yea'||vote.choice==='nay')&&!latestByBill.has(vote.billId)) latestByBill.set(vote.billId, vote);
   }
-  return [...latestByBill.values()].map((vote) => ({
+  return [...latestByBill.values()].map((vote) => {
+    const review=reviewedGamblingQuestion(vote.identifier,vote.sessionSlug,vote.occurredOn,vote.yeaCount,vote.nayCount,vote.sourceUrl);
+    return ({
     kind: 'vote' as const,
     topic: vote.topic,
-    label: `${vote.choice === 'yea' ? 'Voted Yes' : 'Voted No'} on ${vote.identifier}`,
-    detail: `${vote.title} (${vote.chamberName}, ${vote.occurredOn}; chamber tally ${vote.yeaCount}-${vote.nayCount}).`,
-    sourceUrl: vote.sourceUrl ?? 'https://www.leg.mn.gov/',
+    label: `${vote.choice === 'yea' ? 'Voted Yes' : 'Voted No'} on ${vote.identifier} — ${review?.label??gamblingQuestionLabel(vote.voteKind,vote.isPassage)}`,
+    detail: `${vote.title} (${vote.sessionSlug}; ${vote.chamberName}, ${vote.occurredOn}; stored tally ${vote.yeaCount}-${vote.nayCount}). ${review?.description??vote.motionText??'Exact question text not recorded.'} ${review?.note??''} ${vote.scope==='embedded'?'Broader bill; this choice does not establish a position on each provision.':'This is a recorded question, not a general policy stance.'}`,
+    sourceUrl: vote.sourceUrl,
     occurredOn: vote.occurredOn,
-  }));
+  });
+  });
 }
 
 function topicSummary(topic: GamblingTopic, records: readonly GamblingPublicRecord[]): string {
@@ -659,7 +685,7 @@ export async function loadLegislatorGamblingSummary(legislatorId: string): Promi
   const directVotes = votes.filter((vote) => vote.scope === 'direct').length;
   return {
     directVotes,
-    latestVoteOn: votes[0]?.occurredOn,
+    latestVoteOn: votes.find(v=>v.scope==='direct')?.occurredOn,
     sportsBettingPosition: sportsBettingPosition(records),
     tribalGamingAlignment: scoreTribalGamingAlignment(signalsForMember(member, benchmarkVotes)),
   };
@@ -673,7 +699,7 @@ export async function loadLegislatorGamblingProfile(legislatorId: string): Promi
   ]);
   const member = members.find((row) => row.legislator_id === legislatorId);
   const identity = member ?? (await pool.query<{ legislator_id: string; name: string }>(
-    'SELECT id AS legislator_id, name FROM legislators WHERE id = $1 LIMIT 1',
+    "SELECT l.id AS legislator_id,l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1 LIMIT 1",
     [legislatorId],
   )).rows[0];
   if (!identity) return undefined;

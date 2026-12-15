@@ -190,7 +190,8 @@ async function computeIntroductionServingScorecard(): Promise<IntroductionServin
            END AS outcome
       FROM bills b
       JOIN legislative_sessions s ON s.id = b.session_id
-      JOIN chambers c ON c.id = b.originating_chamber_id AND c.slug IN ('house','senate')
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
+      JOIN chambers c ON c.id = b.originating_chamber_id AND c.jurisdiction_id=j.id AND c.slug IN ('house','senate')
       LEFT JOIN bill_versions bv
         ON bv.bill_id = b.id
        AND bv.version_key = b.metadata #>> '{revisorIntroduction,initialDocument,documentName}'

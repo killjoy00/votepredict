@@ -1,8 +1,6 @@
 name: Source expansion CFB bulk availability repair
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

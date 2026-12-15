@@ -1,0 +1,1902 @@
+{
+  "schemaVersion": "2027-gambling-finance-filer-year-recovery-queue-v1",
+  "tracker": 1696,
+  "parentPullRequest": 1703,
+  "date": "2026-12-06",
+  "source": {
+    "commit": "80c0ce001d4e2285f811fafb97ec44e1d2842a1c",
+    "path": "docs/evaluation/source-proof/2027-gambling-finance-operator-handoff-20261206.json",
+    "blob": "a583687bb9b2968a85d80e8ed68006449be0a851"
+  },
+  "qualification": "Derived from pinned handoff only. URL candidates are not confirmed publisher availability, correct reporting periods, originals or transactions. Check exact filing/report amendment and alias before any owner-reviewed acquisition. No new download or production admission.",
+  "counts": {
+    "missingKeys": 179,
+    "filerYearGroups": 146,
+    "groupsWithReportUrl": 111,
+    "groupsWithoutReportUrl": 35,
+    "keysWithReportUrl": 134,
+    "keysWithoutReportUrl": 45,
+    "distinctCandidateReportUrls": 123
+  },
+  "groups": [
+    {
+      "filerRegistration": "12604",
+      "year": "2021",
+      "legacyRowKeys": [
+        "9f9d7eb2fefa9f080552464bf6c7a9d8d7d576c8c9b800e71a0f46e91c20f356"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "12604",
+      "year": "2023",
+      "legacyRowKeys": [
+        "5c00370098d9e7fec8924f1c71a3de2dface25fafc49bf8fe612e7ffd3a0ba4d"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=12604&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "15667",
+      "year": "2026",
+      "legacyRowKeys": [
+        "854c492d3499b98aa85ebc824bdc4bcb8db1a328b419e0536b689a64d23ce9e9"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=15667&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "15719",
+      "year": "2022",
+      "legacyRowKeys": [
+        "5d352bdcfdfe48d263b65b043b8eb7b886cbf01ee11374f2ee3c36df78f33da3",
+        "5fffcde6676e437f5ba4df6e4e2064af2ca0976f3851063351189f2673122e9b"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "15719",
+      "year": "2023",
+      "legacyRowKeys": [
+        "a4ecbd8a01a1f0e7e3974ee115bcdf123eea7b1a43af7eebdda6be2dac09df51"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=15719&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "15719",
+      "year": "2024",
+      "legacyRowKeys": [
+        "233e58bd7a8e432eb1e97c1d0ee3dba0b95573ccfc1b5e0a1a4709e171386fe1",
+        "33fe7abd4670a14c3d1536b9f72a139a5fbd3bad47a7e73aabe28405e13d8783"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=15719&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=E&se=0&regnum=15719&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "15719",
+      "year": "2025",
+      "legacyRowKeys": [
+        "cc6612c2cdf3c381dd89d51df27a9fa52c778ba78cb7a0c3c74463284cf73cc4"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=15719&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "16132",
+      "year": "2021",
+      "legacyRowKeys": [
+        "dabf9dc0bf107cda68e413d842488a576be5b18408d9f5d45c52975324d2f6b8"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "16132",
+      "year": "2022",
+      "legacyRowKeys": [
+        "48c65f93a5d9c59c1e08c18077ffe3e251ee568e75984a9421d594a744e00e24",
+        "50102fa9de98f2699f40b32ad7f8804194a1aceb31e0fb3e0ce7221999078088",
+        "aeeef5e2d331bd490ab3cdec9d231eb8336eb3492662257c2f5c29b5664d9041"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "16132",
+      "year": "2023",
+      "legacyRowKeys": [
+        "7ec57bf5577169dd9ec6330725e947fba493240b27a6810a14ffe8a3552e1d59"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=16132&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "16132",
+      "year": "2024",
+      "legacyRowKeys": [
+        "25afec962e9a82c4507ed97f8d94ffc1ff6c758afc097bfd5742bb4287c85a60",
+        "32f023e8d5709142e9d60a2eeef9c4141224a5d8d7d3e733dddff7963b386a2e",
+        "9a038718c08a8de97a171f8457140f892d0dc946f8d04c4a6899051ab09e20b2"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=16132&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=16132&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "16132",
+      "year": "2025",
+      "legacyRowKeys": [
+        "9a306316827627c7e8af5710859ba4eeb55d87ac1af218299ef9e728dd0084ee"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=16132&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "16553",
+      "year": "2023",
+      "legacyRowKeys": [
+        "95a92848c3d51eaee285ecc25436d38bdee866f3802801bb7e7587c8ccba61ed"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=16553&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "16807",
+      "year": "2022",
+      "legacyRowKeys": [
+        "32a35f8887092d520c77961ffdbccbabad85e3f917d2da7c365ac53d1b9d5ccf",
+        "47eaa2e808fb75ab2668556c79949cbde1d6c9158628288c1ad56f71359fb48c"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "16807",
+      "year": "2024",
+      "legacyRowKeys": [
+        "5937fd6ff32284bd43cd09371587c4cc6ff6b24f9ee6f9bc11c1eb45fd4dba51",
+        "c1d915a4c41971a1f78efdf6f5585cf4e0f0a562113e8a4b011e5fd4ea0642c7"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=16807&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=E&se=0&regnum=16807&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "16986",
+      "year": "2021",
+      "legacyRowKeys": [
+        "fec49a31e407f977090708ad23e179b1b9800d1d17e5c3f85bbf165946879e8f"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "16986",
+      "year": "2023",
+      "legacyRowKeys": [
+        "412c6908a27a44fbee48123a21326134fdb453864b0562c285db8a1ca1c4402e"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=16986&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "16986",
+      "year": "2025",
+      "legacyRowKeys": [
+        "dbcc40ed2703afe8207e210efdead778952389d5559649786a345ce47254c133"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=16986&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17093",
+      "year": "2021",
+      "legacyRowKeys": [
+        "7ab9ae4b456521e6c5f55634ab6d6507fb3fb5dbafda6645f3b946fe108def4c"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17093",
+      "year": "2022",
+      "legacyRowKeys": [
+        "4489f5193acefd5f9e2309eaace129983612741c196fbb797a4f987ca13ef25f"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17093",
+      "year": "2024",
+      "legacyRowKeys": [
+        "89b38fdbd475c3ec75df8daeb4a88a1dfa4bb8188c7af4f8ccc2cf7088daa773"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=17093&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17316",
+      "year": "2026",
+      "legacyRowKeys": [
+        "409f1d454129bbc2cbd9516d0590c1297290cf46a14e4af7e7b97f5331c8929f"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=17316&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17357",
+      "year": "2022",
+      "legacyRowKeys": [
+        "aa9f8634a471bf181df64fb0e32b9aa67e061eca21abdf960846005e2ebb778b",
+        "ba944fac899cff55403e52f1386877bf4af801a0c3bb2fe7df9e672d4206991c"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17357",
+      "year": "2023",
+      "legacyRowKeys": [
+        "9425729dd9a951986dc5c1227d23a4226b1fdf9bac9786d061f3d4713c92e9a7"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=17357&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17357",
+      "year": "2024",
+      "legacyRowKeys": [
+        "11d3ddaed90315a284ef609ab9b28e2bf44e87da448037e70e7646e5145aef26"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=17357&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17360",
+      "year": "2022",
+      "legacyRowKeys": [
+        "31444f1f0973b9277fab7e221f6804ce2ae77603211bf845a0ce5f5baedddd41",
+        "d18d0a37c1eed97068dfa0ecd7ef913e682df4665861b33cc7f1f7e60aa2cbdb"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17532",
+      "year": "2023",
+      "legacyRowKeys": [
+        "181df01d3823ad8dec2d5273741111cf4a49dfc68f85360d2ee6c03491b00126"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=17532&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17532",
+      "year": "2024",
+      "legacyRowKeys": [
+        "e42c3acce0cc06d616cffb65ecd858c81bd7f7d4b03bbd264c6efa9de626636c"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=17532&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17655",
+      "year": "2021",
+      "legacyRowKeys": [
+        "9495d9028ae4350f0a93eafad9c0a05f329b341d194d38dc845aeb0dfed54abc"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17656",
+      "year": "2021",
+      "legacyRowKeys": [
+        "3f4add3e203f111376a82f717e1e304122865da455acfb0faf550996521e2ad7"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17672",
+      "year": "2022",
+      "legacyRowKeys": [
+        "8ffcbaea2e0b86573c30fe4d19dc8ffbef3118a057f10d91f13d9616de6afca4"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17672",
+      "year": "2023",
+      "legacyRowKeys": [
+        "4d474c64b5c72a44e02b17f0f0df165e3381c297679593826a5b0f955c0b1e95"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=17672&amend=1"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17672",
+      "year": "2024",
+      "legacyRowKeys": [
+        "6209989db8f866f0648d9df9f65f880087610c175a0f37f05dee1c1cdefc825f"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=17672&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17672",
+      "year": "2026",
+      "legacyRowKeys": [
+        "90510cc2d902f29af200220ec5b04adc8541571247b8f8bf64b7e460cec7debb"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=17672&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17693",
+      "year": "2021",
+      "legacyRowKeys": [
+        "6f37fb41528e114a369e9cecb0ae4f185d3ea3c16ff24d337e8292cd99f80e1b"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17693",
+      "year": "2022",
+      "legacyRowKeys": [
+        "a22dab92d2a091110e565c3e852a6f264516d3295b20a86d4b7d17c6e46adf0d"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17693",
+      "year": "2023",
+      "legacyRowKeys": [
+        "e4f7dbdbe75f3b4f93faaeca375306a23ae4bb0ab513592e5aa59e647db8d166"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=17693&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17693",
+      "year": "2024",
+      "legacyRowKeys": [
+        "1407db99b68e7b42fa304779c5a0956660b63dc3977dc5642ccb4d82d6282ddf",
+        "fb7a3374bc1334bcb083ba787d7bc10f2709445b429880280fb13672ae2d32bf"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=17693&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=17693&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17693",
+      "year": "2025",
+      "legacyRowKeys": [
+        "db185d4905dd14f60c9377276a04e677c4a49a8b88c18a8343763f96dbc2249d"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=17693&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17709",
+      "year": "2021",
+      "legacyRowKeys": [
+        "8992d4c68692e1d115143a131720bd7c28aedc9d2e06952d9b84b44d41e5704c"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=21&type=pcc&period=YE&se=0&regnum=17709&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17720",
+      "year": "2023",
+      "legacyRowKeys": [
+        "66e3d6f9a0a6d72c14e2852bc9fbd3cc3755e81ef0478831d3f4c72af1f2d533"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=17720&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17720",
+      "year": "2024",
+      "legacyRowKeys": [
+        "17b9480045993fa60fce78f1c8fabd4803cd318711e96afa5eab7e71d4ddc00f"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=17720&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17720",
+      "year": "2025",
+      "legacyRowKeys": [
+        "2ef76d8912d962f730d9949379e40a910ac3ccf731c7ca4b03e6816d6bc07a6c",
+        "5fe36e45f6a2805880424f1a28e1af18c17f183a6327e8f2da1c372284a2e02c",
+        "fc4e314f2ee74a09c6e5bf092b0f39ae8478928b63aa576d74b1291983b0e023"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=17720&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17782",
+      "year": "2022",
+      "legacyRowKeys": [
+        "b83bf343a25b18e7d21166a7a052505bd3768bdf18303c8f8afcb201f56de6f6"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17903",
+      "year": "2021",
+      "legacyRowKeys": [
+        "2d99db3aeba1dabeb77986edd797972778f5caab06ce8c483a775748b53e2357"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17903",
+      "year": "2025",
+      "legacyRowKeys": [
+        "55319c95c6cbebbed9e5e68384519b612079c3d44827f3d9495b3e4acd6d8195"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=17903&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17962",
+      "year": "2022",
+      "legacyRowKeys": [
+        "fd595e67bef6e6f92f35b93bc5c9aacaf40871962ef588e6fc3fc459df4ce606"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17962",
+      "year": "2024",
+      "legacyRowKeys": [
+        "cae792dfca65e7c5f14d508f973d314889f89f9d3d5192870ccd460b97bf79d9"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=17962&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17962",
+      "year": "2025",
+      "legacyRowKeys": [
+        "a3d0b845df6191091333a99cd64ab29a0c200ca6bc2154520ea127df0fb9e587"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=17962&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17968",
+      "year": "2022",
+      "legacyRowKeys": [
+        "5a3a2da61a3bddce6f6cc95bf8b984cb624e2311687bfecf54e172d45400042b"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "17968",
+      "year": "2023",
+      "legacyRowKeys": [
+        "c8e60059ca14525e7e43de6057ec831248b9da844ea0ca90b6ba0e491d493440"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=17968&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17968",
+      "year": "2024",
+      "legacyRowKeys": [
+        "03d86c4c95e3bccef205d256500ca5b8ba72da1539a99b982ad4cda5275bc978"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=17968&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "17968",
+      "year": "2025",
+      "legacyRowKeys": [
+        "7b7f91f22dd5dcdd3cdeddcfe5d1383d57c5470777a58c64a2a3052aa1e5f419"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=17968&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18081",
+      "year": "2022",
+      "legacyRowKeys": [
+        "2f7d09265fc69bc2229ea9436e02ba628668a86f3e8f4303f251e3ccd8727f81"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=22&type=pcc&period=E&se=0&regnum=18081&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18081",
+      "year": "2024",
+      "legacyRowKeys": [
+        "7e2c330cce5100665b3346e2003ffcf4fb41576c4f11fdf4e4422658f31d89df",
+        "dba3dfbc3aa8f12bfe67726419e799d625b4f2ca34e6719aa5f8fd80e47e7950"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18081&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18081&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18081",
+      "year": "2025",
+      "legacyRowKeys": [
+        "8bed9bbdc4a8cdb0feeb2259128d449fc107072e80be41b62425d7a6dcea162c",
+        "964c1e901c69b51143e46af3a1b3e09195f4c0184b23b45e6efe6b17b9319e49"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18081&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18171",
+      "year": "2021",
+      "legacyRowKeys": [
+        "a19f30c9b968cae1c509dd66eb78e29c674dcc4396d399c05b9c2e36ae419f88"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18171",
+      "year": "2024",
+      "legacyRowKeys": [
+        "19098dc57725b9c326477a69250d6812b1259cbd47ded51428791715e6303937"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18171&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18191",
+      "year": "2022",
+      "legacyRowKeys": [
+        "0823ef3ac4cc99b1f1be003d82a12cb6b9893d5b690e00f1b1ed0d56d1ee4d55",
+        "7fd72f270ed876ad4cc977a8ab26253a04013765cc084c543248a7f6a5fb75bc"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=22&type=pcc&period=E&se=0&regnum=18191&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18191",
+      "year": "2024",
+      "legacyRowKeys": [
+        "956277db6533741dcf401d36578cce1002962e8ec603349e2e596a2480c3734d"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=E&se=0&regnum=18191&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18210",
+      "year": "2023",
+      "legacyRowKeys": [
+        "03cfc3a6a3ef35165404e63bdfa3bb64b10172738cb731a853f516b3fbdd883a",
+        "4b2bfdb9ead34f89114d428760bfdb5f61cef00dcc0f481dd91c48b2af42aca1",
+        "63ed20b187212c4732c01d243449e8ea95b9cb58d9fbe51ed1de0d194ecb98dc"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18210&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18210",
+      "year": "2025",
+      "legacyRowKeys": [
+        "e763f49789e2dfc1552d722e4243a6c8875161fb4f8eb05305ef9287cacdb183",
+        "ed3fe99c1c5ef572e98122efa0345325287272b6ad29fed73049d6dceb8f912e"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18210&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18266",
+      "year": "2021",
+      "legacyRowKeys": [
+        "fa26974f69bd2fd71662f9233a5569bed38b9c4e457b61428f47c8f9b00e1d72"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18266",
+      "year": "2023",
+      "legacyRowKeys": [
+        "0e9e71cb452cefacf8a2ef71e198a963e33f3da2524a6cfa927c1c42b513233f"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18266&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18266",
+      "year": "2025",
+      "legacyRowKeys": [
+        "77a7c5fb18363d7b3498fc20e2bff2e1212cbdb2fc899b4baa74ee4a94ddb7c0"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18266&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18266",
+      "year": "2026",
+      "legacyRowKeys": [
+        "48ec4005612a69092d2994c21d0fa60a62075b8d0f4fd9556e84979b77ecdfe3",
+        "5df60dc24676fe61386cf1b42a1d06ae6a1f06cd9bed48e3cd3574cdcef1a339"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=18266&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18272",
+      "year": "2022",
+      "legacyRowKeys": [
+        "8f626ce82fb7bd3d856ecf3d588ed9521c8a8dd9e5a2ac334edd1e6b0fe02263"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18272",
+      "year": "2023",
+      "legacyRowKeys": [
+        "8ea62a8aa20ef3df002cd855f350bd8a14d5be5444e062b17bb49baeb7760b34"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18272&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18272",
+      "year": "2024",
+      "legacyRowKeys": [
+        "efc14c04da46a69b74d2ee360441742a042c2b476dd8a0ee69abcbad15169c01"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18272&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18272",
+      "year": "2025",
+      "legacyRowKeys": [
+        "91e689a8801a3e536a7943c1bdeb3d160a49f5cd51f0e9ccc0775b723f07c69d"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18272&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18320",
+      "year": "2022",
+      "legacyRowKeys": [
+        "857615fa4c5811b8259253200d750e24ba617005a71b50aa410251d53aa9479f",
+        "e82b66aa4cf17e6f56d566628b6468ad23353587fa9a595774f7ec186dec37bf"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18320",
+      "year": "2023",
+      "legacyRowKeys": [
+        "f84781a0bdaff42e0013a54c1fbfebc482d2a23ef23b10fb01bbacd5c5c7e046"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18320&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18320",
+      "year": "2024",
+      "legacyRowKeys": [
+        "0a2ae26486a0243472df1dfa4e055180dcd3982d92558254cb0786356286f671"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18320&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18320",
+      "year": "2025",
+      "legacyRowKeys": [
+        "410a37f2d5d040e3c61451489606a7cb80b9d5fb4a8293e5387b455044b20802"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18320&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18320",
+      "year": "2026",
+      "legacyRowKeys": [
+        "90625560fa30a7f6dc47710d83680355ceeb2cb0ca287962a77e9aa15a523d1f"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=18320&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18332",
+      "year": "2023",
+      "legacyRowKeys": [
+        "537421fc536a7417b28488bfb331609b6a392a705e6a73907cde8095f506477e"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18332&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18332",
+      "year": "2025",
+      "legacyRowKeys": [
+        "0200fee3d7553359acf43f830a035857dade20d247a04d0faf509888ce121e3a",
+        "e2b70aa584b60501bfb9a0bde31cec4494c3e159c814ecb005deb7d0e02b0209"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18332&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18332&amend=2"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18341",
+      "year": "2024",
+      "legacyRowKeys": [
+        "1e2c283b8b5561f9173ade1fa78e1c84e9820e24b56e29e624ca13163df3335e"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18341&amend=2"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18349",
+      "year": "2021",
+      "legacyRowKeys": [
+        "6bb296292199cfce8a8de5b33fb0f18b695b038bc20faf979fc5732967072836"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18349",
+      "year": "2022",
+      "legacyRowKeys": [
+        "15f8b4681e1ae58edf2ca3b1a2a5feb5fa6e8e3c02b058d9bc3fa1c309e96a0b"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18349",
+      "year": "2023",
+      "legacyRowKeys": [
+        "26278356bf6373f4f7af09cb360b9ecd917b343fd242318fe6d9ffa7db89e437"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18349&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18349",
+      "year": "2024",
+      "legacyRowKeys": [
+        "79cd241b10050394e5e91968f2b463d55e3625e7ba66c477a2ff01d8dd2978bd"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18349&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18349",
+      "year": "2025",
+      "legacyRowKeys": [
+        "cdbb7e98b30b201a4eef2967d1c10db442c050351b57cb638fb2521c818bf9c5"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18349&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18385",
+      "year": "2021",
+      "legacyRowKeys": [
+        "234b084be9c461feff340d737c742fb944db27f9efc19ee22d0b2c9c55a86018"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18385",
+      "year": "2023",
+      "legacyRowKeys": [
+        "8c89cceea793d4a5a5885375981a7701adb8bf4086a5c77c40e58e61aa6ae11b"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18385&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18385",
+      "year": "2024",
+      "legacyRowKeys": [
+        "f8be4735b1c9be339c8b6aef77d6e0b9902198dcf95766981fdc49637114b946"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18385&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18385",
+      "year": "2025",
+      "legacyRowKeys": [
+        "5b3a290ddc4df61433b79a952969e4e462e50f12ade1f21faaba63b20627399e"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18385&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18385",
+      "year": "2026",
+      "legacyRowKeys": [
+        "15bf70131df4f972927bb86f377a6dbe4b4671df7dc3767b51e591194be76465"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=18385&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18412",
+      "year": "2022",
+      "legacyRowKeys": [
+        "7c68ff7a85c65aaed101634b56dcd4fffec20ccf004d01204a6ef3f016c915d0",
+        "7e04fcc943057d8135dfc212d354a0dab67b6ce7035f5109f04a7745a6c8ea28"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18412",
+      "year": "2024",
+      "legacyRowKeys": [
+        "be6087a2aaa87a2ae1d0942a798ebf2684fb2db51110d875838a260476fb39c5"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18412&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18422",
+      "year": "2021",
+      "legacyRowKeys": [
+        "210e29b23855afda38bce1074994035d5dbbb30b11e280149488619eac983e86"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18422",
+      "year": "2022",
+      "legacyRowKeys": [
+        "7d8be70b0f5ae342615a1f80167e05ccf974f6e616f5674a8c97a70493dce3fa"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18422",
+      "year": "2023",
+      "legacyRowKeys": [
+        "99eedb638725617ea1c18f7a0d5c0fb50ec0f793a55604c289ed532be963e0a1"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18422&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18422",
+      "year": "2024",
+      "legacyRowKeys": [
+        "e5d8c67a25569926fe613279dd49c34415535e6ba50dd3edb4d2bead97ccd758"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18422&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18422",
+      "year": "2025",
+      "legacyRowKeys": [
+        "b883afca2e88260a45955ff5755a2f5868a9d220cbe1539fe56b4251f94607cd"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18422&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18422",
+      "year": "2026",
+      "legacyRowKeys": [
+        "727e42748fbea4e80500958c19e56465d8dec8b4e9f93361987c01917e40c88c"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=18422&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18443",
+      "year": "2023",
+      "legacyRowKeys": [
+        "366ef3a97c5adee48b4369033fdd83f93cca2f74da3d8acccd9474e5b38a241c"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18443&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18454",
+      "year": "2022",
+      "legacyRowKeys": [
+        "228512984dbaa2251b503e1462bf4df58649597b226b36c14eed6d4f9b5055f1",
+        "891556e0f8ddd56435b42b2cf4ad0a0576b04314879409faaaf2380f536f0fd4"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=22&type=pcc&period=YE&se=0&regnum=18454&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18454",
+      "year": "2023",
+      "legacyRowKeys": [
+        "5e53a82859cd9d5856ddc5b7e85979942e1a1e4790392b2598f33a946c728c19"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18454&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18454",
+      "year": "2024",
+      "legacyRowKeys": [
+        "310ee1fa6b4708c384e7dcb9b956284511a22e2387bbd7de084b0d94b3d41d91",
+        "82a79fea0fa99261f605ef4b9ab3174fe625dd82a4e548498f28321ea6f5b6d0"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18454&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18454&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18462",
+      "year": "2022",
+      "legacyRowKeys": [
+        "1098ac3b6b9ba95d537bbd99ae0de6cc8bee4248d2b7dd84a1113bf0f0945e3f"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18462",
+      "year": "2024",
+      "legacyRowKeys": [
+        "7ab10465ff7afe7a1a356eb8742b71d480f74ad6ce0defdbaada6f6696a43ff4"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18462&amend=0"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18463",
+      "year": "2022",
+      "legacyRowKeys": [
+        "d62ae55e951b365db29853e76a2c35eeebd1c85c0565ad37177d61f56c743a99"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=22&type=pcc&period=E&se=0&regnum=18463&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18463",
+      "year": "2024",
+      "legacyRowKeys": [
+        "47bf5f877a14924c4fc0ae58ecfcce1307bab859bdd1f7a0e57ecf48d5962bbd"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=E&se=0&regnum=18463&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18470",
+      "year": "2024",
+      "legacyRowKeys": [
+        "2d57340968577f709e3cda04dbaee6e68d67b72f56ba231c8d786340cffb9c26"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18470&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18470",
+      "year": "2025",
+      "legacyRowKeys": [
+        "2a8e68967beb4651a18f8d61d263cd267237468555bfda660e3ecbf1d012e2a1"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18470&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18509",
+      "year": "2026",
+      "legacyRowKeys": [
+        "3d7efb1e8efae4ffa868c003c0faed810d64f1ca84332b6c3886dc04dad31cc8"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=18509&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18513",
+      "year": "2021",
+      "legacyRowKeys": [
+        "5b27319a3fd4753e10d8487fdf4674c790288fbc1adb188bddb9b0a204aa339e"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18519",
+      "year": "2024",
+      "legacyRowKeys": [
+        "2a333373be536b5402ad4e70edfee4fd9b4cbc0983384525dc18f52a34466258",
+        "e4cdfbd084783a74bbcb357abd663f460a8b6758f3993f25a56b4ae806ca822c"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18519&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18519&amend=6"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18519",
+      "year": "2025",
+      "legacyRowKeys": [
+        "e90aadf49d2c1da5f6fe25e81b3e3c31e34562fb8bf7c1768a92cb284c9e2f14"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18519&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18558",
+      "year": "2022",
+      "legacyRowKeys": [
+        "1950f8cd0fd881e41c8d39c65df2b4f94f140ad32fa5ce900aba4e0d272889a0",
+        "aa81b36450c9ffd3d266fb3e8d7f55d0aaf9738adc89f82a480228c17f24dfb7"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18562",
+      "year": "2022",
+      "legacyRowKeys": [
+        "7b8b68003f004ced2659132b73a2fd097fe9162273cc6317f12c82929c96d2f8",
+        "bb8ed046281c549f6a44f0f8dee825e9f999463b1d11f079a7984faf4b77150e"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18638",
+      "year": "2021",
+      "legacyRowKeys": [
+        "438d4aca596ffcde66008367e4550e578c098ae8ebac0de71eb4d4976cda7fb2"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18638",
+      "year": "2022",
+      "legacyRowKeys": [
+        "8ab9fa24d0fbcd5eec6b629c11755e782eafeb45a149c60534140022929c7fda"
+      ],
+      "candidateReportUrls": [],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "no_same_year_report_url_in_handoff"
+    },
+    {
+      "filerRegistration": "18638",
+      "year": "2023",
+      "legacyRowKeys": [
+        "64e2d5053e132d318b22619eb17694ca3718adc86b8977855bf93ecc682b2dd4"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18638&amend=2"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18638",
+      "year": "2025",
+      "legacyRowKeys": [
+        "80ce0bdea86cb8766b4ea8b41527d70a0d27551cad218a2f6b50713258633c8c"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18638&amend=1"
+      ],
+      "bulkArchiveLeads": [
+        "https://web.archive.org/web/20220606102411id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252",
+        "https://web.archive.org/web/20230612002907id_/https://cfb.mn.gov/reports-and-data/self-help/data-downloads/campaign-finance/?download=-2113865252"
+      ],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18740",
+      "year": "2023",
+      "legacyRowKeys": [
+        "c7cfd68294e47215921ca3d58f488fa8b986e38757b98f69cc341e47b24206d9"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18740&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18740",
+      "year": "2024",
+      "legacyRowKeys": [
+        "28fdbe28495539c1adb11ac6380d3b2650abadda84c2ca31e181770528cf6d22"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=E&se=0&regnum=18740&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18740",
+      "year": "2025",
+      "legacyRowKeys": [
+        "fad0cf841730dde8dedaa39e425af88eedd07fbfe60e81413f358187c3ac3621"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18740&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18767",
+      "year": "2024",
+      "legacyRowKeys": [
+        "49caf953e7acb6bfe95383d0e32cb5c143d072a04f218a3d961eea662d57895d"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=E&se=0&regnum=18767&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18768",
+      "year": "2024",
+      "legacyRowKeys": [
+        "69bb0149be869844de206201c5a4c52cce45be1fc54b3c824f465d92c138d670"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18768&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18768",
+      "year": "2026",
+      "legacyRowKeys": [
+        "b8bb351063cd4cb3b993b0b1d582d722d3dae5df6563911c289d24cb06bdf6d7"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=18768&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18773",
+      "year": "2023",
+      "legacyRowKeys": [
+        "b76648d5a3fc175d489c140a91636547d4c747a7b5a1ae4dc3874a92b1b58cb6"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18773&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18773",
+      "year": "2024",
+      "legacyRowKeys": [
+        "f6f33322a9dee3350a9550128cb191ada51596a41437429342262939ec478be4"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18773&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18773",
+      "year": "2025",
+      "legacyRowKeys": [
+        "b14d8e343cd2d9ac1f5162faad6899328a1607d2ccd26eccd15733104da4cb30"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18773&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18776",
+      "year": "2024",
+      "legacyRowKeys": [
+        "0f50bb85e570b536955a1b096265eb6fb171b7a8496457fc88b21218334c01fe"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18776&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18781",
+      "year": "2026",
+      "legacyRowKeys": [
+        "57039099da8786845454bafb0bb89aa994893104e73b4edb47d5069b75fd4ce5"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=18781&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18787",
+      "year": "2023",
+      "legacyRowKeys": [
+        "8603538dca3b68034b5c127c02222ac2146c37027e82e78f7a1aee595abc2de4"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18787&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18796",
+      "year": "2024",
+      "legacyRowKeys": [
+        "74c751b2afc053b72ba8801b2b62ce5a70aa68cd19ab0b5c616878c5e7c89252",
+        "8e3350f24208ef72b94a50e457f1e90dd8302b8115658fe55994d15c10bf4d3f"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18796&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=E&se=0&regnum=18796&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18807",
+      "year": "2025",
+      "legacyRowKeys": [
+        "95b830530e1da4f5addb40e9103acbc5ba67df8881c1320b816f01005b11c3f3"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18807&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18815",
+      "year": "2024",
+      "legacyRowKeys": [
+        "0fd158c53b3f6f073870656362c09e3d081967acae440ac3fd790898ef5982e9"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18815&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18822",
+      "year": "2023",
+      "legacyRowKeys": [
+        "319ea668ec28a86dd146644fb358e08c2be6b4ad8b795a7bcef443cbb55f95ed"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18822&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18833",
+      "year": "2024",
+      "legacyRowKeys": [
+        "5dfb3d4fd1492905a55e09aad764f0e579a33d657d800997f5f21348610cbb9d"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18833&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18833",
+      "year": "2025",
+      "legacyRowKeys": [
+        "a1f6c458ada9a9e6bb4915bc2965fa5480c3a7ffc31db2db8bda4d38eb6bca03"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18833&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18855",
+      "year": "2025",
+      "legacyRowKeys": [
+        "dac2a9d9bb207aeb1a355d1d2bc3b927ecd0c13690aa328872afa223e483dfaf"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18855&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18874",
+      "year": "2023",
+      "legacyRowKeys": [
+        "ce4148edfa69a0f48d20b8eac71f75039cc580cca4cbe7835b5a2def04202d28"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18874&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18874",
+      "year": "2024",
+      "legacyRowKeys": [
+        "0d683550f3e8b10a16f3f6878d58f5cd0aeb43ebc5f3291d909183786fbff258",
+        "208a0a65d55ba7085db7417a29521de3fd46aa4b1e1b4ecf31b9a04b4e1dc191",
+        "683bf47bc33286fe4ec2439b98a0c203c1198aa8b2318d8f1e25b3c04aa6a78b"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=C&se=0&regnum=18874&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=E&se=0&regnum=18874&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=YE&se=0&regnum=18874&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18874",
+      "year": "2025",
+      "legacyRowKeys": [
+        "e5b175e86671250b53416f3bd15fcdcbcaaa4bd4d48e97f29f5b97147f1955cd",
+        "fc8b52334949142e31de2484e16cbf84b7b0bfdcb22cd15c90c48b62be3adc57"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18874&amend=0",
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18874&amend=1"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18874",
+      "year": "2026",
+      "legacyRowKeys": [
+        "45cf957a51ae617bbea6d6724c001a90930bc18a5123463f5f0b8b3326308b91"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=26&type=pcc&period=C&se=0&regnum=18874&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18891",
+      "year": "2025",
+      "legacyRowKeys": [
+        "288648cb9df68b8ffb3caa382b797131381f9630ea9f29f1a645c21cb470e9b1"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18891&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18906",
+      "year": "2023",
+      "legacyRowKeys": [
+        "3cb4a8f07ef672698f298171e75d2f14549a4b161e44bb97c26fa22bf6ad9000"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=23&type=pcc&period=YE&se=0&regnum=18906&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18906",
+      "year": "2024",
+      "legacyRowKeys": [
+        "bee0dc21b1022865f806e857002958eca7e388f5bdf544608ef847c24764718e"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=24&type=pcc&period=E&se=0&regnum=18906&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18906",
+      "year": "2025",
+      "legacyRowKeys": [
+        "b8996dd0dc52fd7ee83d1799db9e6ee2a6b5a3fb9894093b54d0b3ee0ecebb74"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18906&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "18908",
+      "year": "2025",
+      "legacyRowKeys": [
+        "9b27abbd3c1349e26c47520f4d0f4606a930da786a4e12ddf3d6f0a27efe1550",
+        "9e55fe48ba2cb9ab0fdcf4d4dd409d3e24efd64f33304b23167cbe27ad0b0862"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=18908&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "19045",
+      "year": "2025",
+      "legacyRowKeys": [
+        "d50e5f46ce2e53df16c8d3d622103ad3cec5e79f6b7957797859d1629718cf06"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=19045&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    },
+    {
+      "filerRegistration": "19056",
+      "year": "2025",
+      "legacyRowKeys": [
+        "f2a9c587c07dfe85d9e085c3af3aaf49e59ba273c91b4ce5d35d0eec992a26a4"
+      ],
+      "candidateReportUrls": [
+        "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&year=25&type=pcc&period=YE&se=0&regnum=19056&amend=0"
+      ],
+      "bulkArchiveLeads": [],
+      "status": "candidate_url_not_validated"
+    }
+  ]
+}

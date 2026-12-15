@@ -10,6 +10,7 @@ export const CLAIM_DUE_SCHEDULES_SQL = `
       SELECT fs.forecast_id, fs.next_run_at AS scheduled_for
         FROM forecast_schedules fs JOIN forecasts f ON f.id = fs.forecast_id
        WHERE ($2::text IS NULL OR fs.forecast_id::text = $2) AND fs.enabled = true AND fs.next_run_at <= now() AND f.archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM chambers c JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn' WHERE c.id=f.target_chamber_id)
          AND NOT EXISTS (SELECT 1 FROM forecast_resolutions r WHERE r.forecast_id=f.id)
          AND NOT EXISTS (SELECT 1 FROM forecast_snapshot_runs r WHERE r.forecast_id=f.id AND r.status='running')
        ORDER BY fs.next_run_at FOR UPDATE OF fs SKIP LOCKED LIMIT $1
@@ -44,6 +45,7 @@ export async function runScheduledForecasts(limit = 10, dependencies = { updateF
     try {
       const candidates = await dependencies.listSafeOutcomeCandidates(schedule.forecast_id, schedule.owner_user_id);
       let resolutionId: string | undefined;
+      if (candidates.length > 1) throw new Error('AMBIGUOUS_OUTCOME: multiple official passage candidates require independent reconciliation');
       if (candidates.length === 1) {
         await dependencies.resolveSafeForecastOutcome({ forecastId: schedule.forecast_id, ownerUserId: schedule.owner_user_id, voteEventId: candidates[0].id });
         const resolution = await pool.query<{ id: string }>('SELECT id FROM forecast_resolutions WHERE forecast_id = $1', [schedule.forecast_id]);

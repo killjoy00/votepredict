@@ -7,6 +7,46 @@ import { storeBlob } from './2027-daily-collection';
 export const PRESEASON_LIMITS=Object.freeze({sources:29,maxPageBytes:2*1024*1024,maxBytes:32*1024*1024,timeoutMs:10000,runMs:6*60*1000});
 export const PRESEASON_RECEIPT_TYPE='application/vnd.votepredict.2027-preseason-source-review+json';
 export const PRESEASON_EVENT_TYPE='application/vnd.votepredict.2027-preseason-archive-event+json';
+/** #1697: owner-authorized ten sequential historical acquisitions per Chicago day.
+ * This is a transaction-scoped check: caller must hold the existing restricted
+ * archive advisory transaction lock. Other batches keep their one-start cap.
+ * Every shared start consumes a slot, even a terminal partial failure.
+ */
+export const HISTORICAL_DAILY_BATCH_LIMIT=10;
+// Only the nine pinned Minnesota detail subsets receive this exception.
+export const MN_DETAIL_SOURCE_LIMIT=75;
+export const isMnDetailArchiveBatch=(batch:string)=>/^mn-detail-original-[1-9]$/.test(batch);
+export const isMnOversizeArchiveBatch=(batch:string)=>/^mn-oversize-original-[1-4]$/.test(batch);
+export const historicalArchiveBatch=(batch:string)=>/^(government-document-1|government-house-[1-7]|state-original-(?:[1-9]|[12][0-9]|3[0-5]|olson-gambling-closeout)|supplemental-original-[1-4]|additional-mn-original-[1-6]|mn-detail-original-[1-9]|mn-oversize-original-[1-4]|gambling-original-[12]|blaine-municipal-original-1)$/.test(batch);
+export function validateArchiveDailySlot(batch:string,day:string,row:{day:string;starts:number;unreconciled:number}|undefined){
+ const historical=historicalArchiveBatch(batch);
+ if(!row||row.day!==day||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isSafeInteger(row.starts)||row.starts<0||row.unreconciled!==0||row.starts>=(historical?HISTORICAL_DAILY_BATCH_LIMIT:1)||(historical&&(day<'2026-12-06'||day>='2027-01-12')))throw Error('Preseason archive daily slot unavailable');
+}
+export async function assertArchiveDailySlot(client:Pick<PoolClient,'query'>,batch:string,day:string){
+ const row=(await client.query<{day:string;starts:number;unreconciled:number}>(String.raw`
+ WITH events AS MATERIALIZED (
+  SELECT sha256,body,convert_from(body,'UTF8')::jsonb AS v
+  FROM evidence_content_blobs WHERE media_type=$1 AND octet_length(body)<=131072
+  AND accepted_at>=($2::text::date::timestamp AT TIME ZONE 'America/Chicago')
+  AND accepted_at<(($2::text::date+1)::timestamp AT TIME ZONE 'America/Chicago')
+ ), starts AS (
+  SELECT * FROM events WHERE v->>'state'='started'
+ )
+ SELECT (now() AT TIME ZONE 'America/Chicago')::date::text AS day,
+ count(*)::int AS starts,
+ count(*) FILTER (WHERE encode(sha256(s.body),'hex')<>s.sha256
+  OR s.v->>'day' IS DISTINCT FROM $2::text
+  OR coalesce(s.v->>'runId','') !~ '^[0-9]{1,20}:1$'
+  OR coalesce(s.v->>'batch','')=''
+  OR (SELECT count(*) FROM starts d WHERE d.v->>'runId'=s.v->>'runId')<>1
+  OR (SELECT count(*) FROM events e WHERE e.v->>'state' IN ('completed','partial_failure')
+    AND e.v->>'runId'=s.v->>'runId' AND e.v->>'batch'=s.v->>'batch'
+    AND e.v->>'day'=s.v->>'day' AND encode(sha256(e.body),'hex')=e.sha256)<>1
+ )::int AS unreconciled FROM starts s`,[PRESEASON_EVENT_TYPE,day])).rows[0];
+ validateArchiveDailySlot(batch,day,row);
+ return row.starts;
+}
+
 const hash=(bytes:Buffer|string)=>createHash('sha256').update(bytes).digest('hex');
 const rosterDigest='3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
 type RosterMember={lrlId:string;seat:string;name:string;electionName:string};
@@ -119,8 +159,9 @@ export async function retainPreseasonSourceInTransaction(client:Pick<PoolClient,
     receipt.publisher!==target.publisher||!/^\d{1,20}:1$/.test(receipt.runId)||!Number.isFinite(Date.parse(receipt.observedAt))||
     receipt.rawBodyRetained||receipt.reviewRequired!==true||receipt.servingEligible!==false||receipt.canonicalWriteAllowed!==false||receipt.modelWeight!==0||
     raw.length<1||raw.length>PRESEASON_LIMITS.maxPageBytes||raw.length!==receipt.bodyBytes||hash(raw)!==receipt.bodySha256)throw Error('Invalid preseason source receipt');
-  if(target.kind==='published_education_questionnaire_pdf'&&(raw.length<300||raw.subarray(0,5).toString('ascii')!=='%PDF-'||receipt.identityNameMentioned!==true))throw Error('Invalid education original');
-  await storeBlob(client,raw,target.kind==='published_education_questionnaire_pdf'?'application/pdf':'application/octet-stream',target.kind==='published_education_questionnaire_pdf');
+  const pdf=target.kind==='published_education_questionnaire_pdf'||target.kind==='historical_government_document_pdf';
+  if(pdf&&(raw.length<300||raw.subarray(0,5).toString('ascii')!=='%PDF-'||receipt.identityNameMentioned!==true))throw Error('Invalid PDF original');
+  await storeBlob(client,raw,pdf?'application/pdf':'application/octet-stream',pdf);
     const digest=await storeBlob(client,Buffer.from(JSON.stringify({...receipt,rawBodyRetained:true})),PRESEASON_RECEIPT_TYPE,true);
     const accepted=(await client.query<{accepted_at:Date}>('SELECT accepted_at FROM evidence_content_blobs WHERE sha256=$1',[digest])).rows[0]?.accepted_at;
     if(!accepted||Math.abs(accepted.getTime()-Date.parse(receipt.observedAt))>300000)throw Error('Preseason archive acceptance clock mismatch');
@@ -131,4 +172,15 @@ export async function retainPreseasonSource(db:Pick<Pool,'connect'>,target:Prese
   const client=await db.connect();
   try{await client.query('BEGIN');const digest=await retainPreseasonSourceInTransaction(client,target,receipt,raw);await client.query('COMMIT');return digest;}
   catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
+}
+
+/** Match the new historical receipt reader's authenticated terminal envelope.
+ * Legacy policy/education events retain their original format. */
+export function governmentArchiveTerminalEvent(runId:string,day:string,summary:{batch:string;targets:number;rawBodiesRetained:number;previouslyArchived:number;failed:number;servingEvidenceCreated:number;newVotesInserted?:number}){
+ if(!/^\d{1,20}:1$/.test(runId)||!/^\d{4}-\d{2}-\d{2}$/.test(day)||
+  !historicalArchiveBatch(summary.batch)||
+  ![summary.targets,summary.rawBodiesRetained,summary.previouslyArchived,summary.failed].every(n=>Number.isSafeInteger(n)&&n>=0)||
+  summary.targets<1||summary.targets>(isMnDetailArchiveBatch(summary.batch)?MN_DETAIL_SOURCE_LIMIT:PRESEASON_LIMITS.sources)||summary.rawBodiesRetained+summary.previouslyArchived+summary.failed!==summary.targets||
+  summary.servingEvidenceCreated!==0||((summary.batch.startsWith('government-house-')||summary.batch.startsWith('state-original-')||summary.batch.startsWith('supplemental-original-')||summary.batch.startsWith('additional-mn-original-')||isMnDetailArchiveBatch(summary.batch)||isMnOversizeArchiveBatch(summary.batch)||/^gambling-original-[12]$/.test(summary.batch)||summary.batch==='blaine-municipal-original-1')&&summary.newVotesInserted!==0))throw Error('Invalid government archive terminal summary');
+ return {schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch:summary.batch,state:summary.failed?'partial_failure':'completed',auth:'existing-protected-neon-role-switch',summary};
 }

@@ -221,7 +221,7 @@ test('v2 validates 49 exact public district rows and rejects private source fiel
 });
 test('workflow limited to one new owner exact trigger, presecret full CI, SHA original proof, no artifact/private rows',()=>{
  const y=readFileSync('.github/workflows/senate-864-2026-49-incumbent-existing-neon-parity-v2.yml','utf8');
- assert.match(y,/issue_comment:/);
+ assert.doesNotMatch(y,/^  issue_comment:/m);
  assert.match(y,/github.event.comment.user.login == 'killjoy00'/);
  assert.match(y,/github.event.issue.number == 864/);
  assert.match(y,/campaign-864-2026-49-incumbents-detail-readonly-20261013-v2/);

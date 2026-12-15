@@ -41,11 +41,12 @@ This disables automatic Git deployments entirely.
 
 For any future independently authorized manual release:
 
-1. First confirm the target `main` SHA has green CI, including migrations, typecheck, tests, build and production dependency audit. The current manual workflow does **not** independently enforce a green-CI trigger.
-2. An explicitly authorized operator manually starts the workflow on that exact current `main` commit with affirmative `run_vercel=true`. The workflow verifies its checked-out SHA and checks that it is still current `main`.
-3. The workflow currently invokes `scripts/prepare-production-cron.ts` before remote deployment. That script may **create production CRON_SECRET / FORECAST_BATCH_SIZE environment variables**, so the deployment itself contacts the Vercel control plane and must not be treated as a passive check.
-4. One authorized `vercel deploy --prod` is then performed and its URL/SHA recorded. Audit/evidence merges alone never justify a production release.
-5. If a release is actually approved, verify the exact deployment and health using only the separately approved bounded smoke plan. Do not revive previous deploy -> smoke -> forecast -> opening-day -> refresh fan-out.
+1. Confirm the intended current `main` SHA has green CI, and independently approved release evidence. The manual workflow runs `scripts/check-release-ci.ts` before deploying and rechecks the current branch.
+2. An explicitly authorized operator dispatches that exact `main` with `run_vercel=true` and a documented reason. The workflow uses a single concurrency group and verifies the checkout, CI and current-head identity. No routine evidence workflow may dispatch it.
+3. The workflow performs the production database migration-ledger/fingerprint gate and a remote Vercel build with the execution mode set to readiness. It does not call the old cron-preparation script.
+4. It stages one deployment using `vercel deploy --prod --skip-domain`; record its deployment ID and Git SHA. It does not promote the production alias.
+5. Under the separate approved acceptance plan, verify staged binding, read-only authenticated and unauthenticated behavior, and runtime logs. Require verified live cron state and quota headroom; do not run mutation-capable production smoke, forecasting or Deep.
+6. A separately authorized operator may promote only the independently accepted deployment; verify the domain mapping and retain the previous known-good deployment for authorized rollback. Recheck gates if main changes. No promotion or rollback is authorized by the runbook itself.
 
 Source-controlled `vercel.json` has `git.deploymentEnabled=false` and no `crons` declaration. **An older deployed cron may still exist:** the live Vercel cron state is **unverified**. #732 owns any future safe verification or removal; a changed repository file is not proof of live shutdown.
 
@@ -63,7 +64,7 @@ Source-controlled `vercel.json` has `git.deploymentEnabled=false` and no `crons`
 
 VotePredict requires production secrets during the Next.js build/runtime configuration path. `vercel env pull` may intentionally return `[SENSITIVE]` placeholders for secret values, so a local `vercel build --prod` can fail even when the real Vercel production build is healthy.
 
-The release workflow therefore uses Vercel's **remote production build** (`vercel deploy --prod`) so secret values remain server-side and available in the production environment.
+The release workflow therefore uses Vercel's **remote production build** (`vercel deploy --prod --skip-domain`) so secret values remain server-side and available in the production environment.
 
 ## Maintenance and audit tooling
 

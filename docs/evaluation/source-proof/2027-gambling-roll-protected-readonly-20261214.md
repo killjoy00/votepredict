@@ -1,0 +1,13 @@
+# #1696 exact primary correction preflight
+
+The 251 source choices and 4 event keys are pinned to the corrected research replay. The separate #1792 capture manifest pins the same two original PDF SHA-256 and length pairs (31,374,970 bytes). The 2025 source crosswalk names `20250423.pdf`; the actual captured original is `20250423023.pdf` with identical pinned SHA-256 and length. Do not infer equivalence from URL spelling alone.
+
+The new workflow is keyless on PR and ordinary main pushes. After normal exact-head CI and serialized main clearance, merge without an activation marker. A separate expected-head main commit with the sole marker `VOTEPREDICT_GAMBLING_ROLL_PREFLIGHT_V1` enables one protected read-only primary snapshot. It shares the existing archive concurrency group; never overlap an active protected operation or advance main during it. No new archive start, role, secret, schema, or mutation. The protected snapshot verifies exact project/branch/endpoint/database identity, current main, repeatable-read read-only primary transaction, named event and choice readback, dependent resolution/paper links, and actual PDF bytes, exact receipt flags and unique start/terminal ledger pair for the existing #1792 batch. The output contains metadata and discrepancy flags only. Missing retention is a reported blocker, not a success. A clean snapshot still sets writeReady=false, and does not certify a future writer or release. Check the exact artifact before any next step. No external outreach.
+
+
+After #1792 merges, the same snapshot checks all 17 body fingerprints, receipts, terminal ledger pairs, the existing Chicago-day daily-slot gate and advisory-lock inventory. Reports absent, verified retained, or conflicting state per batch and at most one eligible next batch. Read-only only; does not reserve a slot. Before activation require current main, no protected operation, fresh successful readback, and the archive writer's existing in-transaction lock/slot/absence rechecks. Retire the public Blaine capture workflow after run 49448484209; keep the script and original artifact provenance.
+
+
+## December 14 protected primary snapshot request
+
+Exact integrated revision `ed82f3ef39af8f9dabad385004474cc44ae48d8f` passed ordinary CI and keyless preflight. Request only the reviewed bounded primary snapshot: four historical roll events, 251 named choices, both frozen archive batches (17 originals), existing daily slot and locks, and dependent links. No archive activation, mutation, forecast admission or release. Preserve the exact-main gate and artifact receipt. The activation line belongs only in the reviewed merge commit, not this branch.

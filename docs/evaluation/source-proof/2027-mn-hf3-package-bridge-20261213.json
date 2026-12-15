@@ -1,0 +1,94 @@
+{
+  "schema": "mn-hf3-package-reference-bridge-v1",
+  "qualification": "Scoped crosswalk to previously reviewed package context only. Not independent certification, original retention, current position, canonical or serving admission. The existing live receipt and accepted-checkpoint reader must authorize both originals before display.",
+  "inputs": {
+    "contractBlob": "09e7ca211e46158161590b6410fb38cdcf81ba7b",
+    "baselineBlob": "5e751d46dbc247a4d9278c30a871abe409b6ca86",
+    "closeoutBlob": "02c8ad45b490f645633addf0649ffbd065d9eb38",
+    "reviewedStagedBlob": "eca3103177621dc795a584f06a7894854edcb98d"
+  },
+  "pins": [
+    {
+      "key": "15496:253:HF3:2020-07-20:338:2",
+      "lrlId": "15496",
+      "reference": "governmentVotePackageHandoffs:1",
+      "disposition": "package",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "qualification": "Omnibus final passage as amended; 75–57 failed the required three-fifths threshold. Includes lawful gambling taxes, not an individual provision or current position.",
+      "date": "2020-07-20",
+      "choice": "nay",
+      "tally": [
+        75,
+        57
+      ],
+      "question": "The question was taken on the passage of the bill and the roll was called. There were 75 yeas and 57 nays as follows:",
+      "outcome": "Not having received the constitutionally required three-fifths vote, the bill, as amended, was not passed.",
+      "locator": {
+        "firstPrintedPage": 338,
+        "lastPrintedPage": 338,
+        "detailPage": "338"
+      },
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+        "sha256": "ce8f0e9e92f3d581733ef8bee61c2ddfae48459842e0e975daaaa442bdadd1c7",
+        "bytes": 93407
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm",
+        "sha256": "7e96b443d0bc9041059c54977d17b8590f787e93d34710adc1a6741d5293db0b",
+        "bytes": 1921898
+      },
+      "namedListSha256": "6b4cfd0e9a595102a6e212088129952c34a9a8f985a56ac2b08a3ec3b993a3b0",
+      "layoutSequenceSha256": "731d113b91012c42aa7de8399d024a284e5648f9691b70be1664452addda7bb8",
+      "layoutBlock": 3133,
+      "proofRow": 490,
+      "priorSemantic": "reviewed-staged",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    },
+    {
+      "key": "15524:253:HF3:2020-07-20:338:2",
+      "lrlId": "15524",
+      "reference": "governmentVotePackageHandoffs:1",
+      "disposition": "package",
+      "topics": [
+        "tax_revenue_regulation"
+      ],
+      "qualification": "Omnibus final passage as amended; 75–57 failed the required three-fifths threshold. Includes lawful gambling taxes, not an individual provision or current position.",
+      "date": "2020-07-20",
+      "choice": "yea",
+      "tally": [
+        75,
+        57
+      ],
+      "question": "The question was taken on the passage of the bill and the roll was called. There were 75 yeas and 57 nays as follows:",
+      "outcome": "Not having received the constitutionally required three-fifths vote, the bill, as amended, was not passed.",
+      "locator": {
+        "firstPrintedPage": 338,
+        "lastPrintedPage": 338,
+        "detailPage": "338"
+      },
+      "detailSource": {
+        "url": "https://www.house.mn.gov/Votes/Details?SessionKey=253&BillNumber=HF0003",
+        "sha256": "ce8f0e9e92f3d581733ef8bee61c2ddfae48459842e0e975daaaa442bdadd1c7",
+        "bytes": 93407
+      },
+      "journalSource": {
+        "url": "https://www.house.mn.gov/cco/journals/2019-20/J0720003.htm",
+        "sha256": "7e96b443d0bc9041059c54977d17b8590f787e93d34710adc1a6741d5293db0b",
+        "bytes": 1921898
+      },
+      "namedListSha256": "6b4cfd0e9a595102a6e212088129952c34a9a8f985a56ac2b08a3ec3b993a3b0",
+      "layoutSequenceSha256": "731d113b91012c42aa7de8399d024a284e5648f9691b70be1664452addda7bb8",
+      "layoutBlock": 3133,
+      "proofRow": 844,
+      "priorSemantic": "reviewed-staged",
+      "originalsVerifiedForAdmission": false,
+      "servingEligible": false,
+      "modelWeight": 0
+    }
+  ]
+}

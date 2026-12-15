@@ -20,14 +20,17 @@ test('2027 production-evidence seeding and passage-fragility shadow activate on 
     await client.query(`CREATE SCHEMA ${schema}`);
     await client.query(`SET search_path TO ${schema}`);
     await client.query(`
+      CREATE TABLE jurisdictions (id text PRIMARY KEY,slug text NOT NULL UNIQUE);
       CREATE TABLE legislative_sessions (
         id text PRIMARY KEY,
         slug text NOT NULL,
-        is_current boolean NOT NULL DEFAULT false
+        is_current boolean NOT NULL DEFAULT false,
+        jurisdiction_id text NOT NULL
       );
       CREATE TABLE chambers (
         id text PRIMARY KEY,
-        slug text NOT NULL
+        slug text NOT NULL,
+        jurisdiction_id text NOT NULL
       );
       CREATE TABLE bills (
         id text PRIMARY KEY,
@@ -96,9 +99,10 @@ test('2027 production-evidence seeding and passage-fragility shadow activate on 
     `);
 
     await client.query(`
-      INSERT INTO legislative_sessions(id, slug, is_current)
-      VALUES ('s25', '2025-2026', false), ('s27', '2027-2028', true);
-      INSERT INTO chambers(id, slug) VALUES ('house', 'house'), ('senate', 'senate');
+      INSERT INTO jurisdictions VALUES ('mn','us-mn'),('tx','us-tx');
+      INSERT INTO legislative_sessions(id, slug, is_current,jurisdiction_id)
+      VALUES ('s25', '2025-2026', false,'mn'), ('s27', '2027-2028', true,'mn'), ('tx27','2027-2028',true,'tx');
+      INSERT INTO chambers(id, slug,jurisdiction_id) VALUES ('house', 'house','mn'), ('senate', 'senate','mn'),('tx-house','house','tx');
       INSERT INTO memberships(id, session_id, chamber_id, legislator_id, party)
       VALUES ('m1', 's27', 'house', 'l1', 'A'), ('m2', 's27', 'house', 'l2', 'B');
 
@@ -107,7 +111,8 @@ test('2027 production-evidence seeding and passage-fragility shadow activate on 
         ('eligible', 's27', 'house', 'HF1', '{"revisorUniverse":true,"revisorLiveStatus":{"currentVersionKind":"engrossment"}}', 'First engrossment', '2027-01-05'),
         ('passage-blocked', 's27', 'house', 'HF2', '{"revisorUniverse":true,"revisorLiveStatus":{"currentVersionKind":"engrossment","passageActionObserved":true}}', 'First engrossment', '2027-01-06'),
         ('not-engrossed', 's27', 'house', 'HF3', '{"revisorUniverse":true,"revisorLiveStatus":{"currentVersionKind":"introduced"}}', 'Introduced', '2027-01-07'),
-        ('old-session', 's25', 'house', 'HF4', '{"revisorUniverse":true,"revisorLiveStatus":{"currentVersionKind":"engrossment"}}', 'First engrossment', '2026-01-07');
+        ('old-session', 's25', 'house', 'HF4', '{"revisorUniverse":true,"revisorLiveStatus":{"currentVersionKind":"engrossment"}}', 'First engrossment', '2026-01-07'),
+        ('foreign-eligible','tx27','tx-house','HF1','{"revisorUniverse":true,"revisorLiveStatus":{"currentVersionKind":"engrossment"}}','First engrossment','2027-01-05');
     `);
 
     const appClient = {
@@ -136,6 +141,7 @@ test('2027 production-evidence seeding and passage-fragility shadow activate on 
 
     const reseed = await ensureProspectiveEvidenceForecasts();
     assert.equal(reseed.seededForecasts, 0);
+    assert.equal((await client.query("SELECT count(*)::int n FROM forecasts WHERE bill_id='foreign-eligible'")).rows[0].n,0);
 
     const forecast = await client.query<{ id: string }>(`
       INSERT INTO forecasts(owner_user_id, target_type, target_kind, conditional_on, bill_id, target_chamber_id, session_id, status)
@@ -156,11 +162,16 @@ test('2027 production-evidence seeding and passage-fragility shadow activate on 
         ($1::uuid, 'm2', 0.35, '[]')
     `, [revisionId]);
 
+    const foreignForecast=(await client.query<{id:string}>(`INSERT INTO forecasts(owner_user_id,target_type,target_kind,bill_id,target_chamber_id,session_id,status) VALUES('owner','bill','house_floor_passage','foreign-eligible','tx-house','tx27','active') RETURNING id::text`)).rows[0].id;
+    const foreignRevision='20000000-0000-0000-0000-000000000002';
+    await client.query(`INSERT INTO forecast_revisions SELECT $1::uuid,$2::uuid,model_version,generated_at,passage_probability,metadata,research_mode FROM forecast_revisions WHERE id=$3::uuid`,[foreignRevision,foreignForecast,revisionId]);
+    await client.query(`INSERT INTO forecast_member_predictions(revision_id,membership_id,yes_probability,facts) SELECT $1::uuid,membership_id,yes_probability,facts FROM forecast_member_predictions WHERE revision_id=$2::uuid`,[foreignRevision,revisionId]);
     const rehearsalPool = { query: client.query.bind(client) } as unknown as Pool;
     const captured = await captureProspectivePassageFragilityShadows(rehearsalPool);
     assert.equal(captured.productionAction, 'none');
     assert.equal(captured.eligibleRevisions, 1);
     assert.equal(captured.capturedRevisions, 1);
+    assert.equal((await client.query("SELECT metadata ? 'passageFragilityShadow' AS captured FROM forecast_revisions WHERE id=$1",[foreignRevision])).rows[0].captured,false);
 
     const revision = await client.query(`
       SELECT metadata->'passageFragilityShadow' AS shadow

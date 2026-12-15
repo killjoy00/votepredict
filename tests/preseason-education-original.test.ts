@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {educationReviewTargets,educationReceipt,educationLedger,verifiedEducationPdf,readEducationOriginal,type BlobRow} from '../src/legislators/preseason-education-original.js';
+import {educationReviewTargets,educationOriginalHref,educationReceipt,educationLedger,verifiedEducationPdf,readEducationOriginal,type BlobRow} from '../src/legislators/preseason-education-original.js';
 import {ROSTER_SHA} from '../src/legislators/preseason-preview.js';
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
 const record=(media_type:string,v:unknown):BlobRow=>{const body=Buffer.from(JSON.stringify(v));return {body,media_type,sha256:sha(body)};};
@@ -51,4 +51,11 @@ test('reader rejects arbitrary identity before connecting, checks exact data in 
   assert.equal(await readEducationOriginal(pool,'../other'),undefined);assert.equal(sql.length,0);
   const result=await readEducationOriginal(pool,target.lrlId);assert.deepEqual(result?.pdf,pdf);
   assert.equal(sql[0],'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');assert.equal(sql.at(-1),'ROLLBACK');assert.equal(released,true);
+});
+
+test('profile link is scoped to exact pinned member and source, not an arbitrary original',()=>{
+ assert.equal(educationOriginalHref(target.lrlId,target.sourceUrl),'/api/legislators/preseason/'+target.lrlId+'/education-original');
+ assert.equal(educationOriginalHref(targets[1].lrlId,target.sourceUrl),undefined);
+ assert.equal(educationOriginalHref(target.lrlId,target.sourceUrl+'?changed=1'),undefined);
+ assert.equal(educationOriginalHref('../other',target.sourceUrl),undefined);
 });

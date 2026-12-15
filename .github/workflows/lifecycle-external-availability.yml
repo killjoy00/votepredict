@@ -1,8 +1,6 @@
 name: Lifecycle external availability audit
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

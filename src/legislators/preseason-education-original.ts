@@ -31,6 +31,14 @@ export function educationReviewTargets():EducationReviewTarget[]{
     return {lrlId:s.lrlId,seat:s.seat,name:s.name,sourceUrl:s.url,batch:i<16?'education-1':'education-2'};
   });
 }
+// Link only the member's exact pinned publisher URL; the private route
+// still independently checks authorization, ledger, digest and PDF bytes.
+export function educationOriginalHref(lrlId:string,sourceUrl:string):string|undefined{
+  try{
+    const target=educationReviewTargets().find(t=>t.lrlId===lrlId&&t.sourceUrl===sourceUrl);
+    return target?'/api/legislators/preseason/'+target.lrlId+'/education-original':undefined;
+  }catch{return undefined;}
+}
 function checkedMetadata(row:BlobRow,type:string):Obj|undefined{
   if(row.media_type!==type||!Buffer.isBuffer(row.body)||row.body.length<1||row.body.length>MAX_METADATA||
     !isSha(row.sha256)||hash(row.body)!==row.sha256)return;

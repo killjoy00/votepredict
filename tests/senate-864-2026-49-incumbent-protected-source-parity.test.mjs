@@ -217,7 +217,7 @@ test('only sanitized bounded district status can pass keyless validation; no URL
 });
 test('workflow source does not authorize arbitrary private SQL export or background schedule',()=>{
  const wf=readFileSync('.github/workflows/senate-864-2026-49-incumbent-existing-neon-parity.yml','utf8');
- assert.match(wf,/issue_comment:/);
+ assert.doesNotMatch(wf,/^  issue_comment:/m);
  assert.match(wf,/github.event.comment.user.login == 'killjoy00'/);
  assert.match(wf,/github.event.issue.number == 864/);
  assert.match(wf,/evidence-readonly-sandbox/);

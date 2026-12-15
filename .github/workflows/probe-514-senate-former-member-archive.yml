@@ -1,8 +1,6 @@
 name: Probe #514 former Senate member archives
 
 on:
-  issue_comment:
-    types: [created, edited]
   workflow_dispatch:
 
 permissions:

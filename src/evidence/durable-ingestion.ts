@@ -173,11 +173,12 @@ async function resolveSourceScope(client: PoolClient, source: DurableSourceDescr
 async function resolveMembership(
   client: PoolClient,
   target: DurableEvidenceTarget | undefined,
-  publishedAt?: string,
+  publishedAt: string | undefined,
+  jurisdictionId: string,
 ): Promise<string | null> {
   if (!target) return null;
   if (target.membershipId) {
-    return scalarId(client, `SELECT id::text FROM memberships WHERE id = $1::uuid`, [target.membershipId], `Membership ${target.membershipId}`);
+    return scalarId(client, `SELECT m.id::text FROM memberships m JOIN legislators l ON l.id=m.legislator_id JOIN legislative_sessions s ON s.id=m.session_id JOIN chambers c ON c.id=m.chamber_id WHERE m.id=$1::uuid AND l.jurisdiction_id=$2 AND s.jurisdiction_id=$2 AND c.jurisdiction_id=$2`, [target.membershipId,jurisdictionId], `Membership ${target.membershipId}`);
   }
   if (!target.memberName && !target.legislatorExternalKey) return null;
   const occurredOn = target.occurredOn ?? publishedAt;
@@ -187,7 +188,8 @@ async function resolveMembership(
       JOIN legislators l ON l.id = m.legislator_id
       JOIN legislative_sessions s ON s.id = m.session_id
       JOIN chambers c ON c.id = m.chamber_id
-     WHERE ($1::text IS NULL OR lower(l.name) = lower($1))
+     WHERE l.jurisdiction_id=$6 AND s.jurisdiction_id=$6 AND c.jurisdiction_id=$6
+       AND ($1::text IS NULL OR lower(l.name) = lower($1))
        AND ($2::text IS NULL OR l.external_key = $2)
        AND ($3::text IS NULL OR s.slug = $3)
        AND ($4::text IS NULL OR c.slug = $4)
@@ -204,22 +206,23 @@ async function resolveMembership(
     target.sessionSlug ?? null,
     target.chamberSlug ?? null,
     occurredOn ?? null,
+    jurisdictionId,
   ]);
   return result.rows.length === 1 ? result.rows[0].id : null;
 }
 
-async function resolveBill(client: PoolClient, target: DurableEvidenceTarget | undefined): Promise<string | null> {
+async function resolveBill(client: PoolClient, target: DurableEvidenceTarget | undefined, jurisdictionId: string): Promise<string | null> {
   if (!target) return null;
-  if (target.billId) return scalarId(client, `SELECT id::text FROM bills WHERE id = $1::uuid`, [target.billId], `Bill ${target.billId}`);
+  if (target.billId) return scalarId(client, `SELECT b.id::text FROM bills b JOIN legislative_sessions s ON s.id=b.session_id WHERE b.id=$1::uuid AND s.jurisdiction_id=$2`, [target.billId,jurisdictionId], `Bill ${target.billId}`);
   if (!target.billIdentifier) return null;
   const result = await client.query<{ id: string }>(`
     SELECT b.id::text
       FROM bills b
       JOIN legislative_sessions s ON s.id = b.session_id
-     WHERE upper(b.identifier) = upper($1)
+     WHERE s.jurisdiction_id=$3 AND upper(b.identifier) = upper($1)
        AND ($2::text IS NULL OR s.slug = $2)
      ORDER BY s.starts_on DESC NULLS LAST
-     LIMIT 2`, [target.billIdentifier, target.sessionSlug ?? null]);
+     LIMIT 2`, [target.billIdentifier, target.sessionSlug ?? null,jurisdictionId]);
   return result.rows.length === 1 ? result.rows[0].id : null;
 }
 
@@ -235,6 +238,7 @@ async function persistSourceDocument(client: PoolClient, source: DurableSourceDe
     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb)
     ON CONFLICT (source_url, content_sha256)
     DO UPDATE SET metadata = source_documents.metadata || EXCLUDED.metadata
+    WHERE source_documents.jurisdiction_id=EXCLUDED.jurisdiction_id
     RETURNING id::text`, [
     jurisdictionId,
     sessionId,
@@ -246,6 +250,7 @@ async function persistSourceDocument(client: PoolClient, source: DurableSourceDe
     source.httpStatus ?? 200,
     JSON.stringify(source.metadata ?? {}),
   ]);
+  if(result.rows.length!==1)throw Error('Evidence original belongs to another jurisdiction');
   return result.rows[0].id;
 }
 
@@ -268,6 +273,7 @@ async function persistSupersessionRelationships(input: {
        AND prior.metadata ? 'evidenceSeriesKey' AND prior.metadata->>'evidenceSeriesKey' = $3
        AND prior.membership_id IS NOT DISTINCT FROM $4::uuid
        AND prior.bill_id IS NOT DISTINCT FROM $5::uuid
+       AND prior_source.jurisdiction_id=current_source.jurisdiction_id
        AND prior_source.fetched_at < current_source.fetched_at
        AND NOT EXISTS (
          SELECT 1 FROM evidence_relationships existing_rel
@@ -287,6 +293,7 @@ async function persistSupersessionRelationships(input: {
        AND newer_item.metadata ? 'evidenceSeriesKey' AND newer_item.metadata->>'evidenceSeriesKey' = $3
        AND newer_item.membership_id IS NOT DISTINCT FROM $4::uuid
        AND newer_item.bill_id IS NOT DISTINCT FROM $5::uuid
+       AND newer_source.jurisdiction_id=current_source.jurisdiction_id
        AND newer_source.fetched_at > current_source.fetched_at
        AND NOT EXISTS (
          SELECT 1 FROM evidence_relationships existing_rel
@@ -306,6 +313,7 @@ export async function persistDurableEvidence(
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    const {jurisdictionId}=await resolveSourceScope(client,source);
     const sourceDocumentId = await persistSourceDocument(client, source);
     const evidenceItemIds: string[] = [];
     const unresolvedTargets: Array<{ claim: string; reason: string }> = [];
@@ -315,8 +323,8 @@ export async function persistDurableEvidence(
 
     for (const inputDraft of drafts) {
       const draft = normalizeDurableEvidenceDraftForSource(source, inputDraft);
-      const membershipId = await resolveMembership(client, draft.target, draft.publishedAt);
-      const billId = await resolveBill(client, draft.target);
+      const membershipId = await resolveMembership(client, draft.target, draft.publishedAt,jurisdictionId);
+      const billId = await resolveBill(client, draft.target,jurisdictionId);
       if ((draft.target?.memberName || draft.target?.legislatorExternalKey) && !membershipId) {
         const identity = draft.target.legislatorExternalKey ?? draft.target.memberName ?? 'unknown';
         unresolvedTargets.push({ claim: draft.claim, reason: `membership:${identity}` });
@@ -378,7 +386,7 @@ export async function persistDurableEvidence(
           continue;
         }
       }
-      const existing = await client.query<{ id: string }>(`SELECT id::text FROM evidence_items WHERE metadata ? 'ingestionKey' AND metadata->>'ingestionKey' = $1 LIMIT 1`, [key]);
+      const existing = await client.query<{ id: string }>(`SELECT id::text FROM evidence_items WHERE metadata ? 'ingestionKey' AND metadata->>'ingestionKey' = $1 AND source_document_id=$2 LIMIT 1`, [key,sourceDocumentId]);
       if (existing.rows[0]) {
         if (seriesKey) {
           await client.query(`

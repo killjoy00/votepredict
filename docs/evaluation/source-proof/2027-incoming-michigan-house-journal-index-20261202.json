@@ -1,0 +1,1932 @@
+{
+  "schemaVersion": "2027-incoming-michigan-house-journal-index-v1",
+  "ownerIssue": 1697,
+  "lrlId": "15701",
+  "historicalName": "Richard Olson",
+  "historicalOffice": "Michigan House",
+  "historicalDistrict": "55",
+  "historicalParty": "R",
+  "historicalTerm": "2011-2012",
+  "identitySourceUrls": [
+    "https://mdoe.state.mi.us/legislators/Legislator/LegislatorDetail/4313",
+    "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"
+  ],
+  "officialIndexUrls": [
+    "https://legislature.mi.gov/Legislature/OfficialJournal?chamber=House&year=2011",
+    "https://www.legislature.mi.gov/Legislature/OfficialJournal?chamber=House&year=2012"
+  ],
+  "indexReview": "2011 publisher-index search text 1–104; 2012 opened publisher HTML 1–84. First/last 2012 PDF links checked; remaining candidate URLs derived from index date/number and official filename pattern, must verify exact publisher link and response. Official index/addenda not retained; not complete individual vote evidence.",
+  "counts": {
+    "journals2011": 104,
+    "journals2012": 84,
+    "numberedJournals": 188,
+    "knownFingerprint": 9,
+    "remainingUnprobed": 179,
+    "originalsRetained": 0
+  },
+  "scope": "Numbered daily journals only; separate certificate, annual index, addenda and committee records require distinct verification. No assertion that every journal contains a roll call or Olson vote. Do not acquire duplicate known PDFs.",
+  "rawBodyRetained": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "journals": [
+    {
+      "year": 2011,
+      "number": 1,
+      "date": "2011-01-12",
+      "printedFirstPage": 1,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-12-001.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 2,
+      "date": "2011-01-13",
+      "printedFirstPage": 35,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-13-002.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 3,
+      "date": "2011-01-18",
+      "printedFirstPage": 55,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-18-003.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 4,
+      "date": "2011-01-19",
+      "printedFirstPage": 65,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-19-004.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 5,
+      "date": "2011-01-20",
+      "printedFirstPage": 75,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-20-005.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 6,
+      "date": "2011-01-25",
+      "printedFirstPage": 81,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-25-006.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 7,
+      "date": "2011-01-26",
+      "printedFirstPage": 90,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-26-007.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 8,
+      "date": "2011-01-27",
+      "printedFirstPage": 97,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-01-27-008.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 9,
+      "date": "2011-02-01",
+      "printedFirstPage": 109,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-01-009.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 10,
+      "date": "2011-02-08",
+      "printedFirstPage": 119,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-08-010.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 11,
+      "date": "2011-02-09",
+      "printedFirstPage": 133,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-09-011.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 12,
+      "date": "2011-02-10",
+      "printedFirstPage": 141,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-10-012.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 13,
+      "date": "2011-02-15",
+      "printedFirstPage": 153,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-15-013.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 14,
+      "date": "2011-02-16",
+      "printedFirstPage": 163,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-16-014.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 15,
+      "date": "2011-02-17",
+      "printedFirstPage": 176,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-17-015.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 16,
+      "date": "2011-02-22",
+      "printedFirstPage": 189,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-22-016.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 17,
+      "date": "2011-02-23",
+      "printedFirstPage": 207,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-23-017.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 18,
+      "date": "2011-02-24",
+      "printedFirstPage": 235,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-02-24-018.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 19,
+      "date": "2011-03-01",
+      "printedFirstPage": 249,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-01-019.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 20,
+      "date": "2011-03-02",
+      "printedFirstPage": 259,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-02-020.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 21,
+      "date": "2011-03-03",
+      "printedFirstPage": 271,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-03-021.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 22,
+      "date": "2011-03-08",
+      "printedFirstPage": 281,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-08-022.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 23,
+      "date": "2011-03-09",
+      "printedFirstPage": 289,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-09-023.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 24,
+      "date": "2011-03-10",
+      "printedFirstPage": 301,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-10-024.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 25,
+      "date": "2011-03-15",
+      "printedFirstPage": 309,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-15-025.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 26,
+      "date": "2011-03-16",
+      "printedFirstPage": 329,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-16-026.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 27,
+      "date": "2011-03-17",
+      "printedFirstPage": 343,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-17-027.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 28,
+      "date": "2011-03-22",
+      "printedFirstPage": 357,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-22-028.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 29,
+      "date": "2011-03-23",
+      "printedFirstPage": 375,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-23-029.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 30,
+      "date": "2011-03-24",
+      "printedFirstPage": 407,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-03-24-030.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 31,
+      "date": "2011-04-12",
+      "printedFirstPage": 427,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-04-12-031.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 32,
+      "date": "2011-04-13",
+      "printedFirstPage": 445,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-04-13-032.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 33,
+      "date": "2011-04-14",
+      "printedFirstPage": 459,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-04-14-033.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 34,
+      "date": "2011-04-21",
+      "printedFirstPage": 471,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-04-21-034.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 35,
+      "date": "2011-04-26",
+      "printedFirstPage": 477,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-04-26-035.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 36,
+      "date": "2011-04-27",
+      "printedFirstPage": 491,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-04-27-036.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 37,
+      "date": "2011-04-28",
+      "printedFirstPage": 541,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-04-28-037.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 38,
+      "date": "2011-05-03",
+      "printedFirstPage": 561,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-03-038.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 39,
+      "date": "2011-05-04",
+      "printedFirstPage": 573,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-04-039.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 40,
+      "date": "2011-05-05",
+      "printedFirstPage": 599,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-05-040.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 41,
+      "date": "2011-05-10",
+      "printedFirstPage": 617,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-10-041.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 42,
+      "date": "2011-05-11",
+      "printedFirstPage": 633,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-11-042.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 43,
+      "date": "2011-05-12",
+      "printedFirstPage": 646,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-12-043.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 44,
+      "date": "2011-05-17",
+      "printedFirstPage": 697,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-17-044.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 45,
+      "date": "2011-05-18",
+      "printedFirstPage": 715,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-18-045.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 46,
+      "date": "2011-05-19",
+      "printedFirstPage": 729,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-19-046.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 47,
+      "date": "2011-05-24",
+      "printedFirstPage": 741,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-24-047.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 48,
+      "date": "2011-05-25",
+      "printedFirstPage": 815,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-25-048.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 49,
+      "date": "2011-05-26",
+      "printedFirstPage": 939,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-26-049.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 50,
+      "date": "2011-05-31",
+      "printedFirstPage": 1339,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-05-31-050.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 51,
+      "date": "2011-06-01",
+      "printedFirstPage": 1349,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-01-051.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 52,
+      "date": "2011-06-07",
+      "printedFirstPage": 1355,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-07-052.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 53,
+      "date": "2011-06-08",
+      "printedFirstPage": 1367,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-08-053.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 54,
+      "date": "2011-06-09",
+      "printedFirstPage": 1389,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-09-054.pdf",
+      "urlStatus": "keyless_pdf_fingerprint_confirmed",
+      "originalRetained": false,
+      "keylessSha256": "47b27403385d6cbe42891063d26b9d2c34ba05aeb197bbdf920ee34e5a05e3d4",
+      "keylessBytes": 72078,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 55,
+      "date": "2011-06-14",
+      "printedFirstPage": 1407,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-14-055.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 56,
+      "date": "2011-06-15",
+      "printedFirstPage": 1437,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-15-056.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 57,
+      "date": "2011-06-16",
+      "printedFirstPage": 1451,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-16-057.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 58,
+      "date": "2011-06-21",
+      "printedFirstPage": 1479,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-21-058.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 59,
+      "date": "2011-06-22",
+      "printedFirstPage": 1495,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-22-059.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 60,
+      "date": "2011-06-23",
+      "printedFirstPage": 1531,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-23-060.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 61,
+      "date": "2011-06-28",
+      "printedFirstPage": 1567,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-28-061.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 62,
+      "date": "2011-06-29",
+      "printedFirstPage": 1971,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-29-062.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 63,
+      "date": "2011-06-30",
+      "printedFirstPage": 1999,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-06-30-063.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 64,
+      "date": "2011-07-27",
+      "printedFirstPage": 2071,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-07-27-064.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 65,
+      "date": "2011-08-24",
+      "printedFirstPage": 2089,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-08-24-065.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 66,
+      "date": "2011-09-07",
+      "printedFirstPage": 2121,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-07-066.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 67,
+      "date": "2011-09-08",
+      "printedFirstPage": 2137,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-08-067.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 68,
+      "date": "2011-09-13",
+      "printedFirstPage": 2151,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-13-068.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 69,
+      "date": "2011-09-14",
+      "printedFirstPage": 2165,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-14-069.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 70,
+      "date": "2011-09-15",
+      "printedFirstPage": 2193,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-15-070.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 71,
+      "date": "2011-09-20",
+      "printedFirstPage": 2211,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-20-071.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 72,
+      "date": "2011-09-21",
+      "printedFirstPage": 2233,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-21-072.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 73,
+      "date": "2011-09-22",
+      "printedFirstPage": 2259,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-22-073.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 74,
+      "date": "2011-09-27",
+      "printedFirstPage": 2275,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-27-074.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 75,
+      "date": "2011-09-28",
+      "printedFirstPage": 2291,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-09-28-075.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 76,
+      "date": "2011-10-04",
+      "printedFirstPage": 2315,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-04-076.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 77,
+      "date": "2011-10-05",
+      "printedFirstPage": 2327,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-05-077.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 78,
+      "date": "2011-10-06",
+      "printedFirstPage": 2351,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-06-078.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 79,
+      "date": "2011-10-11",
+      "printedFirstPage": 2375,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-11-079.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 80,
+      "date": "2011-10-12",
+      "printedFirstPage": 2391,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-12-080.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 81,
+      "date": "2011-10-13",
+      "printedFirstPage": 2401,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-13-081.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 82,
+      "date": "2011-10-18",
+      "printedFirstPage": 2415,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-18-082.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 83,
+      "date": "2011-10-19",
+      "printedFirstPage": 2433,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-19-083.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 84,
+      "date": "2011-10-20",
+      "printedFirstPage": 2447,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-20-084.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 85,
+      "date": "2011-10-25",
+      "printedFirstPage": 2455,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-25-085.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 86,
+      "date": "2011-10-26",
+      "printedFirstPage": 2469,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-26-086.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 87,
+      "date": "2011-10-27",
+      "printedFirstPage": 2483,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-10-27-087.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 88,
+      "date": "2011-11-01",
+      "printedFirstPage": 2507,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-11-01-088.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 89,
+      "date": "2011-11-02",
+      "printedFirstPage": 2529,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-11-02-089.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 90,
+      "date": "2011-11-03",
+      "printedFirstPage": 2549,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-11-03-090.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 91,
+      "date": "2011-11-08",
+      "printedFirstPage": 2571,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-11-08-091.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 92,
+      "date": "2011-11-09",
+      "printedFirstPage": 2581,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-11-09-092.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 93,
+      "date": "2011-11-10",
+      "printedFirstPage": 2603,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-11-10-093.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 94,
+      "date": "2011-11-29",
+      "printedFirstPage": 2639,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-11-29-094.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 95,
+      "date": "2011-11-30",
+      "printedFirstPage": 2663,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-11-30-095.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 96,
+      "date": "2011-12-01",
+      "printedFirstPage": 2695,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/house/pdf/2011-HJ-12-01-096.pdf",
+      "urlStatus": "keyless_pdf_fingerprint_confirmed",
+      "originalRetained": false,
+      "keylessSha256": "75717af8b9d91677f0b4781318ccdcc00f8e3d9833c9062be7944867651d2105",
+      "keylessBytes": 106082,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 97,
+      "date": "2011-12-06",
+      "printedFirstPage": 2723,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-06-097.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 98,
+      "date": "2011-12-07",
+      "printedFirstPage": 2737,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-07-098.pdf",
+      "urlStatus": "keyless_pdf_fingerprint_confirmed",
+      "originalRetained": false,
+      "keylessSha256": "c3ebdf2c1ec8d5b93ade5ce7c7c8f0ddeed4627fa6f7469d5c26b4920d8b1e8f",
+      "keylessBytes": 111463,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 99,
+      "date": "2011-12-08",
+      "printedFirstPage": 2777,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-08-099.pdf",
+      "urlStatus": "keyless_pdf_fingerprint_confirmed",
+      "originalRetained": false,
+      "keylessSha256": "558eb248cc08442c409897b530dca3bfdae5a0f23a6a3217dc0476b244fad79a",
+      "keylessBytes": 135504,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 100,
+      "date": "2011-12-13",
+      "printedFirstPage": 2825,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-13-100.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 101,
+      "date": "2011-12-14",
+      "printedFirstPage": 2853,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-14-101.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 102,
+      "date": "2011-12-15",
+      "printedFirstPage": 2921,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-15-102.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 103,
+      "date": "2011-12-28",
+      "printedFirstPage": 2949,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-28-103.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2011,
+      "number": 104,
+      "date": "2011-12-31",
+      "printedFirstPage": 2959,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2011-HJ-12-31-104.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 1,
+      "date": "2012-01-11",
+      "printedFirstPage": 1,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-11-001.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 2,
+      "date": "2012-01-17",
+      "printedFirstPage": 7,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-17-002.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 3,
+      "date": "2012-01-18",
+      "printedFirstPage": 15,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-18-003.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 4,
+      "date": "2012-01-19",
+      "printedFirstPage": 25,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-19-004.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 5,
+      "date": "2012-01-24",
+      "printedFirstPage": 39,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-24-005.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 6,
+      "date": "2012-01-25",
+      "printedFirstPage": 51,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-25-006.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 7,
+      "date": "2012-01-26",
+      "printedFirstPage": 67,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-26-007.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 8,
+      "date": "2012-01-31",
+      "printedFirstPage": 89,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-01-31-008.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 9,
+      "date": "2012-02-01",
+      "printedFirstPage": 101,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-01-009.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 10,
+      "date": "2012-02-02",
+      "printedFirstPage": 113,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-02-010.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 11,
+      "date": "2012-02-07",
+      "printedFirstPage": 127,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-07-011.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 12,
+      "date": "2012-02-08",
+      "printedFirstPage": 147,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-08-012.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 13,
+      "date": "2012-02-09",
+      "printedFirstPage": 163,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-09-013.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 14,
+      "date": "2012-02-14",
+      "printedFirstPage": 171,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-14-014.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 15,
+      "date": "2012-02-15",
+      "printedFirstPage": 189,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-15-015.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 16,
+      "date": "2012-02-16",
+      "printedFirstPage": 205,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-16-016.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 17,
+      "date": "2012-02-21",
+      "printedFirstPage": 219,
+      "candidateUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-21-017.pdf",
+      "urlStatus": "keyless_pdf_fingerprint_confirmed",
+      "originalRetained": false,
+      "keylessSha256": "396717381e77474062d37468ee33f53d35cf1b24c847cb87bd8c97414daaeae8",
+      "keylessBytes": 67793,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 18,
+      "date": "2012-02-22",
+      "printedFirstPage": 237,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-22-018.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 19,
+      "date": "2012-02-23",
+      "printedFirstPage": 249,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-23-019.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 20,
+      "date": "2012-02-28",
+      "printedFirstPage": 261,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-28-020.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 21,
+      "date": "2012-02-29",
+      "printedFirstPage": 273,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-02-29-021.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 22,
+      "date": "2012-03-01",
+      "printedFirstPage": 295,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-01-022.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 23,
+      "date": "2012-03-06",
+      "printedFirstPage": 307,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-06-023.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 24,
+      "date": "2012-03-07",
+      "printedFirstPage": 325,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-07-024.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 25,
+      "date": "2012-03-08",
+      "printedFirstPage": 337,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-08-025.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 26,
+      "date": "2012-03-13",
+      "printedFirstPage": 363,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-13-026.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 27,
+      "date": "2012-03-14",
+      "printedFirstPage": 389,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-14-027.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 28,
+      "date": "2012-03-15",
+      "printedFirstPage": 401,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-15-028.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 29,
+      "date": "2012-03-20",
+      "printedFirstPage": 423,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-20-029.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 30,
+      "date": "2012-03-21",
+      "printedFirstPage": 439,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-21-030.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 31,
+      "date": "2012-03-22",
+      "printedFirstPage": 455,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-22-031.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 32,
+      "date": "2012-03-27",
+      "printedFirstPage": 477,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-27-032.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 33,
+      "date": "2012-03-28",
+      "printedFirstPage": 499,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-28-033.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 34,
+      "date": "2012-03-29",
+      "printedFirstPage": 517,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-03-29-034.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 35,
+      "date": "2012-04-17",
+      "printedFirstPage": 561,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-04-17-035.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 36,
+      "date": "2012-04-18",
+      "printedFirstPage": 585,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-04-18-036.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 37,
+      "date": "2012-04-19",
+      "printedFirstPage": 601,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-04-19-037.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 38,
+      "date": "2012-04-24",
+      "printedFirstPage": 617,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-04-24-038.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 39,
+      "date": "2012-04-25",
+      "printedFirstPage": 633,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-04-25-039.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 40,
+      "date": "2012-04-26",
+      "printedFirstPage": 663,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-04-26-040.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 41,
+      "date": "2012-05-01",
+      "printedFirstPage": 707,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-01-041.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 42,
+      "date": "2012-05-02",
+      "printedFirstPage": 725,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-02-042.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 43,
+      "date": "2012-05-03",
+      "printedFirstPage": 761,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-03-043.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 44,
+      "date": "2012-05-08",
+      "printedFirstPage": 785,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-08-044.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 45,
+      "date": "2012-05-09",
+      "printedFirstPage": 803,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-09-045.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 46,
+      "date": "2012-05-10",
+      "printedFirstPage": 813,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-10-046.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 47,
+      "date": "2012-05-15",
+      "printedFirstPage": 833,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-15-047.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 48,
+      "date": "2012-05-16",
+      "printedFirstPage": 851,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-16-048.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 49,
+      "date": "2012-05-17",
+      "printedFirstPage": 869,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-17-049.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 50,
+      "date": "2012-05-22",
+      "printedFirstPage": 889,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-22-050.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 51,
+      "date": "2012-05-23",
+      "printedFirstPage": 911,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-23-051.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 52,
+      "date": "2012-05-24",
+      "printedFirstPage": 931,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-24-052.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 53,
+      "date": "2012-05-29",
+      "printedFirstPage": 961,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-29-053.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 54,
+      "date": "2012-05-30",
+      "printedFirstPage": 1007,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-30-054.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 55,
+      "date": "2012-05-31",
+      "printedFirstPage": 1237,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-05-31-055.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 56,
+      "date": "2012-06-01",
+      "printedFirstPage": 1533,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-01-056.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 57,
+      "date": "2012-06-05",
+      "printedFirstPage": 1617,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-05-057.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 58,
+      "date": "2012-06-06",
+      "printedFirstPage": 1657,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-06-058.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 59,
+      "date": "2012-06-07",
+      "printedFirstPage": 1689,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-07-059.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 60,
+      "date": "2012-06-12",
+      "printedFirstPage": 1757,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-12-060.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 61,
+      "date": "2012-06-13",
+      "printedFirstPage": 1809,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-13-061.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 62,
+      "date": "2012-06-14",
+      "printedFirstPage": 1851,
+      "candidateUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-06-14-062.pdf",
+      "urlStatus": "keyless_pdf_fingerprint_confirmed",
+      "originalRetained": false,
+      "keylessSha256": "876a5c385906c7dd72d77362c4b7f646cd1e7e9cd37272d94af66d1b7467f2b1",
+      "keylessBytes": 230321,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 63,
+      "date": "2012-07-18",
+      "printedFirstPage": 1931,
+      "candidateUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-07-18-063.pdf",
+      "urlStatus": "keyless_pdf_fingerprint_confirmed",
+      "originalRetained": false,
+      "keylessSha256": "d0efb3d3d98355c3306488f16378ec068e8c1711b5790435e649db353e5511ef",
+      "keylessBytes": 203816,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 64,
+      "date": "2012-08-15",
+      "printedFirstPage": 1999,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-08-15-064.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 65,
+      "date": "2012-09-11",
+      "printedFirstPage": 2035,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-11-065.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 66,
+      "date": "2012-09-12",
+      "printedFirstPage": 2051,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/house/pdf/2012-HJ-09-12-066.pdf",
+      "urlStatus": "keyless_pdf_fingerprint_confirmed",
+      "originalRetained": false,
+      "keylessSha256": "fe9d30c59888682cfb24059e7be7898d2c57579a2e65209cab3af8a8232b70d7",
+      "keylessBytes": 84666,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 67,
+      "date": "2012-09-13",
+      "printedFirstPage": 2077,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-13-067.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 68,
+      "date": "2012-09-19",
+      "printedFirstPage": 2087,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-19-068.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 69,
+      "date": "2012-09-20",
+      "printedFirstPage": 2141,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-20-069.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 70,
+      "date": "2012-09-25",
+      "printedFirstPage": 2151,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-25-070.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 71,
+      "date": "2012-09-27",
+      "printedFirstPage": 2157,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-09-27-071.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 72,
+      "date": "2012-10-17",
+      "printedFirstPage": 2231,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-10-17-072.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 73,
+      "date": "2012-11-08",
+      "printedFirstPage": 2247,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-11-08-073.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 74,
+      "date": "2012-11-27",
+      "printedFirstPage": 2279,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-11-27-074.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 75,
+      "date": "2012-11-28",
+      "printedFirstPage": 2311,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-11-28-075.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 76,
+      "date": "2012-11-29",
+      "printedFirstPage": 2369,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-11-29-076.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 77,
+      "date": "2012-12-04",
+      "printedFirstPage": 2429,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-04-077.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 78,
+      "date": "2012-12-05",
+      "printedFirstPage": 2461,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-05-078.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 79,
+      "date": "2012-12-06",
+      "printedFirstPage": 2505,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-06-079.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 80,
+      "date": "2012-12-11",
+      "printedFirstPage": 2567,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-11-080.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 81,
+      "date": "2012-12-12",
+      "printedFirstPage": 2611,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-12-081.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 82,
+      "date": "2012-12-13",
+      "printedFirstPage": 2712,
+      "candidateUrl": "https://legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-13-082.pdf",
+      "urlStatus": "keyless_pdf_fingerprint_confirmed",
+      "originalRetained": false,
+      "keylessSha256": "06ad9614321801aa7e6079c34e0729263c14d415a6b15001cca1dae8c49eb39e",
+      "keylessBytes": 322947,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 83,
+      "date": "2012-12-14",
+      "printedFirstPage": 2837,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-14-083.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    },
+    {
+      "year": 2012,
+      "number": 84,
+      "date": "2012-12-27",
+      "printedFirstPage": 2899,
+      "candidateUrl": "https://www.legislature.mi.gov/documents/2011-2012/Journal/House/pdf/2012-HJ-12-27-084.pdf",
+      "urlStatus": "official_index_date_number_filename_candidate",
+      "originalRetained": false,
+      "namedChoiceReviewStatus": "pending_original_review"
+    }
+  ]
+}

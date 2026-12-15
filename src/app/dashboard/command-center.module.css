@@ -94,3 +94,19 @@
   .brand { font-size: 15px; gap: 6px; }
   .brandMark { width: 30px; height: 30px; }
 }
+
+.workspaceSwitch { display: inline-flex; flex-shrink: 0; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.workspaceSwitch a { display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ink-soft); }
+.workspaceSwitch a[aria-current] { background: var(--accent-soft); color: var(--accent); }
+.workspaceSwitch a:hover { color: var(--accent); }
+.workspaceStatus { color: var(--muted); font-size: 12px; font-weight: 650; white-space: nowrap; }
+@media (min-width: 1081px) and (max-width: 1320px) {
+  .navInner { flex-wrap: wrap; gap: 10px 16px; padding: 12px 0; }
+  .primaryNav { order: 3; flex: 1 0 100%; flex-wrap: wrap; }
+  .primaryNav a { flex: 1; text-align: center; }
+  .brand { flex: 1; }
+}
+@media (max-width: 760px) {
+  .workspaceSwitch { order: 2; flex: 1 0 100%; }
+  .workspaceSwitch a { flex: 1; min-height: 44px; }
+}

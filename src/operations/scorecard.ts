@@ -81,6 +81,7 @@ export type ProductionScorecard = {
 };
 
 function finite(value: unknown): number | undefined {
+  if (value === null || value === undefined || value === '') return undefined;
   const number = typeof value === 'number' ? value : Number(value);
   return Number.isFinite(number) ? number : undefined;
 }
@@ -104,6 +105,8 @@ export async function listOutcomeCandidates(forecastId: string, ownerUserId: str
            ve.motion_text,
            ve.external_key
       FROM forecasts f
+      JOIN chambers c ON c.id=f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       JOIN vote_events ve
         ON ve.bill_id = f.bill_id
        AND ve.chamber_id = f.target_chamber_id
@@ -128,32 +131,8 @@ export async function resolveForecastOutcome(input: {
   ownerUserId: string;
   voteEventId: string;
 }): Promise<void> {
-  const validResult = await pool.query<{ forecast_id: string }>(`
-    SELECT f.id AS forecast_id
-      FROM forecasts f
-      JOIN vote_events ve
-        ON ve.id = $3
-       AND ve.bill_id = f.bill_id
-       AND ve.chamber_id = f.target_chamber_id
-       AND ve.is_passage = true
-     WHERE f.id = $1
-       AND f.owner_user_id = $2
-       AND f.target_type = 'bill'
-     LIMIT 1`, [input.forecastId, input.ownerUserId, input.voteEventId]);
-  if (!validResult.rows[0]) {
-    throw new ScorecardError('INVALID_OUTCOME', 'The selected official passage vote does not match this forecast bill and chamber.');
-  }
-  await pool.query(`
-    INSERT INTO forecast_resolutions (forecast_id, vote_event_id, metadata)
-    VALUES ($1, $2, $3::jsonb)
-    ON CONFLICT (forecast_id) DO UPDATE SET
-      vote_event_id = EXCLUDED.vote_event_id,
-      resolved_at = now(),
-      metadata = forecast_resolutions.metadata || EXCLUDED.metadata`, [
-    input.forecastId,
-    input.voteEventId,
-    JSON.stringify({ resolutionSource: 'owner_selected_official_passage_vote' }),
-  ]);
+  const { resolveSafeForecastOutcome } = await import('./safe-resolution');
+  await resolveSafeForecastOutcome(input);
 }
 
 async function resolvedForecasts(ownerUserId: string): Promise<ResolutionRow[]> {
@@ -171,6 +150,7 @@ async function resolvedForecasts(ownerUserId: string): Promise<ResolutionRow[]> 
       JOIN forecasts f ON f.id = fr.forecast_id
       JOIN bills b ON b.id = f.bill_id
       JOIN chambers c ON c.id = f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       JOIN vote_events ve ON ve.id = fr.vote_event_id
      WHERE f.owner_user_id = $1
      ORDER BY ve.occurred_on DESC, fr.resolved_at DESC`, [ownerUserId]);
@@ -214,11 +194,13 @@ async function scoreRevision(resolution: ResolutionRow, revisionId: string): Pro
     actual_choice: string | null;
   }>(`
     SELECT p.yes_probability,
-           mv.choice AS actual_choice
+           mv.actual_choice
       FROM forecast_member_predictions p
-      LEFT JOIN member_votes mv
-        ON mv.vote_event_id = $2
-       AND mv.membership_id = p.membership_id
+      LEFT JOIN LATERAL (
+        SELECT CASE WHEN count(*)=1 THEN min(choice::text) ELSE NULL END AS actual_choice
+          FROM member_votes
+         WHERE vote_event_id=$2 AND membership_id=p.membership_id
+      ) mv ON true
      WHERE p.revision_id = $1`, [revision.id, resolution.vote_event_id]);
 
   let memberCannotPredict = 0;
