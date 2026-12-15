@@ -9,6 +9,7 @@ import {assertProtectedRollPreflight,exactOriginalPins,readCorrectionOriginals} 
 import {archivePlan,readArchivePreflight} from './verify-2027-gambling-archive-preflight.mjs';
 
 import {readCorrectionDependencies} from './verify-2027-gambling-correction-dependencies.mjs';
+import {loadProductionRepairPin,verifyCompletedRepair} from './repair-2027-gambling-sr33.mjs';
 
 async function main(){
  if(process.argv.length===3&&process.argv[2]==='--plan'){
@@ -24,7 +25,7 @@ async function main(){
   try{
    await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
    try{
-    await client.query("SET LOCAL statement_timeout='15s'");
+    await client.query("SET LOCAL statement_timeout='15s'; SET LOCAL search_path=public; SET LOCAL TIME ZONE 'UTC'");
     const {rows}=await client.query("SELECT current_setting('transaction_read_only') AS read_only,current_setting('transaction_isolation') AS isolation,pg_is_in_recovery() AS recovery,now()::text AS snapshot");
     const row=rows[0];
     if(row?.read_only!=='on'||row.isolation!=='repeatable read'||row.recovery!==false)throw Error('ROLL_PREFLIGHT_READ_ONLY');
@@ -32,8 +33,11 @@ async function main(){
     const originals=await readCorrectionOriginals(client);
     const archive=await readArchivePreflight(client);
     const dependencies=await readCorrectionDependencies(client);
+    // Once SR33 exists, independently reverify the immutable correction receipt and all pinned rows.
+    // The existing verifier is SELECT-only; this transaction remains READ ONLY and rolls back.
+    const correction=dependencies.resolution.bill_id ? await verifyCompletedRepair(client,loadProductionRepairPin()) : null;
     await client.query('ROLLBACK');
-    console.log(JSON.stringify({snapshot:row.snapshot,readOnly:true,primary:true,canonical,originals,archive,dependencies,writeReady:false},null,2));
+    console.log(JSON.stringify({snapshot:row.snapshot,readOnly:true,primary:true,canonical,originals,archive,dependencies,correction,writeReady:false},null,2));
    }catch(e){await client.query('ROLLBACK');throw e;}
   }finally{client.release();}
  }finally{await pool.end();}
