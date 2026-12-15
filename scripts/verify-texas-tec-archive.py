@@ -78,7 +78,7 @@ def scalar(row,names,kind):
     if len(set(values))!=1:
         raise ValueError("Missing or conflicting "+kind+" field; keys="+json.dumps(sorted(row.keys())))
     return values[0]
-def detail_replay(body,kind,period):
+def detail_replay(body,kind,period,bindings=None):
     size,digest,expected_n,expected_reports,expected_projection=DETAIL[kind,period]
     if len(body)!=size or sha(body)!=digest:
         raise ValueError("Nested gzip fingerprint mismatch")
@@ -104,28 +104,57 @@ def detail_replay(body,kind,period):
             if rel not in ("direct_candidate_or_officeholder","associated_specific_purpose_committee_separate"):
                 raise ValueError("Unrecognized account relationship category")
             relationships[rel]+=1
-            # Accept only explicit seat identifier fields. Require every
-            # present alias to agree exactly, then compare the frozen hash.
-            aliases=('seatKey','seat','memberSeatKey','legislatorSeatKey','targetSeatKey',
-                     'rosterSeatKey','memberSeat','legislatorSeat','targetSeat','seat_key')
-            seats=[row[k] for k in aliases if k in row and isinstance(row[k],str)]
-            if (not seats or len(set(seats))!=1 or not 1<=len(seats[0])<=128
-                    or seats[0]!=seats[0].strip() or any(ord(c)<32 or ord(c)>126 for c in seats[0])):
-                # Schema names/types only, never row values or identifying data.
-                shape={k:type(v).__name__ for k,v in row.items() if re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]{0,79}',k)}
-                raise ValueError('Missing or invalid explicit Texas seat key; field schema='+json.dumps(shape,sort_keys=True))
-            seat=seats[0]
-            seat_counts[report,filer,seat,rel]+=1
+            # Raw TEC transaction rows do not carry a legislator seat key.
+            # sourceMember names a source CSV member, not a seat.
+            # Only the independently verified private report/filer map may
+            # supply this relation. The public CI has no such private data.
+            if bindings is not None:
+                seat,expected_rel=bindings[report,filer]
+                if rel!=expected_rel:
+                    raise ValueError('Private report/account relationship mismatch')
+                seat_counts[report,filer,seat,rel]+=1
     groups=[[report,filer,n] for (report,filer),n in counts.items()]
     digest=projection(groups)
     if (total,len(counts),digest)!=(expected_n,expected_reports,expected_projection):
         raise ValueError("Detail per-report/filer reconciliation mismatch: "+json.dumps({"type":kind,"period":period,"rows":total,"groups":len(counts),"projection":digest}))
-    seat_digest=projection([[r,f,s,rel,n] for (r,f,s,rel),n in seat_counts.items()])
-    if seat_digest!=SEAT_PROJECTIONS[kind,period]:
+    seat_digest=projection([[r,f,s,rel,n] for (r,f,s,rel),n in seat_counts.items()]) if bindings is not None else None
+    if bindings is not None and seat_digest!=SEAT_PROJECTIONS[kind,period]:
         raise ValueError('Exact report/filer/seat/relationship projection mismatch: '+kind+' '+period)
     return {"type":kind.lower(),"period":period,"rows":total,"reports":len(counts),"projectionSha256":digest,"seatProjectionSha256":seat_digest,
             "recognizedRelationships":dict(relationships)},set(r for r,f in counts),set(f for r,f in counts)
-def main(directory,output):
+def load_private_bindings(path,finance,identity):
+    # This optional local-only join requires the original exact private
+    # ledgers and the reviewed normalized report/filer/seat projection derived
+    # from them. No row contents are logged or written to the output.
+    if sha(finance.read_bytes())!=FINANCE_LEDGER_SHA or sha(identity.read_bytes())!=IDENTITY_LEDGER_SHA:
+        raise ValueError('Wrong original private ledger fingerprints')
+    data=json.loads(path.read_text())
+    if data.get('financeLedgerSha256')!=FINANCE_LEDGER_SHA or data.get('identityLedgerSha256')!=IDENTITY_LEDGER_SHA:
+        raise ValueError('Private projection not bound to exact ledger inputs')
+    rows=data['bindings']
+    if len(rows)!=5401:
+        raise ValueError('Private report denominator mismatch')
+    direct='direct_candidate_or_officeholder'
+    associated='associated_specific_purpose_committee_separate'
+    bindings={}
+    reports=set()
+    filers=collections.defaultdict(set)
+    seats=set()
+    rels=collections.Counter()
+    for r in rows:
+        report=scalar(r,('reportId',),'report')
+        filer=scalar(r,('filerId',),'filer')
+        seat=r.get('seatKey')
+        rel=r.get('relationship')
+        if not isinstance(seat,str) or not 1<=len(seat)<=128 or rel not in (direct,associated) or report in reports:
+            raise ValueError('Invalid or duplicate private binding')
+        reports.add(report);seats.add(seat);rels[rel]+=1;filers[rel].add(filer)
+        bindings[report,filer]=(seat,rel)
+    if len(seats)!=181 or rels!={direct:5137,associated:264} or len(filers[direct])!=182 or len(filers[associated])!=14 or filers[direct]&filers[associated]:
+        raise ValueError('Private seat/report/account denominator mismatch')
+    return bindings
+
+def main(directory,output,bindings=None):
     # Verify pinned bytes against the independently supplied ledger manifest.
     manifest={}
     for line in (directory/"SHA256SUMS.txt").read_text().splitlines():
@@ -176,7 +205,7 @@ def main(directory,output):
             if len(by_name)!=len(files) or not set(expected)<=set(by_name):
                 raise ValueError("Missing or ambiguous transaction members: "+json.dumps(sorted(pathlib.PurePosixPath(x.filename).suffix for x in files)))
             for filename,kind in expected.items():
-                result,reports,filers=detail_replay(z.read(by_name[filename]),kind,period)
+                result,reports,filers=detail_replay(z.read(by_name[filename]),kind,period,bindings)
                 report_ids.update(reports);filer_ids.update(filers)
                 summary["details"].append(result)
                 print(json.dumps({"detailVerified":result}),flush=True)
@@ -192,7 +221,8 @@ def main(directory,output):
         raise ValueError("Aggregate reconciliation mismatch")
     summary.update({"zipCount":6,"archiveBytes":sum(x[0] for x in PINS.values()),
                    "pdfCount":len(pdf_names),"transactionTotals":dict(totals),"reportsWithTransactions":len(report_ids),
-                   "filersWithTransactions":len(filer_ids),"status":"archive_and_ledger_projection_verified",
+                   "filersWithTransactions":len(filer_ids),"status":"archive_and_private_seat_projection_verified" if bindings is not None else "archive_and_report_filer_projection_verified",
+                   "seatProjectionStatus":"verified" if bindings is not None else "private_report_to_seat_join_required",
                    "production":False,"sourceIndependence":"retained companions, not independent full TEC bulk replay"})
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(summary,indent=2)+"\n")
@@ -201,4 +231,12 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--archive",type=pathlib.Path,required=True)
     p.add_argument("--output",type=pathlib.Path,required=True)
-    a=p.parse_args();main(a.archive,a.output)
+    p.add_argument("--private-seat-bindings",type=pathlib.Path)
+    p.add_argument("--private-finance-ledger",type=pathlib.Path)
+    p.add_argument("--private-identity-ledger",type=pathlib.Path)
+    a=p.parse_args()
+    private=(a.private_seat_bindings,a.private_finance_ledger,a.private_identity_ledger)
+    if any(private) and not all(private):
+        p.error('Provide all three private paths, outside public CI')
+    bindings=load_private_bindings(*private) if all(private) else None
+    main(a.archive,a.output,bindings)
