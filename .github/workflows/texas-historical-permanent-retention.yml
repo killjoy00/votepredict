@@ -1,0 +1,113 @@
+name: Texas historical public source permanent retention
+on:
+  pull_request:
+    paths:
+      - scripts/retain-texas-historical-originals.py
+      - research/texas-history-archive-inventory-20261215.json
+      - .github/workflows/texas-historical-permanent-retention.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-historical-source-permanent-retention-20261215
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-history-permanent-retention-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*-49848c806aa8f767f7b7779019a657f6e9467533"
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/pilot
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*-21ac97e60901caec8ef6e38b1d398cc932ed4b66"
+          run-id: 49437235279
+          github-token: ${{ github.token }}
+          path: artifacts/wave-one
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*-3b3ec85599facfa0ba3364a2f839b192eae45eea"
+          run-id: 49445559341
+          github-token: ${{ github.token }}
+          path: artifacts/wave-two
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*-efdab27af7991308ee8b780d72c2363c5122bf55"
+          run-id: 49449584736
+          github-token: ${{ github.token }}
+          path: artifacts/86r-first
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*-b805eef36186a390c41d9d9cb061adec52aa65d4"
+          run-id: 49474280578
+          github-token: ${{ github.token }}
+          path: artifacts/wave-three
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*-0cc65463179ebd06061a2bd309efac3ed38933bd"
+          run-id: 49562907690
+          github-token: ${{ github.token }}
+          path: artifacts/wave-four
+      - name: Verify and pack exact official historical originals and gate receipts
+        run: python3 scripts/retain-texas-historical-originals.py --input artifacts --directory public-archive
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-historical-public-archive-${{ github.event.pull_request.head.sha }}
+          path: public-archive/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+  retain:
+    needs: verify
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-history-permanent-retention-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: research/texas-history-originals-20261215
+          path: archive-branch
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-historical-public-archive-${{ github.event.pull_request.head.sha }}
+          path: public-archive
+      - name: Write only the dedicated archive branch and verify exact committed readback
+        run: |
+          set -euo pipefail
+          target=research/texas-history-originals-20261215
+          relative=research/source-archives/2026-12-15/texas-historical-originals
+          test "$(git -C archive-branch branch --show-current)" = "$target"
+          python3 scripts/retain-texas-historical-originals.py --directory public-archive
+          if test -d "archive-branch/$relative"; then
+            cmp public-archive/index.json "archive-branch/$relative/index.json"
+            python3 scripts/retain-texas-historical-originals.py --directory "archive-branch/$relative"
+          else
+            test "$(git -C archive-branch rev-parse HEAD)" = "d2a027fb902af55c1959950106be04d2d80fdf1e"
+            mkdir -p "archive-branch/$relative"
+            cp public-archive/*.zip public-archive/index.json public-archive/source-inventory.json "archive-branch/$relative/"
+            git -C archive-branch config user.name 'github-actions[bot]'
+            git -C archive-branch config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -C archive-branch add -- "$relative"
+            git -C archive-branch diff --cached --name-only
+            git -C archive-branch commit -m 'Retain verified Texas historical public source originals through wave four'
+            git -C archive-branch push origin "HEAD:refs/heads/$target"
+          fi
+          git -C archive-branch fetch origin "refs/heads/$target"
+          test "$(git -C archive-branch rev-parse HEAD)" = "$(git -C archive-branch rev-parse FETCH_HEAD)"
+          python3 scripts/retain-texas-historical-originals.py --directory "archive-branch/$relative"
+          echo "ARCHIVE_COMMIT=$(git -C archive-branch rev-parse HEAD)"
