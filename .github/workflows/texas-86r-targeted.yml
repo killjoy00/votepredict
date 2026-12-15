@@ -2,11 +2,11 @@ name: Texas 86R targeted sponsorship discovery
 on:
   pull_request:
     paths:
-      - scripts/collect-texas-86r-targeted.py
-      - scripts/test-texas-86r-targeted.py
+      - scripts/replay-texas-86r-targeted.py
       - .github/workflows/texas-86r-targeted.yml
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: texas-86r-targeted-${{ github.ref }}
   cancel-in-progress: true
@@ -19,7 +19,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: python3 scripts/collect-texas-86r-targeted.py --output artifacts/texas-86r-targeted
+      - name: Download exact prior original artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-targeted-9f15df7133817fc6a8d9ae424b414023b4f03f30
+          run-id: 49420171345
+          github-token: ${{ github.token }}
+          path: artifacts/texas-86r-prior
+      - name: Verify originals and independently checked offline totals
+        run: python3 scripts/replay-texas-86r-targeted.py --prior artifacts/texas-86r-prior --output artifacts/texas-86r-offline --offline
+      - name: Recover only 61 missing role reports
+        run: python3 scripts/replay-texas-86r-targeted.py --prior artifacts/texas-86r-prior --output artifacts/texas-86r-targeted
       - uses: actions/upload-artifact@v7
         if: always()
         with:
