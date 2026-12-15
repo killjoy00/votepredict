@@ -23,7 +23,7 @@ type CatalogRow = {
   reportDate:string; reportBillUrl:string; historySourceUrl:string;
   filedReportSha256:string; filedReportUrl:string;
 };
-type VerifiedCatalog = { rows:CatalogRow[]; planSha256:string };
+type VerifiedCatalog = { rows:CatalogRow[]; planSha256:string; planOriginal:Buffer; reportOriginals:ReadonlyMap<string,Buffer> };
 const sha=(body:Buffer)=>createHash('sha256').update(body).digest('hex');
 const reportUrl=(s:string,c:string)=>'ftp://ftp.legis.state.tx.us/bills/'+s.toLowerCase()+'/reports/'+(c==='HB'?'house':'senate')+'filed.htm';
 
@@ -35,9 +35,11 @@ export function verifyTexasFiledCatalog(directory:string):VerifiedCatalog {
   const rows=JSON.parse(bytes.toString('utf8')) as CatalogRow[];
   if(!Array.isArray(rows)||rows.length!==23692)throw Error('Texas catalog denominator mismatch');
   const observed=new Set<string>();
+  const reportOriginals=new Map<string,Buffer>();
   for(const [session,chamber,count,digest,size,,reportDate] of REPORTS) {
     const body=readFileSync(join(directory,'filed-originals',digest+'.html'));
     if(body.length!==size||sha(body)!==digest)throw Error('Texas filed-report original fingerprint mismatch');
+    reportOriginals.set(digest,body);
     const scope=rows.filter(r=>r.session===session&&r.chamber===chamber);
     if(scope.length!==count)throw Error('Texas catalog chamber denominator mismatch');
     for(const row of scope) {
@@ -51,9 +53,18 @@ export function verifyTexasFiledCatalog(directory:string):VerifiedCatalog {
     }
   }
   if(observed.size!==rows.length)throw Error('Unrecognized Texas scope');
-  return {rows,planSha256:FILED_PLAN_SHA};
+  return {rows,planSha256:FILED_PLAN_SHA,planOriginal:bytes,reportOriginals};
 }
 
+/** Store original entity bytes in the existing immutable content archive.
+ * No forecast observation, evidence item, or feature is created. */
+async function retainCatalogOriginal(client:PoolClient,body:Buffer,expected:string,mediaType:string){
+  if(sha(body)!==expected)throw Error('Texas original fingerprint mismatch before retention');
+  await client.query('INSERT INTO evidence_content_blobs(sha256,body,media_type) VALUES($1,$2,$3) ON CONFLICT(sha256) DO NOTHING',[expected,body,mediaType]);
+  const stored=(await client.query<{bytes:number;verified:boolean;media_type:string}>(
+    "SELECT octet_length(body)::int AS bytes,encode(sha256(body),'hex')=sha256 AS verified,media_type FROM evidence_content_blobs WHERE sha256=$1",[expected])).rows;
+  if(stored.length!==1||stored[0].bytes!==body.length||!stored[0].verified||stored[0].media_type!==mediaType)throw Error('Immutable Texas original readback mismatch');
+}
 async function oneId(client:PoolClient,sql:string,params:unknown[]):Promise<string> {
   const r=await client.query<{id:string}>(sql,params);
   if(r.rows.length!==1)throw Error('Texas database scope could not be resolved uniquely');
@@ -64,10 +75,13 @@ async function oneId(client:PoolClient,sql:string,params:unknown[]):Promise<stri
  * after the existing database admission and cross-state gates are satisfied.
  * Current checked-in CLI only rehearses on disposable PostgreSQL. */
 export async function applyTexasFiledCatalog(client:PoolClient,catalog:VerifiedCatalog) {
-  if(catalog.planSha256!==FILED_PLAN_SHA||catalog.rows.length!==23692)throw Error('Unverified Texas catalog');
+  if(catalog.planSha256!==FILED_PLAN_SHA||catalog.rows.length!==23692||sha(catalog.planOriginal)!==FILED_PLAN_SHA||catalog.reportOriginals.size!==6)throw Error('Unverified Texas catalog');
+  // Do not trust mutable caller-provided parsed objects without rechecking the pinned original.
+  if(JSON.stringify(catalog.rows)!==JSON.stringify(JSON.parse(catalog.planOriginal.toString('utf8'))))throw Error('Parsed catalog differs from exact original');
   await client.query("SELECT pg_advisory_xact_lock(hashtext('texas-filed-catalog-v1'))");
   await client.query("INSERT INTO jurisdictions(slug,name,country_code) VALUES('us-tx','Texas','US') ON CONFLICT(slug) DO NOTHING");
   const jurisdiction=await oneId(client,"SELECT id::text FROM jurisdictions WHERE slug='us-tx' AND name='Texas' AND country_code='US'",[]);
+  await retainCatalogOriginal(client,catalog.planOriginal,FILED_PLAN_SHA,'application/vnd.votepredict.texas-filed-bill-plan+json');
   let inserted=0;
   for(const [session,chamber,count,digest,size,retrievedAt,reportDate] of REPORTS) {
     const meta=getTexasRegularSession(session);
@@ -80,8 +94,11 @@ export async function applyTexasFiledCatalog(client:PoolClient,catalog:VerifiedC
     await client.query("INSERT INTO chambers(jurisdiction_id,slug,name,kind) VALUES($1,$2,$3,$4) ON CONFLICT(jurisdiction_id,slug) DO NOTHING",[jurisdiction,chamberSlug,chamberName,kind]);
     const cid=await oneId(client,"SELECT id::text FROM chambers WHERE jurisdiction_id=$1 AND slug=$2 AND kind=$3",[jurisdiction,chamberSlug,kind]);
     const url=reportUrl(session,chamber);
-    await client.query("INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256,metadata) VALUES($1,$2,$3,'texas_filed_bill_report',$4,$5,$6,$7::jsonb) ON CONFLICT(source_url,content_sha256) DO NOTHING",[jurisdiction,sid,cid,url,retrievedAt,digest,JSON.stringify({bytes:size,reportDate,originalRun:ORIGINAL_RUN,originalArtifact:ORIGINAL_ARTIFACT,planArtifact:PLAN_ARTIFACT})]);
-    const sourceId=await oneId(client,"SELECT id::text FROM source_documents WHERE jurisdiction_id=$1 AND session_id=$2 AND chamber_id=$3 AND source_kind='texas_filed_bill_report' AND source_url=$4 AND content_sha256=$5",[jurisdiction,sid,cid,url,digest]);
+    const original=catalog.reportOriginals.get(digest);
+    if(!original||original.length!==size)throw Error('Missing exact filed-report body');
+    await retainCatalogOriginal(client,original,digest,'text/html');
+    await client.query("INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,fetched_at,content_sha256,metadata) VALUES($1,$2,$3,'texas_filed_bill_report',$4,$5,$6,$7::jsonb) ON CONFLICT(source_url,content_sha256) DO NOTHING",[jurisdiction,sid,cid,url,retrievedAt,digest,JSON.stringify({bytes:size,reportDate,originalRun:ORIGINAL_RUN,originalArtifact:ORIGINAL_ARTIFACT,planArtifact:PLAN_ARTIFACT,retainedBodySha256:digest,retainedPlanSha256:FILED_PLAN_SHA,modelEligible:false})]);
+    const sourceId=await oneId(client,"SELECT id::text FROM source_documents WHERE jurisdiction_id=$1 AND session_id=$2 AND chamber_id=$3 AND source_kind='texas_filed_bill_report' AND source_url=$4 AND content_sha256=$5 AND metadata->>'retainedBodySha256'=$5 AND metadata->>'retainedPlanSha256'=$6",[jurisdiction,sid,cid,url,digest,FILED_PLAN_SHA]);
     const scope=catalog.rows.filter(r=>r.session===session&&r.chamber===chamber);
     if(scope.length!==count)throw Error('Texas catalog count changed');
     for(let offset=0;offset<scope.length;offset+=500) {
