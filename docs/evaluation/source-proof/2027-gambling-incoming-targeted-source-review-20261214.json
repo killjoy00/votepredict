@@ -1,0 +1,1642 @@
+{
+  "schemaVersion": 1,
+  "issue": 1696,
+  "reviewDate": "2026-12-14",
+  "scope": "Targeted individual review of the exact 39 zero-direct incoming members; research only. Owner directed removal of separate independent-review handoff. Source verification by research agent remains required; existing production and release gates unaffected.",
+  "baseline": {
+    "commit": "b444187d5382f34ad078560313bdf3bac718c73a",
+    "previousScreen": "docs/evaluation/source-proof/2027-gambling-2026-amendment-and-incoming-screen-20261214.json",
+    "previousLatest": "docs/evaluation/source-proof/2027-gambling-a18-journal-recovery-and-incoming-review-20261214.json"
+  },
+  "summary": {
+    "incomingRoster": 51,
+    "membersWithDirectEvidenceBefore": 12,
+    "membersWithDirectEvidenceAfter": 12,
+    "zeroDirectBefore": 39,
+    "zeroDirectAfter": 39,
+    "membersIndividuallyReviewed": 39,
+    "campaignSourceAccess": {
+      "readable": 30,
+      "readable_limited": 6,
+      "inaccessible": 3
+    },
+    "alternatePublishedCandidateSourcesReviewed": 3,
+    "newSubstantiveOrdinanceLeads": 2,
+    "newDirectCells": 0,
+    "newRecentDirectCells": 0,
+    "newIncomingDirectCells": 0,
+    "proposedDirectTotal": 793,
+    "proposedRecentDirectTotal": 549,
+    "proposedIncomingDirect": 31,
+    "denominator": 2613,
+    "incomingDenominator": 663,
+    "productionChanges": 0
+  },
+  "members": [
+    {
+      "lrlId": "15656",
+      "name": "Aaron Schweiger",
+      "seat": "house:3B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15656",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.aaronformn.com/",
+        "access": "inaccessible",
+        "finding": "Campaign home returned no readable content; publisher transcript of October 20, 2026 district 3B candidate interview was available; no gambling or betting wording located."
+      },
+      "additionalSources": [
+        "https://www.pbs.org/video/meet-the-candidates-2026-minnesotas-house-district-3b-natalie-zeleznikar-and-aaron-schweiger-0ckcud/"
+      ],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95898/race/34444/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15657",
+      "name": "Erika Yoney",
+      "seat": "house:4A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15657",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.yoney4mnhouse.com/",
+        "access": "readable",
+        "finding": "Published campaign priorities: no attributable gambling proposal located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/96959/race/34378/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15660",
+      "name": "Chris Swanson",
+      "seat": "house:11A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15660",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://chrisswansonforhouse.com/issues/",
+        "access": "readable",
+        "finding": "Issues page does not establish gambling position. Correct person is Cloquet councilmember, not the former Two Harbors mayor with the same name."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95968/race/34385/election/1498",
+      "localRecords": [
+        {
+          "date": "2019-09-03",
+          "jurisdiction": "Cloquet City Council",
+          "sourceUrls": [
+            "https://swagit-attachments.granicus.com/uploads/video/agenda_file/32582/9-17_CloquetWS_CC_1_.pdf#page=5"
+          ],
+          "locator": "September 17 agenda packet, September 3 draft minutes, p.5",
+          "finding": "Surname Swanson seconded bundled consent including off-site gambling permits. Draft minutes and historical person/term match not sufficient for direct admission; routine permissions are not substantive stance.",
+          "classification": "routine_permit_context_identity_hold",
+          "newDirectCells": 0
+        }
+      ],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15661",
+      "name": "Tanja Goering",
+      "seat": "house:13A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15661",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://tanjagoeringformn.com/issues",
+        "access": "readable",
+        "finding": "Issues page: no attributable gambling proposal located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93731/race/34387/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15662",
+      "name": "Dawn Loberg",
+      "seat": "house:13B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://lobergformnhouse.com/",
+        "access": "readable",
+        "finding": "Campaign page did not establish a gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93733/race/34454/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15687",
+      "name": "Jared J. Gapinski",
+      "seat": "senate:13",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15687",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://gapinskiformnsenate.com/issues/",
+        "access": "readable",
+        "finding": "Issues page: no attributable gambling proposal located. Prior Benton County routine consent permits remain contextual, not a new substantive vote."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/94082/race/34320/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15663",
+      "name": "Abdi Daisane",
+      "seat": "house:14A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15663",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.daisaneformn.com/",
+        "access": "readable_limited",
+        "finding": "Limited campaign material, no attributable gambling position found; targeted historical election search also did not establish a direct statement."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": null,
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15664",
+      "name": "Bradley Hennen",
+      "seat": "house:15A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15664",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://hennen4house.com/",
+        "access": "readable",
+        "finding": "Campaign page did not establish a gambling position; September 10, 2026 district 15A PBS interview transcript searched for gambling/betting; no matching wording."
+      },
+      "additionalSources": [
+        "https://www.pbs.org/video/mn-house-district-15a-orvkdz/"
+      ],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93492/race/34389/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15665",
+      "name": "Geri Theis",
+      "seat": "house:15B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15665",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://theisforhouse.com/",
+        "access": "readable",
+        "finding": "Campaign page did not establish a gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93497/race/34456/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15688",
+      "name": "Braxton Seifert",
+      "seat": "senate:15",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15688",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.seifertforsenate.com/issues",
+        "access": "readable",
+        "finding": "Accessible issue material did not establish a gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": null,
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15666",
+      "name": "Leah Hanson",
+      "seat": "house:18A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15666",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.leahhansonforhouse.com/issues",
+        "access": "readable",
+        "finding": "Issues page: no attributable gambling proposal located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/96195/race/34392/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15668",
+      "name": "Krist Wollum",
+      "seat": "house:21A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15668",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://wollum4house.com/",
+        "access": "readable",
+        "finding": "Campaign page did not establish a gambling position; township service is a local-record research lead, not evidence of stance."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93758/race/34395/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15689",
+      "name": "Christopher R. Knoll",
+      "seat": "senate:21",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15689",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://knollformnsenate.com/issues",
+        "access": "readable",
+        "finding": "Issues page: no attributable gambling proposal located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93583/race/34328/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15669",
+      "name": "Dominick Ronnenberg",
+      "seat": "house:23A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15669",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.ronnenbergformn.com/",
+        "access": "inaccessible",
+        "finding": "Campaign source could not be read; prior exact iVoterGuide questionnaire screen remains available, no direct answer established."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93498/race/34397/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15702",
+      "name": "Simon Glaser",
+      "seat": "senate:24",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15702",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.simonglaser.com/issues",
+        "access": "readable",
+        "finding": "Issues page did not establish a gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95837/race/34331/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15670",
+      "name": "Dan Wilson",
+      "seat": "house:26A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15670",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.danwilsonforhouse.com/",
+        "access": "readable_limited",
+        "finding": "Accessible campaign material did not establish a gambling position; Winona economic development service is a local-record lead."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/71141/race/34400/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15690",
+      "name": "Cherie Johnson",
+      "seat": "senate:26",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15690",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://cheriejohnsonforsenate.com/issues/",
+        "access": "readable",
+        "finding": "Issues page: no attributable gambling proposal located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93447/race/34333/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15671",
+      "name": "Chad Westberg",
+      "seat": "house:30B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15671",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.chadwestbergformn.com/",
+        "access": "readable_limited",
+        "finding": "Sparse campaign page; no direct statement established."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93499/race/34471/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15691",
+      "name": "Chris Ford",
+      "seat": "senate:32",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15691",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.chrisfordformn.com/priorities",
+        "access": "readable",
+        "finding": "Campaign priorities do not establish gambling position; specific Blaine ordinance adoption located, original individual choice unavailable."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95338/race/34339/election/1498",
+      "localRecords": [
+        {
+          "date": "2026-06-01",
+          "jurisdiction": "Blaine City Council",
+          "proposal": "Ordinance 26-2604, Chapter 22 lawful gambling site cap and trade area eligibility",
+          "sourceUrls": [
+            "https://www.openpublica.com/meetings/blaine-minnesota-city-council-2026-06-01-6adcb94b892584f580e4413a",
+            "https://www.blainemn.gov/567/City-Council",
+            "https://blainemn.podbean.com/page/2/"
+          ],
+          "originalTarget": "https://blainemn.api.civicclerk.com/v1/EventsMedia/1260",
+          "originalEvent": "https://blainemn.portal.civicclerk.com/event/1260",
+          "locator": "Second reading, item 10.2; roll call near meeting start; May 18 first reading",
+          "finding": "Third-party meeting summary reports amended motion adopted unanimously; cap increased from four to five per organization and geographic waiver removed. Opening attendance transcript names Ford present, but the accessible verbatim excerpt does not include the item vote. Official video and event portal inaccessible. Official city roster identifies Ford; attendance is not individual vote.",
+          "classification": "substantive_policy_lead_unverified_individual_choice",
+          "nextSource": "June 1 approved minutes or recording of item 10.2 with named vote/complete vote accounting",
+          "newDirectCells": 0
+        }
+      ],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15672",
+      "name": "Stacey Stout",
+      "seat": "house:33A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15672",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://staceystout.com/priorities-survey/",
+        "access": "readable_limited",
+        "finding": "Survey solicits constituent priorities; not candidate answers and not a direct gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93500/race/34407/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15673",
+      "name": "Jason Heaser",
+      "seat": "house:34A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15673",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.heaserforhouse.com/platform",
+        "access": "readable",
+        "finding": "Accessible platform did not establish gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": null,
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15692",
+      "name": "Angela Nelson",
+      "seat": "senate:35",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15692",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.nelsonformn.com/priorities",
+        "access": "readable",
+        "finding": "Accessible priorities did not establish gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95345/race/34342/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15674",
+      "name": "Jim DeMay",
+      "seat": "house:36A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15674",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.demayforhouse.com/priorities",
+        "access": "readable",
+        "finding": "Priorities page: no attributable gambling proposal located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95760/race/34410/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15675",
+      "name": "Tom McKee",
+      "seat": "house:37A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15675",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://tommckeemn.com/issues",
+        "access": "readable",
+        "finding": "Issues page did not establish gambling position. Prior Corcoran charitable proceeds spending vote retained as context, not a policy expansion vote."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/93672/race/34411/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15676",
+      "name": "Aaron Klemz",
+      "seat": "house:39A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15676",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.aaronklemz.com/",
+        "access": "readable",
+        "finding": "Accessible campaign platform did not establish gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95739/race/34413/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15677",
+      "name": "Amáda Márquez Simula",
+      "seat": "house:39B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15677",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.voteamada.com/issues/",
+        "access": "readable",
+        "finding": "Accessible campaign issues did not establish gambling position. Official city meeting transcript located for routine consent permit."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": null,
+      "localRecords": [
+        {
+          "date": "2024-07-08",
+          "jurisdiction": "Columbia Heights City Council",
+          "sourceUrls": [
+            "https://columbiaheightsmn.new.swagit.com/videos/309671",
+            "https://columbiaheightsmn.new.swagit.com/videos/302004"
+          ],
+          "locator": "July 8 transcript, consent item four; April 8 transcript, consent agenda",
+          "finding": "Routine church bingo/raffle and booster gambling application approvals included in consent; no separate attributable policy position.",
+          "classification": "routine_permit_context_only",
+          "newDirectCells": 0
+        }
+      ],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15678",
+      "name": "Aisha Elmquist",
+      "seat": "house:40A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15678",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.voteelmquist.com/priorities",
+        "access": "readable",
+        "finding": "Priorities page: no attributable gambling proposal located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/96954/race/34414/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15679",
+      "name": "Cole Birkeland",
+      "seat": "house:41A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15679",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.colebirkeland.com/priorities",
+        "access": "readable",
+        "finding": "Priorities page: no attributable gambling proposal located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95527/race/34415/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15680",
+      "name": "Jen Fox",
+      "seat": "house:41B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15680",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.jenfoxforhouse.com/",
+        "access": "readable_limited",
+        "finding": "Accessible campaign page did not establish gambling position. 2023 council debate and 2024 ordinance adoption recovered; quoted remark concerns procedure, final individual vote unavailable."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": null,
+      "localRecords": [
+        {
+          "date": "2023-04-17",
+          "jurisdiction": "Hastings City Council",
+          "proposal": "Lawful gambling ordinance first reading",
+          "sourceUrls": [
+            "https://zeta.creativecirclecdn.com/paperboy/files/20230425-180017-hj-2023-04-27.pdf#page=2"
+          ],
+          "locator": "April 27 Hastings Journal p.2, article on proposed ordinance",
+          "finding": "Proposal would increase local profit spending share from 50% to 75%, include 10% to city-administered fund and revise fees. Fox asked whether first reading allowed further information and amendments; no substantive support/opposition attributable.",
+          "classification": "named_procedural_statement_context_only",
+          "newDirectCells": 0
+        },
+        {
+          "date": "2024-02-05",
+          "jurisdiction": "Hastings City Council",
+          "proposal": "Ordinance 2024-03, City Code §§110.17 and 34.03",
+          "sourceUrls": [
+            "https://zeta.creativecirclecdn.com/paperboy/files/20240215-110023-hj-2024-02-15.pdf#page=5",
+            "https://www.hastingsmn.gov/government-transparency/city-council-and-mayor/council-meetings/",
+            "https://www.lrl.mn.gov/legdb/fulldetail?ID=15680"
+          ],
+          "locator": "Feb. 15 newspaper p.5 city summary publication; council Feb. 5 meeting",
+          "finding": "Official public notice confirms adoption, but no named Fox choice. Do not assume final ordinance identical to 2023 draft. City archival meeting minutes inaccessible.",
+          "classification": "substantive_policy_lead_unverified_individual_choice",
+          "nextSource": "February 5 approved council minutes or meeting video with vote and final ordinance text",
+          "newDirectCells": 0
+        }
+      ],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15681",
+      "name": "Kyrstin Schuette",
+      "seat": "house:43A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15681",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://kyrstinforminnesota.com/priorities",
+        "access": "readable",
+        "finding": "Accessible priorities did not establish gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95524",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15682",
+      "name": "Jess Lewis",
+      "seat": "house:43B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15682",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.votejesslewis.com/",
+        "access": "readable",
+        "finding": "Accessible campaign material did not establish gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": null,
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15695",
+      "name": "Krishnan Subrahmanian",
+      "seat": "senate:49",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.krishforsenate.com/priorities",
+        "access": "readable",
+        "finding": "Accessible priorities did not establish gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": null,
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15696",
+      "name": "Karla E. Hult",
+      "seat": "senate:50",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15696",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.karlahultforsenate.com/mission-driven-priorities",
+        "access": "readable",
+        "finding": "Priorities page did not establish gambling position."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/96947/race/34357/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15697",
+      "name": "Simon Trautmann Cordova",
+      "seat": "senate:51",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://simonfor51.com/",
+        "access": "inaccessible",
+        "finding": "Campaign website unavailable; published 2026 Ballotpedia candidate questionnaire searched, no gambling wording located. Former Richfield council service verified from candidate statement; no named gambling-policy choice established."
+      },
+      "additionalSources": [
+        "https://ballotpedia.org/Simon_Trautmann_Cordova"
+      ],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95353/race/34358/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15683",
+      "name": "Christos Jensen",
+      "seat": "house:52A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15683",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://votechristos.com/priorities",
+        "access": "readable",
+        "finding": "Priorities page checked; no gambling wording located. Planning commission service is not a gambling stance."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95348/race/34426/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15684",
+      "name": "Natalie Barnes",
+      "seat": "house:54B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15684",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://nursenatalieformn.com/election-issues",
+        "access": "readable_limited",
+        "finding": "Page concerns election administration, not comprehensive policy. No gambling position established."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/70094/race/34494/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15685",
+      "name": "Brian Cohn",
+      "seat": "house:57B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15685",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://briancohn4mn.com/priorities/",
+        "access": "readable",
+        "finding": "Platform supports addiction care generally but does not specify gambling. Historical 2024 campaign search yielded no attributable gambling proposal; general health position not classified."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/86478",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15699",
+      "name": "Mark O. Legvold",
+      "seat": "senate:58",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15699",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.legvold4mnsenate58.com/policy",
+        "access": "readable",
+        "finding": "Policy page checked; no gambling wording located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": "https://ivoterguide.com/candidate/95447/race/34365/election/1498",
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    },
+    {
+      "lrlId": "15686",
+      "name": "Sebastian Ellefson",
+      "seat": "house:65B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15686",
+      "reviewStatus": "individual_targeted_review_attempted",
+      "campaignSource": {
+        "url": "https://www.teamellefson.com/issues",
+        "access": "readable",
+        "finding": "Issues page checked; no gambling wording located."
+      },
+      "additionalSources": [],
+      "priorQuestionnaireSource": null,
+      "localRecords": [],
+      "searchTerms": [
+        "exact name and candidate/office identity",
+        "gambling",
+        "sports betting",
+        "casino",
+        "charitable gambling/local ordinance when relevant"
+      ],
+      "disposition": "no_new_admissible_direct_position",
+      "newDirectCells": 0,
+      "uncoveredTopics": [
+        "sports",
+        "mobile_sports",
+        "retail_sports",
+        "tribal_exclusivity",
+        "racing",
+        "charitable",
+        "electronic_pulltabs",
+        "casino_expansion",
+        "online_emerging",
+        "tax_revenue_regulation",
+        "safeguards",
+        "general_expansion",
+        "lottery"
+      ]
+    }
+  ],
+  "limitations": [
+    "Targeted, bounded source review, not exhaustive search of all campaign statements or archives; absence of located evidence does not establish opposition, support, or absence of position.",
+    "Text extracts were available for the Hastings and Cloquet PDF sources; page-image screenshot calls failed. Do not mark originals retained or visuals verified.",
+    "Third-party summary of Blaine ordinance passage is not the original vote record; avoid assigning individual votes from attendance plus unattributed unanimous outcome.",
+    "Direct source URLs and named-choice recovery instructions preserved for high-value leads; other government service may offer further source routes.",
+    "No new direct coverage, no separate independent review required for this research pass, no canonical admission or forecast changes."
+  ]
+}
