@@ -40,6 +40,14 @@ DETAIL = {
  ("Loan","2019-2024"):(12392,"98d7daf47b0b218a4f275c05041a1e114243bf2540fe1821f245fbcacc966130",378,208,"fa7c6ac5115c19dfa3a9bf9fcb6b9cb1acb4314e4a8bf3112b399e9bcd094805"),
  ("Loan","2025-2026"):(6293,"b9d2e4de99a90d1730a30a0245cd507e5db382b303d1b95bb98f5cc31ab7e06f",195,93,"4c26e728dd5b0ced2025d251570335cfd187914c22ced8dd02e29e08879a"),
 }
+SEAT_PROJECTIONS = {
+ ("Contribution","2019-2024"):"e92b85c35ea1edacdb08ce0ed1eaaddab450f22db82f2e95d16e40a10d5af571",
+ ("Contribution","2025-2026"):"6128af55ec56eb45c1e6d080f1d18992d200695e8210a756009e9b00c6966ac1",
+ ("Expenditure","2019-2024"):"6fd12cbc75a6bc38b40068bf2db6b0fa7de734702cc180d612e67514dbbdaa70",
+ ("Expenditure","2025-2026"):"55155a726e54b4115e5da9ad4b5b30ad82a406faacec6bd4588d2e9439fa7582",
+ ("Loan","2019-2024"):"d9608fdf2e9f6f3cc196c4642983df9ca9488c1ad32570bec9ecd951e03f9dba",
+ ("Loan","2025-2026"):"e4a994cd705c15d28feda262b5b8f8d7318532cf55ad937b75d748ee1df233bf",
+}
 def sha(body):
     return hashlib.sha256(body).hexdigest()
 def projection(rows):
@@ -76,6 +84,7 @@ def detail_replay(body,kind,period):
         raise ValueError("Nested gzip fingerprint mismatch")
     counts=collections.Counter()
     relationships=collections.Counter()
+    seat_counts=collections.Counter()
     total=expanded=0
     with gzip.GzipFile(fileobj=io.BytesIO(body)) as src:
         while True:
@@ -95,11 +104,18 @@ def detail_replay(body,kind,period):
             if rel not in ("direct_candidate_or_officeholder","associated_specific_purpose_committee_separate"):
                 raise ValueError("Unrecognized account relationship category")
             relationships[rel]+=1
+            seat=row.get('seatKey')
+            if not isinstance(seat,str) or not re.fullmatch(r'us-tx:90r:(house|senate):[1-9][0-9]*',seat):
+                raise ValueError('Missing or invalid Texas seat key')
+            seat_counts[report,filer,seat,rel]+=1
     groups=[[report,filer,n] for (report,filer),n in counts.items()]
     digest=projection(groups)
     if (total,len(counts),digest)!=(expected_n,expected_reports,expected_projection):
         raise ValueError("Detail per-report/filer reconciliation mismatch: "+json.dumps({"type":kind,"period":period,"rows":total,"groups":len(counts),"projection":digest}))
-    return {"type":kind.lower(),"period":period,"rows":total,"reports":len(counts),"projectionSha256":digest,
+    seat_digest=projection([[r,f,s,rel,n] for (r,f,s,rel),n in seat_counts.items()])
+    if seat_digest!=SEAT_PROJECTIONS[kind,period]:
+        raise ValueError('Exact report/filer/seat/relationship projection mismatch: '+kind+' '+period)
+    return {"type":kind.lower(),"period":period,"rows":total,"reports":len(counts),"projectionSha256":digest,"seatProjectionSha256":seat_digest,
             "recognizedRelationships":dict(relationships)},set(r for r,f in counts),set(f for r,f in counts)
 def main(directory,output):
     # Verify pinned bytes against the independently supplied ledger manifest.
