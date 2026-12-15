@@ -1,0 +1,47 @@
+{
+  "schema": "2027-gambling-blaine-retention-readback-v1",
+  "candidateBlob": "ac2b22ead1f329eedb21b8106689969aa4f5dc26",
+  "runId": 49626613294,
+  "artifactId": 16920627428,
+  "artifactSha256": "eac9aabeb85c96f062e0f9c8217900a9a6af2f7ae712d16362db0529285d06d5",
+  "observedAt": "2026-12-15T19:24:19.465095Z",
+  "primaryReadOnly": true,
+  "memberId": "15691",
+  "state": "retained_verified",
+  "expectedSources": 4,
+  "expectedBytes": 20368020,
+  "ledgerSha256": [
+    "fb7993bfc57673a74558eeb5c992c9abcd27cadae1b0668ee64e3caed3235745",
+    "29f451441926fab710fb186bff319d84da3b90219d42d08704dcbc0cca843fbc"
+  ],
+  "reports": [
+    {
+      "id": "2026-minutes",
+      "sha256": "21fa9ea83146a851dbdf037bc443a15fb6128d0b74f359dacbc5212f2b3fdcda",
+      "bytes": 336962,
+      "receiptSha256": "6c2349643455264efa9877d8df793212eae1392bbf9ef223964a23797c384bbf"
+    },
+    {
+      "id": "2025-minutes",
+      "sha256": "5d1fe382305365fe158b262ee7eb33929ab72cddd345cdffd556e52800541fca",
+      "bytes": 251718,
+      "receiptSha256": "630f93ead09d8454f73561251bfc41e0edba73bd471428435619813d010db0cc"
+    },
+    {
+      "id": "2025-packet",
+      "sha256": "75193ed4dcf6409b33b015f122d75f1c3705c901d9def64243a734e4483ae3fd",
+      "bytes": 19415849,
+      "receiptSha256": "438836029d2ab9207e7a2ed15b27d857a5359a1b37df710cd2e3b832e9b338cb"
+    },
+    {
+      "id": "2025-reconsideration",
+      "sha256": "7bd7abcb9dd4e3aac8b05cdb457a69864e5cfa2a259edb52de9e337dac68e61d",
+      "bytes": 363491,
+      "receiptSha256": "c184673e11be71efe8627d8ed519dbee7b0b8afbc87b9dd50913a0ff19b52c1f"
+    }
+  ],
+  "productionAdmissionVerified": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
