@@ -1,0 +1,108 @@
+name: Texas historical bill recovery and wave two
+on:
+  pull_request:
+    paths:
+      - scripts/plan-texas-wave-two.py
+      - scripts/collect-texas-historical-bills.py
+      - .github/workflows/texas-historical-bills-wave-two.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-bill-wave-two-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1804-bill-wave2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.verify.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-6b5970f1c671d56d5d3f7e0f555e4ba487936816
+          run-id: 49415116106
+          github-token: ${{ github.token }}
+          path: artifacts/texas-prior
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/texas-plan
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-scale-wave-plan-21ac97e60901caec8ef6e38b1d398cc932ed4b66
+          run-id: 49437235279
+          github-token: ${{ github.token }}
+          path: artifacts/first-plan
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: texas-bill-batch-*-21ac97e60901caec8ef6e38b1d398cc932ed4b66
+          run-id: 49437235279
+          github-token: ${{ github.token }}
+          path: artifacts/first-wave
+      - name: Verify exact first-wave source coverage and plan missing-only recovery
+        id: verify
+        run: python3 scripts/plan-texas-wave-two.py --plan artifacts/texas-plan --first-plan artifacts/first-plan --prior artifacts/texas-prior --wave artifacts/first-wave --output artifacts/verified --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-wave-two-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/verified/wave-two-plan.json
+          if-no-files-found: error
+          retention-days: 30
+  collect:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.gate.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-6b5970f1c671d56d5d3f7e0f555e4ba487936816
+          run-id: 49415116106
+          github-token: ${{ github.token }}
+          path: artifacts/texas-prior
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/texas-plan
+      - if: matrix.kind == 'pilot-recovery'
+        uses: actions/download-artifact@v8
+        with:
+          name: texas-bill-batch-89R-SB-0000-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/pilot-sb
+      - name: Acquire exact scoped bill histories and versions
+        env:
+          SESSION: ${{ matrix.session }}
+          CHAMBER: ${{ matrix.chamber }}
+          OFFSET: ${{ matrix.offset }}
+          LIMIT: ${{ matrix.limit }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          args=()
+          if [ "$KIND" = "pilot-recovery" ]; then
+            args+=(--reuse-pilot artifacts/pilot-sb)
+          fi
+          python3 scripts/collect-texas-historical-bills.py collect --prior artifacts/texas-prior --plan artifacts/texas-plan --output artifacts/texas-bills --session "$SESSION" --chamber "$CHAMBER" --offset "$OFFSET" --limit "$LIMIT" "${args[@]}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-bill-wave2-${{ matrix.kind }}-${{ matrix.session }}-${{ matrix.chamber }}-${{ matrix.offset }}-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-bills/
+          if-no-files-found: error
+          retention-days: 30
