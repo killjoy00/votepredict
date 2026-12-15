@@ -1,0 +1,90 @@
+name: Texas historical bills scale-up
+on:
+  pull_request:
+    paths:
+      - scripts/verify-texas-pilot-and-plan-wave.py
+      - scripts/collect-texas-historical-bills.py
+      - .github/workflows/texas-historical-bills-scale.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-historical-bills-scale-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1804-bill-scale'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.verify.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Require terminal successful pilot workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: timeout 600 gh run watch 49435708871 --repo "$GITHUB_REPOSITORY" --exit-status --interval 15
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-6b5970f1c671d56d5d3f7e0f555e4ba487936816
+          run-id: 49415116106
+          github-token: ${{ github.token }}
+          path: artifacts/texas-prior
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/texas-plan
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: texas-bill-batch-*-0000-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/texas-pilot
+      - name: Verify all pilot source bodies, replay history, plan nonoverlapping wave
+        id: verify
+        run: python3 scripts/verify-texas-pilot-and-plan-wave.py --prior artifacts/texas-prior --plan artifacts/texas-plan --pilot artifacts/texas-pilot --output artifacts/texas-wave --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-scale-wave-plan-${{ github.event.pull_request.head.sha }}
+          path: |
+            artifacts/texas-wave/pilot-verification.json
+            artifacts/texas-wave/remaining-shards.json
+          if-no-files-found: error
+          retention-days: 30
+  collect:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.gate.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-6b5970f1c671d56d5d3f7e0f555e4ba487936816
+          run-id: 49415116106
+          github-token: ${{ github.token }}
+          path: artifacts/texas-prior
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/texas-plan
+      - name: Capture 100 bill histories, then available text versions
+        run: python3 scripts/collect-texas-historical-bills.py collect --prior artifacts/texas-prior --plan artifacts/texas-plan --output artifacts/texas-bills --session ${{ matrix.session }} --chamber ${{ matrix.chamber }} --offset ${{ matrix.offset }} --limit ${{ matrix.limit }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-bill-batch-${{ matrix.session }}-${{ matrix.chamber }}-${{ matrix.offset }}-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-bills/
+          if-no-files-found: error
+          retention-days: 30
