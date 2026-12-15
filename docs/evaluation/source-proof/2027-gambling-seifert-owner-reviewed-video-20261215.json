@@ -1,0 +1,69 @@
+{
+  "schema": "2027-gambling-seifert-owner-reviewed-candidate-video-v1",
+  "issue": 1696,
+  "member": {
+    "lrlId": "15688",
+    "seat": "senate:15",
+    "name": "Braxton Seifert",
+    "party": "R",
+    "cohort": "incoming"
+  },
+  "recordKey": "campaign:15688:2026-04-09:vimeo-1181611136",
+  "source": {
+    "url": "https://vimeo.com/1181611136",
+    "publisher": "Lyon County Republicans",
+    "title": "Braxton Seifert on Pull-Tabs in Hanley Falls, MN",
+    "publicationDate": "2026-04-09",
+    "dateEvidenceUrl": "https://events.cd1gop.com/candidates/seifert",
+    "sourceType": "candidate video published by third party",
+    "pageMetadataRecheckedOn": "2026-12-15",
+    "mediaDurationApproxSeconds": 70
+  },
+  "ownerReview": {
+    "reviewedOn": "2026-12-15",
+    "reviewer": "repository owner",
+    "reviewMethod": "owner reported first-hand video viewing in conversation",
+    "verbatimOwnerReport": "def shows support for pull tabs and charitable gaming.",
+    "candidateWordsVerified": false,
+    "transcriptAvailable": false,
+    "exactQuote": null,
+    "timestampSeconds": null
+  },
+  "interpretation": {
+    "category": "owner_reviewed_candidate_statement",
+    "topic": "charitable",
+    "direction": "support",
+    "scope": "Charitable gaming including pull-tabs generally, as reported by owner; not a specific bill, expansion, tax rate, or electronic pull-tabs proposal.",
+    "recency": "2023_2026",
+    "electronicPulltabs": "unknown",
+    "generalExpansion": "unknown",
+    "presentPosition": "unknown"
+  },
+  "researchOnly": true,
+  "independentSemanticVerification": false,
+  "originalRetentionVerified": false,
+  "productionAdmissionVerified": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0,
+  "proposedAdditionalDirectTopics": [
+    "charitable"
+  ],
+  "verifiedBaseline": {
+    "direct": 797,
+    "recent": 552,
+    "covered": 164,
+    "incomingDirect": 35,
+    "incomingCovered": 14,
+    "incomingGap": 37
+  },
+  "ownerReviewedInclusiveProjection": {
+    "direct": 798,
+    "recent": 553,
+    "covered": 165,
+    "incomingDirect": 36,
+    "incomingCovered": 15,
+    "incomingGap": 36
+  },
+  "decision": "Preserve separately from independently verified baseline until spoken content and timestamp are independently reviewed; no fabricated quote, automatic model admission or release."
+}
