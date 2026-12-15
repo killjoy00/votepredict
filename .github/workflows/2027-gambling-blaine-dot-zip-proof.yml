@@ -1,0 +1,31 @@
+name: Blaine uploaded ZIP exact-byte proof (keyless)
+on:
+  pull_request:
+    paths:
+      - 'scripts/check-2027-gambling-blaine-dot-zip.py'
+      - '.github/workflows/2027-gambling-blaine-dot-zip-proof.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 31fb33f1a12d16f71e1e92f123587b8278826011
+          path: frozen-archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip
+      - name: Compare exact frozen ZIP and original PDF fingerprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive='frozen-archive/research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip'
+          test "$(git hash-object "$archive")" = b348cd0c55f30e093dfc1e2b55002b3024bba5b5
+          python3 scripts/check-2027-gambling-blaine-dot-zip.py "$archive"
