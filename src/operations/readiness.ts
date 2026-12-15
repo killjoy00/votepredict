@@ -142,6 +142,7 @@ export async function getProductionReadiness(): Promise<ProductionReadiness> {
                eb.session_id AS bill_session_id
           FROM evidence_items ei
           JOIN source_documents sd ON sd.id=ei.source_document_id
+          JOIN jurisdictions j ON j.id=sd.jurisdiction_id AND j.slug='us-mn'
           LEFT JOIN memberships em ON em.id=ei.membership_id
           LEFT JOIN bills eb ON eb.id=ei.bill_id
          WHERE NOT EXISTS (
