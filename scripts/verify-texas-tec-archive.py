@@ -87,13 +87,14 @@ def detail_replay(body,kind,period):
             row=json.loads(line)
             if not isinstance(row,dict):
                 raise ValueError("Expected JSON object")
-            report=scalar(row,("reportId","reportIdent","reportID","report_id"),"report")
+            report=scalar(row,("reportInfoIdent","reportId","reportIdent","reportID","report_id"),"report")
             filer=scalar(row,("filerId","filerIdent","filerID","filer_id"),"filer")
             counts[report,filer]+=1
             # Only predefined category strings; do not log arbitrary values.
-            rel=row.get("relationship",row.get("filerRelationship"))
-            if rel in ("direct_candidate_or_officeholder","associated_specific_purpose_committee_separate"):
-                relationships[rel]+=1
+            rel=row.get("filingAccountRelationship",row.get("relationship",row.get("filerRelationship")))
+            if rel not in ("direct_candidate_or_officeholder","associated_specific_purpose_committee_separate"):
+                raise ValueError("Unrecognized account relationship category")
+            relationships[rel]+=1
     groups=[[report,filer,n] for (report,filer),n in counts.items()]
     digest=projection(groups)
     if (total,len(counts),digest)!=(expected_n,expected_reports,expected_projection):
@@ -156,7 +157,13 @@ def main(directory,output):
                 summary["details"].append(result)
                 print(json.dumps({"detailVerified":result}),flush=True)
     totals=collections.Counter()
-    for d in summary["details"]:totals[d["type"]]+=d["rows"]
+    relation_totals=collections.Counter()
+    for d in summary["details"]:
+        totals[d["type"]]+=d["rows"]
+        for relation,n in d["recognizedRelationships"].items():
+            relation_totals[(relation,d["type"])]+=n
+    if dict(relation_totals)!={("direct_candidate_or_officeholder","contribution"):515330,("direct_candidate_or_officeholder","expenditure"):299550,("direct_candidate_or_officeholder","loan"):567,("associated_specific_purpose_committee_separate","contribution"):14164,("associated_specific_purpose_committee_separate","expenditure"):21351,("associated_specific_purpose_committee_separate","loan"):6}:
+        raise ValueError("Account relationship totals mismatch")
     if len(pdf_names)!=181 or dict(totals)!={"contribution":529494,"expenditure":320901,"loan":573} or len(report_ids)!=5169:
         raise ValueError("Aggregate reconciliation mismatch")
     summary.update({"zipCount":6,"archiveBytes":sum(x[0] for x in PINS.values()),
