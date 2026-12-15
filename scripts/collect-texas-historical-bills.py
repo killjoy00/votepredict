@@ -28,7 +28,8 @@ EXTRA = ("88R", "SB", "SB15247")
 MIB = 1024 * 1024
 MAX_SHARD_BYTES = 384 * MIB
 MAX_REQUESTS = 1000
-PARSER_VERSION = "texas-filed-history-v2"
+PARSER_VERSION = "texas-filed-history-v3"
+PLAN_SHA = "959075949d66bcc3e3e379e2254c8064ca6aa04d78763482ba7a1a862b2e71c3"
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -214,7 +215,9 @@ class Acquisition:
         self.originals = output / "originals"
         self.originals.mkdir(parents=True, exist_ok=False)
         self.prior = prior
-        self.cached = {r["sourceUrl"].lower(): r for r in prior_receipts.values()}
+        self.cached = {r["sourceUrl"].lower(): (r, prior) for r in prior_receipts.values()}
+        self.connection_failures = 0
+        self.connection_hold = None
         self.ftp = None
         self.receipts = {}
         self.total = 0
@@ -238,20 +241,32 @@ class Acquisition:
             return r, (self.output / r["path"]).read_bytes()
         old = self.cached.get(url.lower())
         if old is not None:
-            data = (self.prior / old["path"]).read_bytes()
+            old, directory = old
+            data = (directory / old["path"]).read_bytes()
+            if sha(data) != old["sha256"] or len(data) != old["bytes"]:
+                raise ValueError("cached source fingerprint mismatch")
             retrieved = old["retrievedAt"]
             origin = "prior_artifact"
         else:
             data = None
             error = None
-            for _ in range(2):
+            if self.connection_hold:
+                raise ValueError(self.connection_hold)
+            for attempt in range(3):
                 if self.requests >= MAX_REQUESTS or time.monotonic() > self.deadline:
                     raise ValueError("bounded shard time/request budget reached")
                 self.requests += 1
                 try:
                     if self.ftp is None:
-                        self.ftp = ftplib.FTP(HOST, timeout=12)
-                        self.ftp.login()
+                        try:
+                            self.ftp = ftplib.FTP(HOST, timeout=12)
+                            self.ftp.login()
+                        except (OSError, ftplib.Error) as exc:
+                            self.connection_failures += 1
+                            if self.connection_failures >= 4:
+                                self.connection_hold = "source connection circuit open after four failed connects/logins: " + str(exc)[:180]
+                            raise
+                        self.connection_failures = 0
                     chunks = bytearray()
                     def receive(chunk):
                         if len(chunks) + len(chunk) > limit or self.total + len(chunks) + len(chunk) > MAX_SHARD_BYTES:
@@ -264,7 +279,10 @@ class Acquisition:
                 except Exception as exc:
                     self.close()
                     error = str(exc)[:250]
-                    time.sleep(1)
+                    if self.connection_hold:
+                        raise ValueError(self.connection_hold)
+                    if attempt < 2:
+                        time.sleep((3, 9)[attempt] if self.connection_failures else 1)
             if data is None:
                 raise ValueError(error)
             retrieved = now()
@@ -298,8 +316,13 @@ def history(data, row):
         raise ValueError("history document bill/session mismatch")
     actions = [{tag: a.findtext(tag) for tag in ("actionNumber", "date", "description", "comment", "actionTimestamp")}
                for a in root.findall("actions/action")]
-    if not actions or not any((a["description"] or "").strip() == "Filed" for a in actions):
-        raise ValueError("no explicit filed action")
+    descriptions = {(a["description"] or "").strip() for a in actions}
+    explicit_filed = "Filed" in descriptions
+    # The reconciled official filed report independently identifies this bill.
+    # Late introduction can have permission/read-first-time actions rather than
+    # a literal Filed action (verified 89R SB23). Never synthesize a Filed event.
+    if not actions or (not explicit_filed and not {"Received by the Secretary of the Senate", "Permission to introduce", "Read first time"} <= descriptions):
+        raise ValueError("no explicit filed action or corroborated late introduction")
     version_elements = root.findall("billtext/docTypes/bill/versions/version")
     if not version_elements:
         raise ValueError("no version pointers in history")
@@ -312,7 +335,9 @@ def history(data, row):
             if entry["FTP" + kind + "URL"]:
                 validate_version_url(entry["FTP" + kind + "URL"], row, kind)
         versions.append(entry)
-    return {"historySourceLastUpdate": root.attrib.get("lastUpdate"),
+    return {"explicitFiledAction": explicit_filed,
+            "filingEvidence": "history_filed_action" if explicit_filed else "official_filed_report_and_late_introduction_actions",
+            "historySourceLastUpdate": root.attrib.get("lastUpdate"),
             "caption": root.findtext("caption"), "captionVersion": root.find("caption").attrib.get("version") if root.find("caption") is not None else None,
             "authors": root.findtext("authors"), "coauthors": root.findtext("coauthors"),
             "sponsors": root.findtext("sponsors"), "cosponsors": root.findtext("cosponsors"),
@@ -353,17 +378,30 @@ def capture_versions(acq, row, versions):
                 attempt["status"] = "unresolved"
                 attempt["reason"] = str(exc)[:250]
 
-def collect(prior, plan_dir, output, session, chamber, offset, limit):
+def collect(prior, plan_dir, output, session, chamber, offset, limit, reuse_pilot=None):
     receipts, _ = read_prior(prior)
     plan_bytes = (plan_dir / "bill-plan.json").read_bytes()
     report = json.loads((plan_dir / "reconciliation.json").read_text())
-    if sha(plan_bytes) != report["planSha256"] or report["allBills"] != 23692:
+    if sha(plan_bytes) != PLAN_SHA or sha(plan_bytes) != report["planSha256"] or report["allBills"] != 23692:
         raise ValueError("invalid reconciliation plan")
     shard = [x for x in json.loads(plan_bytes) if (x["session"], x["chamber"]) == (session, chamber)]
     if len(shard) != COUNTS[(session, chamber)] or not 1 <= limit <= 100 or offset < 0:
         raise ValueError("invalid bounded shard")
     rows = shard[offset:offset + limit]
     acq = Acquisition(output, receipts, prior)
+    if reuse_pilot is not None:
+        if (session, chamber, offset, limit) != ("89R", "SB", 22, 1) or [r["bill"] for r in rows] != ["SB23"]:
+            raise ValueError("pilot reuse restricted to exact SB23 hold")
+        old = json.loads((reuse_pilot / "manifest.json").read_text())
+        if old["planSha256"] != PLAN_SHA:
+            raise ValueError("wrong pilot plan")
+        candidates = [r for r in old["receipts"] if r["sourceUrl"] == rows[0]["historySourceUrl"]]
+        if len(candidates) != 1:
+            raise ValueError("missing exact retained SB23 receipt")
+        receipt = candidates[0]
+        if receipt["sha256"] != "ec259d2107ddb1e22be410fcce20ced86c90df3268741903f5c0cbfa339773b5" or receipt["path"] != "originals/" + receipt["sha256"] + ".xml" or receipt["bytes"] != 18297:
+            raise ValueError("wrong retained SB23 receipt")
+        acq.cached[receipt["sourceUrl"].lower()] = (receipt, reuse_pilot)
     results = []
     exception_review = None
     try:
@@ -440,8 +478,9 @@ if __name__ == "__main__":
     ap.add_argument("--chamber", choices=["HB", "SB"])
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--limit", type=int, default=25)
+    ap.add_argument("--reuse-pilot", type=pathlib.Path)
     args = ap.parse_args()
     if args.mode == "reconcile":
         reconcile(args.prior, args.output)
     else:
-        collect(args.prior, args.plan, args.output, args.session, args.chamber, args.offset, args.limit)
+        collect(args.prior, args.plan, args.output, args.session, args.chamber, args.offset, args.limit, args.reuse_pilot)
