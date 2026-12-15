@@ -74,8 +74,11 @@ def run(prior, output, offline):
             raise ValueError("index parse replay mismatch")
         index_links[name] = entries
     for m in members:
-        member_link = "memberDisplay.cfm?memberID=" + str(m["lrlId"])
-        if index_links["membership"].count((member_link, m["historicalName"])) != 1:
+        # The original LRL index pads older numeric IDs with spaces. Compare the
+        # numeric identity, not the raw URL spelling; require one exact name.
+        matches = [(url, label) for url, label in index_links["membership"]
+                   if int(url.split("=")[1]) == m["lrlId"]]
+        if len(matches) != 1 or matches[0][1] != m["historicalName"]:
             raise ValueError("historical LRL identity not unique")
         for role in targeted.ROLES:
             if index_links[role].count((m["filename"], m["label"])) != 1:
