@@ -7,6 +7,7 @@ on:
       - 'docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json'
       - 'docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json'
       - 'docs/evaluation/source-proof/2027-mn-oversize-original-plan-20261214.json'
+      - 'docs/evaluation/source-proof/2027-gambling-priority-public-originals-capture-20261214.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -21,6 +22,7 @@ on:
       - 'docs/evaluation/source-proof/2027-incoming-government-pdf-leads-20261202.json'
       - 'docs/evaluation/source-proof/2027-incoming-government-pdf-probe-20261202.json'
       - 'docs/evaluation/source-proof/2027-mn-oversize-original-plan-20261214.json'
+      - 'docs/evaluation/source-proof/2027-gambling-priority-public-originals-capture-20261214.json'
       - 'src/evidence/public-http.ts'
       - 'src/operations/2027-preseason*'
       - 'scripts/run-2027-preseason*'
@@ -77,6 +79,25 @@ jobs:
       - run: npm run db:migrate
       - run: npm run check
       - run: node --import tsx scripts/run-2027-preseason-existing-neon-archive.ts --plan
+      - name: Download frozen gambling-original-1
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-existing-source-reconciliation-20261214' }}
+        uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-senate-journal-originals-20261214
+          run-id: 49377101512
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gambling-original-1
+      - name: Download frozen gambling-original-2
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-existing-source-reconciliation-20261214' }}
+        uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-priority-public-originals-20261214
+          run-id: 49376891196
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gambling-original-2
+      - name: Verify actual frozen gambling artifacts and rollback archive on disposable Postgres
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-existing-source-reconciliation-20261214' }}
+        run: node --import tsx scripts/run-2027-preseason-gambling-artifact-check.ts
   archive:
     needs: verify
     if: >-
@@ -101,6 +122,22 @@ jobs:
           cache: npm
       - run: npm ci --no-fund --no-audit
       - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Download frozen gambling-original-1
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_GAMBLING_ORIGINAL_V1') && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BATCH=gambling-original-1') }}
+        uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-senate-journal-originals-20261214
+          run-id: 49377101512
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gambling-original-1
+      - name: Download frozen gambling-original-2
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_GAMBLING_ORIGINAL_V1') && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BATCH=gambling-original-2') }}
+        uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-priority-public-originals-20261214
+          run-id: 49376891196
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gambling-original-2
       - name: Use existing protected Neon authentication for bounded archive-only writes
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
