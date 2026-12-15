@@ -1,0 +1,68 @@
+name: Texas 86R targeted bill histories
+on:
+  pull_request:
+    paths:
+      - scripts/collect-texas-86r-bill-histories.py
+      - .github/workflows/texas-86r-bill-histories.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-86r-bill-histories-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1812-bill-histories'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-complete-48247d1856b64625f5bf8d7bfba28537b983fc66
+          run-id: 49448469665
+          github-token: ${{ github.token }}
+          path: artifacts/cohort
+      - name: Verify pinned role receipts and reconcile only the targeted bill universe
+        id: plan
+        run: python3 scripts/collect-texas-86r-bill-histories.py plan --prior artifacts/cohort --output artifacts/texas-86r-plan --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-86r-bill-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-86r-plan/
+          if-no-files-found: error
+          retention-days: 30
+  collect:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-bill-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-86r-plan
+      - name: Collect exact targeted histories and associated versions
+        env:
+          CHAMBER: ${{ matrix.chamber }}
+          OFFSET: ${{ matrix.offset }}
+          LIMIT: ${{ matrix.limit }}
+        run: python3 scripts/collect-texas-86r-bill-histories.py collect --plan artifacts/texas-86r-plan --output artifacts/texas-86r-bills --chamber "$CHAMBER" --offset "$OFFSET" --limit "$LIMIT"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-86r-bills-${{ matrix.chamber }}-${{ matrix.offset }}-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-86r-bills/
+          if-no-files-found: error
+          retention-days: 30
