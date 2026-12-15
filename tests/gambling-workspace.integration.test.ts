@@ -39,7 +39,8 @@ test('all research SQL runs against migrated disposable PostgreSQL and preserves
   const old=await id("INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,source_quality,relevance,freshness,extraction_method) VALUES($1,$2,$3,'related_statement','supports','Old claim','official','high','unknown','synthetic') RETURNING id",[sd,bill,a]);
   const fresh=await id("INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,source_quality,relevance,freshness,extraction_method) VALUES($1,$2,$3,'related_statement','opposes','New claim','official','high','unknown','synthetic') RETURNING id",[sd,bill,a]);
   await c.query("INSERT INTO evidence_relationships(from_evidence_id,to_evidence_id,relation_kind) VALUES($1,$2,'supersedes')",[fresh,old]);
-  const evidence=(await c.query(EVIDENCE_SQL,[[bill],[]])).rows;assert.deepEqual(evidence.map(r=>r.id),[fresh]);
+  const evidence=(await c.query(EVIDENCE_SQL,[[bill],[],key])).rows;assert.deepEqual(evidence.map(r=>r.id),[fresh]);
+  assert.equal((await c.query(EVIDENCE_SQL,[[bill],[],key+'-other'])).rows.length,0);
   // Same identifier and calendar day in the held session must remain counted
   // as a stored record, but cannot leak a member's choice via aggregates.
   await c.query("UPDATE legislative_sessions SET slug='2023-2024' WHERE id=$1",[s]);
