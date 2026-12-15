@@ -71,6 +71,7 @@ export async function loadLegislatorIssueSummaries(legislatorId: string): Promis
     WITH current_membership AS (
       SELECT m.id
         FROM legislative_sessions s
+        JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
         JOIN memberships m ON m.session_id = s.id
        WHERE s.is_current = true
          AND m.legislator_id = $1
