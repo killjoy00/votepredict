@@ -6,3 +6,8 @@ The new workflow is keyless on PR and ordinary main pushes. After normal exact-h
 
 
 After #1792 merges, the same snapshot checks all 17 body fingerprints, receipts, terminal ledger pairs, the existing Chicago-day daily-slot gate and advisory-lock inventory. Reports absent, verified retained, or conflicting state per batch and at most one eligible next batch. Read-only only; does not reserve a slot. Before activation require current main, no protected operation, fresh successful readback, and the archive writer's existing in-transaction lock/slot/absence rechecks. Retire the public Blaine capture workflow after run 49448484209; keep the script and original artifact provenance.
+
+
+## December 14 protected primary snapshot request
+
+Exact integrated revision `ed82f3ef39af8f9dabad385004474cc44ae48d8f` passed ordinary CI and keyless preflight. Request only the reviewed bounded primary snapshot: four historical roll events, 251 named choices, both frozen archive batches (17 originals), existing daily slot and locks, and dependent links. No archive activation, mutation, forecast admission or release. Preserve the exact-main gate and artifact receipt. The activation line belongs only in the reviewed merge commit, not this branch.
