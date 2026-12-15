@@ -1,0 +1,96 @@
+name: Texas provisional legislator profile continuation
+on:
+  pull_request:
+    paths:
+      - scripts/continue-texas-profile-originals.py
+      - .github/workflows/texas-profile-resume.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-profile-resume-20261215
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1807-profile-resume-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.gate.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-profile-originals-28fd4be351228fc9496b09a6b01c6556e5efb99a
+          run-id: 49474918001
+          github-token: ${{ github.token }}
+          path: artifacts/previous
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-48247d1856b64625f5bf8d7bfba28537b983fc66
+          run-id: 49448469610
+          github-token: ${{ github.token }}
+          path: artifacts/foundation
+      - name: Replay all 29 retained profiles and build missing-only plan
+        id: gate
+        run: python3 scripts/continue-texas-profile-originals.py gate --previous artifacts/previous --foundation artifacts/foundation --output artifacts/plan --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-profile-resume-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/plan
+          if-no-files-found: error
+          retention-days: 30
+  collect:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.gate.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-profile-resume-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/plan
+      - name: Bounded source-only profile capture
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: python3 scripts/continue-texas-profile-originals.py collect --plan artifacts/plan --unit "$UNIT" --output artifacts/unit
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-profile-resume-unit-${{ matrix.unit }}-${{ github.event.pull_request.head.sha }}
+          path: artifacts/unit
+          if-no-files-found: error
+          retention-days: 30
+  aggregate:
+    needs: [gate, collect]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-profile-resume-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/plan
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: texas-profile-resume-unit-*-${{ github.event.pull_request.head.sha }}
+          path: artifacts/shards
+      - name: Independently replay source receipts and report all 181 seats
+        env:
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/continue-texas-profile-originals.py aggregate --plan artifacts/plan --shards artifacts/shards --head "$HEAD" --output artifacts/combined
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-profile-resume-combined-${{ github.event.pull_request.head.sha }}
+          path: artifacts/combined
+          if-no-files-found: error
+          retention-days: 30
