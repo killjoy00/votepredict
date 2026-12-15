@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {checkReadback,loadContract,type Readback} from '../scripts/check-2027-mn-retained-acceptance.js';
+
+test('actual Dec 14 Minnesota detail batch 2 snapshot passes hardened acceptance and preserves every batch 1 binding',()=>{
+ const raw=readFileSync('docs/evaluation/source-proof/2027-mn-retained-acceptance-batch2-actual-20261214.json');
+ assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'a967c53f7e83f5fd8d55de889952cb807aae2114');
+ const snapshot=JSON.parse(raw.toString('utf8')) as Readback;
+ const out=checkReadback(loadContract(),snapshot);
+ assert.equal(out.status,'PASS_RETAINED_PAIR_PROOF_ALIGNMENT_ONLY');
+ assert.equal(out.observedAt,'2026-12-14T16:26:32.028Z');
+ assert.equal(out.paired,1473);
+ assert.equal(out.pendingPairs,824);
+ assert.equal(out.baselinePaired,388);
+ assert.equal(out.expandedPaired,1085);
+ assert.equal(out.priorStrong,1287);
+ assert.equal(out.priorReviewedStaged,186);
+ assert.equal(out.sharedReview,251);
+ assert.deepEqual(out.byMember,{"15393":{"paired":482,"baseline":17,"expanded":465},"15496":{"paired":716,"baseline":330,"expanded":386},"15524":{"paired":275,"baseline":41,"expanded":234}});
+ assert.equal(out.positiveHeld,605);
+ assert.equal(out.unresolvedHeld,140);
+ assert.equal(out.servingEligible,false);
+ assert.equal(out.canonicalWriteAllowed,false);
+ assert.equal(out.independentCertification,false);
+ const prior=JSON.parse(readFileSync('docs/evaluation/source-proof/2027-mn-retained-acceptance-batch1-actual-20261214.json','utf8')) as Readback;
+ const byKey=new Map(snapshot.results[6].rows.map(row=>[row.key,row]));
+ assert.equal(prior.results[6].rows.length,1233);
+ for(const old of prior.results[6].rows)assert.deepEqual(byKey.get(old.key),old);
+});
