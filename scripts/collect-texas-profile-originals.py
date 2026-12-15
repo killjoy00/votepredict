@@ -116,10 +116,12 @@ def main(a):
     assert cohort['members']==t.cohort()+complete.ADDITIONS and cohort['summary']['reportsParsed']==312
     cohort_map={m['seatKey']:m for m in cohort['members']}
     assert len(cohort_map)==78
+    index_receipt=json.loads((a.cohort/'86r-source-indexes.json').read_text())['membership']['receipt']
+    assert prior[index_receipt['label']][0]==index_receipt and index_receipt['sha256']==t.PINS['membership']
     by_id=collections.defaultdict(lambda:collections.defaultdict(set))
     by_name=collections.defaultdict(set)
     for leg in (86,87,88,89):
-        rec,body=prior['membership'] if leg==86 else base[f'{leg}r-lrl-membership']
+        rec,body=prior[index_receipt['label']] if leg==86 else base[f'{leg}r-lrl-membership']
         expected_url=f'https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg={leg}'
         assert rec['sourceUrl']==expected_url
         index=members(body)
