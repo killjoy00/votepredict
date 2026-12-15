@@ -26,9 +26,9 @@ COUNTS = {("87R", "HB"): 4671, ("87R", "SB"): 2256, ("88R", "HB"): 5413,
           ("88R", "SB"): 2633, ("89R", "HB"): 5644, ("89R", "SB"): 3075}
 EXTRA = ("88R", "SB", "SB15247")
 MIB = 1024 * 1024
-MAX_SHARD_BYTES = 192 * MIB
-MAX_REQUESTS = 300
-PARSER_VERSION = "texas-filed-history-v1"
+MAX_SHARD_BYTES = 384 * MIB
+MAX_REQUESTS = 1000
+PARSER_VERSION = "texas-filed-history-v2"
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -219,7 +219,7 @@ class Acquisition:
         self.receipts = {}
         self.total = 0
         self.requests = 0
-        self.deadline = time.monotonic() + 350
+        self.deadline = time.monotonic() + 950
 
     def close(self):
         if self.ftp is not None:
@@ -394,9 +394,25 @@ def collect(prior, plan_dir, output, session, chamber, offset, limit):
                 result["historySha256"] = receipt["sha256"]
                 result.update(history(data, row))
                 result["status"] = "history_parsed_review_only"
-                capture_versions(acq, row, result["versions"])
+                for version in result["versions"]:
+                    version["status"] = "unresolved"
+                    version["attempts"] = []
             except Exception as exc:
                 result["reason"] = str(exc)[:250]
+        # Always prioritize complete history coverage before potentially large
+        # text transfers. Preserve all version pointers even if a shard exhausts
+        # its byte, time or request budget during the second pass.
+        for row, result in zip(rows, results):
+            if result["status"] != "history_parsed_review_only":
+                continue
+            if (acq.requests >= MAX_REQUESTS or acq.total >= MAX_SHARD_BYTES
+                    or time.monotonic() > acq.deadline):
+                result["textCollectionHold"] = "bounded shard budget reached; retry missing versions only"
+                continue
+            try:
+                capture_versions(acq, row, result["versions"])
+            except Exception as exc:
+                result["textCollectionHold"] = str(exc)[:250]
     finally:
         acq.close()
         versions = [v for item in results for v in item.get("versions", [])]
