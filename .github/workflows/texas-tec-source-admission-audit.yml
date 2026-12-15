@@ -1,0 +1,44 @@
+name: Texas TEC source admission integrity audit
+on:
+  pull_request:
+    paths:
+      - scripts/audit-texas-tec-source-admission.py
+      - .github/workflows/texas-tec-source-admission-audit.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-tec-source-admission-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1807-finance-source-admission-audit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 31fb33f1a12d16f71e1e92f123587b8278826011
+          path: retained
+          persist-credentials: false
+          sparse-checkout: research/source-archives/2026-12-14
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-tec-archive-verification-eb146558a7257b55337381e2bdf3c7613f63435d
+          run-id: 49474849579
+          github-token: ${{ github.token }}
+          path: artifacts/prior
+      - name: Rehash archive, reconcile cross-file account keys and count amendment-risk annotations
+        run: |
+          set -euo pipefail
+          test "$(git -C retained rev-parse HEAD)" = 31fb33f1a12d16f71e1e92f123587b8278826011
+          python3 scripts/audit-texas-tec-source-admission.py --archive retained/research/source-archives/2026-12-14 --prior-receipt artifacts/prior/texas-tec-archive-verification.json --output artifacts/source-admission-audit.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-tec-source-admission-audit-${{ github.event.pull_request.head.sha }}
+          path: artifacts/source-admission-audit.json
+          if-no-files-found: error
+          retention-days: 30
