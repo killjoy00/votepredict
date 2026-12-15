@@ -1,0 +1,117 @@
+name: Texas wave six and final official source archive append
+on:
+  pull_request:
+    paths:
+      - scripts/retain-texas-wave6-final-sources.py
+      - research/texas-wave6-final-archive-inventory.json
+      - .github/workflows/texas-wave6-final-retention.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-historical-source-permanent-retention-20261215
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-wave6-final-public-retention-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 19142bc315c02db41dfe87426d0cce2d67692b6c
+          path: profile-code
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            research/texas-final-public-source-targets.json
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*-f2faf31bc07b5eead99ba2091e436532d00ebb7a"
+          run-id: 49612077031
+          github-token: ${{ github.token }}
+          path: artifacts/history
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/regular
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-bill-plan-efdab27af7991308ee8b780d72c2363c5122bf55
+          run-id: 49449584736
+          github-token: ${{ github.token }}
+          path: artifacts/older
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-final-profile-originals-19142bc315c02db41dfe87426d0cce2d67692b6c
+          run-id: 49627003693
+          github-token: ${{ github.token }}
+          path: artifacts/profile
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-seven-affidavit-originals-19142bc315c02db41dfe87426d0cce2d67692b6c
+          run-id: 49627003693
+          github-token: ${{ github.token }}
+          path: artifacts/affidavits
+      - name: Replay exact history shards and public profile originals
+        run: |
+          set -euo pipefail
+          test "$(git -C profile-code rev-parse HEAD)" = "19142bc315c02db41dfe87426d0cce2d67692b6c"
+          python3 scripts/retain-texas-wave6-final-sources.py --directory public-archive --history artifacts/history --regular artifacts/regular --older artifacts/older --profile artifacts/profile --affidavits artifacts/affidavits --profile-code profile-code
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-wave6-final-public-archive-${{ github.event.pull_request.head.sha }}
+          path: public-archive/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+  retain:
+    needs: verify
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-wave6-final-public-retention-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: research/texas-history-originals-20261215
+          path: archive-branch
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-wave6-final-public-archive-${{ github.event.pull_request.head.sha }}
+          path: public-archive
+      - name: Append on exact verified archive branch and read back
+        run: |
+          set -euo pipefail
+          target=research/texas-history-originals-20261215
+          relative=research/source-archives/2026-12-15/texas-wave6-and-final-public-sources
+          test "$(git -C archive-branch branch --show-current)" = "$target"
+          python3 scripts/retain-texas-wave6-final-sources.py --directory public-archive
+          if test -d "archive-branch/$relative"; then
+            cmp public-archive/index.json "archive-branch/$relative/index.json"
+          else
+            test "$(git -C archive-branch rev-parse HEAD)" = "a0cf3849e6f194fde9bae1a1a429ee61e9bfbf12"
+            mkdir -p "archive-branch/$relative"
+            cp public-archive/*.zip public-archive/index.json public-archive/source-inventory.json "archive-branch/$relative/"
+            git -C archive-branch config user.name 'github-actions[bot]'
+            git -C archive-branch config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -C archive-branch add -- "$relative"
+            git -C archive-branch diff --cached --name-only
+            git -C archive-branch commit -m 'Retain verified wave six Texas histories and final official profile and affidavit originals'
+            git -C archive-branch push origin "HEAD:refs/heads/$target"
+          fi
+          git -C archive-branch fetch origin "refs/heads/$target"
+          test "$(git -C archive-branch rev-parse HEAD)" = "$(git -C archive-branch rev-parse FETCH_HEAD)"
+          python3 scripts/retain-texas-wave6-final-sources.py --directory "archive-branch/$relative"
+          echo "ARCHIVE_COMMIT=$(git -C archive-branch rev-parse HEAD)"
