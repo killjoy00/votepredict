@@ -1,0 +1,173 @@
+{
+  "schema": "2027-gambling-blaine-ford-reviewed-v1",
+  "issue": 1696,
+  "candidateBlob": "ac2b22ead1f329eedb21b8106689969aa4f5dc26",
+  "sourceCapture": {
+    "head": "f16f6729b5ad362ba1e36530edc36d60a9135e6e",
+    "runId": 49448484209,
+    "artifactId": 16837321743,
+    "artifactSha256": "c55348a550741ee55b88e25b0eabedbab2437457d3c902a21b0ead22afc92f14",
+    "originals": [
+      {
+        "id": "2026-minutes",
+        "sha256": "21fa9ea83146a851dbdf037bc443a15fb6128d0b74f359dacbc5212f2b3fdcda",
+        "bytes": 336962,
+        "pages": [
+          1,
+          8,
+          9
+        ],
+        "localHashRecomputed": true
+      },
+      {
+        "id": "2025-minutes",
+        "sha256": "5d1fe382305365fe158b262ee7eb33929ab72cddd345cdffd556e52800541fca",
+        "bytes": 251718,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "localHashRecomputed": true
+      },
+      {
+        "id": "2025-packet",
+        "sha256": "75193ed4dcf6409b33b015f122d75f1c3705c901d9def64243a734e4483ae3fd",
+        "bytes": 19415849,
+        "pages": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "localHashRecomputed": true
+      },
+      {
+        "id": "2025-reconsideration",
+        "sha256": "7bd7abcb9dd4e3aac8b05cdb457a69864e5cfa2a259edb52de9e337dac68e61d",
+        "bytes": 363491,
+        "pages": [
+          7,
+          8
+        ],
+        "localHashRecomputed": true
+      }
+    ],
+    "totalOriginalBytes": 20368020
+  },
+  "member": {
+    "lrlId": "15691",
+    "name": "Chris Ford",
+    "seat": "senate:32",
+    "cohort": "incoming",
+    "historicalRole": "Blaine Ward 1 councilmember",
+    "identityUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15691"
+  },
+  "verification": {
+    "method": "downloaded captured artifact, recomputed all four PDF SHA-256 fingerprints, inspected original minutes and rendered ordinance strike-through/insertions",
+    "findings": [
+      {
+        "recordKey": "municipal:blainemn:2026-06-01:26-2604",
+        "sourceIds": [
+          "2026-minutes"
+        ],
+        "pages": [
+          1,
+          8,
+          9
+        ],
+        "attendance": {
+          "present": 7,
+          "absent": 0,
+          "memberPresent": true
+        },
+        "vote": {
+          "yea": 7,
+          "nay": 0,
+          "abstain": 0,
+          "method": "fully accounted unanimous amended motion, not separately printed named roll"
+        },
+        "question": "Final amended second reading ORD 26-2604; up to five rather than four locations, local trade area restriction and removal of waiver; council supported existing waiver holders continuing until no longer qualifying.",
+        "classification": "direct municipal charitable gambling and local regulation; one vote, not separate votes for provisions"
+      },
+      {
+        "recordKey": "municipal:blainemn:2025-05-19:25-2576",
+        "sourceIds": [
+          "2025-minutes",
+          "2025-packet"
+        ],
+        "pagesBySource": {
+          "2025-minutes": [
+            1,
+            2,
+            3
+          ],
+          "2025-packet": [
+            42,
+            43,
+            44,
+            45,
+            46
+          ]
+        },
+        "attendance": {
+          "present": 6,
+          "absent": 1,
+          "memberPresent": true
+        },
+        "vote": {
+          "yea": 5,
+          "nay": 0,
+          "abstain": 1,
+          "abstainer": "Tom Newland",
+          "absent": "Terra Fleming",
+          "method": "bundled consent; item 7.5 removed, item 7.4 included"
+        },
+        "question": "Final second reading ORD 25-2576, removing local age-21 employee/operator restriction to align with state law; two-year permits replaced with perpetual unless revoked. Packet pages 44–45 rendered text confirms insertion and strike-through.",
+        "classification": "direct municipal charitable gambling and local regulation; substantive consent adoption, not separate age or duration vote or wagering-age stance"
+      },
+      {
+        "recordKey": "municipal:blainemn:2025-05-19:RES25-84",
+        "sourceIds": [
+          "2025-minutes"
+        ],
+        "pages": [
+          3
+        ],
+        "vote": {
+          "yea": 5,
+          "nay": 1,
+          "memberChoice": "nay",
+          "method": "minutes expressly name Ford as opposed"
+        },
+        "question": "Motion to deny specific premises permit.",
+        "classification": "context only"
+      },
+      {
+        "recordKey": "municipal:blainemn:2025-06-02:RES25-84-reconsideration",
+        "sourceIds": [
+          "2025-reconsideration"
+        ],
+        "pages": [
+          7,
+          8
+        ],
+        "vote": {
+          "yea": 5,
+          "nay": 2,
+          "memberChoice": "yea",
+          "method": "Ford moved reconsideration and expressed support; two opposing members identified"
+        },
+        "question": "Reconsideration of specific permit denial, not separately proved final approval.",
+        "classification": "context only"
+      }
+    ]
+  },
+  "researchSemanticVerified": true,
+  "originalRetentionVerified": false,
+  "productionAdmissionVerified": false,
+  "servingEligible": false,
+  "canonicalWriteAllowed": false,
+  "modelWeight": 0
+}
