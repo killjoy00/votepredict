@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # No workspace data is mounted in the official image. Only the runtime is copied.
-image=docker.io/library/postgres:18-trixie
+image=docker.io/library/postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
 docker pull "$image"
 docker image inspect "$image" --format '{{index .RepoDigests 0}}' > image-digest.txt
 digest=$(cat image-digest.txt)
@@ -18,9 +18,12 @@ docker run --rm --entrypoint sh "$digest" -ec '
 mapfile -t paths < paths.txt
 for d in "${paths[@]}"; do
   [[ "$d" =~ ^/usr/(local/)?(lib|share)/postgresql(/[a-zA-Z0-9._-]+)*$ || "$d" == /usr/local/bin ]]
-  mkdir -p "runtime$d"
-  docker cp "$cid:$d/." "runtime$d/"
 done
+# Resolve Debian sample symlinks inside the pinned official image.
+docker run --rm --entrypoint sh "$digest" -ec '
+  b=$(pg_config --bindir); s=$(pg_config --sharedir); l=$(pg_config --pkglibdir)
+  tar -C / -chf - "${b#/}" "${s#/}" "${l#/}"
+' | tar -C runtime -xf -
 # Copy only library dependencies from the image, not OS executables, configs,
 # database files, entrypoint scripts, or credentials. Resolve symlink targets.
 docker run --rm --entrypoint sh "$digest" -ec '
