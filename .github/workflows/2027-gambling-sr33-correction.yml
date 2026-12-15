@@ -1,0 +1,85 @@
+name: 2027 gambling exact SR33 association correction
+on:
+  pull_request:
+    paths:
+      - 'scripts/*2027-gambling-sr33*'
+      - 'tests/2027-gambling-sr33-repair.test.ts'
+      - 'docs/evaluation/source-proof/2027-gambling-sr33-repair-pin-20261214.json'
+      - 'src/sources/minnesota/senate-journal-correction-holds.ts'
+      - '.github/workflows/2027-gambling-sr33-correction.yml'
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_GAMBLING_SR33_CORRECTION_V1') && 'votepredict-2027-preseason-archive' || format('votepredict-sr33-test-{0}', github.sha) }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'killjoy00/votepredict' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_GAMBLING_SR33_CORRECTION_V1')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: votepredict
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d votepredict"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@127.0.0.1:5432/votepredict
+      VOTEPREDICT_INTEGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/votepredict
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm run db:migrate
+      - run: node --import tsx --test tests/2027-gambling-sr33-repair.test.ts tests/2027-gambling-roll-correction*.test.ts
+      - uses: actions/download-artifact@v8
+        with:
+          name: gambling-1696-senate-journal-originals-20261214
+          run-id: 49377101512
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gambling-original-1
+      - name: Actual frozen originals, guarded correction, rollback and replay test
+        run: node --import tsx scripts/check-2027-gambling-sr33-repair.mjs
+  correction:
+    needs: verify
+    if: >-
+      needs.verify.result == 'success' && github.repository == 'killjoy00/votepredict' &&
+      github.ref == 'refs/heads/main' && github.event_name == 'push' &&
+      github.run_attempt == 1 && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false &&
+      contains(github.event.head_commit.message, 'VOTEPREDICT_GAMBLING_SR33_CORRECTION_V1')
+    environment: evidence-readonly-sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - name: Exact current-main scoped transaction and independent primary readback
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          VOTEPREDICT_NEON_PROJECT_ID: ${{ vars.VOTEPREDICT_NEON_PROJECT_ID }}
+          VOTEPREDICT_GAMBLING_SR33_CI_VERIFIED: '1'
+        run: node --import tsx scripts/run-2027-gambling-sr33-repair.mjs --apply

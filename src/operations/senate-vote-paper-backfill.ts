@@ -1,3 +1,4 @@
+import {isMisboundSr33Paper} from '../sources/minnesota/senate-journal-correction-holds.js';
 import type {Pool,PoolClient} from 'pg';
 import {ballotSignature,compact,hash,PAPER_PARSER,parseJournalPaperActions,rollMatches,type PaperAction} from './senate-vote-paper-parser.js';
 import {resolveSenator,type SenateMember} from './senate-identity-bill-resolvers.js';
@@ -81,7 +82,7 @@ export async function backfillVotePapers(pool:Pool,max=500){
   }
   const journal=d.raw.sourceType==='mn_senate_journal';
   const names=roster.filter(m=>m.sessionSlug===d.slug).flatMap(m=>[m.name,...(m.aliases??[]),m.name.split(' ').at(-1)!]);
-  const actions=journal?parseJournalPaperActions(text,[...new Set(names)]).filter(a=>byBill.has(d.slug+':'+a.billIdentifier)):[];
+  const actions=journal?parseJournalPaperActions(text,[...new Set(names)]).filter(a=>byBill.has(d.slug+':'+a.billIdentifier)&&!isMisboundSr33Paper(d.source_url,a)):[];
   const records=(Array.isArray(d.raw.records)?d.raw.records:[]).filter((r:unknown)=>!!r&&typeof r==='object'&&!Array.isArray(r));
   const committee=d.raw.hearing?.committeeName??d.raw.committeeName??records.find((r:{committee?:string})=>r.committee)?.committee??null;
   const roles=parseDatedRoleActs(text,committee,journal);

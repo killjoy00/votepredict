@@ -1,0 +1,62 @@
+{
+  "schema": "2027-gambling-sr33-association-repair-pin-v1",
+  "issue": 1696,
+  "sourceSnapshot": {
+    "run": 49460726796,
+    "artifact": 16843180392,
+    "sha256": "6416d6b2fcb8b2539e941b6479e1e171820084433b5b58570bb84660d94c6a97",
+    "main": "0f2a2dad05ff4a75c10f301557826325de9dd152",
+    "observedAt": "2026-12-15T04:10:17.504579Z"
+  },
+  "questionProofBlob": "e5ed39bace7cad77550f0f2e4f7aa2a61aa128f5",
+  "originalReceipts": [
+    "bb385613e66d83196a62b59345c0a1c4cdbeed8175d44ed7e02f032a9a0af60e",
+    "1fb8f2e7d1a1b7397f20698d06831d6a6cf208255094d748096e1eaf541c4080"
+  ],
+  "sessionId": "6007baf9-54f0-4833-a3b4-4515a0eb81aa",
+  "chamberId": "c6dab3cb-e963-4fde-90d7-b69c4306ed24",
+  "oldBillId": "9de9ca9e-458e-4c91-9c70-70354b38bda5",
+  "pins": [
+    {
+      "ref": "V11",
+      "eventId": "44dd70b3-01a7-42df-a691-2de8fb101a2d",
+      "actionId": "30dfa30c-82e9-42c7-aaca-5ea094832cdc",
+      "eventHash": "a87a0e6ee0b528c229d7ff862f6bcfd0e402cbd8083607d7615e8a07014d071b",
+      "actionHash": "87e3ce644874f7b7abc10792be50959ca562330f37bc3f63ea6210f8087d5cb6",
+      "memberHash": "1a4b7b78e87e4cff3b28d7f4606268fea22f3a1cdd5af5c3b1e6cccdeda5471b",
+      "fingerprint": "5c60cd6c56338f5de36819ed2feb7cc3f73d566a513cf87adde42ff0eeab0257",
+      "ballotHash": "b869a29a17d7bd3fe62430640677f3eac425250df29f50c298cb81682d7ded70"
+    },
+    {
+      "ref": "V12",
+      "eventId": "ab8cafaf-e2e6-41f7-9f4c-0f150a1e7d60",
+      "actionId": "1a25d550-eadc-4f1e-bd4d-79e34965c402",
+      "eventHash": "32915f1627c09f99d3d2a664bcfcddcf51a4c61b5bffcbe3c4f97f08f0c7d7be",
+      "actionHash": "33ab2d300698edaf1bf36705e8f0e0ff829684ba154c8b648a9b2e70b91cc64e",
+      "memberHash": "cd428529116ec5963e7f6b533a4a9fc95ee99279ee0f2e971daaaaa4ec4a59ee",
+      "fingerprint": "891fd9255884ff70fa8e714a7d6df9b3c69d9ae675194fb9384d59f45098e000",
+      "ballotHash": "6473496f45f8e8d21f4d551c6b26e72bf55201cccebde634fcbed5cea1124e5f"
+    },
+    {
+      "ref": "V13",
+      "eventId": "1d1dd5c2-a221-476a-aec1-31fbb8b89663",
+      "actionId": "f66733f3-c775-4a98-bca0-d63cb5a1c761",
+      "eventHash": "0f739a6c6a12439d34d3ed739792511b5b66f3ff5112e8c0ce5366ae10c4f6e6",
+      "actionHash": "18d177a279786f1cc2da4ad03815767b79d6be440b5460ac2d92a8c28d1c2650",
+      "memberHash": "9ebb5764efd48005ea3c3ebadbe81b4b595f90270344ee2039ef8d2879b5324d",
+      "fingerprint": "5f20945dcf68452eb7b7f3692a74c7fc994218f7ca3b7e75b520d68a3b96578a",
+      "ballotHash": "f0070970b1bbd5f85a7b9b3e97fe82fa92119386c2261512e568ab415290b476"
+    },
+    {
+      "ref": "V14",
+      "eventId": "cfdb0399-4866-475c-b94c-4493b7503122",
+      "actionId": "e870f6f8-9117-460c-a544-ad2660259e0f",
+      "eventHash": "69ac89682600c9de225d5a3d13b407f1801ad64b98186917529bd762d9a3a367",
+      "actionHash": "4fe40e8ff3eb08e31cf353ac5eebea05c2d09488f7a794312b0d3b5d84ba56d6",
+      "memberHash": "52f9e03bb5fd83dbee88a7c6b88efe25efc3dcf35bfcdff8ec18f09109787cf1",
+      "fingerprint": "ea9809f767176eaf241abf78543979e5207e8b0bf756d8e216819f4085ae2faa",
+      "ballotHash": "10bc0f541510eaf2896792922db63153d2c0c91b06938e027281f1aaeea0ecfd"
+    }
+  ],
+  "scope": "one SR33 resolution insert; one existing event bill association; one existing paper bill association; one link fingerprint; immutable before/after receipt; all 251 member rows unchanged"
+}
