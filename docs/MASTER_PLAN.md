@@ -19,18 +19,18 @@ The next milestone is a prospective forecast saved before an official Minnesota 
 
 | Workstream | Next completion test |
 |---|---|
-| Independent evidence audit | Fresh read-only 201-member check and reconciled matrix prepared. Independent auditor reviews final pins and remaining material/dated exceptions; authenticated app acceptance remains unverified. Record PASS/BLOCKED honestly. [#1698 report](evaluation/2027-independent-evidence-audit-20261206.md) |
-| Master plan | Reconcile this existing #1705 PR against current main, exact CI, merge without competing plan. |
+| Independent evidence audit | Complete for the scoped read-only evidence refresh: 201-member matrix and integrity checks recorded. Owner accepts the recorded audit for this closeout; no separate reviewer sign-off is required to land research or the display-only release. Authenticated app acceptance, operational readiness, and source exceptions remain separate. [#1698 report](evaluation/2027-independent-evidence-audit-20261206.md) |
+| Master plan | Record this plan via #1705; keep the dated audit and its source limitations. |
 | Seifert/Blaine display | #1858 merged after exact CI; separately count owner-reviewed video without inferring words/electronic position; verified Blaine retention status and public links only. One coordinated manual release under #732 if needed, no rebuild solely for docs. |
 | Municipal | #1860 official context records and outstanding enacted ordinance/fee and named vote leads. Prioritize evidence with direct issue scope; preserve unknowns when source inaccessible. No new broad acquisition or unnecessary original replay. |
 | Senate District 4 | #1860 registry and LRL reviewed; obtain corrected signed instrument or unambiguous official corrected declaration, no unsupported tally or identity change. Terms/oaths separately date gated. |
 
 ## Release order and operating gates
 
-- Dec 15–19: close scoped five-workstream implementation and record independent audit disposition; review application and remaining actual authenticated acceptance. Do not turn a documented source limitation into a false PASS.
+- Dec 15–19: finish this closeout and verify authenticated application acceptance where possible. The scoped evidence integrity pass is recorded; it is not an overall readiness PASS. The SD4 source hold does not block the display-only release.
 - Dec 20–23: after prerequisite gates, complete isolated operational/recovery/load tests, quota/cron state and bounded collector readiness; no live forecast, broad model fit or automated schedule activation as part of this work.
 - Dec 24–Jan 3: targeted high-value evidence improvements only where explicitly assigned; no need to resolve every unknown before opening day.
-- Jan 4 term turnover: reconcile official roster and authoritative changes, keep sworn/activated gate separate. Jan 12 convening: verify actual official House/Senate source inputs, oath/vacancy records, and actual independent readiness and operating authorization before first bounded collection. No activation by calendar alone.
+- Jan 4 term turnover: reconcile official roster and authoritative changes, keep sworn/activated gate separate. Jan 12 convening: verify actual official House/Senate source inputs, oath/vacancy records, and actual technical readiness and separate operating authorization before first bounded collection. No activation by calendar alone.
 - First eligible prospective Quick forecast: preserve pre-vote revision, exact source version/roster/evidence clock and comparator; resolve once against exact official matching outcome and show scored result in private Operations. No paid Deep or serving-model change without separate approval.
 - Evaluate frozen party-only, Quick and shadow on matched prospective pairs, report Brier/log loss/passage accuracy and denominators; frozen primary #287 threshold 40 resolutions, 2,000 member outcomes, 50 members with directional candidate evidence. P8 #310 full-universe protocol and July 2028 reveal remain separately frozen/parked.
 
