@@ -1,0 +1,1126 @@
+{
+  "schema": "2027-gambling-roll-original-question-reconciliation-v1",
+  "issue": 1696,
+  "artifact": {
+    "runId": 49377101512,
+    "artifactId": 16802123168,
+    "sourceHashesRecomputed": true,
+    "totalPdfBytes": 31374970
+  },
+  "reviewMethod": "Downloaded frozen capture, recomputed original SHA-256 and length, extracted page layout and reviewed five rendered physical pages; transcribed distinct printed named choices, compared every exact printedName+choice with pinned delta. Rule 40 proxy notes are not extra votes.",
+  "deltaBlob": "525844d00b23b7d68e7e38c79e9d5a7003fcf2d8",
+  "reports": [
+    {
+      "ref": "V11",
+      "eventKey": "300:SF2219:2024-05-19:senate:1",
+      "bill": "SF2219",
+      "source": {
+        "sha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
+        "bytes": 28283947,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2023-2024/20240519119.pdf"
+      },
+      "pdfPages": [
+        3,
+        4
+      ],
+      "printedPages": [
+        18001,
+        18002
+      ],
+      "question": "The question was taken on the repassage of the bill, as amended.",
+      "context": "S.F. No. 2219 was read the third time, as amended by the House, and placed on its repassage.",
+      "outcome": "So the bill, as amended, was repassed and its title was agreed to.",
+      "yea": 36,
+      "nay": 25,
+      "printedChoices": [
+        {
+          "printedName": "Boldon",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Carlson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Champion",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Cwodzinski",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Dibble",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Dziedzic",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Klein",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Maye Quade",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Pappas",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Westlin",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Fateh",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Kunesh",
+          "choice": "yea"
+        },
+        {
+          "printedName": "McEwen",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Pha",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Wiklund",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Frentz",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Kupec",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Mitchell",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Port",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Xiong",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Gustafson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Latz",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Mohamed",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Putnam",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Hauschild",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Limmer",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Morrison",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Rasmusson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Hawj",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Mann",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Murphy",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Rest",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Hoffman",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Marty",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Oumou Verbeten",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Seeberger",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Abeler",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Draheim",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Gruenhagen",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Lang",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Rarick",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Anderson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Drazkowski",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Jasinski",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Lucero",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Utke",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Coleman",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Duckworth",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Johnson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Miller",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Weber",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Dahms",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Farnsworth",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Koran",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Nelson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Wesenberg",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Dornink",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Green",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Kreun",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Pratt",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Westrom",
+          "choice": "nay"
+        }
+      ],
+      "allPrintedChoicesMatchPinnedResearch": true
+    },
+    {
+      "ref": "V12",
+      "eventKey": "300:SF2219:2024-05-19:senate:roll:b016ef4ed00d:1",
+      "bill": "SF2219",
+      "source": {
+        "sha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
+        "bytes": 28283947,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2023-2024/20240519119.pdf"
+      },
+      "pdfPages": [
+        3
+      ],
+      "printedPages": [
+        18001
+      ],
+      "question": "The question was taken on the adoption of the Gruenhagen motion.",
+      "context": "Senator Gruenhagen moved that S.F. No. 2219 be laid on the table.",
+      "outcome": "The motion did not prevail.",
+      "yea": 24,
+      "nay": 36,
+      "printedChoices": [
+        {
+          "printedName": "Abeler",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Draheim",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Gruenhagen",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Lang",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Utke",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Anderson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Drazkowski",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Jasinski",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Limmer",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Weber",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Coleman",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Duckworth",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Johnson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Lucero",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Wesenberg",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Dahms",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Farnsworth",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Koran",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Pratt",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Westrom",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Dornink",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Green",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Kreun",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Rarick",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Boldon",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Gustafson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Mann",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Murphy",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Seeberger",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Carlson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Hauschild",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Marty",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Oumou Verbeten",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Westlin",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Champion",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Hawj",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Maye Quade",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Pappas",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Wiklund",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Cwodzinski",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Hoffman",
+          "choice": "nay"
+        },
+        {
+          "printedName": "McEwen",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Pha",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Xiong",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Dibble",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Klein",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Miller",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Port",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Dziedzic",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Kunesh",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Mitchell",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Putnam",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Fateh",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Kupec",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Mohamed",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Rasmusson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Frentz",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Latz",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Morrison",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Rest",
+          "choice": "nay"
+        }
+      ],
+      "allPrintedChoicesMatchPinnedResearch": true
+    },
+    {
+      "ref": "V13",
+      "eventKey": "302:SF3414:2025-04-23:senate:roll:75c0d819f016:2",
+      "bill": "SR33",
+      "source": {
+        "sha256": "6e0688282b51fbf43d7110d521e33e0f64eebe7d0fe4888a7bf3922d572495ce",
+        "bytes": 3091023,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2025-2026/20250423.pdf"
+      },
+      "pdfPages": [
+        4,
+        5
+      ],
+      "printedPages": [
+        3738,
+        3739
+      ],
+      "question": "The question was taken on the adoption of the resolution.",
+      "context": "Senator Murphy moved the adoption of the foregoing resolution.",
+      "outcome": "The motion prevailed. So the resolution was adopted.",
+      "yea": 52,
+      "nay": 13,
+      "printedChoices": [
+        {
+          "printedName": "Abeler",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Duckworth",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Johnson Stewart",
+          "choice": "yea"
+        },
+        {
+          "printedName": "McEwen",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Putnam",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Boldon",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Farnsworth",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Klein",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Miller",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Rasmusson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Carlson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Fateh",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Kreun",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Mitchell",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Rest",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Champion",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Frentz",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Kunesh",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Mohamed",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Seeberger",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Clark",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Gustafson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Kupec",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Murphy",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Weber",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Coleman",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Hauschild",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Lang",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Nelson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Westlin",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Cwodzinski",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Hawj",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Latz",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Oumou Verbeten",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Wiklund",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Dahms",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Hoffman",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Limmer",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Pappas",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Xiong",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Dibble",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Housley",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Mann",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Pha",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Dornink",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Jasinski",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Marty",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Port",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Draheim",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Johnson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Maye Quade",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Pratt",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Anderson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Green",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Koran",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Mathews",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Wesenberg",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Bahr",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Gruenhagen",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Lieske",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Rarick",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Drazkowski",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Howe",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Lucero",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Utke",
+          "choice": "nay"
+        }
+      ],
+      "allPrintedChoicesMatchPinnedResearch": true
+    },
+    {
+      "ref": "V14",
+      "eventKey": "302:SF3414:2025-04-23:senate:roll:75c0d819f016:1",
+      "bill": "SF3414",
+      "source": {
+        "sha256": "6e0688282b51fbf43d7110d521e33e0f64eebe7d0fe4888a7bf3922d572495ce",
+        "bytes": 3091023,
+        "sourceUrl": "https://www.mnsenate.gov/journals/2025-2026/20250423.pdf"
+      },
+      "pdfPages": [
+        3,
+        4
+      ],
+      "printedPages": [
+        3737,
+        3738
+      ],
+      "question": "The question was taken on the adoption of the motion.",
+      "context": "Senator Frentz moved that S.F. No. 3414 be withdrawn from the Committee on State and Local Government and re-referred to the Committee on Commerce and Consumer Protection.",
+      "outcome": "The motion did not prevail.",
+      "yea": 15,
+      "nay": 50,
+      "printedChoices": [
+        {
+          "printedName": "Champion",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Gustafson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Kupec",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Pappas",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Seeberger",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Cwodzinski",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Hauschild",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Latz",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Putnam",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Westlin",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Frentz",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Klein",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Murphy",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Rest",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Xiong",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Abeler",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Clark",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Draheim",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Green",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Howe",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Anderson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Coleman",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Drazkowski",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Gruenhagen",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Jasinski",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Bahr",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Dahms",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Duckworth",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Hawj",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Johnson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Boldon",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Dibble",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Farnsworth",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Hoffman",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Johnson Stewart",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Carlson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Dornink",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Fateh",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Housley",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Koran",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Kreun",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Lucero",
+          "choice": "nay"
+        },
+        {
+          "printedName": "McEwen",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Oumou Verbeten",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Rasmusson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Kunesh",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Mann",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Miller",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Pha",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Utke",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Lang",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Marty",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Mitchell",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Port",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Weber",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Lieske",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Mathews",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Mohamed",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Pratt",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Wesenberg",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Limmer",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Maye Quade",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Nelson",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Rarick",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Wiklund",
+          "choice": "nay"
+        }
+      ],
+      "allPrintedChoicesMatchPinnedResearch": true
+    }
+  ],
+  "totalNamedChoices": 251,
+  "researchSemanticVerified": true,
+  "productionRetentionVerified": false,
+  "canonicalWriteAllowed": false,
+  "servingEligible": false,
+  "modelWeight": 0
+}

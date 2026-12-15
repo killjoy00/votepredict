@@ -8,6 +8,8 @@ import {assertProtectedRollPreflight,exactOriginalPins,readCorrectionOriginals} 
 
 import {archivePlan,readArchivePreflight} from './verify-2027-gambling-archive-preflight.mjs';
 
+import {readCorrectionDependencies} from './verify-2027-gambling-correction-dependencies.mjs';
+
 async function main(){
  if(process.argv.length===3&&process.argv[2]==='--plan'){
   const p=buildCorrectionPlan();console.log(JSON.stringify({events:p.length,choices:p.reduce((n,r)=>n+r.choices.length,0),originals:exactOriginalPins().length,archiveSources:archivePlan().groups.reduce((n,g)=>n+g.pins.length,0),readOnly:true,writeReady:false}));return;
@@ -29,8 +31,9 @@ async function main(){
     const canonical=await readGamblingCorrectionSnapshot(client);
     const originals=await readCorrectionOriginals(client);
     const archive=await readArchivePreflight(client);
+    const dependencies=await readCorrectionDependencies(client);
     await client.query('ROLLBACK');
-    console.log(JSON.stringify({snapshot:row.snapshot,readOnly:true,primary:true,canonical,originals,archive,writeReady:false},null,2));
+    console.log(JSON.stringify({snapshot:row.snapshot,readOnly:true,primary:true,canonical,originals,archive,dependencies,writeReady:false},null,2));
    }catch(e){await client.query('ROLLBACK');throw e;}
   }finally{client.release();}
  }finally{await pool.end();}
