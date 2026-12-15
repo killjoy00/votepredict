@@ -1,0 +1,38 @@
+name: Texas permanent archive unique coverage and recovery ledger
+on:
+  pull_request:
+    paths:
+      - scripts/reconcile-texas-archive-coverage.py
+      - .github/workflows/texas-historical-archive-coverage.yml
+permissions:
+  contents: read
+concurrency:
+  group: texas-archive-coverage-20261215
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-historical-archive-coverage-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 5bb2fc6e3e7a4a89cbcfe240bf008b079df0bf51
+          sparse-checkout: research/source-archives/2026-12-15/texas-historical-originals
+          path: retained
+          persist-credentials: false
+      - name: Replay permanent source archive and reconcile unique bill coverage
+        run: |
+          set -euo pipefail
+          test "$(git -C retained rev-parse HEAD)" = "5bb2fc6e3e7a4a89cbcfe240bf008b079df0bf51"
+          python3 scripts/reconcile-texas-archive-coverage.py --archive retained/research/source-archives/2026-12-15/texas-historical-originals --output artifacts/coverage
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-archive-coverage-${{ github.event.pull_request.head.sha }}
+          path: artifacts/coverage
+          if-no-files-found: error
+          retention-days: 30
