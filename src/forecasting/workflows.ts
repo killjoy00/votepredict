@@ -261,9 +261,11 @@ async function ownedForecastContext(forecastId: string, ownerUserId: string): Pr
            p.raw_text AS proposal_text
       FROM forecasts f
       JOIN chambers c ON c.id = f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       LEFT JOIN bills b ON b.id = f.bill_id
       LEFT JOIN proposals p ON p.id = f.proposal_id
-      LEFT JOIN legislative_sessions s ON s.id = COALESCE(f.session_id, b.session_id)
+      JOIN legislative_sessions s ON s.id = COALESCE(f.session_id, b.session_id) AND s.jurisdiction_id=j.id
+        AND (b.id IS NULL OR b.session_id=s.id)
      WHERE f.id = $1
        AND f.owner_user_id = $2
      LIMIT 1`, [forecastId, ownerUserId]);
@@ -325,6 +327,8 @@ async function assertOwnedRevision(forecastId: string, revisionId: string, owner
            r.created_at::text
       FROM forecast_revisions r
       JOIN forecasts f ON f.id = r.forecast_id
+      JOIN chambers c ON c.id=f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
      WHERE r.id = $1
        AND r.forecast_id = $2
        AND f.owner_user_id = $3
@@ -570,6 +574,8 @@ export async function evaluateScenario(scenarioId: string, ownerUserId: string):
            r.metadata
       FROM forecast_scenarios s
       JOIN forecasts f ON f.id = s.forecast_id
+      JOIN chambers c ON c.id=f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       JOIN forecast_revisions r ON r.id = s.base_revision_id AND r.forecast_id = s.forecast_id
      WHERE s.id = $1
        AND s.owner_user_id = $2
@@ -724,6 +730,8 @@ export async function evaluateSubset(subsetId: string, ownerUserId: string, revi
     SELECT s.id, s.name, s.source_kind, s.forecast_id
       FROM forecast_subsets s
       JOIN forecasts f ON f.id = s.forecast_id
+      JOIN chambers c ON c.id=f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
      WHERE s.id = $1
        AND s.owner_user_id = $2
        AND f.owner_user_id = $2
@@ -876,6 +884,7 @@ export async function loadSharedRevision(token: string): Promise<SharedRevision 
       JOIN forecasts f ON f.id = sh.forecast_id
       JOIN forecast_revisions r ON r.id = sh.revision_id AND r.forecast_id = sh.forecast_id
       JOIN chambers c ON c.id = f.target_chamber_id
+      JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       LEFT JOIN bills b ON b.id = f.bill_id
       LEFT JOIN proposals p ON p.id = f.proposal_id
      WHERE sh.token_hash = $1
