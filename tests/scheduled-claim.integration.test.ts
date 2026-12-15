@@ -14,8 +14,10 @@ test('concurrent workers cannot double-claim an overdue forecast; resolved and r
   await a.query(`CREATE TABLE forecasts(id text PRIMARY KEY,owner_user_id text,archived_at timestamptz,bill_id text DEFAULT 'bill',target_chamber_id text DEFAULT 'house',target_type text DEFAULT 'bill',target_kind text DEFAULT 'house_floor_passage',session_id text DEFAULT 'session',created_at timestamptz DEFAULT '2026-01-01');
    CREATE TABLE forecast_schedules(forecast_id text PRIMARY KEY,enabled boolean,next_run_at timestamptz,cadence_hours int,research_mode text,updated_at timestamptz);
    CREATE TABLE forecast_resolutions(id uuid DEFAULT gen_random_uuid(),forecast_id text UNIQUE,vote_event_id text,metadata jsonb DEFAULT '{}',resolved_at timestamptz DEFAULT now());
-   CREATE TABLE chambers(id text,slug text);
-   INSERT INTO chambers VALUES('house','house');
+   CREATE TABLE jurisdictions(id text,slug text);
+   INSERT INTO jurisdictions VALUES('mn','us-mn'),('tx','us-tx');
+   CREATE TABLE chambers(id text,slug text,jurisdiction_id text);
+   INSERT INTO chambers VALUES('house','house','mn'),('tx-house','house','tx');
    CREATE TABLE bills(id text,session_id text);
    INSERT INTO bills VALUES('bill','session');
    CREATE TABLE memberships(id text,session_id text,chamber_id text);
@@ -25,7 +27,8 @@ test('concurrent workers cannot double-claim an overdue forecast; resolved and r
    CREATE TABLE vote_events(id text,bill_id text,chamber_id text,is_passage boolean,passed boolean,occurred_on date,yea_count int,nay_count int,motion_text text,external_key text,session_id text DEFAULT 'session');
    INSERT INTO vote_events(id,bill_id,chamber_id,is_passage,passed,occurred_on,yea_count,nay_count,motion_text,external_key) VALUES('vote','bill','house',true,true,'2026-02-01',70,64,'Passage','official'),('unknown','bill','house',true,null,'2026-02-02',70,64,'Passage','official');
    CREATE TABLE forecast_snapshot_runs(id uuid DEFAULT gen_random_uuid(),forecast_id text,scheduled_for timestamptz,status text,UNIQUE(forecast_id,scheduled_for));
-   INSERT INTO forecasts(id,owner_user_id,archived_at) VALUES('due','owner',null),('resolved','owner',null),('running','owner',null);
+   INSERT INTO forecasts(id,owner_user_id,archived_at) VALUES('due','owner',null),('resolved','owner',null),('running','owner',null),('texas','owner',null);
+   UPDATE forecasts SET target_chamber_id='tx-house' WHERE id='texas';
    INSERT INTO forecast_schedules SELECT id,true,now()-interval '10 days',24,'quick',now() FROM forecasts;
    INSERT INTO forecast_resolutions(forecast_id) VALUES('resolved');
    INSERT INTO forecast_snapshot_runs(forecast_id,scheduled_for,status) VALUES('running',now()-interval '1 day','running');`);
@@ -34,6 +37,7 @@ test('concurrent workers cannot double-claim an overdue forecast; resolved and r
   await a.query('COMMIT');assert.equal((await b.query(CLAIM_DUE_SCHEDULES_SQL,[1,null])).rows.length,0);
   assert.equal((await a.query("SELECT next_run_at>now() as advanced FROM forecast_schedules WHERE forecast_id='due'")).rows[0].advanced,true);
   assert.equal((await a.query("SELECT count(*)::int as count FROM forecast_snapshot_runs WHERE forecast_id='due'")).rows[0].count,1);
+  assert.equal((await a.query("SELECT count(*)::int AS n FROM forecast_snapshot_runs WHERE forecast_id='texas'")).rows[0].n,0);
   t.mock.method(appPool,'query',a.query.bind(a));
   // A deliberately narrow transaction-client double; the test owns and releases a.
   t.mock.method(appPool,'connect',async()=>({query:a.query.bind(a),release(){}}));
