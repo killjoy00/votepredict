@@ -4,6 +4,10 @@ on:
     paths:
       - src/sources/texas/catalog-transaction.ts
       - scripts/rehearse-texas-catalog-transaction.ts
+      - scripts/run-texas-catalog-production.ts
+      - src/sources/texas/catalog-production-gate.ts
+      - tests/texas-catalog-production-gate.test.ts
+      - research/archived-workflows/texas-catalog-production.yml
       - .github/workflows/texas-catalog-transaction-rehearsal.yml
 permissions:
   contents: read
@@ -66,5 +70,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-fund --no-audit
+      - run: node --import tsx --test tests/texas-catalog-production-gate.test.ts
+      - run: node --import tsx scripts/run-texas-catalog-production.ts plan catalog
       - run: npm run db:migrate
       - run: node --import tsx scripts/rehearse-texas-catalog-transaction.ts catalog
