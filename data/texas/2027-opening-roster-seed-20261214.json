@@ -915,11 +915,19 @@
       "swornOn": null,
       "personId": null,
       "status": "recount_hold",
-      "sourceName": null,
+      "sourceName": "KERESA RICHARDSON",
       "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
-      "sourcePdfPage": 2,
+      "sourcePdfPage": 26,
       "canvassDate": "2026-12-04",
-      "note": "Signed addendum explicitly withholds certificate pending recount. No winner assigned."
+      "note": "Owner approved provisional inclusion on December 14. Richardson is the reported canvass leader; signed addendum withholds certificate pending recount. No certified outcome or qualification inferred.",
+      "party": "REP",
+      "votes": 44936,
+      "raceTotal": 91569,
+      "sourceSha256": "6d9ff3ababb2ba27d334f885470f85f15ef8f8682c1bb864a8d5c4377f5e51ab",
+      "certificateHoldPdfPage": 2,
+      "certificateStatus": "withheld_pending_recount",
+      "rosterSelection": "owner_approved_provisional",
+      "certifiedOn": null
     },
     {
       "jurisdiction": "us-tx",
