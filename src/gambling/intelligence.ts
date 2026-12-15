@@ -405,10 +405,11 @@ async function loadGamblingBills(): Promise<GamblingBillRecord[]> {
            vs.last_vote
       FROM bills b
       JOIN legislative_sessions s ON s.id = b.session_id
+      JOIN jurisdictions j ON j.id = s.jurisdiction_id AND j.slug = 'us-mn'
       LEFT JOIN latest_version lv ON lv.bill_id = b.id
       LEFT JOIN vote_summary vs ON vs.bill_id = b.id
-     WHERE lower(COALESCE(b.title, '')) LIKE ANY($1::text[])
-        OR lower(COALESCE(lv.raw_text, '')) LIKE ANY($1::text[])
+     WHERE (lower(COALESCE(b.title, '')) LIKE ANY($1::text[])
+        OR lower(COALESCE(lv.raw_text, '')) LIKE ANY($1::text[]))
      ORDER BY s.starts_on, b.identifier`, [SEARCH_PATTERNS]);
 
   return result.rows.flatMap((row) => {
@@ -442,9 +443,10 @@ async function loadCurrentMembers(): Promise<CurrentMemberDbRow[]> {
            c.slug AS chamber_slug,
            c.name AS chamber_name
       FROM legislative_sessions s
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
       JOIN memberships m ON m.session_id = s.id
-      JOIN legislators l ON l.id = m.legislator_id
-      JOIN chambers c ON c.id = m.chamber_id
+      JOIN legislators l ON l.id = m.legislator_id AND l.jurisdiction_id=j.id
+      JOIN chambers c ON c.id = m.chamber_id AND c.jurisdiction_id=j.id
      WHERE s.is_current = true
        AND (m.starts_on IS NULL OR m.starts_on <= current_date)
        AND (m.ends_on IS NULL OR m.ends_on >= current_date)
@@ -466,6 +468,7 @@ export const BENCHMARK_VOTES_SQL=`
              ve.occurred_on,ve.is_passage,ve.yea_count,ve.nay_count,sd.source_url
       FROM benchmark_def bd
       JOIN legislative_sessions s ON s.slug=bd.session_slug
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
       JOIN bills b ON b.session_id=s.id AND b.identifier=bd.identifier
       JOIN vote_events ve ON ve.bill_id=b.id AND ve.session_id=s.id
       JOIN source_documents sd ON sd.id=ve.source_document_id
