@@ -2,6 +2,7 @@
 """Collect only the verified 86R cohort bill union; reuse the regular-session source parser."""
 import argparse
 import collections
+import ftplib
 import hashlib
 import importlib.util
 import json
@@ -88,15 +89,42 @@ def read_cohort(prior):
         raise ValueError("deduplicated union changed")
     return bills,edges
 
-def names(ftp,path):
-    return [posixpath.basename(x.rstrip("/")) for x in ftp.nlst(path)]
+def names(acq,path):
+    last=None
+    for attempt in range(3):
+        if time.monotonic()>acq.deadline:
+            raise ValueError("directory listing budget exhausted")
+        try:
+            if acq.ftp is None:
+                acq.ftp=ftplib.FTP(c.HOST,timeout=15)
+                acq.ftp.login()
+            return [posixpath.basename(x.rstrip("/")) for x in acq.ftp.nlst(path)]
+        except (OSError,EOFError,ftplib.Error) as exc:
+            last=exc
+            acq.close()
+            if attempt<2:
+                time.sleep((3,9)[attempt])
+    raise ValueError("official directory listing hold: "+str(last)[:180])
 
-def plan(prior,output,github_output):
+def plan(prior,output,github_output,resume=None):
     bills,edges=read_cohort(prior)
     acq=c.Acquisition(output,{},prior)
     rows=[]
     listing={}
     report_receipts={}
+    retained_listings={}
+    if resume is not None:
+        receipt_bytes=(resume/'filed-report-receipts.json').read_bytes()
+        listing_bytes=(resume/'targeted-directory-observations.json').read_bytes()
+        if c.sha(receipt_bytes)!='3b4538c73e72eec7889eeb75101bad1b5068ac92656a9b3955eae587a4d5c210' or c.sha(listing_bytes)!='5cc93fa383301ddbc968fcd8017f0e386a857b52e7c84f92195ca4865d71fc3e':
+            raise ValueError('partial plan fingerprint mismatch')
+        receipt=json.loads(receipt_bytes)['receipts'][0]
+        if receipt['sha256']!='b80a623415a5fec870d2142b1e9dce9dbb50333b5e0fc9c8832b43f019e6e1bd' or receipt['bytes']!=4877610:
+            raise ValueError('partial report fingerprint mismatch')
+        acq.cached[receipt['sourceUrl'].lower()]=(receipt,resume)
+        retained_listings=json.loads(listing_bytes)
+        if len(retained_listings)!=37:
+            raise ValueError('partial directory observation count mismatch')
     try:
         for ch in ("HB","SB"):
             chamber="house" if ch=="HB" else "senate"
@@ -108,10 +136,8 @@ def plan(prior,output,github_output):
                 raise ValueError("cohort bill absent from official filed report")
             report_receipts[ch]={"sourceUrl":url,"sha256":rec["sha256"],"allMeasures":all_measures,"filedHBorSB":len(official)}
             directory="/bills/86r/billhistory/"+chamber+"_bills"
-            if acq.ftp is None:
-                raise ValueError("no active FTP connection")
             groups=[]
-            for name in names(acq.ftp,directory):
+            for name in names(acq,directory):
                 match=re.fullmatch(ch+r"(\d{5})_"+ch+r"(\d{5})",name)
                 if not match:
                     continue
@@ -126,7 +152,9 @@ def plan(prior,output,github_output):
             for group,low,high in groups:
                 group_path=directory+"/"+group
                 matched=[]
-                for filename in names(acq.ftp,group_path):
+                prior_listing=retained_listings.get(group_path)
+                filenames=prior_listing["targetedFilenames"] if prior_listing else names(acq,group_path)
+                for filename in filenames:
                     m=re.fullmatch(ch+r"\s*0*([1-9]\d*)\.xml",filename,re.I)
                     if not m:
                         continue
@@ -140,7 +168,9 @@ def plan(prior,output,github_output):
                     c.history_path({"bill":ch+" "+str(number),"number":number,"group":group,"path":path},"86R",ch)
                     found[b]=(group,path)
                     matched.append(filename)
-                listing[group_path]={"observedAt":c.now(),"targetedFilenames":sorted(matched)}
+                listing[group_path]=prior_listing if prior_listing else {"observedAt":c.now(),"targetedFilenames":sorted(matched)}
+                if prior_listing and sorted(matched)!=prior_listing["targetedFilenames"]:
+                    raise ValueError("retained directory observation did not replay")
                 time.sleep(0.15)
             if set(found)!=selected:
                 raise ValueError("missing targeted FTP identifiers: "+str(sorted(selected-set(found))[:30]))
@@ -237,13 +267,13 @@ def collect(plan_dir,output,chamber,offset,limit):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("mode",choices=["plan","collect"])
-    for flag in ("prior","plan","output","github-output"):
+    for flag in ("prior","plan","output","github-output","resume"):
         p.add_argument("--"+flag,type=pathlib.Path,required=flag=="output")
     p.add_argument("--chamber",choices=["HB","SB"])
     p.add_argument("--offset",type=int,default=0)
     p.add_argument("--limit",type=int,default=100)
     a=p.parse_args()
     if a.mode=="plan":
-        plan(a.prior,a.output,a.github_output)
+        plan(a.prior,a.output,a.github_output,a.resume)
     else:
         collect(a.plan,a.output,a.chamber,a.offset,a.limit)
