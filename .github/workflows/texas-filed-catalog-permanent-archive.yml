@@ -1,0 +1,82 @@
+name: Texas filed catalog permanent archive
+on:
+  pull_request:
+    paths:
+      - scripts/retain-texas-filed-catalog-originals.py
+      - .github/workflows/texas-filed-catalog-permanent-archive.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-filed-catalog-permanent-archive-20261214
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1805-catalog-retention' && github.repository == 'killjoy00/votepredict'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: retained-source
+      - run: python3 scripts/retain-texas-filed-catalog-originals.py --source retained-source --directory public-archive
+      - uses: actions/upload-artifact@v7
+        with:
+          name: verified-texas-filed-catalog-public-archive
+          path: public-archive/
+          if-no-files-found: error
+          retention-days: 30
+  retain:
+    needs: verify
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1805-catalog-retention' && github.repository == 'killjoy00/votepredict'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: research/texas-filed-catalog-originals-20261214
+          path: archive-branch
+      - uses: actions/download-artifact@v8
+        with:
+          name: verified-texas-filed-catalog-public-archive
+          path: public-archive
+      - name: Verify, retain and read back archive-only branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=research/texas-filed-catalog-originals-20261214
+          relative=research/source-archives/2026-12-14/texas-filed-catalog
+          python3 scripts/retain-texas-filed-catalog-originals.py --directory public-archive
+          test "$(git -C archive-branch branch --show-current)" = "$target"
+          if [ -d "archive-branch/$relative" ]; then
+            python3 scripts/retain-texas-filed-catalog-originals.py --directory "archive-branch/$relative"
+            cmp public-archive/SHA256SUMS.txt "archive-branch/$relative/SHA256SUMS.txt"
+          else
+            test "$(git -C archive-branch rev-parse HEAD)" = "68dee5114777c570f0f6a74e734ba33de61d7262"
+            mkdir -p "archive-branch/$relative"
+            cp public-archive/"Texas 87R-89R Filed Bill Catalog Originals.zip" public-archive/SHA256SUMS.txt public-archive/README.md "archive-branch/$relative/"
+            git -C archive-branch config user.name 'github-actions[bot]'
+            git -C archive-branch config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -C archive-branch add -- "$relative"
+            git -C archive-branch diff --cached --name-only
+            git -C archive-branch commit -m 'Retain verified Texas filed-bill catalog public originals (23,692 bills)'
+            git -C archive-branch push origin "HEAD:refs/heads/$target"
+          fi
+          git -C archive-branch fetch origin "refs/heads/$target"
+          test "$(git -C archive-branch rev-parse HEAD)" = "$(git -C archive-branch rev-parse FETCH_HEAD)"
+          python3 scripts/retain-texas-filed-catalog-originals.py --directory "archive-branch/$relative"
+          echo "ARCHIVE_COMMIT=$(git -C archive-branch rev-parse HEAD)"
+          echo 'No production database or application changes.'
