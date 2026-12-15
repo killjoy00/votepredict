@@ -1,5 +1,7 @@
 /** Read-only research presentation. No acquisition, model or scheduler imports. */
 import {pool} from '@/lib/db';
+import {readMinnesotaPairedVotes} from '@/legislators/preseason-minnesota-paired-reader';
+import {selectMinnesotaHistoricalGamblingDecisions,type MinnesotaGamblingDecision} from '@/legislators/preseason-minnesota-gambling-evidence';
 import type {QueryResultRow} from 'pg';
 import {governmentOriginalParams,reviewGovernmentOriginals} from '@/legislators/preseason-government-originals';
 import {OLSON_RETAINED_ORIGINALS_SQL,reviewRetainedOlsonProfile,type OlsonOriginalRow} from '@/legislators/preseason-olson-retained';
@@ -158,6 +160,14 @@ function financeLeads(rows:FinanceRow[]):FinanceLead[]{
 const knownTopics=['sports_betting','horse_racing','lottery','charitable_gambling','sweepstakes','prediction_markets','election_betting','casino_gaming','fantasy_sports','other_gambling'];
 export async function loadResearchWorkspace(ownerId:string,view:Section,session:string,selectedBill:string,topicScope:Section='overview',left='',right=''){
  const existing=await loadGamblingDashboard();
+ // Separate bounded read-only reference lookups; no added canonical counts.
+ const projectedMinnesotaGambling:Record<string,MinnesotaGamblingDecision[]|null>={};
+ if(view==='members'&&session==='2027-2028-projected'){
+  for(const id of ['15393','15496','15524']){
+   try{const r=await readMinnesotaPairedVotes(pool,id);projectedMinnesotaGambling[id]=r?selectMinnesotaHistoricalGamblingDecisions(id,r.votes):null;}
+   catch{projectedMinnesotaGambling[id]=null;}
+  }
+ }
  const client=await pool.connect();
  try{
   await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
@@ -236,6 +246,6 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
   const forecasts=(view==='forecasts'||view==='overview'||view==='sports')?(await client.query<Forecast>(FORECASTS_SQL,[ownerId])).rows.filter(f=>f.bill_id?allIds.includes(f.bill_id):Boolean(classifyGamblingBill(f.label??'')?.scope==='direct')):[];
   const finance=view==='finance'?financeLeads((await client.query<FinanceRow>(FINANCE_SQL)).rows):[];
   const exactFinance=view==='finance'?(await client.query<ExactFinance>(EXACT_FINANCE_SQL)).rows.filter(r=>gamingFinanceLead(r.counterparty)):[];
-  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared,lrlIdentities,projectedPolicies,projectedOlsonGambling};
+  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared,lrlIdentities,projectedPolicies,projectedOlsonGambling,projectedMinnesotaGambling};
  }finally{try{await client.query('ROLLBACK');}finally{client.release();}}
 }
