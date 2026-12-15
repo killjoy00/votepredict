@@ -1,0 +1,44 @@
+name: Texas TEC source grain admission contract
+on:
+  pull_request:
+    paths:
+      - scripts/reconcile-texas-tec-source-grain.py
+      - .github/workflows/texas-tec-source-grain.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-tec-source-grain-contract
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-tec-source-grain-admission-contract'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 31fb33f1a12d16f71e1e92f123587b8278826011
+          path: retained
+          persist-credentials: false
+          sparse-checkout: research/source-archives/2026-12-14
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-tec-repeat-id-reconciliation-4023c84d31b3f63cd6d5b0915791da77043b3361
+          run-id: 49587691994
+          github-token: ${{ github.token }}
+          path: artifacts/prior
+      - name: Reconcile physical source grain and logical transaction links
+        run: |
+          set -euo pipefail
+          test "$(git -C retained rev-parse HEAD)" = 31fb33f1a12d16f71e1e92f123587b8278826011
+          python3 scripts/reconcile-texas-tec-source-grain.py --archive retained/research/source-archives/2026-12-14 --prior artifacts/prior/repeat-id-reconciliation.json --output artifacts/source-grain-contract.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-tec-source-grain-contract-${{ github.event.pull_request.head.sha }}
+          path: artifacts/source-grain-contract.json
+          if-no-files-found: error
+          retention-days: 30
