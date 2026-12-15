@@ -20,3 +20,25 @@ Frozen identity and topic baseline: `2027-gambling-research-replay-20261214.json
 4. For all others, only newly attributable statements or substantive policy actions justify a topic cell. Sources above are public navigation/review references, not retained original bodies. The 2027 office term has not started. No new direct cells, no changed current positions, no forecasts or admission.
 
 Search was bounded to exact names/alias, seat, gambling/sports betting, applicable municipal role and alternative first-person sources. Archive packets and complete original PDFs have not been independently replayed or rendered in this pass.
+
+## Proposal-specific scarcity from the existing replay
+
+These counts were recomputed from all 201 pinned member status strings and the two-topic reviewed Ford overlay, not from candidate-party inference. Each row uses 201 overall or 51 incoming members; direct cells include both recent and older. Context is package/procedural/other context; neither context nor reviewed unknown is direct coverage.
+
+| Topic | All direct / 201 | Incoming direct / 51 | Incoming context only | Incoming reviewed unknown |
+|---|---:|---:|---:|---:|
+| Sports | 84 | 3 | 2 | 46 |
+| Mobile sports | 4 | 0 | 1 | 50 |
+| Retail sports | 4 | 1 | 0 | 50 |
+| Tribal exclusivity | 13 | 1 | 1 | 49 |
+| Racing | 129 | 2 | 0 | 49 |
+| Charitable | 111 | 7 | 2 | 42 |
+| Electronic pull-tabs | 87 | 1 | 1 | 49 |
+| Casino expansion | 5 | 1 | 0 | 50 |
+| Online/emerging | 150 | 1 | 1 | 49 |
+| Tax/revenue/regulation | 84 | 8 | 0 | 43 |
+| Safeguards | 27 | 3 | 1 | 47 |
+| General expansion | 15 | 5 | 0 | 46 |
+| Lottery | 84 | 2 | 1 | 48 |
+
+Totals: 797 direct cells, 35 incoming direct cells. Highest scarcity: mobile (0 incoming), retail, tribal exclusivity, casino expansion, electronic pull-tabs and online/emerging (1 incoming each). Search proposal/version-specific public statements and official questions; do not assume support for mobile/retail authorization, exclusivity, a particular expansion or safeguard based on generalized sports betting statements, omnibus packages or procedures. All 51 incoming have evidence gaps on some topics. No new direct cells or claims of present position in this follow-up.
