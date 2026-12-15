@@ -1,0 +1,1205 @@
+{
+  "schemaVersion": 1,
+  "issue": 1696,
+  "reviewDate": "2026-12-14",
+  "scope": "Research overlay only; no canonical admission, forecast, production or release changes.",
+  "baseline": {
+    "commit": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+    "previousResearchCommit": "06f22fe3af693da744263323e1043b7d40cadb3d",
+    "auditPath": "docs/evaluation/source-proof/2027-gambling-consolidated-reference-audit-20261207.json",
+    "rosterPath": "docs/evaluation/source-proof/2027-preseason-roster-20261126.json"
+  },
+  "summary": {
+    "priorProposedDirect": 792,
+    "priorProposedRecent": 547,
+    "priorProposedIncoming": 31,
+    "newDirectCells": 1,
+    "newRecentDirectCells": 2,
+    "newIncomingDirectCells": 0,
+    "proposedDirectTotal": 793,
+    "proposedRecentDirectTotal": 549,
+    "proposedIncomingDirect": 31,
+    "denominator": 2613,
+    "incomingDenominator": 663,
+    "additionalNamedHistoricalChoices": 0,
+    "previousRollsSourceChecked": 1,
+    "existingNamedChoicesSourceChecked": 66,
+    "existingProjectedAssociationsMatched": 44,
+    "incomingQuestionnairesReviewed": 18,
+    "newlyLocatedQuestionnaireSources": 4,
+    "amendmentTextHoldsResolved": 1,
+    "productionChanges": 0
+  },
+  "amendmentRecovery": {
+    "id": "HF2000-2024-02-22-A18",
+    "supersedesResearchHold": "HF2000-2024-02-22-A18 in 2027-gambling-source-correction-and-targeted-review-20261214.json",
+    "session": "2023-2024",
+    "date": "2024-02-22",
+    "journalDate": "2024-02-26",
+    "bill": "HF2000",
+    "amendment": "A18",
+    "mover": {
+      "lrlId": "15528",
+      "name": "Mohamud Noor",
+      "seat": "house:60B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15528"
+    },
+    "outcome": "adopted in committee; House adopted committee report February 26",
+    "sources": {
+      "minutes": "https://www.house.mn.gov/Committees/minutes/93013/100576",
+      "journal": "https://www.house.mn.gov/cco/journals/2023-24/J0226085.htm",
+      "journalPage": 11413,
+      "billStatus": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/",
+      "before": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/1/",
+      "after": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/2/",
+      "standaloneAttachment": "https://www.house.mn.gov/comm/docs/Q8Efr5qulUqqJH5Pb1WhkA.pdf",
+      "attachmentStatus": "inaccessible during web review; committee report and engrossments independently establish adopted text"
+    },
+    "method": "February 22 minutes identify A18 as sole adopted amendment and Chair Noor as mover; February 26 official House Journal prints committee amendments to HF2000; compare first and second engrossments, article 4 section 2, and cross-references. Journal page visually checked.",
+    "changes": [
+      "Appropriate unspecified administrative amount to Human Services before residual allocation.",
+      "Replace equal shares of Human Services allocation for compulsive gambling treatment and awareness/training/research with thirds, adding emergency services grants as a third use.",
+      "Make appropriation available until expended.",
+      "Conform paragraph cross-references."
+    ],
+    "qualification": "Direct evidence of moving discrete revenue and treatment-funding design; not a roll call, general sports betting or consumer-protection stance, or evidence of support for increasing absolute treatment funding. No member choices inferred from attendance or adoption.",
+    "records": [
+      {
+        "lrlId": "15528",
+        "name": "Mohamud Noor",
+        "seat": "house:60B",
+        "cohort": "returning",
+        "category": "direct_proposal_evidence",
+        "action": "moved_adopted_amendment",
+        "date": "2024-02-22",
+        "bill": "HF2000",
+        "amendment": "A18",
+        "newRecentDirectCell": true,
+        "newIncomingDirectCell": false,
+        "topic": "tax_revenue_regulation",
+        "priorStatus": "direct_proposal_evidence",
+        "newDirectCell": false,
+        "proposalScope": "Sports betting revenue administration and allocation; not general tax-rate stance."
+      },
+      {
+        "lrlId": "15528",
+        "name": "Mohamud Noor",
+        "seat": "house:60B",
+        "cohort": "returning",
+        "category": "direct_proposal_evidence",
+        "action": "moved_adopted_amendment",
+        "date": "2024-02-22",
+        "bill": "HF2000",
+        "amendment": "A18",
+        "newRecentDirectCell": true,
+        "newIncomingDirectCell": false,
+        "topic": "safeguards",
+        "priorStatus": "package_context_only",
+        "newDirectCell": true,
+        "proposalScope": "Narrow compulsive gambling treatment and awareness/training/research appropriation design, relative shares and availability until expended; not a standalone betting-limit or advertising-limit vote. Proposed classification subject to independent review."
+      }
+    ]
+  },
+  "rollRevalidation": {
+    "existingRef": "V15",
+    "bill": "SF4139",
+    "date": "2026-03-23",
+    "session": "2025-2026",
+    "journal": "https://www.mnsenate.gov/journals/2025-2026/20260323051.pdf",
+    "journalPages": [
+      6891,
+      6892
+    ],
+    "billStatus": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4139/?body=Senate",
+    "question": "Adopt Rules and Administration committee report to re-refer bill to Commerce and Consumer Protection",
+    "outcome": "failed",
+    "tally": {
+      "yea": 22,
+      "nay": 44
+    },
+    "category": "procedural",
+    "namedChoices": [
+      {
+        "printedName": "Champion",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Coleman",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Cwodzinski",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Duckworth",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Frentz",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Gustafson",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Hauschild",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Hawj",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Jasinski",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Klein",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Kupec",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Lang",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Latz",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Miller",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Murphy",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Pappas",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Pha",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Rest",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Seeberger",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Westlin",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Wiklund",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Xiong",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Abeler",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Bahr",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Boldon",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Carlson",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Clark",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Dahms",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Dibble",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Dornink",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Draheim",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Drazkowski",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Farnsworth",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Fateh",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Green",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Gruenhagen",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Heintzeman",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Hemmingsen-Jaeger",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Hoffman",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Holmstrom",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Housley",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Howe",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Johnson",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Johnson Stewart",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Koran",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Kreun",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Kunesh",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Lieske",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Limmer",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Lucero",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Mann",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Marty",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Mathews",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Maye Quade",
+        "choice": "nay"
+      },
+      {
+        "printedName": "McEwen",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Mohamed",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Nelson",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Oumou Verbeten",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Port",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Pratt",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Rarick",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Rasmusson",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Utke",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Weber",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Wesenberg",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Westrom",
+        "choice": "nay"
+      }
+    ],
+    "proxyVotes": [
+      {
+        "member": "Hawj",
+        "choice": "yea",
+        "by": "Oumou Verbeten"
+      },
+      {
+        "member": "Carlson",
+        "choice": "nay",
+        "by": "Oumou Verbeten"
+      },
+      {
+        "member": "McEwen",
+        "choice": "nay",
+        "by": "Oumou Verbeten"
+      },
+      {
+        "member": "Bahr",
+        "choice": "nay",
+        "by": "Jasinski"
+      }
+    ],
+    "projectedMatches": [
+      {
+        "lrlId": "15485",
+        "name": "Mark T. Johnson",
+        "seat": "senate:1",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Johnson",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15395",
+        "name": "Steve Green",
+        "seat": "senate:2",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Green",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15577",
+        "name": "Grant Hauschild",
+        "seat": "senate:3",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Hauschild",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15651",
+        "name": "Keri Heintzeman",
+        "seat": "senate:6",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Heintzeman",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15579",
+        "name": "Robert D. Farnsworth",
+        "seat": "senate:7",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Farnsworth",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15537",
+        "name": "Jennifer A McEwen",
+        "seat": "senate:8",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "McEwen",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15541",
+        "name": "Jordan Rasmusson",
+        "seat": "senate:9",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Rasmusson",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15580",
+        "name": "Nathan Wesenberg",
+        "seat": "senate:10",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Wesenberg",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15445",
+        "name": "Jason Rarick",
+        "seat": "senate:11",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Rarick",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "10709",
+        "name": "Torrey N. Westrom",
+        "seat": "senate:12",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Westrom",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15489",
+        "name": "Andrew R. Lang",
+        "seat": "senate:16",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Lang",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15350",
+        "name": "Glenn H. Gruenhagen",
+        "seat": "senate:17",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Gruenhagen",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15481",
+        "name": "Nick A. Frentz",
+        "seat": "senate:18",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Frentz",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15483",
+        "name": "John R. Jasinski",
+        "seat": "senate:19",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Jasinski",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15560",
+        "name": "Gene Dornink",
+        "seat": "senate:23",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Dornink",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15545",
+        "name": "Liz Boldon",
+        "seat": "senate:25",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Boldon",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15491",
+        "name": "Andrew Mathews",
+        "seat": "senate:27",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Mathews",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15487",
+        "name": "Mark W. Koran",
+        "seat": "senate:28",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Koran",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15653",
+        "name": "Michael W. Holmstrom Jr.",
+        "seat": "senate:29",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Holmstrom",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15438",
+        "name": "Eric Lucero",
+        "seat": "senate:30",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Lucero",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15455",
+        "name": "Calvin K. Bahr",
+        "seat": "senate:31",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Bahr",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15382",
+        "name": "Karin Housley",
+        "seat": "senate:33",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Housley",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15381",
+        "name": "John A. Hoffman",
+        "seat": "senate:34",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Hoffman",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15582",
+        "name": "Heather Gustafson",
+        "seat": "senate:36",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Gustafson",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15583",
+        "name": "Susan Pha",
+        "seat": "senate:38",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Pha",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15466",
+        "name": "Mary K. Kunesh",
+        "seat": "senate:39",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Kunesh",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "10403",
+        "name": "John J. Marty",
+        "seat": "senate:40",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Marty",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15584",
+        "name": "Judy Seeberger",
+        "seat": "senate:41",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Seeberger",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15585",
+        "name": "Bonnie S. Westlin",
+        "seat": "senate:42",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Westlin",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15555",
+        "name": "Ann M. Johnson Stewart",
+        "seat": "senate:45",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Johnson Stewart",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "10772",
+        "name": "Ronald Steven Latz",
+        "seat": "senate:46",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Latz",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15620",
+        "name": "Amanda Hemmingsen-Jaeger",
+        "seat": "senate:47",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Hemmingsen-Jaeger",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15556",
+        "name": "Julia E. Coleman",
+        "seat": "senate:48",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Coleman",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15557",
+        "name": "Lindsey Port",
+        "seat": "senate:55",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Port",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15473",
+        "name": "Erin K. Maye Quade",
+        "seat": "senate:56",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Maye Quade",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15558",
+        "name": "Zach Duckworth",
+        "seat": "senate:57",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Duckworth",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15317",
+        "name": "Bobby Joe Champion",
+        "seat": "senate:59",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Champion",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15649",
+        "name": "Doron Clark",
+        "seat": "senate:60",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Clark",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "10142",
+        "name": "D. Scott Dibble",
+        "seat": "senate:61",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Dibble",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15559",
+        "name": "Omar Fateh",
+        "seat": "senate:62",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Fateh",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15588",
+        "name": "Zaynab Mohamed",
+        "seat": "senate:63",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Mohamed",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15284",
+        "name": "Erin P. Murphy",
+        "seat": "senate:64",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Murphy",
+        "journalChoice": "yea",
+        "match": true
+      },
+      {
+        "lrlId": "15589",
+        "name": "Clare Oumou Verbeten",
+        "seat": "senate:66",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "nay",
+        "printedName": "Oumou Verbeten",
+        "journalChoice": "nay",
+        "match": true
+      },
+      {
+        "lrlId": "15380",
+        "name": "Foung Hawj",
+        "seat": "senate:67",
+        "topic": "sports",
+        "category": "procedural",
+        "priorChoice": "yea",
+        "printedName": "Hawj",
+        "journalChoice": "yea",
+        "match": true
+      }
+    ],
+    "qualification": "Existing V15 validated against journal visually; no new roll or cell claimed and no inference about legalization support."
+  },
+  "candidateReviews": [
+    {
+      "lrlId": "15665",
+      "name": "Geri Theis",
+      "seat": "house:15B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15665",
+      "sourceUrl": "https://ivoterguide.com/candidate/93497/race/34456/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15676",
+      "name": "Aaron Klemz",
+      "seat": "house:39A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15676",
+      "sourceUrl": "https://ivoterguide.com/candidate/95739/race/34413/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": true,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15662",
+      "name": "Dawn Loberg",
+      "seat": "house:13B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
+      "sourceUrl": "https://ivoterguide.com/candidate/93733/race/34454/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15668",
+      "name": "Krist Wollum",
+      "seat": "house:21A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15668",
+      "sourceUrl": "https://ivoterguide.com/candidate/93758/race/34395/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15689",
+      "name": "Christopher R. Knoll",
+      "seat": "senate:21",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15689",
+      "sourceUrl": "https://ivoterguide.com/candidate/93583/race/34328/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": true,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Profile uses Chris Knoll; match to district and LRL."
+    },
+    {
+      "lrlId": "15661",
+      "name": "Tanja Goering",
+      "seat": "house:13A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15661",
+      "sourceUrl": "https://ivoterguide.com/candidate/93731/race/34387/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15669",
+      "name": "Dominick Ronnenberg",
+      "seat": "house:23A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15669",
+      "sourceUrl": "https://ivoterguide.com/candidate/93498/race/34397/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": true,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Profile uses Nick Ronnenberg; match to district and LRL."
+    },
+    {
+      "lrlId": "15666",
+      "name": "Leah Hanson",
+      "seat": "house:18A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15666",
+      "sourceUrl": "https://ivoterguide.com/candidate/96195/race/34392/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15696",
+      "name": "Karla E. Hult",
+      "seat": "senate:50",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15696",
+      "sourceUrl": "https://ivoterguide.com/candidate/96947/race/34357/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15671",
+      "name": "Chad Westberg",
+      "seat": "house:30B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15671",
+      "sourceUrl": "https://ivoterguide.com/candidate/93499/race/34471/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15699",
+      "name": "Mark O. Legvold",
+      "seat": "senate:58",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15699",
+      "sourceUrl": "https://ivoterguide.com/candidate/95447/race/34365/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15679",
+      "name": "Cole Birkeland",
+      "seat": "house:41A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15679",
+      "sourceUrl": "https://ivoterguide.com/candidate/95527/race/34415/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15672",
+      "name": "Stacey Stout",
+      "seat": "house:33A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15672",
+      "sourceUrl": "https://ivoterguide.com/candidate/93500/race/34407/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15687",
+      "name": "Jared J. Gapinski",
+      "seat": "senate:13",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15687",
+      "sourceUrl": "https://ivoterguide.com/candidate/94082/race/34320/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15681",
+      "name": "Kyrstin Schuette",
+      "seat": "house:43A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15681",
+      "sourceUrl": "https://ivoterguide.com/candidate/95524",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15690",
+      "name": "Cherie Johnson",
+      "seat": "senate:26",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15690",
+      "sourceUrl": "https://ivoterguide.com/candidate/93447/race/34333/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15691",
+      "name": "Chris Ford",
+      "seat": "senate:32",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15691",
+      "sourceUrl": "https://ivoterguide.com/candidate/95338/race/34339/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": true,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    },
+    {
+      "lrlId": "15702",
+      "name": "Simon Glaser",
+      "seat": "senate:24",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15702",
+      "sourceUrl": "https://ivoterguide.com/candidate/95837/race/34331/election/1498",
+      "electionYear": 2026,
+      "reviewDate": "2026-12-14",
+      "finding": "No attributable gambling-policy answer located on reviewed profile",
+      "category": "reviewed_unknown",
+      "newSource": false,
+      "newDirectCell": false,
+      "newRecentDirectCell": false,
+      "newIncomingDirectCell": false,
+      "qualification": "Nonresponse or missing relevant answer is not a position."
+    }
+  ],
+  "remaining": [
+    {
+      "area": "incoming",
+      "status": "39 previously zero-direct incoming members remain zero-direct; review additional original issue statements and local substantive policy decisions."
+    },
+    {
+      "area": "standalone safeguards",
+      "status": "A18 addresses appropriations only; seek individual votes on substantive consumer limits and protections."
+    },
+    {
+      "area": "casino",
+      "status": "No newly admissible casino-expansion evidence this round."
+    },
+    {
+      "area": "production",
+      "status": "41-reference correction, source retention, canonical admission and application verification remain separate gated work."
+    }
+  ]
+}

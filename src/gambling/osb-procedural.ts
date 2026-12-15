@@ -2,7 +2,8 @@ export interface OsbProceduralVoteRecord {
   identifier: 'SF3414';
   occurredOn: '2025-04-23';
   choice: 'yea' | 'nay';
-  supportsOsb: true | undefined;
+  /** A procedural referral choice establishes neither support nor opposition. */
+  supportsOsb: undefined;
   tally: '15-50';
   motion: string;
   billTitle: string;
@@ -116,7 +117,7 @@ export function getSf3414OsbProceduralVote(memberName: string): OsbProceduralVot
   };
 
   if (SF3414_OSB_PROCEDURAL_VOTE.yesNames.some((name) => normalizedMatch(memberName, name))) {
-    return { ...shared, choice: 'yea', supportsOsb: true };
+    return { ...shared, choice: 'yea', supportsOsb: undefined };
   }
   if (SF3414_OSB_PROCEDURAL_VOTE.noNames.some((name) => normalizedMatch(memberName, name))) {
     return { ...shared, choice: 'nay', supportsOsb: undefined };
@@ -124,6 +125,11 @@ export function getSf3414OsbProceduralVote(memberName: string): OsbProceduralVot
   return undefined;
 }
 
-export function sf3414OsbSupportNames(): readonly string[] {
+export function sf3414ProceduralYeaNames(): readonly string[] {
   return SF3414_OSB_PROCEDURAL_VOTE.yesNames;
+}
+
+/** @deprecated A referral roll cannot supply substantive support names. */
+export function sf3414OsbSupportNames(): readonly string[] {
+  return [];
 }

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "issue": 1696,
+  "reviewDate": "2026-12-14",
+  "scope": "Source-checked research overlay. No separate independent review handoff per owner. Existing retention, admission and production coordination remain unchanged.",
+  "baseline": {
+    "commit": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+    "previousResearchCommit": "40062f54e98e6edfc07e905f9744d466974e54ff",
+    "previousRegister": "docs/evaluation/source-proof/2027-gambling-incoming-targeted-source-review-20261214.json"
+  },
+  "summary": {
+    "incomingRoster": 51,
+    "priorProposedDirect": 793,
+    "priorProposedRecent": 549,
+    "priorProposedIncoming": 31,
+    "membersWithDirectEvidenceBefore": 12,
+    "membersWithDirectEvidenceAfter": 13,
+    "zeroDirectBefore": 39,
+    "zeroDirectAfter": 38,
+    "newDirectCells": 2,
+    "newRecentDirectCells": 2,
+    "newIncomingDirectCells": 2,
+    "proposedDirectTotal": 795,
+    "proposedRecentDirectTotal": 551,
+    "proposedIncomingDirect": 33,
+    "denominator": 2613,
+    "incomingDenominator": 663,
+    "newIndividualSubstantiveVotes": 1,
+    "productionChanges": 0
+  },
+  "records": [
+    {
+      "lrlId": "15680",
+      "name": "Jen Fox",
+      "seat": "house:41B",
+      "cohort": "incoming",
+      "date": "2024-02-05",
+      "eventId": "local:MN:Hastings:2024-02-05:2024-03:option-A",
+      "action": "yea",
+      "evidenceType": "municipal_substantive_policy_vote",
+      "category": "direct_proposal_evidence",
+      "priorStatus": "reviewed_unknown",
+      "newDirectCell": true,
+      "newRecentDirectCell": true,
+      "newIncomingDirectCell": true,
+      "presentPosition": "unknown",
+      "sourceUrl": "https://lf.hastingsmn.gov/WebLink/DocView.aspx?dbid=0&id=1021347&repo=Laserfiche",
+      "proposalVersionUrl": "https://lf.hastingsmn.gov/WebLink/DocView.aspx?dbid=0&id=1019745&repo=Laserfiche",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15680",
+      "topic": "charitable",
+      "proposalScope": "Adopt the city's charitable-gambling registration and annual renewal requirements and associated investigation fees, specifically the staff-recommended Option A. Not a vote to legalize sports betting, expand casino gaming, or endorse every provision independently."
+    },
+    {
+      "lrlId": "15680",
+      "name": "Jen Fox",
+      "seat": "house:41B",
+      "cohort": "incoming",
+      "date": "2024-02-05",
+      "eventId": "local:MN:Hastings:2024-02-05:2024-03:option-A",
+      "action": "yea",
+      "evidenceType": "municipal_substantive_policy_vote",
+      "category": "direct_proposal_evidence",
+      "priorStatus": "reviewed_unknown",
+      "newDirectCell": true,
+      "newRecentDirectCell": true,
+      "newIncomingDirectCell": true,
+      "presentPosition": "unknown",
+      "sourceUrl": "https://lf.hastingsmn.gov/WebLink/DocView.aspx?dbid=0&id=1021347&repo=Laserfiche",
+      "proposalVersionUrl": "https://lf.hastingsmn.gov/WebLink/DocView.aspx?dbid=0&id=1019745&repo=Laserfiche",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15680",
+      "topic": "tax_revenue_regulation",
+      "proposalScope": "The ordinance package explicitly changes local investigation/renewal fees and adopts Option A rather than Option B (crediting state/federal taxes toward the existing local expenditure requirement); this is a local regulatory fee and expenditure-design choice, not a position on state tax rates or a separate tax roll."
+    }
+  ],
+  "localEvents": [
+    {
+      "eventId": "local:MN:Hastings:2024-02-05:2024-03:option-A",
+      "municipality": "Hastings, Minnesota",
+      "body": "City Council",
+      "date": "2024-02-05",
+      "ordinance": "2024-03",
+      "item": "X-E-01, second reading and adoption, lawful gambling",
+      "sources": {
+        "minutes": "https://lf.hastingsmn.gov/WebLink/DocView.aspx?dbid=0&id=1021347&repo=Laserfiche",
+        "followUpAgenda": "https://lf.hastingsmn.gov/WebLink/DocView.aspx?dbid=0&id=1026368&repo=Laserfiche",
+        "itemPacket": "https://lf.hastingsmn.gov/WebLink/DocView.aspx?dbid=0&id=1019745&repo=Laserfiche",
+        "firstReadingMinutes": "https://lf.hastingsmn.gov/WebLink/DocView.aspx?dbid=0&id=1019948&repo=Laserfiche",
+        "archiveIndex": "https://lf.hastingsmn.gov/WebLink/Browse.aspx?dbid=0&id=1013252&repo=Laserfiche",
+        "packetIndex": "https://lf.hastingsmn.gov/WebLink/Browse.aspx?dbid=0&id=1019492&repo=Laserfiche"
+      },
+      "adoptedOption": "A",
+      "vote": {
+        "yes": 7,
+        "no": 0,
+        "absent": 0,
+        "memberAttendance": [
+          "Mayor Fasbender",
+          "Folch",
+          "Fox",
+          "Haus",
+          "Lawrence",
+          "Leifeld",
+          "Pemble"
+        ],
+        "mover": "Leifeld",
+        "seconder": "Fox",
+        "namedProjectedChoice": {
+          "lrlId": "15680",
+          "name": "Jen Fox",
+          "choice": "yea",
+          "method": "Complete official attendance of all seven members, zero absent, exact substantive motion and recorded 7–0 tally; minutes explicitly name Fox as seconder. The choice is reconstructed from fully accounted unanimous vote, not seconding alone or an unspecified unanimous summary."
+        }
+      },
+      "adoptedScope": {
+        "annualLocalPremisesRegistration": true,
+        "initialInvestigationFeeUSD": 250,
+        "annualRenewalInvestigationFeeUSD": 150,
+        "localTradeAreaExpenditurePercent": 50,
+        "alternativeB": "Would allow state and federal taxes to count toward the 50% local expenditure requirement; not adopted.",
+        "qualification": "Staff memo says renewal process and fee changes are the main amendment. No evidence the previously discussed 75% local expenditure or 10% contribution proposal passed. Do not treat unchanged general legal gambling provisions or alternatives as separate votes."
+      },
+      "verification": "City archive navigated to approved February 5 minutes, matching follow-up agenda and exact item packet. Minutes explicitly specify Option A and 7 ayes/0 nays. Packet contains Option A, Option B and fee schedule. Publisher HTML text inspected; original binary not permanently retained. No separate independent review."
+    },
+    {
+      "eventId": "local:MN:Hastings:2024-01-16:lawful-gambling-first-reading",
+      "date": "2024-01-16",
+      "sourceUrl": "https://lf.hastingsmn.gov/WebLink/DocView.aspx?dbid=0&id=1019948&repo=Laserfiche",
+      "classification": "bundled_first_reading_context_only",
+      "qualification": "First reading on consent agenda; 7–0, no additional direct cell; preserve separately from final adoption."
+    }
+  ],
+  "resolvedHolds": [
+    {
+      "lrlId": "15680",
+      "prior": "2024-02-05 substantive_policy_lead_unverified_individual_choice",
+      "resolution": "Official minutes, follow-up agenda and exact adopted-version packet recovered."
+    }
+  ],
+  "remainingLeads": [
+    {
+      "lrlId": "15691",
+      "name": "Chris Ford",
+      "date": "2026-06-01",
+      "proposal": "Blaine ordinance 26-2604",
+      "status": "hold_individual_choice",
+      "sources": [
+        "https://www.openpublica.com/meetings/blaine-minnesota-city-council-2026-06-01-6adcb94b892584f580e4413a",
+        "https://blainemn.portal.civicclerk.com/event/1260",
+        "https://blainemn.api.civicclerk.com/v1/EventsMedia/1260",
+        "https://podcasts.apple.com/us/podcast/blaine-minnesota-city-council-meeting-6-1-2026/id1715549637?i=1000770830490",
+        "https://northmetrotv.com/north-metro-tv-monthly-report-june-2026/"
+      ],
+      "finding": "Opening transcript records Ford present; third-party AI summary reports unanimous adoption but verbatim excerpt does not reach item. Official minutes/media endpoints returned access errors; city-meeting audio publisher confirmed. No named vote established. Seek original minutes or complete item audio and vote accounting."
+    },
+    {
+      "lrlId": "15691",
+      "name": "Chris Ford",
+      "date": "2025-05-19",
+      "proposal": "Blaine ordinance 25-2576, legalized gambling §§22-383 and 22-384",
+      "status": "new_substantive_policy_lead",
+      "sources": [
+        "https://blainefestival.org/m/newsflash/Archive/Item/3533?arcId=5743",
+        "https://blainemn.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId%3D2657%2CplainText%3Dfalse%29#page=2",
+        "https://blainemn.portal.civicclerk.com/event/1078/media"
+      ],
+      "finding": "City's May 6–19 2025 archived proposed ordinance changes permits from two years to perpetual and proposes removing city minimum age 21 for operating specified games. Agenda identifies first reading ORD 25-2576; Ford's Jan 6 oath confirmed. Final adopted text and exact vote not recovered. No inference or count; agenda PDF search extract only."
+    },
+    {
+      "lrlId": "15697",
+      "name": "Simon Trautmann Cordova",
+      "status": "reviewed_unknown",
+      "sources": [
+        "https://www.simonfor51.com/",
+        "https://www.simonfor51.com/about",
+        "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697",
+        "https://www.richfieldmn.gov/city_government/city_council/index.php"
+      ],
+      "finding": "Campaign site accessible in this pass; no gambling position in retrieved platform; LRL confirms Richfield council 2018–2024. City archive route confirmed, no substantive attributable vote found."
+    }
+  ],
+  "limitations": [
+    "Local policy is classified directly only within its specific subject; no inference of general statewide preference.",
+    "Two topic cells from one substantive vote are not two votes or two newly covered people.",
+    "Public publisher HTML extracts verified, not permanent originals; other source acquisition and production admission remain outstanding.",
+    "No separate independent review; no canonical writes, production forecast or model changes."
+  ]
+}
