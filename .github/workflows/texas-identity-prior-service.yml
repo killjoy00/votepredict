@@ -1,0 +1,47 @@
+name: Texas provisional identity prior-service reconciliation
+on:
+  pull_request:
+    paths:
+      - scripts/reconcile-texas-held-identities.py
+      - .github/workflows/texas-identity-prior-service.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-identity-prior-service
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1807-prior-service-identity-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-identity-hold-review-e9c2f0509d90653b8c330c72d14214e4dc0845ab
+          run-id: 49588526249
+          github-token: ${{ github.token }}
+          path: artifacts/prior
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-48247d1856b64625f5bf8d7bfba28537b983fc66
+          run-id: 49448469610
+          github-token: ${{ github.token }}
+          path: artifacts/foundation
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-complete-48247d1856b64625f5bf8d7bfba28537b983fc66
+          run-id: 49448469665
+          github-token: ${{ github.token }}
+          path: artifacts/cohort
+      - name: Compare signed election roster and exact retained historical service evidence
+        run: python3 scripts/reconcile-texas-held-identities.py --prior artifacts/prior --foundation artifacts/foundation --cohort artifacts/cohort --output artifacts/review
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-identity-prior-service-${{ github.event.pull_request.head.sha }}
+          path: artifacts/review/
+          if-no-files-found: error
+          retention-days: 30
