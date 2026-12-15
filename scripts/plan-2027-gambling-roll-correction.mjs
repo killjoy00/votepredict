@@ -87,14 +87,17 @@ export function reconcileCorrectionReadback(plan,rows){
  return {rows:result,matchedNamedChoices:result.filter(r=>!r.issues.includes('named_choice_drift')&&!r.issues.includes('exact_event_missing')).reduce((n,r)=>n+r.actualNamedChoices,0),writeReady:false,originalRetentionVerified:false};
 }
 
-// Called only by the serialized protected database operator, or disposable tests.
-// No database connection discovery, credential read, workflow trigger or mutation.
-export async function preflightGamblingCorrections(client){
+// The protected runner calls this within the same primary read-only snapshot
+// as the exact-original retention check; the wrapper remains independently usable.
+export async function readGamblingCorrectionSnapshot(client){
  const plan=buildCorrectionPlan();
+ const {rows}=await client.query(CANONICAL_CORRECTION_PREFLIGHT_SQL,[JSON.stringify(plan.map(({ref,eventKey,sessionSlug,targetBill})=>({ref,eventKey,sessionSlug,targetBill})))]);
+ return reconcileCorrectionReadback(plan,rows);
+}
+export async function preflightGamblingCorrections(client){
  await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
  try{
   await client.query("SET LOCAL statement_timeout = '10s'");
-  const {rows}=await client.query(CANONICAL_CORRECTION_PREFLIGHT_SQL,[JSON.stringify(plan.map(({ref,eventKey,sessionSlug,targetBill})=>({ref,eventKey,sessionSlug,targetBill})))]);
-  return reconcileCorrectionReadback(plan,rows);
+  return await readGamblingCorrectionSnapshot(client);
  }finally{await client.query('ROLLBACK');}
 }
