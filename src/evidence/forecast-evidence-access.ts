@@ -60,7 +60,10 @@ export async function readForecastEvidence(db: Pick<Pool,'query'>, input: {
   if (input.family==='finance' && (!Number.isInteger(input.year)||input.year!<2000||input.year!>2100)) throw new Error('Finance access requires a bounded year');
   const rows=(await db.query<AccessibleEvidence>(`
     WITH target AS (
-      SELECT m.* FROM memberships m JOIN bills requested ON requested.id=$2::uuid AND requested.session_id=m.session_id
+      SELECT m.*,s.jurisdiction_id AS evidence_jurisdiction_id FROM memberships m JOIN bills requested ON requested.id=$2::uuid AND requested.session_id=m.session_id
+      JOIN legislative_sessions s ON s.id=m.session_id
+      JOIN legislators l ON l.id=m.legislator_id AND l.jurisdiction_id=s.jurisdiction_id
+      JOIN chambers c ON c.id=m.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
       WHERE m.id=$1::uuid
     ), scoped AS (
       SELECT ei.* FROM evidence_items ei JOIN memberships original ON original.id=ei.membership_id
