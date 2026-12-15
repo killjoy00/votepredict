@@ -104,14 +104,17 @@ def detail_replay(body,kind,period):
             if rel not in ("direct_candidate_or_officeholder","associated_specific_purpose_committee_separate"):
                 raise ValueError("Unrecognized account relationship category")
             relationships[rel]+=1
-            seat=row.get('seatKey')
-            # The ledger's raw seat-key spelling is an opaque identifier.
-            # Its exact identity is independently pinned by SEAT_PROJECTIONS;
-            # a guessed grammar can reject legitimate zero-padded seat keys.
-            # Never normalize the key, loosen the projection, or print its value.
-            if (not isinstance(seat,str) or not 1<=len(seat)<=128
-                    or seat!=seat.strip() or any(ord(c)<33 or ord(c)>126 for c in seat)):
-                raise ValueError('Missing or invalid Texas seat key')
+            # Accept only explicit seat identifier fields. Require every
+            # present alias to agree exactly, then compare the frozen hash.
+            aliases=('seatKey','seat','memberSeatKey','legislatorSeatKey','targetSeatKey',
+                     'rosterSeatKey','memberSeat','legislatorSeat','targetSeat','seat_key')
+            seats=[row[k] for k in aliases if k in row and isinstance(row[k],str)]
+            if (not seats or len(set(seats))!=1 or not 1<=len(seats[0])<=128
+                    or seats[0]!=seats[0].strip() or any(ord(c)<32 or ord(c)>126 for c in seats[0])):
+                # Schema names/types only, never row values or identifying data.
+                shape={k:type(v).__name__ for k,v in row.items() if re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]{0,79}',k)}
+                raise ValueError('Missing or invalid explicit Texas seat key; field schema='+json.dumps(shape,sort_keys=True))
+            seat=seats[0]
             seat_counts[report,filer,seat,rel]+=1
     groups=[[report,filer,n] for (report,filer),n in counts.items()]
     digest=projection(groups)
