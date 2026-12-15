@@ -1,0 +1,47 @@
+name: Texas remaining provisional identity evidence review
+on:
+  pull_request:
+    paths:
+      - scripts/review-texas-identity-holds.py
+      - .github/workflows/texas-identity-hold-review.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-identity-hold-review
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1807-identity-hold-review-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-profile-resume-combined-41f74c1bff50b4f115000b6aa4f5956d5c6d4bfb
+          run-id: 49563203887
+          github-token: ${{ github.token }}
+          path: artifacts/previous
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-48247d1856b64625f5bf8d7bfba28537b983fc66
+          run-id: 49448469610
+          github-token: ${{ github.token }}
+          path: artifacts/foundation
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-complete-48247d1856b64625f5bf8d7bfba28537b983fc66
+          run-id: 49448469665
+          github-token: ${{ github.token }}
+          path: artifacts/cohort
+      - name: Replay verified profiles and inspect only unresolved candidate identities
+        run: python3 scripts/review-texas-identity-holds.py --previous artifacts/previous --foundation artifacts/foundation --cohort artifacts/cohort --output artifacts/identity-review
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-identity-hold-review-${{ github.event.pull_request.head.sha }}
+          path: artifacts/identity-review/
+          if-no-files-found: error
+          retention-days: 30
