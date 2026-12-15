@@ -100,7 +100,10 @@ def audit(directory,receipt,output):
                         for k in id_fields:
                             if safe_scalar(row,k) is not None:fields_seen[k]+=1
                         for k in row:
-                            if re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]{0,79}',k) and re.search(r'(?:InfoId|InfoIdent|RecordId)
+                            if re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]{0,79}',k) and re.search(r'(?:InfoId|InfoIdent|RecordId)$',k):schemas[k]+=1
+                        stable=next(iter(vals)) if len(vals)==1 else None
+                        if stable is None:stable_missing+=1
+                        else:
                             tx_keys[kind,stable]+=1
                             tx_report_keys[kind,report,stable]+=1
                 assert total==exact['rows']
