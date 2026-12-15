@@ -1,0 +1,1407 @@
+{
+  "schema": "2027-gambling-procurement-and-source-validation-v1",
+  "date": "2026-12-14",
+  "issue": 1696,
+  "scope": "Research overlay only; no admission, production write, forecast, release or archive change.",
+  "inputs": {
+    "baseline": {
+      "commit": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+      "blob": "bcc1422030c9cda23b8e2b026952c3b14117f42f"
+    },
+    "roster": {
+      "commit": "a3ec3fcdb80fb5f97310413e123dc869889fdbc7",
+      "blob": "3c67e79cc02d05d3fd3cbf0e2b635dfe7e544882"
+    },
+    "previousDelta": {
+      "commit": "783ed12b55105b7e3c6e0443d6bccbb075fc60d2",
+      "path": "docs/evaluation/source-proof/2027-gambling-2026-amendment-and-incoming-screen-20261214.json"
+    }
+  },
+  "summary": {
+    "priorProposedDirect": 792,
+    "priorProposedRecent": 547,
+    "priorProposedIncoming": 31,
+    "newDirectCells": 0,
+    "newRecentDirectCells": 0,
+    "newIncomingDirectCells": 0,
+    "proposedDirectTotal": 792,
+    "proposedRecentDirectTotal": 547,
+    "proposedIncomingDirect": 31,
+    "denominator": 2613,
+    "incomingDenominator": 663,
+    "additionalNamedHistoricalChoices": 131,
+    "projectedHistoricalChoices": 13,
+    "newNamedLocalContextChoices": 1,
+    "previousRollsSourceChecked": 2,
+    "productionChanges": 0
+  },
+  "rolls": [
+    {
+      "bill": "HF1485",
+      "date": "2012-05-07",
+      "session": "2011-2012",
+      "chamber": "house",
+      "version": "sixth engrossment as amended",
+      "mover": "Atkins et al.",
+      "question": "Amendment to use state-financed procurement and repair of electronic pull-tab and electronic bingo devices for licensed lawful gambling organizations, with bidder financing and repayment from increased tax receipts.",
+      "tally": {
+        "yea": 37,
+        "nay": 94
+      },
+      "outcome": "failed",
+      "sourceUrl": "https://www.house.mn.gov/cco/journals/2011-12/J0507116.htm",
+      "journalPages": [
+        9734,
+        9735
+      ],
+      "sourceVerification": "Official HTML journal text compared against full printed named-choice blocks; 37 + 94 = 131 distinct printed labels; not a newly archived original.",
+      "identitySources": [
+        "https://www.lrl.mn.gov/legdb/service?body=h&type=current",
+        "https://www.lrl.mn.gov/legdb/senate_dir",
+        "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=94"
+      ],
+      "namedChoices": [
+        {
+          "printedName": "Abeler",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Allen",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Anderson, P.",
+          "choice": "yea",
+          "lrlId": "15301"
+        },
+        {
+          "printedName": "Anzelc",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Atkins",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Brynaert",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Davids",
+          "choice": "yea",
+          "lrlId": "10123"
+        },
+        {
+          "printedName": "Dean",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Dill",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Fritz",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hamilton",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hilty",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hoppe",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Huntley",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kahn",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Knuth",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kriesel",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Lanning",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "LeMieur",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Loeffler",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Mack",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "McFarlane",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Melin",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Morrow",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Murphy, M.",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Nelson",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "O'Driscoll",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Poppe",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Rukavina",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Scalze",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Slocum",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Smith",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Thissen",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Tillberry",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Torkelson",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Ward",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Spk. Zellers",
+          "choice": "yea",
+          "lrlId": null
+        },
+        {
+          "printedName": "Anderson, B.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Anderson, D.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Anderson, S.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Banaian",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Barrett",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Beard",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Benson, J.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Benson, M.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Bills",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Buesgens",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Carlson",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Champion",
+          "choice": "nay",
+          "lrlId": "15317"
+        },
+        {
+          "printedName": "Clark",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Cornish",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Crawford",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Daudt",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Davnie",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Dettmer",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Dittrich",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Doepke",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Downey",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Drazkowski",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Eken",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Erickson",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Fabian",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Falk",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Franson",
+          "choice": "nay",
+          "lrlId": "15347"
+        },
+        {
+          "printedName": "Garofalo",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Gauthier",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Gottwalt",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Greene",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Greiling",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Gruenhagen",
+          "choice": "nay",
+          "lrlId": "15350"
+        },
+        {
+          "printedName": "Gunther",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hackbarth",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hancock",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hansen",
+          "choice": "nay",
+          "lrlId": "12282"
+        },
+        {
+          "printedName": "Hausman",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hilstrom",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Holberg",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hornstein",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hortman",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Hosch",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Howes",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Johnson",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kath",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kelly",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kieffer",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kiel",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Kiffmeyer",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Laine",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Leidiger",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Lenczewski",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Lesch",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Liebling",
+          "choice": "nay",
+          "lrlId": "12268"
+        },
+        {
+          "printedName": "Lillie",
+          "choice": "nay",
+          "lrlId": "12269"
+        },
+        {
+          "printedName": "Lohmer",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Loon",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Mahoney",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Mariani",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Marquart",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Mazorol",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "McDonald",
+          "choice": "nay",
+          "lrlId": "15360"
+        },
+        {
+          "printedName": "McElfatrick",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "McNamara",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Moran",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Mullery",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Murphy, E.",
+          "choice": "nay",
+          "lrlId": "15284"
+        },
+        {
+          "printedName": "Murray",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Myhra",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Nornes",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Norton",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Paymar",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Pelowski",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Peppin",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Persell",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Petersen, B.",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Quam",
+          "choice": "nay",
+          "lrlId": "15366"
+        },
+        {
+          "printedName": "Runbeck",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Sanders",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Schomacker",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Scott",
+          "choice": "nay",
+          "lrlId": "15314"
+        },
+        {
+          "printedName": "Shimanski",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Simon",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Slawik",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Stensrud",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Swedzinski",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Urdahl",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Vogel",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Wagenius",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Wardlow",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Westrom",
+          "choice": "nay",
+          "lrlId": "10709"
+        },
+        {
+          "printedName": "Winkler",
+          "choice": "nay",
+          "lrlId": null
+        },
+        {
+          "printedName": "Woodard",
+          "choice": "nay",
+          "lrlId": null
+        }
+      ],
+      "projected": [
+        {
+          "printedName": "Anderson, P.",
+          "choice": "yea",
+          "lrlId": "15301",
+          "name": "Paul H. Anderson",
+          "seat": "house:12A",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Davids",
+          "choice": "yea",
+          "lrlId": "10123",
+          "name": "Gregory M. Davids",
+          "seat": "house:26B",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Champion",
+          "choice": "nay",
+          "lrlId": "15317",
+          "name": "Bobby Joe Champion",
+          "seat": "senate:59",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15317",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Franson",
+          "choice": "nay",
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "seat": "house:12B",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Gruenhagen",
+          "choice": "nay",
+          "lrlId": "15350",
+          "name": "Glenn H. Gruenhagen",
+          "seat": "senate:17",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15350",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Hansen",
+          "choice": "nay",
+          "lrlId": "12282",
+          "name": "Rick Hansen",
+          "seat": "house:53B",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12282",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Liebling",
+          "choice": "nay",
+          "lrlId": "12268",
+          "name": "Tina Liebling",
+          "seat": "house:24B",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12268",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Lillie",
+          "choice": "nay",
+          "lrlId": "12269",
+          "name": "Leon M. Lillie",
+          "seat": "house:44B",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12269",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "McDonald",
+          "choice": "nay",
+          "lrlId": "15360",
+          "name": "Joe McDonald",
+          "seat": "house:29A",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15360",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Murphy, E.",
+          "choice": "nay",
+          "lrlId": "15284",
+          "name": "Erin P. Murphy",
+          "seat": "senate:64",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15284",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Quam",
+          "choice": "nay",
+          "lrlId": "15366",
+          "name": "Duane Quam II",
+          "seat": "house:24A",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15366",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Scott",
+          "choice": "nay",
+          "lrlId": "15314",
+          "name": "Peggy Scott",
+          "seat": "house:31B",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15314",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        },
+        {
+          "printedName": "Westrom",
+          "choice": "nay",
+          "lrlId": "10709",
+          "name": "Torrey N. Westrom",
+          "seat": "senate:12",
+          "cohort": "returning",
+          "topic": "tax_revenue_regulation",
+          "priorCellStatus": "direct_proposal_evidence",
+          "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10709",
+          "category": "direct_proposal_evidence",
+          "newDirectCell": false,
+          "newRecentDirectCell": false,
+          "qualification": "Specific procurement/financing vote, not a vote on authorization, expansion or consumer protection."
+        }
+      ],
+      "classification": "Direct to the narrow gambling procurement and financing proposal, assigned tax_revenue_regulation only; no new direct cells. Electronic pull-tab and bingo technology is context; neither casino expansion nor consumer safeguards nor generic legalization direction inferred.",
+      "qualification": "Only 13 conservative projected identities linked, null historical identity means not mapped, not absent or unverified choice."
+    }
+  ],
+  "sourceValidations": [
+    {
+      "ref": "V18",
+      "proposal": "SF1949",
+      "amendment": "SCS1949A110",
+      "date": "2024-03-14",
+      "tally": {
+        "yea": 2,
+        "nay": 8
+      },
+      "outcome": "failed",
+      "sourceUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf",
+      "amendmentUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A110-Amendment.pdf",
+      "versionUrl": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949.pdf",
+      "versionPage": 34,
+      "topic": "tax_revenue_regulation",
+      "namedChoices": [
+        {
+          "printedName": "Klein",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Weber",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Dibble",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Drazkowski",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Dziedzic",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Hauschild",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Miller",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Nelson",
+          "choice": "yea"
+        },
+        {
+          "printedName": "Putnam",
+          "choice": "nay"
+        },
+        {
+          "printedName": "Rest",
+          "choice": "nay"
+        }
+      ],
+      "disposition": "Original amendment, underlying fifth engrossment p34 and signed committee minutes visually checked; tax base treatment of promotional credits/free bets, deductible amounts and start date, not limits on advertising or promotions. Already in baseline V18; no additional count.",
+      "existingReferences": [
+        {
+          "lrlId": "15577",
+          "topic": "sports",
+          "choice": "nay",
+          "date": "2024-03-14",
+          "proposal": "SF1949"
+        },
+        {
+          "lrlId": "15577",
+          "topic": "tax_revenue_regulation",
+          "choice": "nay",
+          "date": "2024-03-14",
+          "proposal": "SF1949"
+        },
+        {
+          "lrlId": "15564",
+          "topic": "sports",
+          "choice": "nay",
+          "date": "2024-03-14",
+          "proposal": "SF1949"
+        },
+        {
+          "lrlId": "15564",
+          "topic": "tax_revenue_regulation",
+          "choice": "nay",
+          "date": "2024-03-14",
+          "proposal": "SF1949"
+        },
+        {
+          "lrlId": "10142",
+          "topic": "sports",
+          "choice": "yea",
+          "date": "2024-03-14",
+          "proposal": "SF1949"
+        },
+        {
+          "lrlId": "10142",
+          "topic": "tax_revenue_regulation",
+          "choice": "yea",
+          "date": "2024-03-14",
+          "proposal": "SF1949"
+        }
+      ]
+    },
+    {
+      "ref": "V17",
+      "proposal": "SF4474",
+      "date": "2026-04-30",
+      "tally": {
+        "yea": 62,
+        "nay": 3
+      },
+      "disposition": "Official journal visual p9311 and Revisor vote tally checked. Existing online sweepstakes prohibition roll; no duplicate count or inferred unrelated safeguards.",
+      "sourceUrlQualification": "Use existing V17 source routing and official Revisor status; printed journal p9311 reviewed. Do not create a guessed canonical URL.",
+      "statusSource": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/",
+      "existingReferences": [
+        {
+          "lrlId": "15395",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15577",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15651",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15579",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15537",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15541",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15580",
+          "topic": "online_emerging",
+          "choice": "nay",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15445",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "10709",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15564",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15489",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15350",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15481",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15483",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15560",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15545",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15491",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15487",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15653",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15438",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15455",
+          "topic": "online_emerging",
+          "choice": "nay",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15382",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15381",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15582",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15583",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15466",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "10403",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15584",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15585",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15555",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "10772",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15620",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15556",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15557",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15473",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15558",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15317",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15649",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "10142",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15559",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15588",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15284",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15589",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        },
+        {
+          "lrlId": "15380",
+          "topic": "online_emerging",
+          "choice": "yea",
+          "date": "2026-04-30",
+          "proposal": "SF4474"
+        }
+      ]
+    }
+  ],
+  "incomingTargetedReview": [
+    {
+      "lrlId": "15675",
+      "name": "Tom McKee",
+      "seat": "house:37A",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15675",
+      "sourceUrl": "https://corcoranmn.granicus.com/DocumentViewer.php?file=corcoranmn_d9f728da18c0fb16528c4c18de834023.pdf&view=1",
+      "date": "2026-03-12",
+      "pages": [
+        2,
+        3
+      ],
+      "question": "Approve purchase of US flags from charitable gambling fund for Lions Club",
+      "choice": "yea",
+      "tally": {
+        "yea": 5,
+        "nay": 0
+      },
+      "sourceVerification": "Visually checked signed city minutes pp2-3; McKee named aye.",
+      "category": "local_context_only",
+      "disposition": "Individual spending decision using existing charitable gambling proceeds, not a position on gambling authorization, tax rate, expansion, safeguards or state regulation.",
+      "newDirectCell": false
+    },
+    {
+      "lrlId": "15680",
+      "name": "Jen Fox",
+      "seat": "house:41B",
+      "identitySource": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15680",
+      "sourceUrl": "https://minnesotareformer.com/2026/12/14/beer-brewer-jen-fox-flipped-a-minnesota-house-seat-held-by-republicans-for-45-years/",
+      "date": "2026-12-14",
+      "disposition": "New first-person interview located; no gambling position established from retrieved material. Keep unknown; not opposition.",
+      "newDirectCell": false
+    }
+  ],
+  "holds": [
+    {
+      "bill": "HF2000",
+      "amendment": "A18",
+      "date": "2024-02-22",
+      "sourceUrl": "https://www.house.mn.gov/Committees/minutes/93013/100576",
+      "amendmentUrl": "https://www.house.mn.gov/comm/docs/Q8Efr5qulUqqJH5Pb1WhkA.pdf",
+      "disposition": "Official minutes confirm Noor moved and committee adopted; original amendment file still inaccessible. No individual roll printed. Third-party support letter is not replacement for exact amendment; retain hold."
+    },
+    {
+      "bill": "HF1485",
+      "date": "2012-05-07",
+      "journalPages": [
+        9734,
+        9736
+      ],
+      "sourceUrl": "https://www.house.mn.gov/cco/journals/2011-12/J0507116.htm",
+      "disposition": "Background-check oversight and gambling expansion evaluation amendments adopted without individual roll. Do not assign votes from attendance; mover attributions may be separately reviewed for exact narrow scope."
+    }
+  ],
+  "limitations": [
+    "No net direct coverage changes. Additional proposal-level votes are not additional member-topic cells when cell already covered.",
+    "No production admission, durable original retention or forecast change; V13/V14 canonical correction remains gated.",
+    "Only bounded incoming follow-up; 39 no-direct-topic members remain unresolved."
+  ]
+}
