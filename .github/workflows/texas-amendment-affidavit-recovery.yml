@@ -1,0 +1,39 @@
+name: Texas remaining public correction affidavit acquisition
+on:
+  pull_request:
+    paths:
+      - scripts/collect-texas-amendment-affidavits.py
+      - research/texas-amendment-public-correction-targets.json
+      - .github/workflows/texas-amendment-affidavit-recovery.yml
+permissions:
+  contents: read
+concurrency:
+  group: texas-amendment-affidavit-recovery
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-amendment-affidavit-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Retain public official PDFs and first-page review material
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          command -v pdftotext && command -v pdftoppm || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+          python3 scripts/collect-texas-amendment-affidavits.py --shard "$SHARD" --output artifacts/affidavits
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-amendment-source-shard-${{ matrix.shard }}-${{ github.event.pull_request.head.sha }}
+          path: artifacts/affidavits/
+          if-no-files-found: error
+          retention-days: 30
