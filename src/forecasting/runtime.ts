@@ -672,8 +672,29 @@ async function insertMemberPredictions(
     ) VALUES ${placeholders.join(', ')}`, values);
 }
 
+/** Minnesota serving models must never be applied to another jurisdiction, even
+ * if a caller passes a valid UUID or a colliding session slug. */
+export async function assertMinnesotaRuntimeScope(request:ForecastRuntimeRequest):Promise<void>{
+  const subject=request.subject;
+  const result=await pool.query(`
+    SELECT f.id FROM forecasts f
+    JOIN chambers c ON c.id=f.target_chamber_id
+    JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
+    JOIN legislative_sessions s ON s.id=$3 AND s.jurisdiction_id=j.id AND s.slug=$4
+    LEFT JOIN bills b ON b.id=f.bill_id
+    LEFT JOIN proposals p ON p.id=f.proposal_id
+    WHERE f.id=$1 AND c.id=$2 AND c.slug=$5
+      AND coalesce(f.session_id,b.session_id)=s.id
+      AND (($6='bill' AND f.target_type='bill' AND b.id=$7 AND b.session_id=s.id AND b.identifier=$8)
+        OR ($6='proposal' AND f.target_type='proposal' AND p.id=$7 AND p.target_chamber_id=c.id))
+    LIMIT 1`,[request.forecastId,request.chamberId,subject.sessionId,subject.sessionSlug,request.chamberSlug,
+    subject.kind,subject.kind==='bill'?subject.billId:subject.proposalId,subject.kind==='bill'?subject.identifier:null]);
+  if(result.rows.length!==1)throw new ForecastRuntimeError('SOURCE_NOT_READY','Forecast jurisdiction or target is unsupported or mismatched. Texas forecasting is disabled.');
+}
+
 export async function executeRuntimeForecast(request: ForecastRuntimeRequest): Promise<ForecastRuntimeResult> {
   assertForecastExecutionAllowed();
+  await assertMinnesotaRuntimeScope(request);
   let asOf = request.asOf ?? new Date().toISOString();
   const modelConfig = resolveServingMemberModelConfig();
   const targetVersion = request.subject.kind === 'bill'
