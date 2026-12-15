@@ -1,0 +1,36 @@
+name: Texas 86R final provisional cohort reports
+on:
+  pull_request:
+    paths:
+      - scripts/complete-texas-86r-cohort.py
+      - .github/workflows/texas-86r-complete-cohort.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-86r-complete-cohort-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  complete:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1804-roster-history'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-targeted-bdc2e456734e07072b34eca3e33f6049994c9af5
+          run-id: 49428954988
+          github-token: ${{ github.token }}
+          path: artifacts/texas-86r-prior
+      - name: Replay and verify all prior originals before acquiring only eight missing reports
+        run: python3 scripts/complete-texas-86r-cohort.py --prior artifacts/texas-86r-prior --output artifacts/texas-86r-complete
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-86r-complete-${{ github.event.pull_request.head.sha }}
+          path: artifacts/texas-86r-complete/
+          if-no-files-found: error
+          retention-days: 30
