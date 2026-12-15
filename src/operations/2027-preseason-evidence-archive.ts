@@ -17,7 +17,7 @@ export const HISTORICAL_DAILY_BATCH_LIMIT=10;
 export const MN_DETAIL_SOURCE_LIMIT=75;
 export const isMnDetailArchiveBatch=(batch:string)=>/^mn-detail-original-[1-9]$/.test(batch);
 export const isMnOversizeArchiveBatch=(batch:string)=>/^mn-oversize-original-[1-4]$/.test(batch);
-export const historicalArchiveBatch=(batch:string)=>/^(government-document-1|government-house-[1-7]|state-original-(?:[1-9]|[12][0-9]|3[0-5]|olson-gambling-closeout)|supplemental-original-[1-4]|additional-mn-original-[1-6]|mn-detail-original-[1-9]|mn-oversize-original-[1-4]|gambling-original-[12])$/.test(batch);
+export const historicalArchiveBatch=(batch:string)=>/^(government-document-1|government-house-[1-7]|state-original-(?:[1-9]|[12][0-9]|3[0-5]|olson-gambling-closeout)|supplemental-original-[1-4]|additional-mn-original-[1-6]|mn-detail-original-[1-9]|mn-oversize-original-[1-4]|gambling-original-[12]|blaine-municipal-original-1)$/.test(batch);
 export function validateArchiveDailySlot(batch:string,day:string,row:{day:string;starts:number;unreconciled:number}|undefined){
  const historical=historicalArchiveBatch(batch);
  if(!row||row.day!==day||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isSafeInteger(row.starts)||row.starts<0||row.unreconciled!==0||row.starts>=(historical?HISTORICAL_DAILY_BATCH_LIMIT:1)||(historical&&(day<'2026-12-06'||day>='2027-01-12')))throw Error('Preseason archive daily slot unavailable');
@@ -181,6 +181,6 @@ export function governmentArchiveTerminalEvent(runId:string,day:string,summary:{
   !historicalArchiveBatch(summary.batch)||
   ![summary.targets,summary.rawBodiesRetained,summary.previouslyArchived,summary.failed].every(n=>Number.isSafeInteger(n)&&n>=0)||
   summary.targets<1||summary.targets>(isMnDetailArchiveBatch(summary.batch)?MN_DETAIL_SOURCE_LIMIT:PRESEASON_LIMITS.sources)||summary.rawBodiesRetained+summary.previouslyArchived+summary.failed!==summary.targets||
-  summary.servingEvidenceCreated!==0||((summary.batch.startsWith('government-house-')||summary.batch.startsWith('state-original-')||summary.batch.startsWith('supplemental-original-')||summary.batch.startsWith('additional-mn-original-')||isMnDetailArchiveBatch(summary.batch)||isMnOversizeArchiveBatch(summary.batch)||/^gambling-original-[12]$/.test(summary.batch))&&summary.newVotesInserted!==0))throw Error('Invalid government archive terminal summary');
+  summary.servingEvidenceCreated!==0||((summary.batch.startsWith('government-house-')||summary.batch.startsWith('state-original-')||summary.batch.startsWith('supplemental-original-')||summary.batch.startsWith('additional-mn-original-')||isMnDetailArchiveBatch(summary.batch)||isMnOversizeArchiveBatch(summary.batch)||/^gambling-original-[12]$/.test(summary.batch)||summary.batch==='blaine-municipal-original-1')&&summary.newVotesInserted!==0))throw Error('Invalid government archive terminal summary');
  return {schemaVersion:'2027-preseason-archive-event-v1',runId,day,batch:summary.batch,state:summary.failed?'partial_failure':'completed',auth:'existing-protected-neon-role-switch',summary};
 }

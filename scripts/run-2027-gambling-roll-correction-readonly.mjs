@@ -1,5 +1,6 @@
 // #1696: protected exact-main READ ONLY, never a correction writer.
 import {readFileSync} from 'node:fs';
+import {blainePlan,readBlaineArchiveState} from '../src/operations/2027-preseason-blaine-original-archive.js';
 import {Pool} from 'pg';
 import {discoverExistingVotePredictNeonConnection} from '../src/operations/senate-media-neon-api-readonly.js';
 import {ARCHIVE_PROJECT,assertArchiveConnection} from '../src/operations/2027-preseason-existing-neon-archive.js';
@@ -32,12 +33,13 @@ async function main(){
     const canonical=await readGamblingCorrectionSnapshot(client);
     const originals=await readCorrectionOriginals(client);
     const archive=await readArchivePreflight(client);
+    const blaine=await readBlaineArchiveState(client,blainePlan());
     const dependencies=await readCorrectionDependencies(client);
     // Once SR33 exists, independently reverify the immutable correction receipt and all pinned rows.
     // The existing verifier is SELECT-only; this transaction remains READ ONLY and rolls back.
     const correction=dependencies.resolution.bill_id ? await verifyCompletedRepair(client,loadProductionRepairPin()) : null;
     await client.query('ROLLBACK');
-    console.log(JSON.stringify({snapshot:row.snapshot,readOnly:true,primary:true,canonical,originals,archive,dependencies,correction,writeReady:false},null,2));
+    console.log(JSON.stringify({snapshot:row.snapshot,readOnly:true,primary:true,canonical,originals,archive,blaine,dependencies,correction,writeReady:false},null,2));
    }catch(e){await client.query('ROLLBACK');throw e;}
   }finally{client.release();}
  }finally{await pool.end();}

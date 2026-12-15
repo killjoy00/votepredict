@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {ProjectedGamblingResearchMember} from '@/app/dashboard/gambling/research-coverage';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import { pool } from '@/lib/db';
@@ -111,6 +112,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
       </section>
       <nav className={preview.overview} aria-label="Profile sections">
         <a href="#district"><span>Election context</span><strong>{district?.status==='reported_tally'?pct(district.leaderShare):'Unavailable'}</strong><small>Reported vote share →</small></a>
+        <a href="#gambling-research"><span>Gambling research</span><strong>13 topics</strong><small>Historical evidence →</small></a>
         <a href="#policy"><span>Policy positions</span><strong>{archive?archive.policies.length:'Unavailable'}</strong><small>Candidate statements →</small></a>
         <a href="#finance"><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
         {pairedMember?<a href="#paired-votes"><span>Paired historical votes</span><strong>{paired?paired.votes.length:'Unavailable'}</strong><small>Reviewed historical questions →</small></a>:null}
@@ -130,6 +132,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <p className={preview.note}>District results as reported on {DISTRICT_OBSERVATION_DATE}; final certification is not verified here.</p>
         <a href={DISTRICT_SOURCE_URL} target="_blank" rel="noreferrer">Open official district-results source ↗</a>
       </section>
+      <section id="gambling-research" className={preview.panel}><span className={styles.kicker}>Historical research · reference only</span><h2>Gambling evidence</h2><ProjectedGamblingResearchMember id={member.lrlId} seat={member.seat} party={member.party}/><p><Link prefetch={false} href={'/dashboard/gambling?view=members&session=2027-2028-projected&q='+encodeURIComponent(member.name)}>Open gambling member research →</Link></p></section>
       {!archive?<>
         <section id="policy" className={preview.panel}><h2>Candidate policy records temporarily unavailable</h2><p>Reviewed candidate statements could not be loaded. This does not imply a position.</p></section>
         <section id="finance" className={preview.panel}><h2>Campaign finance temporarily unavailable</h2><p>Official filing reviews could not be loaded. Amounts are unknown, not zero.</p></section>

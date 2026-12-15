@@ -98,6 +98,22 @@ jobs:
       - name: Verify actual frozen gambling artifacts and rollback archive on disposable Postgres
         if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-existing-source-reconciliation-20261214' }}
         run: node --import tsx scripts/run-2027-preseason-gambling-artifact-check.ts
+      - name: Check out exact frozen Blaine ZIP
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-blaine-retention-preparation-20261215' }}
+        uses: actions/checkout@v7
+        with:
+          ref: 31fb33f1a12d16f71e1e92f123587b8278826011
+          path: frozen-blaine-archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip
+      - name: Verify and stage four exact Blaine PDFs
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-blaine-retention-preparation-20261215' }}
+        run: python3 scripts/stage-2027-gambling-blaine-frozen-originals.py 'frozen-blaine-archive/research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip' "$RUNNER_TEMP/blaine-municipal-original-1"
+      - name: Check actual Blaine originals in disposable PostgreSQL and roll back
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/1696-blaine-retention-preparation-20261215' }}
+        run: node --import tsx scripts/run-2027-preseason-blaine-artifact-check.ts
   archive:
     needs: verify
     if: >-
@@ -138,6 +154,19 @@ jobs:
           run-id: 49376891196
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/gambling-original-2
+      - name: Check out exact frozen Blaine ZIP
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BLAINE_MUNICIPAL_ORIGINAL_V1') && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BATCH=blaine-municipal-original-1') }}
+        uses: actions/checkout@v7
+        with:
+          ref: 31fb33f1a12d16f71e1e92f123587b8278826011
+          path: frozen-blaine-archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip
+      - name: Verify and stage four exact Blaine PDFs
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BLAINE_MUNICIPAL_ORIGINAL_V1') && contains(github.event.head_commit.message, 'VOTEPREDICT_PRESEASON_BATCH=blaine-municipal-original-1') }}
+        run: python3 scripts/stage-2027-gambling-blaine-frozen-originals.py 'frozen-blaine-archive/research/source-archives/2026-12-14/Blaine CivicClerk Originals.zip' "$RUNNER_TEMP/blaine-municipal-original-1"
       - name: Use existing protected Neon authentication for bounded archive-only writes
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
