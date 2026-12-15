@@ -1,0 +1,81 @@
+name: Retain 97 additional Texas correction originals
+on:
+  pull_request:
+    paths:
+      - scripts/retain-texas-amendment-originals.py
+      - research/texas-amendment-retention-inventory.json
+      - research/texas-amendment-retention-targets.json
+      - .github/workflows/texas-amendment-originals-retention.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-historical-source-permanent-retention-20261215
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-amendment-originals-retention-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "texas-amendment-source-shard-*-1b8699d625115d6d1610ddde862257e639e3e20d"
+          run-id: 49641462403
+          github-token: ${{ github.token }}
+          path: artifacts
+      - run: python3 scripts/retain-texas-amendment-originals.py --input artifacts --directory public-archive
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-amendment-public-archive-${{ github.event.pull_request.head.sha }}
+          path: public-archive/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+  retain:
+    needs: verify
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-amendment-originals-retention-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: research/texas-history-originals-20261215
+          path: archive-branch
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-amendment-public-archive-${{ github.event.pull_request.head.sha }}
+          path: public-archive
+      - name: Append and verify committed public original archive
+        run: |
+          set -euo pipefail
+          target=research/texas-history-originals-20261215
+          relative=research/source-archives/2026-12-15/texas-amendment-correction-originals
+          test "$(git -C archive-branch branch --show-current)" = "$target"
+          python3 scripts/retain-texas-amendment-originals.py --directory public-archive
+          if test -d "archive-branch/$relative"; then
+            cmp public-archive/index.json "archive-branch/$relative/index.json"
+          else
+            test "$(git -C archive-branch rev-parse HEAD)" = "77b77c52ada046084abb5a09003e1b9dca4827d5"
+            mkdir -p "archive-branch/$relative"
+            cp public-archive/*.zip public-archive/*.json "archive-branch/$relative/"
+            git -C archive-branch config user.name 'github-actions[bot]'
+            git -C archive-branch config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -C archive-branch add -- "$relative"
+            git -C archive-branch commit -m 'Retain 97 additional verified public Texas correction originals'
+            git -C archive-branch push origin "HEAD:refs/heads/$target"
+          fi
+          git -C archive-branch fetch origin "refs/heads/$target"
+          test "$(git -C archive-branch rev-parse HEAD)" = "$(git -C archive-branch rev-parse FETCH_HEAD)"
+          python3 scripts/retain-texas-amendment-originals.py --directory "archive-branch/$relative"
+          echo "ARCHIVE_COMMIT=$(git -C archive-branch rev-parse HEAD)"
