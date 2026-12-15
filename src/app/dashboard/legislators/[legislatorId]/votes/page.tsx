@@ -34,7 +34,7 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(legislatorId)) notFound();
 
   const identity = (await pool.query<{ name: string }>(
-    'SELECT name FROM legislators WHERE id = $1', [legislatorId],
+    "SELECT l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1", [legislatorId],
   )).rows[0];
   if (!identity) notFound();
 

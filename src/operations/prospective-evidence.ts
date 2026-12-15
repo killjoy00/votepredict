@@ -57,8 +57,9 @@ export async function ensureProspectiveEvidenceForecasts(
             ON s.id = b.session_id
            AND s.is_current = true
            AND s.slug = $1
+          JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
           JOIN chambers c
-            ON c.id = b.originating_chamber_id
+            ON c.id = b.originating_chamber_id AND c.jurisdiction_id=j.id
            AND c.slug IN ('house', 'senate')
          WHERE b.metadata ? 'revisorUniverse'
            AND (

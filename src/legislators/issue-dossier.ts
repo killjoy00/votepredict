@@ -407,11 +407,9 @@ export async function loadLegislatorIssueDossier(
   legislatorId: string,
   area: string,
 ): Promise<LegislatorIssueDossier | undefined> {
-  const [profile, rawVotes] = await Promise.all([
-    loadLegislatorProfile(legislatorId),
-    loadBillLinkedVotes(legislatorId),
-  ]);
+  const profile = await loadLegislatorProfile(legislatorId);
   if (!profile) return undefined;
+  const rawVotes = await loadBillLinkedVotes(legislatorId);
 
   const votes = rawVotes
     .filter((row) => primaryIssue(row.title) === area)

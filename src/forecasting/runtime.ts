@@ -347,6 +347,9 @@ async function loadActiveMembers(sessionId: string, chamberId: string, asOfDate:
            m.district
       FROM memberships m
       JOIN legislators l ON l.id = m.legislator_id
+      JOIN legislative_sessions s ON s.id=m.session_id AND s.jurisdiction_id=l.jurisdiction_id
+      JOIN chambers c ON c.id=m.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
      WHERE m.session_id = $1
        AND m.chamber_id = $2
        AND (m.starts_on IS NULL OR m.starts_on <= $3::date)
@@ -376,7 +379,11 @@ async function loadHistoricalSupport(asOfDate: string, chamberId: string): Promi
            )::double precision AS decay180_total
       FROM member_votes mv
       JOIN vote_events ve ON ve.id = mv.vote_event_id
-      JOIN memberships m ON m.id = mv.membership_id
+      JOIN memberships m ON m.id = mv.membership_id AND m.session_id=ve.session_id AND m.chamber_id=ve.chamber_id
+      JOIN legislative_sessions s ON s.id=ve.session_id
+      JOIN chambers c ON c.id=ve.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
+      JOIN legislators l ON l.id=m.legislator_id AND l.jurisdiction_id=s.jurisdiction_id
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
      WHERE ve.is_passage = true
        AND ve.occurred_on < $1::date
        AND ve.chamber_id = $2
@@ -424,9 +431,10 @@ async function prefilterCandidateEvents(tokens: string[], asOfDate: string, targ
            b.metadata #>> '{revisor,companionIdentifier}' AS companion_identifier,
            lexical.hits::int AS lexical_hits
       FROM vote_events ve
-      JOIN bills b ON b.id = ve.bill_id
+      JOIN bills b ON b.id = ve.bill_id AND b.session_id=ve.session_id
       JOIN legislative_sessions s ON s.id = ve.session_id
-      JOIN chambers c ON c.id = ve.chamber_id
+      JOIN chambers c ON c.id = ve.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
       CROSS JOIN LATERAL (
         SELECT count(*) AS hits
           FROM unnest($2::text[]) token
@@ -517,7 +525,12 @@ async function loadAnalogueVotes(eventIds: readonly string[]): Promise<AnalogueV
            COALESCE(NULLIF(btrim(m.party), ''), 'UNKNOWN') AS party,
            mv.choice
       FROM member_votes mv
-      JOIN memberships m ON m.id = mv.membership_id
+      JOIN vote_events ve ON ve.id=mv.vote_event_id
+      JOIN memberships m ON m.id = mv.membership_id AND m.session_id=ve.session_id AND m.chamber_id=ve.chamber_id
+      JOIN legislative_sessions s ON s.id=ve.session_id
+      JOIN chambers c ON c.id=ve.chamber_id AND c.jurisdiction_id=s.jurisdiction_id
+      JOIN legislators l ON l.id=m.legislator_id AND l.jurisdiction_id=s.jurisdiction_id
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
      WHERE mv.vote_event_id = ANY($1::uuid[])
        AND mv.choice IN ('yea', 'nay')`, [eventIds]);
   return result.rows;
@@ -672,8 +685,29 @@ async function insertMemberPredictions(
     ) VALUES ${placeholders.join(', ')}`, values);
 }
 
+/** Minnesota serving models must never be applied to another jurisdiction, even
+ * if a caller passes a valid UUID or a colliding session slug. */
+export async function assertMinnesotaRuntimeScope(request:ForecastRuntimeRequest):Promise<void>{
+  const subject=request.subject;
+  const result=await pool.query(`
+    SELECT f.id FROM forecasts f
+    JOIN chambers c ON c.id=f.target_chamber_id
+    JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
+    JOIN legislative_sessions s ON s.id=$3 AND s.jurisdiction_id=j.id AND s.slug=$4
+    LEFT JOIN bills b ON b.id=f.bill_id
+    LEFT JOIN proposals p ON p.id=f.proposal_id
+    WHERE f.id=$1 AND c.id=$2 AND c.slug=$5
+      AND coalesce(f.session_id,b.session_id)=s.id
+      AND (($6='bill' AND f.target_type='bill' AND b.id=$7 AND b.session_id=s.id AND b.identifier=$8)
+        OR ($6='proposal' AND f.target_type='proposal' AND p.id=$7 AND p.target_chamber_id=c.id))
+    LIMIT 1`,[request.forecastId,request.chamberId,subject.sessionId,subject.sessionSlug,request.chamberSlug,
+    subject.kind,subject.kind==='bill'?subject.billId:subject.proposalId,subject.kind==='bill'?subject.identifier:null]);
+  if(result.rows.length!==1)throw new ForecastRuntimeError('SOURCE_NOT_READY','Forecast jurisdiction or target is unsupported or mismatched. Texas forecasting is disabled.');
+}
+
 export async function executeRuntimeForecast(request: ForecastRuntimeRequest): Promise<ForecastRuntimeResult> {
   assertForecastExecutionAllowed();
+  await assertMinnesotaRuntimeScope(request);
   let asOf = request.asOf ?? new Date().toISOString();
   const modelConfig = resolveServingMemberModelConfig();
   const targetVersion = request.subject.kind === 'bill'

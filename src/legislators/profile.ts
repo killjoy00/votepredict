@@ -232,9 +232,10 @@ export async function loadCurrentLegislators(): Promise<LegislatorDirectoryRow[]
            c.name AS chamber_name,
            m.source_url
       FROM legislative_sessions s
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
       JOIN memberships m ON m.session_id = s.id
-      JOIN legislators l ON l.id = m.legislator_id
-      JOIN chambers c ON c.id = m.chamber_id
+      JOIN legislators l ON l.id = m.legislator_id AND l.jurisdiction_id=j.id
+      JOIN chambers c ON c.id = m.chamber_id AND c.jurisdiction_id=j.id
      WHERE s.is_current = true
        AND (m.starts_on IS NULL OR m.starts_on <= current_date)
        AND (m.ends_on IS NULL OR m.ends_on >= current_date)
@@ -254,9 +255,10 @@ async function loadCurrentMembership(legislatorId: string): Promise<LegislatorDi
            c.name AS chamber_name,
            m.source_url
       FROM legislative_sessions s
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
       JOIN memberships m ON m.session_id = s.id
-      JOIN legislators l ON l.id = m.legislator_id
-      JOIN chambers c ON c.id = m.chamber_id
+      JOIN legislators l ON l.id = m.legislator_id AND l.jurisdiction_id=j.id
+      JOIN chambers c ON c.id = m.chamber_id AND c.jurisdiction_id=j.id
      WHERE s.is_current = true
        AND l.id = $1
        AND (m.starts_on IS NULL OR m.starts_on <= current_date)
@@ -553,7 +555,7 @@ async function loadMemberPrimaryEvidence(legislatorId: string): Promise<Legislat
 
 export async function loadLegislatorProfile(legislatorId: string): Promise<LegislatorProfile | undefined> {
   const identityResult = await pool.query<{ id: string; name: string }>(
-    'SELECT id, name FROM legislators WHERE id = $1 LIMIT 1',
+    "SELECT l.id,l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1 LIMIT 1",
     [legislatorId],
   );
   const identity = identityResult.rows[0];

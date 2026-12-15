@@ -10,6 +10,7 @@ export const CLAIM_DUE_SCHEDULES_SQL = `
       SELECT fs.forecast_id, fs.next_run_at AS scheduled_for
         FROM forecast_schedules fs JOIN forecasts f ON f.id = fs.forecast_id
        WHERE ($2::text IS NULL OR fs.forecast_id::text = $2) AND fs.enabled = true AND fs.next_run_at <= now() AND f.archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM chambers c JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn' WHERE c.id=f.target_chamber_id)
          AND NOT EXISTS (SELECT 1 FROM forecast_resolutions r WHERE r.forecast_id=f.id)
          AND NOT EXISTS (SELECT 1 FROM forecast_snapshot_runs r WHERE r.forecast_id=f.id AND r.status='running')
        ORDER BY fs.next_run_at FOR UPDATE OF fs SKIP LOCKED LIMIT $1

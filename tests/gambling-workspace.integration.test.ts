@@ -39,7 +39,8 @@ test('all research SQL runs against migrated disposable PostgreSQL and preserves
   const old=await id("INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,source_quality,relevance,freshness,extraction_method) VALUES($1,$2,$3,'related_statement','supports','Old claim','official','high','unknown','synthetic') RETURNING id",[sd,bill,a]);
   const fresh=await id("INSERT INTO evidence_items(source_document_id,bill_id,membership_id,evidence_kind,stance,claim,source_quality,relevance,freshness,extraction_method) VALUES($1,$2,$3,'related_statement','opposes','New claim','official','high','unknown','synthetic') RETURNING id",[sd,bill,a]);
   await c.query("INSERT INTO evidence_relationships(from_evidence_id,to_evidence_id,relation_kind) VALUES($1,$2,'supersedes')",[fresh,old]);
-  const evidence=(await c.query(EVIDENCE_SQL,[[bill],[]])).rows;assert.deepEqual(evidence.map(r=>r.id),[fresh]);
+  const evidence=(await c.query(EVIDENCE_SQL,[[bill],[],key])).rows;assert.deepEqual(evidence.map(r=>r.id),[fresh]);
+  assert.equal((await c.query(EVIDENCE_SQL,[[bill],[],key+'-other'])).rows.length,0);
   // Same identifier and calendar day in the held session must remain counted
   // as a stored record, but cannot leak a member's choice via aggregates.
   await c.query("UPDATE legislative_sessions SET slug='2023-2024' WHERE id=$1",[s]);
@@ -53,10 +54,11 @@ test('all research SQL runs against migrated disposable PostgreSQL and preserves
   assert.equal((await profile(a)).length,1);assert.equal((await profile(a))[0].choice,'yea');
   assert.equal((await profile(b)).length,1);assert.equal((await profile(b))[0].choice,null);
   assert.equal((await profile(wrong)).length,0);
-  const benchmarkRows=async()=>(await c.query(BENCHMARK_VOTES_SQL)).rows.filter(r=>memberIds.includes(r.legislator_id));
+  const benchmarkRows=async()=>(await c.query(BENCHMARK_VOTES_SQL,[key])).rows.filter(r=>memberIds.includes(r.legislator_id));
   assert.equal((await benchmarkRows()).length,0,'procedural roll cannot enter a directional benchmark');
   await c.query('UPDATE vote_events SET is_passage=true WHERE id=$1',[vote]);
   const heldBenchmark=await benchmarkRows();
+  assert.equal((await c.query(BENCHMARK_VOTES_SQL,[key+'-other'])).rows.length,0,'other jurisdiction never enters benchmark');
   assert.equal(heldBenchmark.length,2,'wrong term excluded; aliases collapsed');
   assert.equal(heldBenchmark.filter(r=>r.choice===null).length,1,'conflicting named choices remain unknown');
   const eligible=(row:any)=>benchmarkQuestionEligible(row.identifier,row.session_slug,row.occurred_on,row.yea_count,row.nay_count,row.source_url,row.is_passage,row.choice);

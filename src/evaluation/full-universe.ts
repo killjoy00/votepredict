@@ -99,7 +99,8 @@ export async function evaluateAuthoritativeFullUniverse(database: Queryable, cod
            (b.metadata #>> '{sourceChamberPassage,outcome}')::boolean AS outcome
       FROM bills b
       JOIN legislative_sessions s ON s.id = b.session_id
-      JOIN chambers c ON c.id = b.originating_chamber_id AND c.slug IN ('house', 'senate')
+      JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
+      JOIN chambers c ON c.id = b.originating_chamber_id AND c.jurisdiction_id=j.id AND c.slug IN ('house', 'senate')
      WHERE b.metadata ? 'revisorUniverse'
        AND b.metadata #>> '{sourceChamberPassage,outcome}' IN ('true', 'false')
        AND b.metadata #>> '{sourceChamberPassage,targetStage}' = 'source_chamber_passage'

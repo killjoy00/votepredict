@@ -36,10 +36,10 @@ type FixtureRow = {
 
 async function currentSession(): Promise<SessionRow | undefined> {
   const result = await pool.query<SessionRow>(`
-    SELECT id, slug, name, jurisdiction_id
-      FROM legislative_sessions
-     WHERE is_current = true
-     ORDER BY starts_on DESC NULLS LAST, created_at DESC
+    SELECT s.id,s.slug,s.name,s.jurisdiction_id
+      FROM legislative_sessions s JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
+     WHERE s.is_current = true
+     ORDER BY s.starts_on DESC NULLS LAST,s.created_at DESC
      LIMIT 1`);
   return result.rows[0];
 }
