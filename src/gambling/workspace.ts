@@ -54,7 +54,10 @@ export const EVIDENCE_SQL=`SELECT ei.id,ei.bill_id,ei.membership_id,l.name,COALE
  LEFT JOIN memberships m ON m.id=ei.membership_id LEFT JOIN legislators l ON l.id=m.legislator_id
  LEFT JOIN legislative_sessions ms ON ms.id=m.session_id LEFT JOIN bills b ON b.id=ei.bill_id
  LEFT JOIN legislative_sessions bs ON bs.id=b.session_id LEFT JOIN legislative_sessions ss ON ss.id=sd.session_id
+ JOIN jurisdictions j ON j.id=sd.jurisdiction_id AND j.slug=$3
  WHERE (ei.bill_id=ANY($1::uuid[]) OR ei.metadata->>'topic'=ANY($2::text[]))
+ AND (m.id IS NULL OR (l.jurisdiction_id=j.id AND ms.jurisdiction_id=j.id))
+ AND (b.id IS NULL OR bs.jurisdiction_id=j.id)
  AND (ei.bill_id IS NULL OR m.id IS NULL OR m.session_id=b.session_id)
  AND NOT EXISTS(SELECT 1 FROM evidence_relationships er WHERE er.to_evidence_id=ei.id AND er.relation_kind='supersedes')
  AND COALESCE(ei.metadata->>'contextType','')<>'campaign_finance'
@@ -85,7 +88,7 @@ export const VERSIONS_SQL=`SELECT v.id,v.bill_id,v.version_key,v.published_at::d
  FROM bill_versions v WHERE v.bill_id=ANY($1::uuid[]) ORDER BY v.published_at DESC NULLS LAST,v.version_key`;
 export const FORECASTS_SQL=`SELECT f.id,f.bill_id,CASE WHEN f.bill_id IS NOT NULL THEN concat(b.identifier,' · ',b.title) ELSE p.title END AS label,
  f.target_kind,f.status,f.updated_at::date::text AS updated_on,r.passage_probability AS probability,r.generated_at::date::text AS generated_on,r.calibration_status AS calibration
- FROM forecasts f LEFT JOIN bills b ON b.id=f.bill_id LEFT JOIN proposals p ON p.id=f.proposal_id
+ FROM forecasts f JOIN chambers fc ON fc.id=f.target_chamber_id JOIN jurisdictions j ON j.id=fc.jurisdiction_id AND j.slug='us-mn' LEFT JOIN bills b ON b.id=f.bill_id LEFT JOIN proposals p ON p.id=f.proposal_id
  LEFT JOIN LATERAL (SELECT passage_probability,generated_at,calibration_status FROM forecast_revisions WHERE forecast_id=f.id ORDER BY revision_number DESC LIMIT 1) r ON true
  WHERE f.owner_user_id=$1 AND f.archived_at IS NULL ORDER BY f.updated_at DESC`;
 export const MEMBER_VOTES_SQL=`WITH holds AS (
@@ -123,12 +126,15 @@ export const ROLES_SQL=`SELECT m.id AS membership_id,array_agg(DISTINCT r.commit
 export const FINANCE_SQL=`SELECT ei.membership_id,m.legislator_id,l.name,s.slug AS session_slug,sd.source_url,ei.created_at::text,ei.metadata
  FROM evidence_items ei JOIN source_documents sd ON sd.id=ei.source_document_id JOIN memberships m ON m.id=ei.membership_id
  JOIN legislators l ON l.id=m.legislator_id JOIN legislative_sessions s ON s.id=m.session_id
+ JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.id=l.jurisdiction_id AND j.id=sd.jurisdiction_id AND j.slug='us-mn'
  WHERE ei.metadata->>'contextType'='campaign_finance'
  AND ei.metadata->>'subtype' IN ('candidate_contributions','independent_expenditures')
  AND NOT EXISTS(SELECT 1 FROM evidence_relationships er WHERE er.to_evidence_id=ei.id AND er.relation_kind='supersedes')`;
 export const EXACT_FINANCE_SQL=`SELECT ei.id,l.name,m.legislator_id,s.slug AS session_slug,e.printed_counterparty AS counterparty,
  e.printed_amount_cents::text AS amount_cents,e.printed_transaction_date::text AS transaction_date,p.report_year,p.official_viewer_url AS source_url,e.page_number,p.report_version_id
  FROM evidence_items ei JOIN memberships m ON m.id=ei.membership_id JOIN legislators l ON l.id=m.legislator_id JOIN legislative_sessions s ON s.id=m.session_id
+ JOIN source_documents sd ON sd.id=ei.source_document_id
+ JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.id=l.jurisdiction_id AND j.id=sd.jurisdiction_id AND j.slug='us-mn'
  JOIN cfb_finance_report_transaction_links t ON t.canonical_row_key=ei.metadata->>'rowKey' AND t.family='candidate_contribution' AND t.match_status='exact'
  JOIN cfb_finance_report_schedule_entries e ON e.report_version_id=t.report_version_id AND e.id=t.entry_id AND e.schedule_family='candidate_contribution'
  JOIN cfb_official_senate_pdf_versions p ON p.report_version_id=t.report_version_id AND p.committee_registration=t.committee_registration
@@ -172,7 +178,7 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
   const needHistory=['overview','sports','tribal','charitable','pull-tabs','racing','other','timeline'].includes(view);
   const needMembers=view==='members';
   const needEvidence=needMembers||needHistory||view==='sources';
-  const evidence=needEvidence?(await client.query<Evidence>(EVIDENCE_SQL,[[...new Set([...allIds,...ids])],knownTopics])).rows:[];
+  const evidence=needEvidence?(await client.query<Evidence>(EVIDENCE_SQL,[[...new Set([...allIds,...ids])],knownTopics,'us-mn'])).rows:[];
   const stages=needHistory?(await client.query<Stage>(STAGES_SQL,[ids])).rows:[];
   const rolls=needHistory?(await client.query<Roll>(ROLLS_SQL,[ids])).rows:[];
   const focus=scope.find(b=>b.billId===selectedBill);
