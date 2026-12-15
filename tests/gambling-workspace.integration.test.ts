@@ -53,10 +53,11 @@ test('all research SQL runs against migrated disposable PostgreSQL and preserves
   assert.equal((await profile(a)).length,1);assert.equal((await profile(a))[0].choice,'yea');
   assert.equal((await profile(b)).length,1);assert.equal((await profile(b))[0].choice,null);
   assert.equal((await profile(wrong)).length,0);
-  const benchmarkRows=async()=>(await c.query(BENCHMARK_VOTES_SQL)).rows.filter(r=>memberIds.includes(r.legislator_id));
+  const benchmarkRows=async()=>(await c.query(BENCHMARK_VOTES_SQL,[key])).rows.filter(r=>memberIds.includes(r.legislator_id));
   assert.equal((await benchmarkRows()).length,0,'procedural roll cannot enter a directional benchmark');
   await c.query('UPDATE vote_events SET is_passage=true WHERE id=$1',[vote]);
   const heldBenchmark=await benchmarkRows();
+  assert.equal((await c.query(BENCHMARK_VOTES_SQL,[key+'-other'])).rows.length,0,'other jurisdiction never enters benchmark');
   assert.equal(heldBenchmark.length,2,'wrong term excluded; aliases collapsed');
   assert.equal(heldBenchmark.filter(r=>r.choice===null).length,1,'conflicting named choices remain unknown');
   const eligible=(row:any)=>benchmarkQuestionEligible(row.identifier,row.session_slug,row.occurred_on,row.yea_count,row.nay_count,row.source_url,row.is_passage,row.choice);
