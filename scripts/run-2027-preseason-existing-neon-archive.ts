@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {archiveBlaineBatch,blainePlan,loadBlaineStage,selectBlaineBatch,BLAINE_BATCH} from '../src/operations/2027-preseason-blaine-original-archive.js';
 import {archiveGamblingBatch,loadGamblingBatch,parseGamblingCapture,selectGamblingBatch,GAMBLING_CAPTURE_FILE,type GamblingBatch} from '../src/operations/2027-preseason-gambling-original-archive.js';
 import {Pool} from 'pg';
 import {buildPreseasonTargets,fetchPreseasonTarget,retainPreseasonSourceInTransaction,PRESEASON_LIMITS,PRESEASON_EVENT_TYPE,PRESEASON_RECEIPT_TYPE,governmentArchiveTerminalEvent,assertArchiveDailySlot,HISTORICAL_DAILY_BATCH_LIMIT} from '../src/operations/2027-preseason-evidence-archive.js';
@@ -31,6 +32,24 @@ const additionalMnInventory=parseAdditionalMnOriginalPlan(read('2027-additional-
 const mnDetailInventory=parseMnDetailPlan(read('2027-minnesota-frozen-detail-priority-packets-20261213.json'),stateOriginalInventory);
 const mnOversizePlan=parseMnOversizePlan(read(MN_OVERSIZE_PLAN_FILE));
 const gamblingPlan=parseGamblingCapture(read(GAMBLING_CAPTURE_FILE));
+const municipalBlainePlan=blainePlan();
+async function runBlaineOriginalArchive(day:string,runId:string,assertExactMain:()=>Promise<void>){
+ if(!process.env.RUNNER_TEMP||day<'2026-12-15'||day>='2027-01-12')throw Error('BLAINE_ARCHIVE_SCOPE');
+ archiveStage='BLAINE_ARTIFACT_VERIFICATION';
+ const captured=loadBlaineStage(municipalBlainePlan,process.env.RUNNER_TEMP+'/'+BLAINE_BATCH);
+ archiveStage='BLAINE_CONNECTION';
+ const neon=await discoverExistingVotePredictNeonConnection({apiKey:process.env.NEON_API_KEY??'',projectId:ARCHIVE_PROJECT,preferredDatabase:'votepredict',requirePrimary:true});
+ assertArchiveConnection(neon);
+ const db=new Pool({host:neon.host,port:neon.port,database:neon.database,user:neon.role,password:neon.password,ssl:{rejectUnauthorized:true},max:1,connectionTimeoutMillis:10000});
+ try{
+  archiveStage='BLAINE_RESTRICTED_TRANSACTION';
+  const result=await withRestrictedArchiveTransaction(db,ARCHIVE_OWNER,ARCHIVE_ROLE,async client=>{await assertExactMain();return archiveBlaineBatch(client,municipalBlainePlan,day,runId,captured);});
+  archiveStage='BLAINE_COMMITTED';
+  console.log('PRESEASON_BLAINE_ORIGINAL_SUMMARY '+JSON.stringify(result.summary));
+  for(const row of result.rows)console.log('PRESEASON_BLAINE_ORIGINAL_RECEIPT '+JSON.stringify(row));
+ }finally{await db.end();}
+}
+
 async function runGamblingOriginalArchive(id:GamblingBatch,day:string,runId:string,assertExactMain:()=>Promise<void>){
  if(!process.env.RUNNER_TEMP||day<'2026-12-14'||day>='2027-01-12')throw Error('GAMBLING_ARCHIVE_SCOPE');
  archiveStage='GAMBLING_ARTIFACT_VERIFICATION';
@@ -223,6 +242,7 @@ async function main(){
   const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!,'utf8')) as Record<string,unknown>;
   archiveStage='APPROVAL';
   const {day,runId}=assertExistingArchiveRun(process.env,event,new Date());
+  const blaineBatch=selectBlaineBatch(process.env.GITHUB_EVENT_NAME,event);
   const gamblingBatch=selectGamblingBatch(process.env.GITHUB_EVENT_NAME,event);
   const assertExactMain=async()=>{
     const current=await fetch('https://api.github.com/repos/killjoy00/votepredict/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000),redirect:'error'});
@@ -231,6 +251,7 @@ async function main(){
   archiveStage='EXACT_MAIN';
   await assertExactMain();
   if(process.env.VOTEPREDICT_NEON_PROJECT_ID!==ARCHIVE_PROJECT)throw Error('Configured VotePredict project mismatch');
+  if(blaineBatch){await runBlaineOriginalArchive(day,runId,assertExactMain);return;}
   if(gamblingBatch){await runGamblingOriginalArchive(gamblingBatch,day,runId,assertExactMain);return;}
   const mnOversizeBatch=selectMnOversizeBatch(process.env.GITHUB_EVENT_NAME,event);
   const mnDetailBatch=selectMnDetailBatch(process.env.GITHUB_EVENT_NAME,event);
@@ -320,7 +341,7 @@ main().catch((e:unknown)=>{
   'Archive transaction locked':'TRANSACTION_LOCK',
   'Invalid government archive terminal summary':'INVALID_TERMINAL_SUMMARY'
  };
- const code=allow[msg]??(/^(?:HOUSE_ORIGINAL|STATE_ORIGINAL|DISCOVERY|SUPPLEMENTAL|ADDITIONAL_MN|MN_DETAIL|MN_OVERSIZE)_[A-Z0-9_]{1,80}$/.test(msg)?msg:'UNCLASSIFIED');
+ const code=allow[msg]??(/^(?:HOUSE_ORIGINAL|STATE_ORIGINAL|DISCOVERY|SUPPLEMENTAL|ADDITIONAL_MN|MN_DETAIL|MN_OVERSIZE|BLAINE)_[A-Z0-9_]{1,80}$/.test(msg)?msg:'UNCLASSIFIED');
  const sqlstate=typeof (e as {code?:unknown})?.code==='string'&&/^[0-9A-Z]{5}$/.test(String((e as {code?:unknown}).code))?String((e as {code?:unknown}).code):null;
  console.error('PRESEASON_ARCHIVE_FAILURE '+JSON.stringify({stage:archiveStage,code,sqlstate}));
  console.error('Existing Neon preseason archive failed closed; no successful commit claimed.');
