@@ -1,0 +1,7 @@
+# Texas history wave 8: untouched public originals only
+
+This source-only continuation of #1804/#1856 attempts no more than 3,590 untouched House bills: 1,000 each in 87R, 88R and 89R (catalog offsets 3,625–4,624), and 590 in the targeted 86R cohort (2,400–2,989). The verified wave-seven archive commit and its GitHub artifact 17039955590 pin all exact selected keys and official history URLs. The plan excludes known complete bills, retries and held items. No Senate bills or additional sessions are in this wave.
+
+The same-repository draft from the wave-seven base checks that no competing Texas acquisition/retention run is active and downloads pinned plans over GitHub. Two pilot units (87R HB and targeted 86R HB) must each retain at least 90 histories and 80 complete bill texts, with the originals and extracted history verified against the manifests. The remaining 34 units reuse the existing bounded collectors (at most 100 bills each and two parallel runners). No new source units start after the 80-minute cutoff; artifacts explicitly distinguish any untouched deferred unit from failed acquisition. Existing per-unit time, request, byte and connection limits remain in effect. There is no automatic retry or rerun path; use fresh missing-only reconciliation after this wave.
+
+Successful and partial captures are GitHub artifacts requiring subsequent verified archival retention. No main merge, app/forecast work, named-vote admission, production access or deploy is performed.
