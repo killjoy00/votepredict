@@ -1,0 +1,2876 @@
+{
+  "86rPlanSha256": "67cc5a831ab10b1286d447b451db996b6be9abceb2f82035849e5ac7ff1c65a3",
+  "archiveCommit": "907237085dc1a7fbc0f65a926bb928b3c9387bb6",
+  "forecastEligible": false,
+  "missingArtifact": 17054388414,
+  "missingPlanSha256": "834fe5d50837e97c9808efc5801a603dabfe8f1d75b9423aef5bc850a0ed4e0a",
+  "namedVoteAdmission": false,
+  "pilotUnits": [
+    {
+      "chamber": "HB",
+      "kind": "connection-recovery",
+      "limit": 100,
+      "offset": 2700,
+      "session": "86R"
+    },
+    {
+      "chamber": "HB",
+      "kind": "connection-recovery",
+      "limit": 100,
+      "offset": 3825,
+      "session": "87R"
+    },
+    {
+      "chamber": "HB",
+      "kind": "connection-recovery",
+      "limit": 100,
+      "offset": 3725,
+      "session": "88R"
+    },
+    {
+      "chamber": "HB",
+      "kind": "connection-recovery",
+      "limit": 100,
+      "offset": 3625,
+      "session": "89R"
+    }
+  ],
+  "planSha256": "959075949d66bcc3e3e379e2254c8064ca6aa04d78763482ba7a1a862b2e71c3",
+  "production": false,
+  "remainingUnits": [],
+  "schema": "texas-wave-eleven-first-empty-pilot-v1",
+  "sourceStartsClose": "2026-12-16T23:00:56.887928+00:00",
+  "sourceWave": "080e16095555419c18407585748314eefd2e3003",
+  "targets": [
+    {
+      "bill": "HB4172",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4172.xml",
+      "offset": 2700,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4173",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4173.xml",
+      "offset": 2701,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4174",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4174.xml",
+      "offset": 2702,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4175",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4175.xml",
+      "offset": 2703,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4178",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4178.xml",
+      "offset": 2704,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4179",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4179.xml",
+      "offset": 2705,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4181",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4181.xml",
+      "offset": 2706,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4182",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4182.xml",
+      "offset": 2707,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4183",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4183.xml",
+      "offset": 2708,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4185",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4185.xml",
+      "offset": 2709,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4197",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04100_HB04199/HB 4197.xml",
+      "offset": 2710,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4200",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4200.xml",
+      "offset": 2711,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4201",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4201.xml",
+      "offset": 2712,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4202",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4202.xml",
+      "offset": 2713,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4203",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4203.xml",
+      "offset": 2714,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4204",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4204.xml",
+      "offset": 2715,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4205",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4205.xml",
+      "offset": 2716,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4206",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4206.xml",
+      "offset": 2717,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4207",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4207.xml",
+      "offset": 2718,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4209",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4209.xml",
+      "offset": 2719,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4212",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4212.xml",
+      "offset": 2720,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4214",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4214.xml",
+      "offset": 2721,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4215",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4215.xml",
+      "offset": 2722,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4219",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4219.xml",
+      "offset": 2723,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4222",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4222.xml",
+      "offset": 2724,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4223",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4223.xml",
+      "offset": 2725,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4224",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4224.xml",
+      "offset": 2726,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4225",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4225.xml",
+      "offset": 2727,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4229",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4229.xml",
+      "offset": 2728,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4230",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4230.xml",
+      "offset": 2729,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4233",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4233.xml",
+      "offset": 2730,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4234",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4234.xml",
+      "offset": 2731,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4236",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4236.xml",
+      "offset": 2732,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4240",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4240.xml",
+      "offset": 2733,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4242",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4242.xml",
+      "offset": 2734,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4243",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4243.xml",
+      "offset": 2735,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4244",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4244.xml",
+      "offset": 2736,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4247",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4247.xml",
+      "offset": 2737,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4248",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4248.xml",
+      "offset": 2738,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4252",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4252.xml",
+      "offset": 2739,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4254",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4254.xml",
+      "offset": 2740,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4256",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4256.xml",
+      "offset": 2741,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4257",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4257.xml",
+      "offset": 2742,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4258",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4258.xml",
+      "offset": 2743,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4259",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4259.xml",
+      "offset": 2744,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4260",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4260.xml",
+      "offset": 2745,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4261",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4261.xml",
+      "offset": 2746,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4262",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4262.xml",
+      "offset": 2747,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4264",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4264.xml",
+      "offset": 2748,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4267",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4267.xml",
+      "offset": 2749,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4268",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4268.xml",
+      "offset": 2750,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4270",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4270.xml",
+      "offset": 2751,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4271",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4271.xml",
+      "offset": 2752,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4277",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4277.xml",
+      "offset": 2753,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4280",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4280.xml",
+      "offset": 2754,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4285",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4285.xml",
+      "offset": 2755,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4286",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4286.xml",
+      "offset": 2756,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4287",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4287.xml",
+      "offset": 2757,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4289",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4289.xml",
+      "offset": 2758,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4292",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4292.xml",
+      "offset": 2759,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4293",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4293.xml",
+      "offset": 2760,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4294",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4294.xml",
+      "offset": 2761,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4296",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4296.xml",
+      "offset": 2762,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4298",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04200_HB04299/HB 4298.xml",
+      "offset": 2763,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4301",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4301.xml",
+      "offset": 2764,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4306",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4306.xml",
+      "offset": 2765,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4308",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4308.xml",
+      "offset": 2766,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4310",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4310.xml",
+      "offset": 2767,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4311",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4311.xml",
+      "offset": 2768,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4313",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4313.xml",
+      "offset": 2769,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4314",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4314.xml",
+      "offset": 2770,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4315",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4315.xml",
+      "offset": 2771,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4316",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4316.xml",
+      "offset": 2772,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4318",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4318.xml",
+      "offset": 2773,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4319",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4319.xml",
+      "offset": 2774,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4321",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4321.xml",
+      "offset": 2775,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4322",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4322.xml",
+      "offset": 2776,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4323",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4323.xml",
+      "offset": 2777,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4326",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4326.xml",
+      "offset": 2778,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4327",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4327.xml",
+      "offset": 2779,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4329",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4329.xml",
+      "offset": 2780,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4332",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4332.xml",
+      "offset": 2781,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4333",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4333.xml",
+      "offset": 2782,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4338",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4338.xml",
+      "offset": 2783,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4340",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4340.xml",
+      "offset": 2784,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4341",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4341.xml",
+      "offset": 2785,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4345",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4345.xml",
+      "offset": 2786,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4346",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4346.xml",
+      "offset": 2787,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4347",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4347.xml",
+      "offset": 2788,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4348",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4348.xml",
+      "offset": 2789,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4350",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4350.xml",
+      "offset": 2790,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4351",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4351.xml",
+      "offset": 2791,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4352",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4352.xml",
+      "offset": 2792,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4353",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4353.xml",
+      "offset": 2793,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4355",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4355.xml",
+      "offset": 2794,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4356",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4356.xml",
+      "offset": 2795,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4357",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4357.xml",
+      "offset": 2796,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4362",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4362.xml",
+      "offset": 2797,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4364",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4364.xml",
+      "offset": 2798,
+      "session": "86R"
+    },
+    {
+      "bill": "HB4367",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/86r/billhistory/house_bills/HB04300_HB04399/HB 4367.xml",
+      "offset": 2799,
+      "session": "86R"
+    },
+    {
+      "bill": "HB3826",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3826.xml",
+      "offset": 3825,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3827",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3827.xml",
+      "offset": 3826,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3828",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3828.xml",
+      "offset": 3827,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3829",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3829.xml",
+      "offset": 3828,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3830",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3830.xml",
+      "offset": 3829,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3831",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3831.xml",
+      "offset": 3830,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3832",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3832.xml",
+      "offset": 3831,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3833",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3833.xml",
+      "offset": 3832,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3834",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3834.xml",
+      "offset": 3833,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3835",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3835.xml",
+      "offset": 3834,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3836",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3836.xml",
+      "offset": 3835,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3837",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3837.xml",
+      "offset": 3836,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3838",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3838.xml",
+      "offset": 3837,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3839",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3839.xml",
+      "offset": 3838,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3840",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3840.xml",
+      "offset": 3839,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3841",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3841.xml",
+      "offset": 3840,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3842",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3842.xml",
+      "offset": 3841,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3843",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3843.xml",
+      "offset": 3842,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3844",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3844.xml",
+      "offset": 3843,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3845",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3845.xml",
+      "offset": 3844,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3846",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3846.xml",
+      "offset": 3845,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3847",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3847.xml",
+      "offset": 3846,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3848",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3848.xml",
+      "offset": 3847,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3849",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3849.xml",
+      "offset": 3848,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3850",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3850.xml",
+      "offset": 3849,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3851",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3851.xml",
+      "offset": 3850,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3852",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3852.xml",
+      "offset": 3851,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3853",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3853.xml",
+      "offset": 3852,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3854",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3854.xml",
+      "offset": 3853,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3855",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3855.xml",
+      "offset": 3854,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3856",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3856.xml",
+      "offset": 3855,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3857",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3857.xml",
+      "offset": 3856,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3858",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3858.xml",
+      "offset": 3857,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3859",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3859.xml",
+      "offset": 3858,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3860",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3860.xml",
+      "offset": 3859,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3861",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3861.xml",
+      "offset": 3860,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3862",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3862.xml",
+      "offset": 3861,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3863",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3863.xml",
+      "offset": 3862,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3864",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3864.xml",
+      "offset": 3863,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3865",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3865.xml",
+      "offset": 3864,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3866",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3866.xml",
+      "offset": 3865,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3867",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3867.xml",
+      "offset": 3866,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3868",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3868.xml",
+      "offset": 3867,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3869",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3869.xml",
+      "offset": 3868,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3870",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3870.xml",
+      "offset": 3869,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3871",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3871.xml",
+      "offset": 3870,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3872",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3872.xml",
+      "offset": 3871,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3873",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3873.xml",
+      "offset": 3872,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3874",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3874.xml",
+      "offset": 3873,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3875",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3875.xml",
+      "offset": 3874,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3876",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3876.xml",
+      "offset": 3875,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3877",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3877.xml",
+      "offset": 3876,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3878",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3878.xml",
+      "offset": 3877,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3879",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3879.xml",
+      "offset": 3878,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3880",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3880.xml",
+      "offset": 3879,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3881",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3881.xml",
+      "offset": 3880,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3882",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3882.xml",
+      "offset": 3881,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3883",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3883.xml",
+      "offset": 3882,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3884",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3884.xml",
+      "offset": 3883,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3885",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3885.xml",
+      "offset": 3884,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3886",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3886.xml",
+      "offset": 3885,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3887",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3887.xml",
+      "offset": 3886,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3888",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3888.xml",
+      "offset": 3887,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3889",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3889.xml",
+      "offset": 3888,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3890",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3890.xml",
+      "offset": 3889,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3891",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3891.xml",
+      "offset": 3890,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3892",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3892.xml",
+      "offset": 3891,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3893",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3893.xml",
+      "offset": 3892,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3894",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3894.xml",
+      "offset": 3893,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3895",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3895.xml",
+      "offset": 3894,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3896",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3896.xml",
+      "offset": 3895,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3897",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3897.xml",
+      "offset": 3896,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3898",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3898.xml",
+      "offset": 3897,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3899",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03800_HB03899/HB 3899.xml",
+      "offset": 3898,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3900",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3900.xml",
+      "offset": 3899,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3901",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3901.xml",
+      "offset": 3900,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3902",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3902.xml",
+      "offset": 3901,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3903",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3903.xml",
+      "offset": 3902,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3904",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3904.xml",
+      "offset": 3903,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3905",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3905.xml",
+      "offset": 3904,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3906",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3906.xml",
+      "offset": 3905,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3907",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3907.xml",
+      "offset": 3906,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3908",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3908.xml",
+      "offset": 3907,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3909",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3909.xml",
+      "offset": 3908,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3910",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3910.xml",
+      "offset": 3909,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3911",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3911.xml",
+      "offset": 3910,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3912",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3912.xml",
+      "offset": 3911,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3913",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3913.xml",
+      "offset": 3912,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3914",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3914.xml",
+      "offset": 3913,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3915",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3915.xml",
+      "offset": 3914,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3916",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3916.xml",
+      "offset": 3915,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3917",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3917.xml",
+      "offset": 3916,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3918",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3918.xml",
+      "offset": 3917,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3919",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3919.xml",
+      "offset": 3918,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3920",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3920.xml",
+      "offset": 3919,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3921",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3921.xml",
+      "offset": 3920,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3922",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3922.xml",
+      "offset": 3921,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3923",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3923.xml",
+      "offset": 3922,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3924",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3924.xml",
+      "offset": 3923,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3925",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/87r/billhistory/house_bills/HB03900_HB03999/HB 3925.xml",
+      "offset": 3924,
+      "session": "87R"
+    },
+    {
+      "bill": "HB3731",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3731.xml",
+      "offset": 3725,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3732",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3732.xml",
+      "offset": 3726,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3733",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3733.xml",
+      "offset": 3727,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3734",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3734.xml",
+      "offset": 3728,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3735",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3735.xml",
+      "offset": 3729,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3736",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3736.xml",
+      "offset": 3730,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3737",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3737.xml",
+      "offset": 3731,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3738",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3738.xml",
+      "offset": 3732,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3739",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3739.xml",
+      "offset": 3733,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3740",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3740.xml",
+      "offset": 3734,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3741",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3741.xml",
+      "offset": 3735,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3742",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3742.xml",
+      "offset": 3736,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3743",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3743.xml",
+      "offset": 3737,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3744",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3744.xml",
+      "offset": 3738,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3745",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3745.xml",
+      "offset": 3739,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3746",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3746.xml",
+      "offset": 3740,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3747",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3747.xml",
+      "offset": 3741,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3748",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3748.xml",
+      "offset": 3742,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3749",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3749.xml",
+      "offset": 3743,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3750",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3750.xml",
+      "offset": 3744,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3751",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3751.xml",
+      "offset": 3745,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3752",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3752.xml",
+      "offset": 3746,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3753",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3753.xml",
+      "offset": 3747,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3754",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3754.xml",
+      "offset": 3748,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3755",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3755.xml",
+      "offset": 3749,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3756",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3756.xml",
+      "offset": 3750,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3757",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3757.xml",
+      "offset": 3751,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3758",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3758.xml",
+      "offset": 3752,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3759",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3759.xml",
+      "offset": 3753,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3760",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3760.xml",
+      "offset": 3754,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3761",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3761.xml",
+      "offset": 3755,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3762",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3762.xml",
+      "offset": 3756,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3763",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3763.xml",
+      "offset": 3757,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3764",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3764.xml",
+      "offset": 3758,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3765",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3765.xml",
+      "offset": 3759,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3766",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3766.xml",
+      "offset": 3760,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3767",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3767.xml",
+      "offset": 3761,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3768",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3768.xml",
+      "offset": 3762,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3769",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3769.xml",
+      "offset": 3763,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3770",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3770.xml",
+      "offset": 3764,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3771",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3771.xml",
+      "offset": 3765,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3772",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3772.xml",
+      "offset": 3766,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3773",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3773.xml",
+      "offset": 3767,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3774",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3774.xml",
+      "offset": 3768,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3775",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3775.xml",
+      "offset": 3769,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3776",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3776.xml",
+      "offset": 3770,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3777",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3777.xml",
+      "offset": 3771,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3778",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3778.xml",
+      "offset": 3772,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3779",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3779.xml",
+      "offset": 3773,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3780",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3780.xml",
+      "offset": 3774,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3781",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3781.xml",
+      "offset": 3775,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3782",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3782.xml",
+      "offset": 3776,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3783",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3783.xml",
+      "offset": 3777,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3784",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3784.xml",
+      "offset": 3778,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3785",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3785.xml",
+      "offset": 3779,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3786",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3786.xml",
+      "offset": 3780,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3787",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3787.xml",
+      "offset": 3781,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3788",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3788.xml",
+      "offset": 3782,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3789",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3789.xml",
+      "offset": 3783,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3790",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3790.xml",
+      "offset": 3784,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3791",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3791.xml",
+      "offset": 3785,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3792",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3792.xml",
+      "offset": 3786,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3793",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3793.xml",
+      "offset": 3787,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3794",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3794.xml",
+      "offset": 3788,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3795",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3795.xml",
+      "offset": 3789,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3796",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3796.xml",
+      "offset": 3790,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3797",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3797.xml",
+      "offset": 3791,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3798",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3798.xml",
+      "offset": 3792,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3799",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03700_HB03799/HB 3799.xml",
+      "offset": 3793,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3800",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3800.xml",
+      "offset": 3794,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3801",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3801.xml",
+      "offset": 3795,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3802",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3802.xml",
+      "offset": 3796,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3803",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3803.xml",
+      "offset": 3797,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3804",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3804.xml",
+      "offset": 3798,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3805",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3805.xml",
+      "offset": 3799,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3806",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3806.xml",
+      "offset": 3800,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3807",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3807.xml",
+      "offset": 3801,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3808",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3808.xml",
+      "offset": 3802,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3809",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3809.xml",
+      "offset": 3803,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3810",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3810.xml",
+      "offset": 3804,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3811",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3811.xml",
+      "offset": 3805,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3812",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3812.xml",
+      "offset": 3806,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3813",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3813.xml",
+      "offset": 3807,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3814",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3814.xml",
+      "offset": 3808,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3815",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3815.xml",
+      "offset": 3809,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3816",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3816.xml",
+      "offset": 3810,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3817",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3817.xml",
+      "offset": 3811,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3818",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3818.xml",
+      "offset": 3812,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3819",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3819.xml",
+      "offset": 3813,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3820",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3820.xml",
+      "offset": 3814,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3821",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3821.xml",
+      "offset": 3815,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3822",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3822.xml",
+      "offset": 3816,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3823",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3823.xml",
+      "offset": 3817,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3824",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3824.xml",
+      "offset": 3818,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3825",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3825.xml",
+      "offset": 3819,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3826",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3826.xml",
+      "offset": 3820,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3827",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3827.xml",
+      "offset": 3821,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3828",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3828.xml",
+      "offset": 3822,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3829",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3829.xml",
+      "offset": 3823,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3830",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/88r/billhistory/house_bills/HB03800_HB03899/HB 3830.xml",
+      "offset": 3824,
+      "session": "88R"
+    },
+    {
+      "bill": "HB3684",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3684.xml",
+      "offset": 3625,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3685",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3685.xml",
+      "offset": 3626,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3686",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3686.xml",
+      "offset": 3627,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3687",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3687.xml",
+      "offset": 3628,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3688",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3688.xml",
+      "offset": 3629,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3689",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3689.xml",
+      "offset": 3630,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3690",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3690.xml",
+      "offset": 3631,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3691",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3691.xml",
+      "offset": 3632,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3692",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3692.xml",
+      "offset": 3633,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3693",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3693.xml",
+      "offset": 3634,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3694",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3694.xml",
+      "offset": 3635,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3695",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3695.xml",
+      "offset": 3636,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3696",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3696.xml",
+      "offset": 3637,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3697",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3697.xml",
+      "offset": 3638,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3698",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3698.xml",
+      "offset": 3639,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3699",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03600_HB03699/HB 3699.xml",
+      "offset": 3640,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3700",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3700.xml",
+      "offset": 3641,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3701",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3701.xml",
+      "offset": 3642,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3702",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3702.xml",
+      "offset": 3643,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3703",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3703.xml",
+      "offset": 3644,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3704",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3704.xml",
+      "offset": 3645,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3705",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3705.xml",
+      "offset": 3646,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3706",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3706.xml",
+      "offset": 3647,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3707",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3707.xml",
+      "offset": 3648,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3708",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3708.xml",
+      "offset": 3649,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3709",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3709.xml",
+      "offset": 3650,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3710",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3710.xml",
+      "offset": 3651,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3711",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3711.xml",
+      "offset": 3652,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3712",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3712.xml",
+      "offset": 3653,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3713",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3713.xml",
+      "offset": 3654,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3714",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3714.xml",
+      "offset": 3655,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3715",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3715.xml",
+      "offset": 3656,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3716",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3716.xml",
+      "offset": 3657,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3717",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3717.xml",
+      "offset": 3658,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3718",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3718.xml",
+      "offset": 3659,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3719",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3719.xml",
+      "offset": 3660,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3720",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3720.xml",
+      "offset": 3661,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3721",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3721.xml",
+      "offset": 3662,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3722",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3722.xml",
+      "offset": 3663,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3723",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3723.xml",
+      "offset": 3664,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3724",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3724.xml",
+      "offset": 3665,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3725",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3725.xml",
+      "offset": 3666,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3726",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3726.xml",
+      "offset": 3667,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3727",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3727.xml",
+      "offset": 3668,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3728",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3728.xml",
+      "offset": 3669,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3729",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3729.xml",
+      "offset": 3670,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3730",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3730.xml",
+      "offset": 3671,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3731",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3731.xml",
+      "offset": 3672,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3732",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3732.xml",
+      "offset": 3673,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3733",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3733.xml",
+      "offset": 3674,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3734",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3734.xml",
+      "offset": 3675,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3735",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3735.xml",
+      "offset": 3676,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3736",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3736.xml",
+      "offset": 3677,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3737",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3737.xml",
+      "offset": 3678,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3738",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3738.xml",
+      "offset": 3679,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3739",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3739.xml",
+      "offset": 3680,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3740",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3740.xml",
+      "offset": 3681,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3741",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3741.xml",
+      "offset": 3682,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3742",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3742.xml",
+      "offset": 3683,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3743",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3743.xml",
+      "offset": 3684,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3744",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3744.xml",
+      "offset": 3685,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3745",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3745.xml",
+      "offset": 3686,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3746",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3746.xml",
+      "offset": 3687,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3747",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3747.xml",
+      "offset": 3688,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3748",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3748.xml",
+      "offset": 3689,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3749",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3749.xml",
+      "offset": 3690,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3750",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3750.xml",
+      "offset": 3691,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3751",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3751.xml",
+      "offset": 3692,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3752",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3752.xml",
+      "offset": 3693,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3753",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3753.xml",
+      "offset": 3694,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3754",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3754.xml",
+      "offset": 3695,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3755",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3755.xml",
+      "offset": 3696,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3756",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3756.xml",
+      "offset": 3697,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3757",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3757.xml",
+      "offset": 3698,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3758",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3758.xml",
+      "offset": 3699,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3759",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3759.xml",
+      "offset": 3700,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3760",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3760.xml",
+      "offset": 3701,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3761",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3761.xml",
+      "offset": 3702,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3762",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3762.xml",
+      "offset": 3703,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3763",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3763.xml",
+      "offset": 3704,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3764",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3764.xml",
+      "offset": 3705,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3765",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3765.xml",
+      "offset": 3706,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3766",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3766.xml",
+      "offset": 3707,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3767",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3767.xml",
+      "offset": 3708,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3768",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3768.xml",
+      "offset": 3709,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3769",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3769.xml",
+      "offset": 3710,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3770",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3770.xml",
+      "offset": 3711,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3771",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3771.xml",
+      "offset": 3712,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3772",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3772.xml",
+      "offset": 3713,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3773",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3773.xml",
+      "offset": 3714,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3774",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3774.xml",
+      "offset": 3715,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3775",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3775.xml",
+      "offset": 3716,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3776",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3776.xml",
+      "offset": 3717,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3777",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3777.xml",
+      "offset": 3718,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3778",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3778.xml",
+      "offset": 3719,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3779",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3779.xml",
+      "offset": 3720,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3780",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3780.xml",
+      "offset": 3721,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3781",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3781.xml",
+      "offset": 3722,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3782",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3782.xml",
+      "offset": 3723,
+      "session": "89R"
+    },
+    {
+      "bill": "HB3783",
+      "chamber": "HB",
+      "historySourceUrl": "ftp://ftp.legis.state.tx.us/bills/89r/billhistory/house_bills/HB03700_HB03799/HB 3783.xml",
+      "offset": 3724,
+      "session": "89R"
+    }
+  ],
+  "units": [
+    {
+      "chamber": "HB",
+      "kind": "connection-recovery",
+      "limit": 100,
+      "offset": 2700,
+      "session": "86R"
+    },
+    {
+      "chamber": "HB",
+      "kind": "connection-recovery",
+      "limit": 100,
+      "offset": 3825,
+      "session": "87R"
+    },
+    {
+      "chamber": "HB",
+      "kind": "connection-recovery",
+      "limit": 100,
+      "offset": 3725,
+      "session": "88R"
+    },
+    {
+      "chamber": "HB",
+      "kind": "connection-recovery",
+      "limit": 100,
+      "offset": 3625,
+      "session": "89R"
+    }
+  ]
+}

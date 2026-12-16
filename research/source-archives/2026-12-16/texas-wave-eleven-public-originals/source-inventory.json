@@ -1,0 +1,45 @@
+{
+  "waveHead": "a9f6b28391c6cc907bc6365766a64e5b31acdf9e",
+  "archiveBase": "907237085dc1a7fbc0f65a926bb928b3c9387bb6",
+  "waveRun": 49918586163,
+  "artifacts": [
+    {
+      "id": 17056185202,
+      "name": "texas-history-wave-eleven-pilot-87R-HB-3825-a9f6b28391c6cc907bc6365766a64e5b31acdf9e",
+      "bytes": 926460,
+      "sha256": "677a54ac65c3c5d1cc195d60b2cf35448a2ffadf260f7430ef496041990d4cd6"
+    },
+    {
+      "id": 17056106819,
+      "name": "texas-history-wave-eleven-pilot-88R-HB-3725-a9f6b28391c6cc907bc6365766a64e5b31acdf9e",
+      "bytes": 953647,
+      "sha256": "0e43c1eb910624a69e96890fdcd6a940417a5a8ad9c23a808855da0e20da2f57"
+    },
+    {
+      "id": 17055134460,
+      "name": "texas-history-wave-eleven-pilot-86R-HB-2700-a9f6b28391c6cc907bc6365766a64e5b31acdf9e",
+      "bytes": 2418150,
+      "sha256": "d8549ef5266d0995556b31feb3ef6f9c91bec7667a731423c7c8008cbf923cc7"
+    },
+    {
+      "id": 17053569983,
+      "name": "texas-history-wave-eleven-pilot-89R-HB-3625-a9f6b28391c6cc907bc6365766a64e5b31acdf9e",
+      "bytes": 775325,
+      "sha256": "60a66efd18557734a4d1383ff7a6d4d859607b318e1218f06a76a08730d76345"
+    }
+  ],
+  "metadata": [
+    {
+      "id": 17056016089,
+      "name": "texas-history-wave-eleven-pilot-pass-a9f6b28391c6cc907bc6365766a64e5b31acdf9e",
+      "bytes": 599,
+      "sha256": "711428d13eba4a1f76aba2216e10eba19a3a7be06482281222e6f59155777dad"
+    },
+    {
+      "id": 17054753951,
+      "name": "texas-history-wave-eleven-plan-a9f6b28391c6cc907bc6365766a64e5b31acdf9e",
+      "bytes": 5084,
+      "sha256": "ff0219daf85169c845f8e743ab81d9740e4701232ac3dea0ade9a27b896c3697"
+    }
+  ]
+}
