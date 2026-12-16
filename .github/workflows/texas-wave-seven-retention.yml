@@ -24,7 +24,6 @@ jobs:
       - name: Check pinned public artifact IDs and checksums, with no competing run
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
@@ -42,7 +41,8 @@ jobs:
               assert runs['total_count'] <= 100
               for r in runs['workflow_runs']:
                   if str(r['id'])==os.environ['GITHUB_RUN_ID']:continue
-                  if r.get('head_sha')==os.environ['EXPECTED_HEAD'] and r.get('name')=='CI':continue
+                  # The known general verify workflow has no source or archive writer.
+                  if r.get('workflow_id')==346361924 and r.get('name')=='CI':continue
                   if ('texas' in r.get('head_branch','').lower()
                         or 'texas' in r.get('name','').lower()):
                       raise RuntimeError('Competing Texas run: '+str(r['id']))
