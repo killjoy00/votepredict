@@ -28,7 +28,7 @@
     {
       "date": "2026-05-11",
       "billIdentifier": "SF3699",
-      "event": "parent amendment A-9 as amended",
+      "event": "parent amendment A-9",
       "motionLocation": {"printedPage": 10393, "pdfPage": 193},
       "rollLocation": {"printedPages": [10403, 10404], "pdfPages": [203, 204]},
       "yeas": 40,
