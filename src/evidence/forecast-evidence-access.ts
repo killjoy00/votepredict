@@ -90,3 +90,5 @@ export async function readForecastEvidence(db: Pick<Pool,'query'>, input: {
   for(const row of decisions){const prior=canonical.get(row.use.canonicalKey);if(prior)prior.sourceObservationIds.push(row.id);else canonical.set(row.use.canonicalKey,row);}
   return {version:FORECAST_EVIDENCE_ACCESS_VERSION,missingMeans:'unknown',scope:'bounded_retained_corpus',observations:[...canonical.values()]};
 }
+
+export { readMinnesotaHouseCommitteeEvidence } from './minnesota-house-committee-evidence';

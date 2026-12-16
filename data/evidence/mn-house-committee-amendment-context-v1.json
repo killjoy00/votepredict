@@ -1,0 +1,1460 @@
+{
+  "schema": "mn-house-committee-amendment-context-v1",
+  "jurisdiction": "MN",
+  "chamber": "house",
+  "legislature": 94,
+  "session": "2026R",
+  "reviewedOn": "2026-12-16",
+  "scope": "Bounded three-meeting source review. Original named committee amendment choices only. No floor passage or general position inference.",
+  "eligibility": {
+    "allowedUse": "context",
+    "servingAllowed": false,
+    "historicalFeatureEligible": false,
+    "missingMeans": "unknown",
+    "historicalAvailability": "Official meeting and source-index listed posting dates are kept separate. No independent first-public-by proof for every artifact; September scans do not establish that they were public before any April target. Prospective zero-weight policy is separate. Never treat committee amendment votes as floor passage or support for the full bill."
+  },
+  "summary": {
+    "sourceMeetings": 3,
+    "exactQuestions": 9,
+    "distinctLrlMembers": 45,
+    "namedBinaryChoices": 133,
+    "nonbinaryConflicts": 1,
+    "byChoice": {
+      "yea": 67,
+      "nay": 66,
+      "unresolved_nonbinary": 1
+    },
+    "hf4252": {
+      "nominalChoices": 84,
+      "namedBinaryChoices": 84,
+      "removedNonbinary": 0
+    },
+    "hf4449": {
+      "namedBinaryChoices": 32
+    },
+    "hf4101": {
+      "namedBinaryChoices": 17,
+      "nonbinaryConflicts": 1
+    }
+  },
+  "sources": {
+    "house94Roster": {
+      "url": "https://www.lrl.mn.gov/legdb/results?body=House&gender=&q=&search=session&sess=94",
+      "bytes": 233169,
+      "sha256": "d014ae27c0dc0b2678108201b15ddc3d1acdc02488e033dd743deeaf3d10767d"
+    },
+    "first0": {
+      "url": "https://www.house.mn.gov/comm/docs/13BN8K3NNE_St2O_SX_k5w.pdf",
+      "bytes": 260613,
+      "sha256": "ac8ad661cf48b8b3e2e3ba02c880b8fe71f792f515e491db102cc83971b22ef1",
+      "listedPostedOn": "2026-04-24"
+    },
+    "first1": {
+      "url": "https://www.house.mn.gov/comm/docs/B5foLXS8QkeKQoE4J6rXPw.pdf",
+      "bytes": 185399,
+      "sha256": "10b5900bee255601eff2cdc7c718c5614b5fd0f22adb14a1d1e17b460af1743d",
+      "listedPostedOn": "2026-04-15"
+    },
+    "first2": {
+      "url": "https://www.house.mn.gov/comm/docs/cwYM7U5xX0mx5z2Z9zot7w.pdf",
+      "bytes": 101676,
+      "sha256": "7611f60167165c389237eae550ec2cf12382649d22ae6305c8f3cce01164308d",
+      "listedPostedOn": "2026-04-15"
+    },
+    "first3": {
+      "url": "https://www.house.mn.gov/comm/docs/gwgIgu9nu0WldXtgCIV_HA.pdf",
+      "bytes": 210645,
+      "sha256": "ade94c720d8ac4064bde1bc927e50787b211c4be15a6cb6fc616af99f2a2dd7a",
+      "listedPostedOn": "2026-04-15"
+    },
+    "first4": {
+      "url": "https://www.house.mn.gov/comm/docs/VLwZ8O0OpUGeLqFZhcklvw.pdf",
+      "bytes": 211126,
+      "sha256": "43532cd4f9e3c71e2d20a2506f3870002a7e72a6cadb843ffc3330f6a143836d",
+      "listedPostedOn": "2026-04-15"
+    },
+    "first5": {
+      "url": "https://www.house.mn.gov/comm/docs/Jdio5zhKmkmQMesRCtKYWw.pdf",
+      "bytes": 208761,
+      "sha256": "487f0f559025002308303aabb0db4d0036f6437ca30909c604557245b312eb96",
+      "listedPostedOn": "2026-04-15"
+    },
+    "first6": {
+      "url": "https://www.house.mn.gov/comm/docs/zd3y1jUqvkSuRKH8y9OJtQ.pdf",
+      "bytes": 209258,
+      "sha256": "a5c018146ba6129aebe87d32aa0ca611ffd3db3e557adb9aae0900dcf4d3850c",
+      "listedPostedOn": "2026-04-15"
+    },
+    "first7": {
+      "url": "https://www.house.mn.gov/comm/docs/ccwofO0RSUqY-h5QlVIFew.pdf",
+      "bytes": 55034,
+      "sha256": "3bc3b8f92abfad63c2c91bfea5929e494f7db8a1839411097ebce1ba5ddfae6f",
+      "listedPostedOn": "2026-04-24"
+    },
+    "first8": {
+      "url": "https://www.house.mn.gov/comm/docs/VkMtESRAWEy5uGQf6cELzg.pdf",
+      "bytes": 55798,
+      "sha256": "df9abcd2bfc81e8561c41856ff7fb7b405ddeb5ef9fcd6327cb5f001002aa42c",
+      "listedPostedOn": "2026-04-24"
+    },
+    "first9": {
+      "url": "https://www.house.mn.gov/comm/docs/GMYmapuyzkScIy8Ul0LXUQ.pdf",
+      "bytes": 53465,
+      "sha256": "08c07532cbbf0101fceb3f3cfebfacf68f9355b65479e74cf884be31836d7efa",
+      "listedPostedOn": "2026-04-24"
+    },
+    "first10": {
+      "url": "https://www.house.mn.gov/comm/docs/KtigmC-yCku-gK-db5Q2VA.pdf",
+      "bytes": 54048,
+      "sha256": "ea04ede587d188cf5931ece19f889f62667bcbac95a9aa11e8e34446cfbcfe99",
+      "listedPostedOn": "2026-04-24"
+    },
+    "first11": {
+      "url": "https://www.house.mn.gov/comm/docs/ZMHwFgpZz0u_f0h1jblg5A.pdf",
+      "bytes": 54976,
+      "sha256": "2d12ae72a8934289a6f2a208fa01f970502839c2592768d244b49fa01c73e7a6",
+      "listedPostedOn": "2026-04-24"
+    },
+    "first12": {
+      "url": "https://www.house.mn.gov/comm/docs/SYMDoxVfsEmUZWPPT-ThcA.pdf",
+      "bytes": 53000,
+      "sha256": "ca2c9abac809528dbe6c51b30ca8a07cea84c0a971a20066167a04fd3c21b9fb",
+      "listedPostedOn": "2026-04-24"
+    },
+    "trans_min": {
+      "url": "https://www.house.mn.gov/comm/docs/56pfE6Rtg0uhGosJ1BoMxw.pdf",
+      "bytes": 185150,
+      "sha256": "99f826e2335120600aaca1f4b5bb1213c9a2b217d9ac85452544c3abe828023f",
+      "listedPostedOn": "2026-09-03"
+    },
+    "trans_txt_A2": {
+      "url": "https://www.house.mn.gov/comm/docs/ABBdHcTGGUSHRtRXyr-iUw.pdf",
+      "bytes": 102835,
+      "sha256": "abbdf4b2e7239b0b892b9ebc672ede92f6d1c5cf07b2cd377a684c86ba251a17",
+      "listedPostedOn": "2026-04-10"
+    },
+    "trans_txt_A3": {
+      "url": "https://www.house.mn.gov/comm/docs/0xo8SEysnEW5MwxbKUJxjg.pdf",
+      "bytes": 106705,
+      "sha256": "d8453dcf4481a5f33b5f4154e8efd77485afc2805cabba2211f7e2c5e79478d4",
+      "listedPostedOn": "2026-04-10"
+    },
+    "trans_roll_A2": {
+      "url": "https://www.house.mn.gov/comm/docs/AZx3n02Ks0mAL4vISeBTgA.pdf",
+      "bytes": 205629,
+      "sha256": "5e1977c76f5c98f3a8d6fb089901bac98141dafe345bf07520f0e296f3959c86",
+      "listedPostedOn": "2026-09-02"
+    },
+    "trans_roll_A3": {
+      "url": "https://www.house.mn.gov/comm/docs/mFtWMpBfL0ad4EIIRl7gmg.pdf",
+      "bytes": 206790,
+      "sha256": "9779b72de38120fd774c55a3f0d059d6c54e949ac934a57c23dd9805e5b46140",
+      "listedPostedOn": "2026-09-02"
+    },
+    "health_txt_A2": {
+      "url": "https://www.house.mn.gov/comm/docs/GKhHeyMUqEyc8wj_49ybdA.pdf",
+      "bytes": 102491,
+      "sha256": "fdea58995193e68d272f4deef5714104ebfb627e835e288a886556058d78d68b",
+      "listedPostedOn": "2026-03-16"
+    },
+    "health_roll_A2": {
+      "url": "https://www.house.mn.gov/comm/docs/eS-7pZqBhU6OCCvgZSOflQ.pdf",
+      "bytes": 67552,
+      "sha256": "3d3a78a49525f2b08feaf5a4baefb5212976d0c29fd7b770ebaeda1bd671a53c",
+      "listedPostedOn": "2026-03-31"
+    },
+    "meeting101814": {
+      "url": "https://www.house.mn.gov/committees/minutes/94012/101814",
+      "bytes": 83770,
+      "sha256": "50910a62c8cca5230110833d9ed20cfc9e75fd71f965762d5211c8657fd5f4fa"
+    },
+    "meeting101726": {
+      "url": "https://www.house.mn.gov/committees/minutes/94023/101726",
+      "bytes": 95789,
+      "sha256": "ae9a0ae828728648e4557be5bfb80319c59ce49072b160b5106003eea2a4f836"
+    },
+    "meeting101584": {
+      "url": "https://www.house.mn.gov/committees/minutes/94014/101584",
+      "bytes": 83302,
+      "sha256": "302752a0b91cc8b969d5cd12324a2e2dcc3f1eee5ae2e41fb5d1cc801b97c440"
+    }
+  },
+  "memberTable": [
+    {
+      "lrlId": "15504",
+      "rosterName": "Robbins, Kristin",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15504"
+    },
+    {
+      "lrlId": "15644",
+      "rosterName": "Schwartz, Erica",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15644"
+    },
+    {
+      "lrlId": "15627",
+      "rosterName": "Allen, Keith",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15627"
+    },
+    {
+      "lrlId": "15629",
+      "rosterName": "Duran, Jr., Bidal",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15629"
+    },
+    {
+      "lrlId": "15536",
+      "rosterName": "Novotny, Paul",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15536"
+    },
+    {
+      "lrlId": "15409",
+      "rosterName": "Rarick, Marion",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15409"
+    },
+    {
+      "lrlId": "15314",
+      "rosterName": "Scott, Peggy",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15314"
+    },
+    {
+      "lrlId": "15499",
+      "rosterName": "Wolgamott, Dan",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15499"
+    },
+    {
+      "lrlId": "15567",
+      "rosterName": "Coulter, Nathan",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15567"
+    },
+    {
+      "lrlId": "15563",
+      "rosterName": "Hanson, Jessica",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15563"
+    },
+    {
+      "lrlId": "15605",
+      "rosterName": "Hicks, Kimberly C",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15605"
+    },
+    {
+      "lrlId": "15512",
+      "rosterName": "Klevorn, Ginny",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15512"
+    },
+    {
+      "lrlId": "12268",
+      "rosterName": "Liebling, Tina",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=12268"
+    },
+    {
+      "lrlId": "15528",
+      "rosterName": "Noor, Mohamud",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15528"
+    },
+    {
+      "lrlId": "15436",
+      "rosterName": "Koznick, Jon",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15436"
+    },
+    {
+      "lrlId": "15618",
+      "rosterName": "Myers, Andrew",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15618"
+    },
+    {
+      "lrlId": "15301",
+      "rosterName": "Anderson, Paul H.",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301"
+    },
+    {
+      "lrlId": "15604",
+      "rosterName": "Fogelman, Marj J.",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15604"
+    },
+    {
+      "lrlId": "15591",
+      "rosterName": "Joy, Jim",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15591"
+    },
+    {
+      "lrlId": "15596",
+      "rosterName": "Murphy, Tom",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15596"
+    },
+    {
+      "lrlId": "15544",
+      "rosterName": "Olson, Bjorn",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15544"
+    },
+    {
+      "lrlId": "15623",
+      "rosterName": "Skraba, Roger J",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15623"
+    },
+    {
+      "lrlId": "15523",
+      "rosterName": "Tabke, Brad",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15523"
+    },
+    {
+      "lrlId": "15622",
+      "rosterName": "Rehm, Lucille",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15622"
+    },
+    {
+      "lrlId": "15633",
+      "rosterName": "Greene, Julie",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15633"
+    },
+    {
+      "lrlId": "15638",
+      "rosterName": "Jones, Katie",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15638"
+    },
+    {
+      "lrlId": "15465",
+      "rosterName": "Koegel, Erin",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15465"
+    },
+    {
+      "lrlId": "15619",
+      "rosterName": "Kraft, Larry",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15619"
+    },
+    {
+      "lrlId": "15654",
+      "rosterName": "Luger-Nikolai, Meg",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15654"
+    },
+    {
+      "lrlId": "15572",
+      "rosterName": "Sencer-Mura, Samantha",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15572"
+    },
+    {
+      "lrlId": "15367",
+      "rosterName": "Schomacker, Joe",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15367"
+    },
+    {
+      "lrlId": "15600",
+      "rosterName": "Gillman, Dawn",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15600"
+    },
+    {
+      "lrlId": "15428",
+      "rosterName": "Backer, Jeff",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15428"
+    },
+    {
+      "lrlId": "15347",
+      "rosterName": "Franson, Mary",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15347"
+    },
+    {
+      "lrlId": "15631",
+      "rosterName": "Gander, Steve",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15631"
+    },
+    {
+      "lrlId": "15632",
+      "rosterName": "Gordon, James",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15632"
+    },
+    {
+      "lrlId": "15603",
+      "rosterName": "Jacob, Steven E.",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15603"
+    },
+    {
+      "lrlId": "15592",
+      "rosterName": "Knudsen, Krista",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15592"
+    },
+    {
+      "lrlId": "15539",
+      "rosterName": "Keeler, Heather",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15539"
+    },
+    {
+      "lrlId": "15614",
+      "rosterName": "Curran, Brion",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15614"
+    },
+    {
+      "lrlId": "15396",
+      "rosterName": "Fischer, Peter",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15396"
+    },
+    {
+      "lrlId": "15542",
+      "rosterName": "Frederick, Luke",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15542"
+    },
+    {
+      "lrlId": "15634",
+      "rosterName": "Momanyi-Hiltsley, Huldah",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15634"
+    },
+    {
+      "lrlId": "15609",
+      "rosterName": "Norris, Matt",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15609"
+    },
+    {
+      "lrlId": "15625",
+      "rosterName": "Virnig, Bianca Ward",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15625"
+    }
+  ],
+  "questions": [
+    {
+      "candidateKey": "mn:house:94:2026R:94012/101814:2026-04-16:HF4252:H4252A8",
+      "committee": "Higher Education Finance and Policy",
+      "committeeId": "94012",
+      "meetingId": "101814",
+      "meetingOn": "2026-04-16",
+      "bill": "HF4252",
+      "amendment": "H4252A8",
+      "movedByLrlId": "15409",
+      "rollCallRequestedByLrlId": "15409",
+      "question": "Adopt H4252A8",
+      "proposalSummary": "Restrict governor appointment to a vacant University of Minnesota Board of Regents seat to a candidate recommended by the joint legislative committee when the legislature does not fill it.",
+      "onlyExactAmendment": true,
+      "kind": "committee_amendment",
+      "isFinalPassage": false,
+      "statedOutcome": "not_adopted",
+      "statedMinutesTally": {
+        "yea": 7,
+        "nay": 7
+      },
+      "normalizedCounts": {
+        "yea": 7,
+        "nay": 7
+      },
+      "sourceLocators": {
+        "officialMinutesPage": "meeting101814",
+        "officialMinutesOriginal": "first0",
+        "officialMinutesPdfPages": [
+          1,
+          2
+        ],
+        "officialMinutesLocatorHeading": "Committee minutes / HF4252A8 named roll call",
+        "originalRollSheet": "first7",
+        "originalRollSheetPdfPage": 1,
+        "exactAmendmentPdf": "first1"
+      },
+      "ballot": [
+        {
+          "lrlId": "15504",
+          "choice": "yea",
+          "minutesPrintedName": "ROBBINS, Kristin"
+        },
+        {
+          "lrlId": "15644",
+          "choice": "yea",
+          "minutesPrintedName": "SCHWARTZ, Erica"
+        },
+        {
+          "lrlId": "15627",
+          "choice": "yea",
+          "minutesPrintedName": "ALLEN, Keith"
+        },
+        {
+          "lrlId": "15629",
+          "choice": "yea",
+          "minutesPrintedName": "DURAN, Bidal"
+        },
+        {
+          "lrlId": "15536",
+          "choice": "yea",
+          "minutesPrintedName": "NOVOTNY, Paul"
+        },
+        {
+          "lrlId": "15409",
+          "choice": "yea",
+          "minutesPrintedName": "RARICK, Marion"
+        },
+        {
+          "lrlId": "15314",
+          "choice": "yea",
+          "minutesPrintedName": "SCOTT, Peggy"
+        },
+        {
+          "lrlId": "15499",
+          "choice": "nay",
+          "minutesPrintedName": "WOLGAMOTT, Dan"
+        },
+        {
+          "lrlId": "15567",
+          "choice": "nay",
+          "minutesPrintedName": "COULTER, Nathan"
+        },
+        {
+          "lrlId": "15563",
+          "choice": "nay",
+          "minutesPrintedName": "HANSON, Jessica"
+        },
+        {
+          "lrlId": "15605",
+          "choice": "nay",
+          "minutesPrintedName": "HICKS, Kim"
+        },
+        {
+          "lrlId": "15512",
+          "choice": "nay",
+          "minutesPrintedName": "KLEVORN, Ginny"
+        },
+        {
+          "lrlId": "12268",
+          "choice": "nay",
+          "minutesPrintedName": "LIEBLING, Tina"
+        },
+        {
+          "lrlId": "15528",
+          "choice": "nay",
+          "minutesPrintedName": "NOOR, Mohamud"
+        }
+      ],
+      "historicalFeatureEligible": false,
+      "parentAmendment": "H4252DE2"
+    },
+    {
+      "candidateKey": "mn:house:94:2026R:94012/101814:2026-04-16:HF4252:H4252A12",
+      "committee": "Higher Education Finance and Policy",
+      "committeeId": "94012",
+      "meetingId": "101814",
+      "meetingOn": "2026-04-16",
+      "bill": "HF4252",
+      "amendment": "H4252A12",
+      "movedByLrlId": "15567",
+      "rollCallRequestedByLrlId": "15567",
+      "question": "Adopt H4252A12",
+      "proposalSummary": "Replace the second 247,300,000 figure on page 40, line 28 of H4252DE2 with 307,300,000 and adjust associated amounts.",
+      "onlyExactAmendment": true,
+      "kind": "committee_amendment",
+      "isFinalPassage": false,
+      "statedOutcome": "not_adopted",
+      "statedMinutesTally": {
+        "yea": 7,
+        "nay": 7
+      },
+      "normalizedCounts": {
+        "yea": 7,
+        "nay": 7
+      },
+      "sourceLocators": {
+        "officialMinutesPage": "meeting101814",
+        "officialMinutesOriginal": "first0",
+        "officialMinutesPdfPages": [
+          2
+        ],
+        "officialMinutesLocatorHeading": "Committee minutes / HF4252A12 named roll call",
+        "originalRollSheet": "first8",
+        "originalRollSheetPdfPage": 1,
+        "exactAmendmentPdf": "first2"
+      },
+      "ballot": [
+        {
+          "lrlId": "15499",
+          "choice": "yea",
+          "minutesPrintedName": "WOLGAMOTT, Dan"
+        },
+        {
+          "lrlId": "15567",
+          "choice": "yea",
+          "minutesPrintedName": "COULTER, Nathan"
+        },
+        {
+          "lrlId": "15563",
+          "choice": "yea",
+          "minutesPrintedName": "HANSON, Jessica"
+        },
+        {
+          "lrlId": "15605",
+          "choice": "yea",
+          "minutesPrintedName": "HICKS, Kim"
+        },
+        {
+          "lrlId": "15512",
+          "choice": "yea",
+          "minutesPrintedName": "KLEVORN, Ginny"
+        },
+        {
+          "lrlId": "12268",
+          "choice": "yea",
+          "minutesPrintedName": "LIEBLING, Tina"
+        },
+        {
+          "lrlId": "15528",
+          "choice": "yea",
+          "minutesPrintedName": "NOOR, Mohamud"
+        },
+        {
+          "lrlId": "15504",
+          "choice": "nay",
+          "minutesPrintedName": "ROBBINS, Kristin"
+        },
+        {
+          "lrlId": "15644",
+          "choice": "nay",
+          "minutesPrintedName": "SCHWARTZ, Erica"
+        },
+        {
+          "lrlId": "15627",
+          "choice": "nay",
+          "minutesPrintedName": "ALLEN, Keith"
+        },
+        {
+          "lrlId": "15629",
+          "choice": "nay",
+          "minutesPrintedName": "DURAN, Bidal"
+        },
+        {
+          "lrlId": "15536",
+          "choice": "nay",
+          "minutesPrintedName": "NOVOTNY, Paul"
+        },
+        {
+          "lrlId": "15409",
+          "choice": "nay",
+          "minutesPrintedName": "RARICK, Marion"
+        },
+        {
+          "lrlId": "15314",
+          "choice": "nay",
+          "minutesPrintedName": "SCOTT, Peggy"
+        }
+      ],
+      "historicalFeatureEligible": false,
+      "parentAmendment": "H4252DE2"
+    },
+    {
+      "candidateKey": "mn:house:94:2026R:94012/101814:2026-04-16:HF4252:H4252A13",
+      "committee": "Higher Education Finance and Policy",
+      "committeeId": "94012",
+      "meetingId": "101814",
+      "meetingOn": "2026-04-16",
+      "bill": "HF4252",
+      "amendment": "H4252A13",
+      "movedByLrlId": "15567",
+      "rollCallRequestedByLrlId": "15567",
+      "question": "Adopt H4252A13",
+      "proposalSummary": "Revise University of Minnesota regents recruitment and nomination procedures and related processes.",
+      "onlyExactAmendment": true,
+      "kind": "committee_amendment",
+      "isFinalPassage": false,
+      "statedOutcome": "not_adopted",
+      "statedMinutesTally": {
+        "yea": 7,
+        "nay": 7
+      },
+      "normalizedCounts": {
+        "yea": 7,
+        "nay": 7
+      },
+      "sourceLocators": {
+        "officialMinutesPage": "meeting101814",
+        "officialMinutesOriginal": "first0",
+        "officialMinutesPdfPages": [
+          2
+        ],
+        "officialMinutesLocatorHeading": "Committee minutes / HF4252A13 named roll call",
+        "originalRollSheet": "first9",
+        "originalRollSheetPdfPage": 1,
+        "exactAmendmentPdf": "first3"
+      },
+      "ballot": [
+        {
+          "lrlId": "15499",
+          "choice": "yea",
+          "minutesPrintedName": "WOLGAMOTT, Dan"
+        },
+        {
+          "lrlId": "15567",
+          "choice": "yea",
+          "minutesPrintedName": "COULTER, Nathan"
+        },
+        {
+          "lrlId": "15563",
+          "choice": "yea",
+          "minutesPrintedName": "HANSON, Jessica"
+        },
+        {
+          "lrlId": "15605",
+          "choice": "yea",
+          "minutesPrintedName": "HICKS, Kim"
+        },
+        {
+          "lrlId": "15512",
+          "choice": "yea",
+          "minutesPrintedName": "KLEVORN, Ginny"
+        },
+        {
+          "lrlId": "12268",
+          "choice": "yea",
+          "minutesPrintedName": "LIEBLING, Tina"
+        },
+        {
+          "lrlId": "15528",
+          "choice": "yea",
+          "minutesPrintedName": "NOOR, Mohamud"
+        },
+        {
+          "lrlId": "15504",
+          "choice": "nay",
+          "minutesPrintedName": "ROBBINS, Kristin"
+        },
+        {
+          "lrlId": "15644",
+          "choice": "nay",
+          "minutesPrintedName": "SCHWARTZ, Erica"
+        },
+        {
+          "lrlId": "15627",
+          "choice": "nay",
+          "minutesPrintedName": "ALLEN, Keith"
+        },
+        {
+          "lrlId": "15629",
+          "choice": "nay",
+          "minutesPrintedName": "DURAN, Bidal"
+        },
+        {
+          "lrlId": "15536",
+          "choice": "nay",
+          "minutesPrintedName": "NOVOTNY, Paul"
+        },
+        {
+          "lrlId": "15409",
+          "choice": "nay",
+          "minutesPrintedName": "RARICK, Marion"
+        },
+        {
+          "lrlId": "15314",
+          "choice": "nay",
+          "minutesPrintedName": "SCOTT, Peggy"
+        }
+      ],
+      "historicalFeatureEligible": false,
+      "parentAmendment": "H4252DE2"
+    },
+    {
+      "candidateKey": "mn:house:94:2026R:94012/101814:2026-04-16:HF4252:H4252A14",
+      "committee": "Higher Education Finance and Policy",
+      "committeeId": "94012",
+      "meetingId": "101814",
+      "meetingOn": "2026-04-16",
+      "bill": "HF4252",
+      "amendment": "H4252A14",
+      "movedByLrlId": "15627",
+      "rollCallRequestedByLrlId": "15567",
+      "question": "Adopt H4252A14",
+      "proposalSummary": "Modify State Grant assigned family responsibility and surplus-appropriation rules; update the specified budget line from 247,300,000 to 257,300,000.",
+      "onlyExactAmendment": true,
+      "kind": "committee_amendment",
+      "isFinalPassage": false,
+      "statedOutcome": "not_adopted",
+      "statedMinutesTally": {
+        "yea": 7,
+        "nay": 7
+      },
+      "normalizedCounts": {
+        "yea": 7,
+        "nay": 7
+      },
+      "sourceLocators": {
+        "officialMinutesPage": "meeting101814",
+        "officialMinutesOriginal": "first0",
+        "officialMinutesPdfPages": [
+          2,
+          3
+        ],
+        "officialMinutesLocatorHeading": "Committee minutes / HF4252A14 named roll call",
+        "originalRollSheet": "first10",
+        "originalRollSheetPdfPage": 1,
+        "exactAmendmentPdf": "first4"
+      },
+      "ballot": [
+        {
+          "lrlId": "15504",
+          "choice": "yea",
+          "minutesPrintedName": "ROBBINS, Kristin"
+        },
+        {
+          "lrlId": "15644",
+          "choice": "yea",
+          "minutesPrintedName": "SCHWARTZ, Erica"
+        },
+        {
+          "lrlId": "15627",
+          "choice": "yea",
+          "minutesPrintedName": "ALLEN, Keith"
+        },
+        {
+          "lrlId": "15629",
+          "choice": "yea",
+          "minutesPrintedName": "DURAN, Bidal"
+        },
+        {
+          "lrlId": "15536",
+          "choice": "yea",
+          "minutesPrintedName": "NOVOTNY, Paul"
+        },
+        {
+          "lrlId": "15409",
+          "choice": "yea",
+          "minutesPrintedName": "RARICK, Marion"
+        },
+        {
+          "lrlId": "15314",
+          "choice": "yea",
+          "minutesPrintedName": "SCOTT, Peggy"
+        },
+        {
+          "lrlId": "15499",
+          "choice": "nay",
+          "minutesPrintedName": "WOLGAMOTT, Dan"
+        },
+        {
+          "lrlId": "15567",
+          "choice": "nay",
+          "minutesPrintedName": "COULTER, Nathan"
+        },
+        {
+          "lrlId": "15563",
+          "choice": "nay",
+          "minutesPrintedName": "HANSON, Jessica"
+        },
+        {
+          "lrlId": "15605",
+          "choice": "nay",
+          "minutesPrintedName": "HICKS, Kim"
+        },
+        {
+          "lrlId": "15512",
+          "choice": "nay",
+          "minutesPrintedName": "KLEVORN, Ginny"
+        },
+        {
+          "lrlId": "12268",
+          "choice": "nay",
+          "minutesPrintedName": "LIEBLING, Tina"
+        },
+        {
+          "lrlId": "15528",
+          "choice": "nay",
+          "minutesPrintedName": "NOOR, Mohamud"
+        }
+      ],
+      "historicalFeatureEligible": false,
+      "parentAmendment": "H4252DE2"
+    },
+    {
+      "candidateKey": "mn:house:94:2026R:94012/101814:2026-04-16:HF4252:H4252A15",
+      "committee": "Higher Education Finance and Policy",
+      "committeeId": "94012",
+      "meetingId": "101814",
+      "meetingOn": "2026-04-16",
+      "bill": "HF4252",
+      "amendment": "H4252A15",
+      "movedByLrlId": "15409",
+      "rollCallRequestedByLrlId": "15567",
+      "question": "Adopt H4252A15",
+      "proposalSummary": "Change specified scholarship and institutional financial-aid family adjusted gross income thresholds from below $80,000 to below $70,000, with other State Grant provisions.",
+      "onlyExactAmendment": true,
+      "kind": "committee_amendment",
+      "isFinalPassage": false,
+      "statedOutcome": "not_adopted",
+      "statedMinutesTally": {
+        "yea": 7,
+        "nay": 7
+      },
+      "normalizedCounts": {
+        "yea": 7,
+        "nay": 7
+      },
+      "sourceLocators": {
+        "officialMinutesPage": "meeting101814",
+        "officialMinutesOriginal": "first0",
+        "officialMinutesPdfPages": [
+          3
+        ],
+        "officialMinutesLocatorHeading": "Committee minutes / HF4252A15 named roll call",
+        "originalRollSheet": "first11",
+        "originalRollSheetPdfPage": 1,
+        "exactAmendmentPdf": "first5"
+      },
+      "ballot": [
+        {
+          "lrlId": "15504",
+          "choice": "yea",
+          "minutesPrintedName": "ROBBINS, Kristin"
+        },
+        {
+          "lrlId": "15644",
+          "choice": "yea",
+          "minutesPrintedName": "SCHWARTZ, Erica"
+        },
+        {
+          "lrlId": "15627",
+          "choice": "yea",
+          "minutesPrintedName": "ALLEN, Keith"
+        },
+        {
+          "lrlId": "15629",
+          "choice": "yea",
+          "minutesPrintedName": "DURAN, Bidal"
+        },
+        {
+          "lrlId": "15536",
+          "choice": "yea",
+          "minutesPrintedName": "NOVOTNY, Paul"
+        },
+        {
+          "lrlId": "15409",
+          "choice": "yea",
+          "minutesPrintedName": "RARICK, Marion"
+        },
+        {
+          "lrlId": "15314",
+          "choice": "yea",
+          "minutesPrintedName": "SCOTT, Peggy"
+        },
+        {
+          "lrlId": "15499",
+          "choice": "nay",
+          "minutesPrintedName": "WOLGAMOTT, Dan"
+        },
+        {
+          "lrlId": "15567",
+          "choice": "nay",
+          "minutesPrintedName": "COULTER, Nathan"
+        },
+        {
+          "lrlId": "15563",
+          "choice": "nay",
+          "minutesPrintedName": "HANSON, Jessica"
+        },
+        {
+          "lrlId": "15605",
+          "choice": "nay",
+          "minutesPrintedName": "HICKS, Kim"
+        },
+        {
+          "lrlId": "15512",
+          "choice": "nay",
+          "minutesPrintedName": "KLEVORN, Ginny"
+        },
+        {
+          "lrlId": "12268",
+          "choice": "nay",
+          "minutesPrintedName": "LIEBLING, Tina"
+        },
+        {
+          "lrlId": "15528",
+          "choice": "nay",
+          "minutesPrintedName": "NOOR, Mohamud"
+        }
+      ],
+      "historicalFeatureEligible": false,
+      "parentAmendment": "H4252DE2"
+    },
+    {
+      "candidateKey": "mn:house:94:2026R:94012/101814:2026-04-16:HF4252:H4252A16",
+      "committee": "Higher Education Finance and Policy",
+      "committeeId": "94012",
+      "meetingId": "101814",
+      "meetingOn": "2026-04-16",
+      "bill": "HF4252",
+      "amendment": "H4252A16",
+      "movedByLrlId": "15314",
+      "rollCallRequestedByLrlId": "15314",
+      "question": "Adopt H4252A16",
+      "proposalSummary": "Prohibit specified tax-funded state financial assistance to noncitizens who are undocumented or otherwise not lawfully present.",
+      "onlyExactAmendment": true,
+      "kind": "committee_amendment",
+      "isFinalPassage": false,
+      "statedOutcome": "not_adopted",
+      "statedMinutesTally": {
+        "yea": 7,
+        "nay": 7
+      },
+      "normalizedCounts": {
+        "yea": 7,
+        "nay": 7
+      },
+      "sourceLocators": {
+        "officialMinutesPage": "meeting101814",
+        "officialMinutesOriginal": "first0",
+        "officialMinutesPdfPages": [
+          3
+        ],
+        "officialMinutesLocatorHeading": "Committee minutes / HF4252A16 named roll call",
+        "originalRollSheet": "first12",
+        "originalRollSheetPdfPage": 1,
+        "exactAmendmentPdf": "first6"
+      },
+      "ballot": [
+        {
+          "lrlId": "15504",
+          "choice": "yea",
+          "minutesPrintedName": "ROBBINS, Kristin"
+        },
+        {
+          "lrlId": "15644",
+          "choice": "yea",
+          "minutesPrintedName": "SCHWARTZ, Erica"
+        },
+        {
+          "lrlId": "15627",
+          "choice": "yea",
+          "minutesPrintedName": "ALLEN, Keith"
+        },
+        {
+          "lrlId": "15629",
+          "choice": "yea",
+          "minutesPrintedName": "DURAN, Bidal"
+        },
+        {
+          "lrlId": "15536",
+          "choice": "yea",
+          "minutesPrintedName": "NOVOTNY, Paul"
+        },
+        {
+          "lrlId": "15409",
+          "choice": "yea",
+          "minutesPrintedName": "RARICK, Marion"
+        },
+        {
+          "lrlId": "15314",
+          "choice": "yea",
+          "minutesPrintedName": "SCOTT, Peggy"
+        },
+        {
+          "lrlId": "15499",
+          "choice": "nay",
+          "minutesPrintedName": "WOLGAMOTT, Dan"
+        },
+        {
+          "lrlId": "15567",
+          "choice": "nay",
+          "minutesPrintedName": "COULTER, Nathan"
+        },
+        {
+          "lrlId": "15563",
+          "choice": "nay",
+          "minutesPrintedName": "HANSON, Jessica"
+        },
+        {
+          "lrlId": "15605",
+          "choice": "nay",
+          "minutesPrintedName": "HICKS, Kim"
+        },
+        {
+          "lrlId": "15512",
+          "choice": "nay",
+          "minutesPrintedName": "KLEVORN, Ginny"
+        },
+        {
+          "lrlId": "12268",
+          "choice": "nay",
+          "minutesPrintedName": "LIEBLING, Tina"
+        },
+        {
+          "lrlId": "15528",
+          "choice": "nay",
+          "minutesPrintedName": "NOOR, Mohamud"
+        }
+      ],
+      "historicalFeatureEligible": false,
+      "parentAmendment": "H4252DE2"
+    },
+    {
+      "candidateKey": "mn:house:94:2026R:94023/101726:2026-04-13:HF4449:H4449A2",
+      "committee": "Transportation Finance and Policy",
+      "committeeId": "94023",
+      "meetingId": "101726",
+      "meetingOn": "2026-04-13",
+      "bill": "HF4449",
+      "amendment": "H4449A2",
+      "movedByLrlId": "15544",
+      "rollCallRequestedByLrlId": "15544",
+      "question": "Adopt H4449A2",
+      "proposalSummary": "Exempt highway projects predominantly designed to address a documented safety issue from the specified prohibition.",
+      "onlyExactAmendment": true,
+      "kind": "committee_amendment",
+      "isFinalPassage": false,
+      "statedOutcome": "not_adopted",
+      "statedMinutesTally": {
+        "yea": 8,
+        "nay": 8
+      },
+      "normalizedCounts": {
+        "yea": 8,
+        "nay": 8
+      },
+      "sourceLocators": {
+        "officialMinutesPage": "meeting101726",
+        "officialMinutesOriginal": "trans_min",
+        "officialMinutesPdfPages": [
+          2
+        ],
+        "officialMinutesLocatorHeading": "Committee minutes / H4449A2 named roll call",
+        "originalRollSheet": "trans_roll_A2",
+        "originalRollSheetPdfPage": 1,
+        "exactAmendmentPdf": "trans_txt_A2"
+      },
+      "ballot": [
+        {
+          "lrlId": "15436",
+          "choice": "yea",
+          "minutesPrintedName": "Koznick"
+        },
+        {
+          "lrlId": "15618",
+          "choice": "yea",
+          "minutesPrintedName": "Myers"
+        },
+        {
+          "lrlId": "15301",
+          "choice": "yea",
+          "minutesPrintedName": "Anderson"
+        },
+        {
+          "lrlId": "15604",
+          "choice": "yea",
+          "minutesPrintedName": "Fogelman"
+        },
+        {
+          "lrlId": "15591",
+          "choice": "yea",
+          "minutesPrintedName": "Joy"
+        },
+        {
+          "lrlId": "15596",
+          "choice": "yea",
+          "minutesPrintedName": "Murphy"
+        },
+        {
+          "lrlId": "15544",
+          "choice": "yea",
+          "minutesPrintedName": "Olson"
+        },
+        {
+          "lrlId": "15623",
+          "choice": "yea",
+          "minutesPrintedName": "Skraba"
+        },
+        {
+          "lrlId": "15523",
+          "choice": "nay",
+          "minutesPrintedName": "Tabke"
+        },
+        {
+          "lrlId": "15622",
+          "choice": "nay",
+          "minutesPrintedName": "Rehm"
+        },
+        {
+          "lrlId": "15633",
+          "choice": "nay",
+          "minutesPrintedName": "Greene"
+        },
+        {
+          "lrlId": "15638",
+          "choice": "nay",
+          "minutesPrintedName": "Jones"
+        },
+        {
+          "lrlId": "15465",
+          "choice": "nay",
+          "minutesPrintedName": "Koegel"
+        },
+        {
+          "lrlId": "15619",
+          "choice": "nay",
+          "minutesPrintedName": "Kraft"
+        },
+        {
+          "lrlId": "15654",
+          "choice": "nay",
+          "minutesPrintedName": "Luger-Nikolai"
+        },
+        {
+          "lrlId": "15572",
+          "choice": "nay",
+          "minutesPrintedName": "Sencer-Mura"
+        }
+      ],
+      "historicalFeatureEligible": false,
+      "billContext": "HF4449 after adoption of H4449A4; compiled text not certified.",
+      "sourceCaveat": "Meeting index misnames the roll-sheet attachment HF 4492A2; internal title, date, bill and roll column headings explicitly identify HF 4449 / H4449A2, with named ballot matching minutes."
+    },
+    {
+      "candidateKey": "mn:house:94:2026R:94023/101726:2026-04-13:HF4449:H4449A3",
+      "committee": "Transportation Finance and Policy",
+      "committeeId": "94023",
+      "meetingId": "101726",
+      "meetingOn": "2026-04-13",
+      "bill": "HF4449",
+      "amendment": "H4449A3",
+      "movedByLrlId": "15436",
+      "rollCallRequestedByLrlId": "15436",
+      "question": "Adopt H4449A3",
+      "proposalSummary": "Exempt highway projects wholly or substantially in a city opting out of framework consistency by council resolution or a majority referendum vote.",
+      "onlyExactAmendment": true,
+      "kind": "committee_amendment",
+      "isFinalPassage": false,
+      "statedOutcome": "not_adopted",
+      "statedMinutesTally": {
+        "yea": 8,
+        "nay": 8
+      },
+      "normalizedCounts": {
+        "yea": 8,
+        "nay": 8
+      },
+      "sourceLocators": {
+        "officialMinutesPage": "meeting101726",
+        "officialMinutesOriginal": "trans_min",
+        "officialMinutesPdfPages": [
+          2
+        ],
+        "officialMinutesLocatorHeading": "Committee minutes / H4449A3 named roll call",
+        "originalRollSheet": "trans_roll_A3",
+        "originalRollSheetPdfPage": 1,
+        "exactAmendmentPdf": "trans_txt_A3"
+      },
+      "ballot": [
+        {
+          "lrlId": "15436",
+          "choice": "yea",
+          "minutesPrintedName": "Koznick"
+        },
+        {
+          "lrlId": "15618",
+          "choice": "yea",
+          "minutesPrintedName": "Myers"
+        },
+        {
+          "lrlId": "15301",
+          "choice": "yea",
+          "minutesPrintedName": "Anderson"
+        },
+        {
+          "lrlId": "15604",
+          "choice": "yea",
+          "minutesPrintedName": "Fogelman"
+        },
+        {
+          "lrlId": "15591",
+          "choice": "yea",
+          "minutesPrintedName": "Joy"
+        },
+        {
+          "lrlId": "15596",
+          "choice": "yea",
+          "minutesPrintedName": "Murphy"
+        },
+        {
+          "lrlId": "15544",
+          "choice": "yea",
+          "minutesPrintedName": "Olson"
+        },
+        {
+          "lrlId": "15623",
+          "choice": "yea",
+          "minutesPrintedName": "Skraba"
+        },
+        {
+          "lrlId": "15523",
+          "choice": "nay",
+          "minutesPrintedName": "Tabke"
+        },
+        {
+          "lrlId": "15622",
+          "choice": "nay",
+          "minutesPrintedName": "Rehm"
+        },
+        {
+          "lrlId": "15633",
+          "choice": "nay",
+          "minutesPrintedName": "Greene"
+        },
+        {
+          "lrlId": "15638",
+          "choice": "nay",
+          "minutesPrintedName": "Jones"
+        },
+        {
+          "lrlId": "15465",
+          "choice": "nay",
+          "minutesPrintedName": "Koegel"
+        },
+        {
+          "lrlId": "15619",
+          "choice": "nay",
+          "minutesPrintedName": "Kraft"
+        },
+        {
+          "lrlId": "15654",
+          "choice": "nay",
+          "minutesPrintedName": "Luger-Nikolai"
+        },
+        {
+          "lrlId": "15572",
+          "choice": "nay",
+          "minutesPrintedName": "Sencer-Mura"
+        }
+      ],
+      "historicalFeatureEligible": false,
+      "billContext": "HF4449 after adoption of H4449A4; compiled text not certified."
+    },
+    {
+      "candidateKey": "mn:house:94:2026R:94014/101584:2026-03-17:HF4101:H4101A2",
+      "committee": "Human Services Finance and Policy",
+      "committeeId": "94014",
+      "meetingId": "101584",
+      "meetingOn": "2026-03-17",
+      "bill": "HF4101",
+      "amendment": "H4101A2",
+      "movedByLrlId": "15367",
+      "rollCallRequestedByLrlId": "15528",
+      "question": "Adopt H4101A2",
+      "proposalSummary": "Reduce the department operating fund by 10% in a fiscal year if the commissioner missed the preceding September 1 reporting requirement.",
+      "onlyExactAmendment": true,
+      "kind": "committee_amendment",
+      "isFinalPassage": false,
+      "statedOutcome": "not_adopted",
+      "statedMinutesTally": {
+        "yea": 9,
+        "nay": 8,
+        "abstain": 1
+      },
+      "normalizedCounts": {
+        "yea": 9,
+        "nay": 8,
+        "unresolved_nonbinary": 1
+      },
+      "sourceLocators": {
+        "officialMinutesPage": "meeting101584",
+        "officialMinutesOriginal": null,
+        "officialMinutesPdfPages": null,
+        "officialMinutesLocatorHeading": "Committee minutes / H4101A2 named roll call",
+        "originalRollSheet": "health_roll_A2",
+        "originalRollSheetPdfPage": 1,
+        "exactAmendmentPdf": "health_txt_A2"
+      },
+      "ballot": [
+        {
+          "lrlId": "15367",
+          "choice": "yea",
+          "minutesPrintedName": "SCHOMACKER, Joe, Chair"
+        },
+        {
+          "lrlId": "15600",
+          "choice": "yea",
+          "minutesPrintedName": "GILLMAN, Dawn, Vice Chair"
+        },
+        {
+          "lrlId": "15428",
+          "choice": "yea",
+          "minutesPrintedName": "BACKER, Jeff"
+        },
+        {
+          "lrlId": "15347",
+          "choice": "yea",
+          "minutesPrintedName": "FRANSON, Mary"
+        },
+        {
+          "lrlId": "15631",
+          "choice": "yea",
+          "minutesPrintedName": "GANDER, Steve"
+        },
+        {
+          "lrlId": "15632",
+          "choice": "yea",
+          "minutesPrintedName": "GORDON, Jimmy"
+        },
+        {
+          "lrlId": "15603",
+          "choice": "yea",
+          "minutesPrintedName": "JACOB, Steve"
+        },
+        {
+          "lrlId": "15592",
+          "choice": "yea",
+          "minutesPrintedName": "KNUDSEN, Krista"
+        },
+        {
+          "lrlId": "15596",
+          "choice": "yea",
+          "minutesPrintedName": "MURPHY, Tom"
+        },
+        {
+          "lrlId": "15528",
+          "choice": "nay",
+          "minutesPrintedName": "NOOR, Mohamud, Chair"
+        },
+        {
+          "lrlId": "15539",
+          "choice": "nay",
+          "minutesPrintedName": "KEELER, Heather, Vice Chair"
+        },
+        {
+          "lrlId": "15614",
+          "choice": "nay",
+          "minutesPrintedName": "CURRAN, Brion"
+        },
+        {
+          "lrlId": "15396",
+          "choice": "nay",
+          "minutesPrintedName": "FISCHER, Peter"
+        },
+        {
+          "lrlId": "15542",
+          "choice": "nay",
+          "minutesPrintedName": "FREDERICK, Luke"
+        },
+        {
+          "lrlId": "15634",
+          "choice": "nay",
+          "minutesPrintedName": "MOMANYI-HILTSLEY, Huldah"
+        },
+        {
+          "lrlId": "15609",
+          "choice": "nay",
+          "minutesPrintedName": "NORRIS, Matt"
+        },
+        {
+          "lrlId": "15625",
+          "choice": "nay",
+          "minutesPrintedName": "VIRNIG, Bianca"
+        },
+        {
+          "lrlId": "15605",
+          "choice": "unresolved_nonbinary",
+          "minutesPrintedName": "HICKS, Kim"
+        }
+      ],
+      "historicalFeatureEligible": false,
+      "sourceCaveat": "Minutes list Hicks as excused in attendance and Abstain at roll call; standalone ballot grid marks Absent. Preserved source labels and no assigned binary or normalized abstain choice. 9–8 and stated outcome independently agree; do not infer why it failed. The index-linked minutes PDF is an unrelated 2025 committee meeting (see excluded source receipt); the named 2026 minutes are verified in official HTML.",
+      "sourceSpecificNonbinary": {
+        "lrlId": "15605",
+        "meetingMinutesRollCall": "abstain",
+        "meetingMinutesOpening": "excused",
+        "standaloneRollSheet": "absent",
+        "normalized": "unresolved_nonbinary"
+      }
+    }
+  ],
+  "excludedSourceReceipts": {
+    "health_min": {
+      "url": "https://www.house.mn.gov/comm/docs/5PxWXILV00iaiIQGD3Z4KA.pdf",
+      "bytes": 133890,
+      "sha256": "8d791e3847645027f17c1abdddbaa2cbe2eeaaabba7f30c4e82f736f37ef1366",
+      "listedPostedOn": "2026-03-31",
+      "reason": "Official March 17, 2026 meeting index attachment is mislabeled: PDF p.1 identifies the March 17, 2025 Elections Finance and Government Operations Committee meeting. Use the 2026 Human Services HTML minutes and separate roll sheet instead."
+    }
+  }
+}
