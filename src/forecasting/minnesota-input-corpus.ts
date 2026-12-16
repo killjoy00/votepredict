@@ -90,12 +90,11 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
     const scoped=(await client.query<Target>(TARGET,[r.membershipId,r.billId])).rows;
     if(scoped.length!==1) throw new Error('Exact Minnesota membership and target bill in the same session required');
     const t=scoped[0];
-    const [stored,votes,versions,authors]=await Promise.all([
-      client.query<SourceRow>(STORED,[t.legislatorId,r.billId,limit+1]),
-      client.query<SourceRow>(VOTES,[t.legislatorId,limit+1]),
-      client.query<SourceRow>(VERSIONS,[r.billId,limit+1]),
-      client.query<SourceRow>(AUTHORSHIP,[t.legislatorId,r.billId,limit+1]),
-    ]);
+    // A single transaction client runs one statement at a time.
+    const stored=await client.query<SourceRow>(STORED,[t.legislatorId,r.billId,limit+1]);
+    const votes=await client.query<SourceRow>(VOTES,[t.legislatorId,limit+1]);
+    const versions=await client.query<SourceRow>(VERSIONS,[r.billId,limit+1]);
+    const authors=await client.query<SourceRow>(AUTHORSHIP,[t.legislatorId,r.billId,limit+1]);
     if(stored.rows.length>limit||votes.rows.length>limit||versions.rows.length>limit||authors.rows.length>limit) throw new Error('Minnesota selection exceeded its bounded limit; no partial payload returned');
     const rows=[...stored.rows.map(x=>normalize(x,t.lrlId,false)),...votes.rows.map(x=>normalize(x,t.lrlId,true)),
       ...versions.rows.map((v):MinnesotaInputObservation=>({key:'version:'+v.id,family:'bill_version',lrlId:null,
