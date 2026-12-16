@@ -1,0 +1,103 @@
+{
+  "schema": "mn-cfb-report-input-originals-v1",
+  "verifiedBy": "2026-12-16T23:41:35.871Z",
+  "historicalPublicBy": null,
+  "records": [
+    {
+      "lrlId": "15649",
+      "name": "Doron Clark",
+      "senateDistrict": 60,
+      "filerRegistrationNumber": "19196",
+      "versionKey": "19196:25:pcc:YE:0:0",
+      "periodStart": "2025-02-18",
+      "periodEnd": "2025-12-31",
+      "receivedOn": "2026-01-28",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=19196&amend=0",
+        "sha256": "e6787a30a2aee8cd794255cc52b68d6ada9bc29daf22291c471b917d1c667a6b",
+        "bytes": 24452,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15649",
+        "sha256": "c61f8bc8f32bbb267ef905d836fb2dda3128a23f6b0f1c5cc91fa8cec36cb73d",
+        "bytes": 143371,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 1513860,
+        "expendituresAndDisbursementsCents": 250544,
+        "endingCashCents": 1973158,
+        "loansOutstandingCents": 0,
+        "unpaidObligationsCents": 0
+      }
+    },
+    {
+      "lrlId": "15653",
+      "name": "Michael Holmstrom Jr.",
+      "senateDistrict": 29,
+      "filerRegistrationNumber": "19229",
+      "versionKey": "19229:25:pcc:YE:0:0",
+      "periodStart": "2025-11-20",
+      "periodEnd": "2025-12-31",
+      "receivedOn": "2026-02-01",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=19229&amend=0",
+        "sha256": "115af8ec4d2fcf19323ae88cc2e858f1d1cda00c03e9ca994bf31e2070335289",
+        "bytes": 18020,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15653",
+        "sha256": "48feb45afc6694027ff6075f2ef23c6f0c4a39578757b0528d634674182962de",
+        "bytes": 120890,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 105200,
+        "expendituresAndDisbursementsCents": 62150,
+        "endingCashCents": 1639308,
+        "loansOutstandingCents": 0,
+        "unpaidObligationsCents": 93500
+      }
+    },
+    {
+      "lrlId": "15620",
+      "name": "Amanda Hemmingsen-Jaeger",
+      "senateDistrict": 47,
+      "filerRegistrationNumber": "19233",
+      "versionKey": "19233:25:pcc:YE:0:0",
+      "periodStart": "2025-11-20",
+      "periodEnd": "2025-12-31",
+      "receivedOn": "2026-01-31",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum=19233&amend=0",
+        "sha256": "49c40d0255ffc20e8ae7b13237f84c9c000753807788108f804daa45a0e7eb4e",
+        "bytes": 18085,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15620",
+        "sha256": "95c8045119e7ce7e971f08f59bb7d1a6fdb4f8fb1c97dfb55830b3ca605e8d6a",
+        "bytes": 158050,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 665643,
+        "expendituresAndDisbursementsCents": 59165,
+        "endingCashCents": 2104669,
+        "loansOutstandingCents": 0,
+        "unpaidObligationsCents": 0
+      }
+    }
+  ]
+}
