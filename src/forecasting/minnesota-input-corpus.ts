@@ -1,7 +1,6 @@
 import type { PoolClient } from 'pg';
-import committee from '../../data/evidence/mn-house-committee-amendment-context-v1.json';
-import senate from '../../data/evaluation/senate-2026-null-bill-official-candidates-20261216.json';
-import { readMinnesotaHouseCommitteeEvidence } from '../evidence/minnesota-house-committee-evidence';
+import { readMinnesotaHouseOriginalInput } from './minnesota-house-original-input';
+import { readMinnesotaSenateOriginalInput } from './minnesota-senate-original-input';
 import { readMinnesotaProjectedResearchContext } from '../evidence/minnesota-projected-research-access';
 import { prepareMinnesotaForecastInput, type MinnesotaInputFamily, type MinnesotaInputObservation, type MinnesotaInputRequest } from './minnesota-input-preview';
 
@@ -113,23 +112,9 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
           source:{url:s.url,sha256:s.sha256??null,recordRef:record.key},question:record.exactQuestion??null,
           excerpt:null,choice:record.recordedChoice,usableAfter:null,hold:'public_timing_unproved'});
       }
-      for(const q of committee.questions){
-        const result=readMinnesotaHouseCommitteeEvidence({lrlId:t.lrlId,bill:q.bill,amendment:q.amendment,meetingOn:q.meetingOn});
-        if(!result.observation||!result.question)continue;
-        const original=result.question.sources.find(s=>s.kind==='namedRollSheet');
-        if(!original)throw new Error('House committee row is missing the marked original');
-        const key=[q.meetingOn,q.bill,q.amendment,t.lrlId].join(':');
-        rows.push({key,family:'committee_original',lrlId:t.lrlId,proposalKey:q.bill,source:{url:original.url,sha256:original.sha256,recordRef:key},
-          question:q.amendment,excerpt:null,choice:result.observation.choice,usableAfter:null,
-          hold:result.status==='source_conflict_held'?'source_conflict':'public_timing_unproved'});
-      }
+      rows.push(...await readMinnesotaHouseOriginalInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
     }
-    if(t.sessionSlug==='2025-2026')for(const c of senate.candidates.filter(c=>c.billIdentifier===t.identifier)){
-      const s=senate.sources[c.date as keyof typeof senate.sources],key=[c.date,c.billIdentifier,c.amendmentId,c.event].join(':');
-      if(!s)throw new Error('Senate link candidate is missing its pinned source');
-      rows.push({key,family:'senate_bill_link_candidate',lrlId:null,proposalKey:r.billId,source:{url:s.url,sha256:s.sha256,recordRef:key},
-        question:c.questionText,excerpt:null,choice:null,usableAfter:null,hold:'identity_or_question_unproved'});
-    }
+    if(t.lrlId)rows.push(...await readMinnesotaSenateOriginalInput(client,{legislatorId:t.legislatorId,lrlId:t.lrlId}));
     return rows;
   });
 }

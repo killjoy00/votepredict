@@ -1,0 +1,11 @@
+{
+  "schema": "mn-house-committee-input-attachment-v1",
+  "manifestSha256": "c9ec5cf2c04ef9e45ccc9888b7b9ee1cf2736abb79c5f16f92d8f519f13a71ed",
+  "archiveSha256": "4c3ad9017c592ad77b2669eaf55291731a2204b76a37afd4deff0b3ffa9c4f4e",
+  "verifiedBy": "2026-12-16T22:25:17.553Z",
+  "historicalPublicBy": null,
+  "verifiedSourceBytes": 24,
+  "exactMotions": 9,
+  "namedBinary": 133,
+  "heldNonbinary": 1
+}

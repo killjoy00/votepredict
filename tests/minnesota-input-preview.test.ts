@@ -36,7 +36,7 @@ test('the repo/DB preview boundary preserves source families and holds',async()=
   const retained={id:'123',kind:'fact',subtype:'candidate_contribution_record',proposalKey:null,question:'Filing',excerpt:null,choice:'yea',
     url:'https://cfb.mn.gov/record',sha:'c'.repeat(64),fetched:'2026-12-10T00:00:00Z',admitted:'2026-12-11T00:00:00Z',published:null,event_day:null};
   const version={...retained,id:'v1',question:'version-1',proposalKey:'b',published:'2026-12-09T12:00:00Z'};
-  const db={query:async(q:string)=>({rows:q.includes('FROM evidence_items')?[retained]:q.includes('FROM bill_versions')?[version]:(q.includes('FROM member_votes')||q.includes('FROM senate_bill_authors'))?[]:[scoped]})};
+  const db={query:async(q:string)=>({rows:q.includes('FROM evidence_items')?[retained]:q.includes('FROM bill_versions')?[version]:(q.includes('FROM member_votes')||q.includes('FROM senate_bill_authors')||q.includes('CROSS JOIN LATERAL'))?[]:[scoped]})};
   const preview=await previewRetainedMinnesotaInput(db as never,request);
   assert.equal(preview.modelInput.observations.length,2);
   const row=preview.modelInput.observations.find(x=>x.family==='finance');

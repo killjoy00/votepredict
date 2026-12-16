@@ -1,0 +1,75 @@
+{
+  "schema": "mn-senate-official-input-attachment-v1",
+  "sourceManifestSha256": "f055472b0abc6a99184bccc39423b6630b3d1cb5636cbf866eff37c756fa461e",
+  "verifiedBy": "2026-12-16T22:22:09.523Z",
+  "originalZipSha256": "9970281f99b4e17902036524eee487848730f16bd79b30761cb64da06a4ee57c",
+  "historicalPublicBy": null,
+  "records": [
+    {
+      "key": "mn-senate:2025-04-29:SF2077:A58:42:aee8ea04c1e09cbb",
+      "originalSha256": "54061a78ab7e5a84ea59f5ab6d51c052bcb79ac2ced9ed7c3a7057b369257df8",
+      "ballotSha256": "9de2f2e7c86531d7bafab34385c7ad62bed40943edcaaa48e173cfc7d43f3ec8",
+      "namedChoices": 66
+    },
+    {
+      "key": "mn-senate:2026-04-21:SF4282:A-4:384:921d839be99a73c2",
+      "originalSha256": "e031be72ee486ab7ae137bc25f37ce006b07fbdf29b40e94b67ea5255222325e",
+      "ballotSha256": "f936ddbc49130c732ebe55a211025ca33b566808042a7e90cc03d083fdb00c66",
+      "namedChoices": 67
+    },
+    {
+      "key": "mn-senate:2026-04-21:SF4760:A11:371:0d1c2e411c5dd1ac",
+      "originalSha256": "e031be72ee486ab7ae137bc25f37ce006b07fbdf29b40e94b67ea5255222325e",
+      "ballotSha256": "5e9673eb513eef1dbe0f65832700b9ba4051355b17c7201c88c4dc5520130f2a",
+      "namedChoices": 67
+    },
+    {
+      "key": "mn-senate:2026-04-29:HF4188:A-6:35:ecc372996b7a08ce",
+      "originalSha256": "3ac0292f7ac6b68639efd9d0ece6ff84ef5099aec7e2714a51fa206649ac30b1",
+      "ballotSha256": "65592bfbb249b4577690db729401638f62ec90ed3a83bb51db75897868a32a6e",
+      "namedChoices": 66
+    },
+    {
+      "key": "mn-senate:2026-04-29:SF4612:A101:24:0b706cea8ffc1946",
+      "originalSha256": "3ac0292f7ac6b68639efd9d0ece6ff84ef5099aec7e2714a51fa206649ac30b1",
+      "ballotSha256": "20d05a971d41ab380b9ece25772e326fd85fa5a05e44645dd6ac91845577ab41",
+      "namedChoices": 66
+    },
+    {
+      "key": "mn-senate:2026-05-05:SF4059:A20:18:3366baf1b6dab5df",
+      "originalSha256": "415378b653bace53c816554752f7e9a947ebf6faf94026944ff1eb7736f9f5f6",
+      "ballotSha256": "85709cd0e45d352e43f8058df2bac3cd4434a45ef330b59523376eea8b13c8c5",
+      "namedChoices": 66
+    },
+    {
+      "key": "mn-senate:2026-05-05:SF4059:A31:15:cb048ea9bc601eaf",
+      "originalSha256": "415378b653bace53c816554752f7e9a947ebf6faf94026944ff1eb7736f9f5f6",
+      "ballotSha256": "777c9e8f064c03f41aa1bfa72b5e023b63e112bd501dc3f24a85d772dec7d897",
+      "namedChoices": 66
+    },
+    {
+      "key": "mn-senate:2026-05-11:SF3699:A-9:203:7bf0aa7a3aa0714d",
+      "originalSha256": "ee015219e8bd7a55d81f9c6a187192d347f521b4b7e1e3f8c67e68ab06fd2067",
+      "ballotSha256": "976f1cbc4624915782413e0cca2ae4c4bfcb6e838a2f85d7ea4fa7d2e2e3d3dd",
+      "namedChoices": 67
+    },
+    {
+      "key": "mn-senate:2026-05-11:SF3699:A52:203:43fb93820025fa2d",
+      "originalSha256": "ee015219e8bd7a55d81f9c6a187192d347f521b4b7e1e3f8c67e68ab06fd2067",
+      "ballotSha256": "f936ddbc49130c732ebe55a211025ca33b566808042a7e90cc03d083fdb00c66",
+      "namedChoices": 67
+    },
+    {
+      "key": "mn-senate:2026-05-12:SF4401:A21:17:e9422d2d4e913586",
+      "originalSha256": "e91572c614521325b7b329c75fdd424d81d97068e0c99996eb52a6edbb5b0a33",
+      "ballotSha256": "70af8490f5e5ae1d860ec77040fad939ad6da7c451c3926be2f496ee42b6dde2",
+      "namedChoices": 67
+    },
+    {
+      "key": "mn-senate:2026-05-12:SF4401:A21:19:a66ef69d756ddfcd",
+      "originalSha256": "e91572c614521325b7b329c75fdd424d81d97068e0c99996eb52a6edbb5b0a33",
+      "ballotSha256": "9ea050e8ecfcbcb722e30a73bbc0c9712f84032598403c349780c658bcc91ddd",
+      "namedChoices": 66
+    }
+  ]
+}
