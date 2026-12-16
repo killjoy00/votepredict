@@ -1,0 +1,246 @@
+{
+  "schema": "mn-authorship-input-originals-v1",
+  "session": "2023-2024",
+  "verifiedBy": "2026-12-16T23:24:28.665Z",
+  "historicalPublicBy": null,
+  "events": [
+    {
+      "bill": "HF2000",
+      "date": "2023-02-20",
+      "action": "introduced",
+      "edition": "introduced",
+      "printedPage": 994,
+      "original": {
+        "url": "https://www.house.mn.gov/cco/journals/2023-24/J0220024.pdf",
+        "sha256": "a83c8bf17cca05d653d7c32c8addf1e42e44a20f8643d7edf268de022dd80a5c",
+        "bytes": 500662,
+        "pages": [
+          32
+        ]
+      },
+      "support": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/",
+          "sha256": "f329967b92ca040634927ac5e800af1d46c0e1853830eb9fcb604ac8cc3e92ac",
+          "bytes": 85220,
+          "pages": []
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2023/0/HF/2000/versions/0/pdf/",
+          "sha256": "d8e87e42cc4e1b9157dfa796f12cc8ff2fcba44c434309c799b0173c3579adcc",
+          "bytes": 858148,
+          "pages": []
+        }
+      ],
+      "people": [
+        {
+          "lrlId": "15507",
+          "recordedName": "Stephenson"
+        },
+        {
+          "lrlId": "15515",
+          "recordedName": "Kotyza-Witthuhn"
+        },
+        {
+          "lrlId": "15527",
+          "recordedName": "Huot"
+        },
+        {
+          "lrlId": "15499",
+          "recordedName": "Wolgamott"
+        },
+        {
+          "lrlId": "15523",
+          "recordedName": "Tabke"
+        },
+        {
+          "lrlId": "15606",
+          "recordedName": "Smith"
+        },
+        {
+          "lrlId": "15549",
+          "recordedName": "Reyer"
+        },
+        {
+          "lrlId": "15548",
+          "recordedName": "Frazier"
+        },
+        {
+          "lrlId": "15465",
+          "recordedName": "Koegel"
+        }
+      ]
+    },
+    {
+      "bill": "HF5274",
+      "date": "2024-04-04",
+      "action": "introduced",
+      "edition": "introduced",
+      "printedPage": 12998,
+      "original": {
+        "url": "https://www.house.mn.gov/cco/journals/2023-24/J0404098.pdf",
+        "sha256": "d35e9cfe166a6e388a5d1840c82e0867e9aa62e05ddba4a6a44f920139846cc6",
+        "bytes": 1292910,
+        "pages": [
+          122
+        ]
+      },
+      "support": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/5274/",
+          "sha256": "1d98c2d5cee1e83da305c18cf73be650a1dda621ded32d8baa9d5bfd4194c25a",
+          "bytes": 89672,
+          "pages": []
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/5274/versions/0/pdf/",
+          "sha256": "fd202482e6e336512a05324f2647e4f8aea5b6271c1792a221389a576b56de23",
+          "bytes": 235347,
+          "pages": []
+        }
+      ],
+      "people": [
+        {
+          "lrlId": "15507",
+          "recordedName": "Stephenson"
+        },
+        {
+          "lrlId": "12266",
+          "recordedName": "Hortman"
+        },
+        {
+          "lrlId": "15512",
+          "recordedName": "Klevorn"
+        }
+      ]
+    },
+    {
+      "bill": "HF5274",
+      "date": "2024-04-08",
+      "action": "added",
+      "edition": null,
+      "printedPage": 13111,
+      "original": {
+        "url": "https://www.house.mn.gov/cco/journals/2023-24/J0408099.pdf",
+        "sha256": "66b5a46f28a6c5ed39f22e6026379903ebec15d24f20b1e2580358fc05f3cc3c",
+        "bytes": 493219,
+        "pages": [
+          67
+        ]
+      },
+      "support": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/5274/",
+          "sha256": "1d98c2d5cee1e83da305c18cf73be650a1dda621ded32d8baa9d5bfd4194c25a",
+          "bytes": 89672,
+          "pages": []
+        }
+      ],
+      "people": [
+        {
+          "lrlId": "15529",
+          "recordedName": "Long"
+        }
+      ]
+    },
+    {
+      "bill": "HF5274",
+      "date": "2024-04-09",
+      "action": "added",
+      "edition": null,
+      "printedPage": 13120,
+      "original": {
+        "url": "https://www.house.mn.gov/cco/journals/2023-24/J0409100.pdf",
+        "sha256": "031dfbf8b5e2a87c2cf0f3ed3d9d588744918517615543cdea044299d8f3a0cc",
+        "bytes": 64717,
+        "pages": [
+          8
+        ]
+      },
+      "support": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/5274/",
+          "sha256": "1d98c2d5cee1e83da305c18cf73be650a1dda621ded32d8baa9d5bfd4194c25a",
+          "bytes": 89672,
+          "pages": []
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "sha256": "220bea346a202cba5b381811b35f8d50bfdc72d4f03f7dbb4133fb9ba2f3152f",
+          "bytes": 417129,
+          "pages": []
+        }
+      ],
+      "people": [
+        {
+          "lrlId": "10123",
+          "recordedName": "Davids"
+        }
+      ]
+    },
+    {
+      "bill": "HF5274",
+      "date": "2024-05-17",
+      "action": "removed",
+      "edition": null,
+      "printedPage": 17378,
+      "original": {
+        "url": "https://www.house.mn.gov/cco/journals/2023-24/J0517117.pdf",
+        "sha256": "84d45998900e04255ff98790117df820af2d534c981d1c9d7897cbfddccabab6",
+        "bytes": 3761844,
+        "pages": [
+          538
+        ]
+      },
+      "support": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/5274/",
+          "sha256": "1d98c2d5cee1e83da305c18cf73be650a1dda621ded32d8baa9d5bfd4194c25a",
+          "bytes": 89672,
+          "pages": []
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10123",
+          "sha256": "220bea346a202cba5b381811b35f8d50bfdc72d4f03f7dbb4133fb9ba2f3152f",
+          "bytes": 417129,
+          "pages": []
+        }
+      ],
+      "people": [
+        {
+          "lrlId": "10123",
+          "recordedName": "Davids"
+        }
+      ]
+    },
+    {
+      "bill": "HF5274",
+      "date": "2024-05-17",
+      "action": "added",
+      "edition": null,
+      "printedPage": 17378,
+      "original": {
+        "url": "https://www.house.mn.gov/cco/journals/2023-24/J0517117.pdf",
+        "sha256": "84d45998900e04255ff98790117df820af2d534c981d1c9d7897cbfddccabab6",
+        "bytes": 3761844,
+        "pages": [
+          538
+        ]
+      },
+      "support": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/93/2024/0/HF/5274/",
+          "sha256": "1d98c2d5cee1e83da305c18cf73be650a1dda621ded32d8baa9d5bfd4194c25a",
+          "bytes": 89672,
+          "pages": []
+        }
+      ],
+      "people": [
+        {
+          "lrlId": "15523",
+          "recordedName": "Tabke"
+        }
+      ]
+    }
+  ]
+}
