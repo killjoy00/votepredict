@@ -1,0 +1,699 @@
+{
+  "purpose": "Bounded transcript excerpt of printed sections 6890 and 6891. Physical page trailers in excerpt are renumbered only for no-file unit tests. Full original leaf pages: PDF 290–291.",
+  "officialRosterUrl": "https://www.lrl.mn.gov/legdb/results?body=Senate&gender=&q=&search=session&sess=93",
+  "officialRosterBytes": 157472,
+  "officialRosterSha256": "47fa766a7d172c18efbf4d1631d406a9d242e0047f0a8f72f788b5e4ed847545",
+  "rosterScope": "The LRL 93rd-session Senate cohort excludes the one 2024 entrant. Starts/ends are scoped to the tested voting date only, not claimed term boundaries. Identifiers use public LRL/profile and district keys, never production database UUIDs.",
+  "receipt": {
+    "sha256": "9e8160e4c78ef70cc0635226201f12e656ac84a999af8e0a8f8dc3e6737791a3",
+    "byteLength": 4472460
+  },
+  "expectedTextSha256": "d07e50d4bd185f4fdebcb5ac8f857a232c83c672a2d990572aeec1ae5998856d",
+  "expected": {
+    "session": "2023-2024",
+    "sourceUrl": "https://www.senate.mn/journals/2023-2024/20230428059.pdf",
+    "occurredOn": "2023-04-28",
+    "billIdentifier": "HF100",
+    "question": "The question was taken on the final passage of H.F. No. 100, as amended.",
+    "result": "So the bill, as amended, was passed and its title was agreed to.",
+    "questionPrintedPage": 6890,
+    "resultPrintedPage": 6891,
+    "yeaCount": 34,
+    "nayCount": 33,
+    "passed": true
+  },
+  "expectedProxyCount": 20,
+  "roster": [
+    {
+      "membershipId": "mn:senate:93:district:01",
+      "legislatorId": "lrl:15485",
+      "name": "Johnson, Mark T.",
+      "aliases": [
+        "Johnson"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:02",
+      "legislatorId": "lrl:15395",
+      "name": "Green, Steve",
+      "aliases": [
+        "Green"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:03",
+      "legislatorId": "lrl:15577",
+      "name": "Hauschild, Grant",
+      "aliases": [
+        "Hauschild"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:04",
+      "legislatorId": "lrl:15578",
+      "name": "Kupec, Robert",
+      "aliases": [
+        "Kupec"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:05",
+      "legislatorId": "lrl:15493",
+      "name": "Utke, Paul J.",
+      "aliases": [
+        "Utke"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:06",
+      "legislatorId": "lrl:15480",
+      "name": "Eichorn, Justin D.",
+      "aliases": [
+        "Eichorn"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:07",
+      "legislatorId": "lrl:15579",
+      "name": "Farnsworth, Robert D.",
+      "aliases": [
+        "Farnsworth"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:08",
+      "legislatorId": "lrl:15537",
+      "name": "McEwen, Jennifer A",
+      "aliases": [
+        "McEwen"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:09",
+      "legislatorId": "lrl:15541",
+      "name": "Rasmusson, Jordan",
+      "aliases": [
+        "Rasmusson"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:10",
+      "legislatorId": "lrl:15580",
+      "name": "Wesenberg, Nathan",
+      "aliases": [
+        "Wesenberg"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:11",
+      "legislatorId": "lrl:15445",
+      "name": "Rarick, Jason",
+      "aliases": [
+        "Rarick"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:12",
+      "legislatorId": "lrl:10709",
+      "name": "Westrom, Torrey N.",
+      "aliases": [
+        "Westrom"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:13",
+      "legislatorId": "lrl:15401",
+      "name": "Howe, Jeff R.",
+      "aliases": [
+        "Howe"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:14",
+      "legislatorId": "lrl:15564",
+      "name": "Putnam, Aric",
+      "aliases": [
+        "Putnam"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:15",
+      "legislatorId": "lrl:15326",
+      "name": "Dahms, Gary H.",
+      "aliases": [
+        "Dahms"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:16",
+      "legislatorId": "lrl:15489",
+      "name": "Lang, Andrew R.",
+      "aliases": [
+        "Lang"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:17",
+      "legislatorId": "lrl:15350",
+      "name": "Gruenhagen, Glenn H.",
+      "aliases": [
+        "Gruenhagen"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:18",
+      "legislatorId": "lrl:15481",
+      "name": "Frentz, Nick A.",
+      "aliases": [
+        "Frentz"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:19",
+      "legislatorId": "lrl:15483",
+      "name": "Jasinski, John R.",
+      "aliases": [
+        "Jasinski"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:20",
+      "legislatorId": "lrl:15286",
+      "name": "Drazkowski, Steve",
+      "aliases": [
+        "Drazkowski"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:21",
+      "legislatorId": "lrl:15388",
+      "name": "Weber, Bill",
+      "aliases": [
+        "Weber"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:22",
+      "legislatorId": "lrl:15479",
+      "name": "Draheim, Rich",
+      "aliases": [
+        "Draheim"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:23",
+      "legislatorId": "lrl:15560",
+      "name": "Dornink, Gene",
+      "aliases": [
+        "Dornink"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:24",
+      "legislatorId": "lrl:10778",
+      "name": "Nelson, Carla J.",
+      "aliases": [
+        "Nelson"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:25",
+      "legislatorId": "lrl:15545",
+      "name": "Boldon, Liz",
+      "aliases": [
+        "Boldon"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:26",
+      "legislatorId": "lrl:15335",
+      "name": "Miller, Jeremy R.",
+      "aliases": [
+        "Miller"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:27",
+      "legislatorId": "lrl:15491",
+      "name": "Mathews, Andrew",
+      "aliases": [
+        "Mathews"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:28",
+      "legislatorId": "lrl:15487",
+      "name": "Koran, Mark W.",
+      "aliases": [
+        "Koran"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:29",
+      "legislatorId": "lrl:10013",
+      "name": "Anderson, Bruce Douglas",
+      "aliases": [
+        "Anderson"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:30",
+      "legislatorId": "lrl:15438",
+      "name": "Lucero, Eric",
+      "aliases": [
+        "Lucero"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:31",
+      "legislatorId": "lrl:15455",
+      "name": "Bahr, Calvin K.",
+      "aliases": [
+        "Bahr"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:32",
+      "legislatorId": "lrl:15581",
+      "name": "Kreun, Michael E.",
+      "aliases": [
+        "Kreun"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:33",
+      "legislatorId": "lrl:15382",
+      "name": "Housley, Karin",
+      "aliases": [
+        "Housley"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:34",
+      "legislatorId": "lrl:15381",
+      "name": "Hoffman, John A.",
+      "aliases": [
+        "Hoffman"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:35",
+      "legislatorId": "lrl:10002",
+      "name": "Abeler, Jim",
+      "aliases": [
+        "Abeler"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:36",
+      "legislatorId": "lrl:15582",
+      "name": "Gustafson, Heather",
+      "aliases": [
+        "Gustafson"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:37",
+      "legislatorId": "lrl:10376",
+      "name": "Limmer, Warren E.",
+      "aliases": [
+        "Limmer"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:38",
+      "legislatorId": "lrl:15583",
+      "name": "Pha, Susan",
+      "aliases": [
+        "Pha"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:39",
+      "legislatorId": "lrl:15466",
+      "name": "Kunesh, Mary K.",
+      "aliases": [
+        "Kunesh"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:40",
+      "legislatorId": "lrl:10403",
+      "name": "Marty, John J.",
+      "aliases": [
+        "Marty"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:41",
+      "legislatorId": "lrl:15584",
+      "name": "Seeberger, Judy",
+      "aliases": [
+        "Seeberger"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:42",
+      "legislatorId": "lrl:15585",
+      "name": "Westlin, Bonnie S.",
+      "aliases": [
+        "Westlin"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:43",
+      "legislatorId": "lrl:10558",
+      "name": "Rest, Ann H.",
+      "aliases": [
+        "Rest"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:44",
+      "legislatorId": "lrl:15520",
+      "name": "Xiong, Tou",
+      "aliases": [
+        "Xiong"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:45",
+      "legislatorId": "lrl:15503",
+      "name": "Morrison, Kelly L.",
+      "aliases": [
+        "Morrison"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:46",
+      "legislatorId": "lrl:10772",
+      "name": "Latz, Ronald Steven",
+      "aliases": [
+        "Latz"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:47",
+      "legislatorId": "lrl:15586",
+      "name": "Mitchell, Nicole",
+      "aliases": [
+        "Mitchell"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:48",
+      "legislatorId": "lrl:15556",
+      "name": "Coleman, Julia E.",
+      "aliases": [
+        "Coleman"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:49",
+      "legislatorId": "lrl:15478",
+      "name": "Cwodzinski, Steve A.",
+      "aliases": [
+        "Cwodzinski"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:50",
+      "legislatorId": "lrl:15525",
+      "name": "Mann, Alice",
+      "aliases": [
+        "Mann"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:51",
+      "legislatorId": "lrl:15389",
+      "name": "Wiklund, Melissa Halvorson",
+      "aliases": [
+        "Wiklund"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:52",
+      "legislatorId": "lrl:15245",
+      "name": "Carlson, Jim",
+      "aliases": [
+        "Carlson"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:53",
+      "legislatorId": "lrl:15486",
+      "name": "Klein, Matt D.",
+      "aliases": [
+        "Klein"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:54",
+      "legislatorId": "lrl:15386",
+      "name": "Pratt, Eric R.",
+      "aliases": [
+        "Pratt"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:55",
+      "legislatorId": "lrl:15557",
+      "name": "Port, Lindsey",
+      "aliases": [
+        "Port"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:56",
+      "legislatorId": "lrl:15473",
+      "name": "Maye Quade, Erin K.",
+      "aliases": [
+        "Maye Quade"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:57",
+      "legislatorId": "lrl:15558",
+      "name": "Duckworth, Zach",
+      "aliases": [
+        "Duckworth"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:58",
+      "legislatorId": "lrl:15587",
+      "name": "Lieske, Bill",
+      "aliases": [
+        "Lieske"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:59",
+      "legislatorId": "lrl:15317",
+      "name": "Champion, Bobby Joe",
+      "aliases": [
+        "Champion"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:60",
+      "legislatorId": "lrl:15375",
+      "name": "Dziedzic, Kari",
+      "aliases": [
+        "Dziedzic"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:61",
+      "legislatorId": "lrl:10142",
+      "name": "Dibble, D. Scott",
+      "aliases": [
+        "Dibble"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:62",
+      "legislatorId": "lrl:15559",
+      "name": "Fateh, Omar",
+      "aliases": [
+        "Fateh"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:63",
+      "legislatorId": "lrl:15588",
+      "name": "Mohamed, Zaynab",
+      "aliases": [
+        "Mohamed"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:64",
+      "legislatorId": "lrl:15284",
+      "name": "Murphy, Erin P.",
+      "aliases": [
+        "Murphy"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:65",
+      "legislatorId": "lrl:10503",
+      "name": "Pappas, Sandra L.",
+      "aliases": [
+        "Pappas"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:66",
+      "legislatorId": "lrl:15589",
+      "name": "Oumou Verbeten, Clare",
+      "aliases": [
+        "Oumou Verbeten"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    },
+    {
+      "membershipId": "mn:senate:93:district:67",
+      "legislatorId": "lrl:15380",
+      "name": "Hawj, Foung",
+      "aliases": [
+        "Hawj"
+      ],
+      "startsOn": "2023-04-28",
+      "endsOn": "2023-04-28"
+    }
+  ],
+  "excerpt": "Those who voted in the affirmative were:\nAbeler\nAnderson\nBahr\nColeman\nDahms\nDornink\nDraheim\nDrazkowski\nDuckworth\nEichorn\nFarnsworth\nGreen\nGruenhagen\nHousley\nHowe\nJasinski\nJohnson\nKoran\nKreun\nLang\nLieske\nLimmer\nLucero\nMathews\nMiller\nNelson\nPratt\nRarick\nRasmusson\nUtke\nWeber\nWesenberg\nWestrom\nPursuant to Rule 40, Senator Rasmusson cast the affirmative vote on behalf of the following\nSenators: Abeler, Bahr, Coleman, Draheim, Drazkowski, Gruenhagen, Housley, Howe, Lang, Lieske,\nMiller, Weber, and Westrom.\nThose who voted in the negative were:\nBoldon\nCarlson\nChampion\nCwodzinski\nDibble\nDziedzic\nFateh\nFrentz\nGustafson\nHauschild\nHawj\nHoffman\nKlein\nKunesh\nKupec\nLatz\nMann\nMarty\nMaye Quade\nMcEwen\nMitchell\nMohamed\nMorrison\nMurphy\nOumou Verbeten\nPappas\nPha\nPort\nPutnam\nRest\nSeeberger\nWestlin\nWiklund\nXiong\nPursuant to Rule 40, Senator Morrison cast the negative vote on behalf of the following Senators:\nBoldon, Dziedzic, Frentz, Hauschild, Mitchell, Seeberger, and Wiklund.\nThe motion did not prevail.\nThe question was taken on the final passage of H.F. No. 100, as amended.\nThe roll was called, and there were yeas 34 and nays 33, as follows:\nThose who voted in the affirmative were:\nBoldon\nCarlson\nChampion\nCwodzinski\nDibble\nDziedzic\nFateh\nFrentz\nGustafson\nHauschild\nHawj\nHoffman\nKlein\nKunesh\nKupec\nLatz\nMann\nMarty\nMaye Quade\nMcEwen\nMitchell\nMohamed\nMorrison\nMurphy\nOumou Verbeten\nPappas\nPha\nPort\nPutnam\nRest\nSeeberger\nWestlin\nWiklund\nXiong\nPursuant to Rule 40, Senator Morrison cast the affirmative vote on behalf of the following\nSenators: Boldon, Dziedzic, Kunesh, Mitchell, Pha, Seeberger, and Wiklund.\nThose who voted in the negative were:\nAbeler\nAnderson\nBahr\nColeman\nDahms\nDornink\nDraheim\nDrazkowski\nDuckworth\nEichorn\nFarnsworth\nGreen\nGruenhagen\nHousley\nHowe\nJasinski\nJohnson\nKoran\nKreun\nLang\nLieske\nLimmer\nLucero\nMathews\nMiller\nNelson\nPratt\nRarick\nRasmusson\nUtke\nWeber\nWesenberg\nWestrom\n[59TH DAY\tJOURNAL OF THE SENATE\t6890\n\n-- 1 of 2 --\n\nPursuant to Rule 40, Senator Rasmusson cast the negative vote on behalf of the following\nSenators: Abeler, Bahr, Coleman, Draheim, Drazkowski, Gruenhagen, Housley, Howe, Lang, Lieske,\nMiller, Weber, and Westrom.\nSo the bill, as amended, was passed and its title was agreed to.\nAPPOINTMENTS\nSenator Dziedzic from the Subcommittee on Conference Committees recommends that the\nfollowing Senators be and they hereby are appointed as a Conference Committee on:\nH.F. No. 2887: Senators Dibble, Morrison, Carlson, McEwen, and Jasinski.\nH.F. No. 2292: Senators Kunesh, Wiklund, and Duckworth.\nSenator Dziedzic moved that the foregoing appointments be approved. The motion prevailed.\nMEMBERS EXCUSED\nSenator Drazkowski was excused from the Session of today from 10:00 a.m. to 12:25 p.m. and\nfrom 12:30 to 3:00 p.m.\nADJOURNMENT\nSenator Morrison moved that the Senate do now adjourn until 2:00 p.m., Monday, May 1, 2023.\nThe motion prevailed.\nThomas S. Bottern, Secretary of the Senate\n6891\tFRIDAY, APRIL 28, 2023\t59TH DAY]\n\n-- 2 of 2 --\n"
+}
