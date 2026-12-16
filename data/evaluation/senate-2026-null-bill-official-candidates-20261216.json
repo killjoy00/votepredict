@@ -1,6 +1,6 @@
 {
   "schemaVersion": "mn-senate-official-bill-link-candidates-v1",
-  "scope": "Four original Journal votes currently unassigned in the bounded acceptance readback; research candidates, not accepted links",
+  "scope": "Eleven original Journal votes currently unassigned in the bounded acceptance readback; exact offline bill-link candidates, not accepted links",
   "observedDate": "2026-12-16",
   "issue": 1498,
   "choiceFingerprintMethod": "SHA-256 of UTF-8 compact JSON pairs [ASCII lowercase letters-only printed name, yea-or-nay], ascending by normalized name; separately reconcile original and held accepted ballot without adding Rule 40 proxy annotations as additional votes.",
@@ -22,39 +22,58 @@
       "url": "https://www.mnsenate.gov/journals/2025-2026/20260512073.pdf",
       "sha256": "e91572c614521325b7b329c75fdd424d81d97068e0c99996eb52a6edbb5b0a33",
       "bytes": 1878956
+    },
+    "2026-05-05": {
+      "url": "https://www.mnsenate.gov/journals/2025-2026/20260505069.pdf",
+      "sha256": "415378b653bace53c816554752f7e9a947ebf6faf94026944ff1eb7736f9f5f6",
+      "bytes": 897920
+    },
+    "2026-04-29": {
+      "url": "https://www.mnsenate.gov/journals/2025-2026/20260429066.pdf",
+      "sha256": "3ac0292f7ac6b68639efd9d0ece6ff84ef5099aec7e2714a51fa206649ac30b1",
+      "bytes": 1109161
+    },
+    "2026-04-21": {
+      "url": "https://www.mnsenate.gov/journals/2025-2026/20260421061.pdf",
+      "sha256": "e031be72ee486ab7ae137bc25f37ce006b07fbdf29b40e94b67ea5255222325e",
+      "bytes": 5958675
+    },
+    "2025-04-29": {
+      "url": "https://www.mnsenate.gov/journals/2025-2026/20250429027.pdf",
+      "sha256": "54061a78ab7e5a84ea59f5ab6d51c052bcb79ac2ced9ed7c3a7057b369257df8",
+      "bytes": 1055550
     }
   },
   "candidates": [
     {
-      "date": "2026-05-11",
-      "billIdentifier": "SF3699",
-      "event": "parent amendment A-9",
-      "motionLocation": {"printedPage": 10393, "pdfPage": 193},
-      "rollLocation": {"printedPages": [10403, 10404], "pdfPages": [203, 204]},
-      "yeas": 40,
-      "nays": 27,
-      "disposition": "adopted",
-      "matchingNamedChoices": 67,
-      "namedChoiceSha256": "976f1cbc4624915782413e0cca2ae4c4bfcb6e838a2f85d7ea4fa7d2e2e3d3dd"
-    },
-    {
-      "date": "2026-05-11",
-      "billIdentifier": "SF3699",
-      "event": "child amendment A52 to A-9",
-      "motionLocation": {"printedPage": 10399, "pdfPage": 199},
-      "rollLocation": {"printedPages": [10403], "pdfPages": [203]},
-      "yeas": 33,
-      "nays": 34,
-      "disposition": "rejected",
-      "matchingNamedChoices": 67,
-      "namedChoiceSha256": "f936ddbc49130c732ebe55a211025ca33b566808042a7e90cc03d083fdb00c66"
-    },
-    {
       "date": "2026-05-12",
       "billIdentifier": "SF4401",
-      "event": "A21 divided amendment part 1",
-      "motionLocation": {"printedPage": 10421, "pdfPage": 11},
-      "rollLocation": {"printedPages": [10427], "pdfPages": [17]},
+      "mover": "Nelson",
+      "amendmentId": "A21",
+      "event": "portion 1",
+      "motionText": "Senator Nelson moved to amend S.F. No. 4401 as follows (A21):",
+      "motionLocation": {
+        "printedPage": 10421,
+        "pdfPage": 11
+      },
+      "questionText": "The question was taken on the adoption of the first portion of the Nelson (A21) amendment.",
+      "questionLocation": {
+        "printedPage": 10427,
+        "pdfPage": 17
+      },
+      "rollLocation": {
+        "printedPages": [
+          10427
+        ],
+        "pdfPages": [
+          17
+        ]
+      },
+      "resultText": "The motion prevailed. So the first portion of the amendment was adopted.",
+      "resultLocation": {
+        "printedPage": 10427,
+        "pdfPage": 17
+      },
       "yeas": 35,
       "nays": 32,
       "disposition": "adopted",
@@ -64,14 +83,377 @@
     {
       "date": "2026-05-12",
       "billIdentifier": "SF4401",
-      "event": "A21 divided amendment part 2",
-      "motionLocation": {"printedPage": 10421, "pdfPage": 11},
-      "rollLocation": {"printedPages": [10429], "pdfPages": [19]},
+      "mover": "Nelson",
+      "amendmentId": "A21",
+      "event": "portion 2",
+      "motionText": "Senator Nelson moved to amend S.F. No. 4401 as follows (A21):",
+      "motionLocation": {
+        "printedPage": 10421,
+        "pdfPage": 11
+      },
+      "questionText": "The question was taken on the adoption of the second portion of the Nelson (A21) amendment.",
+      "questionLocation": {
+        "printedPage": 10429,
+        "pdfPage": 19
+      },
+      "rollLocation": {
+        "printedPages": [
+          10429
+        ],
+        "pdfPages": [
+          19
+        ]
+      },
+      "resultText": "The motion did not prevail. So the second portion of the amendment was not adopted.",
+      "resultLocation": {
+        "printedPage": 10429,
+        "pdfPage": 19
+      },
       "yeas": 25,
       "nays": 41,
       "disposition": "rejected",
       "matchingNamedChoices": 66,
       "namedChoiceSha256": "9ea050e8ecfcbcb722e30a73bbc0c9712f84032598403c349780c658bcc91ddd"
+    },
+    {
+      "date": "2026-05-11",
+      "billIdentifier": "SF3699",
+      "mover": "Kreun",
+      "amendmentId": "A-9",
+      "event": "parent amendment",
+      "motionText": "Senator Kreun moved to amend S.F. No. 3699 as follows (A-9):",
+      "motionLocation": {
+        "printedPage": 10393,
+        "pdfPage": 193
+      },
+      "questionText": "The question was taken on the adoption of the Kreun (A-9) amendment.",
+      "questionLocation": {
+        "printedPage": 10403,
+        "pdfPage": 203
+      },
+      "rollLocation": {
+        "printedPages": [
+          10403,
+          10404
+        ],
+        "pdfPages": [
+          203,
+          204
+        ]
+      },
+      "resultText": "The motion prevailed. So the amendment was adopted.",
+      "resultLocation": {
+        "printedPage": 10404,
+        "pdfPage": 204
+      },
+      "yeas": 40,
+      "nays": 27,
+      "disposition": "adopted",
+      "matchingNamedChoices": 67,
+      "namedChoiceSha256": "976f1cbc4624915782413e0cca2ae4c4bfcb6e838a2f85d7ea4fa7d2e2e3d3dd"
+    },
+    {
+      "date": "2026-05-11",
+      "billIdentifier": "SF3699",
+      "mover": "Kreun",
+      "amendmentId": "A52",
+      "event": "amendment to A-9",
+      "motionText": "Senator Kreun moved to amend the Kreun (A-9) amendment to S.F. No. 3699 as follows (A52):",
+      "motionLocation": {
+        "printedPage": 10399,
+        "pdfPage": 199
+      },
+      "questionText": "The question was taken on the adoption of the Kreun (A52) amendment to the Kreun (A-9) amendment.",
+      "questionLocation": {
+        "printedPage": 10403,
+        "pdfPage": 203
+      },
+      "rollLocation": {
+        "printedPages": [
+          10403
+        ],
+        "pdfPages": [
+          203
+        ]
+      },
+      "resultText": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "resultLocation": {
+        "printedPage": 10403,
+        "pdfPage": 203
+      },
+      "yeas": 33,
+      "nays": 34,
+      "disposition": "rejected",
+      "matchingNamedChoices": 67,
+      "namedChoiceSha256": "f936ddbc49130c732ebe55a211025ca33b566808042a7e90cc03d083fdb00c66"
+    },
+    {
+      "date": "2026-05-05",
+      "billIdentifier": "SF4059",
+      "mover": "Green",
+      "amendmentId": "A20",
+      "event": "amendment",
+      "motionText": "Senator Green moved to amend S.F. No. 4059 as follows (A20):",
+      "motionLocation": {
+        "printedPage": 9908,
+        "pdfPage": 16
+      },
+      "questionText": "The question was taken on the adoption of the Green (A20) amendment.",
+      "questionLocation": {
+        "printedPage": 9910,
+        "pdfPage": 18
+      },
+      "rollLocation": {
+        "printedPages": [
+          9910
+        ],
+        "pdfPages": [
+          18
+        ]
+      },
+      "resultText": "The motion did not prevail. So the amendment was not adopted.",
+      "resultLocation": {
+        "printedPage": 9910,
+        "pdfPage": 18
+      },
+      "yeas": 31,
+      "nays": 35,
+      "disposition": "rejected",
+      "matchingNamedChoices": 66,
+      "namedChoiceSha256": "85709cd0e45d352e43f8058df2bac3cd4434a45ef330b59523376eea8b13c8c5"
+    },
+    {
+      "date": "2026-05-05",
+      "billIdentifier": "SF4059",
+      "mover": "Rarick",
+      "amendmentId": "A31",
+      "event": "amendment",
+      "motionText": "Senator Rarick moved to amend S.F. No. 4059 as follows (A31):",
+      "motionLocation": {
+        "printedPage": 9905,
+        "pdfPage": 13
+      },
+      "questionText": "The question was taken on the adoption of the Rarick (A31) amendment.",
+      "questionLocation": {
+        "printedPage": 9907,
+        "pdfPage": 15
+      },
+      "rollLocation": {
+        "printedPages": [
+          9907
+        ],
+        "pdfPages": [
+          15
+        ]
+      },
+      "resultText": "The motion did not prevail. So the amendment was not adopted.",
+      "resultLocation": {
+        "printedPage": 9907,
+        "pdfPage": 15
+      },
+      "yeas": 32,
+      "nays": 34,
+      "disposition": "rejected",
+      "matchingNamedChoices": 66,
+      "namedChoiceSha256": "777c9e8f064c03f41aa1bfa72b5e023b63e112bd501dc3f24a85d772dec7d897"
+    },
+    {
+      "date": "2026-04-29",
+      "billIdentifier": "HF4188",
+      "mover": "Dahms",
+      "amendmentId": "A-6",
+      "event": "amendment to HF4188 as amended under Rule 45; SF4365 noted as identical, not substituted as target",
+      "motionText": "Senator Dahms moved to amend H.F. No. 4188, as amended pursuant to Rule 45, adopted by the Senate April 28, 2026, as follows (A-6):",
+      "motionLocation": {
+        "printedPage": 9237,
+        "pdfPage": 31
+      },
+      "questionText": "The question was taken on the adoption of the Dahms (A-6) amendment.",
+      "questionLocation": {
+        "printedPage": 9241,
+        "pdfPage": 35
+      },
+      "rollLocation": {
+        "printedPages": [
+          9241,
+          9242
+        ],
+        "pdfPages": [
+          35,
+          36
+        ]
+      },
+      "resultText": "The motion did not prevail. So the amendment was not adopted.",
+      "resultLocation": {
+        "printedPage": 9242,
+        "pdfPage": 36
+      },
+      "yeas": 29,
+      "nays": 37,
+      "disposition": "rejected",
+      "matchingNamedChoices": 66,
+      "namedChoiceSha256": "65592bfbb249b4577690db729401638f62ec90ed3a83bb51db75897868a32a6e"
+    },
+    {
+      "date": "2026-04-29",
+      "billIdentifier": "SF4612",
+      "mover": "McEwen",
+      "amendmentId": "A101",
+      "event": "amendment",
+      "motionText": "Senator McEwen moved to amend S.F. No. 4612 as follows (A101):",
+      "motionLocation": {
+        "printedPage": 9228,
+        "pdfPage": 22
+      },
+      "questionText": "The question was taken on the adoption of the McEwen (A101) amendment.",
+      "questionLocation": {
+        "printedPage": 9230,
+        "pdfPage": 24
+      },
+      "rollLocation": {
+        "printedPages": [
+          9231
+        ],
+        "pdfPages": [
+          25
+        ]
+      },
+      "resultText": "The motion prevailed. So the amendment was adopted.",
+      "resultLocation": {
+        "printedPage": 9231,
+        "pdfPage": 25
+      },
+      "yeas": 35,
+      "nays": 31,
+      "disposition": "adopted",
+      "matchingNamedChoices": 66,
+      "namedChoiceSha256": "20d05a971d41ab380b9ece25772e326fd85fa5a05e44645dd6ac91845577ab41"
+    },
+    {
+      "date": "2026-04-21",
+      "billIdentifier": "SF4760",
+      "mover": "Marty",
+      "amendmentId": "A11",
+      "event": "amendment, not the preceding ruling of the chair",
+      "motionText": "Senator Marty moved to amend S.F. No. 4760 as follows (A11):",
+      "motionLocation": {
+        "printedPage": 8913,
+        "pdfPage": 369
+      },
+      "questionText": "The question was taken on the adoption of the Marty (A11) amendment.",
+      "questionLocation": {
+        "printedPage": 8915,
+        "pdfPage": 371
+      },
+      "rollLocation": {
+        "printedPages": [
+          8915
+        ],
+        "pdfPages": [
+          371
+        ]
+      },
+      "resultText": "The motion prevailed. So the amendment was adopted.",
+      "resultLocation": {
+        "printedPage": 8915,
+        "pdfPage": 371
+      },
+      "yeas": 34,
+      "nays": 33,
+      "disposition": "adopted",
+      "matchingNamedChoices": 67,
+      "namedChoiceSha256": "5e9673eb513eef1dbe0f65832700b9ba4051355b17c7201c88c4dc5520130f2a"
+    },
+    {
+      "date": "2026-04-21",
+      "billIdentifier": "SF4282",
+      "mover": "Rasmusson",
+      "amendmentId": "A-4",
+      "event": "amendment, not intervening nested or chair questions",
+      "motionText": "Senator Rasmusson moved to amend S.F. No. 4282 as follows (A-4):",
+      "motionLocation": {
+        "printedPage": 8923,
+        "pdfPage": 379
+      },
+      "questionText": "The question was taken on the adoption of the Rasmusson (A-4) amendment.",
+      "questionLocation": {
+        "printedPage": 8928,
+        "pdfPage": 384
+      },
+      "rollLocation": {
+        "printedPages": [
+          8928
+        ],
+        "pdfPages": [
+          384
+        ]
+      },
+      "resultText": "The motion did not prevail. So the amendment was not adopted.",
+      "resultLocation": {
+        "printedPage": 8928,
+        "pdfPage": 384
+      },
+      "yeas": 33,
+      "nays": 34,
+      "disposition": "rejected",
+      "matchingNamedChoices": 67,
+      "namedChoiceSha256": "f936ddbc49130c732ebe55a211025ca33b566808042a7e90cc03d083fdb00c66"
+    },
+    {
+      "date": "2025-04-29",
+      "billIdentifier": "SF2077",
+      "mover": "Green",
+      "amendmentId": "A58",
+      "event": "first adoption; later reconsidered and rejected 33–33, printed p4191",
+      "motionText": "Senator Green moved to amend S.F. No. 2077 as follows (A58):",
+      "motionLocation": {
+        "printedPage": 4173,
+        "pdfPage": 29
+      },
+      "questionText": "The question was taken on the adoption of the Green (A58) amendment.",
+      "questionLocation": {
+        "printedPage": 4186,
+        "pdfPage": 42
+      },
+      "rollLocation": {
+        "printedPages": [
+          4186
+        ],
+        "pdfPages": [
+          42
+        ]
+      },
+      "resultText": "The motion prevailed. So the amendment was adopted.",
+      "resultLocation": {
+        "printedPage": 4186,
+        "pdfPage": 42
+      },
+      "yeas": 34,
+      "nays": 32,
+      "disposition": "adopted",
+      "matchingNamedChoices": 66,
+      "namedChoiceSha256": "9de2f2e7c86531d7bafab34385c7ad62bed40943edcaaa48e173cfc7d43f3ec8",
+      "laterDisposition": {
+        "disposition": "rejected_after_reconsideration",
+        "yeas": 33,
+        "nays": 33,
+        "questionLocation": {
+          "printedPage": 4191,
+          "pdfPage": 47
+        }
+      }
     }
-  ]
+  ],
+  "coverage": {
+    "literalAmendmentLabelsReviewed": 13,
+    "billLinks": 11,
+    "matchedNamedBinaryChoices": 731,
+    "excludedNonBillResolutionQuestions": 2,
+    "unassignedAmendmentQuestionsOutsideLiteralLabelBatch": 59,
+    "excludedResolution": {
+      "date": "2026-03-25",
+      "measure": "Senate Resolution 69",
+      "reason": "Resolution rules votes are outside the bill lane. A51 to A50 was reconciled; A50 as amended remains uncertified."
+    }
+  }
 }

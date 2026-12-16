@@ -27,3 +27,20 @@ The [public source receipts](../../data/evaluation/senate-2026-null-bill-officia
 | SF4401 | Nelson A21, second part | 25–41, rejected | [10421](https://www.mnsenate.gov/journals/2025-2026/20260512073.pdf#page=11) | [10429](https://www.mnsenate.gov/journals/2025-2026/20260512073.pdf#page=19) |
 
 These four are **267 named choices** and strong *bill-link candidates*, not writes to accepted rows, four passage events, or exact complete text-at-vote proofs. The legacy accepted events' associated source-document hash is SHA-256 of empty bytes; it does not match either exact re-acquired original. Correct the source binding through an independently reviewed append-only lane before any canonical admission; do not overwrite accepted events, infer full text, or open a model gate from this proof. The divided/nested amendments remain separate from their parent and from final passage. For the A-9 parent, the Journal names adoption of A-9, not adoption of A-9 as amended: A10 was ruled not germane and A52 failed.
+
+## Offline evidence consumer: all eleven verified candidates
+
+The same [public source receipt](../../data/evaluation/senate-2026-null-bill-official-candidates-20261216.json) now contains all **11** exact source-linked findings (**731** named choices across **six** official PDFs). The four above are the original subset; the other seven are not new canonical rows. The two Senate Resolution 69 questions remain outside the bill lane, and 59 unassigned questions outside the reviewed literal label subset were not assigned. A fixed cohort need not be mistaken for completed statewide coverage.
+
+Consumers can use `indexSenateOfficialBillLinkReceipt` and `querySenateOfficialBillLinks` in `src/operations/senate-official-bill-link-review.ts`. This validates the receipt and provides stable exact-question keys, separate motion/question/tally/result links, the public original and individual roll fingerprints, and a retained source-repair/edition hold per candidate. Identical member ballots on different questions do not create duplicate event keys. For example, SF3699 A52 and SF4282 A-4 have the same named ballot fingerprint, but different originals and bill/question identities. SF2077 A58’s first adoption is independently pinned and its later reconsidered rejection stays separate.
+
+```sh
+# Read-only inspect by bill/date/amendment/disposition; no PDFs needed for a receipt query.
+node --import tsx scripts/review-senate-official-bill-links.ts --bill SF4401 --amendment A21
+
+# Replay any or all candidates against local, already-retained official originals.
+# Name each file exactly as shown in its official URL. Requires local Poppler pdftotext.
+node --import tsx scripts/review-senate-official-bill-links.ts --original-dir /path/to/retained-public-pdfs
+```
+
+Replay checks exact entity bytes before passing those same bytes through standard input to `pdftotext`. It validates physical and printed pages, literal initiating motion and separately identified question, immediate tally, exact list fingerprint and immediate official outcome. It never adds proxy annotations as votes. It returns only the indexed source receipt and check results, not new canonical votes, newly inferred member choices or application data. No database lease, secret, deploy, gate change, or model execution is part of either mode.
