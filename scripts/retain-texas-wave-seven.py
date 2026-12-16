@@ -95,7 +95,7 @@ def update_coverage(covered, by, wave, units, holds):
                 prior.update(status='complete', holds=[])
                 complete += 1
             prior.update(latestWave=wave,lastUnit=u,zeroReceiptUnit=shard['zeroReceiptRetry'])
-        need(complete==shard['totals']['completeTextBills'], 'A manifest holds or completion list does not reconcile to the exact total')
+        need(complete==shard['totals'].get('completeTextBills',0), 'A manifest holds or completion list does not reconcile to the exact total')
     need(set(held)<=encountered, 'An unresolved hold did not belong to any exact unit')
 
 
