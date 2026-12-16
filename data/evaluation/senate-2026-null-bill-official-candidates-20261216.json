@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "mn-senate-official-bill-link-candidates-v1",
+  "scope": "Four original Journal votes currently unassigned in the bounded acceptance readback; research candidates, not accepted links",
+  "observedDate": "2026-12-16",
+  "issue": 1498,
+  "choiceFingerprintMethod": "SHA-256 of UTF-8 compact JSON pairs [ASCII lowercase letters-only printed name, yea-or-nay], ascending by normalized name; separately reconcile original and held accepted ballot without adding Rule 40 proxy annotations as additional votes.",
+  "legacyOriginalDefect": {
+    "linkedSourceDocumentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "meaning": "SHA-256 of empty bytes. Independently retrieved official PDFs differ from that linked receipt and do not retroactively cure it.",
+    "canonicalOriginalMatched": false
+  },
+  "canonicalWriteAllowed": false,
+  "asVotedVersionCertified": false,
+  "forecastEligible": false,
+  "sources": {
+    "2026-05-11": {
+      "url": "https://www.mnsenate.gov/journals/2025-2026/20260511072.pdf",
+      "sha256": "ee015219e8bd7a55d81f9c6a187192d347f521b4b7e1e3f8c67e68ab06fd2067",
+      "bytes": 3072862
+    },
+    "2026-05-12": {
+      "url": "https://www.mnsenate.gov/journals/2025-2026/20260512073.pdf",
+      "sha256": "e91572c614521325b7b329c75fdd424d81d97068e0c99996eb52a6edbb5b0a33",
+      "bytes": 1878956
+    }
+  },
+  "candidates": [
+    {
+      "date": "2026-05-11",
+      "billIdentifier": "SF3699",
+      "event": "parent amendment A-9 as amended",
+      "motionLocation": {"printedPage": 10393, "pdfPage": 193},
+      "rollLocation": {"printedPages": [10403, 10404], "pdfPages": [203, 204]},
+      "yeas": 40,
+      "nays": 27,
+      "disposition": "adopted",
+      "matchingNamedChoices": 67,
+      "namedChoiceSha256": "976f1cbc4624915782413e0cca2ae4c4bfcb6e838a2f85d7ea4fa7d2e2e3d3dd"
+    },
+    {
+      "date": "2026-05-11",
+      "billIdentifier": "SF3699",
+      "event": "child amendment A52 to A-9",
+      "motionLocation": {"printedPage": 10399, "pdfPage": 199},
+      "rollLocation": {"printedPages": [10403], "pdfPages": [203]},
+      "yeas": 33,
+      "nays": 34,
+      "disposition": "rejected",
+      "matchingNamedChoices": 67,
+      "namedChoiceSha256": "f936ddbc49130c732ebe55a211025ca33b566808042a7e90cc03d083fdb00c66"
+    },
+    {
+      "date": "2026-05-12",
+      "billIdentifier": "SF4401",
+      "event": "A21 divided amendment part 1",
+      "motionLocation": {"printedPage": 10421, "pdfPage": 11},
+      "rollLocation": {"printedPages": [10427], "pdfPages": [17]},
+      "yeas": 35,
+      "nays": 32,
+      "disposition": "adopted",
+      "matchingNamedChoices": 67,
+      "namedChoiceSha256": "70af8490f5e5ae1d860ec77040fad939ad6da7c451c3926be2f496ee42b6dde2"
+    },
+    {
+      "date": "2026-05-12",
+      "billIdentifier": "SF4401",
+      "event": "A21 divided amendment part 2",
+      "motionLocation": {"printedPage": 10421, "pdfPage": 11},
+      "rollLocation": {"printedPages": [10429], "pdfPages": [19]},
+      "yeas": 25,
+      "nays": 41,
+      "disposition": "rejected",
+      "matchingNamedChoices": 66,
+      "namedChoiceSha256": "9ea050e8ecfcbcb722e30a73bbc0c9712f84032598403c349780c658bcc91ddd"
+    }
+  ]
+}
