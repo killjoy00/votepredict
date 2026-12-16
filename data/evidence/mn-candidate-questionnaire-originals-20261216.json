@@ -1,0 +1,26 @@
+{
+  "schema": "mn-candidate-questionnaire-originals-v1",
+  "verifiedBy": "2026-12-16T23:09:11.000Z",
+  "historicalPublicBy": null,
+  "records": [{
+    "key": "campaign:15700:2026-09-23:west-st-paul-reader:lightning-4",
+    "lrlId": "15700",
+    "identity": {
+      "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700",
+      "sha256": "2ac1e70cf954787aea5a69d47139abfb88dc5bdb6aacad414739e221ec7124a8",
+      "bytes": 110455,
+      "name": "Robyn Gulley",
+      "seat": "senate:65"
+    },
+    "source": {
+      "url": "https://weststpaulreader.com/2026/09/23/2026-election-minnesota-senate-district-65/",
+      "sha256": "4929ca7f6261ca49a410a4f42b2de67388a6b99884ee31a35716431c05fb79da",
+      "bytes": 163491,
+      "locator": "Lightning Round, question 4, Robyn Gulley response",
+      "publicationDateReported": "2026-09-23"
+    },
+    "question": "Do you support legalizing sports betting?",
+    "excerpt": "Only at the existing tribal casinos. I also support Minnesota’s restrictions on prediction markets.",
+    "scope": "Candidate limits support for legalizing sports betting to existing tribal casinos. The second sentence addresses prediction-market restrictions separately. Neither clause is a recorded vote, a position on a named bill, or an endorsement of online exclusivity."
+  }]
+}
