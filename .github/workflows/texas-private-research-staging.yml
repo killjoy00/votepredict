@@ -1,0 +1,39 @@
+name: Texas private research staging tests
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/texas-private-research-staging.yml
+      - scripts/stage-texas-research-private.py
+      - scripts/test-stage-texas-research-private.py
+      - scripts/check-texas-public-source-evidence.py
+      - research/texas-public-source-evidence-20261216.json
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/texas-private-research-staging.yml
+      - scripts/stage-texas-research-private.py
+      - scripts/test-stage-texas-research-private.py
+      - scripts/check-texas-public-source-evidence.py
+      - research/texas-public-source-evidence-20261216.json
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test with synthetic objects only
+        run: python3 scripts/test-stage-texas-research-private.py
+      - scripts/check-texas-public-source-evidence.py
+      - research/texas-public-source-evidence-20261216.json
+      - name: Validate the checked-in public-source-only artifact
+        run: python3 scripts/check-texas-public-source-evidence.py
