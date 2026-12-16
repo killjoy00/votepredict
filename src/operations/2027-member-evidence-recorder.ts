@@ -54,15 +54,15 @@ export async function recordReviewed2027MemberEvidenceFixture(
     if(!preview.drafts.length)throw Error('Nothing approved; retain the holds without a canonical write');
     const key='mn-2027-member-review:'+review.candidateSha256;
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[key]);
-    const lookup=async()=>client.query<{anchor:string|null}>(`
-      SELECT metadata->>$3 AS anchor FROM source_documents
+    const lookup=async()=>client.query<{sourceDocumentId:string;anchor:string|null}>(`
+      SELECT id::text AS "sourceDocumentId",metadata->>$3 AS anchor FROM source_documents
       WHERE source_url=$1 AND content_sha256=$2
     `,[preview.durableSource.sourceUrl,preview.durableSource.contentSha256,key]);
     const prior=(await lookup()).rows;
     if(prior.length>1)throw Error('Source identity is not canonical');
     const previous=prior[0]?.anchor;
     type Receipt={schemaVersion:string;candidateSha256:string;reviewSha256:string;evidenceItemIds:string[];
-      sourceUrl:string;sourceSha256:string;mode:'disposable_fixture'};
+      sourceUrl:string;sourceSha256:string;mode:'disposable_fixture';review:MemberEvidenceReview};
     let receipt:Receipt|undefined;
     if(previous){
       if(!shape.test(previous))throw Error('Invalid prior review receipt link');
@@ -74,7 +74,8 @@ export async function recordReviewed2027MemberEvidenceFixture(
         throw Error('Prior immutable review receipt did not verify');
       receipt=JSON.parse(row.body.toString('utf8')) as Receipt;
       if(receipt.schemaVersion!=='2027-member-evidence-reviewed-fixture-v1'||receipt.mode!=='disposable_fixture'||
-        receipt.reviewSha256!==scope.exactReviewSha256||receipt.candidateSha256!==review.candidateSha256||
+        receipt.reviewSha256!==scope.exactReviewSha256||reviewed2027MemberEvidenceDigest(receipt.review)!==scope.exactReviewSha256||
+        receipt.candidateSha256!==review.candidateSha256||
         receipt.sourceUrl!==preview.durableSource.sourceUrl||receipt.sourceSha256!==preview.durableSource.contentSha256||
         !Array.isArray(receipt.evidenceItemIds)||receipt.evidenceItemIds.length!==preview.drafts.length)
         throw Error('A different review is already recorded for this candidate; correction needs an explicit path');
@@ -85,7 +86,10 @@ export async function recordReviewed2027MemberEvidenceFixture(
     `,[preview.durableSource.sourceUrl,preview.durableSource.contentSha256,preview.drafts[0].target?.membershipId]);
     if(existing.rows.length>1000)throw Error('Oversize existing source/membership readback');
     const known=new Set(existing.rows.map(row=>row.id));
-    const saved=await persistDurableEvidenceInTransaction(client,preview.durableSource,preview.drafts);
+    const saved=receipt
+      ? {sourceDocumentId:prior[0].sourceDocumentId,evidenceItemIds:receipt.evidenceItemIds,
+        inserted:0,reused:receipt.evidenceItemIds.length,unresolvedTargets:[]}
+      : await persistDurableEvidenceInTransaction(client,preview.durableSource,preview.drafts);
     if(saved.unresolvedTargets.length||saved.evidenceItemIds.length!==preview.drafts.length||
         new Set(saved.evidenceItemIds).size!==saved.evidenceItemIds.length||
         saved.evidenceItemIds.filter(id=>!known.has(id)).length!==saved.inserted||
