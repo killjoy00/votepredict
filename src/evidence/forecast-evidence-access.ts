@@ -92,3 +92,5 @@ export async function readForecastEvidence(db: Pick<Pool,'query'>, input: {
 }
 
 export { readMinnesotaHouseCommitteeEvidence } from './minnesota-house-committee-evidence';
+
+export { readMinnesotaProjectedResearchContext } from './minnesota-projected-research-access';
