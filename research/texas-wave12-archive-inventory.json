@@ -1,0 +1,69 @@
+{
+  "waveHead": "9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+  "archiveBase": "9cfc560f77625050c6ad9d13733c76e65b2ae749",
+  "waveRun": 49925264206,
+  "artifacts": [
+    {
+      "id": 17060541118,
+      "name": "texas-history-wave-twelve-pilot-89R-HB-4025-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 1079,
+      "sha256": "2d435440c2b895c494449c5cf0fdfc7bc59bb905a4539bf77cbc9a6bebc9e261"
+    },
+    {
+      "id": 17060073361,
+      "name": "texas-history-wave-twelve-pilot-89R-HB-3825-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 1079,
+      "sha256": "551d812d3ac6125d3d5b27411f7a2d37f477bd0114f00d1008de7480b620c030"
+    },
+    {
+      "id": 17060010973,
+      "name": "texas-history-wave-twelve-pilot-88R-HB-4425-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 1559818,
+      "sha256": "752ccde929508ef0fade43fb58c147d2882737bcbc32058b393f4da24282e4c3"
+    },
+    {
+      "id": 17059201092,
+      "name": "texas-history-wave-twelve-pilot-88R-HB-3125-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 970658,
+      "sha256": "fdb881f4cd8c76caaade1f3689b470c7edbe0b48ca3fa662320fc84a182e7b6e"
+    },
+    {
+      "id": 17058905067,
+      "name": "texas-history-wave-twelve-pilot-86R-HB-2800-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 1087119,
+      "sha256": "ce69974e35fa88e9d1e2c367c844112452eeb7491c20419c028fad7e693a5ce5"
+    },
+    {
+      "id": 17058113342,
+      "name": "texas-history-wave-twelve-pilot-88R-HB-4325-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 1011707,
+      "sha256": "a39be964ab3ecf75b08896974ecc7246cd5973abe6559fe646955a40f4879c1e"
+    },
+    {
+      "id": 17057932660,
+      "name": "texas-history-wave-twelve-pilot-87R-HB-3225-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 989312,
+      "sha256": "4c0c34fb54eff79bd054141fcbbe763c512b432aace699fb207b8ec65b969140"
+    },
+    {
+      "id": 17057378369,
+      "name": "texas-history-wave-twelve-pilot-87R-HB-4325-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 830642,
+      "sha256": "ac2aecb56b2d876da87e726ae336a5cdc05cd30a17f0ae30251936e07940b9ca"
+    }
+  ],
+  "metadata": [
+    {
+      "id": 17060621136,
+      "name": "texas-history-wave-twelve-pilot-pass-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 1522,
+      "sha256": "468c227ddeb7c58e3425d83867ecb8bb90020e26a48e1caeb37d4a522f908256"
+    },
+    {
+      "id": 17057801934,
+      "name": "texas-history-wave-twelve-plan-9ac60234c5a205f3d59165b395a7a6f8d677fdc5",
+      "bytes": 9071,
+      "sha256": "a5b069f7b120975e7bd627013b7a309ca22541a10dc36583c2f436ee757b7578"
+    }
+  ]
+}
