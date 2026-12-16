@@ -8,6 +8,7 @@ import { loadDirectionalEvidence } from '../src/forecasting/quick-evidence-shado
 import { DAILY_COLLECTION_SOURCE_RECEIPT_TYPE } from '../src/operations/2027-daily-collection.js';
 import { MEMBER_EVIDENCE_CANDIDATE_TYPE, stageMemberStatementDrafts } from '../src/operations/2027-member-evidence-intake.js';
 import { previewReviewed2027MemberEvidence,type MemberEvidenceReview } from '../src/operations/2027-member-evidence-review.js';
+import { recordReviewed2027MemberEvidenceFixture, reviewed2027MemberEvidenceDigest } from '../src/operations/2027-member-evidence-recorder.js';
 
 const digest=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
 const id=(n:number)=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
@@ -103,7 +104,7 @@ test('disposable PostgreSQL canonical ingestion and frozen shadow readback prese
       CREATE TABLE memberships(id uuid PRIMARY KEY,legislator_id uuid,session_id uuid,chamber_id uuid,district text,
         party text,starts_on date,ends_on date);
       CREATE TABLE bills(id uuid PRIMARY KEY,identifier text,session_id uuid,metadata jsonb);
-      CREATE TABLE evidence_content_blobs(sha256 text PRIMARY KEY,body bytea,accepted_at timestamptz,media_type text);
+      CREATE TABLE evidence_content_blobs(sha256 text PRIMARY KEY,body bytea,accepted_at timestamptz DEFAULT now(),media_type text);
       CREATE TABLE source_documents(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),jurisdiction_id uuid,session_id uuid,
         chamber_id uuid,source_kind text,source_url text,fetched_at timestamptz,content_sha256 text,http_status int,metadata jsonb,
         UNIQUE(source_url,content_sha256));
@@ -138,6 +139,54 @@ test('disposable PostgreSQL canonical ingestion and frozen shadow readback prese
     assert.equal(rows[0].metadata?.mechanicallyActionable,false);
     assert.equal((await loadDirectionalEvidence(db,[f.member.membership_id],id(7),'2027-01-13T14:01:00.000Z')).size,0);
     assert.equal((await db.query("SELECT count(*)::int AS n FROM evidence_items WHERE bill_id IS NULL AND stance='neutral'")).rows[0].n,1);
+
+    // Reset only this temporary schema's synthetic evidence to exercise the real
+    // recorder on actual database clocks, independent of future source fixtures.
+    await db.query("TRUNCATE evidence_items,source_documents; ALTER TABLE evidence_items ALTER COLUMN created_at SET DEFAULT now()");
+    const scope={mode:'disposable_fixture' as const,schema,exactReviewSha256:reviewed2027MemberEvidenceDigest(f.review),
+      fixtureSourceClock:'2027-01-13T14:01:00.000Z'};
+    await assert.rejects(recordReviewed2027MemberEvidenceFixture(admin,f.review,scope),/non-disposable/);
+    await assert.rejects(recordReviewed2027MemberEvidenceFixture(db,f.review,{...scope,exactReviewSha256:'f'.repeat(64)}),/exact-review/);
+    assert.equal((await db.query('SELECT count(*)::int AS n FROM source_documents')).rows[0].n,0);
+
+    // Cause a failure after canonical insertion and review-blob storage, but
+    // before commit. Both the evidence and receipt must roll back together.
+    await db.query(`CREATE FUNCTION deny_review_anchor() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN
+        IF EXISTS(SELECT FROM jsonb_object_keys(NEW.metadata) key WHERE key LIKE 'mn-2027-member-review:%') THEN
+          RAISE EXCEPTION 'simulated review-anchor failure';
+        END IF;
+        RETURN NEW;
+      END $$;
+      CREATE TRIGGER deny_review_anchor BEFORE UPDATE ON source_documents FOR EACH ROW EXECUTE FUNCTION deny_review_anchor();
+    `);
+    await assert.rejects(recordReviewed2027MemberEvidenceFixture(db,f.review,scope),/simulated review-anchor failure/);
+    assert.equal((await db.query('SELECT count(*)::int AS n FROM evidence_items')).rows[0].n,0);
+    assert.equal((await db.query("SELECT count(*)::int AS n FROM evidence_content_blobs WHERE media_type LIKE '%reviewed-record%'")).rows[0].n,0);
+    await db.query('DROP TRIGGER deny_review_anchor ON source_documents');
+
+    const recorded=await recordReviewed2027MemberEvidenceFixture(db,f.review,scope);
+    assert.equal(recorded.inserted,2);
+    assert.equal(recorded.productionWriteAllowed,false);
+    assert.match(recorded.reviewReceiptSha256,/^[a-f0-9]{64}$/);
+    const {rows:[dbProof]}=await db.query("SELECT accepted_at AS at,body FROM evidence_content_blobs WHERE sha256=$1",[recorded.reviewReceiptSha256]);
+    assert.equal(recorded.acceptedAt,dbProof.at.toISOString());
+    assert.notEqual(recorded.acceptedAt,scope.fixtureSourceClock);
+    assert.equal(JSON.parse(dbProof.body.toString()).reviewSha256,scope.exactReviewSha256);
+    assert.deepEqual(JSON.parse(dbProof.body.toString()).evidenceItemIds,recorded.evidenceItemIds);
+    const storedAt=await db.query('SELECT created_at AS at FROM evidence_items');
+    assert.ok(storedAt.rows.every(row=>row.at.toISOString()===recorded.acceptedAt));
+    const exactRetry=await recordReviewed2027MemberEvidenceFixture(db,{...f.review,decisions:[...f.review.decisions].reverse()},scope);
+    assert.equal(exactRetry.reused,2);
+    assert.equal(exactRetry.reviewReceiptSha256,recorded.reviewReceiptSha256);
+    assert.equal(exactRetry.acceptedAt,recorded.acceptedAt);
+    const changedReview={...f.review,decisions:f.review.decisions.map(d=>({...d,reason:d.reason+' Changed.'}))};
+    await assert.rejects(recordReviewed2027MemberEvidenceFixture(db,changedReview,
+      {...scope,exactReviewSha256:reviewed2027MemberEvidenceDigest(changedReview)}),/different review/);
+    const recorderRows=await loadDirectionalEvidence(db,[f.member.membership_id],f.bill.id,'2029-01-01T00:00:00.000Z');
+    assert.equal(recorderRows.get(f.member.membership_id)?.length,1);
+    assert.equal((await db.query('SELECT count(*)::int AS n FROM evidence_items')).rows[0].n,2);
+
   }finally{
     await db.end();
     await admin.query('DROP SCHEMA IF EXISTS '+schema+' CASCADE');
