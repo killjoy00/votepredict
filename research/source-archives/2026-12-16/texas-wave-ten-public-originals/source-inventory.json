@@ -1,0 +1,33 @@
+{
+  "waveHead": "080e16095555419c18407585748314eefd2e3003",
+  "archiveBase": "503e7abc7ad74e1cff1aaef8eefacfe53fa54aeb",
+  "waveRun": 49912901392,
+  "artifacts": [
+    {
+      "id": 17053765064,
+      "name": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003",
+      "bytes": 656763,
+      "sha256": "6869384b716138add49c33d2b5d483c29899b3067ef651a28a276611062125b2"
+    },
+    {
+      "id": 17053316403,
+      "name": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003",
+      "bytes": 1922396,
+      "sha256": "9fce512b260ce32e51a1abeed9a7e8d8d3ea42f4cd414cd3a9feaef9987063b0"
+    }
+  ],
+  "metadata": [
+    {
+      "id": 17052901153,
+      "name": "texas-history-wave-ten-pilot-pass-080e16095555419c18407585748314eefd2e3003",
+      "bytes": 567,
+      "sha256": "55a5b0334df149f56ee30d98f508e1188b9d174add3eca13942c4554bbb7f0fd"
+    },
+    {
+      "id": 17050159735,
+      "name": "texas-history-wave-ten-plan-080e16095555419c18407585748314eefd2e3003",
+      "bytes": 2273,
+      "sha256": "e5924b7e41f834aa5cb269cb844d26ceca0601ce0a8fa37ef1ba39f497b397a0"
+    }
+  ]
+}

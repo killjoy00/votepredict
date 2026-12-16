@@ -1,0 +1,2446 @@
+{
+  "archiveBase": "503e7abc7ad74e1cff1aaef8eefacfe53fa54aeb",
+  "completeRegular": 22517,
+  "completeTargeted2019": 4229,
+  "forecastEligible": false,
+  "historyShards": 2,
+  "inventorySha256": "d51db599ac2b0a655fd49e2821ce9d614f13e1b785d1b8a88d9d84fc7635bcaa",
+  "namedVoteAdmission": false,
+  "newCompleteBySession": {
+    "87R": 46,
+    "88R": 100
+  },
+  "newZeroBySession": {},
+  "planSha256": "f473c523b50376218b7ba3d9df22b34f4f916e2a5a64f1a68486a0fa801207d0",
+  "production": false,
+  "status": "verified_public_originals_not_admitted",
+  "targets": 146,
+  "volumes": [
+    {
+      "bytes": 1962978,
+      "entries": [
+        {
+          "bytes": 608976,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/manifest.json",
+          "sha256": "d41d4a20a8fb99cbda4350753b2bd985a72619d3af8233b13ee274d70bd55b72"
+        },
+        {
+          "bytes": 13903,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/00f92d6ecb9fbb3558eb1fbdba9fd29cb2e2697167ba032df785e2fc5e4d9f3b.xml",
+          "sha256": "00f92d6ecb9fbb3558eb1fbdba9fd29cb2e2697167ba032df785e2fc5e4d9f3b"
+        },
+        {
+          "bytes": 365456,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/034bebdf4b6347ed9552f72f9c496f3db428fe86fc69265cb9bfd33ffdf11736.html",
+          "sha256": "034bebdf4b6347ed9552f72f9c496f3db428fe86fc69265cb9bfd33ffdf11736"
+        },
+        {
+          "bytes": 123012,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/03829b8d00a99b671cd1ff16fc518060c8ec348db436583e520b973b5f1dda76.html",
+          "sha256": "03829b8d00a99b671cd1ff16fc518060c8ec348db436583e520b973b5f1dda76"
+        },
+        {
+          "bytes": 2413,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/05f5fd5031eb6e3ee65a3f4de2eba93e3c21c39db8b943d3e9f418defd6f3d5e.xml",
+          "sha256": "05f5fd5031eb6e3ee65a3f4de2eba93e3c21c39db8b943d3e9f418defd6f3d5e"
+        },
+        {
+          "bytes": 157323,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/0831ea4a6bcd4621836ebf0e82b6809badc23e9e51ac7fe76a0d9cff3084c5e2.html",
+          "sha256": "0831ea4a6bcd4621836ebf0e82b6809badc23e9e51ac7fe76a0d9cff3084c5e2"
+        },
+        {
+          "bytes": 91583,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/08ff4981cb0ee52a98c1379f9756b795bf45a304ec157ad9535de216dfc474dc.html",
+          "sha256": "08ff4981cb0ee52a98c1379f9756b795bf45a304ec157ad9535de216dfc474dc"
+        },
+        {
+          "bytes": 2449,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/09aa4ca2cfd4c26735430d283b48739ecb0208b2a5baa1e06f0b32f9a8a683d7.xml",
+          "sha256": "09aa4ca2cfd4c26735430d283b48739ecb0208b2a5baa1e06f0b32f9a8a683d7"
+        },
+        {
+          "bytes": 74686,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/0d1f8db57cdde7750e614a844d3b575b01d5a9a0133bd0b384fc2a23d2a6300f.html",
+          "sha256": "0d1f8db57cdde7750e614a844d3b575b01d5a9a0133bd0b384fc2a23d2a6300f"
+        },
+        {
+          "bytes": 94764,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/0e0d467d6a6201f056a99f3d9ee4ccf9926d91343cc71a1dbe680fcc9676824c.html",
+          "sha256": "0e0d467d6a6201f056a99f3d9ee4ccf9926d91343cc71a1dbe680fcc9676824c"
+        },
+        {
+          "bytes": 224831,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/0f43d3bce53e38ab3a6650316fed3d25d2b71c4ba93142894d686df7c44466ae.html",
+          "sha256": "0f43d3bce53e38ab3a6650316fed3d25d2b71c4ba93142894d686df7c44466ae"
+        },
+        {
+          "bytes": 88999,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/12e55fa20ffb96efe3431df8701c0c99ba52bee394355b574091c9960c1774b3.html",
+          "sha256": "12e55fa20ffb96efe3431df8701c0c99ba52bee394355b574091c9960c1774b3"
+        },
+        {
+          "bytes": 226377,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/12e8debd7033cbdc20e91b5f7f8c4e969c77741211e3918c2ae79dbc0d35a845.html",
+          "sha256": "12e8debd7033cbdc20e91b5f7f8c4e969c77741211e3918c2ae79dbc0d35a845"
+        },
+        {
+          "bytes": 267723,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/136cd87bc5c8515d368a6c56f8dbbfb0591d4ace7f4f72d303f56df1c086a794.html",
+          "sha256": "136cd87bc5c8515d368a6c56f8dbbfb0591d4ace7f4f72d303f56df1c086a794"
+        },
+        {
+          "bytes": 11569,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/14abb0b832eaa3b8a3265db151e43ab950ce06a37e4e8c8e0a1deab86369cfa3.html",
+          "sha256": "14abb0b832eaa3b8a3265db151e43ab950ce06a37e4e8c8e0a1deab86369cfa3"
+        },
+        {
+          "bytes": 192345,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/14eb5612118efd5fc9d322959cd98600ce8b10a205905851dc1495db2447f646.html",
+          "sha256": "14eb5612118efd5fc9d322959cd98600ce8b10a205905851dc1495db2447f646"
+        },
+        {
+          "bytes": 154551,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/15fe8446da05cfcd8b1f7d32bc31bc01b5111b2f7206e25fabea7c2a09e3acab.html",
+          "sha256": "15fe8446da05cfcd8b1f7d32bc31bc01b5111b2f7206e25fabea7c2a09e3acab"
+        },
+        {
+          "bytes": 17613,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/16277994209567848e127ccecc4fb5076bba6685779aa0f452fe77d6eae6c914.xml",
+          "sha256": "16277994209567848e127ccecc4fb5076bba6685779aa0f452fe77d6eae6c914"
+        },
+        {
+          "bytes": 26936,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/16321c42562d384f6153109695e3a2caf6aa59eeb6d1282d848db08793874bc0.html",
+          "sha256": "16321c42562d384f6153109695e3a2caf6aa59eeb6d1282d848db08793874bc0"
+        },
+        {
+          "bytes": 18940,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/189225e05558b6647b41967304300d2e47911814daed3f2077b62e6d7ded44f5.html",
+          "sha256": "189225e05558b6647b41967304300d2e47911814daed3f2077b62e6d7ded44f5"
+        },
+        {
+          "bytes": 227238,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/18e899f899ffbca9e648bb745d59ef297736f02039c97c51858743e09db44324.html",
+          "sha256": "18e899f899ffbca9e648bb745d59ef297736f02039c97c51858743e09db44324"
+        },
+        {
+          "bytes": 35863,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/193da01c2572e8eba7b25e6b7d9715c667ff157e509f01024929b5f11f959cb8.html",
+          "sha256": "193da01c2572e8eba7b25e6b7d9715c667ff157e509f01024929b5f11f959cb8"
+        },
+        {
+          "bytes": 7961,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/19b98afe8821027ab3ebc59c51c63e958e6a93565d8d385db15ac9431b3524ad.xml",
+          "sha256": "19b98afe8821027ab3ebc59c51c63e958e6a93565d8d385db15ac9431b3524ad"
+        },
+        {
+          "bytes": 220175,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/1ba519854236c7634e30dc49fc234aa6101f6cf78ae68686e0718b8d960da7cb.html",
+          "sha256": "1ba519854236c7634e30dc49fc234aa6101f6cf78ae68686e0718b8d960da7cb"
+        },
+        {
+          "bytes": 8442,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/1cc9b7e6c3d19d10be2cb4a036ce9d2d810b445ac13c46672270dc51232de228.xml",
+          "sha256": "1cc9b7e6c3d19d10be2cb4a036ce9d2d810b445ac13c46672270dc51232de228"
+        },
+        {
+          "bytes": 2698,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/1e3e480f0744e9d259ea3b141f3e7a02c044f4ebdd3aeb8ca0694e65d9579d1b.xml",
+          "sha256": "1e3e480f0744e9d259ea3b141f3e7a02c044f4ebdd3aeb8ca0694e65d9579d1b"
+        },
+        {
+          "bytes": 16268,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/1ed80a0dc8c0f29bdf3dcb09ab1beeb421a92a69cbec8912ef49dc48756473d0.xml",
+          "sha256": "1ed80a0dc8c0f29bdf3dcb09ab1beeb421a92a69cbec8912ef49dc48756473d0"
+        },
+        {
+          "bytes": 70175,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/1ee2ccaacb39109bf1143fb9d6b90a8230573b4da9ef9a7f138c31e6422feecc.html",
+          "sha256": "1ee2ccaacb39109bf1143fb9d6b90a8230573b4da9ef9a7f138c31e6422feecc"
+        },
+        {
+          "bytes": 13693,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/1fa6493117aaf8884a8f2a862b3aa7c461426026433a3ceab2c4d774efa661ea.xml",
+          "sha256": "1fa6493117aaf8884a8f2a862b3aa7c461426026433a3ceab2c4d774efa661ea"
+        },
+        {
+          "bytes": 16860,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/1fe3dfd755f3ec9453532640520ca1e9225dffa7e8b543de6729bb549ba1dddc.html",
+          "sha256": "1fe3dfd755f3ec9453532640520ca1e9225dffa7e8b543de6729bb549ba1dddc"
+        },
+        {
+          "bytes": 16184,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/20251679d61f33f1220467a418599dc620b0b5619f313226403ed654313486cf.xml",
+          "sha256": "20251679d61f33f1220467a418599dc620b0b5619f313226403ed654313486cf"
+        },
+        {
+          "bytes": 31105,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/22ff03f3cdcd19cc9ce359aca9da25c90cb412b3cf3f2dd8ec34142c0f82ae61.html",
+          "sha256": "22ff03f3cdcd19cc9ce359aca9da25c90cb412b3cf3f2dd8ec34142c0f82ae61"
+        },
+        {
+          "bytes": 86299,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/25089a978143f77898df2005f5dbfa82ec87fde1c697c8679c7f13c8c66d68b9.html",
+          "sha256": "25089a978143f77898df2005f5dbfa82ec87fde1c697c8679c7f13c8c66d68b9"
+        },
+        {
+          "bytes": 13728,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/25b0c19587ab9fbedb2b1abba7ba79c64cbcbead331d055f9a4c6698172af4b8.xml",
+          "sha256": "25b0c19587ab9fbedb2b1abba7ba79c64cbcbead331d055f9a4c6698172af4b8"
+        },
+        {
+          "bytes": 14404,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/25e5d40a66ba4da31127bb182f9f7286a71a67422ea1c9e40b8c880edbbd3c54.xml",
+          "sha256": "25e5d40a66ba4da31127bb182f9f7286a71a67422ea1c9e40b8c880edbbd3c54"
+        },
+        {
+          "bytes": 14667,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/26fcaf3b247a6117ce96446ed830d9517f254965df29c3cffd2c44e5ce1a87ca.html",
+          "sha256": "26fcaf3b247a6117ce96446ed830d9517f254965df29c3cffd2c44e5ce1a87ca"
+        },
+        {
+          "bytes": 114561,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/27644bbc2dbbe74bcea07d6cc39dcb9f14cd44f14804f759aeb4389bde0d21d5.html",
+          "sha256": "27644bbc2dbbe74bcea07d6cc39dcb9f14cd44f14804f759aeb4389bde0d21d5"
+        },
+        {
+          "bytes": 227250,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/281dd1f5c2e2bfc6eb52a4a43c018aa250089e59a19570ed8793c24bd0756645.html",
+          "sha256": "281dd1f5c2e2bfc6eb52a4a43c018aa250089e59a19570ed8793c24bd0756645"
+        },
+        {
+          "bytes": 4152,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/284ac27f2bd45166056444e7a3f9bced5b8c19583b875372c2f543049d82d941.xml",
+          "sha256": "284ac27f2bd45166056444e7a3f9bced5b8c19583b875372c2f543049d82d941"
+        },
+        {
+          "bytes": 12938,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/2d846b15b7ed6d0a8ff568c07322aa96c08b897303c30b4446ef9419d834b40e.html",
+          "sha256": "2d846b15b7ed6d0a8ff568c07322aa96c08b897303c30b4446ef9419d834b40e"
+        },
+        {
+          "bytes": 91596,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/2e34d5d3d7b3257b83f5ef80d6f01168771e2b0729cae5dd4dd1cf0e83121555.html",
+          "sha256": "2e34d5d3d7b3257b83f5ef80d6f01168771e2b0729cae5dd4dd1cf0e83121555"
+        },
+        {
+          "bytes": 193704,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/2f12168058c391c826bb6e44445aadc1eb5293ea4480e50bb76c34df68e0cc1a.html",
+          "sha256": "2f12168058c391c826bb6e44445aadc1eb5293ea4480e50bb76c34df68e0cc1a"
+        },
+        {
+          "bytes": 122526,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/306a7165e47a2dcd2033d6ea969feb8e4e558bd4d6686d93abc9c13a31cf5268.html",
+          "sha256": "306a7165e47a2dcd2033d6ea969feb8e4e558bd4d6686d93abc9c13a31cf5268"
+        },
+        {
+          "bytes": 137973,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/323a823ddd47b4c668d5fbb197fecc6245044492baf1f27f7cc1e4c87457576d.html",
+          "sha256": "323a823ddd47b4c668d5fbb197fecc6245044492baf1f27f7cc1e4c87457576d"
+        },
+        {
+          "bytes": 51886,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/34092b9645ed916993539214701a6e874808eff0a85bd341fc89f598be521671.html",
+          "sha256": "34092b9645ed916993539214701a6e874808eff0a85bd341fc89f598be521671"
+        },
+        {
+          "bytes": 122513,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/344f712a8b3be000969441a3c8c505fa1f536604d01f2a26746e29e01cfe6ac4.html",
+          "sha256": "344f712a8b3be000969441a3c8c505fa1f536604d01f2a26746e29e01cfe6ac4"
+        },
+        {
+          "bytes": 112391,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/35e33f88df21e43ee2497cca480023219c54d95ad37a9edf12e1c1e2c0c2b53a.html",
+          "sha256": "35e33f88df21e43ee2497cca480023219c54d95ad37a9edf12e1c1e2c0c2b53a"
+        },
+        {
+          "bytes": 123737,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/3730c84406dc734044cdefec5965ae5caaa041be36b3ee9b3d6e6afeaab80b8e.html",
+          "sha256": "3730c84406dc734044cdefec5965ae5caaa041be36b3ee9b3d6e6afeaab80b8e"
+        },
+        {
+          "bytes": 241732,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/373a0e5475a22a85eb57b99f83ecaf10b79ee3160896cba5adb04d22a3815e78.html",
+          "sha256": "373a0e5475a22a85eb57b99f83ecaf10b79ee3160896cba5adb04d22a3815e78"
+        },
+        {
+          "bytes": 14591,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/374361d56bbfd21307ea3d6302aa9f82c74280f9198f3b9362bb9520930fa261.xml",
+          "sha256": "374361d56bbfd21307ea3d6302aa9f82c74280f9198f3b9362bb9520930fa261"
+        },
+        {
+          "bytes": 72891,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/39ede06df0137f37f3c5581c6eb77fe63e7ebd479ddd05b47f63586da95a03d0.html",
+          "sha256": "39ede06df0137f37f3c5581c6eb77fe63e7ebd479ddd05b47f63586da95a03d0"
+        },
+        {
+          "bytes": 19659,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/3c79f8e625bf073ded93956f5047c7f1ad612500f0b3914d326a00b4778a9b1f.html",
+          "sha256": "3c79f8e625bf073ded93956f5047c7f1ad612500f0b3914d326a00b4778a9b1f"
+        },
+        {
+          "bytes": 2640,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/3cd373100c61f11704a7b8b3176ec5d51da20f71d6c2bd491302143453de5ccb.xml",
+          "sha256": "3cd373100c61f11704a7b8b3176ec5d51da20f71d6c2bd491302143453de5ccb"
+        },
+        {
+          "bytes": 236675,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/3d213f497dd8e6cdadf643e078bc9a88dd5626c0ee67b0463f854641cf13b9fb.html",
+          "sha256": "3d213f497dd8e6cdadf643e078bc9a88dd5626c0ee67b0463f854641cf13b9fb"
+        },
+        {
+          "bytes": 70176,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/3d5eea8933ac71380487683136022234d1ac0f1684a4ae2f88571b1cbd9bdfcf.html",
+          "sha256": "3d5eea8933ac71380487683136022234d1ac0f1684a4ae2f88571b1cbd9bdfcf"
+        },
+        {
+          "bytes": 188936,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/3d81631e171698b206de13417e2ca4c425947a6de67130c37fc319ee6b16ee9f.html",
+          "sha256": "3d81631e171698b206de13417e2ca4c425947a6de67130c37fc319ee6b16ee9f"
+        },
+        {
+          "bytes": 50034,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/3f4ec9ec7c3f83f169110d9a2b8ae392ed372f31dda76866f5198086ebb6753b.html",
+          "sha256": "3f4ec9ec7c3f83f169110d9a2b8ae392ed372f31dda76866f5198086ebb6753b"
+        },
+        {
+          "bytes": 18972,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/3feed678b740a0d0fce8f780834c257acea3760d36e45660a5ad9454d65c98e2.xml",
+          "sha256": "3feed678b740a0d0fce8f780834c257acea3760d36e45660a5ad9454d65c98e2"
+        },
+        {
+          "bytes": 104155,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/41bc71ec3bdc76fc982419f8f0c96363b552b09775abe1319f24640c6ede0bf5.html",
+          "sha256": "41bc71ec3bdc76fc982419f8f0c96363b552b09775abe1319f24640c6ede0bf5"
+        },
+        {
+          "bytes": 16423,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/4214c8e23c7c3f00de6645b230b727f7fa9f646930fcf9c03f1ccc92e149d1d1.xml",
+          "sha256": "4214c8e23c7c3f00de6645b230b727f7fa9f646930fcf9c03f1ccc92e149d1d1"
+        },
+        {
+          "bytes": 21048,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/431237491b3177785da0ffd05de6c7cdfd68cc4d5a3d99298869970899af9c39.html",
+          "sha256": "431237491b3177785da0ffd05de6c7cdfd68cc4d5a3d99298869970899af9c39"
+        },
+        {
+          "bytes": 85846,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/4319e873dc5bffa605d9429626d66a72f3973fe7bb31ce30b590592929142ba7.html",
+          "sha256": "4319e873dc5bffa605d9429626d66a72f3973fe7bb31ce30b590592929142ba7"
+        },
+        {
+          "bytes": 311466,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/43a40e535d70ac3da245a3403221d90a6e0d4f7273ac413215b6ea771e288b4f.html",
+          "sha256": "43a40e535d70ac3da245a3403221d90a6e0d4f7273ac413215b6ea771e288b4f"
+        },
+        {
+          "bytes": 203589,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/45ae1d290d17a62960327d3d70d2fe5f9d6369c90b2ee4b15f7451502e03b387.html",
+          "sha256": "45ae1d290d17a62960327d3d70d2fe5f9d6369c90b2ee4b15f7451502e03b387"
+        },
+        {
+          "bytes": 83576,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/46c6850ddc564776f5491d4f0bfd3a0d18e512dafa6e805f8ccd269c127b447c.html",
+          "sha256": "46c6850ddc564776f5491d4f0bfd3a0d18e512dafa6e805f8ccd269c127b447c"
+        },
+        {
+          "bytes": 14076,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/47c1e371fb355128f55a1b544fa16f3720ac8a32d71aa871a828ba988e0edfa1.xml",
+          "sha256": "47c1e371fb355128f55a1b544fa16f3720ac8a32d71aa871a828ba988e0edfa1"
+        },
+        {
+          "bytes": 88097,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/4909cbad9ebba761640ac5da21d87cb0b8964b94be837c61d0954faf45e62d72.html",
+          "sha256": "4909cbad9ebba761640ac5da21d87cb0b8964b94be837c61d0954faf45e62d72"
+        },
+        {
+          "bytes": 2413,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/4a2a0fabbd23a11e72b37692108d9e7f9878f9e39793fd8f2f94cfe25002e1ca.xml",
+          "sha256": "4a2a0fabbd23a11e72b37692108d9e7f9878f9e39793fd8f2f94cfe25002e1ca"
+        },
+        {
+          "bytes": 13065,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/4abd1398a1c52a87347ea681c3324203b748bb0e65448b3b582584097c10dc8f.xml",
+          "sha256": "4abd1398a1c52a87347ea681c3324203b748bb0e65448b3b582584097c10dc8f"
+        },
+        {
+          "bytes": 14028,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/4bfbc596b190ddd6b01582353d01d5af20da144ae14ed9bd7c89693484f56374.xml",
+          "sha256": "4bfbc596b190ddd6b01582353d01d5af20da144ae14ed9bd7c89693484f56374"
+        },
+        {
+          "bytes": 13270,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/4c7ef21ca81821d51cb25bc110287be4ad1054a0b788a3aba96503ae00bcfe8f.html",
+          "sha256": "4c7ef21ca81821d51cb25bc110287be4ad1054a0b788a3aba96503ae00bcfe8f"
+        },
+        {
+          "bytes": 70853,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/4d5b47e83f9524a652eb783caff4782733ab8d702edc360341f7ded797e1c060.html",
+          "sha256": "4d5b47e83f9524a652eb783caff4782733ab8d702edc360341f7ded797e1c060"
+        },
+        {
+          "bytes": 9296,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/500ace447084c0585d0f66bd381b8900768798ed1d9a0acf27402c4e9905dc88.xml",
+          "sha256": "500ace447084c0585d0f66bd381b8900768798ed1d9a0acf27402c4e9905dc88"
+        },
+        {
+          "bytes": 32930,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/500b7c5e632cbc99af563d713848fbfa68d8302c4d65815406c389ce13c1e205.html",
+          "sha256": "500b7c5e632cbc99af563d713848fbfa68d8302c4d65815406c389ce13c1e205"
+        },
+        {
+          "bytes": 141202,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/513621d644660b803d403faef8f9ea2aab379933330928c5c944c7dd9a1d26a3.html",
+          "sha256": "513621d644660b803d403faef8f9ea2aab379933330928c5c944c7dd9a1d26a3"
+        },
+        {
+          "bytes": 124218,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/51e695937ca72f556d058a78e81e3e40a4e6a7e29335a435673bf408cdfed10a.html",
+          "sha256": "51e695937ca72f556d058a78e81e3e40a4e6a7e29335a435673bf408cdfed10a"
+        },
+        {
+          "bytes": 157087,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/52b0bbe052d0ea933a48b3fc25b4f181b5b9123cc4587be13931e471f0f99a6e.html",
+          "sha256": "52b0bbe052d0ea933a48b3fc25b4f181b5b9123cc4587be13931e471f0f99a6e"
+        },
+        {
+          "bytes": 138127,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/53350f114957f7229137c98748bad6b5de5218b5392644c948252c7f2fe726e5.html",
+          "sha256": "53350f114957f7229137c98748bad6b5de5218b5392644c948252c7f2fe726e5"
+        },
+        {
+          "bytes": 72039,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/53d9df9d4617f3f77a39a0279165cb8490643b6bec69d92367adce351a944238.html",
+          "sha256": "53d9df9d4617f3f77a39a0279165cb8490643b6bec69d92367adce351a944238"
+        },
+        {
+          "bytes": 71040,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/53e73422742bd729764292ad7b1094c5196e27da3c825100b161c2aef8b5cc7b.html",
+          "sha256": "53e73422742bd729764292ad7b1094c5196e27da3c825100b161c2aef8b5cc7b"
+        },
+        {
+          "bytes": 92984,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/55850089a7708a3bf7a4c678012ab94b8a7701a6b14831e736a532eee61be8cc.html",
+          "sha256": "55850089a7708a3bf7a4c678012ab94b8a7701a6b14831e736a532eee61be8cc"
+        },
+        {
+          "bytes": 12975,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/5619c1e4fd5c73cb43096202dcca2c1c56bcb81a05c7bbe9610ffb8bf7f9f923.xml",
+          "sha256": "5619c1e4fd5c73cb43096202dcca2c1c56bcb81a05c7bbe9610ffb8bf7f9f923"
+        },
+        {
+          "bytes": 6124,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/589557b2be4a7f709e110087b4a88c8369e7c2e3720bd8b12210fa77171bf63e.xml",
+          "sha256": "589557b2be4a7f709e110087b4a88c8369e7c2e3720bd8b12210fa77171bf63e"
+        },
+        {
+          "bytes": 42282,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/59fc4aac076a49636d5edf5e9591ad49e1fb5739ee48c47ce3df9e2c341b72b6.html",
+          "sha256": "59fc4aac076a49636d5edf5e9591ad49e1fb5739ee48c47ce3df9e2c341b72b6"
+        },
+        {
+          "bytes": 17499,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/5a3325016223632b247ac11fbb8f2d88b7dcff0a7b3a7bfde0fd59c567ee98c2.html",
+          "sha256": "5a3325016223632b247ac11fbb8f2d88b7dcff0a7b3a7bfde0fd59c567ee98c2"
+        },
+        {
+          "bytes": 48941,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/5a8482a994bf867edf6c06f3245b7840265b705d37571615e1d0109e99c91f51.html",
+          "sha256": "5a8482a994bf867edf6c06f3245b7840265b705d37571615e1d0109e99c91f51"
+        },
+        {
+          "bytes": 158005,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/5b9e2d3b09a5c1e5259e1a6632feb171b5b362236ad55cf81fca14d762bd7615.html",
+          "sha256": "5b9e2d3b09a5c1e5259e1a6632feb171b5b362236ad55cf81fca14d762bd7615"
+        },
+        {
+          "bytes": 165403,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/5d08a6cf6e77235126f4a74e21fe531c2dc1578103bd3ae67d42822ac9d851dc.html",
+          "sha256": "5d08a6cf6e77235126f4a74e21fe531c2dc1578103bd3ae67d42822ac9d851dc"
+        },
+        {
+          "bytes": 246514,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/634cdb3d24998117b2f0daea337395a7ec6bce238f3167888ba9e60315718b4c.html",
+          "sha256": "634cdb3d24998117b2f0daea337395a7ec6bce238f3167888ba9e60315718b4c"
+        },
+        {
+          "bytes": 88986,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/63b4787e16b72488c4d451d1ffac159004e2e819301478503bdf56950f2e55ed.html",
+          "sha256": "63b4787e16b72488c4d451d1ffac159004e2e819301478503bdf56950f2e55ed"
+        },
+        {
+          "bytes": 88987,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/641f63e5929a99429d53d6bb2972939f8a238bdb56dbbd7489e66192e5591b27.html",
+          "sha256": "641f63e5929a99429d53d6bb2972939f8a238bdb56dbbd7489e66192e5591b27"
+        },
+        {
+          "bytes": 101572,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/657886d9185dedc11298b984a3ac2b3779052d4e823b4c73a5a13051b7e359fc.html",
+          "sha256": "657886d9185dedc11298b984a3ac2b3779052d4e823b4c73a5a13051b7e359fc"
+        },
+        {
+          "bytes": 105235,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/67f9bd6ff65b2d0957603f5fb7a8ffbe52a6023c7ac8c8039a6a6d0a15278538.html",
+          "sha256": "67f9bd6ff65b2d0957603f5fb7a8ffbe52a6023c7ac8c8039a6a6d0a15278538"
+        },
+        {
+          "bytes": 137961,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/686daf0ddd90a4094e6e73490af1f22744e4e112de804881df1400f93e161c77.html",
+          "sha256": "686daf0ddd90a4094e6e73490af1f22744e4e112de804881df1400f93e161c77"
+        },
+        {
+          "bytes": 243875,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/6a31d06336141ba9ccadeaa4033053c32ddb514f83dd303edb823532f0cf7a1a.html",
+          "sha256": "6a31d06336141ba9ccadeaa4033053c32ddb514f83dd303edb823532f0cf7a1a"
+        },
+        {
+          "bytes": 227237,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/6a3811782471f6fad346dcf0090bb22a9e8712806dfbd959d215d3d4eff85c46.html",
+          "sha256": "6a3811782471f6fad346dcf0090bb22a9e8712806dfbd959d215d3d4eff85c46"
+        },
+        {
+          "bytes": 126045,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/6b4622d31270a5940e30c713935cda243cca53b0e9595baa2b8c288620738b9b.html",
+          "sha256": "6b4622d31270a5940e30c713935cda243cca53b0e9595baa2b8c288620738b9b"
+        },
+        {
+          "bytes": 10990,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/6df55d12e76881789f073a9ff064aa028ecdb6776419cc3ab38f45256ce4b364.html",
+          "sha256": "6df55d12e76881789f073a9ff064aa028ecdb6776419cc3ab38f45256ce4b364"
+        },
+        {
+          "bytes": 19002,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/6f3b6a69114e4faa8d989b0993ba9468c1a8985409106786e031a727da2a7997.html",
+          "sha256": "6f3b6a69114e4faa8d989b0993ba9468c1a8985409106786e031a727da2a7997"
+        },
+        {
+          "bytes": 14213,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/70fe97bf450733b1c7fed89b2a958acb06c4a0d1eea04bd1cf9f826294f16278.xml",
+          "sha256": "70fe97bf450733b1c7fed89b2a958acb06c4a0d1eea04bd1cf9f826294f16278"
+        },
+        {
+          "bytes": 6941,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/710d2bfd462aeb913c72b720f4c61a7dfde8a0f25695877df94623d5bb9cdf34.xml",
+          "sha256": "710d2bfd462aeb913c72b720f4c61a7dfde8a0f25695877df94623d5bb9cdf34"
+        },
+        {
+          "bytes": 96357,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/72ef988a948d85c51973cfe8c8fe25cf1a5511122e9a799dc3bd44fa7ba57eac.html",
+          "sha256": "72ef988a948d85c51973cfe8c8fe25cf1a5511122e9a799dc3bd44fa7ba57eac"
+        },
+        {
+          "bytes": 243617,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/74fe9461be27af760c7aad0b1b778fe1978410e57c9148826fa6cee06bb8b4c5.html",
+          "sha256": "74fe9461be27af760c7aad0b1b778fe1978410e57c9148826fa6cee06bb8b4c5"
+        },
+        {
+          "bytes": 203601,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/76682ef2f06ba967f3c5e1de2c75540e9bee8e77d131a918807f20b4e1660961.html",
+          "sha256": "76682ef2f06ba967f3c5e1de2c75540e9bee8e77d131a918807f20b4e1660961"
+        },
+        {
+          "bytes": 50022,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/769694ca473ed52d7f067e818424d900b7b3c2a5dd4781b140a05f1acababe21.html",
+          "sha256": "769694ca473ed52d7f067e818424d900b7b3c2a5dd4781b140a05f1acababe21"
+        },
+        {
+          "bytes": 17672,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/775ac6bffc44434b65e7cf801ce117cdedc690834fed1a98cb5b03f353cc60a1.xml",
+          "sha256": "775ac6bffc44434b65e7cf801ce117cdedc690834fed1a98cb5b03f353cc60a1"
+        },
+        {
+          "bytes": 33367,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/77974ec03fffe1a0137a1a7689203c6c898c3a641478bf723469bd02f3a22802.html",
+          "sha256": "77974ec03fffe1a0137a1a7689203c6c898c3a641478bf723469bd02f3a22802"
+        },
+        {
+          "bytes": 113451,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/7b0f39d382bc3635ffc856e970c50ee595cceb542caeddb8b7ce0080f27a7130.html",
+          "sha256": "7b0f39d382bc3635ffc856e970c50ee595cceb542caeddb8b7ce0080f27a7130"
+        },
+        {
+          "bytes": 93745,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/7bd1671392cf08901fed4682ae5b2d94df511506cd78b0ce8cbff324b5545aea.html",
+          "sha256": "7bd1671392cf08901fed4682ae5b2d94df511506cd78b0ce8cbff324b5545aea"
+        },
+        {
+          "bytes": 229917,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/7bfeb5ce2425a8e7a96c0e249c21adb87ef184a846f57c2ed30299b17d97abc6.html",
+          "sha256": "7bfeb5ce2425a8e7a96c0e249c21adb87ef184a846f57c2ed30299b17d97abc6"
+        },
+        {
+          "bytes": 53040,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/7ccf4e575ef05e3979a54367690ccbb79e20b7f6578d1d7a5f7ceaa3bc9bab3b.html",
+          "sha256": "7ccf4e575ef05e3979a54367690ccbb79e20b7f6578d1d7a5f7ceaa3bc9bab3b"
+        },
+        {
+          "bytes": 2974,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/7e77ee6968208de2169bfbb9a23af6b64ff6281b11cc04304f786cb8bea66f3f.xml",
+          "sha256": "7e77ee6968208de2169bfbb9a23af6b64ff6281b11cc04304f786cb8bea66f3f"
+        },
+        {
+          "bytes": 219741,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/7ea0d487451ff510ddd3cf4ac30b3f49d09f40f38d1ee56037fed8a38a35407d.html",
+          "sha256": "7ea0d487451ff510ddd3cf4ac30b3f49d09f40f38d1ee56037fed8a38a35407d"
+        },
+        {
+          "bytes": 74699,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/8037cf0128d3caeb0659c08263a0c78b37c54f46f2853a51b4223857082bf37e.html",
+          "sha256": "8037cf0128d3caeb0659c08263a0c78b37c54f46f2853a51b4223857082bf37e"
+        },
+        {
+          "bytes": 311467,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/810265eded3478ecf4dc0b18282265a4bfced1997cca64671089fd8db6be4b12.html",
+          "sha256": "810265eded3478ecf4dc0b18282265a4bfced1997cca64671089fd8db6be4b12"
+        },
+        {
+          "bytes": 188949,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/829cc53cf1e6f481975b2c9e728100ebdfc5d380fb82271619f0766f547d0f63.html",
+          "sha256": "829cc53cf1e6f481975b2c9e728100ebdfc5d380fb82271619f0766f547d0f63"
+        },
+        {
+          "bytes": 87662,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/84371f44d7ab01bd13fdfee3544c8d2580150437a125c484d030f5e1c21f756e.html",
+          "sha256": "84371f44d7ab01bd13fdfee3544c8d2580150437a125c484d030f5e1c21f756e"
+        },
+        {
+          "bytes": 123738,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/85498b853ba347fd9cac307b0fb4f958000e1afac2c253989680265c258bd259.html",
+          "sha256": "85498b853ba347fd9cac307b0fb4f958000e1afac2c253989680265c258bd259"
+        },
+        {
+          "bytes": 74945,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/87a25a92473c9d448ccd8cdb156be9c7320c3ee869cc07a3ef3a4b954ccd5b0f.html",
+          "sha256": "87a25a92473c9d448ccd8cdb156be9c7320c3ee869cc07a3ef3a4b954ccd5b0f"
+        },
+        {
+          "bytes": 16518,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/88391c62fa1ccc72ceb6c3f865d694f4ca96025a2d0ec8cd4002b813103c8966.xml",
+          "sha256": "88391c62fa1ccc72ceb6c3f865d694f4ca96025a2d0ec8cd4002b813103c8966"
+        },
+        {
+          "bytes": 48243,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/8b1354c6debb2e614833bed23823ebe99af819219f2259fd353f857270e17cfb.html",
+          "sha256": "8b1354c6debb2e614833bed23823ebe99af819219f2259fd353f857270e17cfb"
+        },
+        {
+          "bytes": 12926,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/8b6e933625c9a4e0181e6d45640d4135782a9eedd1ee5081c6e85ca7a2b8108f.html",
+          "sha256": "8b6e933625c9a4e0181e6d45640d4135782a9eedd1ee5081c6e85ca7a2b8108f"
+        },
+        {
+          "bytes": 85858,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/8b714f964c717235ff283fb5f2767473b4fdbc9034aa54f2b7e2c80ad0c4ecd5.html",
+          "sha256": "8b714f964c717235ff283fb5f2767473b4fdbc9034aa54f2b7e2c80ad0c4ecd5"
+        },
+        {
+          "bytes": 48266,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/8cac08275cb9aaae378483beeca2a648a360652e83c0b46e460305d9cf6933ce.html",
+          "sha256": "8cac08275cb9aaae378483beeca2a648a360652e83c0b46e460305d9cf6933ce"
+        },
+        {
+          "bytes": 6785,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/8d4317da33b65236ecadc06e367f61f6091b9e3725e732c11c0ba4df6f1c8f0f.xml",
+          "sha256": "8d4317da33b65236ecadc06e367f61f6091b9e3725e732c11c0ba4df6f1c8f0f"
+        },
+        {
+          "bytes": 104154,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/8f6ae3f212b46a36501524f78eb1cfa774185e801b32637b4a3267125fef3481.html",
+          "sha256": "8f6ae3f212b46a36501524f78eb1cfa774185e801b32637b4a3267125fef3481"
+        },
+        {
+          "bytes": 71028,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/940129797d65633cdf526f4561871127d43242d8d969c5db7877a14b7b9c4fcb.html",
+          "sha256": "940129797d65633cdf526f4561871127d43242d8d969c5db7877a14b7b9c4fcb"
+        },
+        {
+          "bytes": 108216,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/9492aa60de784b15b42d49c440d9ef5d9a83a8ead315ef9377f5432437294a52.html",
+          "sha256": "9492aa60de784b15b42d49c440d9ef5d9a83a8ead315ef9377f5432437294a52"
+        },
+        {
+          "bytes": 85845,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/96fa666d049c80b8f45031b3323f3cfea1ba92d91117eb7d7038a8f905a29ada.html",
+          "sha256": "96fa666d049c80b8f45031b3323f3cfea1ba92d91117eb7d7038a8f905a29ada"
+        },
+        {
+          "bytes": 31093,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/97492377c2c468cf29f55a12f8e8e114a31249132fcada463ea7785fdede2bf4.html",
+          "sha256": "97492377c2c468cf29f55a12f8e8e114a31249132fcada463ea7785fdede2bf4"
+        },
+        {
+          "bytes": 91043,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/995180bc4cb5ee09c6276dde9543fdf7ddbaa80c11873b6238a46ec15546a80f.html",
+          "sha256": "995180bc4cb5ee09c6276dde9543fdf7ddbaa80c11873b6238a46ec15546a80f"
+        },
+        {
+          "bytes": 31712,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/996cb0cbe4ffb1483d7f5a95a04616ea25e15beb3012aecd2472ee8c1f094fdd.html",
+          "sha256": "996cb0cbe4ffb1483d7f5a95a04616ea25e15beb3012aecd2472ee8c1f094fdd"
+        },
+        {
+          "bytes": 12925,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/99894b014562e4b30feeb491bbce0bb1900944906a1b991b72e650702bc83883.html",
+          "sha256": "99894b014562e4b30feeb491bbce0bb1900944906a1b991b72e650702bc83883"
+        },
+        {
+          "bytes": 203588,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/99aacf266a01af6a17df011f0b215df861e4371b8b4e7ef355aae44e9cf64799.html",
+          "sha256": "99aacf266a01af6a17df011f0b215df861e4371b8b4e7ef355aae44e9cf64799"
+        },
+        {
+          "bytes": 74687,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/9b0c2176e4085bc68945998045bf6990296e72ae8d352aa8d1f52d359f62dd36.html",
+          "sha256": "9b0c2176e4085bc68945998045bf6990296e72ae8d352aa8d1f52d359f62dd36"
+        },
+        {
+          "bytes": 190536,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/9c21fe1dedcdc7623d1f5ddd79834fcc4a4be02709e46b173691a4e2ad176516.html",
+          "sha256": "9c21fe1dedcdc7623d1f5ddd79834fcc4a4be02709e46b173691a4e2ad176516"
+        },
+        {
+          "bytes": 22737,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/9d2d4c43b2374f66dab5eeef5be451bdb54c465bc58e53fe34f7eb05323df164.html",
+          "sha256": "9d2d4c43b2374f66dab5eeef5be451bdb54c465bc58e53fe34f7eb05323df164"
+        },
+        {
+          "bytes": 93377,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/a15448377c072af5e5d896ac55ebfd892f82982e11d017535b082f8257c4dd32.html",
+          "sha256": "a15448377c072af5e5d896ac55ebfd892f82982e11d017535b082f8257c4dd32"
+        },
+        {
+          "bytes": 20107,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/a1f26f9b488fe1b92235b0a97fbcbe70315fada9e6b8a7e4785333923ab4f7a3.html",
+          "sha256": "a1f26f9b488fe1b92235b0a97fbcbe70315fada9e6b8a7e4785333923ab4f7a3"
+        },
+        {
+          "bytes": 11190,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/a4a566f197afd03c3bb693d45fe3e9f81df28b6b4ffe716915d9f175da705336.html",
+          "sha256": "a4a566f197afd03c3bb693d45fe3e9f81df28b6b4ffe716915d9f175da705336"
+        },
+        {
+          "bytes": 112378,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/a6f26409a5c448ccc4b37e773cd0aae7f8cef649961e9df8396f84fd839b941c.html",
+          "sha256": "a6f26409a5c448ccc4b37e773cd0aae7f8cef649961e9df8396f84fd839b941c"
+        },
+        {
+          "bytes": 14038,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/a7e065897c8608e3b1388d0fc6aa844dec53f6a2c49243d8527444d568545c89.xml",
+          "sha256": "a7e065897c8608e3b1388d0fc6aa844dec53f6a2c49243d8527444d568545c89"
+        },
+        {
+          "bytes": 23442,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/a922d312e06e6f01699ec2afbb67e51c2e2e055f0d5765742fd0b331ba7bd8da.html",
+          "sha256": "a922d312e06e6f01699ec2afbb67e51c2e2e055f0d5765742fd0b331ba7bd8da"
+        },
+        {
+          "bytes": 92996,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/aaa29713ecd0572e740c7ebad87d0b6ecc3526f2cbe6b3f32103c98e6cd42de4.html",
+          "sha256": "aaa29713ecd0572e740c7ebad87d0b6ecc3526f2cbe6b3f32103c98e6cd42de4"
+        },
+        {
+          "bytes": 16757,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/ab846ee02c8f8e8e78ab101ecedd298c3e3661d08bb5fd92d91c2a0f5de727fa.html",
+          "sha256": "ab846ee02c8f8e8e78ab101ecedd298c3e3661d08bb5fd92d91c2a0f5de727fa"
+        },
+        {
+          "bytes": 122514,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/adece3fbec7ec0e80b818cb956ac65e86c06bb253d26ef88871313c6426efd34.html",
+          "sha256": "adece3fbec7ec0e80b818cb956ac65e86c06bb253d26ef88871313c6426efd34"
+        },
+        {
+          "bytes": 17404,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/b21054a0a58b99a8773fc69c0917464a5daf243e50d3a7346e9ea9030e122f12.xml",
+          "sha256": "b21054a0a58b99a8773fc69c0917464a5daf243e50d3a7346e9ea9030e122f12"
+        },
+        {
+          "bytes": 11794,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/b368d537a9c380abcdaf9e55943f65dac1e223973297b785c4c7618f4780f8eb.xml",
+          "sha256": "b368d537a9c380abcdaf9e55943f65dac1e223973297b785c4c7618f4780f8eb"
+        },
+        {
+          "bytes": 13355,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/b38c4c2e8575c6d8bdfd4efd5d7d28d1be9b97e01559c53936183a6770589e9e.xml",
+          "sha256": "b38c4c2e8575c6d8bdfd4efd5d7d28d1be9b97e01559c53936183a6770589e9e"
+        },
+        {
+          "bytes": 165403,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/b3d0b7053fc1ed32ecc97aba208ba4d1126b97f5f65b879db53387c3657bf015.html",
+          "sha256": "b3d0b7053fc1ed32ecc97aba208ba4d1126b97f5f65b879db53387c3657bf015"
+        },
+        {
+          "bytes": 50133,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/b5252737e01a86ccd3fbcc83db8cd29cf5d0b003b659f4c70864dccaaecdaea0.html",
+          "sha256": "b5252737e01a86ccd3fbcc83db8cd29cf5d0b003b659f4c70864dccaaecdaea0"
+        },
+        {
+          "bytes": 17365,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/b6fa99cc0f368c5ec5d93c80287a834a6cc4c65508da168da119af614d07a610.xml",
+          "sha256": "b6fa99cc0f368c5ec5d93c80287a834a6cc4c65508da168da119af614d07a610"
+        },
+        {
+          "bytes": 157576,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/b997eda7321384b7d6474ee45ae6a6039db80a7fb1819b4e20cf143125a40808.html",
+          "sha256": "b997eda7321384b7d6474ee45ae6a6039db80a7fb1819b4e20cf143125a40808"
+        },
+        {
+          "bytes": 86286,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/bb810bc4b5af74951e4bf7f33118b4af8de4cebbe71b9c56e813daea57eec86f.html",
+          "sha256": "bb810bc4b5af74951e4bf7f33118b4af8de4cebbe71b9c56e813daea57eec86f"
+        },
+        {
+          "bytes": 3378,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/bc1a63f089ddb4725d40108a28ff7ce21a0c184957bafb74d8ac60c6246029e3.xml",
+          "sha256": "bc1a63f089ddb4725d40108a28ff7ce21a0c184957bafb74d8ac60c6246029e3"
+        },
+        {
+          "bytes": 10181,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/bc9509d8b2155fe832ec9dfe0c36b9ac449b8960fff97ba5df4d42de4466bf6b.xml",
+          "sha256": "bc9509d8b2155fe832ec9dfe0c36b9ac449b8960fff97ba5df4d42de4466bf6b"
+        },
+        {
+          "bytes": 1015552,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/bdaa58bf2e0e17ffef4cd8fb596dfbdc15843f4cd83e9e83f86d4aac8d72214e.html",
+          "sha256": "bdaa58bf2e0e17ffef4cd8fb596dfbdc15843f4cd83e9e83f86d4aac8d72214e"
+        },
+        {
+          "bytes": 90613,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/be2e2f7a86dbcc6ac0b6219e460101894c873a83f510760dc2a0157039c939ed.html",
+          "sha256": "be2e2f7a86dbcc6ac0b6219e460101894c873a83f510760dc2a0157039c939ed"
+        },
+        {
+          "bytes": 6200,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/be67b2962f671363e348768e0cf0e3419c77542dd43c406644e4dcd1996d1945.xml",
+          "sha256": "be67b2962f671363e348768e0cf0e3419c77542dd43c406644e4dcd1996d1945"
+        },
+        {
+          "bytes": 228882,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/bf1be19dcdfedaeb8cad37156444d1e9954c5f723f1969af47a27b81b5cc88db.html",
+          "sha256": "bf1be19dcdfedaeb8cad37156444d1e9954c5f723f1969af47a27b81b5cc88db"
+        },
+        {
+          "bytes": 232761,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/c3d2308ee1da9791f0f320f5d8583c8bfd0dd877beaba332c254989ef4224886.html",
+          "sha256": "c3d2308ee1da9791f0f320f5d8583c8bfd0dd877beaba332c254989ef4224886"
+        },
+        {
+          "bytes": 2346,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/c40fd7e2e587f5ec83313d39217056819a484249b8342245bca7816b84ec7118.xml",
+          "sha256": "c40fd7e2e587f5ec83313d39217056819a484249b8342245bca7816b84ec7118"
+        },
+        {
+          "bytes": 13735,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/c8325904c3a213566b7f9463de0baafb71e0fc4b21d67c178eaacbb4c1c6c34b.xml",
+          "sha256": "c8325904c3a213566b7f9463de0baafb71e0fc4b21d67c178eaacbb4c1c6c34b"
+        },
+        {
+          "bytes": 90784,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/ca73028ea387b745d9b74123359fe0504a42775225c7a283e73c17676f417d43.html",
+          "sha256": "ca73028ea387b745d9b74123359fe0504a42775225c7a283e73c17676f417d43"
+        },
+        {
+          "bytes": 118189,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/cc7cbb05968b42acf321f80496a37bbf89ef4535690bd32c102b8f5a2c132bd4.html",
+          "sha256": "cc7cbb05968b42acf321f80496a37bbf89ef4535690bd32c102b8f5a2c132bd4"
+        },
+        {
+          "bytes": 86287,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/ccb53d760b834d68a659b99cc71d49f0a8176479a57c37d43d105efec5c21229.html",
+          "sha256": "ccb53d760b834d68a659b99cc71d49f0a8176479a57c37d43d105efec5c21229"
+        },
+        {
+          "bytes": 16860,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/cd2401d3ae65cf4fb0324a95feae1ddef692b964471f40ec61aed993ad936a4a.html",
+          "sha256": "cd2401d3ae65cf4fb0324a95feae1ddef692b964471f40ec61aed993ad936a4a"
+        },
+        {
+          "bytes": 119905,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/cfa5f09c72f63a154306398ecc1887c0cc29cd94bf394cda335bd5a62e8b9d53.html",
+          "sha256": "cfa5f09c72f63a154306398ecc1887c0cc29cd94bf394cda335bd5a62e8b9d53"
+        },
+        {
+          "bytes": 5850,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/cfeb1944326f99bb8b513f59a6ab41fccc31612d648f3d9ade8ce7bcd65aaa92.xml",
+          "sha256": "cfeb1944326f99bb8b513f59a6ab41fccc31612d648f3d9ade8ce7bcd65aaa92"
+        },
+        {
+          "bytes": 13992,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/d008b0ce7b0471510134939cc71d707e93503a265342831ca98a09a5407985d3.html",
+          "sha256": "d008b0ce7b0471510134939cc71d707e93503a265342831ca98a09a5407985d3"
+        },
+        {
+          "bytes": 118190,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/d1720d1d28c0747701f2b368cbad822d4d7a6fc31cbd7ba8cc40501cc991afcd.html",
+          "sha256": "d1720d1d28c0747701f2b368cbad822d4d7a6fc31cbd7ba8cc40501cc991afcd"
+        },
+        {
+          "bytes": 137960,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/d20fb41b98125debf2135f22dc26337e65248b2144d86ffd1a0c598603a8d703.html",
+          "sha256": "d20fb41b98125debf2135f22dc26337e65248b2144d86ffd1a0c598603a8d703"
+        },
+        {
+          "bytes": 76875,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/d2437a3a4e8b5eb1d4af5e0e193a957c890a7e9b0d0841ceaa1003b367cbada9.html",
+          "sha256": "d2437a3a4e8b5eb1d4af5e0e193a957c890a7e9b0d0841ceaa1003b367cbada9"
+        },
+        {
+          "bytes": 4658,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/d46d8b84450b9425ca423728a23252107e681eca5a72464d02dd547b971681ce.xml",
+          "sha256": "d46d8b84450b9425ca423728a23252107e681eca5a72464d02dd547b971681ce"
+        },
+        {
+          "bytes": 101560,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/da0871ad9ce7ded3656e8c60c10481e3b7b4b382a54d2749a65be2c41dad6e64.html",
+          "sha256": "da0871ad9ce7ded3656e8c60c10481e3b7b4b382a54d2749a65be2c41dad6e64"
+        },
+        {
+          "bytes": 218623,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/da940f3dc7fdd2389eccdffb681a69bff69dae163d2329414970aaae43155403.html",
+          "sha256": "da940f3dc7fdd2389eccdffb681a69bff69dae163d2329414970aaae43155403"
+        },
+        {
+          "bytes": 14060,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/dd0d5a4379217a04584caaa47c4b9db859ae94896f959afa7680272756add078.xml",
+          "sha256": "dd0d5a4379217a04584caaa47c4b9db859ae94896f959afa7680272756add078"
+        },
+        {
+          "bytes": 166081,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/dd1f8e86b42af3385105cc5a61cf3b45d053bd45de149f515cd5e26a8cbcc460.html",
+          "sha256": "dd1f8e86b42af3385105cc5a61cf3b45d053bd45de149f515cd5e26a8cbcc460"
+        },
+        {
+          "bytes": 21035,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/de6c4cf5f92db6932629384983b2c6ad69bf0104e04f9e278024c0086a33caa9.html",
+          "sha256": "de6c4cf5f92db6932629384983b2c6ad69bf0104e04f9e278024c0086a33caa9"
+        },
+        {
+          "bytes": 13149,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/e180892f6ed3ea91ca3a5962f1398b9f5e5d1cdfc7e30d28d1d9e7e834a3fd36.xml",
+          "sha256": "e180892f6ed3ea91ca3a5962f1398b9f5e5d1cdfc7e30d28d1d9e7e834a3fd36"
+        },
+        {
+          "bytes": 311479,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/e3a81515c12ff04a47ebc852c0da9e2baa3ffcc2de4871477c30780d172d0f2c.html",
+          "sha256": "e3a81515c12ff04a47ebc852c0da9e2baa3ffcc2de4871477c30780d172d0f2c"
+        },
+        {
+          "bytes": 112379,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/e5c9ff574a1bba9e98c566767c4a1503847a8dd6787e7885beac2a686232b4df.html",
+          "sha256": "e5c9ff574a1bba9e98c566767c4a1503847a8dd6787e7885beac2a686232b4df"
+        },
+        {
+          "bytes": 206980,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/e64377c0d15243ed6dadf1ff263bd03c1b3a085f22881441501c8fa44e5073a7.html",
+          "sha256": "e64377c0d15243ed6dadf1ff263bd03c1b3a085f22881441501c8fa44e5073a7"
+        },
+        {
+          "bytes": 13091,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/e81704c1080239c6d494f5442c0ba6fea969acfd52d0126a18138b19faa184b4.xml",
+          "sha256": "e81704c1080239c6d494f5442c0ba6fea969acfd52d0126a18138b19faa184b4"
+        },
+        {
+          "bytes": 104167,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/e9dea0ec0e4d57b008b3219de8c3b7a7d098764fa5af5a5da9fd730f51952383.html",
+          "sha256": "e9dea0ec0e4d57b008b3219de8c3b7a7d098764fa5af5a5da9fd730f51952383"
+        },
+        {
+          "bytes": 127283,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/eb2879b70ec9b8131ba2b25a48e891f8713148d77044fd7dfd29350c681b4762.html",
+          "sha256": "eb2879b70ec9b8131ba2b25a48e891f8713148d77044fd7dfd29350c681b4762"
+        },
+        {
+          "bytes": 109240,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/eb964a22c54a8a79f15130faee7a7c93db3715d1dca9cc28c6a841089b9f525a.html",
+          "sha256": "eb964a22c54a8a79f15130faee7a7c93db3715d1dca9cc28c6a841089b9f525a"
+        },
+        {
+          "bytes": 243887,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/ec9b9eacc541d7035851d9afdfda5f413390b4ea9d240a083df7748058a5b762.html",
+          "sha256": "ec9b9eacc541d7035851d9afdfda5f413390b4ea9d240a083df7748058a5b762"
+        },
+        {
+          "bytes": 13282,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/eccbb706c654a532d4bc3a124d06fb1e620b62683045fc53d223172c0e5d8cea.html",
+          "sha256": "eccbb706c654a532d4bc3a124d06fb1e620b62683045fc53d223172c0e5d8cea"
+        },
+        {
+          "bytes": 114141,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/ecdf4d8ac05170e6f0ebc5a765b4176da7499b01ba5d7bd05ed4a994ab6956b1.html",
+          "sha256": "ecdf4d8ac05170e6f0ebc5a765b4176da7499b01ba5d7bd05ed4a994ab6956b1"
+        },
+        {
+          "bytes": 118202,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/ed6af47ac575fc0a9aca0d777c68789b36a0e9e3c4ccfff495153f49c32014ea.html",
+          "sha256": "ed6af47ac575fc0a9aca0d777c68789b36a0e9e3c4ccfff495153f49c32014ea"
+        },
+        {
+          "bytes": 122956,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/edef3debf5ddd0dd12bc7ac945a6f0c15814e9cad7c345e40d7095dc26349082.html",
+          "sha256": "edef3debf5ddd0dd12bc7ac945a6f0c15814e9cad7c345e40d7095dc26349082"
+        },
+        {
+          "bytes": 157687,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f06d129c086506da326fc43392c78c2d7ad9bda98dfe5c2f3bad609c208f3d42.html",
+          "sha256": "f06d129c086506da326fc43392c78c2d7ad9bda98dfe5c2f3bad609c208f3d42"
+        },
+        {
+          "bytes": 106261,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f197dd5702f10f8a71f0c6e2b8cb85d50ff422ac148fdc553c217fe1f5f4f6af.html",
+          "sha256": "f197dd5702f10f8a71f0c6e2b8cb85d50ff422ac148fdc553c217fe1f5f4f6af"
+        },
+        {
+          "bytes": 123750,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f2f0f563a28edfcfc57425333cf1e7333f712d66cf69a37149c40fff6bfaf89b.html",
+          "sha256": "f2f0f563a28edfcfc57425333cf1e7333f712d66cf69a37149c40fff6bfaf89b"
+        },
+        {
+          "bytes": 50021,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f3dbdfa4267ca9c215645a0de3a98b9c0c7091069dfb2dbb779530d8fd2d8729.html",
+          "sha256": "f3dbdfa4267ca9c215645a0de3a98b9c0c7091069dfb2dbb779530d8fd2d8729"
+        },
+        {
+          "bytes": 97753,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f44443fc0e1f3626703b8ea51fad02a0765a3415e7469b0b1297c082dda3e539.html",
+          "sha256": "f44443fc0e1f3626703b8ea51fad02a0765a3415e7469b0b1297c082dda3e539"
+        },
+        {
+          "bytes": 192325,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f5becf1daef12b2981990845a07917a106c1e9a6503884543b15b095f36bf75e.html",
+          "sha256": "f5becf1daef12b2981990845a07917a106c1e9a6503884543b15b095f36bf75e"
+        },
+        {
+          "bytes": 91584,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f7b7bdc0808aab19c566a13b7dad7ebfc3105b82a6d462cdf23f4725c4ab8ba0.html",
+          "sha256": "f7b7bdc0808aab19c566a13b7dad7ebfc3105b82a6d462cdf23f4725c4ab8ba0"
+        },
+        {
+          "bytes": 232006,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f7eef162fa42a6b3b7ffdab731478ce6bb11c9a663ef37e1242acfffbd8d33bc.html",
+          "sha256": "f7eef162fa42a6b3b7ffdab731478ce6bb11c9a663ef37e1242acfffbd8d33bc"
+        },
+        {
+          "bytes": 71027,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f81a992b0b07406ccb8bf46b9fbf2b4d25574d8e6dc06afe787e811ffd7aa562.html",
+          "sha256": "f81a992b0b07406ccb8bf46b9fbf2b4d25574d8e6dc06afe787e811ffd7aa562"
+        },
+        {
+          "bytes": 92983,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f889f7a8e7c06fdb450be14ba74051a571130ab0e107a2c91e295517cfb6f525.html",
+          "sha256": "f889f7a8e7c06fdb450be14ba74051a571130ab0e107a2c91e295517cfb6f525"
+        },
+        {
+          "bytes": 224819,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f9799241e34fce06ed2cdc20e623a1d7dc8c567a5bccde4ad8eaa04cfb1c6350.html",
+          "sha256": "f9799241e34fce06ed2cdc20e623a1d7dc8c567a5bccde4ad8eaa04cfb1c6350"
+        },
+        {
+          "bytes": 31092,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/f9a4681905fe9d7e1a7c9f7cf5c2ceb1368c3561ce9689ed52b6a5cdbdaa20cc.html",
+          "sha256": "f9a4681905fe9d7e1a7c9f7cf5c2ceb1368c3561ce9689ed52b6a5cdbdaa20cc"
+        },
+        {
+          "bytes": 237353,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/fbaab58aab733dd8ae9cae8cb896331f03d830997204f61dab791c87ac9743bd.html",
+          "sha256": "fbaab58aab733dd8ae9cae8cb896331f03d830997204f61dab791c87ac9743bd"
+        },
+        {
+          "bytes": 8819,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/fc2c2fd0dcd1973bf1a377e4658b6c5a0c7798889853e34ff8387a9987e0e871.html",
+          "sha256": "fc2c2fd0dcd1973bf1a377e4658b6c5a0c7798889853e34ff8387a9987e0e871"
+        },
+        {
+          "bytes": 188937,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/fc4583cf1f5fd7c214fd5c2415900ef814d98574f4c15e47f6497e7e2112ccc4.html",
+          "sha256": "fc4583cf1f5fd7c214fd5c2415900ef814d98574f4c15e47f6497e7e2112ccc4"
+        },
+        {
+          "bytes": 75798,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/fc5758694047739edfd266663f16d12a5e7a5d33bc722d0f7e541ae7411686b0.html",
+          "sha256": "fc5758694047739edfd266663f16d12a5e7a5d33bc722d0f7e541ae7411686b0"
+        },
+        {
+          "bytes": 16574,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/fd54e5e80d2e42f3667c9ec0ae5e210e3f1d9abfcf856b5b667fb97083ee9c41.xml",
+          "sha256": "fd54e5e80d2e42f3667c9ec0ae5e210e3f1d9abfcf856b5b667fb97083ee9c41"
+        },
+        {
+          "bytes": 13754,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/fdf3c3ff45cafca0f6704a15d7c009530eea6a00ec6d2aa89b4bcfb0bfa20748.html",
+          "sha256": "fdf3c3ff45cafca0f6704a15d7c009530eea6a00ec6d2aa89b4bcfb0bfa20748"
+        },
+        {
+          "bytes": 54793,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/febd503bca694624861962f09c8ef6c86d62e5929f73401f37a125199632da60.html",
+          "sha256": "febd503bca694624861962f09c8ef6c86d62e5929f73401f37a125199632da60"
+        },
+        {
+          "bytes": 21036,
+          "path": "texas-history-wave-ten-pilot-87R-HB-4625-080e16095555419c18407585748314eefd2e3003/originals/ff755f55655d4a447fc64d96eadbc803d4463731bdf14fa0a435637c4647c219.html",
+          "sha256": "ff755f55655d4a447fc64d96eadbc803d4463731bdf14fa0a435637c4647c219"
+        }
+      ],
+      "file": "wave-ten-87r-official-originals.zip",
+      "sha256": "69b990a18621081f2e75e7457aea4dfa5794e2abf761d4fcc48cc61428b23d26"
+    },
+    {
+      "bytes": 699496,
+      "entries": [
+        {
+          "bytes": 571170,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/manifest.json",
+          "sha256": "3b972378976112d50b0312bd83b06c8d69724e769a7af63a275060ac449a1ee2"
+        },
+        {
+          "bytes": 11823,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/0006a303f5ada87ff8f631d513bd65747f32032e6a098ffd6dcd31c5ba0ad7a8.html",
+          "sha256": "0006a303f5ada87ff8f631d513bd65747f32032e6a098ffd6dcd31c5ba0ad7a8"
+        },
+        {
+          "bytes": 7087,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/00b4fe72444fa1b0dadb36d66807de0ec54d8e49d002621a948026d1bbd2e5cb.html",
+          "sha256": "00b4fe72444fa1b0dadb36d66807de0ec54d8e49d002621a948026d1bbd2e5cb"
+        },
+        {
+          "bytes": 2538,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/02719faa4f2a737145092d3d3d3c414f26a7bd7012c15da814101af05d7c3e1b.xml",
+          "sha256": "02719faa4f2a737145092d3d3d3c414f26a7bd7012c15da814101af05d7c3e1b"
+        },
+        {
+          "bytes": 54919,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/02ebf946e2a61587cc5ecc0383424a947689aab35506773d2ac4cf0ff085064d.html",
+          "sha256": "02ebf946e2a61587cc5ecc0383424a947689aab35506773d2ac4cf0ff085064d"
+        },
+        {
+          "bytes": 2348,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/02f5737bc9135479d02a3b2726bcd0d782f90111f9b87be39b872d05f29fb9cb.xml",
+          "sha256": "02f5737bc9135479d02a3b2726bcd0d782f90111f9b87be39b872d05f29fb9cb"
+        },
+        {
+          "bytes": 50577,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/036b22a7771e0451961e6a68c99cad2476603358a55ed3279c65dfd0247d5af9.html",
+          "sha256": "036b22a7771e0451961e6a68c99cad2476603358a55ed3279c65dfd0247d5af9"
+        },
+        {
+          "bytes": 2523,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/04d0e4d5020ce8ccc6487d232dea1c51c110ad4e9cbe62b3089ca873c9b89df0.xml",
+          "sha256": "04d0e4d5020ce8ccc6487d232dea1c51c110ad4e9cbe62b3089ca873c9b89df0"
+        },
+        {
+          "bytes": 2225,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/04e6ab686b06613c3e1a7521e660d93cc28fe39f2bb396c74f716f48b585ef29.xml",
+          "sha256": "04e6ab686b06613c3e1a7521e660d93cc28fe39f2bb396c74f716f48b585ef29"
+        },
+        {
+          "bytes": 62560,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/070675dfe11b2430ba6a5cde425f5d76721b455468680966da7ad09a50be6663.html",
+          "sha256": "070675dfe11b2430ba6a5cde425f5d76721b455468680966da7ad09a50be6663"
+        },
+        {
+          "bytes": 6349,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/0cb2b803637daae834a8935f05d2bafe4d3adb64f097144c5059e7863619dccd.html",
+          "sha256": "0cb2b803637daae834a8935f05d2bafe4d3adb64f097144c5059e7863619dccd"
+        },
+        {
+          "bytes": 2672,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/0cdde9587bc8e8a589e10c5ac48154bae24f6d68736d574a0bb6858c86cc806f.xml",
+          "sha256": "0cdde9587bc8e8a589e10c5ac48154bae24f6d68736d574a0bb6858c86cc806f"
+        },
+        {
+          "bytes": 20141,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/0e8b8f13d010e5e65333b708df41be05612489ac14b621c624d900428eb1f243.html",
+          "sha256": "0e8b8f13d010e5e65333b708df41be05612489ac14b621c624d900428eb1f243"
+        },
+        {
+          "bytes": 51372,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/0ffb400ee502dbbac8319eac4b97a24389331bfa7791fe27c52b9f4cd33bece8.html",
+          "sha256": "0ffb400ee502dbbac8319eac4b97a24389331bfa7791fe27c52b9f4cd33bece8"
+        },
+        {
+          "bytes": 31223,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/109067b5edf7cfac4c432d0a8ca1e8f46da96107d6211c64666e0c6863535c6a.html",
+          "sha256": "109067b5edf7cfac4c432d0a8ca1e8f46da96107d6211c64666e0c6863535c6a"
+        },
+        {
+          "bytes": 2460,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/10afd3b1e82dc2385fe95850f149ca1688c6a80aa60130b2d72fde677cbd4cb2.xml",
+          "sha256": "10afd3b1e82dc2385fe95850f149ca1688c6a80aa60130b2d72fde677cbd4cb2"
+        },
+        {
+          "bytes": 13764,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/148d5eeb06e6a857adfbbf52395ac68eae6980c3d9ad3620873e3acdb12a9e63.html",
+          "sha256": "148d5eeb06e6a857adfbbf52395ac68eae6980c3d9ad3620873e3acdb12a9e63"
+        },
+        {
+          "bytes": 8317,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/148d76dd6f072517eaeff639267ba11810dd5496f7293e6016ba21ddbfa839d5.xml",
+          "sha256": "148d76dd6f072517eaeff639267ba11810dd5496f7293e6016ba21ddbfa839d5"
+        },
+        {
+          "bytes": 2337,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/178de476f4a0dce0bf407ef7c8ff39b30c838e62fb3efbb06050575b7d23897d.xml",
+          "sha256": "178de476f4a0dce0bf407ef7c8ff39b30c838e62fb3efbb06050575b7d23897d"
+        },
+        {
+          "bytes": 6187,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/1825b05d2a0ab44128223b4d06b5506c0981fb68c979521d51303ac74603ef7c.html",
+          "sha256": "1825b05d2a0ab44128223b4d06b5506c0981fb68c979521d51303ac74603ef7c"
+        },
+        {
+          "bytes": 69114,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/18921d5a385c41927c8b5da860dc4ef2b1a6f32998636a4a5cd8c7082dd7d331.html",
+          "sha256": "18921d5a385c41927c8b5da860dc4ef2b1a6f32998636a4a5cd8c7082dd7d331"
+        },
+        {
+          "bytes": 8685,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/18dead86f82803a614cef7e49adeb667e913001da1f9bf7eea400cbf2dd8668c.html",
+          "sha256": "18dead86f82803a614cef7e49adeb667e913001da1f9bf7eea400cbf2dd8668c"
+        },
+        {
+          "bytes": 4326,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/1ba2e89f7c460b739e3e2ee8c5dcb14e78621342b3146974078bbaadde375894.html",
+          "sha256": "1ba2e89f7c460b739e3e2ee8c5dcb14e78621342b3146974078bbaadde375894"
+        },
+        {
+          "bytes": 3962,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/1bac658cf5136dfce76f2e69bc6ac91b33772ce6ad70fe8e7f343f9cc4da745d.xml",
+          "sha256": "1bac658cf5136dfce76f2e69bc6ac91b33772ce6ad70fe8e7f343f9cc4da745d"
+        },
+        {
+          "bytes": 10608,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/1be2c35df6aed1eb95ff98e6c261177af2ea1ceae521cb40a63f7f3674d4f4b6.html",
+          "sha256": "1be2c35df6aed1eb95ff98e6c261177af2ea1ceae521cb40a63f7f3674d4f4b6"
+        },
+        {
+          "bytes": 12004,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/1d871c0ac38cf38ac7de386fdca184e38dbd94ba30d0f2f0b6e3dcd130ed3765.html",
+          "sha256": "1d871c0ac38cf38ac7de386fdca184e38dbd94ba30d0f2f0b6e3dcd130ed3765"
+        },
+        {
+          "bytes": 4730,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/1d995ddddaa5457ef668933c31a223dec394f9a35da53373db33aabb550d8154.html",
+          "sha256": "1d995ddddaa5457ef668933c31a223dec394f9a35da53373db33aabb550d8154"
+        },
+        {
+          "bytes": 2433,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/1edac35d432040d8799e0ae2426515601a83e750c99d528f488ff588d6c9dc57.xml",
+          "sha256": "1edac35d432040d8799e0ae2426515601a83e750c99d528f488ff588d6c9dc57"
+        },
+        {
+          "bytes": 7417,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2026136b969dd6aa7b2834301d6131e224e89b1d96d2ca5ef716f9e16d63856b.html",
+          "sha256": "2026136b969dd6aa7b2834301d6131e224e89b1d96d2ca5ef716f9e16d63856b"
+        },
+        {
+          "bytes": 2582,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2304a9da250dd8da767757a1e782a1dc87e5b0f5f891209a593439e671feb2f4.xml",
+          "sha256": "2304a9da250dd8da767757a1e782a1dc87e5b0f5f891209a593439e671feb2f4"
+        },
+        {
+          "bytes": 33307,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/23a3aa789a560398d4c3b4bc405b020c1d93c5ba62af4ee1c5221c1faa66355f.html",
+          "sha256": "23a3aa789a560398d4c3b4bc405b020c1d93c5ba62af4ee1c5221c1faa66355f"
+        },
+        {
+          "bytes": 2766,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/241dc6361fcce47dd472ac951f1ce5b83fc7f21d27db583ead7d37fcb27148cb.xml",
+          "sha256": "241dc6361fcce47dd472ac951f1ce5b83fc7f21d27db583ead7d37fcb27148cb"
+        },
+        {
+          "bytes": 2699,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2474c5d30c33f8c3350ae41b9701a2a50cddb75aaf784dd41d513e29db41b517.xml",
+          "sha256": "2474c5d30c33f8c3350ae41b9701a2a50cddb75aaf784dd41d513e29db41b517"
+        },
+        {
+          "bytes": 35771,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/24af9131bf696f9d5e75f8c12eacd1c00d6bcf854c33d77b63bf7ac8f369c103.html",
+          "sha256": "24af9131bf696f9d5e75f8c12eacd1c00d6bcf854c33d77b63bf7ac8f369c103"
+        },
+        {
+          "bytes": 12053,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/25111d0eace48dda02d0209881eec4252555434a16a4dc647181e7fe302aa569.html",
+          "sha256": "25111d0eace48dda02d0209881eec4252555434a16a4dc647181e7fe302aa569"
+        },
+        {
+          "bytes": 2671,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/26007cbf57d7c436b0d94e92eb7d4bbc6e28e81c27218f189d89645c0aedfcbe.xml",
+          "sha256": "26007cbf57d7c436b0d94e92eb7d4bbc6e28e81c27218f189d89645c0aedfcbe"
+        },
+        {
+          "bytes": 12578,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/26e1f1d4cb7b5608dbbd20c34b9955a1c96cae5962bfadb78671772799456bd2.html",
+          "sha256": "26e1f1d4cb7b5608dbbd20c34b9955a1c96cae5962bfadb78671772799456bd2"
+        },
+        {
+          "bytes": 2412,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/26e344388ead843b8ffa2e4a5f490b00eb0c8bb810d1fcd2f9287c28a171e81e.xml",
+          "sha256": "26e344388ead843b8ffa2e4a5f490b00eb0c8bb810d1fcd2f9287c28a171e81e"
+        },
+        {
+          "bytes": 2451,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/27d39a5a3987508f762e9752224a702f03a4aeb895e932779ad66ac583167aee.xml",
+          "sha256": "27d39a5a3987508f762e9752224a702f03a4aeb895e932779ad66ac583167aee"
+        },
+        {
+          "bytes": 14949,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/27dfd79ca335524ddafc4ec343a61a4a1a5a064717b6221cf9d495d117549023.xml",
+          "sha256": "27dfd79ca335524ddafc4ec343a61a4a1a5a064717b6221cf9d495d117549023"
+        },
+        {
+          "bytes": 6469,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2832921a22767068c69461d29a57e42b3a6084dbc1f40865cbab3e19e5f2b410.html",
+          "sha256": "2832921a22767068c69461d29a57e42b3a6084dbc1f40865cbab3e19e5f2b410"
+        },
+        {
+          "bytes": 2528,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2853738d6bef78eedd201b6b6236c65c9f4ed6c41289309cd68cff0e23c3d040.xml",
+          "sha256": "2853738d6bef78eedd201b6b6236c65c9f4ed6c41289309cd68cff0e23c3d040"
+        },
+        {
+          "bytes": 11554,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/28d50d197d8980c7ac017eb37ac574d12d77083477ce93474034eccd3934def6.html",
+          "sha256": "28d50d197d8980c7ac017eb37ac574d12d77083477ce93474034eccd3934def6"
+        },
+        {
+          "bytes": 8505,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2c41390a9b5902e70d05e5d03997cc8153488291655ac0cf98f6e6a9475d4b9f.html",
+          "sha256": "2c41390a9b5902e70d05e5d03997cc8153488291655ac0cf98f6e6a9475d4b9f"
+        },
+        {
+          "bytes": 12037,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2ca24003d0deb63e5718a08c6b90e21b83170596587be1558a98e5603b2978ae.html",
+          "sha256": "2ca24003d0deb63e5718a08c6b90e21b83170596587be1558a98e5603b2978ae"
+        },
+        {
+          "bytes": 2759,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2d0dd8d9ae2288badbbf7b9f73e2fe9ae8145207c618a0180b1a0fce3ac9b2d6.xml",
+          "sha256": "2d0dd8d9ae2288badbbf7b9f73e2fe9ae8145207c618a0180b1a0fce3ac9b2d6"
+        },
+        {
+          "bytes": 7440,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2d5549dafc7080b11b8d62d51ff40876674851ffabb93daf2a349b7e812fbf7d.html",
+          "sha256": "2d5549dafc7080b11b8d62d51ff40876674851ffabb93daf2a349b7e812fbf7d"
+        },
+        {
+          "bytes": 39284,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/2f8fcae8519d8113ad19667e779989c98251f1b8ac15821f26f6912d52f83672.html",
+          "sha256": "2f8fcae8519d8113ad19667e779989c98251f1b8ac15821f26f6912d52f83672"
+        },
+        {
+          "bytes": 5383,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/30c609053091ec858f05aedec0f411e6e7f700c601049d7539284cce75639b99.xml",
+          "sha256": "30c609053091ec858f05aedec0f411e6e7f700c601049d7539284cce75639b99"
+        },
+        {
+          "bytes": 11894,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/31f686a129b55e03044df03271c7e68805b27497eaaf0256254c21cf937debe5.html",
+          "sha256": "31f686a129b55e03044df03271c7e68805b27497eaaf0256254c21cf937debe5"
+        },
+        {
+          "bytes": 2572,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/321bc0d8b95f41bef4b270fb0f0674fa64ec63a1c10227411da00667a5765288.xml",
+          "sha256": "321bc0d8b95f41bef4b270fb0f0674fa64ec63a1c10227411da00667a5765288"
+        },
+        {
+          "bytes": 19861,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/327170dc188a3ec26b401ba6737c4bf036011819026834f5613ebfd47c32435a.html",
+          "sha256": "327170dc188a3ec26b401ba6737c4bf036011819026834f5613ebfd47c32435a"
+        },
+        {
+          "bytes": 8529,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/328aa1ff7dae389893ef94ed18cfad756699dd9371397e8fbeab92ccfb0917d6.html",
+          "sha256": "328aa1ff7dae389893ef94ed18cfad756699dd9371397e8fbeab92ccfb0917d6"
+        },
+        {
+          "bytes": 6744,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/33d2880b118810d5bab0452e83a22ba5aaad191e39f5cc17de5052adbee8ef46.html",
+          "sha256": "33d2880b118810d5bab0452e83a22ba5aaad191e39f5cc17de5052adbee8ef46"
+        },
+        {
+          "bytes": 46193,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/35b5d0a5e75016d493da431ec69ed550ed4a6e88e82f99fcd9e25980973c0b86.html",
+          "sha256": "35b5d0a5e75016d493da431ec69ed550ed4a6e88e82f99fcd9e25980973c0b86"
+        },
+        {
+          "bytes": 45188,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/364145fc5fa0669789ba7a85e3258c2b9db17546aff0c7251bcb32ba3eb8f6e8.html",
+          "sha256": "364145fc5fa0669789ba7a85e3258c2b9db17546aff0c7251bcb32ba3eb8f6e8"
+        },
+        {
+          "bytes": 44853,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/391896a60b48cdf2c704486d9217d51d591b67e202e65762d5d76c18cb2fe657.html",
+          "sha256": "391896a60b48cdf2c704486d9217d51d591b67e202e65762d5d76c18cb2fe657"
+        },
+        {
+          "bytes": 9613,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/39229bd66b84cb03a9e5bbefeea59222a3f5f6e8df11bca003f2850e19dc3814.xml",
+          "sha256": "39229bd66b84cb03a9e5bbefeea59222a3f5f6e8df11bca003f2850e19dc3814"
+        },
+        {
+          "bytes": 2400,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/397060fbc7e233b2e1fcd71e8fefae7612c186b5f0e568de05550ee0b66b4a22.xml",
+          "sha256": "397060fbc7e233b2e1fcd71e8fefae7612c186b5f0e568de05550ee0b66b4a22"
+        },
+        {
+          "bytes": 2823,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/3991626cfd7badb3387a19941bc7178e8d53a18b650dbb8476171e566d93e1ae.xml",
+          "sha256": "3991626cfd7badb3387a19941bc7178e8d53a18b650dbb8476171e566d93e1ae"
+        },
+        {
+          "bytes": 2244,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/39a75ad2c28a4ec62dcfe3784c5593f0427411726a541d7a385973cf238d015a.xml",
+          "sha256": "39a75ad2c28a4ec62dcfe3784c5593f0427411726a541d7a385973cf238d015a"
+        },
+        {
+          "bytes": 2483,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/39d5a5c69661f789dc09a5e696e988293a8677e7d5fc0e1a86ceea302c0670e4.xml",
+          "sha256": "39d5a5c69661f789dc09a5e696e988293a8677e7d5fc0e1a86ceea302c0670e4"
+        },
+        {
+          "bytes": 22896,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/3a3d9e4d16ad32941fa5755c5da4b1b58d9ecc57504f45824348a43ca74bd364.html",
+          "sha256": "3a3d9e4d16ad32941fa5755c5da4b1b58d9ecc57504f45824348a43ca74bd364"
+        },
+        {
+          "bytes": 31920,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/3bb106a3aa11e771b55e060f250558952b9bd140aa838b9b8cf9f8b73cc287a3.html",
+          "sha256": "3bb106a3aa11e771b55e060f250558952b9bd140aa838b9b8cf9f8b73cc287a3"
+        },
+        {
+          "bytes": 48817,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/3ce28b2d9e4badb57df367f77e6aa0fc0dd90f7f9b274a5cb423292de9d95fe6.html",
+          "sha256": "3ce28b2d9e4badb57df367f77e6aa0fc0dd90f7f9b274a5cb423292de9d95fe6"
+        },
+        {
+          "bytes": 91354,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/3d3df781f8fbe6667b7f00a4962deb4fc93f589251a9c1471cd316eefabf4357.html",
+          "sha256": "3d3df781f8fbe6667b7f00a4962deb4fc93f589251a9c1471cd316eefabf4357"
+        },
+        {
+          "bytes": 2362,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/406a75d79bc8dd392c13b52ddf6996817c19676779f6ce9dcf1174529a819901.xml",
+          "sha256": "406a75d79bc8dd392c13b52ddf6996817c19676779f6ce9dcf1174529a819901"
+        },
+        {
+          "bytes": 11121,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/40a103a167d4ec08455885a7243c2b5393349175459c63d89ae30effee202c2d.html",
+          "sha256": "40a103a167d4ec08455885a7243c2b5393349175459c63d89ae30effee202c2d"
+        },
+        {
+          "bytes": 29728,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/431b009bc714648cf17fa08ac3ab3ff386813ebe09690a87077acaed5b4d19b4.html",
+          "sha256": "431b009bc714648cf17fa08ac3ab3ff386813ebe09690a87077acaed5b4d19b4"
+        },
+        {
+          "bytes": 16962,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/44547d2ea77700750a3669ccd7e6343b989caa105a57dbd000a5a31273fda48e.html",
+          "sha256": "44547d2ea77700750a3669ccd7e6343b989caa105a57dbd000a5a31273fda48e"
+        },
+        {
+          "bytes": 8694,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/47ec8287026f55df006a26f10365a3c7e0ee6939e0830a82ebb1fe891acb51d9.html",
+          "sha256": "47ec8287026f55df006a26f10365a3c7e0ee6939e0830a82ebb1fe891acb51d9"
+        },
+        {
+          "bytes": 76302,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/498937a960c4cd94c135c6e5b7163525cd9b5cbfd9cd97ef03b42e843ba6bd01.html",
+          "sha256": "498937a960c4cd94c135c6e5b7163525cd9b5cbfd9cd97ef03b42e843ba6bd01"
+        },
+        {
+          "bytes": 44919,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/4a0579052c1f2b63273c0fc941adebbd1157bae26c011a334714a001ec6127d6.html",
+          "sha256": "4a0579052c1f2b63273c0fc941adebbd1157bae26c011a334714a001ec6127d6"
+        },
+        {
+          "bytes": 12880,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/4a3c45e16f2eba1b571dc122d679a9347752598bd7c321b7d0c4a4aed4435328.html",
+          "sha256": "4a3c45e16f2eba1b571dc122d679a9347752598bd7c321b7d0c4a4aed4435328"
+        },
+        {
+          "bytes": 4996,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/4aa44f2ac869ac9ff7157bacdfbff77333461740cbb2b49f59bde680ba00ce75.html",
+          "sha256": "4aa44f2ac869ac9ff7157bacdfbff77333461740cbb2b49f59bde680ba00ce75"
+        },
+        {
+          "bytes": 4792,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/4ba3fa519f2826a7e2304087b22f86eb89508b2131ffc91e8d73d729712df86f.html",
+          "sha256": "4ba3fa519f2826a7e2304087b22f86eb89508b2131ffc91e8d73d729712df86f"
+        },
+        {
+          "bytes": 28273,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/4bc01c03542d5943bd387fd5e2e4cd01db14d5bd2563337b0b72702fc911c43a.html",
+          "sha256": "4bc01c03542d5943bd387fd5e2e4cd01db14d5bd2563337b0b72702fc911c43a"
+        },
+        {
+          "bytes": 2636,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/4c7d6ce2e266f21dfe614003b1c7889cfe35c3ab41a15a602d0f2bb4c581c1c5.xml",
+          "sha256": "4c7d6ce2e266f21dfe614003b1c7889cfe35c3ab41a15a602d0f2bb4c581c1c5"
+        },
+        {
+          "bytes": 10642,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/4da32786ed7fb815d3f7dccec6e2fe67f4bd9470123bebb216a66355f8c7296e.html",
+          "sha256": "4da32786ed7fb815d3f7dccec6e2fe67f4bd9470123bebb216a66355f8c7296e"
+        },
+        {
+          "bytes": 4750,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/4e80ed574e5e977841509638e5fc763792f7edc3986b4ff1939f7b762e51fca7.html",
+          "sha256": "4e80ed574e5e977841509638e5fc763792f7edc3986b4ff1939f7b762e51fca7"
+        },
+        {
+          "bytes": 2701,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5008cf99dd6ce86d6c851993852d3c9fef8ebcf9a7eb35b0c4c7d84cea4c7eb5.xml",
+          "sha256": "5008cf99dd6ce86d6c851993852d3c9fef8ebcf9a7eb35b0c4c7d84cea4c7eb5"
+        },
+        {
+          "bytes": 2359,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/50481bf1ae9737b79ba9dcef9e428c26b9bf039d74a822a10068f9d17265a1ee.xml",
+          "sha256": "50481bf1ae9737b79ba9dcef9e428c26b9bf039d74a822a10068f9d17265a1ee"
+        },
+        {
+          "bytes": 2342,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/514c4a7e695d2702c57f7936235e27e73b36c79c64cb05b3036b100bb96d095b.xml",
+          "sha256": "514c4a7e695d2702c57f7936235e27e73b36c79c64cb05b3036b100bb96d095b"
+        },
+        {
+          "bytes": 13524,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/51e4a623ec43a2c78d07b4d02fbbe8db979b373afa5246b0bcb82826f22eb53b.html",
+          "sha256": "51e4a623ec43a2c78d07b4d02fbbe8db979b373afa5246b0bcb82826f22eb53b"
+        },
+        {
+          "bytes": 4995,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/51ec1eeafca12631c693b425f197762b1589dce30ba8a41d9dff4dba57903f8c.html",
+          "sha256": "51ec1eeafca12631c693b425f197762b1589dce30ba8a41d9dff4dba57903f8c"
+        },
+        {
+          "bytes": 3071,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/52049238770a2f36b1ae0de15c7f6b3ce74d9eb342b5736730bad6494b8c8f29.xml",
+          "sha256": "52049238770a2f36b1ae0de15c7f6b3ce74d9eb342b5736730bad6494b8c8f29"
+        },
+        {
+          "bytes": 2415,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/521c01224d594f49cfe61517fdeee21a34a1c2a95f757c951196539423086587.xml",
+          "sha256": "521c01224d594f49cfe61517fdeee21a34a1c2a95f757c951196539423086587"
+        },
+        {
+          "bytes": 16788,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/538029ba16db819245e32676baad196141e42dcf350e7f0de8d736c7579e89ee.xml",
+          "sha256": "538029ba16db819245e32676baad196141e42dcf350e7f0de8d736c7579e89ee"
+        },
+        {
+          "bytes": 14620,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5520c6cea4cae825847eb9f6ea5158dc86cdc7b9a581f7b5fc05290c914577d1.html",
+          "sha256": "5520c6cea4cae825847eb9f6ea5158dc86cdc7b9a581f7b5fc05290c914577d1"
+        },
+        {
+          "bytes": 8987,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/57cfbb1632192a8069fc0b2702c647accd48f8078d623c989071ca973246f8c2.html",
+          "sha256": "57cfbb1632192a8069fc0b2702c647accd48f8078d623c989071ca973246f8c2"
+        },
+        {
+          "bytes": 11773,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5958e402cd870105c85884cfd1f621959ee9fcfdc7a2c1ac1e71a181f35d8faa.html",
+          "sha256": "5958e402cd870105c85884cfd1f621959ee9fcfdc7a2c1ac1e71a181f35d8faa"
+        },
+        {
+          "bytes": 2515,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5c0594514ea4dfda14110afdd5242d0bfb06f52312bf91c111528fb56377d46c.xml",
+          "sha256": "5c0594514ea4dfda14110afdd5242d0bfb06f52312bf91c111528fb56377d46c"
+        },
+        {
+          "bytes": 10675,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5d5fad6b87b6fba9175097c6f304c0b609047a7eed9c6833114f8afec136aaee.html",
+          "sha256": "5d5fad6b87b6fba9175097c6f304c0b609047a7eed9c6833114f8afec136aaee"
+        },
+        {
+          "bytes": 7100,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5d88d0f0c38a7fd1a390086fe3e74ea2a6ae4bfb93d1e374924d948168f4007c.html",
+          "sha256": "5d88d0f0c38a7fd1a390086fe3e74ea2a6ae4bfb93d1e374924d948168f4007c"
+        },
+        {
+          "bytes": 7088,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5ef79c282d3eeda5c8dcc21b603374cb4a0a346e8144b9002f1ebdd96ea7e0ea.html",
+          "sha256": "5ef79c282d3eeda5c8dcc21b603374cb4a0a346e8144b9002f1ebdd96ea7e0ea"
+        },
+        {
+          "bytes": 13776,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5f25658dd5ea7ab81d02cd3ef915c1074b9a7fa5cfe7c6747ac62b540df1594c.html",
+          "sha256": "5f25658dd5ea7ab81d02cd3ef915c1074b9a7fa5cfe7c6747ac62b540df1594c"
+        },
+        {
+          "bytes": 46196,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5f9ca9bf5ce1a5f96f3ed60a819c992f73a253febe254f57c959849ae0323262.html",
+          "sha256": "5f9ca9bf5ce1a5f96f3ed60a819c992f73a253febe254f57c959849ae0323262"
+        },
+        {
+          "bytes": 42675,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/5ffcf487df948d6527f19ed98c23f6de308c491a93510362f7eec6fee5b9cb58.html",
+          "sha256": "5ffcf487df948d6527f19ed98c23f6de308c491a93510362f7eec6fee5b9cb58"
+        },
+        {
+          "bytes": 2550,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/60ca5e2cbff45ddb431f9ea3e047264b604c0fbe77c69c1fbc57bddb599af6c4.xml",
+          "sha256": "60ca5e2cbff45ddb431f9ea3e047264b604c0fbe77c69c1fbc57bddb599af6c4"
+        },
+        {
+          "bytes": 3766,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/61dd50c9bc87068b91b2d37cad57121cc69b5faea3a99dff0574abb2512fddd6.xml",
+          "sha256": "61dd50c9bc87068b91b2d37cad57121cc69b5faea3a99dff0574abb2512fddd6"
+        },
+        {
+          "bytes": 30282,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/638faaa87619d25e902f60db9bcaeed971370581f344ca18de5e7709248f3b01.html",
+          "sha256": "638faaa87619d25e902f60db9bcaeed971370581f344ca18de5e7709248f3b01"
+        },
+        {
+          "bytes": 22767,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/63bdf8700e7d63dc15ff95b6108f522e158c9052b414b32fcee71e4051a3ee49.html",
+          "sha256": "63bdf8700e7d63dc15ff95b6108f522e158c9052b414b32fcee71e4051a3ee49"
+        },
+        {
+          "bytes": 51367,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/63f77489b44a4cb9e737684f4692bfc7a45b16ad4b5b66c0d99463ed31b23830.html",
+          "sha256": "63f77489b44a4cb9e737684f4692bfc7a45b16ad4b5b66c0d99463ed31b23830"
+        },
+        {
+          "bytes": 11352,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/63f9e517a0f4c991ebf544413e1702a0e71d9b6d1d5e6d268f020a336339328c.html",
+          "sha256": "63f9e517a0f4c991ebf544413e1702a0e71d9b6d1d5e6d268f020a336339328c"
+        },
+        {
+          "bytes": 2594,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/649cc803caf990e49171a647c1bd5c62592d2dda6951ac88cbd2a1c80b33f6a5.xml",
+          "sha256": "649cc803caf990e49171a647c1bd5c62592d2dda6951ac88cbd2a1c80b33f6a5"
+        },
+        {
+          "bytes": 2326,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/658f845beb18252d5b49e5a75d21a35b30f9a470d0c0be786e19b9e149739cc1.xml",
+          "sha256": "658f845beb18252d5b49e5a75d21a35b30f9a470d0c0be786e19b9e149739cc1"
+        },
+        {
+          "bytes": 2327,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/668359bedf25b7547c0be84795deefcbb583ce241d1dbe142c27090acf042c06.xml",
+          "sha256": "668359bedf25b7547c0be84795deefcbb583ce241d1dbe142c27090acf042c06"
+        },
+        {
+          "bytes": 24917,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/67ff73558af4ada133ceca678a6413b342bb4e6fdb74e9ebc4a03a879e938de2.html",
+          "sha256": "67ff73558af4ada133ceca678a6413b342bb4e6fdb74e9ebc4a03a879e938de2"
+        },
+        {
+          "bytes": 15070,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/68571b495c57173e2c9cdeae9031b6ac68ac035299dfcf41be2bf4f8f9f46d50.xml",
+          "sha256": "68571b495c57173e2c9cdeae9031b6ac68ac035299dfcf41be2bf4f8f9f46d50"
+        },
+        {
+          "bytes": 32115,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/6bfc1b4a89de03ba5a7d3da1f90a9d31c35aede3ae4b8e1e09f3b121e39405aa.html",
+          "sha256": "6bfc1b4a89de03ba5a7d3da1f90a9d31c35aede3ae4b8e1e09f3b121e39405aa"
+        },
+        {
+          "bytes": 9352,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/70bd68e920e2bae562d12c429370dccb852d9f3dc947b6509e86b324802d3503.html",
+          "sha256": "70bd68e920e2bae562d12c429370dccb852d9f3dc947b6509e86b324802d3503"
+        },
+        {
+          "bytes": 8922,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/716be28b82230067ace08afb69210ff2c913a8feda2956bb1b9fbc9d51738261.xml",
+          "sha256": "716be28b82230067ace08afb69210ff2c913a8feda2956bb1b9fbc9d51738261"
+        },
+        {
+          "bytes": 82010,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/722695efde7b4b4820856a09d4b7dce58b9a9b3e07e56adc66351b3056e4cdd5.html",
+          "sha256": "722695efde7b4b4820856a09d4b7dce58b9a9b3e07e56adc66351b3056e4cdd5"
+        },
+        {
+          "bytes": 19215,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/74ab621aa8f2f726f7f1d666197493787f37d1a53faded9cddb32e890900da10.html",
+          "sha256": "74ab621aa8f2f726f7f1d666197493787f37d1a53faded9cddb32e890900da10"
+        },
+        {
+          "bytes": 2597,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/752d08a7de4fe3849980960263ef9a98d3fa16274c2bd2d3daeed3bd98654462.xml",
+          "sha256": "752d08a7de4fe3849980960263ef9a98d3fa16274c2bd2d3daeed3bd98654462"
+        },
+        {
+          "bytes": 8133,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/769d5523e8b15ced03347d6bedebd7864086cd888a1796f81701e6d89c7e0423.xml",
+          "sha256": "769d5523e8b15ced03347d6bedebd7864086cd888a1796f81701e6d89c7e0423"
+        },
+        {
+          "bytes": 4122,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/793f4e3fff49b06ee28666f8e92704838734e0108db35b04391cbfc62d03831d.html",
+          "sha256": "793f4e3fff49b06ee28666f8e92704838734e0108db35b04391cbfc62d03831d"
+        },
+        {
+          "bytes": 16673,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/795c3e1ab58100d129949de0724f27e885eaf6619b6fc94be49e3d6c0ef95f45.html",
+          "sha256": "795c3e1ab58100d129949de0724f27e885eaf6619b6fc94be49e3d6c0ef95f45"
+        },
+        {
+          "bytes": 8240,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/79ed03467ff976f39d7439e62c9818884de8921d18b655e6bd0bf4096a14cfdd.html",
+          "sha256": "79ed03467ff976f39d7439e62c9818884de8921d18b655e6bd0bf4096a14cfdd"
+        },
+        {
+          "bytes": 10000,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/7c48dd677bd9a042380768ddb4f227528d96406120f44dc4a942c65b63967dfa.html",
+          "sha256": "7c48dd677bd9a042380768ddb4f227528d96406120f44dc4a942c65b63967dfa"
+        },
+        {
+          "bytes": 6456,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/7cf8f6a85683e592697f220045127f7dbc4654e514bc9a79a676554b2323ff27.html",
+          "sha256": "7cf8f6a85683e592697f220045127f7dbc4654e514bc9a79a676554b2323ff27"
+        },
+        {
+          "bytes": 2609,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/7d6a86b1bd87cb77194ad26042a04f9d03bc869e502efdc6035ed9ed2f4a44aa.xml",
+          "sha256": "7d6a86b1bd87cb77194ad26042a04f9d03bc869e502efdc6035ed9ed2f4a44aa"
+        },
+        {
+          "bytes": 8313,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/7d7f81f15fbe08dd6fba0141dd50f1de1706ecd220fa098fb4e08aa596cd96ea.html",
+          "sha256": "7d7f81f15fbe08dd6fba0141dd50f1de1706ecd220fa098fb4e08aa596cd96ea"
+        },
+        {
+          "bytes": 18612,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/7daa062366f406d3580a9b837e3b7642c748bcf5f8efe46b2382910f6af2fa23.xml",
+          "sha256": "7daa062366f406d3580a9b837e3b7642c748bcf5f8efe46b2382910f6af2fa23"
+        },
+        {
+          "bytes": 30804,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/7f6dc7389f18bf42b507ea7d6b7298bb4222e8665cf3685dea6960af82dc04bf.html",
+          "sha256": "7f6dc7389f18bf42b507ea7d6b7298bb4222e8665cf3685dea6960af82dc04bf"
+        },
+        {
+          "bytes": 10173,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/81275ae63552e03e1c8afaf1781862aba3ba9f76f3d8d4db1b9fea9523639660.xml",
+          "sha256": "81275ae63552e03e1c8afaf1781862aba3ba9f76f3d8d4db1b9fea9523639660"
+        },
+        {
+          "bytes": 2852,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8148e3445be8b60e849b3b8e845b3771655feae4412de2c74ab627d37822492c.xml",
+          "sha256": "8148e3445be8b60e849b3b8e845b3771655feae4412de2c74ab627d37822492c"
+        },
+        {
+          "bytes": 31698,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/826eac40e512fdd32f74e9c92da24bc1976281e5476d1978765727194044aa6f.html",
+          "sha256": "826eac40e512fdd32f74e9c92da24bc1976281e5476d1978765727194044aa6f"
+        },
+        {
+          "bytes": 9946,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/82cc60d04a8c8812e95473eece9b37af5fe281c9408206084fbce7a16a413323.html",
+          "sha256": "82cc60d04a8c8812e95473eece9b37af5fe281c9408206084fbce7a16a413323"
+        },
+        {
+          "bytes": 16961,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/838d3301a35750b5f39c7581c7e0418f69301153d5bc380e60681e6845922a77.html",
+          "sha256": "838d3301a35750b5f39c7581c7e0418f69301153d5bc380e60681e6845922a77"
+        },
+        {
+          "bytes": 3527,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8469c08f8c409e541706f8f183a9fe0772ab534456d365833eb56395966dd67e.xml",
+          "sha256": "8469c08f8c409e541706f8f183a9fe0772ab534456d365833eb56395966dd67e"
+        },
+        {
+          "bytes": 2300,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/86561853d732b4d6b289f79fb30487e75811d874bf1a489b082572d88d48459b.xml",
+          "sha256": "86561853d732b4d6b289f79fb30487e75811d874bf1a489b082572d88d48459b"
+        },
+        {
+          "bytes": 14006,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/86ab93823ddfed87d52c682e27b2016f99edb79385b2ba64a1f4bdcae855fa01.html",
+          "sha256": "86ab93823ddfed87d52c682e27b2016f99edb79385b2ba64a1f4bdcae855fa01"
+        },
+        {
+          "bytes": 44182,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/874eacbae62b2c75fd74a7ee1757dc5ed4a907edc721640ab9cbfc14c41ca2e8.html",
+          "sha256": "874eacbae62b2c75fd74a7ee1757dc5ed4a907edc721640ab9cbfc14c41ca2e8"
+        },
+        {
+          "bytes": 8524,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8756246fd445fbed5d0121a2835a6865ee38fb10bcaa6d4c25a80170cacd0c04.html",
+          "sha256": "8756246fd445fbed5d0121a2835a6865ee38fb10bcaa6d4c25a80170cacd0c04"
+        },
+        {
+          "bytes": 5593,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8872f0b8de05c599a3fdbb334b997b6eddd278cd30a4010e3dca5f848090bf41.html",
+          "sha256": "8872f0b8de05c599a3fdbb334b997b6eddd278cd30a4010e3dca5f848090bf41"
+        },
+        {
+          "bytes": 10010,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/88e8dc1c80a2de5239e6da58eb5aec5d3d8655e8aae9b5013fdc1d3e41b3ea6c.html",
+          "sha256": "88e8dc1c80a2de5239e6da58eb5aec5d3d8655e8aae9b5013fdc1d3e41b3ea6c"
+        },
+        {
+          "bytes": 6428,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8a0aa921c9999a130604400f2e5eb80675824dd35d6f1cb8681913699e434f55.html",
+          "sha256": "8a0aa921c9999a130604400f2e5eb80675824dd35d6f1cb8681913699e434f55"
+        },
+        {
+          "bytes": 3053,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8ab0caf2fed0d4328073c6bb5ed6c1780d3dd2a5cd3ee16845f1b5bcdbc3833a.xml",
+          "sha256": "8ab0caf2fed0d4328073c6bb5ed6c1780d3dd2a5cd3ee16845f1b5bcdbc3833a"
+        },
+        {
+          "bytes": 3466,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8b20d4b1382c1d3b88d1e35d1f08bbd5d64b173a66e000fb4252fa0b932fa419.xml",
+          "sha256": "8b20d4b1382c1d3b88d1e35d1f08bbd5d64b173a66e000fb4252fa0b932fa419"
+        },
+        {
+          "bytes": 6873,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8b64330b5ac900eed4d8285bee781ee6a72c1bb8b1237067ffc58e136a4d0618.html",
+          "sha256": "8b64330b5ac900eed4d8285bee781ee6a72c1bb8b1237067ffc58e136a4d0618"
+        },
+        {
+          "bytes": 6930,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8b9f59ce291f71766017b506fd2375014206584ad4b370892dd4ba8732caa230.xml",
+          "sha256": "8b9f59ce291f71766017b506fd2375014206584ad4b370892dd4ba8732caa230"
+        },
+        {
+          "bytes": 9703,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8d53459c90665a9ee9d56397cfdb909a5a2ba72377e54e2ea8e50ac3753a6359.html",
+          "sha256": "8d53459c90665a9ee9d56397cfdb909a5a2ba72377e54e2ea8e50ac3753a6359"
+        },
+        {
+          "bytes": 12795,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8d8d210f1e53dfb990eb77ce00cfd14b2bfd20f282564ff6a68f5e42a8110302.html",
+          "sha256": "8d8d210f1e53dfb990eb77ce00cfd14b2bfd20f282564ff6a68f5e42a8110302"
+        },
+        {
+          "bytes": 52275,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/8f5b729b414330416e4f260db63386804fabe715fc8a301d748cf0d8a2f3b632.html",
+          "sha256": "8f5b729b414330416e4f260db63386804fabe715fc8a301d748cf0d8a2f3b632"
+        },
+        {
+          "bytes": 3117,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/907b797b4242e5e8f44867b1aae337b20118ee4ba478a39152b41fdad272a3a8.html",
+          "sha256": "907b797b4242e5e8f44867b1aae337b20118ee4ba478a39152b41fdad272a3a8"
+        },
+        {
+          "bytes": 46800,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/91a9e629f567dbcfc67d7ee62df91d84df63c52f8a2f7eb31beda3a00807fc0a.html",
+          "sha256": "91a9e629f567dbcfc67d7ee62df91d84df63c52f8a2f7eb31beda3a00807fc0a"
+        },
+        {
+          "bytes": 23592,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/928a7c4956a5a651033a6cead470a6e4c0476c70658efed0bbb47cd5ccea17d1.html",
+          "sha256": "928a7c4956a5a651033a6cead470a6e4c0476c70658efed0bbb47cd5ccea17d1"
+        },
+        {
+          "bytes": 7560,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/9402ff1ae5b2cc76c954fe455e15bc79c8d7ba57f7cfece641b67a56cef6c5bc.html",
+          "sha256": "9402ff1ae5b2cc76c954fe455e15bc79c8d7ba57f7cfece641b67a56cef6c5bc"
+        },
+        {
+          "bytes": 15371,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/94670e5a604723dd032a5bb31af8017e00e11873bda27135d92426821451f8b9.xml",
+          "sha256": "94670e5a604723dd032a5bb31af8017e00e11873bda27135d92426821451f8b9"
+        },
+        {
+          "bytes": 69134,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/95457dfbb34ffd1977a82b5b35faf459c63fb9562d0c072f857cfa306171e56b.html",
+          "sha256": "95457dfbb34ffd1977a82b5b35faf459c63fb9562d0c072f857cfa306171e56b"
+        },
+        {
+          "bytes": 5606,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/9573f4a4e3056589b49e168b28d79f24b8adea5161f098e9b6769e9e382d6b9e.html",
+          "sha256": "9573f4a4e3056589b49e168b28d79f24b8adea5161f098e9b6769e9e382d6b9e"
+        },
+        {
+          "bytes": 18215,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/957d0d58683a03ef398ac59009b6f7c7e864808a0946b85f685fa2d29ca951d0.html",
+          "sha256": "957d0d58683a03ef398ac59009b6f7c7e864808a0946b85f685fa2d29ca951d0"
+        },
+        {
+          "bytes": 7346,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/959bc9dbfc4e82ef7aac08f1b0352f9d953bc759cacf77ea3f2179c68ff248f7.xml",
+          "sha256": "959bc9dbfc4e82ef7aac08f1b0352f9d953bc759cacf77ea3f2179c68ff248f7"
+        },
+        {
+          "bytes": 12023,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/95daf637cbfb38bc57c82f278e6fd90da9b73359119158ad2b84130de4d39991.html",
+          "sha256": "95daf637cbfb38bc57c82f278e6fd90da9b73359119158ad2b84130de4d39991"
+        },
+        {
+          "bytes": 6457,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/971e9151b4f8dca88d135d20b897e315e2f8064c5b5b0b8dbd47552529201b81.html",
+          "sha256": "971e9151b4f8dca88d135d20b897e315e2f8064c5b5b0b8dbd47552529201b81"
+        },
+        {
+          "bytes": 64917,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/98ac6da05fe5aead02788b9647f8ceaf22626c9c750424a4d6d3941fbf59ece5.html",
+          "sha256": "98ac6da05fe5aead02788b9647f8ceaf22626c9c750424a4d6d3941fbf59ece5"
+        },
+        {
+          "bytes": 2322,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/99aaf5a3a2e37b62a6104b0777b84eb8af884d151dee7c4a958d57efdda4c577.xml",
+          "sha256": "99aaf5a3a2e37b62a6104b0777b84eb8af884d151dee7c4a958d57efdda4c577"
+        },
+        {
+          "bytes": 2220,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/9a55fa9ed4c82883741052c21fe21e7bbc7c2cf99fc1dc25d91dd257eb6fc506.xml",
+          "sha256": "9a55fa9ed4c82883741052c21fe21e7bbc7c2cf99fc1dc25d91dd257eb6fc506"
+        },
+        {
+          "bytes": 28428,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/9b4d3287e6b82012c27b91366be36a0c1aa60ab5ad7687ac61f7528a679166c8.html",
+          "sha256": "9b4d3287e6b82012c27b91366be36a0c1aa60ab5ad7687ac61f7528a679166c8"
+        },
+        {
+          "bytes": 2433,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/9cfc9989c18778945a875a9b814f8906437fab6ff468f1f4cc33d62c2cdef22e.xml",
+          "sha256": "9cfc9989c18778945a875a9b814f8906437fab6ff468f1f4cc33d62c2cdef22e"
+        },
+        {
+          "bytes": 2487,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/9e954562a1da0ec7ca76df00ad9cb69b2d255f5c5febf8ed48dcfb3abbfac644.xml",
+          "sha256": "9e954562a1da0ec7ca76df00ad9cb69b2d255f5c5febf8ed48dcfb3abbfac644"
+        },
+        {
+          "bytes": 2321,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/9f236341914cdcebce4901e00a8d4e6f7f18b2c5a7617ec02c6e636f390b0582.xml",
+          "sha256": "9f236341914cdcebce4901e00a8d4e6f7f18b2c5a7617ec02c6e636f390b0582"
+        },
+        {
+          "bytes": 3079,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/9f9f273971deafe9745c38566220eea71c70bf179a194648b34b4c35a19accd3.xml",
+          "sha256": "9f9f273971deafe9745c38566220eea71c70bf179a194648b34b4c35a19accd3"
+        },
+        {
+          "bytes": 22583,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/a0bff377fb326895f9e32cf830382f636dc761dc3fe9ca8b0945b3076753c630.html",
+          "sha256": "a0bff377fb326895f9e32cf830382f636dc761dc3fe9ca8b0945b3076753c630"
+        },
+        {
+          "bytes": 2418,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/a170be1e056ddc0f19a27b2ebb31a00fd0651ab40ad168a2202746c066035c56.xml",
+          "sha256": "a170be1e056ddc0f19a27b2ebb31a00fd0651ab40ad168a2202746c066035c56"
+        },
+        {
+          "bytes": 146507,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/a380003221ce9eb71d7bfc23648465b9ad97e305c91e6189387ac6159627d597.html",
+          "sha256": "a380003221ce9eb71d7bfc23648465b9ad97e305c91e6189387ac6159627d597"
+        },
+        {
+          "bytes": 5915,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/a590fca3d7e6f4c31f48a63e460174ce4598c2c308605073c0931a5cd0cec774.html",
+          "sha256": "a590fca3d7e6f4c31f48a63e460174ce4598c2c308605073c0931a5cd0cec774"
+        },
+        {
+          "bytes": 2428,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/a59b0b6abe709e72e1cd352a31eacf14d0187daac0fd274abf2c6a1a46e62aba.xml",
+          "sha256": "a59b0b6abe709e72e1cd352a31eacf14d0187daac0fd274abf2c6a1a46e62aba"
+        },
+        {
+          "bytes": 2406,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/a644a3d89a7a56dadc60e8ff952d984d51abcff85667fa37aa96a8f40e8bab17.xml",
+          "sha256": "a644a3d89a7a56dadc60e8ff952d984d51abcff85667fa37aa96a8f40e8bab17"
+        },
+        {
+          "bytes": 13467,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/a9d4809e28a6763cc364e81f1fdad0eb69c4f228030985bfc698b7078b07eaa1.html",
+          "sha256": "a9d4809e28a6763cc364e81f1fdad0eb69c4f228030985bfc698b7078b07eaa1"
+        },
+        {
+          "bytes": 12351,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/aaa265789ca47fda8cd262166694b93abee721e603b98fd6c16f2f0c8a703b9b.html",
+          "sha256": "aaa265789ca47fda8cd262166694b93abee721e603b98fd6c16f2f0c8a703b9b"
+        },
+        {
+          "bytes": 6849,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/abf5fcbcfc1bc15be97d8d8734eafebb6951fccd7ea7a022b3e029fe16acdd5b.html",
+          "sha256": "abf5fcbcfc1bc15be97d8d8734eafebb6951fccd7ea7a022b3e029fe16acdd5b"
+        },
+        {
+          "bytes": 115726,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ac0884c3e86a8b64611d0bac5a531edd372dba26698afec6918a5a1c378abb8c.html",
+          "sha256": "ac0884c3e86a8b64611d0bac5a531edd372dba26698afec6918a5a1c378abb8c"
+        },
+        {
+          "bytes": 2332,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ad739eb36cfe18e02c8a75403a39589c6d96386df6d5febbbcf5deecb35f6b71.xml",
+          "sha256": "ad739eb36cfe18e02c8a75403a39589c6d96386df6d5febbbcf5deecb35f6b71"
+        },
+        {
+          "bytes": 2425,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/aec97e46e20517db7c6d68c718461a771301d5cede9db95dc315ea26993995e8.xml",
+          "sha256": "aec97e46e20517db7c6d68c718461a771301d5cede9db95dc315ea26993995e8"
+        },
+        {
+          "bytes": 16655,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/afef7d035b7f5e0f4f056039a5082d214f4c14ba368f1ff1b276530940e25342.html",
+          "sha256": "afef7d035b7f5e0f4f056039a5082d214f4c14ba368f1ff1b276530940e25342"
+        },
+        {
+          "bytes": 2561,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b1462e78dfc8e2a378ab95cb1bf809964115f0cd29b6a9d39cfd9cc4dac734ca.xml",
+          "sha256": "b1462e78dfc8e2a378ab95cb1bf809964115f0cd29b6a9d39cfd9cc4dac734ca"
+        },
+        {
+          "bytes": 15627,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b1722b973f1341531acb68bcaed9aa46f9774b992956ce988197dffbf145a94c.html",
+          "sha256": "b1722b973f1341531acb68bcaed9aa46f9774b992956ce988197dffbf145a94c"
+        },
+        {
+          "bytes": 9006,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b1b7592418c3f3277f0f987efd703d168732dfdf05ae8a5c8bae594b6ab679d1.html",
+          "sha256": "b1b7592418c3f3277f0f987efd703d168732dfdf05ae8a5c8bae594b6ab679d1"
+        },
+        {
+          "bytes": 2554,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b1d8636ff2473c2e58c634e5015e43c3cce8c2331d616a50eda42674c49d75e3.xml",
+          "sha256": "b1d8636ff2473c2e58c634e5015e43c3cce8c2331d616a50eda42674c49d75e3"
+        },
+        {
+          "bytes": 5008,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b3fb20e76cd0e426e4d45a59989afa115fb030be557903b17c05bb7bc02885b6.html",
+          "sha256": "b3fb20e76cd0e426e4d45a59989afa115fb030be557903b17c05bb7bc02885b6"
+        },
+        {
+          "bytes": 10749,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b4035a8fd29e49c278d546b4371283a0bec400eca7bf370d707e21bd81e04d55.html",
+          "sha256": "b4035a8fd29e49c278d546b4371283a0bec400eca7bf370d707e21bd81e04d55"
+        },
+        {
+          "bytes": 7935,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b53175a83e9af030be5587ea4b1ae7ed47f206f2f78b223139ea6539cc6039c2.html",
+          "sha256": "b53175a83e9af030be5587ea4b1ae7ed47f206f2f78b223139ea6539cc6039c2"
+        },
+        {
+          "bytes": 7300,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b547bf9cb0c66c0bf1247f861500db66f88ecc14693d3b1e58639f79b2e131f2.html",
+          "sha256": "b547bf9cb0c66c0bf1247f861500db66f88ecc14693d3b1e58639f79b2e131f2"
+        },
+        {
+          "bytes": 11519,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b663083994f59e26c838795afdd0d1014a6c9e38fd52ef7f429dd9edbb529e47.html",
+          "sha256": "b663083994f59e26c838795afdd0d1014a6c9e38fd52ef7f429dd9edbb529e47"
+        },
+        {
+          "bytes": 6099,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b700f56168df62efb53c73e7de55870726cc41d06bbcb52829d150e118bbf84d.html",
+          "sha256": "b700f56168df62efb53c73e7de55870726cc41d06bbcb52829d150e118bbf84d"
+        },
+        {
+          "bytes": 9592,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b74b9cad9a3e025aae530a4ca556ba02d9dd9a3ef008ed0159fddc2131190d55.html",
+          "sha256": "b74b9cad9a3e025aae530a4ca556ba02d9dd9a3ef008ed0159fddc2131190d55"
+        },
+        {
+          "bytes": 2417,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b7c4ee805e0cc74d174f4c41863264cae3492c51770039a5d9e29def4d3e0d16.xml",
+          "sha256": "b7c4ee805e0cc74d174f4c41863264cae3492c51770039a5d9e29def4d3e0d16"
+        },
+        {
+          "bytes": 17927,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/b7f20809a7a7f2e70edcd2684a2a175dedb9c1b6562441bac2dfbed6577c72c7.xml",
+          "sha256": "b7f20809a7a7f2e70edcd2684a2a175dedb9c1b6562441bac2dfbed6577c72c7"
+        },
+        {
+          "bytes": 2333,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/bb5237ac97e1b71000bedc178b28d95efe90c0c3323b79993c82262557592491.xml",
+          "sha256": "bb5237ac97e1b71000bedc178b28d95efe90c0c3323b79993c82262557592491"
+        },
+        {
+          "bytes": 6543,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/bd260ae42b8ece1c80ad7e3f39f3781bb71de2af04152c74ce2f88720c25259b.xml",
+          "sha256": "bd260ae42b8ece1c80ad7e3f39f3781bb71de2af04152c74ce2f88720c25259b"
+        },
+        {
+          "bytes": 59672,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/bd3ceb539743fd3d6abc8812ee6ded9bb8e5e8488d3843b2368e09e4f16013ae.html",
+          "sha256": "bd3ceb539743fd3d6abc8812ee6ded9bb8e5e8488d3843b2368e09e4f16013ae"
+        },
+        {
+          "bytes": 3884,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/bda6c88b16a80c508dd9957456a8f5340fb052b8384f539ecc27043604fea91a.xml",
+          "sha256": "bda6c88b16a80c508dd9957456a8f5340fb052b8384f539ecc27043604fea91a"
+        },
+        {
+          "bytes": 7182,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/bea713bcbaf5612668db53523dbc1f9918a14f4bf80e42088cedff8821accc6c.html",
+          "sha256": "bea713bcbaf5612668db53523dbc1f9918a14f4bf80e42088cedff8821accc6c"
+        },
+        {
+          "bytes": 9011,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/c0c6431ee2aff36db25855a33d5c970ac4b58379ddc3a59ca6ff40947b3ed738.xml",
+          "sha256": "c0c6431ee2aff36db25855a33d5c970ac4b58379ddc3a59ca6ff40947b3ed738"
+        },
+        {
+          "bytes": 2345,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/c145a55894b708689b22ab32d2f3fcd50d18910b3640746863d25be580ea8998.xml",
+          "sha256": "c145a55894b708689b22ab32d2f3fcd50d18910b3640746863d25be580ea8998"
+        },
+        {
+          "bytes": 49851,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/c17bde42b4a5b4aa3b2fd51fc4d42d05fc8aa02fbed28fac72f99fe63809ac49.html",
+          "sha256": "c17bde42b4a5b4aa3b2fd51fc4d42d05fc8aa02fbed28fac72f99fe63809ac49"
+        },
+        {
+          "bytes": 2485,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/c19669771cb1c0e542e38d3479d76ecbe67d6fe086b272b8e2209cfece293a9e.xml",
+          "sha256": "c19669771cb1c0e542e38d3479d76ecbe67d6fe086b272b8e2209cfece293a9e"
+        },
+        {
+          "bytes": 15631,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/c366c8e80acca7b8f63cc358e97d3aa61e880a6f62ce17807eb2ffd41634fc3d.xml",
+          "sha256": "c366c8e80acca7b8f63cc358e97d3aa61e880a6f62ce17807eb2ffd41634fc3d"
+        },
+        {
+          "bytes": 7936,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/c4bd04791631e2a2bc9e1f4d2e51d0975b1c9ab68ac25f534798bb8108924088.html",
+          "sha256": "c4bd04791631e2a2bc9e1f4d2e51d0975b1c9ab68ac25f534798bb8108924088"
+        },
+        {
+          "bytes": 2354,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/c6596ebc475ad55f2f55d5f579395513af62c2bbd541a22fb777138cf2e45315.xml",
+          "sha256": "c6596ebc475ad55f2f55d5f579395513af62c2bbd541a22fb777138cf2e45315"
+        },
+        {
+          "bytes": 4662,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/c7090503d020bdb1f2e66942163d87a0b0960bd489e6cc7683741c241decbfb9.html",
+          "sha256": "c7090503d020bdb1f2e66942163d87a0b0960bd489e6cc7683741c241decbfb9"
+        },
+        {
+          "bytes": 8394,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/c7e93da9ae45e96786d89ba704526f4343a2955fac03f3b8e2cb3364f9694a9f.xml",
+          "sha256": "c7e93da9ae45e96786d89ba704526f4343a2955fac03f3b8e2cb3364f9694a9f"
+        },
+        {
+          "bytes": 2633,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ca42c505f0c28354d6083601b926dd7e2e6eb5cd47f78b150c38a0e10b147ac1.xml",
+          "sha256": "ca42c505f0c28354d6083601b926dd7e2e6eb5cd47f78b150c38a0e10b147ac1"
+        },
+        {
+          "bytes": 2427,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/cdfed4e29e68235888d35f9b3a76c84e4e05c1bd2eba0ecb74821d67067325fc.xml",
+          "sha256": "cdfed4e29e68235888d35f9b3a76c84e4e05c1bd2eba0ecb74821d67067325fc"
+        },
+        {
+          "bytes": 14465,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/d17da28255e02db298ada8ce58571f5540446106b448ae7d4ffb148e7e6dd951.html",
+          "sha256": "d17da28255e02db298ada8ce58571f5540446106b448ae7d4ffb148e7e6dd951"
+        },
+        {
+          "bytes": 7361,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/d3dc94d1aa213cb19e066f387f6f9e4eb94e4f7ba190a85ef6ee3cec03b90e5a.html",
+          "sha256": "d3dc94d1aa213cb19e066f387f6f9e4eb94e4f7ba190a85ef6ee3cec03b90e5a"
+        },
+        {
+          "bytes": 2593,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/d5cdd98309758fa78612fc95f209c997dd288c7e9c5f0e113a07bfba0ea299b9.xml",
+          "sha256": "d5cdd98309758fa78612fc95f209c997dd288c7e9c5f0e113a07bfba0ea299b9"
+        },
+        {
+          "bytes": 18758,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/d68f02cfefbea629d82a727a84e7af3345ef65b6f1f32649361eb9998217eff0.html",
+          "sha256": "d68f02cfefbea629d82a727a84e7af3345ef65b6f1f32649361eb9998217eff0"
+        },
+        {
+          "bytes": 6087,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/d6ddf993bf2bb922b893c2dbda481f577c255ba84c406b9c1711c8095a08cb88.html",
+          "sha256": "d6ddf993bf2bb922b893c2dbda481f577c255ba84c406b9c1711c8095a08cb88"
+        },
+        {
+          "bytes": 51360,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/d8bda20c81cd9aba7050cc1962f57b8bb6d10252cf25151b758ce1d4c770ba54.html",
+          "sha256": "d8bda20c81cd9aba7050cc1962f57b8bb6d10252cf25151b758ce1d4c770ba54"
+        },
+        {
+          "bytes": 4155,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/dad03850c2e5cd224cec3c18368b420ca857630d729dba2b4a69687af50947ed.xml",
+          "sha256": "dad03850c2e5cd224cec3c18368b420ca857630d729dba2b4a69687af50947ed"
+        },
+        {
+          "bytes": 16974,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/dafa36e32d9c67ac48d15124265dd37cfb8b27f08c96d1e4db9e7d814b2de759.html",
+          "sha256": "dafa36e32d9c67ac48d15124265dd37cfb8b27f08c96d1e4db9e7d814b2de759"
+        },
+        {
+          "bytes": 13464,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/db6fdea6f5a78aa783b6d3463aa8351201fb5d16806227983e1f895cb1b6ad01.html",
+          "sha256": "db6fdea6f5a78aa783b6d3463aa8351201fb5d16806227983e1f895cb1b6ad01"
+        },
+        {
+          "bytes": 17285,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/dbd5a39e59a08a7365fd3bb365e334033c064f6dc1df6fc68fcf1be867a938f9.html",
+          "sha256": "dbd5a39e59a08a7365fd3bb365e334033c064f6dc1df6fc68fcf1be867a938f9"
+        },
+        {
+          "bytes": 2455,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/dc60a28b2de72963e111ab62ae96fecbf4f9a5b956d01203eb44993cd01c4c58.xml",
+          "sha256": "dc60a28b2de72963e111ab62ae96fecbf4f9a5b956d01203eb44993cd01c4c58"
+        },
+        {
+          "bytes": 13767,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/dd7c42dfa3cc3853a938ba66e27d48244608da0a17af0e0f03ef34cf8792605f.xml",
+          "sha256": "dd7c42dfa3cc3853a938ba66e27d48244608da0a17af0e0f03ef34cf8792605f"
+        },
+        {
+          "bytes": 5563,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/dd8b6db6c8b39b443c764dbabface92436a9bcf793e41163622f980042c2e24f.html",
+          "sha256": "dd8b6db6c8b39b443c764dbabface92436a9bcf793e41163622f980042c2e24f"
+        },
+        {
+          "bytes": 7948,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/de0eca373a4af37be6430ccf390474b2a562c900ae629d8497a4bf2d318cb4c6.html",
+          "sha256": "de0eca373a4af37be6430ccf390474b2a562c900ae629d8497a4bf2d318cb4c6"
+        },
+        {
+          "bytes": 2397,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ded19d848996bac2548bc8406071cca24530598dbaaa23ba0e57ac64d2e6cccc.xml",
+          "sha256": "ded19d848996bac2548bc8406071cca24530598dbaaa23ba0e57ac64d2e6cccc"
+        },
+        {
+          "bytes": 10891,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/df6603b910d461a50f7aee892ce558520aec45738884974f4d9eeca0d7c515dd.html",
+          "sha256": "df6603b910d461a50f7aee892ce558520aec45738884974f4d9eeca0d7c515dd"
+        },
+        {
+          "bytes": 32853,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/dfe098fe4d2619ada8b5bb3b7787b94cf61e8f654b1a22306c93bfb8cc97c070.html",
+          "sha256": "dfe098fe4d2619ada8b5bb3b7787b94cf61e8f654b1a22306c93bfb8cc97c070"
+        },
+        {
+          "bytes": 2489,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/e07130030ae98488dd1a7d88c5debf0f36e93d137e4712fea774fdba998f843c.xml",
+          "sha256": "e07130030ae98488dd1a7d88c5debf0f36e93d137e4712fea774fdba998f843c"
+        },
+        {
+          "bytes": 51465,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/e122301967ce180c1f28be9692dad62598c88628b48efe76696113d03c812a93.html",
+          "sha256": "e122301967ce180c1f28be9692dad62598c88628b48efe76696113d03c812a93"
+        },
+        {
+          "bytes": 6740,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/e392bc0c8a9c852a6e96935bb6bd29c0181cd437c441f4ff4d8b6bce3ec125d2.html",
+          "sha256": "e392bc0c8a9c852a6e96935bb6bd29c0181cd437c441f4ff4d8b6bce3ec125d2"
+        },
+        {
+          "bytes": 12609,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/e4b619084f4e730166681effcdf15e3e7b3621434fc362c69c424e3aebb09339.html",
+          "sha256": "e4b619084f4e730166681effcdf15e3e7b3621434fc362c69c424e3aebb09339"
+        },
+        {
+          "bytes": 12548,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/e6c205e51a670ea061330ccc739e1b480b8c57442922ff52a3db6e37d5102bad.html",
+          "sha256": "e6c205e51a670ea061330ccc739e1b480b8c57442922ff52a3db6e37d5102bad"
+        },
+        {
+          "bytes": 31882,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/e72fbe1145262635038f31c20328d14418cbc7be695473e2ec528ac802fdd8a9.html",
+          "sha256": "e72fbe1145262635038f31c20328d14418cbc7be695473e2ec528ac802fdd8a9"
+        },
+        {
+          "bytes": 8217,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/e76846d15b243b67d5c99913c8feadfecb093b24c48deb83a9ca93673eb7044f.html",
+          "sha256": "e76846d15b243b67d5c99913c8feadfecb093b24c48deb83a9ca93673eb7044f"
+        },
+        {
+          "bytes": 2525,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/eaaa244123bc577c026574ae6babf15f152509568ebe8ec916d1260a6b72f123.xml",
+          "sha256": "eaaa244123bc577c026574ae6babf15f152509568ebe8ec916d1260a6b72f123"
+        },
+        {
+          "bytes": 5239,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/eac49d831636781e3b569ee5be7c2d6c19d5c8b5a8be14c49a9a30eb689f427a.html",
+          "sha256": "eac49d831636781e3b569ee5be7c2d6c19d5c8b5a8be14c49a9a30eb689f427a"
+        },
+        {
+          "bytes": 2446,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ebc7ae6c6656ad7e738e6bf041da8185bde245fa5406d37dcad38b2d0e1b84da.xml",
+          "sha256": "ebc7ae6c6656ad7e738e6bf041da8185bde245fa5406d37dcad38b2d0e1b84da"
+        },
+        {
+          "bytes": 14021,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ec079f431e3caefa5b4f21c62a2b1883d2b0b596585d9029607b61282544096f.html",
+          "sha256": "ec079f431e3caefa5b4f21c62a2b1883d2b0b596585d9029607b61282544096f"
+        },
+        {
+          "bytes": 14573,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ec93d70674b695eaedaa6bff1e9940c38b6ad1225e1c60abf5b85128d3a7bfa1.xml",
+          "sha256": "ec93d70674b695eaedaa6bff1e9940c38b6ad1225e1c60abf5b85128d3a7bfa1"
+        },
+        {
+          "bytes": 3699,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ed685bb5ddbdca34bd04a3c52558953fbc2ea74db2feb379ff1be0123de030ba.xml",
+          "sha256": "ed685bb5ddbdca34bd04a3c52558953fbc2ea74db2feb379ff1be0123de030ba"
+        },
+        {
+          "bytes": 12944,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/eeb90662e43824d558b7644dcfb149aa08b6e0aed72d0191f1c3d1265af9efb4.html",
+          "sha256": "eeb90662e43824d558b7644dcfb149aa08b6e0aed72d0191f1c3d1265af9efb4"
+        },
+        {
+          "bytes": 11510,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ef0c68f402e56ce7b3967b4d3e50b1549847fc1ca9d976dd0eb17b2daa36924e.html",
+          "sha256": "ef0c68f402e56ce7b3967b4d3e50b1549847fc1ca9d976dd0eb17b2daa36924e"
+        },
+        {
+          "bytes": 4534,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ef2a0a32a19f3f229f701a904bf8720094a838f995f4e46fd05621d3375c72c6.html",
+          "sha256": "ef2a0a32a19f3f229f701a904bf8720094a838f995f4e46fd05621d3375c72c6"
+        },
+        {
+          "bytes": 3554,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f053c6aa8421f23576da77b66dbd691894e171c095efbf65a8738c1d1f445eef.xml",
+          "sha256": "f053c6aa8421f23576da77b66dbd691894e171c095efbf65a8738c1d1f445eef"
+        },
+        {
+          "bytes": 31448,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f062c671e1579d261df993db876e2337957cbf5f2e773570b7026753640119c1.html",
+          "sha256": "f062c671e1579d261df993db876e2337957cbf5f2e773570b7026753640119c1"
+        },
+        {
+          "bytes": 5226,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f076766fd41ce4dc8cb4e3457857d036f01e616fcd9637fef53c4a3d36613136.html",
+          "sha256": "f076766fd41ce4dc8cb4e3457857d036f01e616fcd9637fef53c4a3d36613136"
+        },
+        {
+          "bytes": 21022,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f09cf6311df02a1f5993c86fe9262cbaadef5f52e5ead89175bb4a9855bc568a.html",
+          "sha256": "f09cf6311df02a1f5993c86fe9262cbaadef5f52e5ead89175bb4a9855bc568a"
+        },
+        {
+          "bytes": 109408,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f20e4f05a401c81e1cf8dddf1ba6b34f8a619ca471670779bf53c71732d0573b.html",
+          "sha256": "f20e4f05a401c81e1cf8dddf1ba6b34f8a619ca471670779bf53c71732d0573b"
+        },
+        {
+          "bytes": 7263,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f22da2de7c59bcf68f648eda4d1731b7b197a73304f2cbb3132c5cab3bfd0752.html",
+          "sha256": "f22da2de7c59bcf68f648eda4d1731b7b197a73304f2cbb3132c5cab3bfd0752"
+        },
+        {
+          "bytes": 31908,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f26ee30c7501a5b632d8ea37ee6bb94edaf5cb8ffe4b34784cfd8d60bb53700f.html",
+          "sha256": "f26ee30c7501a5b632d8ea37ee6bb94edaf5cb8ffe4b34784cfd8d60bb53700f"
+        },
+        {
+          "bytes": 2361,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f4601bbbef585df4985011d3f42746383cc9875cdb6f238ba320b05586e3bed5.xml",
+          "sha256": "f4601bbbef585df4985011d3f42746383cc9875cdb6f238ba320b05586e3bed5"
+        },
+        {
+          "bytes": 12061,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f498b09d09f524338f5c0abb70857a6e2872d2110ffc4c313511560a8223703b.xml",
+          "sha256": "f498b09d09f524338f5c0abb70857a6e2872d2110ffc4c313511560a8223703b"
+        },
+        {
+          "bytes": 8267,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f58e6f66cd208d86bd5d46f175567e9896718a3233975dfa8c6f9d5ee81780a4.html",
+          "sha256": "f58e6f66cd208d86bd5d46f175567e9896718a3233975dfa8c6f9d5ee81780a4"
+        },
+        {
+          "bytes": 5274,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f689f4867b0fa0447524569b1e92717ef9510e1aee23b4ade8e8d70a007e1d88.html",
+          "sha256": "f689f4867b0fa0447524569b1e92717ef9510e1aee23b4ade8e8d70a007e1d88"
+        },
+        {
+          "bytes": 2609,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f764ae0414da2a096311f1d4a4bad0f76d6e326b96a930cbd9204e8493469ebc.xml",
+          "sha256": "f764ae0414da2a096311f1d4a4bad0f76d6e326b96a930cbd9204e8493469ebc"
+        },
+        {
+          "bytes": 10900,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f7c6268e52325ed8944055daac29a78754ca1ed43b340f476d4380c36610106d.html",
+          "sha256": "f7c6268e52325ed8944055daac29a78754ca1ed43b340f476d4380c36610106d"
+        },
+        {
+          "bytes": 7711,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f7e07700b65da46ed6572574ec7262d6c2ac93183b87e4caea975ff05d568d84.xml",
+          "sha256": "f7e07700b65da46ed6572574ec7262d6c2ac93183b87e4caea975ff05d568d84"
+        },
+        {
+          "bytes": 2576,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f9692c933cddcfab1358c4593de03715f71e46625cd0c2f7d163004936bc27f1.xml",
+          "sha256": "f9692c933cddcfab1358c4593de03715f71e46625cd0c2f7d163004936bc27f1"
+        },
+        {
+          "bytes": 102754,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f989a548797be20728498a299f5cf9f4f3d2636f92c5dc384bd7a1d22ad7b07c.html",
+          "sha256": "f989a548797be20728498a299f5cf9f4f3d2636f92c5dc384bd7a1d22ad7b07c"
+        },
+        {
+          "bytes": 8921,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/f98db01f1469f8b596f73539f7e33614fc267dd03b0a249216c628b97ff4d5c9.xml",
+          "sha256": "f98db01f1469f8b596f73539f7e33614fc267dd03b0a249216c628b97ff4d5c9"
+        },
+        {
+          "bytes": 12066,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/fb22a8409c5077e47962edefc28b40c0a013de0071354a0894f01a4458aff619.html",
+          "sha256": "fb22a8409c5077e47962edefc28b40c0a013de0071354a0894f01a4458aff619"
+        },
+        {
+          "bytes": 2379,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/fbc09e63b945dcd3cb048cc01ad2b4ea00d66fb2648b4cd11d42b4d4018a18ec.xml",
+          "sha256": "fbc09e63b945dcd3cb048cc01ad2b4ea00d66fb2648b4cd11d42b4d4018a18ec"
+        },
+        {
+          "bytes": 8038,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/fc627eb1ffce929797128fe12f45bf6fb7a3acfebcadb5067efbdc8a57d250a7.html",
+          "sha256": "fc627eb1ffce929797128fe12f45bf6fb7a3acfebcadb5067efbdc8a57d250a7"
+        },
+        {
+          "bytes": 69121,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/fe449c709a18c674310b292f023581b43041bc6c3a6a3ddf230738a7306c0eaf.html",
+          "sha256": "fe449c709a18c674310b292f023581b43041bc6c3a6a3ddf230738a7306c0eaf"
+        },
+        {
+          "bytes": 5829,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ff89924b8f27b12a1844cb668732c4fcde94e28066a8d30f1e8d2a7699ba4cc0.xml",
+          "sha256": "ff89924b8f27b12a1844cb668732c4fcde94e28066a8d30f1e8d2a7699ba4cc0"
+        },
+        {
+          "bytes": 46781,
+          "path": "texas-history-wave-ten-pilot-88R-HB-5125-080e16095555419c18407585748314eefd2e3003/originals/ffcb3a61f044c205a16619803dad401b844b9b507c9e79b589394bc87f32866b.html",
+          "sha256": "ffcb3a61f044c205a16619803dad401b844b9b507c9e79b589394bc87f32866b"
+        }
+      ],
+      "file": "wave-ten-88r-official-originals.zip",
+      "sha256": "290f26aa1d6e85886c4e035b62de0f34492fd1e64ccf9455c91963eded74089c"
+    }
+  ],
+  "waveTenRun": 49912901392,
+  "waveTenSha": "080e16095555419c18407585748314eefd2e3003",
+  "waveTenUnits": [
+    {
+      "totals": {
+        "actionRows": 1627,
+        "completeTextBills": 46,
+        "historiesParsed": 46,
+        "sourceReceipts": 211,
+        "targetBills": 46,
+        "versionPointers": 165,
+        "versionsRetained": 165
+      },
+      "unit": {
+        "chamber": "HB",
+        "kind": "connection-recovery",
+        "limit": 46,
+        "offset": 4625,
+        "session": "87R"
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "totals": {
+        "actionRows": 1146,
+        "completeTextBills": 100,
+        "historiesParsed": 100,
+        "sourceReceipts": 261,
+        "targetBills": 100,
+        "versionPointers": 161,
+        "versionsRetained": 161
+      },
+      "unit": {
+        "chamber": "HB",
+        "kind": "connection-recovery",
+        "limit": 100,
+        "offset": 5125,
+        "session": "88R"
+      },
+      "zeroReceiptRetry": false
+    }
+  ]
+}
