@@ -1,0 +1,169 @@
+name: Texas historical wave eleven first-empty source health
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - .github/workflows/texas-historical-wave-eleven-first-empty.yml
+      - scripts/continue-texas-historical-wave-eleven.py
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: texas-historical-source-permanent-retention-20261215
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-history-wave11-first-empty-pilots-20261216' && github.base_ref == 'data/texas-history-wave10-first-empty-pilots-20261216'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      pilot_matrix: ${{ steps.select.outputs.pilot_matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Recheck archive head, authenticated missing-only artifact, and exclusive Texas lane
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, urllib.request
+          def read(path):
+              req=urllib.request.Request('https://api.github.com/repos/killjoy00/votepredict/'+path,
+                  headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=20) as r: return json.load(r)
+          assert read('git/ref/heads/research/texas-history-originals-20261215')['object']['sha']=='907237085dc1a7fbc0f65a926bb928b3c9387bb6'
+          assert read('git/ref/heads/data/texas-history-wave10-first-empty-pilots-20261216')['object']['sha']=='080e16095555419c18407585748314eefd2e3003'
+          assert read('actions/runs/'+os.environ['GITHUB_RUN_ID'])['run_attempt']==1, 'Do not rerun the four first-empty pilots; regenerate missing-only plan instead'
+          for status in ('queued','in_progress','waiting','pending','requested'):
+              runs=read('actions/runs?per_page=100&status='+status)
+              assert runs['total_count'] <= 100, 'Incomplete active run census'
+              for r in runs['workflow_runs']:
+                  if str(r['id'])==os.environ['GITHUB_RUN_ID']:continue
+                  if r.get('workflow_id')==346361924 and r.get('name')=='CI':continue
+                  if 'texas' in r.get('head_branch','').lower() or 'texas' in r.get('name','').lower():
+                      raise RuntimeError('Competing Texas run: '+str(r['id']))
+          run=read('actions/runs/49918372705')
+          assert run['head_sha']=='4a18b694a020f5ef4dc9fca73e05a2af416dede0' and run['conclusion']=='success' and run['event']=='pull_request'
+          a=read('actions/artifacts/17054388414')
+          assert not a['expired'] and a['name']=='texas-wave-ten-missing-only-plan-4a18b694a020f5ef4dc9fca73e05a2af416dede0'
+          assert a['size_in_bytes']==27765 and a['digest']=='sha256:20da932e3acfdc276630fffa5a67c19dacfe8b7a5a6a9d435906523b75e88b91'
+          assert a['workflow_run']['id']==49918372705
+          print('Exact archive, missing-only plan and serialized lane verified.')
+          PYCODE
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          path: artifacts/regular
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-bill-plan-efdab27af7991308ee8b780d72c2363c5122bf55
+          path: artifacts/older
+          run-id: 49449584736
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-wave-ten-missing-only-plan-4a18b694a020f5ef4dc9fca73e05a2af416dede0
+          path: artifacts/missing
+          run-id: 49918372705
+          github-token: ${{ github.token }}
+      - name: Review exact first-empty pilot selection against official catalog
+        id: select
+        run: |
+          python3 scripts/continue-texas-historical-wave-eleven.py gate --regular artifacts/regular --older artifacts/older --missing artifacts/missing --output wave-plan --github-output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-history-wave-eleven-plan-${{ github.event.pull_request.head.sha }}
+          path: wave-plan/continuation-plan.json
+          retention-days: 90
+          if-no-files-found: error
+  pilot:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.gate.outputs.pilot_matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          path: artifacts/regular
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-bill-plan-efdab27af7991308ee8b780d72c2363c5122bf55
+          path: artifacts/older
+          run-id: 49449584736
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-public-foundation-6b5970f1c671d56d5d3f7e0f555e4ba487936816
+          path: artifacts/prior
+          run-id: 49415116106
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-history-wave-eleven-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/gate
+      - name: Retry this exact first-empty official bill unit
+        if: github.run_attempt == 1
+        run: |
+          python3 scripts/continue-texas-historical-wave-eleven.py collect --phase pilot --regular artifacts/regular --older artifacts/older --prior artifacts/prior \
+            --gate artifacts/gate  --output source-capture --workflow-head "${{ github.event.pull_request.head.sha }}" \
+            --session "${{ matrix.session }}" --chamber HB --offset "${{ matrix.offset }}" --limit "${{ matrix.limit }}" --kind connection-recovery
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: texas-history-wave-eleven-pilot-${{ matrix.session }}-HB-${{ matrix.offset }}-${{ github.event.pull_request.head.sha }}
+          path: source-capture/
+          retention-days: 30
+          if-no-files-found: error
+  verify-pilot:
+    needs: pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          path: artifacts/regular
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-bill-plan-efdab27af7991308ee8b780d72c2363c5122bf55
+          path: artifacts/older
+          run-id: 49449584736
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-history-wave-eleven-plan-${{ github.event.pull_request.head.sha }}
+          path: artifacts/gate
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: texas-history-wave-eleven-pilot-*-HB-*-${{ github.event.pull_request.head.sha }}
+          path: artifacts/pilots
+      - name: Verify four source-health manifests and their public originals
+        run: |
+          python3 scripts/continue-texas-historical-wave-eleven.py verify-pilot --regular artifacts/regular --older artifacts/older --gate artifacts/gate \
+            --pilots artifacts/pilots --workflow-head "${{ github.event.pull_request.head.sha }}" --output pilot-readback
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-history-wave-eleven-pilot-pass-${{ github.event.pull_request.head.sha }}
+          path: pilot-readback/pilot-pass.json
+          retention-days: 30
+          if-no-files-found: error
