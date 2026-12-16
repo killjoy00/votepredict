@@ -1,0 +1,149 @@
+name: Texas wave ten public originals and missing-only source plan
+on:
+  pull_request:
+    paths:
+      - .github/workflows/texas-wave-ten-retention.yml
+      - research/texas-wave10-archive-inventory.json
+      - scripts/retain-texas-wave-ten.py
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: texas-historical-source-permanent-retention-20261215
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-wave10-public-retention-20261216' && github.base_ref == 'data/texas-history-wave10-first-empty-pilots-20261216'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check pinned public artifact IDs and checksums, with no competing run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          x=json.loads(Path('research/texas-wave10-archive-inventory.json').read_bytes())
+          expected=x['artifacts']+x['metadata']
+          def read(path):
+              req=urllib.request.Request('https://api.github.com/repos/killjoy00/votepredict/'+path,
+                  headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=20) as r: return json.load(r)
+          archive=read('git/ref/heads/research/texas-history-originals-20261215')
+          assert archive['object']['sha']==x['archiveBase']
+          for status in ('queued','in_progress','waiting','pending','requested'):
+              runs=read('actions/runs?per_page=100&status='+status)
+              assert runs['total_count'] <= 100
+              for r in runs['workflow_runs']:
+                  if str(r['id'])==os.environ['GITHUB_RUN_ID']:continue
+                  # The known general verify workflow has no source or archive writer.
+                  if r.get('workflow_id')==346361924 and r.get('name')=='CI':continue
+                  if ('texas' in r.get('head_branch','').lower()
+                        or 'texas' in r.get('name','').lower()):
+                      raise RuntimeError('Competing Texas run: '+str(r['id']))
+          run=read('actions/runs/49912901392')
+          assert run['head_sha']==x['waveHead'] and run['conclusion']=='success' and run['event']=='pull_request'
+          result=read('actions/runs/49912901392/artifacts?per_page=100')
+          assert result['total_count']==len(expected)==4
+          actual={v['id']:v for v in result['artifacts']}
+          for e in expected:
+              o=actual[e['id']]
+              assert not o['expired'] and o['name']==e['name'] and o['size_in_bytes']==e['bytes'] and o['digest']=='sha256:'+e['sha256']
+          print('Pinned same-repository public source inventory verified.')
+          PY
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: texas-history-wave-ten-*
+          run-id: 49912901392
+          github-token: ${{ github.token }}
+          path: artifacts/wave10
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-wave-nine-missing-only-plan-d5e29c0a922e43681a388a615030b638ad903a8c
+          run-id: 49912654333
+          github-token: ${{ github.token }}
+          path: artifacts/prior
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-filed-bill-plan-49848c806aa8f767f7b7779019a657f6e9467533
+          run-id: 49435708871
+          github-token: ${{ github.token }}
+          path: artifacts/regular
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-86r-bill-plan-efdab27af7991308ee8b780d72c2363c5122bf55
+          run-id: 49449584736
+          github-token: ${{ github.token }}
+          path: artifacts/older
+      - name: Replay exact original hashes and derive a missing-only source plan
+        run: |
+          set -euo pipefail
+          mv artifacts/wave10/texas-history-wave-ten-plan-080e16095555419c18407585748314eefd2e3003 artifacts/plan
+          rm -r -- artifacts/wave10/texas-history-wave-ten-pilot-pass-080e16095555419c18407585748314eefd2e3003
+          python3 scripts/retain-texas-wave-ten.py pack \
+            --regular artifacts/regular --older artifacts/older --prior artifacts/prior --plan artifacts/plan \
+            --originals artifacts/wave10 --output public-source-archive --plan-output missing-only
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-wave-ten-public-originals-${{ github.event.pull_request.head.sha }}
+          path: public-source-archive/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-wave-ten-missing-only-plan-${{ github.event.pull_request.head.sha }}
+          path: missing-only/missing-only-targets.json
+          if-no-files-found: error
+          retention-days: 90
+  retain:
+    needs: verify
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-wave10-public-retention-20261216' && github.base_ref == 'data/texas-history-wave10-first-empty-pilots-20261216'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: research/texas-history-originals-20261215
+          path: archive-branch
+          sparse-checkout: research/source-archives/2026-12-16/texas-wave-ten-public-originals
+      - uses: actions/download-artifact@v8
+        with:
+          name: texas-wave-ten-public-originals-${{ github.event.pull_request.head.sha }}
+          path: public-source-archive
+      - name: Append wave-ten public originals and verify committed readback
+        run: |
+          set -euo pipefail
+          target=research/texas-history-originals-20261215
+          relative=research/source-archives/2026-12-16/texas-wave-ten-public-originals
+          test "$(git -C archive-branch branch --show-current)" = "$target"
+          python3 scripts/retain-texas-wave-ten.py verify --output public-source-archive
+          if test -d "archive-branch/$relative"; then
+            cmp public-source-archive/index.json "archive-branch/$relative/index.json"
+          else
+            test "$(git -C archive-branch rev-parse HEAD)" = 503e7abc7ad74e1cff1aaef8eefacfe53fa54aeb
+            mkdir -p "archive-branch/$relative"
+            cp public-source-archive/*.zip public-source-archive/index.json public-source-archive/source-inventory.json public-source-archive/wave-ten-continuation-plan.json "archive-branch/$relative/"
+            git -C archive-branch config user.name 'github-actions[bot]'
+            git -C archive-branch config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -C archive-branch add -- "$relative"
+            test "$(git -C archive-branch diff --cached --name-only | grep -Fvc "$relative/" || true)" -eq 0
+            test "$(git -C archive-branch diff --cached --name-only | wc -l)" -eq 5
+            git -C archive-branch commit -m 'Retain and verify official Texas wave-ten history originals'
+            git -C archive-branch push origin "HEAD:refs/heads/$target"
+          fi
+          git -C archive-branch fetch origin "refs/heads/$target"
+          test "$(git -C archive-branch rev-parse HEAD)" = "$(git -C archive-branch rev-parse FETCH_HEAD)"
+          python3 scripts/retain-texas-wave-ten.py verify --output "archive-branch/$relative"
+          echo "ARCHIVE_COMMIT=$(git -C archive-branch rev-parse HEAD)"
