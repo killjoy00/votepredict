@@ -166,7 +166,7 @@ async function readLimitedBody(response: Response, maxBytes: number): Promise<Ui
 
 function metaValue(html: string, names: readonly string[]): string | undefined {
   for (const name of names) {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\$&');
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const forward = new RegExp(`<meta[^>]+(?:property|name)=["']${escaped}["'][^>]+content=["']([^"']+)["'][^>]*>`, 'i');
     const reverse = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${escaped}["'][^>]*>`, 'i');
     const match = html.match(forward) ?? html.match(reverse);
