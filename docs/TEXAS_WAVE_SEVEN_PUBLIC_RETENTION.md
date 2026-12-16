@@ -1,0 +1,7 @@
+# Texas wave seven: preserve exact sources, then plan the missing sources
+
+[#1856's exact public historical collection run](https://github.com/killjoy00/votepredict/actions/runs/49639670693) produced 40 immutable shard artifacts and one continuation plan. It did not permanently store those artifacts. This lane reuses them: no new TLO source calls, primary/production database access, private profiles or finance archives, forecast/model actions, or deployment.
+
+The read-only job validates provider run/artifact metadata, rehashes the exact two official bill plans, uses the existing shard verifier to reparse the 40 originals, and checks the exact independently reviewed source totals. It combines the previous durable-archive census and the verified per-unit wave-five/six decisions, then emits a **missing-only** plan separately. Unrequested rows, verified zero-receipt first retries, repeated failures and individual receipt reviews are separate categories. Repeated failures are deferred. Existing originals are not eligible for automatic re-fetch; neither the plan nor any empty output triggers new collection.
+
+The second job follows the established archive-only branch pattern from #1857 and #1862. It uses the repository Actions token only, after read-only verification, under the same serialized archive group, and can append only a seven-file archive directory to the pinned archive ref. It independently rehashes its actual committed ref. The application main branch and all live services remain untouched. Draft source-work PR is not intended for main.
