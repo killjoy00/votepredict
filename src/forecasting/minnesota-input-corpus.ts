@@ -2,6 +2,7 @@ import type { PoolClient } from 'pg';
 import { readMinnesotaHouseOriginalInput } from './minnesota-house-original-input';
 import { readMinnesotaSenateOriginalInput } from './minnesota-senate-original-input';
 import { readMinnesotaProjectedResearchContext } from '../evidence/minnesota-projected-research-access';
+import { readMinnesotaMunicipalOriginalInput } from './minnesota-municipal-original-input';
 import { prepareMinnesotaForecastInput, type MinnesotaInputFamily, type MinnesotaInputObservation, type MinnesotaInputRequest } from './minnesota-input-preview';
 
 const TARGET = `
@@ -104,10 +105,12 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
        // A mutable current snapshot association does not prove when its attribution was known.
        choice:null,usableAfter:null,hold:'public_timing_unproved'}))];
     if(t.lrlId){
-      // Inventory future/unknown archive items for reconciliation, not model serialization.
+      rows.push(...readMinnesotaMunicipalOriginalInput(t.lrlId));
+      // Owner-reviewed campaign reports stay in reconciliation until source and attribution are verified.
       for(const record of readMinnesotaProjectedResearchContext({lrlId:t.lrlId,cutoff:'9999-12-31T00:00:00Z'}).records){
+        if(record.family==='municipal_decision')continue;
         const s=record.sources[0];
-        rows.push({key:record.key,family:record.family==='municipal_decision'?'municipal_decision':'attributed_statement',lrlId:t.lrlId,
+        rows.push({key:record.key,family:'attributed_statement',lrlId:t.lrlId,
           proposalKey:record.category==='owner_reviewed_report'?null:record.key,
           source:{url:s.url,sha256:s.sha256??null,recordRef:record.key},question:record.exactQuestion??null,
           excerpt:null,choice:record.recordedChoice,usableAfter:null,hold:'public_timing_unproved'});
