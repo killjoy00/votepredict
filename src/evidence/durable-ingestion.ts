@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { PoolClient } from 'pg';
+import type { Pool, PoolClient } from 'pg';
 import { pool } from '@/lib/db';
 import {
   senateCommitteeDurableNaturalKey,
@@ -309,8 +309,9 @@ async function persistSupersessionRelationships(input: {
 export async function persistDurableEvidence(
   source: DurableSourceDescriptor,
   drafts: readonly DurableEvidenceDraft[],
+  database: Pick<Pool, 'connect'> = pool,
 ): Promise<DurableEvidencePersistResult> {
-  const client = await pool.connect();
+  const client = await database.connect();
   try {
     await client.query('BEGIN');
     const {jurisdictionId}=await resolveSourceScope(client,source);

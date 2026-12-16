@@ -283,30 +283,41 @@ export async function fetchPublicPage(rawUrl: string, options: PublicFetchOption
   if ([301, 302, 303, 307, 308].includes(response.status)) throw new Error(`Too many redirects for ${requestedUrl}`);
   if (!response.ok) throw new Error(`Public evidence fetch returned HTTP ${response.status} for ${current}`);
   const contentTypeHeader = response.headers.get('content-type') ?? '';
-  const contentType = contentTypeHeader.split(';')[0].trim().toLowerCase();
-  if (!allowContentTypes.some((allowed) => contentType === allowed || contentType.startsWith(`${allowed};`))) {
-    throw new Error(`Unsupported public evidence content type ${contentType || '(missing)'} for ${current}`);
-  }
+  publicPageContentType(contentTypeHeader, allowContentTypes, current);
   const bytes = await readLimitedBody(response, maxBytes);
+  return decodeRetainedPublicPage({
+    requestedUrl, finalUrl: current, fetchedAt: new Date().toISOString(), httpStatus: response.status,
+    contentTypeHeader, bytes, allowContentTypes,
+  });
+}
+
+function publicPageContentType(header: string, allow: readonly string[], url: string): string {
+  const kind = header.split(';')[0].trim().toLowerCase();
+  if (!allow.some(type => kind === type || kind.startsWith(type + ';')))
+    throw new Error('Unsupported public evidence content type ' + (kind || '(missing)') + ' for ' + url);
+  return kind;
+}
+
+/** Decode already-retained bytes. No DNS, network, or new observation clock. */
+export function decodeRetainedPublicPage(input: {
+  requestedUrl: string; finalUrl: string; fetchedAt: string; httpStatus: number;
+  contentTypeHeader: string; bytes: Uint8Array; allowContentTypes?: readonly string[];
+}): PublicPage {
+  const { bytes, contentTypeHeader, httpStatus, fetchedAt } = input;
+  const allowContentTypes = input.allowContentTypes ?? ['text/html', 'text/plain', 'application/xhtml+xml'];
+  const finalUrl = canonicalPublicUrl(input.finalUrl);
+  const contentType = publicPageContentType(contentTypeHeader, allowContentTypes, finalUrl);
   const decoded = decodePublicTextBytes(bytes, contentTypeHeader);
   const htmlLike = contentType.includes('html');
   const text = htmlLike ? extractText(decoded) : normalizeWhitespace(decoded);
-  if (text.length < 40) throw new Error(`Public evidence page has too little readable text: ${current}`);
-  const finalUrl = canonicalPublicUrl(current);
+  if (text.length < 40) throw new Error(`Public evidence page has too little readable text: ${finalUrl}`);
   return {
-    requestedUrl,
-    finalUrl,
-    canonicalUrl: finalUrl,
-    fetchedAt: new Date().toISOString(),
-    httpStatus: response.status,
-    contentType,
-    contentSha256: sha256(bytes),
-    bytes: bytes.byteLength,
+    requestedUrl: canonicalPublicUrl(input.requestedUrl), finalUrl, canonicalUrl: finalUrl,
+    fetchedAt, httpStatus, contentType,
+    contentSha256: sha256(bytes), bytes: bytes.byteLength,
     title: htmlLike ? htmlTitle(decoded) : undefined,
     publishedAt: htmlLike ? publishedAt(decoded) : undefined,
-    rawContent: decoded,
-    text,
-    excerpt: text.slice(0, 1600),
-    links: htmlLike ? extractLinks(decoded, finalUrl) : [],
+    rawContent: decoded, text,
+    excerpt: text.slice(0, 1600), links: htmlLike ? extractLinks(decoded, finalUrl) : [],
   };
 }

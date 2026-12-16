@@ -404,7 +404,7 @@ async function loadAvailability(db: Pick<PoolClient,'query'>, membershipIds: rea
   return new Map(result.rows.map((row) => [row.membership_id, row]));
 }
 
-async function loadDirectionalEvidence(
+export async function loadDirectionalEvidence(
   db: Pick<PoolClient,'query'>,
   membershipIds: readonly string[],
   billId: string,
