@@ -314,6 +314,25 @@ export async function persistDurableEvidence(
   const client = await database.connect();
   try {
     await client.query('BEGIN');
+    const result = await persistDurableEvidenceInTransaction(client, source, drafts);
+    await client.query('COMMIT');
+    return result;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+/** Canonical write primitive for callers that already own an open transaction.
+ * Does not commit or roll back. The ordinary writer and reviewed transitions
+ * deliberately share identical deduplication and supersession behavior. */
+export async function persistDurableEvidenceInTransaction(
+  client: PoolClient,
+  source: DurableSourceDescriptor,
+  drafts: readonly DurableEvidenceDraft[],
+): Promise<DurableEvidencePersistResult> {
     const {jurisdictionId}=await resolveSourceScope(client,source);
     const sourceDocumentId = await persistSourceDocument(client, source);
     const evidenceItemIds: string[] = [];
@@ -444,12 +463,5 @@ export async function persistDurableEvidence(
       }
     }
 
-    await client.query('COMMIT');
     return { sourceDocumentId, evidenceItemIds, inserted, reused, supersessionRelationships, unresolvedTargets };
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {
-    client.release();
-  }
 }
