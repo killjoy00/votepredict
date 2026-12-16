@@ -8,7 +8,7 @@ import { loadDirectionalEvidence } from '../src/forecasting/quick-evidence-shado
 import { DAILY_COLLECTION_SOURCE_RECEIPT_TYPE } from '../src/operations/2027-daily-collection.js';
 import { MEMBER_EVIDENCE_CANDIDATE_TYPE, stageMemberStatementDrafts } from '../src/operations/2027-member-evidence-intake.js';
 import { previewReviewed2027MemberEvidence,type MemberEvidenceReview } from '../src/operations/2027-member-evidence-review.js';
-import { recordReviewed2027MemberEvidenceFixture, reviewed2027MemberEvidenceDigest } from '../src/operations/2027-member-evidence-recorder.js';
+import { recordReviewed2027MemberEvidenceFixture, reviewed2027MemberEvidenceDigest, verifyRecorderFixtureEndpoint } from '../src/operations/2027-member-evidence-recorder.js';
 
 const digest=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
 const id=(n:number)=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
@@ -88,6 +88,20 @@ test('altered originals, late retention, wrong attribution and widening a contex
   await assert.rejects(previewReviewed2027MemberEvidence(db,f.review),/mismatched retained evidence bytes/);
 });
 
+test('fixture recorder distinguishes the loopback TCP peer from the GitHub database container address',()=>{
+  const local={configuredHost:'localhost',configuredPort:5432,configuredDatabase:'votepredict',configuredUser:'postgres',
+    remoteAddress:'127.0.0.1',remotePort:5432,databaseServerAddress:'127.0.0.1',
+    integrationUrl:'postgresql://postgres:postgres@localhost:5432/votepredict',gitHubIntegration:false};
+  assert.ok(verifyRecorderFixtureEndpoint(local));
+  assert.equal(verifyRecorderFixtureEndpoint({...local,databaseServerAddress:'172.19.0.2'}),false);
+  const ci={...local,gitHubIntegration:true,databaseServerAddress:'172.19.0.2'};
+  assert.ok(verifyRecorderFixtureEndpoint(ci));
+  assert.equal(verifyRecorderFixtureEndpoint({...ci,remoteAddress:'172.19.0.2'}),false);
+  assert.equal(verifyRecorderFixtureEndpoint({...ci,remotePort:5433}),false);
+  assert.equal(verifyRecorderFixtureEndpoint({...ci,configuredDatabase:'otherdb'}),false);
+  assert.equal(verifyRecorderFixtureEndpoint({...ci,databaseServerAddress:'203.0.113.9'}),false);
+  assert.equal(verifyRecorderFixtureEndpoint({...ci,integrationUrl:'postgresql://postgres@203.0.113.9/votepredict'}),false);
+});
 const url=process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL;
 test('disposable PostgreSQL canonical ingestion and frozen shadow readback preserve cutoff and context separation',{skip:!url},async()=>{
   if(!['localhost','127.0.0.1'].includes(new URL(url!).hostname))throw Error('Requires local disposable PostgreSQL');
