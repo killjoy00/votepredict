@@ -22,7 +22,7 @@ test('current preview receives stable person choices and official page provenanc
     assert.match(sql,/vote_kind='amendment'/);
     args.push(p);
     const named=Number(p[3])+Number(p[4]);
-    return {rows:[{id:'event',named,bound:named,targetCount:1,choice:'yea',choiceKnownAt:'2026-05-13T00:00:00Z'}]};
+    return {rows:[{id:'event',billId:'historic-sf4401',named,bound:named,targetCount:1,choice:'yea',choiceKnownAt:'2026-05-13T00:00:00Z'}]};
   }};
   const rows=await read(db as never,target);
   assert.equal(args.length,2);
@@ -35,7 +35,7 @@ test('current preview receives stable person choices and official page provenanc
   const current=await prepare(input,async()=>rows);
   assert.equal(current.modelInput.observations.length,2);
   assert.ok(current.modelInput.observations.every(x=>x.family==='other_legislative_vote'&&x.choice==='yea'
-    &&x.source.url.includes('.pdf#page=')&&x.usableAfter===proof.verifiedBy));
+    &&x.proposalKey==='historic-sf4401'&&x.source.url.includes('.pdf#page=')&&x.usableAfter===proof.verifiedBy));
 });
 test('missing, duplicate, or incompletely bound rolls are never promoted',async()=>{
   for(const candidates of [[],[{named:67,bound:66,targetCount:1,choice:'yea'}],
@@ -44,4 +44,17 @@ test('missing, duplicate, or incompletely bound rolls are never promoted',async(
     assert.equal(result.modelInput.observations.length,0);
     assert.equal(result.audit.length,2);
   }
+});
+
+
+test('all eleven prior-session questions are discoverable for a later forecast target',async()=>{
+  const calls:unknown[][]=[];
+  const fake={query:async(_q:string,p:unknown[])=>{
+    calls.push(p);const named=Number(p[3])+Number(p[4]);
+    return {rows:[{id:'event',billId:'historic-'+p[1],named,bound:named,targetCount:1,choice:'yea',choiceKnownAt:'2026-12-01T00:00:00Z'}]};
+  }};
+  const result=await prepare({...input,billId:'later-session-target'},()=>read(fake as never,{legislatorId:'L',lrlId:'15680'}));
+  assert.equal(result.modelInput.observations.length,11);
+  assert.ok(calls.every(p=>p[0]===null));
+  assert.ok(result.modelInput.observations.every(x=>x.proposalKey?.startsWith('historic-')));
 });
