@@ -1,0 +1,141 @@
+{
+  "waveHead": "21bc9ef3ae94b933533c0f12a0740c20535965a8",
+  "archiveBase": "6fb5c847b3d2cb4bb5e4e252bde02ec8fbf641ef",
+  "waveRun": 49901351256,
+  "artifacts": [
+    {
+      "id": 17051330021,
+      "name": "texas-history-wave-nine-89R-HB-5525-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 2081228,
+      "sha256": "f093e24896f800540fb978fc452a0c668598627e186cf75dffdeaf63f6c8e426"
+    },
+    {
+      "id": 17051120145,
+      "name": "texas-history-wave-nine-89R-HB-5625-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 594880,
+      "sha256": "483b68dc9a1722c6304bbaf5c1ee27f512155b014258a31e65783c15090f1ac0"
+    },
+    {
+      "id": 17050341268,
+      "name": "texas-history-wave-nine-89R-HB-5025-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 752135,
+      "sha256": "0ec27e594611c0f34e83d7b181421db95ddb1a09e0bbdc18342a28aa991ddc56"
+    },
+    {
+      "id": 17050232346,
+      "name": "texas-history-wave-nine-89R-HB-5325-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 664652,
+      "sha256": "76d25f76ae5f33264729ecd2c37e1e4fed58be795d2f1a72a2438d2cb72965a9"
+    },
+    {
+      "id": 17050025102,
+      "name": "texas-history-wave-nine-89R-HB-4725-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 779461,
+      "sha256": "45bea87658276efa9db069a99106b19715b5bd6f00ae041b03872ce52aa48c67"
+    },
+    {
+      "id": 17049991454,
+      "name": "texas-history-wave-nine-89R-HB-5425-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 681862,
+      "sha256": "9ee25199fb0ee9ce0c9d735ac6b43e3b69f81f4d74ba6586dd2e3728348b2dbb"
+    },
+    {
+      "id": 17049990036,
+      "name": "texas-history-wave-nine-88R-HB-5325-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 3882247,
+      "sha256": "1a0b0c8db6f4b48a6f2047a679fd3be5219f7b285c62417cf1f27ae5357d65d2"
+    },
+    {
+      "id": 17049750702,
+      "name": "texas-history-wave-nine-88R-HB-5225-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 1508734,
+      "sha256": "5921101fdca7ca5e41706fa946374175ae7c963231d1db4bf14e3a9d53e3debc"
+    },
+    {
+      "id": 17049631379,
+      "name": "texas-history-wave-nine-89R-HB-5125-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 745459,
+      "sha256": "d80b1cbd70717d35fff8220d2894c4cf55d5bf17f29a361fc61ed1d1fd239bd1"
+    },
+    {
+      "id": 17049287468,
+      "name": "texas-history-wave-nine-89R-HB-5225-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 636646,
+      "sha256": "e0c0a89704bd12e93855d4607d1bd4fdb699809f8b8b4f465c5d6b6ff56c801c"
+    },
+    {
+      "id": 17048367903,
+      "name": "texas-history-wave-nine-89R-HB-4925-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 677689,
+      "sha256": "4faafaf07470b7346639466e96ac7568ef7790fb2fd0fd1fc4878ddb2d26b25d"
+    },
+    {
+      "id": 17048236321,
+      "name": "texas-history-wave-nine-88R-HB-5025-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 582723,
+      "sha256": "920d9c82c3082919b6769cc5c97568acd4ee65817c508cde39f5a6c42bb4b0bf"
+    },
+    {
+      "id": 17048163434,
+      "name": "texas-history-wave-nine-89R-HB-4825-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 796710,
+      "sha256": "5ba78ae00e8e5c9f30ffd3268d1fdb8442219d39e950992f8a5f41ed487a7ddd"
+    },
+    {
+      "id": 17047892452,
+      "name": "texas-history-wave-nine-88R-HB-4925-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 806094,
+      "sha256": "e9bd86f21fa7a68ed3c359c36c4bf8e6cde76a239da97b1d8cfc04de38131dea"
+    },
+    {
+      "id": 17047363578,
+      "name": "texas-history-wave-nine-87R-HB-4625-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 863,
+      "sha256": "b65316410c7f31b6207a6fa2a2b80a5fee995719f56fd9429212dc517e66192c"
+    },
+    {
+      "id": 17047274546,
+      "name": "texas-history-wave-nine-88R-HB-4725-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 632711,
+      "sha256": "f20c0df689ddd758ac82438c878746f426c28e158b3b282a152665365678c3e2"
+    },
+    {
+      "id": 17047214855,
+      "name": "texas-history-wave-nine-pilot-89R-HB-4625-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 765582,
+      "sha256": "3024c20b426a0565debbae48f561f7a8622d51eb913669fc5985ebc7f5d49512"
+    },
+    {
+      "id": 17046754776,
+      "name": "texas-history-wave-nine-88R-HB-4825-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 841416,
+      "sha256": "8dc6d90f63ffe273fd384d7695a571216d515fa1583a946922003299bbcd0794"
+    },
+    {
+      "id": 17046414273,
+      "name": "texas-history-wave-nine-88R-HB-5125-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 1079,
+      "sha256": "12654b0cefb2cb7291c598f5afb5dd5fba48e204c7cfd1491ad72add2b70e685"
+    },
+    {
+      "id": 17044694728,
+      "name": "texas-history-wave-nine-pilot-88R-HB-4625-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 946064,
+      "sha256": "4e15ce914a1367a7d643d9374b37dc63270c10a662ffe98d2244b2dcb3182ed3"
+    }
+  ],
+  "metadata": [
+    {
+      "id": 17046623641,
+      "name": "texas-history-wave-nine-plan-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 19476,
+      "sha256": "f3fd18007b75c478cc94f7c65c84ba0e9baf044161e7b8983c00b2a1cda90954"
+    },
+    {
+      "id": 17046244532,
+      "name": "texas-history-wave-nine-pilot-pass-21bc9ef3ae94b933533c0f12a0740c20535965a8",
+      "bytes": 513,
+      "sha256": "03bf621a9a4a03f54087a16e10a85405ebbbd6ff490b64da1b60cfee6e59cf5e"
+    }
+  ]
+}
