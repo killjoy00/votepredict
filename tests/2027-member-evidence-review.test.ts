@@ -176,6 +176,10 @@ test('disposable PostgreSQL canonical ingestion and frozen shadow readback prese
     assert.deepEqual(JSON.parse(dbProof.body.toString()).evidenceItemIds,recorded.evidenceItemIds);
     const storedAt=await db.query('SELECT created_at AS at FROM evidence_items');
     assert.ok(storedAt.rows.every(row=>row.at.toISOString()===recorded.acceptedAt));
+    await db.query(`CREATE FUNCTION reject_any_replay_source_update() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN RAISE EXCEPTION 'exact retry attempted a source write'; END $$;
+      CREATE TRIGGER reject_any_replay_source_update BEFORE UPDATE ON source_documents
+        FOR EACH ROW EXECUTE FUNCTION reject_any_replay_source_update();`);
     const exactRetry=await recordReviewed2027MemberEvidenceFixture(db,{...f.review,decisions:[...f.review.decisions].reverse()},scope);
     assert.equal(exactRetry.reused,2);
     assert.equal(exactRetry.reviewReceiptSha256,recorded.reviewReceiptSha256);
