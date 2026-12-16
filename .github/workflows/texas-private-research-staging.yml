@@ -33,7 +33,5 @@ jobs:
           python-version: '3.12'
       - name: Test with synthetic objects only
         run: python3 scripts/test-stage-texas-research-private.py
-      - scripts/check-texas-public-source-evidence.py
-      - research/texas-public-source-evidence-20261216.json
       - name: Validate the checked-in public-source-only artifact
         run: python3 scripts/check-texas-public-source-evidence.py
