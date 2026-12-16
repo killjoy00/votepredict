@@ -1,0 +1,145 @@
+"""Validate the public-source-only Texas research artifact, without network or DB writes."""
+from collections import Counter
+from datetime import date
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+FILE = ROOT / 'research/texas-public-source-evidence-20261216.json'
+CAPITOL = {'capitol.texas.gov'}
+JOURNALS = {'journals.house.texas.gov', 'journals.senate.texas.gov'}
+LRL = {'lrl.texas.gov', 'www.lrl.texas.gov'}
+HASH = re.compile(r'[a-f0-9]{64}')
+PUBLIC_LRL = re.compile(r'[1-9][0-9]*')
+VOTES = {'yea','nay','present_not_voting','absent','absent_excused','absent_excused_committee'}
+FORBIDDEN = {'rosterStatus','projectedSeatKey','permanentLrlId','privateInputFingerprints','captureWindowCentral',
+             'visibility','identityLedger','sourceCaptureWindow','bindingStatus','sourceProvenance','tlo90RIdentifier'}
+
+
+def url(v, hosts=None):
+    u = urlsplit(v)
+    assert u.scheme == 'https' and u.hostname and not u.username and not u.password and not u.port
+    assert not hosts or u.hostname.lower() in hosts
+
+
+def receipt(r, hosts):
+    assert set(r) == {'url', 'sha256', 'bytes'} and HASH.fullmatch(r['sha256']) and r['bytes'] > 0
+    url(r['url'], hosts)
+
+
+def unique(rows, key):
+    values = [key(r) for r in rows]
+    assert len(values) == len(set(values)), 'Duplicate public-source key'
+    return set(values)
+
+
+def public_only(item):
+    if isinstance(item, dict):
+        assert not (set(item) & FORBIDDEN), 'Private ledger metadata is not allowed'
+        for k, v in item.items():
+            assert not any(word in k.lower() for word in ('filer','filerid','donor','finance','expenditure','contribution','cashonhand'))
+            public_only(v)
+    elif isinstance(item, list):
+        for v in item:
+            public_only(v)
+    elif isinstance(item, str):
+        assert not any(mark in item for mark in ('libfile_', '/workspace/', '/tmp/', 'sandbox:'))
+
+
+def verify(p):
+    public_only(p)
+    assert p['schemaVersion'] == 'texas-public-source-evidence-v1' and p['jurisdiction'] == 'us-tx'
+    assert p['scope'] == 'isolated_research_only' and p['basedOnPublicOfficialSources'] is True
+    assert p['productionEligible'] is False and p['forecastEligible'] is False and p['qualificationClaim'] is None
+    assert date.fromisoformat(p['sourceSnapshotDate']).year == 2026
+    prefiles = unique(p['prefileVersions'], lambda r:r['key'])
+    for r in p['prefileVersions']:
+        assert re.fullmatch(r'tx:90r:(?:HB|SB|HJR|SJR)\d+:I', r['key'])
+        assert r['key'] == r['measureKey'] + ':I'
+        assert r['actionStatus'] == 'prefiled_not_enacted' and r['versionLabel'] == 'Introduced'
+        assert r['publicPostingTimestamp'] is None and date.fromisoformat(r['filedOn']).year == 2026
+        for k in ('historySource','versionIndexSource','source'):
+            receipt(r[k], CAPITOL)
+        assert re.fullmatch(r'/tlodocs/90R/billtext/pdf/[HS][BJ][0-9]{5}I\.PDF', urlsplit(r['source']['url']).path, re.I)
+    unique(p['authorRoles'], lambda r:r['key'])
+    for a in p['authorRoles']:
+        assert a['versionKey'] in prefiles and a['role'] in {'primary_author','joint_author','coauthor'}
+        assert PUBLIC_LRL.fullmatch(str(a['identityLrlId'])) and re.fullmatch(r'[A-Z]\d{4}',a['tloSessionMemberId'])
+        receipt(a['source'], CAPITOL)
+        url(a['memberPublicSource'], LRL)
+    evt = unique(p['historicalEvents'], lambda r:r['key'])
+    assert len(evt) == 5
+    historical = Counter()
+    for e in p['historicalEvents']:
+        assert re.fullmatch(r'tx:(?:88r|89r):house:journal-record:\d+', e['key'])
+        assert re.fullmatch(r'tx:(?:88r|89r):(?:HB|SB|HJR|SJR)\d+', e['measureKey'])
+        assert e['eventType'] in {'third_reading_final_house_adoption', 'third_reading_final_house_passage',
+                                  'second_reading_passage_to_engrossment','amendment_adoption_not_bill_passage'}
+        assert e['namedRowsLimitedToVerifiedHistoricalIdentities'] is True
+        assert e['namedVoteColumns'] == ['publicLrlId','historicalTloMemberId','historicalDistrict','printedJournalName','recordedVote']
+        receipt(e['source'], JOURNALS)
+        url(e['sourcePageUrl'], JOURNALS)
+        url(e['historicalActionsUrl'], CAPITOL)
+        if e['historicalProposalTextUrl']:
+            url(e['historicalProposalTextUrl'], CAPITOL)
+        unique(e['namedVotes'], lambda r:r[0])
+        c = Counter()
+        for lrl, tlo, district, name, vote in e['namedVotes']:
+            assert PUBLIC_LRL.fullmatch(str(lrl)) and re.fullmatch(r'[A-Z]\d{4}',tlo)
+            assert type(district) is int and 0 < district <= 150 and name and vote in VOTES
+            c[vote] += 1
+        assert all(n <= e['printedCounts'][position] for position, n in c.items())
+        historical.update(c)
+    for r in p['historicalAggregateOnly']:
+        assert r['namedAttributionsEmitted'] == 0 and 'namedVotes' not in r
+        url(r['source'], JOURNALS | CAPITOL)
+    unique(p['priorOfficeEvidence'], lambda r:r['key'])
+    for r in p['priorOfficeEvidence']:
+        assert PUBLIC_LRL.fullmatch(str(r['identityLrlId'])) and r['office']
+        for v in [r['source'],*r['supportingSources']]:
+            url(v)
+        if r['conflictingDateSource']:
+            url(r['conflictingDateSource'])
+        url(r['memberPublicSource'], LRL)
+        for k in ('start','end'):
+            v = r[k]
+            if v is None:
+                assert r[k+'Precision'] is None
+            else:
+                assert re.fullmatch(r'\d{4}(?:-\d{2}(?:-\d{2})?)?', v)
+                assert r[k+'Precision'] == {4:'year',7:'month',10:'day'}[len(v)]
+    identities = unique(p['identityReferences'], lambda r:r['lrlId'])
+    for r in p['identityReferences']:
+        url(r['officialLrlProfile'], LRL)
+        if r['seatReference90R']:
+            seat = r['seatReference90R']
+            assert seat['status'] in {'provisional_signed_canvass_leader','provisional_senate_carryover'}
+            assert re.fullmatch(r'us-tx:90r:(?:house|senate):[1-9]\d*',seat['seatKey'])
+            assert seat['swornClaim'] is None and seat['qualificationClaim'] is None
+            url(seat['officialRosterSource']['url'], {'www.sos.texas.gov','senate.texas.gov'})
+            url(seat['officialMemberPage'], CAPITOL)
+        for h in r['historicalMemberPages']:
+            assert h['session'] in {'88R','89R'} and h['historicalChamber'] in {'house','senate'}
+            url(h['officialMemberPage'], CAPITOL)
+    holds = {'us-tx:90r:house:61','us-tx:90r:house:93','us-tx:90r:senate:14','us-tx:90r:senate:16'}
+    assert unique(p['seatExceptions'], lambda r:r['seatKey']) == holds
+    assert not ({r['seatReference90R']['seatKey'] for r in p['identityReferences'] if r['seatReference90R']} & holds)
+    for h in p['seatExceptions']:
+        assert h['districtOccupantLrlId'] is None and h['qualificationClaim'] is None and h['swornClaim'] is None
+        for src in h['officialSources']:
+            url(src['url'], {'www.sos.texas.gov','senate.texas.gov','www.txcourts.gov'})
+    assert set(a['identityLrlId'] for a in p['authorRoles']) <= identities
+    assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
+    assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
+    assert (len(prefiles),len(p['authorRoles']),historical.total(),
+            len(p['priorOfficeEvidence'])) == (17,19,456,18)
+    return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
+            'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
+            'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],
+            'priorOfficeEvidence':len(p['priorOfficeEvidence']),'publicIdentityReferences':len(identities),'holdExceptions':len(holds)}
+
+
+if __name__ == '__main__':
+    print(json.dumps(verify(json.loads(FILE.read_bytes())),sort_keys=True))
