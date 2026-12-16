@@ -1,0 +1,3357 @@
+{
+  "planSha256": "959075949d66bcc3e3e379e2254c8064ca6aa04d78763482ba7a1a862b2e71c3",
+  "86rPlanSha256": "67cc5a831ab10b1286d447b451db996b6be9abceb2f82035849e5ac7ff1c65a3",
+  "priorRun": 49612077031,
+  "priorTotals": {
+    "regular": {
+      "targetBills": 3139,
+      "sourceReceipts": 8405,
+      "historiesParsed": 2862,
+      "actionRows": 42932,
+      "versionPointers": 5466,
+      "versionsRetained": 5466,
+      "completeTextBills": 2862
+    },
+    "86r": {
+      "targetBills": 800,
+      "sourceReceipts": 2471,
+      "historiesParsed": 700,
+      "actionRows": 15704,
+      "versionPointers": 1771,
+      "versionsRetained": 1771,
+      "completeTextBills": 700
+    }
+  },
+  "cumulativeComplete": {
+    "regularComplete": 15841,
+    "targeted86rComplete": 2900
+  },
+  "verifiedShards": [
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "SB",
+        "offset": 2125,
+        "limit": 100,
+        "kind": "connection-recovery"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 278,
+        "historiesParsed": 100,
+        "actionRows": 1311,
+        "versionPointers": 178,
+        "versionsRetained": 178,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "HB",
+        "offset": 2125,
+        "limit": 100,
+        "kind": "connection-recovery"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 309,
+        "historiesParsed": 100,
+        "actionRows": 1739,
+        "versionPointers": 209,
+        "versionsRetained": 209,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "87R",
+        "chamber": "SB",
+        "offset": 1825,
+        "limit": 100,
+        "kind": "connection-recovery"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 287,
+        "historiesParsed": 100,
+        "actionRows": 1427,
+        "versionPointers": 187,
+        "versionsRetained": 187,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "87R",
+        "chamber": "HB",
+        "offset": 2225,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 304,
+        "historiesParsed": 100,
+        "actionRows": 1619,
+        "versionPointers": 204,
+        "versionsRetained": 204,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "87R",
+        "chamber": "HB",
+        "offset": 2325,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 304,
+        "historiesParsed": 100,
+        "actionRows": 1616,
+        "versionPointers": 204,
+        "versionsRetained": 204,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "87R",
+        "chamber": "HB",
+        "offset": 2425,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 293,
+        "historiesParsed": 100,
+        "actionRows": 1446,
+        "versionPointers": 193,
+        "versionsRetained": 193,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "87R",
+        "chamber": "HB",
+        "offset": 2525,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 288,
+        "historiesParsed": 100,
+        "actionRows": 1482,
+        "versionPointers": 188,
+        "versionsRetained": 188,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "87R",
+        "chamber": "HB",
+        "offset": 2625,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 322,
+        "historiesParsed": 100,
+        "actionRows": 1796,
+        "versionPointers": 222,
+        "versionsRetained": 222,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "87R",
+        "chamber": "HB",
+        "offset": 2725,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 300,
+        "historiesParsed": 100,
+        "actionRows": 1480,
+        "versionPointers": 200,
+        "versionsRetained": 200,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "87R",
+        "chamber": "SB",
+        "offset": 2225,
+        "limit": 31,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 31,
+        "sourceReceipts": 60,
+        "historiesParsed": 10,
+        "actionRows": 282,
+        "versionPointers": 29,
+        "versionsRetained": 29,
+        "completeTextBills": 10
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "HB",
+        "offset": 2225,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 313,
+        "historiesParsed": 100,
+        "actionRows": 1672,
+        "versionPointers": 213,
+        "versionsRetained": 213,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "HB",
+        "offset": 2325,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 296,
+        "historiesParsed": 100,
+        "actionRows": 1611,
+        "versionPointers": 196,
+        "versionsRetained": 196,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "HB",
+        "offset": 2425,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 309,
+        "historiesParsed": 100,
+        "actionRows": 1736,
+        "versionPointers": 209,
+        "versionsRetained": 209,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "HB",
+        "offset": 2525,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 288,
+        "historiesParsed": 100,
+        "actionRows": 1480,
+        "versionPointers": 188,
+        "versionsRetained": 188,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "HB",
+        "offset": 2625,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 324,
+        "historiesParsed": 100,
+        "actionRows": 1900,
+        "versionPointers": 224,
+        "versionsRetained": 224,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "HB",
+        "offset": 2725,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 0
+      },
+      "zeroReceiptRetry": true
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "SB",
+        "offset": 2225,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 281,
+        "historiesParsed": 100,
+        "actionRows": 1350,
+        "versionPointers": 181,
+        "versionsRetained": 181,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "SB",
+        "offset": 2325,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 256,
+        "historiesParsed": 100,
+        "actionRows": 1119,
+        "versionPointers": 156,
+        "versionsRetained": 156,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "SB",
+        "offset": 2425,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 254,
+        "historiesParsed": 100,
+        "actionRows": 1058,
+        "versionPointers": 154,
+        "versionsRetained": 154,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "SB",
+        "offset": 2525,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 186,
+        "historiesParsed": 51,
+        "actionRows": 670,
+        "versionPointers": 86,
+        "versionsRetained": 86,
+        "completeTextBills": 51
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "88R",
+        "chamber": "SB",
+        "offset": 2625,
+        "limit": 8,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 8,
+        "sourceReceipts": 20,
+        "historiesParsed": 5,
+        "actionRows": 165,
+        "versionPointers": 12,
+        "versionsRetained": 12,
+        "completeTextBills": 5
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "HB",
+        "offset": 2225,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 278,
+        "historiesParsed": 100,
+        "actionRows": 1335,
+        "versionPointers": 178,
+        "versionsRetained": 178,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "HB",
+        "offset": 2325,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 269,
+        "historiesParsed": 100,
+        "actionRows": 1226,
+        "versionPointers": 169,
+        "versionsRetained": 169,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "HB",
+        "offset": 2425,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 307,
+        "historiesParsed": 100,
+        "actionRows": 1713,
+        "versionPointers": 207,
+        "versionsRetained": 207,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "HB",
+        "offset": 2525,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 0
+      },
+      "zeroReceiptRetry": true
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "HB",
+        "offset": 2625,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 304,
+        "historiesParsed": 100,
+        "actionRows": 1673,
+        "versionPointers": 204,
+        "versionsRetained": 204,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "HB",
+        "offset": 2725,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 291,
+        "historiesParsed": 100,
+        "actionRows": 1516,
+        "versionPointers": 191,
+        "versionsRetained": 191,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "SB",
+        "offset": 2225,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 285,
+        "historiesParsed": 100,
+        "actionRows": 1474,
+        "versionPointers": 185,
+        "versionsRetained": 185,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "SB",
+        "offset": 2325,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 296,
+        "historiesParsed": 96,
+        "actionRows": 1667,
+        "versionPointers": 196,
+        "versionsRetained": 196,
+        "completeTextBills": 96
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "SB",
+        "offset": 2425,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 269,
+        "historiesParsed": 100,
+        "actionRows": 1227,
+        "versionPointers": 169,
+        "versionsRetained": 169,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "SB",
+        "offset": 2525,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 301,
+        "historiesParsed": 100,
+        "actionRows": 1664,
+        "versionPointers": 201,
+        "versionsRetained": 201,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "SB",
+        "offset": 2625,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 263,
+        "historiesParsed": 100,
+        "actionRows": 1190,
+        "versionPointers": 163,
+        "versionsRetained": 163,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "89R",
+        "chamber": "SB",
+        "offset": 2725,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 270,
+        "historiesParsed": 100,
+        "actionRows": 1288,
+        "versionPointers": 170,
+        "versionsRetained": 170,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "86R",
+        "chamber": "HB",
+        "offset": 1200,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 383,
+        "historiesParsed": 100,
+        "actionRows": 2633,
+        "versionPointers": 283,
+        "versionsRetained": 283,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "86R",
+        "chamber": "HB",
+        "offset": 1300,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 351,
+        "historiesParsed": 100,
+        "actionRows": 2306,
+        "versionPointers": 251,
+        "versionsRetained": 251,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "86R",
+        "chamber": "HB",
+        "offset": 1400,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 395,
+        "historiesParsed": 100,
+        "actionRows": 2852,
+        "versionPointers": 295,
+        "versionsRetained": 295,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "86R",
+        "chamber": "HB",
+        "offset": 1500,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 378,
+        "historiesParsed": 100,
+        "actionRows": 2475,
+        "versionPointers": 278,
+        "versionsRetained": 278,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "86R",
+        "chamber": "SB",
+        "offset": 1200,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 339,
+        "historiesParsed": 100,
+        "actionRows": 1964,
+        "versionPointers": 239,
+        "versionsRetained": 239,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "86R",
+        "chamber": "SB",
+        "offset": 1300,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 0
+      },
+      "zeroReceiptRetry": true
+    },
+    {
+      "unit": {
+        "session": "86R",
+        "chamber": "SB",
+        "offset": 1400,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 293,
+        "historiesParsed": 100,
+        "actionRows": 1482,
+        "versionPointers": 193,
+        "versionsRetained": 193,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    },
+    {
+      "unit": {
+        "session": "86R",
+        "chamber": "SB",
+        "offset": 1500,
+        "limit": 100,
+        "kind": "new"
+      },
+      "totals": {
+        "targetBills": 100,
+        "sourceReceipts": 332,
+        "historiesParsed": 100,
+        "actionRows": 1992,
+        "versionPointers": 232,
+        "versionsRetained": 232,
+        "completeTextBills": 100
+      },
+      "zeroReceiptRetry": false
+    }
+  ],
+  "holds": [
+    {
+      "session": "87R",
+      "bill": "SB2229",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2234",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2235",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2236",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2237",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2239",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2240",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2241",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2242",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2244",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2248",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2249",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2250",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2251",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2252",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2253",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2254",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2256",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2257",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2258",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "87R",
+      "bill": "SB2259",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2731",
+      "type": "history",
+      "reason": "[Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2732",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2733",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2734",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2735",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2736",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2737",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2738",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2739",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2740",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2741",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2742",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2743",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2744",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2745",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2746",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2747",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2748",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2749",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2750",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2751",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2752",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2753",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2754",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2755",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2756",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2757",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2758",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2759",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2760",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2761",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2762",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2763",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2764",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2765",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2766",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2767",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2768",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2769",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2770",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2771",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2772",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2773",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2774",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2775",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2776",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2777",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2778",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2779",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2780",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2781",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2782",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2783",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2784",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2785",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2786",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2787",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2788",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2789",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2790",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2791",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2792",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2793",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2794",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2795",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2796",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2797",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2798",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2799",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2800",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2801",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2802",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2803",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2804",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2805",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2806",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2807",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2808",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2809",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2810",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2811",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2812",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2813",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2814",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2815",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2816",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2817",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2818",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2819",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2820",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2821",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2822",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2823",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2824",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2825",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2826",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2827",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2828",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2829",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "HB2830",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2566",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2568",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2569",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2570",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2571",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2572",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2574",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2575",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2576",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2577",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2578",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2579",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2580",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2582",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2583",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2584",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2585",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2586",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2587",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2588",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2592",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2594",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2595",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2596",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2597",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2598",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2599",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2600",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2602",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2603",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2604",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2605",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2606",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2608",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2609",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2610",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2611",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2613",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2614",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2615",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2616",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2617",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2618",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2619",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2621",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2622",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2623",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2624",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2625",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2626",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2629",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "88R",
+      "bill": "SB2631",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2584",
+      "type": "history",
+      "reason": "[Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2585",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2586",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2587",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2588",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2589",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2590",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2591",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2592",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2593",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2594",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2595",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2596",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2597",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2598",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2599",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2600",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2601",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2602",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2603",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2604",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2605",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2606",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2607",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2608",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2609",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2610",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2611",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2612",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2613",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2614",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2615",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2616",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2617",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2618",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2619",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2620",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2621",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2622",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2623",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2624",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2625",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2626",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2627",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2628",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2629",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2630",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2631",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2632",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2633",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2634",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2635",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2636",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2637",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2638",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2639",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2640",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2641",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2642",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2643",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2644",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2645",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2646",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2647",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2648",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2649",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2650",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2651",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2652",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2653",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2654",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2655",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2656",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2657",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2658",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2659",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2660",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2661",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2662",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2663",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2664",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2665",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2666",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2667",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2668",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2669",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2670",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2671",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2672",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2673",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2674",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2675",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2676",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2677",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2678",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2679",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2680",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2681",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2682",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "HB2683",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "89R",
+      "bill": "SB2406",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "89R",
+      "bill": "SB2407",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "89R",
+      "bill": "SB2408",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "89R",
+      "bill": "SB2409",
+      "type": "history",
+      "reason": "no explicit filed action or corroborated late introduction"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1821",
+      "type": "history",
+      "reason": "timed out"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1822",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1823",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1824",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1825",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1826",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1827",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1828",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1829",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1830",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1831",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1832",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1833",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1834",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1835",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1836",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1837",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1838",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1839",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1840",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1841",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1842",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1843",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1844",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1845",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1846",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1847",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1848",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1849",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1850",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1851",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1852",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1853",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1854",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1855",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1856",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1857",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1858",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1859",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1860",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1861",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1862",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1863",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1864",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1865",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1866",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1867",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1868",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1869",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1870",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1871",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1872",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1873",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1877",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1878",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1879",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1880",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1881",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1882",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1883",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1884",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1885",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1886",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1887",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1891",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1896",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1897",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1904",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1905",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1906",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1911",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1912",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1913",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1914",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1915",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1916",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1917",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1918",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1919",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1920",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1921",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1923",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1930",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1931",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1932",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1933",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1934",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1935",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1936",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1937",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1938",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1939",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1940",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1942",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1947",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1950",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1952",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1953",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1954",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    },
+    {
+      "session": "86R",
+      "bill": "SB1955",
+      "type": "history",
+      "reason": "source connection circuit open after four failed connects/logins: [Errno 111] Connection refused"
+    }
+  ],
+  "repeatedConnectionHolds": [
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 100,
+      "limit": 100,
+      "kind": "connection-recovery"
+    },
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 200,
+      "limit": 100,
+      "kind": "connection-recovery"
+    }
+  ],
+  "units": [
+    {
+      "session": "88R",
+      "chamber": "HB",
+      "offset": 2725,
+      "limit": 100,
+      "kind": "connection-recovery"
+    },
+    {
+      "session": "89R",
+      "chamber": "HB",
+      "offset": 2525,
+      "limit": 100,
+      "kind": "connection-recovery"
+    },
+    {
+      "session": "86R",
+      "chamber": "SB",
+      "offset": 1300,
+      "limit": 100,
+      "kind": "connection-recovery"
+    },
+    {
+      "session": "87R",
+      "chamber": "HB",
+      "offset": 2825,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "87R",
+      "chamber": "HB",
+      "offset": 2925,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "87R",
+      "chamber": "HB",
+      "offset": 3025,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "87R",
+      "chamber": "HB",
+      "offset": 3125,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "87R",
+      "chamber": "HB",
+      "offset": 3225,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "87R",
+      "chamber": "HB",
+      "offset": 3325,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "87R",
+      "chamber": "HB",
+      "offset": 3425,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "87R",
+      "chamber": "HB",
+      "offset": 3525,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "88R",
+      "chamber": "HB",
+      "offset": 2825,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "88R",
+      "chamber": "HB",
+      "offset": 2925,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "88R",
+      "chamber": "HB",
+      "offset": 3025,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "88R",
+      "chamber": "HB",
+      "offset": 3125,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "88R",
+      "chamber": "HB",
+      "offset": 3225,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "88R",
+      "chamber": "HB",
+      "offset": 3325,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "88R",
+      "chamber": "HB",
+      "offset": 3425,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "88R",
+      "chamber": "HB",
+      "offset": 3525,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "HB",
+      "offset": 2825,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "HB",
+      "offset": 2925,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "HB",
+      "offset": 3025,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "HB",
+      "offset": 3125,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "HB",
+      "offset": 3225,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "HB",
+      "offset": 3325,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "HB",
+      "offset": 3425,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "HB",
+      "offset": 3525,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "SB",
+      "offset": 2825,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "SB",
+      "offset": 2925,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "89R",
+      "chamber": "SB",
+      "offset": 3025,
+      "limit": 50,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 1600,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 1700,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 1800,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 1900,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 2000,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 2100,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 2200,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "HB",
+      "offset": 2300,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "SB",
+      "offset": 1600,
+      "limit": 100,
+      "kind": "new"
+    },
+    {
+      "session": "86R",
+      "chamber": "SB",
+      "offset": 1700,
+      "limit": 85,
+      "kind": "new"
+    }
+  ]
+}
