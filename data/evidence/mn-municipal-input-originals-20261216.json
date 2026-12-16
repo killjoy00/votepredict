@@ -1,0 +1,58 @@
+{
+  "schema": "mn-municipal-input-originals-v1",
+  "verifiedBy": "2026-12-16T22:36:37.616Z",
+  "historicalPublicBy": null,
+  "blaineOriginals": [
+    {
+      "id": "2026-minutes",
+      "sha256": "21fa9ea83146a851dbdf037bc443a15fb6128d0b74f359dacbc5212f2b3fdcda",
+      "bytes": 336962,
+      "url": "https://blainemn.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4437,plainText=false)"
+    },
+    {
+      "id": "2025-minutes",
+      "sha256": "5d1fe382305365fe158b262ee7eb33929ab72cddd345cdffd556e52800541fca",
+      "bytes": 251718,
+      "url": "https://blainemn.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2727,plainText=false)"
+    },
+    {
+      "id": "2025-packet",
+      "sha256": "75193ed4dcf6409b33b015f122d75f1c3705c901d9def64243a734e4483ae3fd",
+      "bytes": 19415849,
+      "url": "https://blainemn.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2693,plainText=false)"
+    },
+    {
+      "id": "2025-reconsideration",
+      "sha256": "7bd7abcb9dd4e3aac8b05cdb457a69864e5cfa2a259edb52de9e337dac68e61d",
+      "bytes": 363491,
+      "url": "https://blainemn.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2752,plainText=false)"
+    }
+  ],
+  "hastingsOriginals": [
+    {
+      "id": 1021347,
+      "kind": "signedMinutes",
+      "bytes": 840725,
+      "sha256": "e9047c146e0fca3b773fdb2269802745ef733babf6d60f2b9d0f4c6119606965",
+      "pages": [
+        5
+      ],
+      "url": "https://lf.hastingsmn.gov/WebLink/ElectronicFile.aspx?dbid=0&id=1021347&docid=1021347&repo=Laserfiche#page=5"
+    },
+    {
+      "id": 1019745,
+      "kind": "optionAAndFeePacket",
+      "bytes": 515976,
+      "sha256": "4fa43406f22c305fc4e36e9724f66a8bfe299c5833770874416a82ef7bd4fb8b",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "url": "https://lf.hastingsmn.gov/WebLink/ElectronicFile.aspx?dbid=0&id=1019745&docid=1019745&repo=Laserfiche#page=1"
+    }
+  ]
+}

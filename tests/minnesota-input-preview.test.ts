@@ -42,7 +42,7 @@ test('the repo/DB preview boundary preserves source families and holds',async()=
   const row=preview.modelInput.observations.find(x=>x.family==='finance');
   assert.equal(row?.choice,null);
   assert.equal(row?.source.recordRef,'123');
-  assert.ok(preview.audit.some(r=>r.family==='municipal_decision'&&r.reason==='public_timing_unproved'));
+  assert.ok(preview.audit.some(r=>r.family==='municipal_decision'&&r.reason==='not_available_at_cutoff'));
   assert.doesNotMatch(preview.modelJson,/blainemn|municipal:/);
   const tooMany={query:async(q:string)=>({rows:q.includes('FROM evidence_items')?[retained,retained]:[scoped]})};
   await assert.rejects(previewRetainedMinnesotaInput(tooMany as never,request,1),/no partial payload/);

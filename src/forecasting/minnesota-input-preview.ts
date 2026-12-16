@@ -1,14 +1,14 @@
 /** Evidence assembly only. This entry point does not invoke scoring or write any data. */
 export const MN_INPUT_FAMILIES = [
   'bill_version','final_passage','other_legislative_vote','bill_authorship',
-  'attributed_statement','finance','municipal_decision','bill_or_member_context',
+  'attributed_statement','finance','municipal_decision','municipal_permit_context','bill_or_member_context',
   'committee_original','senate_bill_link_candidate',
 ] as const;
 export type MinnesotaInputFamily = typeof MN_INPUT_FAMILIES[number];
 export type MinnesotaInputObservation = {
   key:string; family:MinnesotaInputFamily; lrlId:string|null; proposalKey:string|null;
-  source:{url:string; sha256:string|null; recordRef:string};
-  question:string|null; excerpt:string|null; choice:'yea'|'nay'|null;
+  source:{url:string; sha256:string|null; recordRef:string; pages?:number[]; supportingOriginals?:Array<{url:string;sha256:string;pages:number[]}>};
+  question:string|null; excerpt:string|null; choice:'yea'|'nay'|null; scope?:string; attribution?:string;
   /** When this exact content, its association and the proof were usable. */
   usableAfter:string|null;
   hold?:'identity_or_question_unproved'|'public_timing_unproved'|'source_conflict'|'not_an_observation';
@@ -67,6 +67,7 @@ export async function prepareMinnesotaForecastInput(
 
 function visible(row:MinnesotaInputObservation, usableAfter:string) {
   return {family:row.family,key:row.key,lrlId:row.lrlId,proposalKey:row.proposalKey,
-    source:{url:row.source.url,sha256:row.source.sha256,recordRef:row.source.recordRef},
-    question:row.question,excerpt:row.excerpt,choice:row.choice,usableAfter};
+    source:{url:row.source.url,sha256:row.source.sha256,recordRef:row.source.recordRef,
+      pages:row.source.pages,supportingOriginals:row.source.supportingOriginals},
+    question:row.question,excerpt:row.excerpt,choice:row.choice,scope:row.scope,attribution:row.attribution,usableAfter};
 }
