@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { isIP, Socket } from 'node:net';
 import type { Pool } from 'pg';
 import { canonicalJson } from '@/evidence/canonical-json';
 import { persistDurableEvidenceInTransaction } from '@/evidence/durable-ingestion';
@@ -19,6 +20,38 @@ export function reviewed2027MemberEvidenceDigest(review:MemberEvidenceReview):st
 }
 const FIXTURE_TABLES=['evidence_content_blobs','source_documents','evidence_items','evidence_relationships',
   'memberships','legislators','legislative_sessions','jurisdictions','chambers','bills'] as const;
+
+const loopback = (address: string|undefined) =>
+  address==='127.0.0.1'||address==='::1'||address==='::ffff:127.0.0.1';
+
+function isPrivateServiceAddress(address:string|undefined):boolean {
+  const ipv4=address?.replace(/^::ffff:/,'');
+  if(!ipv4||isIP(ipv4)!==4)return false;
+  const [first,second]=ipv4.split('.').map(Number);
+  return first===10||(first===172&&second>=16&&second<=31)||(first===192&&second===168);
+}
+
+/** GitHub-hosted tests connect to a port published to runner localhost. The
+ * database may report the destination address inside its Docker bridge, not
+ * the OS-level peer that the calling client actually connected to. */
+export function verifyRecorderFixtureEndpoint(input:{
+  configuredHost:string; configuredPort:number; configuredDatabase?:string; configuredUser?:string;
+  remoteAddress?:string; remotePort?:number; databaseServerAddress?:string;
+  integrationUrl?:string; gitHubIntegration:boolean;
+}):boolean {
+  let expected:URL;
+  try { expected=new URL(input.integrationUrl??''); } catch { return false; }
+  const expectedHost=expected.hostname.replace(/^\[|\]$/g,'');
+  const expectedPort=Number(expected.port||5432);
+  if (!['postgres:','postgresql:'].includes(expected.protocol)
+      || (expectedHost!=='localhost'&&!loopback(expectedHost))
+      || input.configuredHost!==expectedHost || input.configuredPort!==expectedPort
+      || input.configuredDatabase!==decodeURIComponent(expected.pathname.slice(1))
+      || input.configuredUser!==decodeURIComponent(expected.username)
+      || !loopback(input.remoteAddress) || input.remotePort!==expectedPort) return false;
+  return loopback(input.databaseServerAddress)||
+    (input.gitHubIntegration&&isPrivateServiceAddress(input.databaseServerAddress));
+}
 
 type RecorderScope={mode:'disposable_fixture'; schema:string; exactReviewSha256:string;
   /** Explicit synthetic instant for the not-yet-open session's source fixtures.
@@ -47,7 +80,15 @@ export async function recordReviewed2027MemberEvidenceFixture(
           JOIN pg_catalog.pg_class c ON c.oid=pg_catalog.to_regclass(t.name) AND c.relkind IN ('r','p')
           JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace AND n.nspname=current_schema()) AS "fixtureBindings"
     `,[FIXTURE_TABLES]);
-    if(scopeProof?.schema!==scope.schema||!['127.0.0.1','::1'].includes(scopeProof.host)||
+    const transport=client.connection.stream;
+    const peer=transport instanceof Socket?transport:undefined;
+    const endpoint=verifyRecorderFixtureEndpoint({
+      configuredHost:client.host,configuredPort:client.port,configuredDatabase:client.database,
+      configuredUser:client.user,remoteAddress:peer?.remoteAddress,remotePort:peer?.remotePort,
+      databaseServerAddress:scopeProof?.host,integrationUrl:process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL,
+      gitHubIntegration:process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY==='killjoy00/votepredict',
+    });
+    if(scopeProof?.schema!==scope.schema||!endpoint||
         !Number.isFinite(scopeProof.startedAt.getTime())||scopeProof.fixtureBindings!==FIXTURE_TABLES.length) throw Error('Refusing non-loopback or non-disposable canonical evidence scope');
     // Resolve and replay inside this same snapshot, never trust detached preview descriptors.
     const preview=await previewReviewed2027MemberEvidence(client,acceptedReview);
