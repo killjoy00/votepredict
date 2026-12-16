@@ -80,7 +80,7 @@ def pack(a):
     units,pilots,rest,selected=p.select(by,prior)
     need(units==plan['units'] and pilots==plan['pilotUnits'] and rest==plan['remainingUnits'] and selected==plan['targets']
          and sha(mfile)==plan['missingPlanSha256'] and len(prior['missing'])==3574
-         and prior['completeRegular']==20664 and prior['completeTargeted2019']==2239,'Mismatched exact inputs')
+         and prior['completeRegular']==20664 and prior['completeTargeted2019']==4229,'Mismatched exact inputs')
     wanted={f"texas-history-wave-nine-{'pilot-' if u in pilots else ''}{u['session']}-HB-{u['offset']}-{WAVE9}":u for u in units}
     pins=read(PIN)
     need(len(wanted)==20 and set(wanted)=={x['name'] for x in pins['artifacts']} and
