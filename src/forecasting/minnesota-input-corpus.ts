@@ -1,4 +1,4 @@
-import {readMinnesotaSenateAuthorshipPilot} from './minnesota-senate-authorship-preview';
+import {readMinnesotaSenateAuthorshipReceipts} from './minnesota-senate-authorship-receipts';
 import type { PoolClient } from 'pg';
 import { readCertifiedMinnesotaRetainedEvidence } from './minnesota-certified-retained-input';
 import { enrichMinnesotaSenatePassageBatchInput } from './minnesota-senate-passage-batch-input';
@@ -116,7 +116,7 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},annotatedVotes):annotatedVotes;
     const batchedVotes=t.lrlId?await enrichMinnesotaSenatePassageBatchInput(client,
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},officialVotes):officialVotes;
-    const senateAuthors=t.lrlId?await readMinnesotaSenateAuthorshipPilot(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}):[];
+    const senateAuthors=t.lrlId?await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}):[];
     const boundAuthorIds=new Set(senateAuthors.map(row=>row.key));
     const rows=[...senateAuthors,...stored.rows.map(x=>normalize(x,t.lrlId,false)),...batchedVotes,
       ...versions.rows.map((v):MinnesotaInputObservation=>({key:'version:'+v.id,family:'bill_version',lrlId:null,
