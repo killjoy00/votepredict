@@ -9,7 +9,7 @@ const after=new Date(Date.parse(now)+1).toISOString();
 const target={lrlId:'15545',legislatorId:'L',cutoff:after};
 const vote:MinnesotaInputObservation={key:'vote:v',family:'other_legislative_vote',lrlId:target.lrlId,
   proposalKey:'old-bill',question:r.question,excerpt:null,choice:'nay',usableAfter:'2026-08-01T00:00:00Z',
-  source:{url:r.legacyUrl,sha256:proof.legacySha256}};
+  source:{url:r.legacyUrl,sha256:proof.legacySha256,recordRef:'legacy-amendment'}};
 const match={eventId:r.eventId,billId:'old-bill',named:total,bound:total,distinctLrl:total,hash:r.stableBallotSha256,
   targetCount:1,targetLrl:'lrl:'+target.lrlId,choice:'nay',voteId:'v',choiceKnownAt:'2026-08-01T00:00:00Z'};
 function reader(rows:Partial<typeof match>[], onQuery?:(sql:string,args:unknown[])=>void){
