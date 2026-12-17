@@ -7,12 +7,15 @@ import amendmentProof from '../../data/evidence/mn-senate-journal-amendment-batc
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 import {queryExactMinnesotaPassage} from './minnesota-final-passage-original-input';
 
+type ReceiptRecord=Omit<typeof nextProof.records[number],'outcome'>&{amendmentPassed?:boolean;anchor?:string};
+type JournalBatch={schema:string;historicalPublicBy:unknown;verifiedBy:string;legacySha256:string;records:readonly ReceiptRecord[]};
+
 const digest=/^[0-9a-f]{64}$/;
 
 /** Original-source annotations of exact existing keys. Held legacy rows do not get a replacement hash. */
 export async function enrichMinnesotaSenatePassageBatchInput(client:Pick<PoolClient,'query'>,
  target:{lrlId:string;legislatorId:string;cutoff:string},votes:readonly MinnesotaInputObservation[]){
-  const batches=[proof,nextProof,proxyProof,fourthProof,amendmentProof];
+  const batches:readonly JournalBatch[]=[proof,nextProof,proxyProof,fourthProof,amendmentProof];
   const records=batches.flatMap(b=>b.records);
   const locations=new Set(records.map(r=>JSON.stringify([r.source.url,r.billIdentifier,r.printedPages,r.printedBallotSha256])));
   if(new Set(records.map(r=>r.eventId)).size!==records.length||locations.size!==records.length)
@@ -23,8 +26,7 @@ export async function enrichMinnesotaSenatePassageBatchInput(client:Pick<PoolCli
 }
 
 async function enrichBatch(client:Pick<PoolClient,'query'>,
- target:{lrlId:string;legislatorId:string;cutoff:string},votes:readonly MinnesotaInputObservation[],proof:{schema:string;
- historicalPublicBy:unknown;verifiedBy:string;legacySha256:string;records:readonly (typeof nextProof.records[number] & {amendmentPassed?:boolean;anchor?:string})[]}){
+ target:{lrlId:string;legislatorId:string;cutoff:string},votes:readonly MinnesotaInputObservation[],proof:JournalBatch){
   const verified=Date.parse(proof.verifiedBy),cutoff=Date.parse(target.cutoff);
   const out=[...votes];
   const isAmendment=proof.schema==='mn-senate-journal-amendment-overlay-v1';
