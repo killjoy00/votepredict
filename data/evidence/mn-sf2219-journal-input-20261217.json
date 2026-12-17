@@ -1,0 +1,56 @@
+{
+  "schema": "mn-senate-journal-vote-enrichment-v1",
+  "billIdentifier": "SF2219",
+  "session": "2023-2024",
+  "occurredOn": "2024-05-19",
+  "verifiedBy": "2026-12-17T16:46:35.488Z",
+  "historicalPublicBy": null,
+  "source": {
+    "sha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
+    "bytes": 28283947,
+    "sourceUrl": "https://www.mnsenate.gov/journals/2023-2024/20240519119.pdf"
+  },
+  "legacyUrl": "https://www.senate.mn/journals/2023-2024/20240519119.pdf",
+  "legacySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "canonicalWriteAllowed": false,
+  "events": [
+    {
+      "ref": "V11",
+      "eventId": "44dd70b3-01a7-42df-a691-2de8fb101a2d",
+      "voteKind": "passage",
+      "priorQuestion": "The question was taken on the repassage of the bill, as amended.",
+      "question": "The question was taken on the repassage of the bill, as amended.",
+      "context": "S.F. No. 2219 was read the third time, as amended by the House, and placed on its repassage.",
+      "outcome": "So the bill, as amended, was repassed and its title was agreed to.",
+      "yea": 36,
+      "nay": 25,
+      "pdfPages": [
+        3,
+        4
+      ],
+      "printedPages": [
+        18001,
+        18002
+      ],
+      "stableBallotSha256": "3d9a059e7417b2ee68b7c33f7f6da1e113c6caf8ff990c4168461471b68a1a81"
+    },
+    {
+      "ref": "V12",
+      "eventId": "ab8cafaf-e2e6-41f7-9f4c-0f150a1e7d60",
+      "voteKind": "motion",
+      "priorQuestion": "The question was taken on the adoption of the Gruenhagen motion. Senator Klein moved that those not voting be excused from voting. The motion prevailed.",
+      "question": "The question was taken on the adoption of the Gruenhagen motion.",
+      "context": "Senator Gruenhagen moved that S.F. No. 2219 be laid on the table.",
+      "outcome": "The motion did not prevail.",
+      "yea": 24,
+      "nay": 36,
+      "pdfPages": [
+        3
+      ],
+      "printedPages": [
+        18001
+      ],
+      "stableBallotSha256": "a66eae6ce564331ab5b8d02301411829e42fb89897e96052b230649cafd723f6"
+    }
+  ]
+}
