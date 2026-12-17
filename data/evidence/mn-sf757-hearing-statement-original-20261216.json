@@ -1,0 +1,24 @@
+{
+  "schema": "mn-hearing-statement-original-v1",
+  "session": "2025-2026",
+  "bill": "SF757",
+  "eventDate": "2025-02-13",
+  "verifiedBy": "2026-12-17T00:53:26Z",
+  "historicalPublicBy": null,
+  "lrlId": "15473",
+  "recordedName": "Erin K. Maye Quade",
+  "excerpt": "a predatory industry that can use algorithms to manipulate our behavior",
+  "locator": "LRL meeting 1050579, 01:15:31–01:15:37, caption cues 44809323–44809326; speaker handback 01:16:04–01:16:05",
+  "scope": "Concern about use of personal data and algorithms to influence mobile sports betting behavior during discussion of SF757 as amended. Not categorical opposition to sports betting, a vote, or a position on a particular text version.",
+  "captions": {
+    "url": "https://www.lrl.mn.gov/media/media_functions?type=getCaption&captionid=&strmp4=cmte_finstlocalgov_021325.mp4",
+    "sha256": "745cece4ac7e6f07f6bf96af4fd708d167fe9b12c37ce3d1fa1aa578d03c2322",
+    "bytes": 511277,
+    "pages": []
+  },
+  "support": [
+    {"url":"https://www.lrl.mn.gov/media/file?mtgid=1050579","sha256":"16b8fbe897befd2b38a2b2d0b9b977fcb7048da4b610ed271b013918a05b14b4","bytes":91477,"pages":[]},
+    {"url":"https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250213/finstlocalgov_20250213_Minutes.pdf","sha256":"f358a8d0bd6b536fc9e649a2fd2745d98bae53bf89dc1a8a0ce486bc7c02e0a1","bytes":172897,"pages":[1]},
+    {"url":"https://www.lrl.mn.gov/legdb/fulldetail?ID=15473","sha256":"5a3edaed144e599aa291158b90449c2453ff9905928f0c7a74a7da3bdc5417b7","bytes":211098,"pages":[]}
+  ]
+}
