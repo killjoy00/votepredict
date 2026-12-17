@@ -1,5 +1,6 @@
 import type {PoolClient} from 'pg';
 import proof from '../../data/evidence/mn-senate-journal-passage-batch-20261217.json';
+import nextProof from '../../data/evidence/mn-senate-journal-passage-batch-20261217-b.json';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 import {queryExactMinnesotaPassage} from './minnesota-final-passage-original-input';
 
@@ -8,6 +9,19 @@ const digest=/^[0-9a-f]{64}$/;
 /** Original-source annotations of exact existing keys. Held legacy rows do not get a replacement hash. */
 export async function enrichMinnesotaSenatePassageBatchInput(client:Pick<PoolClient,'query'>,
  target:{lrlId:string;legislatorId:string;cutoff:string},votes:readonly MinnesotaInputObservation[]){
+  const batches=[proof,nextProof];
+  const records=batches.flatMap(b=>b.records);
+  const locations=new Set(records.map(r=>JSON.stringify([r.source.url,r.billIdentifier,r.printedPages,r.printedBallotSha256])));
+  if(new Set(records.map(r=>r.eventId)).size!==records.length||locations.size!==records.length)
+    throw new Error('Overlapping exact Minnesota Senate passage receipts');
+  let out=[...votes];
+  for(const batch of batches)out=await enrichBatch(client,target,out,batch);
+  return out;
+}
+
+async function enrichBatch(client:Pick<PoolClient,'query'>,
+ target:{lrlId:string;legislatorId:string;cutoff:string},votes:readonly MinnesotaInputObservation[],proof:{schema:string;
+ historicalPublicBy:unknown;verifiedBy:string;legacySha256:string;records:(typeof nextProof.records)}){
   const verified=Date.parse(proof.verifiedBy),cutoff=Date.parse(target.cutoff);
   const out=[...votes];
   if(proof.schema!=='mn-senate-journal-passage-overlay-v1'||proof.historicalPublicBy!==null||
