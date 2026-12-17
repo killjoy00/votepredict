@@ -3,10 +3,11 @@ import test from 'node:test';
 import proof from '../data/evidence/mn-senate-journal-passage-batch-20261217.json';
 import nextProof from '../data/evidence/mn-senate-journal-passage-batch-20261217-b.json';
 import proxyProof from '../data/evidence/mn-senate-journal-passage-batch-20261217-c.json';
+import fourthProof from '../data/evidence/mn-senate-journal-passage-batch-20261217-d.json';
 import {previewRetainedMinnesotaInput} from '../src/forecasting/minnesota-input-corpus';
 
 const after=new Date(Date.parse(proof.verifiedBy)+1).toISOString(),lrlId='15545';
-const all=[...proof.records,...nextProof.records,...proxyProof.records];
+const all=[...proof.records,...nextProof.records,...proxyProof.records,...fourthProof.records];
 const base=all.map(r=>({id:r.eventId,kind:'final_passage',subtype:null,proposalKey:'old-'+r.eventId,question:r.question,
   excerpt:null,choice:'yea',url:r.legacyUrl,sha:proof.legacySha256,fetched:'2026-07-01T00:00:00Z',
   admitted:'2026-07-01T00:00:00Z',published:null,event_day:r.day}));
@@ -78,4 +79,24 @@ test('proxy and new journal receipts add only distinct existing vote keys at the
     assert.equal(row?.source.sha256,r.source.sha256);
     assert.equal(row?.usableAfter,proxyProof.verifiedBy);
   }
+});
+
+test('fourth journal batch adds exact source-bound ballots under a separate knowledge cutoff',async()=>{
+  assert.equal(fourthProof.records.length,34);
+  assert.equal(fourthProof.holds.length,63);
+  assert.equal(fourthProof.records.reduce((sum,r)=>sum+r.yeaCount+r.nayCount,0),2235);
+  const before=await run(fourthProof.verifiedBy);
+  const eligible=new Date(Date.parse(fourthProof.verifiedBy)+1).toISOString();
+  const after=await run(eligible);
+  assert.equal(before.length,64);
+  assert.equal(after.length,98);
+  const matched=new Map(after.map(r=>[r.key,r]));
+  for(const prior of before)assert.deepEqual(matched.get(prior.key),prior);
+  for(const r of fourthProof.records){
+    const row=matched.get('vote:'+r.eventId);
+    assert.equal(row?.usableAfter,fourthProof.verifiedBy);
+    assert.equal(row?.source.sha256,r.source.sha256);
+    assert.deepEqual(row?.source.pages,r.pdfPages);
+  }
+  assert.deepEqual(await run(eligible,{targetLrl:'lrl:9999'}),[]);
 });
