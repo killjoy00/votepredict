@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import type {PoolClient} from 'pg';
+import {readMinnesotaSenateAuthorshipReceipts} from '../src/forecasting/minnesota-senate-authorship-receipts';
+import manifest from '../src/forecasting/data/minnesota-senate-authorship-receipts.json';
+import {prepareMinnesotaForecastInput} from '../src/forecasting/minnesota-input-preview';
+
+const makeClient=(fn:(sql:string,items:Record<string,unknown>[])=>Record<string,unknown>[])=>({
+ query:async(sql:string,args:unknown[])=>({rows:fn(sql,JSON.parse(args[2] as string))})
+} as unknown as Pick<PoolClient,'query'>);
+
+test('grouped public manifest contains twelve distinct exact originals and 32 named edges',()=>{
+ assert.equal(manifest.length,12);
+ assert.equal(new Set(manifest.map(s=>s.session+':'+s.identifier)).size,12);
+ assert.equal(manifest.flatMap(s=>s.authors).length,32);
+ assert.equal(new Set(manifest.flatMap(s=>s.authors.map(a=>a.lrlId))).size,23);
+ for(const row of manifest)assert.match(row.sha,/^[0-9a-f]{64}$/);
+});
+
+test('thin preview binds the original proposal and exact role, not raw XML or an early cutoff',async()=>{
+ const client=makeClient((sql,items)=>{
+  assert.doesNotMatch(sql,/raw_xml/);
+  return items.map((r,i)=>({...r,id:'id'+i,sourceId:'source'+i,billId:r.identifier,
+   identityKnown:'2026-12-17T22:10:00Z'}));
+ });
+ const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15473',legislatorId:'test'});
+ assert.ok(rows.length);
+ assert.ok(rows.every(r=>r.proposalKey!== 'forecast-target'&&r.choice===null));
+ const request={billId:'forecast-target',membershipId:'projected-member',cutoff:'2026-12-17T22:10:00Z'};
+ assert.equal((await prepareMinnesotaForecastInput(request,async()=>rows)).modelInput.observations.length,0);
+ assert.equal((await prepareMinnesotaForecastInput({...request,cutoff:'2026-12-18T01:00:00Z'},async()=>rows)).modelInput.observations.length,rows.length);
+});
+
+test('missing or changed receipt metadata cannot create an observation',async()=>{
+ const f=makeClient((_sql,items)=>items.map(r=>({...r,sha:'0'.repeat(64),
+  id:'id',sourceId:'source',billId:'some',identityKnown:'2026-12-17T20:00:00Z'})));
+ assert.deepEqual(await readMinnesotaSenateAuthorshipReceipts(f,{lrlId:'15473',legislatorId:'test'}),[]);
+});
+
+test('SF757 transfer stays separate from a later XML listing and is not a sign-on',async()=>{
+ const client=makeClient((sql,items)=>items.map((r,i)=>({...r,id:'id'+i,sourceId:'source'+i,
+  billId:'proposal-'+r.identifier,identityKnown:'2026-12-17T20:00:00Z'})));
+ const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15481',legislatorId:'test'});
+ const transfer=rows.find(x=>x.key.startsWith('author-journal:'));
+ assert.ok(transfer);
+ assert.equal(transfer.proposalKey,'proposal-SF757');
+ assert.match(transfer.question??'',/coauthor to chief/);
+ assert.match(transfer.scope??'',/not a new sign-on/);
+ assert.equal(transfer.choice,null);
+ assert.ok(rows.some(x=>x.family==='bill_authorship'&&x.proposalKey===transfer.proposalKey&&x.key.startsWith('author:')));
+});
+
+test('each formerly undated SF1 coauthor has a separate Jan 4 journal record',async()=>{
+ for(const lrlId of ['15503','15375']){
+  const client=makeClient((sql,items)=>sql.includes('p.day')?items.map(r=>({...r,billId:'sf1-2023',identityKnown:'2026-12-17T20:00:00Z'})):[]);
+  const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId,legislatorId:'test'});
+  assert.equal(rows.length,1);
+  assert.match(rows[0].key,/2023-2024:SF1:2023-01-04/);
+  assert.match(rows[0].source.recordRef,/p\. 70/);
+ }
+});

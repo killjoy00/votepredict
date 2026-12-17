@@ -1,0 +1,107 @@
+import type {PoolClient} from 'pg';
+import type {MinnesotaInputObservation} from './minnesota-input-preview';
+import receipts from './data/minnesota-senate-authorship-receipts.json';
+
+// Immutable projection of the twelve original Revisor XML bodies replayed through #1908.
+// No backend IDs, private roster rows, or source XML travel through the preview.
+const verifiedAt='2026-12-17T21:57:39.000Z';
+const entries=receipts.flatMap(({authors,...source})=>authors.map(row=>({...source,...row})));
+const dated=[
+  ...['15503','15375'].map((lrlId,i)=>({
+    lrlId, name:['Morrison','Dziedzic'][i], session:'2023-2024',identifier:'SF1',day:'2023-01-04', kind:'introduction',
+    detail:'listed as an original coauthor at introduction',
+    url:'https://www.mnsenate.gov/journals/2023-2024/2023010402.pdf',
+    sha:'25deddcfec84597df9e3e4382cca907f7e19d78f7a6db9a93d27ab60dbfd096e',recordRef:'Printed p. 70 (PDF p. 62), introduction'
+  })),
+  ...['15486','15481'].map((lrlId,i)=>({
+    lrlId, name:['Klein','Frentz'][i],session:'2025-2026',identifier:'SF757',day:'2025-03-27',kind:'chief-transfer',
+    detail:['changed from chief author to coauthor','changed from coauthor to chief author'][i],
+    url:'https://www.mnsenate.gov/journals/2025-2026/20250327015.pdf',
+    sha:'b242773db9e809d39664893fde9c179032976aa5213b36d49cff1f69e172da86',recordRef:'Printed p. 1113 (PDF p. 79), motion prevailed'
+  }))
+];
+
+const xmlSql=`
+SELECT p.session,p.identifier,p."printedName",p."authorOrder",p.role,
+ p.url,p.sha,p.captured,a.id::text,b.id::text AS "billId",snap.id::text AS "sourceId",
+ GREATEST(l.created_at,m.created_at,b.created_at,s.created_at)::text AS "identityKnown"
+FROM jsonb_to_recordset($3::jsonb) p(session text,identifier text,"printedName" text,
+   "authorOrder" integer,role text,url text,sha text,captured text)
+JOIN jurisdictions j ON j.slug='us-mn'
+JOIN legislative_sessions s ON s.jurisdiction_id=j.id AND s.slug=p.session
+JOIN chambers c ON c.jurisdiction_id=j.id AND c.slug='senate'
+JOIN bills b ON b.session_id=s.id AND b.originating_chamber_id=c.id AND b.identifier=p.identifier
+JOIN legislators l ON l.id=$1::uuid AND l.jurisdiction_id=j.id AND l.external_key='lrl:'||$2
+JOIN memberships m ON m.legislator_id=l.id AND m.session_id=s.id AND m.chamber_id=c.id
+JOIN senate_bill_author_snapshots snap ON snap.bill_id=b.id AND snap.http_status=200
+ AND snap.source_url=p.url AND snap.sha256::text=p.sha AND snap.fetched_at=p.captured::timestamptz
+JOIN senate_bill_authors a ON a.snapshot_id=snap.id AND a.bill_id=b.id AND a.session_id=s.id
+ AND a.membership_id=m.id AND a.chamber='senate' AND a.source='revisor_xml' AND a.removed_on IS NULL
+ AND a.source_url=p.url AND a.name_raw=p."printedName" AND a.author_order=p."authorOrder" AND a.role=p.role
+LIMIT $4`;
+
+const datedSql=`
+SELECT p.session,p.identifier,p.day,b.id::text AS "billId",
+ GREATEST(l.created_at,m.created_at,b.created_at,s.created_at)::text AS "identityKnown"
+FROM jsonb_to_recordset($3::jsonb) p(session text,identifier text,day text)
+JOIN jurisdictions j ON j.slug='us-mn'
+JOIN legislative_sessions s ON s.jurisdiction_id=j.id AND s.slug=p.session
+JOIN chambers c ON c.jurisdiction_id=j.id AND c.slug='senate'
+JOIN bills b ON b.session_id=s.id AND b.originating_chamber_id=c.id AND b.identifier=p.identifier
+JOIN legislators l ON l.id=$1::uuid AND l.jurisdiction_id=j.id AND l.external_key='lrl:'||$2
+JOIN memberships m ON m.legislator_id=l.id AND m.session_id=s.id AND m.chamber_id=c.id
+ AND m.starts_on<=p.day::date AND m.ends_on>=p.day::date
+LIMIT $4`;
+
+type Bound={session:string;identifier:string;billId:string;identityKnown:string};
+type XmlBound=Bound & {id:string;sourceId:string;url:string;sha:string;captured:string;printedName:string;authorOrder:number;role:string};
+const usability=(...dates:string[])=>{
+ const ts=[verifiedAt,...dates].map(Date.parse);
+ return ts.every(Number.isFinite)?new Date(Math.max(...ts)).toISOString():null;
+};
+const slot=(p:{session:string;identifier:string})=>p.session+':'+p.identifier;
+const xmlKey=(p:{session:string;identifier:string;authorOrder:number})=>slot(p)+':'+p.authorOrder;
+function uniqueRows<T>(rows:T[],key:(row:T)=>string,max:number) {
+ if(rows.length>max) throw new Error('Minnesota authorship receipt lookups exceeded their reviewed bounds');
+ const grouped=new Map<string,T[]>();
+ for(const row of rows) grouped.set(key(row),[...(grouped.get(key(row))??[]),row]);
+ return new Map([...grouped].filter(([,group])=>group.length===1).map(([k,group])=>[k,group[0]]));
+}
+export async function readMinnesotaSenateAuthorshipReceipts(client:Pick<PoolClient,'query'>,target:{lrlId:string;legislatorId:string}){
+ const xml=entries.filter(e=>e.lrlId===target.lrlId), journal=dated.filter(e=>e.lrlId===target.lrlId);
+ if(xml.length>12||journal.length>4) throw new Error('Minnesota authorship receipt batch exceeded its per-member bounds');
+ const out:MinnesotaInputObservation[]=[];
+ if(xml.length){
+  const {rows}=await client.query<XmlBound>(xmlSql,[target.legislatorId,target.lrlId,JSON.stringify(xml),xml.length+1]);
+  const index=uniqueRows(rows,xmlKey,xml.length);
+  for(const receipt of xml){
+   const r=index.get(xmlKey(receipt));
+   if(!r||r.sha!==receipt.sha||r.url!==receipt.url||r.captured!==receipt.captured||r.role!==receipt.role||
+      r.printedName!==receipt.printedName)continue;
+   const usableAfter=usability(receipt.captured,r.identityKnown);
+   if(!usableAfter)continue;
+   out.push({key:'author:'+r.id,family:'bill_authorship',lrlId:target.lrlId,proposalKey:r.billId,
+    source:{url:receipt.url,sha256:receipt.sha,recordRef:'Revisor XML snapshot '+r.sourceId+'; Senate author order '+receipt.authorOrder},
+    question:receipt.identifier+': '+(receipt.role==='chief'?'chief-author listing':'coauthor listing'),excerpt:null,choice:null,
+    attribution:receipt.printedName+' (Revisor Senate author list)',
+    scope:'Exactly as listed in the retained Revisor XML. No introduction-date role, vote, policy position, or precise bill edition inferred.',usableAfter});
+  }
+ }
+ if(journal.length){
+  const {rows}=await client.query<Bound & {day:string}>(datedSql,[target.legislatorId,target.lrlId,JSON.stringify(journal),journal.length+1]);
+  const dayKey=(r:Bound & {day:string})=>slot(r)+':'+r.day;
+  const index=uniqueRows(rows,dayKey,journal.length);
+  for(const receipt of journal){
+   const r=index.get(slot(receipt)+':'+receipt.day);
+   if(!r)continue;
+   const usableAfter=usability(r.identityKnown,receipt.day+'T23:59:59.999Z');
+   if(!usableAfter)continue;
+   out.push({key:'author-journal:'+slot(receipt)+':'+receipt.day+':'+target.lrlId,family:'bill_authorship',
+    lrlId:target.lrlId,proposalKey:r.billId,source:{url:receipt.url,sha256:receipt.sha,recordRef:receipt.recordRef},
+    question:receipt.identifier+': '+receipt.detail,excerpt:null,choice:null,attribution:receipt.name+' (Minnesota Senate Journal)',
+    scope:'Official authorship '+(receipt.kind==='introduction'?'at introduction':'role transfer, not a new sign-on')+
+     ' on '+receipt.day+'; not a named vote, policy position, or evidence of the bill text then in effect.',usableAfter});
+  }
+ }
+ return out;
+}
