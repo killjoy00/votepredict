@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 Q = re.compile(r"The question was taken on the (?:final passage|passage|repassage) of (?:the bill|[HS]\.\s*F\.\s*No\.\s*\d+)(?:, as amended(?: by the Conference Committee)?)?\.")
-PLACE = re.compile(r"([HS])\.\s*F\.\s*No\.\s*(\d+) was read the third time(?:(?:, as amended(?: by the Conference Committee)?,)|(?:,))? and placed on its (?:final passage|repassage)\.$")
+PLACE = re.compile(r"([HS])\.\s*F\.\s*No\.\s*(\d+) was read the third time(?:(?:, as amended(?: by the (?:Conference Committee|House))?,)|(?:,))? and placed on its (?:final passage|repassage)\.$")
 TALLY = re.compile(r"The roll was called, and there were yeas (\d+) and nays (\d+), as follows:")
 OUTCOME = re.compile(r"So the bill(?:, as amended(?: by the Conference Committee)?,)? was (?:passed|repassed) and its title was agreed to\.")
 ODD = re.compile(r"^(\d+)(?:ST|ND|RD|TH) DAY\]\s+([A-Z]+, [A-Z]+ \d+, \d{4})\s+(\d+)$")
@@ -48,7 +48,7 @@ def parse(layout, day, legislative_day):
     def read_side(cursor, count, category):
         heading = "Those who voted in the " + category + " were:"
         if count == 0 and at(cursor) != heading:
-            return [], cursor
+            return [], [], cursor
         if at(cursor) != heading:
             raise ValueError("missing exact heading")
         cursor += 1
@@ -63,6 +63,7 @@ def parse(layout, day, legislative_day):
             cursor += 1
         if len(names) != count or len(set(names)) != count:
             raise ValueError("unexpected named count or duplicate")
+        proxy_actors = []
         while at(cursor).startswith("Pursuant to Rule 40,"):
             statement = at(cursor)
             cursor += 1
@@ -72,12 +73,13 @@ def parse(layout, day, legislative_day):
                 if len(statement) > 1000 or "<<EOF>>" in statement:
                     raise ValueError("proxy paragraph not bounded")
             m = re.fullmatch(r"Pursuant to Rule 40, Senator (.+?) cast the (affirmative|negative) vote on behalf of the following Senators?: (.+)\.", statement)
-            if not m or m[2] != category or m[1] not in names:
+            if not m or m[2] != category:
                 raise ValueError("unbound proxy attribution")
+            proxy_actors.append(m[1])
             for label in re.split(r",\s*(?:and\s+)?|\s+and\s+",m[3]):
                 if label not in names:
                     raise ValueError("unbound proxy recipient")
-        return names, cursor
+        return names, proxy_actors, cursor
 
     out = []
     for i, (_, pdf_page, printed) in enumerate(lines):
@@ -96,8 +98,11 @@ def parse(layout, day, legislative_day):
             continue
         y,n=map(int,tally.groups())
         try:
-            yeas,cursor=read_side(i+2,y,"affirmative")
-            nays,cursor=read_side(cursor,n,"negative")
+            yeas,yea_actors,cursor=read_side(i+2,y,"affirmative")
+            nays,nay_actors,cursor=read_side(cursor,n,"negative")
+            # A proxy carrier can personally vote on either side. Recipients remain side-bound.
+            if not set(yea_actors+nay_actors).issubset(set(yeas+nays)):
+                raise ValueError("proxy carrier not present in the named roll")
             result=at(cursor)
             outcome=OUTCOME.fullmatch(result)
             if not outcome:

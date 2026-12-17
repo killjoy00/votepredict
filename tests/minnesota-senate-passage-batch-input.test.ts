@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import proof from '../data/evidence/mn-senate-journal-passage-batch-20261217.json';
 import nextProof from '../data/evidence/mn-senate-journal-passage-batch-20261217-b.json';
+import proxyProof from '../data/evidence/mn-senate-journal-passage-batch-20261217-c.json';
 import {previewRetainedMinnesotaInput} from '../src/forecasting/minnesota-input-corpus';
 
 const after=new Date(Date.parse(proof.verifiedBy)+1).toISOString(),lrlId='15545';
-const all=[...proof.records,...nextProof.records];
+const all=[...proof.records,...nextProof.records,...proxyProof.records];
 const base=all.map(r=>({id:r.eventId,kind:'final_passage',subtype:null,proposalKey:'old-'+r.eventId,question:r.question,
   excerpt:null,choice:'yea',url:r.legacyUrl,sha:proof.legacySha256,fetched:'2026-07-01T00:00:00Z',
   admitted:'2026-07-01T00:00:00Z',published:null,event_day:r.day}));
@@ -59,5 +60,22 @@ test('second source batch has its own cutoff and preserves every first-batch obs
     const result=later.find(row=>row.key==='vote:'+r.eventId);
     assert.equal(result?.source.sha256,r.source.sha256);
     assert.equal(result?.usableAfter,nextProof.verifiedBy);
+  }
+});
+
+test('proxy and new journal receipts add only distinct existing vote keys at their own time',async()=>{
+  assert.equal(proxyProof.records.length,29);
+  assert.equal(proxyProof.holds.length,129);
+  assert.equal(proxyProof.records.reduce((sum,r)=>sum+r.yeaCount+r.nayCount,0),1880);
+  const prior=await run(proxyProof.verifiedBy);
+  const next=await run(new Date(Date.parse(proxyProof.verifiedBy)+1).toISOString());
+  assert.equal(prior.length,35);
+  assert.equal(next.length,64);
+  const promoted=new Map(next.map(r=>[r.key,r]));
+  for(const row of prior)assert.deepEqual(promoted.get(row.key),row);
+  for(const r of proxyProof.records){
+    const row=promoted.get('vote:'+r.eventId);
+    assert.equal(row?.source.sha256,r.source.sha256);
+    assert.equal(row?.usableAfter,proxyProof.verifiedBy);
   }
 });
