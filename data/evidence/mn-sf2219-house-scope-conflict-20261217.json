@@ -1,0 +1,70 @@
+{
+  "schema": "mn-house-journal-passage-enrichment-v1",
+  "session": "2023-2024",
+  "billIdentifier": "SF2219",
+  "url": "https://www.house.mn.gov/Votes/Details?SessionKey=300&BillNumber=SF2219",
+  "contentSha256": "9c945048096cfb6f9a21a54342b0f46297181dc0d85a754219af565685733dfa",
+  "verifiedBy": "2026-12-17T17:15:40.385Z",
+  "historicalPublicBy": null,
+  "events": [
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2023-24/J0518118.pdf",
+      "sha256": "ef8c272a9f1405dfb95ad807c58f040f31eb423228db48c4aa66d418dbebdca2",
+      "bytes": 4333545,
+      "day": "2024-05-18",
+      "kind": "passage",
+      "pdfPages": [
+        583,
+        584
+      ],
+      "printedPages": [
+        17963,
+        17964
+      ],
+      "eventId": "1fba6252-4ac2-4328-86be-3b2e3ac840d5",
+      "yeaCount": 71,
+      "nayCount": 58,
+      "choiceCount": 129,
+      "oldQuestion": "CALENDAR FOR THE DAY Passage",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "stableBallotSha256": "a30723233b4865450f649fc0dee54f0194cfd1616637ef584d43f40177ec6558",
+      "scopeConflict": {
+        "description": "The House Journal and the House message recorded in the Senate Journal identify a broad commerce bill. The published unofficial House engrossment and later Senate third engrossment identify a horse-racing bill. The 71\u201358 House roll is verified; the exact voted policy text is not. Keep this as legislative context, not a racing-policy direction or standalone issue vote.",
+        "sources": [
+          {
+            "url": "https://www.mnsenate.gov/journals/2023-2024/20240519119.pdf",
+            "sha256": "fdc77ecf62de6f56ae33915105316f26f2f7c60765b9296dddf14d94c9f9584c",
+            "bytes": 28283947,
+            "pages": [
+              2,
+              3
+            ]
+          },
+          {
+            "url": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/ue/1/pdf/",
+            "sha256": "a48997bfda1e331a113a3eb04b4dc894b879109f1ff227841f53ecf84cdeb626",
+            "bytes": 239284,
+            "pages": [
+              1
+            ]
+          },
+          {
+            "url": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/versions/3/pdf/",
+            "sha256": "fed8f710fe0b519c57659946f6103dec07d517fcbf754806e16f34afa9075479",
+            "bytes": 243397,
+            "pages": [
+              1
+            ]
+          },
+          {
+            "url": "https://www.revisor.mn.gov/bills/93/2023/0/SF/2219/?body=House",
+            "sha256": "70bb5a27f69a3534b7f0b4566431858bf2014ab22cdfe879205db529f215888f",
+            "bytes": 97213,
+            "pages": []
+          }
+        ]
+      },
+      "printedBallotSha256": "6ed6b400d7ea7f88a3365cddb64a6d291ff1f04a92fc1b2479aa85e5a90b5d73"
+    }
+  ]
+}
