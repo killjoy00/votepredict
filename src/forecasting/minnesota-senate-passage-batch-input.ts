@@ -3,6 +3,7 @@ import proof from '../../data/evidence/mn-senate-journal-passage-batch-20261217.
 import nextProof from '../../data/evidence/mn-senate-journal-passage-batch-20261217-b.json';
 import proxyProof from '../../data/evidence/mn-senate-journal-passage-batch-20261217-c.json';
 import fourthProof from '../../data/evidence/mn-senate-journal-passage-batch-20261217-d.json';
+import amendmentProof from '../../data/evidence/mn-senate-journal-amendment-batch-20261217.json';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 import {queryExactMinnesotaPassage} from './minnesota-final-passage-original-input';
 
@@ -11,7 +12,7 @@ const digest=/^[0-9a-f]{64}$/;
 /** Original-source annotations of exact existing keys. Held legacy rows do not get a replacement hash. */
 export async function enrichMinnesotaSenatePassageBatchInput(client:Pick<PoolClient,'query'>,
  target:{lrlId:string;legislatorId:string;cutoff:string},votes:readonly MinnesotaInputObservation[]){
-  const batches=[proof,nextProof,proxyProof,fourthProof];
+  const batches=[proof,nextProof,proxyProof,fourthProof,amendmentProof];
   const records=batches.flatMap(b=>b.records);
   const locations=new Set(records.map(r=>JSON.stringify([r.source.url,r.billIdentifier,r.printedPages,r.printedBallotSha256])));
   if(new Set(records.map(r=>r.eventId)).size!==records.length||locations.size!==records.length)
@@ -23,25 +24,26 @@ export async function enrichMinnesotaSenatePassageBatchInput(client:Pick<PoolCli
 
 async function enrichBatch(client:Pick<PoolClient,'query'>,
  target:{lrlId:string;legislatorId:string;cutoff:string},votes:readonly MinnesotaInputObservation[],proof:{schema:string;
- historicalPublicBy:unknown;verifiedBy:string;legacySha256:string;records:(typeof nextProof.records)}){
+ historicalPublicBy:unknown;verifiedBy:string;legacySha256:string;records:readonly (typeof nextProof.records[number] & {amendmentPassed?:boolean;anchor?:string})[]}){
   const verified=Date.parse(proof.verifiedBy),cutoff=Date.parse(target.cutoff);
   const out=[...votes];
-  if(proof.schema!=='mn-senate-journal-passage-overlay-v1'||proof.historicalPublicBy!==null||
+  const isAmendment=proof.schema==='mn-senate-journal-amendment-overlay-v1';
+  if((!isAmendment&&proof.schema!=='mn-senate-journal-passage-overlay-v1')||proof.historicalPublicBy!==null||
      !Number.isFinite(verified)||new Set(proof.records.map(r=>r.eventId)).size!==proof.records.length)
     throw new Error('Invalid original Minnesota Senate passage batch');
   if(!Number.isFinite(cutoff)||verified>=cutoff)return out;
   for(const r of proof.records){
-    if(!digest.test(r.source.sha256)||!digest.test(r.stableBallotSha256)||!digest.test(r.printedBallotSha256)||
+    if((isAmendment&&(typeof r.amendmentPassed!=='boolean'||!r.anchor))||!digest.test(r.source.sha256)||!digest.test(r.stableBallotSha256)||!digest.test(r.printedBallotSha256)||
        !Number.isSafeInteger(r.source.bytes)||r.source.bytes<1000||
        r.source.url.replace('https://www.mnsenate.gov/','https://www.senate.mn/')!==r.legacyUrl||
        !r.pdfPages.length||r.pdfPages.some(p=>!Number.isSafeInteger(p)||p<1))
       throw new Error('Invalid original Minnesota Senate passage receipt');
-    const candidates=votes.flatMap((v,i)=>v.family==='final_passage'&&v.lrlId===target.lrlId&&
+    const candidates=votes.flatMap((v,i)=>v.family===(isAmendment?'other_legislative_vote':'final_passage')&&v.lrlId===target.lrlId&&
       v.source.url===r.legacyUrl&&v.source.sha256===proof.legacySha256&&v.question===r.question&&v.choice!==null&&!v.hold?[i]:[]);
     if(!candidates.length) continue;
     const rows=await queryExactMinnesotaPassage(client,{billIdentifier:r.billIdentifier,session:r.session,
       url:r.legacyUrl,day:r.day,question:r.question,yeaCount:r.yeaCount,nayCount:r.nayCount,
-      legislatorId:target.legislatorId,chamber:'senate',sourceHash:proof.legacySha256});
+      legislatorId:target.legislatorId,chamber:'senate',sourceHash:proof.legacySha256,amendmentPassed:isAmendment?r.amendmentPassed:undefined});
     const [m]=rows,total=r.yeaCount+r.nayCount;
     if(rows.length!==1||m.eventId!==r.eventId||m.named!==total||m.distinctLrl!==total||m.bound!==total||
       m.hash!==r.stableBallotSha256||m.targetCount!==1||m.targetLrl!=='lrl:'+target.lrlId||!m.voteId)continue;
@@ -53,7 +55,8 @@ async function enrichBatch(client:Pick<PoolClient,'query'>,
     out[i]={...prior,usableAfter:new Date(usable).toISOString(),
       source:{url:r.source.url,sha256:r.source.sha256,pages:r.pdfPages,
         recordRef:'Senate Journal printed '+r.printedPages.join('–')+'; '+r.day+' '+r.billIdentifier},
-      scope:'Exact recorded Senate passage question and official named roll. No standalone position on a provision or exact as-voted text is asserted.'};
+      scope:isAmendment?'Exact Senate amendment action and named roll, not passage, a bill position, or an as-voted bill edition.':
+        'Exact recorded Senate passage question and official named roll. No standalone position on a provision or exact as-voted text is asserted.'};
   }
   return out;
 }

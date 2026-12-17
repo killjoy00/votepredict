@@ -33,15 +33,22 @@ CROSS JOIN LATERAL (
 WHERE ve.occurred_on=$4::date AND ve.motion_text=$5 AND ve.yea_count=$6::int AND ve.nay_count=$7::int
  AND ve.is_passage AND ve.vote_kind='passage'
 LIMIT 2`;
+const exactAmendment=exactPassage.replace(
+ "AND ve.is_passage AND ve.vote_kind='passage'",
+ "AND NOT ve.is_passage AND ve.vote_kind='amendment' AND ve.passed=$11::boolean",
+);
 type Match={eventId:string;billId:string;named:number;distinctLrl:number;bound:number;hash:string;
   targetCount:number;targetLrl:string|null;choice:string|null;voteId:string|null;choiceKnownAt:string|null};
 
 export async function queryExactMinnesotaPassage(client:Pick<PoolClient,'query'>,input:{
   billIdentifier:string;session:string;url:string;day:string;question:string;yeaCount:number;nayCount:number;
-  legislatorId:string;chamber:'house'|'senate';sourceHash:string;
+  legislatorId:string;chamber:'house'|'senate';sourceHash:string;amendmentPassed?:boolean;
 }):Promise<Match[]>{
   const {billIdentifier,session,url,day,question,yeaCount,nayCount,legislatorId,chamber,sourceHash}=input;
-  return (await client.query<Match>(exactPassage,[billIdentifier,session,url,day,question,yeaCount,nayCount,legislatorId,chamber,sourceHash])).rows;
+  const params=[billIdentifier,session,url,day,question,yeaCount,nayCount,legislatorId,chamber,sourceHash];
+  const passed=input.amendmentPassed;
+  return (await client.query<Match>(passed===undefined?exactPassage:exactAmendment,
+    passed===undefined?params:[...params,passed])).rows;
 }
 
 /** Enrich the matching legacy, unhashed event at the input boundary; never edits its row. */
