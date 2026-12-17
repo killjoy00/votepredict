@@ -1,0 +1,317 @@
+[
+  {
+    "session": "2021-2022",
+    "identifier": "SF1753",
+    "url": "https://api.revisor.mn.gov/bills/v1/92/2021/0/SF/1753/",
+    "sha": "dce419e153d653b7e9101902f00b5d40bc75913ff71f9ee442b3ab878eaaab81",
+    "captured": "2026-10-17 14:00:51.228+00",
+    "authors": [
+      {
+        "lrlId": "10764",
+        "printedName": "Eken",
+        "role": "coauthor",
+        "authorOrder": 3
+      },
+      {
+        "lrlId": "15379",
+        "printedName": "L\u00f3pez Franzen",
+        "role": "coauthor",
+        "authorOrder": 5
+      },
+      {
+        "lrlId": "10002",
+        "printedName": "Abeler",
+        "role": "chief",
+        "authorOrder": 1
+      },
+      {
+        "lrlId": "15381",
+        "printedName": "Hoffman",
+        "role": "coauthor",
+        "authorOrder": 2
+      },
+      {
+        "lrlId": "15281",
+        "printedName": "Bigham",
+        "role": "coauthor",
+        "authorOrder": 4
+      }
+    ]
+  },
+  {
+    "session": "2021-2022",
+    "identifier": "SF2862",
+    "url": "https://api.revisor.mn.gov/bills/v1/92/2022/0/SF/2862/",
+    "sha": "eeefd30ace4d9df0a7dec69aa849d4c19066fc50f58a409ed7edfb3d248fb48b",
+    "captured": "2026-10-17 14:27:41.224+00",
+    "authors": [
+      {
+        "lrlId": "15382",
+        "printedName": "Housley",
+        "role": "chief",
+        "authorOrder": 1
+      },
+      {
+        "lrlId": "15487",
+        "printedName": "Koran",
+        "role": "coauthor",
+        "authorOrder": 2
+      }
+    ]
+  },
+  {
+    "session": "2021-2022",
+    "identifier": "SF4556",
+    "url": "https://api.revisor.mn.gov/bills/v1/92/2022/0/SF/4556/",
+    "sha": "502789acc1fa1a12718af85e20d1f1eac79c6ffe50ffe3641cabc995ea477d8e",
+    "captured": "2026-10-17 18:04:21.005+00",
+    "authors": [
+      {
+        "lrlId": "15281",
+        "printedName": "Bigham",
+        "role": "chief",
+        "authorOrder": 1
+      }
+    ]
+  },
+  {
+    "session": "2023-2024",
+    "identifier": "SF2425",
+    "url": "https://api.revisor.mn.gov/bills/v1/93/2023/0/SF/2425/",
+    "sha": "19b2d942733c855457effe8b61f1eb0ab58b137e0aea715eae35bfa507baa8a6",
+    "captured": "2026-10-17 01:36:54.88+00",
+    "authors": [
+      {
+        "lrlId": "15382",
+        "printedName": "Housley",
+        "role": "coauthor",
+        "authorOrder": 3
+      },
+      {
+        "lrlId": "15556",
+        "printedName": "Coleman",
+        "role": "coauthor",
+        "authorOrder": 2
+      },
+      {
+        "lrlId": "15335",
+        "printedName": "Miller",
+        "role": "chief",
+        "authorOrder": 1
+      },
+      {
+        "lrlId": "15483",
+        "printedName": "Jasinski",
+        "role": "coauthor",
+        "authorOrder": 5
+      },
+      {
+        "lrlId": "15386",
+        "printedName": "Pratt",
+        "role": "coauthor",
+        "authorOrder": 4
+      }
+    ]
+  },
+  {
+    "session": "2023-2024",
+    "identifier": "SF3086",
+    "url": "https://api.revisor.mn.gov/bills/v1/93/2023/0/SF/3086/",
+    "sha": "9a8609b387894c483bcd72933dcda96967550e04629c270381ba62fed1c2ddb7",
+    "captured": "2026-10-17 04:34:53.431+00",
+    "authors": [
+      {
+        "lrlId": "15480",
+        "printedName": "Eichorn",
+        "role": "chief",
+        "authorOrder": 1
+      }
+    ]
+  },
+  {
+    "session": "2023-2024",
+    "identifier": "SF3101",
+    "url": "https://api.revisor.mn.gov/bills/v1/93/2023/0/SF/3101/",
+    "sha": "25633460edf99bef252438b8c53cc35d8a8448078eeee06d7c2569db0cc3089a",
+    "captured": "2026-10-17 04:35:10.682+00",
+    "authors": [
+      {
+        "lrlId": "15487",
+        "printedName": "Koran",
+        "role": "chief",
+        "authorOrder": 1
+      }
+    ]
+  },
+  {
+    "session": "2023-2024",
+    "identifier": "SF3803",
+    "url": "https://api.revisor.mn.gov/bills/v1/93/2024/0/SF/3803/",
+    "sha": "d392ff57d0c99778eac8c4e4d9819fe37b840447ec03912b7536f19cab3759ba",
+    "captured": "2026-10-17 04:57:16.909+00",
+    "authors": [
+      {
+        "lrlId": "15386",
+        "printedName": "Pratt",
+        "role": "coauthor",
+        "authorOrder": 2
+      },
+      {
+        "lrlId": "15556",
+        "printedName": "Coleman",
+        "role": "coauthor",
+        "authorOrder": 3
+      },
+      {
+        "lrlId": "15558",
+        "printedName": "Duckworth",
+        "role": "coauthor",
+        "authorOrder": 4
+      },
+      {
+        "lrlId": "15335",
+        "printedName": "Miller",
+        "role": "chief",
+        "authorOrder": 1
+      }
+    ]
+  },
+  {
+    "session": "2023-2024",
+    "identifier": "SF5330",
+    "url": "https://api.revisor.mn.gov/bills/v1/93/2024/0/SF/5330/",
+    "sha": "326ae1fa12b037f3c91e16f19198027310b243e7e592e8ac9308dbfd8271b1bc",
+    "captured": "2026-10-17 09:14:49.024+00",
+    "authors": [
+      {
+        "lrlId": "10142",
+        "printedName": "Dibble",
+        "role": "coauthor",
+        "authorOrder": 2
+      },
+      {
+        "lrlId": "10403",
+        "printedName": "Marty",
+        "role": "chief",
+        "authorOrder": 1
+      },
+      {
+        "lrlId": "15473",
+        "printedName": "Maye Quade",
+        "role": "coauthor",
+        "authorOrder": 3
+      },
+      {
+        "lrlId": "15537",
+        "printedName": "McEwen",
+        "role": "coauthor",
+        "authorOrder": 4
+      }
+    ]
+  },
+  {
+    "session": "2025-2026",
+    "identifier": "SF1124",
+    "url": "https://api.revisor.mn.gov/bills/v1/94/2025/0/SF/1124/",
+    "sha": "36078f319e978cc28a3bf01ba81592ffd88f8127e787258eca8c9a1e20be1bf8",
+    "captured": "2026-10-16 21:06:54.891+00",
+    "authors": [
+      {
+        "lrlId": "15382",
+        "printedName": "Housley",
+        "role": "coauthor",
+        "authorOrder": 2
+      },
+      {
+        "lrlId": "15386",
+        "printedName": "Pratt",
+        "role": "coauthor",
+        "authorOrder": 3
+      },
+      {
+        "lrlId": "15335",
+        "printedName": "Miller",
+        "role": "chief",
+        "authorOrder": 1
+      }
+    ]
+  },
+  {
+    "session": "2025-2026",
+    "identifier": "SF3152",
+    "url": "https://api.revisor.mn.gov/bills/v1/94/2025/0/SF/3152/",
+    "sha": "68ee7f1b56624cc1ddd4d7174f8d5da2a70391061d62192f0a9eab9b61fc1e66",
+    "captured": "2026-10-16 21:45:56.071+00",
+    "authors": [
+      {
+        "lrlId": "15386",
+        "printedName": "Pratt",
+        "role": "coauthor",
+        "authorOrder": 5
+      },
+      {
+        "lrlId": "15481",
+        "printedName": "Frentz",
+        "role": "chief",
+        "authorOrder": 1
+      },
+      {
+        "lrlId": "15486",
+        "printedName": "Klein",
+        "role": "coauthor",
+        "authorOrder": 3
+      },
+      {
+        "lrlId": "15382",
+        "printedName": "Housley",
+        "role": "coauthor",
+        "authorOrder": 4
+      },
+      {
+        "lrlId": "15335",
+        "printedName": "Miller",
+        "role": "coauthor",
+        "authorOrder": 2
+      }
+    ]
+  },
+  {
+    "session": "2025-2026",
+    "identifier": "SF4511",
+    "url": "https://api.revisor.mn.gov/bills/v1/94/2026/0/SF/4511/",
+    "sha": "b19ef6fb4413bee42126d427359b312b585c815349472ce0b62de8380a2243a4",
+    "captured": "2026-10-16 23:56:25.818+00",
+    "authors": [
+      {
+        "lrlId": "15541",
+        "printedName": "Rasmusson",
+        "role": "coauthor",
+        "authorOrder": 2
+      },
+      {
+        "lrlId": "15486",
+        "printedName": "Klein",
+        "role": "coauthor",
+        "authorOrder": 5
+      },
+      {
+        "lrlId": "10403",
+        "printedName": "Marty",
+        "role": "chief",
+        "authorOrder": 1
+      },
+      {
+        "lrlId": "15473",
+        "printedName": "Maye Quade",
+        "role": "coauthor",
+        "authorOrder": 4
+      },
+      {
+        "lrlId": "15466",
+        "printedName": "Kunesh",
+        "role": "coauthor",
+        "authorOrder": 3
+      }
+    ]
+  }
+]

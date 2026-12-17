@@ -2,6 +2,7 @@ import type {PoolClient} from 'pg';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 import receipts from './data/minnesota-senate-authorship-receipts.json';
 import gamblingReceipts from './data/minnesota-senate-gambling-authorship-receipts.json';
+import gamblingReceiptsB from './data/minnesota-senate-gambling-authorship-receipts-b.json';
 
 // Immutable projection of the twelve original Revisor XML bodies replayed through #1908.
 // No backend IDs, private roster rows, or source XML travel through the preview.
@@ -9,17 +10,22 @@ const verifiedAt='2026-12-17T21:57:39.000Z';
 const gamblingVerifiedAt='2026-12-17T22:47:22.000Z';
 const entries=[
  ...receipts.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt}))),
- ...gamblingReceipts.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:gamblingVerifiedAt})))
+ ...gamblingReceipts.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:gamblingVerifiedAt}))),
+ ...gamblingReceiptsB.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:'2026-12-17T23:21:52.000Z'})))
 ];
 const dated=[
+  {verifiedAt:'2026-12-17T23:22:15.000Z',lrlId:'15480',name:'Eichorn',session:'2025-2026',identifier:'SF410',
+   day:'2025-01-21',kind:'introduction',detail:'sole listed author at introduction',
+   url:'https://www.mnsenate.gov/journals/2025-2026/2025012100.pdf',
+   sha:'09341458eccbec3689ad9b5376d816704c0292b807c0b37443091fb930a2ca79',recordRef:'Printed p. 130 (PDF p. 24), introduction'},
   ...['15503','15375'].map((lrlId,i)=>({
-    lrlId, name:['Morrison','Dziedzic'][i], session:'2023-2024',identifier:'SF1',day:'2023-01-04', kind:'introduction',
+    verifiedAt, lrlId, name:['Morrison','Dziedzic'][i], session:'2023-2024',identifier:'SF1',day:'2023-01-04', kind:'introduction',
     detail:'listed as an original coauthor at introduction',
     url:'https://www.mnsenate.gov/journals/2023-2024/2023010402.pdf',
     sha:'25deddcfec84597df9e3e4382cca907f7e19d78f7a6db9a93d27ab60dbfd096e',recordRef:'Printed p. 70 (PDF p. 62), introduction'
   })),
   ...['15486','15481'].map((lrlId,i)=>({
-    lrlId, name:['Klein','Frentz'][i],session:'2025-2026',identifier:'SF757',day:'2025-03-27',kind:'chief-transfer',
+    verifiedAt, lrlId, name:['Klein','Frentz'][i],session:'2025-2026',identifier:'SF757',day:'2025-03-27',kind:'chief-transfer',
     detail:['changed from chief author to coauthor','changed from coauthor to chief author'][i],
     url:'https://www.mnsenate.gov/journals/2025-2026/20250327015.pdf',
     sha:'b242773db9e809d39664893fde9c179032976aa5213b36d49cff1f69e172da86',recordRef:'Printed p. 1113 (PDF p. 79), motion prevailed'
@@ -99,7 +105,7 @@ export async function readMinnesotaSenateAuthorshipReceipts(client:Pick<PoolClie
   for(const receipt of journal){
    const r=index.get(slot(receipt)+':'+receipt.day);
    if(!r)continue;
-   const usableAfter=usability(r.identityKnown,receipt.day+'T23:59:59.999Z');
+   const usableAfter=usability(r.identityKnown,receipt.day+'T23:59:59.999Z',receipt.verifiedAt);
    if(!usableAfter)continue;
    out.push({key:'author-journal:'+slot(receipt)+':'+receipt.day+':'+target.lrlId,family:'bill_authorship',
     lrlId:target.lrlId,proposalKey:r.billId,source:{url:receipt.url,sha256:receipt.sha,recordRef:receipt.recordRef},
