@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {previewProjectedMinnesotaCfbReportInput as prep} from '../src/forecasting/minnesota-cfb-report-original-input';
+import newBatch from '../data/evidence/mn-cfb-report-input-senate-batch-20261216.json';
 import {previewRetainedMinnesotaInput} from '../src/forecasting/minnesota-input-corpus';
 
 const cutoff='2026-12-17T00:00:00Z';
@@ -28,4 +29,30 @@ test('a fresh original CFB report does not leak before verification and reaches 
   const db={query:async(q:string)=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[t]:[]})};
   const retained=await previewRetainedMinnesotaInput(db as never,{membershipId:'m',billId:'b',cutoff});
   assert.deepEqual(retained.modelInput.observations,(await prep(args)).modelInput.observations);
+});
+
+test('nine further verified principal originals reach forecast input without changing prior proof timing',async()=>{
+  assert.equal(newBatch.records.length,9);
+  assert.equal(new Set(newBatch.records.map(r=>r.lrlId)).size,9);
+  const after='2026-12-17T02:10:00Z';
+  for(const record of newBatch.records){
+    const forMember={...args,lrlId:record.lrlId};
+    const early=await prep({...forMember,cutoff:newBatch.verifiedBy});
+    assert.deepEqual(early.modelInput.observations,[]);
+    assert.doesNotMatch(early.modelJson,new RegExp(record.filerRegistrationNumber));
+    const projected=await prep({...forMember,cutoff:after});
+    const [r]=projected.modelInput.observations;
+    assert.equal(projected.modelInput.observations.length,1);
+    assert.equal(r.financeReport?.endingCashCents,record.totals.endingCashCents);
+    assert.equal(r.financeReport?.loansOutstandingCents,record.totals.loansOutstandingCents);
+    assert.equal(r.financeReport?.versionKey,record.versionKey);
+    assert.equal(r.source.sha256,record.source.sha256);
+    assert.equal(r.choice,null);
+    assert.equal(r.proposalKey,null);
+    const member={legislatorId:'L',lrlId:record.lrlId,identifier:'SF999',sessionId:'S',sessionSlug:'2027-2028'};
+    const db={query:async(q:string)=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[member]:[]})};
+    const retained=await previewRetainedMinnesotaInput(db as never,{membershipId:'m',billId:'b',cutoff:after});
+    assert.deepEqual(retained.modelInput.observations.filter(x=>x.financeReport),[r]);
+  }
+  assert.equal((await prep({...args,cutoff:newBatch.verifiedBy})).modelInput.observations.length,1);
 });
