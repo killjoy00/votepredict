@@ -1,0 +1,48 @@
+{
+  "schema": "mn-house-journal-passage-enrichment-v1",
+  "session": "2021-2022",
+  "billIdentifier": "HF778",
+  "url": "https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=HF0778",
+  "contentSha256": "b58714a5f8e45040a40997a85e26d2a181f66d7044bbbac0933de10d1bb43150",
+  "historicalPublicBy": null,
+  "verifiedBy": "2026-12-17T16:50:08.326Z",
+  "events": [
+    {
+      "url": "https://www.house.mn.gov/cco/journals/2021-22/J0512108.pdf",
+      "sha256": "0627e8beb17106e689fffe192ef60100bf90b019f588fb78c86833d36ac1f17d",
+      "bytes": 194161,
+      "day": "2022-05-12",
+      "kind": "passage",
+      "pdfPages": [
+        16
+      ],
+      "printedPages": [
+        13100
+      ],
+      "yeaCount": 70,
+      "nayCount": 57,
+      "choiceCount": 127,
+      "eventId": "cdf401e7-f048-4ef8-a07f-71d4be69b2f9",
+      "oldQuestion": "CALENDAR FOR THE DAY Passage, as amended",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "stableBallotSha256": "24becc68086b26220d4b118c7b1ffbb0b5a4e7c902195131d50a95a052a62657",
+      "version": {
+        "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/versions/6/pdf/",
+        "sha256": "f6d1712f6b438386650926864fdbe8612779a7012b0b65cf972d4668bd62f03f",
+        "bytes": 840488,
+        "pages": [
+          1
+        ],
+        "key": "6th-engrossment",
+        "postedOn": "2022-05-13"
+      },
+      "versionHistory": {
+        "url": "https://www.revisor.mn.gov/bills/92/2021/0/HF/778/?body=House",
+        "sha256": "9436fe8cccb9eb4a47506785d0d73d8e2472251c050d300cf66bc7e715f596e8",
+        "bytes": 95494,
+        "pages": []
+      },
+      "printedBallotSha256": "ed369660746934618e738f9b588895c3d6d141ef944c758838318c3234f02edf"
+    }
+  ]
+}
