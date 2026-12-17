@@ -2,6 +2,7 @@ import type { PoolClient } from 'pg';
 import { readMinnesotaHouseOriginalInput } from './minnesota-house-original-input';
 import { readMinnesotaSenateOriginalInput } from './minnesota-senate-original-input';
 import { readMinnesotaAuthorshipOriginalInput } from './minnesota-authorship-original-input';
+import { readMinnesotaCfbReportOriginalInput } from './minnesota-cfb-report-original-input';
 import { readMinnesotaCandidateOriginalInput } from './minnesota-candidate-original-input';
 import { readMinnesotaMunicipalOriginalInput } from './minnesota-municipal-original-input';
 import { prepareMinnesotaForecastInput, type MinnesotaInputFamily, type MinnesotaInputObservation, type MinnesotaInputRequest } from './minnesota-input-preview';
@@ -108,6 +109,7 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
     if(t.lrlId){
       rows.push(...readMinnesotaMunicipalOriginalInput(t.lrlId));
       rows.push(...readMinnesotaCandidateOriginalInput(t.lrlId));
+      rows.push(...readMinnesotaCfbReportOriginalInput(t.lrlId));
       rows.push(...await readMinnesotaAuthorshipOriginalInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
       rows.push(...await readMinnesotaHouseOriginalInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
     }
