@@ -156,7 +156,7 @@ if __name__ == "__main__":
         records,holds=build(directory)
         print(json.dumps(dict(records=records,holds=holds),indent=2))
     else:
-        proof=json.loads(PROOF.read_text())
+        proof=json.loads((Path(sys.argv[2]) if len(sys.argv)>2 else PROOF).read_text())
         parsed={day:(source,events) for day,source,events in sources(directory)}
         for r in proof["records"]:
             source,events=parsed[r["day"]]

@@ -1,0 +1,864 @@
+{
+  "schema": "mn-senate-journal-passage-overlay-v1",
+  "verifiedBy": "2026-12-17T18:11:46.202Z",
+  "historicalPublicBy": null,
+  "legacySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "records": [
+    {
+      "billIdentifier": "HF4252",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 36,
+      "nayCount": 31,
+      "printedPages": [
+        10387
+      ],
+      "pdfPages": [
+        187
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "b7b93b9e2b604eafb5485351776af7800d2f603a95cd729e4b44110c321d7fe1",
+      "eventId": "b4a083fc-d47c-4a5c-8a78-6ffe38b0f5de",
+      "day": "2026-05-11",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260511072.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260511072.pdf",
+        "sha256": "ee015219e8bd7a55d81f9c6a187192d347f521b4b7e1e3f8c67e68ab06fd2067",
+        "bytes": 3072862
+      },
+      "stableBallotSha256": "f0b176e46b6eb49790872c6957c6c6aee4961c3515f04b07e4cee6b34c41cbf0"
+    },
+    {
+      "billIdentifier": "SF3699",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 34,
+      "nayCount": 33,
+      "printedPages": [
+        10404,
+        10405
+      ],
+      "pdfPages": [
+        204,
+        205
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "fbc931d57d11c935b902cb11951a55ac59025f8ec29481d475eb97762bb422d6",
+      "eventId": "6275895f-b622-45d8-add2-7225557f4e38",
+      "day": "2026-05-11",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260511072.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260511072.pdf",
+        "sha256": "ee015219e8bd7a55d81f9c6a187192d347f521b4b7e1e3f8c67e68ab06fd2067",
+        "bytes": 3072862
+      },
+      "stableBallotSha256": "e82ec3a613ff7e27b0c898557c62b7098ef42c2bd207e6c4586b7936b91491b7"
+    },
+    {
+      "billIdentifier": "HF1126",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 42,
+      "nayCount": 21,
+      "printedPages": [
+        7296
+      ],
+      "pdfPages": [
+        144
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "dcb8110e5e1ebc85bbe69ca878e98cdc4d08c759a14479b5f9396c6acaaf0632",
+      "eventId": "a42457e9-98a4-4f84-9930-a33276bf4b8c",
+      "day": "2023-05-10",
+      "session": "2023-2024",
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230510066.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230510066.pdf",
+        "sha256": "25ba21d9fb561c481ef73a5c162782ea204543cae8b2372418d5c7872735929d",
+        "bytes": 2212374
+      },
+      "stableBallotSha256": "ec03c7ef9fa48aa0e48033b94a34c530f36da068969a2581ad6fb1eda6a8d18f"
+    },
+    {
+      "billIdentifier": "HF1370",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 64,
+      "nayCount": 1,
+      "printedPages": [
+        7298,
+        7299
+      ],
+      "pdfPages": [
+        146,
+        147
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "dfb11ee657b59b610afc92b65a2f473564e641d30e6b21f650d67d7bc35d0a4b",
+      "eventId": "4520c693-ca46-4cce-a58b-cb04c1a52eee",
+      "day": "2023-05-10",
+      "session": "2023-2024",
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230510066.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230510066.pdf",
+        "sha256": "25ba21d9fb561c481ef73a5c162782ea204543cae8b2372418d5c7872735929d",
+        "bytes": 2212374
+      },
+      "stableBallotSha256": "a873c299be480326b90d29d543ff5a8805d3bc445ef8949390b0c86a98984ede"
+    },
+    {
+      "billIdentifier": "HF2073",
+      "question": "The question was taken on the repassage of the bill, as amended by the Conference Committee.",
+      "yeaCount": 34,
+      "nayCount": 30,
+      "printedPages": [
+        7294
+      ],
+      "pdfPages": [
+        142
+      ],
+      "outcome": "So the bill, as amended by the Conference Committee, was repassed and its title was agreed to.",
+      "printedBallotSha256": "76300c0886df12f9299d33072f2e2ec85aef3bc05897e0f377f216b27e0ac2f4",
+      "eventId": "d9d35f41-17e4-4cf8-8ee5-952ec7b3e5b1",
+      "day": "2023-05-10",
+      "session": "2023-2024",
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230510066.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230510066.pdf",
+        "sha256": "25ba21d9fb561c481ef73a5c162782ea204543cae8b2372418d5c7872735929d",
+        "bytes": 2212374
+      },
+      "stableBallotSha256": "57a3b402197889ba57bf796c27780f8999c5884c066d4a6d0b37c189af037c72"
+    },
+    {
+      "billIdentifier": "HF961",
+      "question": "The question was taken on the repassage of the bill, as amended by the Conference Committee.",
+      "yeaCount": 66,
+      "nayCount": 0,
+      "printedPages": [
+        8597
+      ],
+      "pdfPages": [
+        9
+      ],
+      "outcome": "So the bill, as amended by the Conference Committee, was repassed and its title was agreed to.",
+      "printedBallotSha256": "86e70f8ed5dfbf3406a9cfb10997b12f5d9fa2310c0e5d1e6b07ca2c4a51d162",
+      "eventId": "0becff8b-3fa5-476b-b416-d3c81ad355eb",
+      "day": "2022-05-20",
+      "session": "2021-2022",
+      "legacyUrl": "https://www.senate.mn/journals/2021-2022/20220520113.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2021-2022/20220520113.pdf",
+        "sha256": "bcdffbb63d711ba36b6613103f2daef2610ca3eabd0bb44aa916bbb06383a591",
+        "bytes": 669374
+      },
+      "stableBallotSha256": "883e7ac623e628e29f918ce42c995267bd4e1a6d24f536ebb13e7e3252c281be"
+    },
+    {
+      "billIdentifier": "HF4240",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 36,
+      "nayCount": 28,
+      "printedPages": [
+        10568,
+        10569
+      ],
+      "pdfPages": [
+        32,
+        33
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "bd3ff17b53ed75e5df3a91822e3c5cc76a690d5a01d418a41da7de17dca8f0f1",
+      "eventId": "d1b2f105-6028-4178-981e-54f907b765ea",
+      "day": "2026-05-13",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260513074.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260513074.pdf",
+        "sha256": "8181c0e8ba2719f2dfd2caf3298e7fcc79ad24151283bdae1527c1d3a81e3068",
+        "bytes": 952763
+      },
+      "stableBallotSha256": "c7990cfa0930969647ca53aef1c9e1f4765ef79b9643ad3a6ccaed2072de3728"
+    },
+    {
+      "billIdentifier": "HF3437",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 67,
+      "nayCount": 0,
+      "printedPages": [
+        8541,
+        8542
+      ],
+      "pdfPages": [
+        349,
+        350
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "648fdd6f4dbe0b35531a7ef3285e916d7cf66aa572e75eb509f6b5dbec3514e9",
+      "eventId": "adb87c8b-325f-40bf-8ab0-1dbfe6080cd7",
+      "day": "2026-04-20",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260420060.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260420060.pdf",
+        "sha256": "a0f683c165390e6522f9f393c4e6e637284adf96baaad39b89e7da923daddbfe",
+        "bytes": 5143574
+      },
+      "stableBallotSha256": "f990c2e8e74aec79f5e61978468791d58668de6c38c87deb692467a27ee00790"
+    },
+    {
+      "billIdentifier": "SF4555",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 35,
+      "nayCount": 32,
+      "printedPages": [
+        8539
+      ],
+      "pdfPages": [
+        347
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "a73982cf52c5437852cbfcf676548c050df0a31bd06842cbf7b15a96b792c47d",
+      "eventId": "bc1f64b8-b419-4fe3-b997-3a3be02eb51d",
+      "day": "2026-04-20",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260420060.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260420060.pdf",
+        "sha256": "a0f683c165390e6522f9f393c4e6e637284adf96baaad39b89e7da923daddbfe",
+        "bytes": 5143574
+      },
+      "stableBallotSha256": "11f9a7ae097c8ec048e101a3cd59f539832c1ec1aa2d3bd1cbd46e05a672dae7"
+    },
+    {
+      "billIdentifier": "SF4561",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 67,
+      "nayCount": 0,
+      "printedPages": [
+        8525,
+        8526
+      ],
+      "pdfPages": [
+        333,
+        334
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "648fdd6f4dbe0b35531a7ef3285e916d7cf66aa572e75eb509f6b5dbec3514e9",
+      "eventId": "431ea2b9-f46d-4d3e-b2df-0356e8053c1b",
+      "day": "2026-04-20",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260420060.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260420060.pdf",
+        "sha256": "a0f683c165390e6522f9f393c4e6e637284adf96baaad39b89e7da923daddbfe",
+        "bytes": 5143574
+      },
+      "stableBallotSha256": "f990c2e8e74aec79f5e61978468791d58668de6c38c87deb692467a27ee00790"
+    },
+    {
+      "billIdentifier": "HF3454",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 65,
+      "nayCount": 2,
+      "printedPages": [
+        14418
+      ],
+      "pdfPages": [
+        486
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "f7c7d1cd3fccde8a346cc65c84725c32aedef4d310f8014f1c19f90f24122e82",
+      "eventId": "4be81de8-66d0-4e01-8349-bff3cc969cd4",
+      "day": "2024-04-18",
+      "session": "2023-2024",
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20240418103.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240418103.pdf",
+        "sha256": "2f236a5c6c6effca00d6dfd927e25fa71c32c048a6d040639bfc6698a86a3a35",
+        "bytes": 7032756
+      },
+      "stableBallotSha256": "c5462126bb9d23b32a2135e3511e06388513bf754d43348c1288bdde97dd8e54"
+    },
+    {
+      "billIdentifier": "HF4252",
+      "question": "The question was taken on the repassage of the bill, as amended by the Conference Committee.",
+      "yeaCount": 52,
+      "nayCount": 14,
+      "printedPages": [
+        10903
+      ],
+      "pdfPages": [
+        89
+      ],
+      "outcome": "So the bill, as amended by the Conference Committee, was repassed and its title was agreed to.",
+      "printedBallotSha256": "203e479fe30930c71dd97441d6b4ac839c2870a353a568ba5ab2c9c606f58121",
+      "eventId": "5eb3e01f-9142-498b-86f5-a8c530dd150d",
+      "day": "2026-05-16",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260516077.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260516077.pdf",
+        "sha256": "96765b340cddd42c9ca9a023241785fc98f4bf24f6d20b08fb86cc690e265606",
+        "bytes": 1665621
+      },
+      "stableBallotSha256": "80a958e667db51844f0b7f3cee7f190024e6202c78ceb993a89e145e24d2c6d5"
+    },
+    {
+      "billIdentifier": "SF3432",
+      "question": "The question was taken on the repassage of the bill, as amended by the Conference Committee.",
+      "yeaCount": 59,
+      "nayCount": 8,
+      "printedPages": [
+        10863
+      ],
+      "pdfPages": [
+        49
+      ],
+      "outcome": "So the bill, as amended by the Conference Committee, was repassed and its title was agreed to.",
+      "printedBallotSha256": "634295c054452841cfff56e3747747dcd0dd8c4a8515a3411b0448b58009949b",
+      "eventId": "5d4cbc31-929f-4a87-93fa-35f0152c1eba",
+      "day": "2026-05-16",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260516077.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260516077.pdf",
+        "sha256": "96765b340cddd42c9ca9a023241785fc98f4bf24f6d20b08fb86cc690e265606",
+        "bytes": 1665621
+      },
+      "stableBallotSha256": "e2111803ed8200b022990ceaa757c67bedb7fee4b6d6006abf5361c49d0378df"
+    },
+    {
+      "billIdentifier": "SF4535",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 35,
+      "nayCount": 31,
+      "printedPages": [
+        9320,
+        9321
+      ],
+      "pdfPages": [
+        58,
+        59
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "558c97c6cdd3f132b0471b21fe10fa894ff343e69aea39b5d58c5b8c633dc075",
+      "eventId": "fb43973d-3bac-482f-b573-a3b076126d91",
+      "day": "2026-04-30",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260430067.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260430067.pdf",
+        "sha256": "ac889b640b686ae4d49f9d106e8f51706925ac98bb75abe5ca80451d16284361",
+        "bytes": 1176738
+      },
+      "stableBallotSha256": "2d5deb2ae3903ea1fd5197c68b917aa8342a2822853b1385ee27bcbbcbd28daa"
+    },
+    {
+      "billIdentifier": "HF4502",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 65,
+      "nayCount": 0,
+      "printedPages": [
+        9256,
+        9257
+      ],
+      "pdfPages": [
+        50,
+        51
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "e1cdc1e2f1742d6e89064e18b86c2b7dd3f0f9df60d06f8f6c3c09e08a906097",
+      "eventId": "4a21c026-882f-413c-9a74-5cd201683cab",
+      "day": "2026-04-29",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260429066.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260429066.pdf",
+        "sha256": "3ac0292f7ac6b68639efd9d0ece6ff84ef5099aec7e2714a51fa206649ac30b1",
+        "bytes": 1109161
+      },
+      "stableBallotSha256": "9889ea385e46783eb78fdc61038e6d852d8ec2fec27dbcf70af8a71548a1d073"
+    },
+    {
+      "billIdentifier": "SF4612",
+      "question": "The question was taken on the passage of the bill, as amended.",
+      "yeaCount": 34,
+      "nayCount": 32,
+      "printedPages": [
+        9236
+      ],
+      "pdfPages": [
+        30
+      ],
+      "outcome": "So the bill, as amended, was passed and its title was agreed to.",
+      "printedBallotSha256": "72da5cda5201e6700ce7c08eb6a73441e2e1d907117a382e9bbee79da9c70221",
+      "eventId": "c6b63a66-b89b-45ca-a272-5b27f38757d2",
+      "day": "2026-04-29",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260429066.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260429066.pdf",
+        "sha256": "3ac0292f7ac6b68639efd9d0ece6ff84ef5099aec7e2714a51fa206649ac30b1",
+        "bytes": 1109161
+      },
+      "stableBallotSha256": "2c5bda0ad65ff78d8e7fc720862e7dbd48066386b6710bc5a534945da5a49964"
+    }
+  ],
+  "holds": [
+    {
+      "day": "2026-05-11",
+      "bill": "HF3426",
+      "eventId": "6d20fd77-bf6f-44c9-a2ef-18c8184cb57d",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-11",
+      "bill": "HF3426",
+      "eventId": "936bc4f3-73a7-483c-8997-e8e44d037dd9",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-11",
+      "bill": "HF4252",
+      "eventId": "371afd59-ff58-4b6c-9f43-ef6fec008486",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-11",
+      "bill": "HF4987",
+      "eventId": "808f08c4-7356-4004-8f67-a915d3efefc0",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-11",
+      "bill": "HF4987",
+      "eventId": "9d432973-3702-4c5c-b4c5-ff6b16984bcb",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-11",
+      "bill": "SF3699",
+      "eventId": "7bee122b-52a0-48f8-b1c0-a1f32d1c6a80",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-11",
+      "bill": "SF3720",
+      "eventId": "0cc04a2c-7bde-40d6-a0d0-b82ec5c1465a",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-11",
+      "bill": "SF3720",
+      "eventId": "abe3b3ff-7e25-418c-9e4e-c4f35bbff155",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-11",
+      "bill": "SF856",
+      "eventId": "1269ba54-a128-4a1a-b7d6-a9ce533b3eb2",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2023-05-10",
+      "bill": "HF1126",
+      "eventId": "a33b4638-2197-4e3c-bc10-fdd5f071e818",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2023-05-10",
+      "bill": "HF1370",
+      "eventId": "ac70d7ba-cc05-477e-ba07-e24905695dc7",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2023-05-10",
+      "bill": "HF1999",
+      "eventId": "4f0c80cb-0f2b-4b63-b8a7-3836e754b4b5",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2023-05-10",
+      "bill": "HF1999",
+      "eventId": "fafa58d6-95f2-4647-8b19-a0929180c26b",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2023-05-10",
+      "bill": "HF2073",
+      "eventId": "105a399e-cdde-4ee2-be11-7c44c1e36fdc",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2023-05-10",
+      "bill": "HF2073",
+      "eventId": "ae441102-48a5-4c6c-86a4-8555c22bcdd0",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2023-05-10",
+      "bill": "HF2204",
+      "eventId": "2d8176d8-988c-4d09-a8bb-bca5d4649280",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2023-05-10",
+      "bill": "HF2204",
+      "eventId": "5f8cfcdc-658a-47b4-8328-b6901e7e0dff",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2022-05-20",
+      "bill": "HF1829",
+      "eventId": "3ed93ba6-74e2-4fc1-b34c-f2d7d1aec754",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2022-05-20",
+      "bill": "HF2354",
+      "eventId": "cb54d942-a87d-4355-ac17-77c7e5068284",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2022-05-20",
+      "bill": "HF2665",
+      "eventId": "209a095a-d4d0-4c91-bff3-11be114b565c",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2022-05-20",
+      "bill": "HF2665",
+      "eventId": "b3a5fa31-390f-4610-9844-d15f243c8ac4",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2022-05-20",
+      "bill": "HF3249",
+      "eventId": "8142ba88-d175-4bf5-afed-00c0bf332dcd",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2022-05-20",
+      "bill": "HF3346",
+      "eventId": "52fc6d45-bbdb-4296-8275-81bcac41613c",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2022-05-20",
+      "bill": "SF3008",
+      "eventId": "f3889956-5bc9-4c8a-bf11-0716ab347220",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2022-05-20",
+      "bill": "SF3534",
+      "eventId": "46a2cb39-d0f9-4860-8c99-1edf3438eed8",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2022-05-20",
+      "bill": "SF702",
+      "eventId": "23730a5f-773b-491b-aaa5-79f96ed39e8f",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-13",
+      "bill": "HF1141",
+      "eventId": "27bdbd36-608f-41ea-8059-d23983a9cfd4",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-13",
+      "bill": "HF1141",
+      "eventId": "a77d85f7-64c6-4807-a8c4-e2938f13ae81",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-13",
+      "bill": "HF1141",
+      "eventId": "e6ddcbf6-2f4a-4131-ae70-671b4c2e7b23",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-13",
+      "bill": "HF3404",
+      "eventId": "399f5a51-32c6-474f-9c8c-be314840d0bc",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-13",
+      "bill": "HF3404",
+      "eventId": "48562d26-b56f-45f7-a15b-e1f83a606f59",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-13",
+      "bill": "HF4239",
+      "eventId": "26e3bbb0-b230-4199-980e-6f853b1b6572",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-13",
+      "bill": "SF3210",
+      "eventId": "3defa37d-9950-488d-bf6d-59641720ef54",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-13",
+      "bill": "SF3891",
+      "eventId": "41554778-7e9d-4327-95da-c57f3763396f",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-28",
+      "bill": "HF3676",
+      "eventId": "ae974e5a-bca7-4e2c-ba4a-5616c1d69295",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-28",
+      "bill": "HF3782",
+      "eventId": "0adfc375-4326-4fdf-9542-99bda3ed324f",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-28",
+      "bill": "HF3782",
+      "eventId": "58e49728-c11b-45a9-b896-e6403cf8d5fc",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-28",
+      "bill": "HF3827",
+      "eventId": "5015169a-2e82-40b9-9ad4-336d0f4237b4",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-28",
+      "bill": "HF3827",
+      "eventId": "895b3290-dd31-4cd5-ab2a-749e7d204e20",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-28",
+      "bill": "HF4133",
+      "eventId": "0a601090-f461-4801-b7f0-90b0b9e9fc28",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-28",
+      "bill": "SF2814",
+      "eventId": "8bd079a2-ecc3-4f59-bae1-ead338f638d3",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-28",
+      "bill": "SF3868",
+      "eventId": "3f9ecf5d-5b30-4e04-ada2-f16ed155c424",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-28",
+      "bill": "SF3887",
+      "eventId": "50da00a5-9c1a-4a60-925d-6856648fe641",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-20",
+      "bill": "HF3437",
+      "eventId": "a2930120-a991-4326-8ef0-1abe5a6a0d34",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-20",
+      "bill": "HF4241",
+      "eventId": "17859681-ab78-4dec-9591-6096a3e660dc",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-20",
+      "bill": "HF4241",
+      "eventId": "597fc778-f929-4a5a-a581-4740e9743350",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-20",
+      "bill": "SF1943",
+      "eventId": "bc3d55b8-81f5-4227-9b89-bb0845991668",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-20",
+      "bill": "SF1943",
+      "eventId": "ec19dd5e-a9f4-49c8-845c-f35210c7e450",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-20",
+      "bill": "SF4171",
+      "eventId": "53cc9799-655a-46ed-a978-b8af169d504b",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2024-04-18",
+      "bill": "HF3454",
+      "eventId": "bd2b778e-061d-4e75-b3c4-d0153874d82d",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2024-04-18",
+      "bill": "HF3925",
+      "eventId": "5113af73-d4a8-45b0-9ae3-3ff7b31f764b",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2024-04-18",
+      "bill": "HF3925",
+      "eventId": "ff6a2b86-6945-42c9-9d9c-ffb41771109c",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2024-04-18",
+      "bill": "HF4772",
+      "eventId": "c477bd2d-3f3d-4667-aa8b-71e5a6b4473b",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2024-04-18",
+      "bill": "SF2904",
+      "eventId": "e2f1e71d-0d96-43db-9ccf-31fce3f062e4",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2024-04-18",
+      "bill": "SF3204",
+      "eventId": "0d22670d-1170-430c-8ed7-64fcc68d31d4",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2024-04-18",
+      "bill": "SF3204",
+      "eventId": "77921dee-216b-4ac9-8114-89886a242692",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2024-04-18",
+      "bill": "SF4784",
+      "eventId": "55a9033d-5776-444e-91ef-036c897bb195",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-16",
+      "bill": "HF2433",
+      "eventId": "09e6614a-aa1a-4b61-a4bc-13c983df30da",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-16",
+      "bill": "HF3298",
+      "eventId": "2c245209-4ee1-4245-abb7-7007f46e2504",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-16",
+      "bill": "HF3825",
+      "eventId": "8e8ef7e3-2322-447c-8685-c46c4ca84958",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-16",
+      "bill": "HF3900",
+      "eventId": "7355e044-7b51-4860-b55c-5bbae4e2c8d4",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-16",
+      "bill": "HF4591",
+      "eventId": "1fc03235-9b0b-4af2-bc26-d6e03fb6bc69",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-05-16",
+      "bill": "SF4515",
+      "eventId": "71f69608-b2ad-480e-bc4b-b242161c711d",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-30",
+      "bill": "HF2358",
+      "eventId": "c90748fb-f94f-40cd-8ccb-0a84e8b00bf9",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-30",
+      "bill": "HF3970",
+      "eventId": "225699cf-2cb6-4feb-9696-12b4e9f68ed1",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-30",
+      "bill": "HF3970",
+      "eventId": "ad519035-7099-43ad-bcb7-a76781b194bd",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-30",
+      "bill": "HF4224",
+      "eventId": "ee051cba-25ae-49d8-98d6-e7097cfb1ea1",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-30",
+      "bill": "SF4367",
+      "eventId": "e90c266f-7a53-4fb4-a405-a2e1074873b2",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-30",
+      "bill": "SF4474",
+      "eventId": "93ab77cc-de3a-4ac6-8469-84c65be79df6",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-30",
+      "bill": "SF4511",
+      "eventId": "da0cde79-74d2-4d76-b31e-8bdbbe0ee95f",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-29",
+      "bill": "HF1606",
+      "eventId": "6c72d731-d5ad-48f3-8841-a7be63429568",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-29",
+      "bill": "HF3155",
+      "eventId": "e58bf6b2-3ee8-4653-897e-9103ed8d5841",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-29",
+      "bill": "HF3875",
+      "eventId": "a4eda57d-9d15-4b9e-9891-742b883cb95e",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-29",
+      "bill": "HF4052",
+      "eventId": "6358e618-a541-41fb-bde8-df455b670fff",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-29",
+      "bill": "HF4075",
+      "eventId": "968ca6f8-6263-44cf-a9e5-30eae8f076cd",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    },
+    {
+      "day": "2026-04-29",
+      "bill": "HF4188",
+      "eventId": "d7380d05-7730-485b-af76-d2fb834e2eab",
+      "reason": "original_question_tally_named_roll_identity_or_outcome_not_unique"
+    }
+  ]
+}
