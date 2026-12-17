@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import proof from '../data/evidence/mn-senate-journal-passage-batch-20261217.json';
+import {previewRetainedMinnesotaInput} from '../src/forecasting/minnesota-input-corpus';
+
+const after=new Date(Date.parse(proof.verifiedBy)+1).toISOString(),lrlId='15545';
+const base=proof.records.map(r=>({id:r.eventId,kind:'final_passage',subtype:null,proposalKey:'old-'+r.eventId,question:r.question,
+  excerpt:null,choice:'yea',url:r.legacyUrl,sha:proof.legacySha256,fetched:'2026-07-01T00:00:00Z',
+  admitted:'2026-07-01T00:00:00Z',published:null,event_day:r.day}));
+const first=proof.records[0];
+const match=(r:typeof first)=>({eventId:r.eventId,billId:'old-'+r.eventId,named:r.yeaCount+r.nayCount,distinctLrl:r.yeaCount+r.nayCount,
+  bound:r.yeaCount+r.nayCount,hash:r.stableBallotSha256,targetCount:1,targetLrl:'lrl:'+lrlId,choice:'yea',
+  voteId:r.eventId,choiceKnownAt:'2026-07-01T00:00:00Z'});
+async function run(cutoff=after,change?:Partial<ReturnType<typeof match>>){
+ const client={query:async(sql:string,args?:unknown[])=>{
+   if(sql.includes('SELECT l.id::text AS "legislatorId"'))
+    return {rows:[{legislatorId:'L',lrlId,identifier:'HF999',sessionId:'s',sessionSlug:'2027-2028'}]};
+   if(sql.includes('FROM member_votes mv JOIN memberships old'))return {rows:base};
+   if(sql.includes('AS "distinctLrl"')&&args?.[8]==='senate'){
+     const r=proof.records.find(q=>q.billIdentifier===args?.[0]&&q.day===args?.[3]&&q.question===args?.[4]);
+     return {rows:r?[{...match(r),...change}]:[]};
+   }
+   return {rows:[]};
+ }};
+ return (await previewRetainedMinnesotaInput(client as never,{membershipId:'m',billId:'new',cutoff}))
+   .modelInput.observations.filter(r=>r.proposalKey?.startsWith('old-'));
+}
+test('the scoped Senate batch reaches the later preview without new vote keys',async()=>{
+ assert.equal(proof.records.length,19);
+ assert.equal(proof.holds.length,44);
+ assert.equal(proof.records.reduce((sum,r)=>sum+r.yeaCount+r.nayCount,0),1264);
+ const out=await run();
+ assert.equal(out.length,19);
+ assert.deepEqual(new Set(out.map(r=>r.key)),new Set(base.map(r=>'vote:'+r.id)));
+ for(const row of out){
+   const r=proof.records.find(r=>'vote:'+r.eventId===row.key)!;
+   assert.equal(row.source.sha256,r.source.sha256);
+   assert.deepEqual(row.source.pages,r.pdfPages);
+ }
+});
+test('same cutoff, wrong exact roll or changed member choice is not promoted',async()=>{
+ for(const x of [await run(proof.verifiedBy),await run(after,{hash:'unknown'}),await run(after,{choice:'nay'}),
+   await run(after,{targetLrl:'lrl:9999'}),await run(after,{bound:0})])assert.deepEqual(x,[]);
+});

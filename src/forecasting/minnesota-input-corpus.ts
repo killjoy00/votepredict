@@ -1,5 +1,6 @@
 import type { PoolClient } from 'pg';
 import { readCertifiedMinnesotaRetainedEvidence } from './minnesota-certified-retained-input';
+import { enrichMinnesotaSenatePassageBatchInput } from './minnesota-senate-passage-batch-input';
 import { enrichMinnesotaSf2219JournalVotes } from './minnesota-sf2219-journal-input';
 import { readMinnesotaFinalPassageOriginalInput } from './minnesota-final-passage-original-input';
 import { readMinnesotaHearingStatementOriginalInput } from './minnesota-hearing-statement-original-input';
@@ -112,7 +113,9 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},recordedVotes):recordedVotes;
     const officialVotes=t.lrlId?await enrichMinnesotaSf2219JournalVotes(client,
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},annotatedVotes):annotatedVotes;
-    const rows=[...stored.rows.map(x=>normalize(x,t.lrlId,false)),...officialVotes,
+    const batchedVotes=t.lrlId?await enrichMinnesotaSenatePassageBatchInput(client,
+      {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},officialVotes):officialVotes;
+    const rows=[...stored.rows.map(x=>normalize(x,t.lrlId,false)),...batchedVotes,
       ...versions.rows.map((v):MinnesotaInputObservation=>({key:'version:'+v.id,family:'bill_version',lrlId:null,
        proposalKey:r.billId,source:{url:v.url,sha256:v.sha,recordRef:v.id},question:v.question,excerpt:null,
        choice:null,usableAfter:v.published?usable(v):null})),

@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Replay exact Senate passage placement, roll and result from official layout PDFs."""
+from datetime import datetime
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+Q = re.compile(r"The question was taken on the (?:final passage|passage|repassage) of (?:the bill|[HS]\.\s*F\.\s*No\.\s*\d+)(?:, as amended(?: by the Conference Committee)?)?\.")
+PLACE = re.compile(r"([HS])\.\s*F\.\s*No\.\s*(\d+) was read the third time(?:(?:, as amended(?: by the Conference Committee)?,)|(?:,))? and placed on its (?:final passage|repassage)\.$")
+TALLY = re.compile(r"The roll was called, and there were yeas (\d+) and nays (\d+), as follows:")
+OUTCOME = re.compile(r"So the bill(?:, as amended(?: by the Conference Committee)?,)? was (?:passed|repassed) and its title was agreed to\.")
+ODD = re.compile(r"^(\d+)(?:ST|ND|RD|TH) DAY\]\s+([A-Z]+, [A-Z]+ \d+, \d{4})\s+(\d+)$")
+EVEN = re.compile(r"^(\d+)\s+JOURNAL OF THE SENATE\s+\[(\d+)(?:ST|ND|RD|TH) DAY$")
+PROOF = Path(__file__).resolve().parent.parent / "data/evidence/mn-senate-journal-passage-batch-20261217.json"
+
+
+def norm(s):
+    return " ".join(s.replace("\u200b", "").split())
+
+
+def digest(rows):
+    return sha256(json.dumps(sorted(rows), separators=(",",":"), ensure_ascii=False).encode()).hexdigest()
+
+
+def parse(layout, day, legislative_day):
+    lines = []
+    for pdf_page, page in enumerate(layout.replace("\u200b", "").split("\f"), 1):
+        clean = [s for s in page.splitlines() if s.strip()]
+        if not clean:
+            continue
+        odd, even = ODD.fullmatch(norm(clean[0])), EVEN.fullmatch(norm(clean[0]))
+        if odd and int(odd[1]) == legislative_day and odd[2] == datetime.fromisoformat(day).strftime("%A, %B %d, %Y").replace(" 0", " ").upper():
+            printed = int(odd[3])
+        elif even and int(even[2]) == legislative_day:
+            printed = int(even[1])
+        else:
+            # A detached insert or damaged page cannot provide any part of a ballot.
+            lines.append(("<<PAGE BREAK UNPROVED>>", pdf_page, 0))
+            continue
+        lines.extend((l.strip(), pdf_page, printed) for l in clean[1:])
+
+    def at(n):
+        return norm(lines[n][0]) if n < len(lines) else "<<EOF>>"
+
+    def read_side(cursor, count, category):
+        heading = "Those who voted in the " + category + " were:"
+        if count == 0 and at(cursor) != heading:
+            return [], cursor
+        if at(cursor) != heading:
+            raise ValueError("missing exact heading")
+        cursor += 1
+        names = []
+        while len(names) < count:
+            row = lines[cursor]
+            if re.match(r"^(?:Pursuant|Those who|So |So,|<<)", norm(row[0])):
+                raise ValueError("named count does not match before next paragraph")
+            if not re.fullmatch("[A-Za-zÀ-ſ .’'–-]+", row[0]):
+                raise ValueError("unexpected name row character")
+            names.extend(norm(n) for n in re.split(r"\s{2,}", row[0]) if n.strip())
+            cursor += 1
+        if len(names) != count or len(set(names)) != count:
+            raise ValueError("unexpected named count or duplicate")
+        while at(cursor).startswith("Pursuant to Rule 40,"):
+            statement = at(cursor)
+            cursor += 1
+            while not statement.endswith("."):
+                statement += " " + at(cursor)
+                cursor += 1
+                if len(statement) > 1000 or "<<EOF>>" in statement:
+                    raise ValueError("proxy paragraph not bounded")
+            m = re.fullmatch(r"Pursuant to Rule 40, Senator (.+?) cast the (affirmative|negative) vote on behalf of the following Senators?: (.+)\.", statement)
+            if not m or m[2] != category or m[1] not in names:
+                raise ValueError("unbound proxy attribution")
+            for label in re.split(r",\s*(?:and\s+)?|\s+and\s+",m[3]):
+                if label not in names:
+                    raise ValueError("unbound proxy recipient")
+        return names, cursor
+
+    out = []
+    for i, (_, pdf_page, printed) in enumerate(lines):
+        question = at(i)
+        if not printed or not Q.fullmatch(question):
+            continue
+        placement = PLACE.search(" ".join(at(x) for x in range(max(0,i-3),i)))
+        if not placement:
+            continue
+        bill = placement[1]+"F"+placement[2]
+        explicit = re.search(r"of ([HS])\.\s*F\.\s*No\.\s*(\d+)",question)
+        if explicit and bill != explicit[1]+"F"+explicit[2]:
+            continue
+        tally = TALLY.fullmatch(at(i+1))
+        if not tally:
+            continue
+        y,n=map(int,tally.groups())
+        try:
+            yeas,cursor=read_side(i+2,y,"affirmative")
+            nays,cursor=read_side(cursor,n,"negative")
+            result=at(cursor)
+            outcome=OUTCOME.fullmatch(result)
+            if not outcome:
+                result += " "+at(cursor+1)
+                outcome=OUTCOME.fullmatch(result)
+            assert outcome and 1 <= y+n <= 67 and not set(yeas)&set(nays)
+            assert lines[cursor][1]-pdf_page<=2
+        except (AssertionError, IndexError, ValueError):
+            continue
+        names=[[x,"yea"] for x in yeas]+[[x,"nay"] for x in nays]
+        out.append(dict(billIdentifier=bill,question=question,yeaCount=y,nayCount=n,printedPages=list(dict.fromkeys((printed,lines[cursor][2]))),
+                        pdfPages=list(range(pdf_page,lines[cursor][1]+1)),outcome=result,printedBallotSha256=digest(names),names=names))
+    return out
+
+
+def sources(directory):
+    for day,url in (line.split() for line in (directory/"targets.txt").read_text().splitlines()):
+        path=directory/(day+".pdf")
+        body=path.read_bytes()
+        assert re.fullmatch(r"https://www\.mnsenate\.gov/journals/\d{4}-\d{4}/"+day.replace("-","")+r"\d{2,3}\.pdf",url)
+        assert body.startswith(b"%PDF-")
+        layout=subprocess.check_output(["pdftotext","-layout",str(path),"-"],text=True)
+        yield day,dict(url=url,sha256=sha256(body).hexdigest(),bytes=len(body)),parse(layout,day,int(url.split("/")[-1][8:-4]))
+
+
+def build(directory):
+    records,holds=[],[]
+    for day,original,parsed in sources(directory):
+        old=json.loads((directory/("db-"+day+".json")).read_text())
+        for r in old:
+            choices=r["ballot"] or []
+            identifiers=[row[2] for row in choices]
+            paper_names=[[n,c] for n,c,_ in choices]
+            candidates=[e for e in parsed if e["billIdentifier"]==r["identifier"] and e["question"]==r["motion_text"] and
+                        e["yeaCount"]==r["yea_count"] and e["nayCount"]==r["nay_count"] and
+                        e["printedBallotSha256"]==digest(paper_names)]
+            if (len(candidates)!=1 or r["passed"] is not True or len(choices)!=r["yea_count"]+r["nay_count"] or
+                len(set(identifiers))!=len(choices) or not all(isinstance(k,str) and re.fullmatch(r"lrl:[1-9][0-9]*",k) for k in identifiers)):
+                holds.append(dict(day=day,bill=r["identifier"],eventId=r["id"],reason="original_question_tally_named_roll_identity_or_outcome_not_unique"))
+                continue
+            e={k:v for k,v in candidates[0].items() if k!="names"}
+            records.append(dict(**e,eventId=r["id"],day=day,session=r["session"],legacyUrl=r["source_url"],
+                                source=original,stableBallotSha256=digest([[k,c] for n,c,k in choices])))
+    # The same official printed roll can never promote two legacy events.
+    keys=[(r["source"]["url"],r["billIdentifier"],tuple(r["printedPages"]),r["printedBallotSha256"]) for r in records]
+    for i in reversed(range(len(records))):
+        if keys.count(keys[i])!=1:
+            hold=records.pop(i)
+            holds.append(dict(day=hold["day"],bill=hold["billIdentifier"],eventId=hold["eventId"],reason="duplicate_legacy_event_for_same_official_roll"))
+    return records,holds
+
+
+if __name__ == "__main__":
+    directory=Path(sys.argv[1])
+    if len(sys.argv)>2 and sys.argv[2]=="--build-from-readonly":
+        records,holds=build(directory)
+        print(json.dumps(dict(records=records,holds=holds),indent=2))
+    else:
+        proof=json.loads(PROOF.read_text())
+        parsed={day:(source,events) for day,source,events in sources(directory)}
+        for r in proof["records"]:
+            source,events=parsed[r["day"]]
+            assert source==r["source"]
+            relevant=["billIdentifier","question","yeaCount","nayCount","printedPages","pdfPages","outcome","printedBallotSha256"]
+            matches=[e for e in events if all(r[k]==e[k] for k in relevant)]
+            assert len(matches)==1
+        print(json.dumps({"verifiedEvents":len(proof["records"]),"sourceHolds":len(proof["holds"])}))

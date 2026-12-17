@@ -1,0 +1,43 @@
+import type {PoolClient} from 'pg';
+import proof from '../../data/evidence/mn-senate-journal-passage-batch-20261217.json';
+import type {MinnesotaInputObservation} from './minnesota-input-preview';
+import {queryExactMinnesotaPassage} from './minnesota-final-passage-original-input';
+
+const digest=/^[0-9a-f]{64}$/;
+
+/** Original-source annotations of exact existing keys. Held legacy rows do not get a replacement hash. */
+export async function enrichMinnesotaSenatePassageBatchInput(client:Pick<PoolClient,'query'>,
+ target:{lrlId:string;legislatorId:string;cutoff:string},votes:readonly MinnesotaInputObservation[]){
+  const verified=Date.parse(proof.verifiedBy),cutoff=Date.parse(target.cutoff);
+  const out=[...votes];
+  if(proof.schema!=='mn-senate-journal-passage-overlay-v1'||proof.historicalPublicBy!==null||
+     !Number.isFinite(verified)||new Set(proof.records.map(r=>r.eventId)).size!==proof.records.length)
+    throw new Error('Invalid original Minnesota Senate passage batch');
+  if(!Number.isFinite(cutoff)||verified>=cutoff)return out;
+  for(const r of proof.records){
+    if(!digest.test(r.source.sha256)||!digest.test(r.stableBallotSha256)||!digest.test(r.printedBallotSha256)||
+       !Number.isSafeInteger(r.source.bytes)||r.source.bytes<1000||
+       r.source.url.replace('https://www.mnsenate.gov/','https://www.senate.mn/')!==r.legacyUrl||
+       !r.pdfPages.length||r.pdfPages.some(p=>!Number.isSafeInteger(p)||p<1))
+      throw new Error('Invalid original Minnesota Senate passage receipt');
+    const candidates=votes.flatMap((v,i)=>v.family==='final_passage'&&v.lrlId===target.lrlId&&
+      v.source.url===r.legacyUrl&&v.source.sha256===proof.legacySha256&&v.question===r.question&&v.choice!==null&&!v.hold?[i]:[]);
+    if(!candidates.length) continue;
+    const rows=await queryExactMinnesotaPassage(client,{billIdentifier:r.billIdentifier,session:r.session,
+      url:r.legacyUrl,day:r.day,question:r.question,yeaCount:r.yeaCount,nayCount:r.nayCount,
+      legislatorId:target.legislatorId,chamber:'senate',sourceHash:proof.legacySha256});
+    const [m]=rows,total=r.yeaCount+r.nayCount;
+    if(rows.length!==1||m.eventId!==r.eventId||m.named!==total||m.distinctLrl!==total||m.bound!==total||
+      m.hash!==r.stableBallotSha256||m.targetCount!==1||m.targetLrl!=='lrl:'+target.lrlId||!m.voteId)continue;
+    const matched=candidates.filter(i=>votes[i].key==='vote:'+m.voteId&&votes[i].proposalKey===m.billId&&votes[i].choice===m.choice);
+    if(matched.length!==1)continue;
+    const [i]=matched,prior=votes[i];
+    const usable=Math.max(verified,Date.parse(prior.usableAfter??''),Date.parse(m.choiceKnownAt??''));
+    if(!Number.isFinite(usable)||usable>=cutoff)continue;
+    out[i]={...prior,usableAfter:new Date(usable).toISOString(),
+      source:{url:r.source.url,sha256:r.source.sha256,pages:r.pdfPages,
+        recordRef:'Senate Journal printed '+r.printedPages.join('–')+'; '+r.day+' '+r.billIdentifier},
+      scope:'Exact recorded Senate passage question and official named roll. No standalone position on a provision or exact as-voted text is asserted.'};
+  }
+  return out;
+}
