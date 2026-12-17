@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import proof from '../data/evidence/mn-senate-journal-amendment-batch-20261217.json';
+import moreProof from '../data/evidence/mn-senate-journal-amendment-batch-20261217-b.json';
 import {enrichMinnesotaSenatePassageBatchInput} from '../src/forecasting/minnesota-senate-passage-batch-input';
 import type {MinnesotaInputObservation} from '../src/forecasting/minnesota-input-preview';
 
@@ -41,4 +42,24 @@ test('amendment receipt cannot overwrite a sourced copy, change identity, duplic
   const verified={...vote,source:{...vote.source,sha256:r.source.sha256}};
   assert.deepEqual(await enrichMinnesotaSenatePassageBatchInput(reader([match],()=>assert.fail('overwrite')),
     target,[verified]),[verified]);
+});
+
+test('second amendment batch keeps its own verification time and cannot relabel the first batch',async()=>{
+  const added=moreProof.records[0];
+  const n=added.yeaCount+added.nayCount;
+  const laterVote={...vote,question:added.question,source:{...vote.source,url:added.legacyUrl}};
+  const binding={...match,eventId:added.eventId,named:n,distinctLrl:n,bound:n,hash:added.stableBallotSha256};
+  const laterCutoff=new Date(Date.parse(moreProof.verifiedBy)+1).toISOString();
+  const read=reader([binding],(sql,args)=>{
+    assert.match(sql,/vote_kind='amendment'/);
+    assert.equal(args[10],added.amendmentPassed);
+  });
+  const out=await enrichMinnesotaSenatePassageBatchInput(read,{...target,cutoff:laterCutoff},[laterVote]);
+  assert.equal(out[0].usableAfter,moreProof.verifiedBy);
+  assert.equal(out[0].source.sha256,added.source.sha256);
+  assert.equal(out[0].key,laterVote.key);
+  assert.deepEqual(await enrichMinnesotaSenatePassageBatchInput(reader([binding],()=>assert.fail('future receipt')),
+    {...target,cutoff:moreProof.verifiedBy},[laterVote]),[laterVote]);
+  assert.equal(moreProof.records.length,37);
+  assert.equal(moreProof.records.reduce((s,r)=>s+r.yeaCount+r.nayCount,0),2450);
 });
