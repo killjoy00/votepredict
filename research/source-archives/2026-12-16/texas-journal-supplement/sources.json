@@ -1,0 +1,392 @@
+{
+  "index_sources": [
+    {
+      "id": "86h",
+      "url": "https://journals.house.texas.gov/hjrnl/86R/pdf/86RHISTORIES%26AUTHORS.pdf",
+      "sha256": "847c3769caff623d2476537840942294d0d5f32ca73b3bbc7faa0b82b935262b",
+      "bytes": 3987919
+    },
+    {
+      "id": "86s",
+      "url": "https://journals.senate.texas.gov/sjrnl/86R/pdf/86RSJHISTORIES.pdf",
+      "sha256": "665f0d6ccc195325b2b8c34c7fd373f54cc09d95c99e073e9ae59e099e0efd81",
+      "bytes": 2162766
+    },
+    {
+      "id": "89h",
+      "url": "https://journals.house.texas.gov/hjrnl/89R/pdf/HISTORIES%26AUTHORSonline.pdf",
+      "sha256": "bf5abf701a10143f3a419d23d58637a894ef530976363e14092a480de87b4ade",
+      "bytes": 6715155
+    }
+  ],
+  "daily_sources": [
+    {
+      "id": "86RDAY15FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY15FINAL.HTM",
+      "sha256": "b961b7170b62ef894b0a7805b7aa4f833a315e3162464ef1bd90a4a0e18425e9",
+      "bytes": 98004
+    },
+    {
+      "id": "86RDAY16FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY16FINAL.HTM",
+      "sha256": "c15cf689b84094b48bf3c7dca1521787c6341dd93080013942bee79a9897638f",
+      "bytes": 95979
+    },
+    {
+      "id": "86RDAY17FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY17FINAL.HTM",
+      "sha256": "5cc9079b8889d969520571dd203099bcde0fd94e259102ddd47f210cab5ea4b6",
+      "bytes": 147112
+    },
+    {
+      "id": "86RDAY31FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY31FINAL.HTM",
+      "sha256": "254b68849c5be3b42e26ad326a96f7e87dc0e810416f26971fae9b6e69b9a687",
+      "bytes": 83997
+    },
+    {
+      "id": "86RDAY32FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY32FINAL.HTM",
+      "sha256": "081abbf72182a192378f80ded76ca35d36687dc247360eb73252b3cafce35752",
+      "bytes": 189089
+    },
+    {
+      "id": "86RDAY34FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY34FINAL.HTM",
+      "sha256": "89ed76078f9b7f346e67492f3a11be9304480188224d89b1ea8f6cac9a446d11",
+      "bytes": 203467
+    },
+    {
+      "id": "86RDAY37FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY37FINAL.HTM",
+      "sha256": "c16c777108fa78338968adeca8604f055e73659186446177bfda509a1de51853",
+      "bytes": 112641
+    },
+    {
+      "id": "86RDAY40FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY40FINAL.HTM",
+      "sha256": "4c4ff88db88ccc8be7fad6199f713616ac5f9aa030fc59114a335c7610d153a1",
+      "bytes": 113505
+    },
+    {
+      "id": "86RDAY42FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY42FINAL.HTM",
+      "sha256": "47a4bb96233cccd5982d439233b36c8b13db87a5bdeb092c97a5cc44337ff2ed",
+      "bytes": 263191
+    },
+    {
+      "id": "86RDAY43FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY43FINAL.HTM",
+      "sha256": "b55f3076b7fe7cacc30035dfefa4dc2c4f78fba032ed390d5052a01989862afa",
+      "bytes": 317803
+    },
+    {
+      "id": "86RDAY44FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY44FINAL.HTM",
+      "sha256": "4b7036faeb53762b7a316290c9f02835fed0cb30d96269c4665c9db62e568fe3",
+      "bytes": 295652
+    },
+    {
+      "id": "86RDAY45FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY45FINAL.HTM",
+      "sha256": "dfaed45ced91fb99c327a0b42966d1a6c77d2c31e30a31a2e8e150125ba9df33",
+      "bytes": 110078
+    },
+    {
+      "id": "86RDAY47FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY47FINAL.HTM",
+      "sha256": "0a46c1793d4577bd125127404125e60e92d3767edb860d61fe6aa0a2aab44e28",
+      "bytes": 540301
+    },
+    {
+      "id": "86RDAY48FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY48FINAL.HTM",
+      "sha256": "11385b1300e1aa8ab059cc1f1d11a95d045c662b0b7e4ac90beea040d4158c04",
+      "bytes": 502551
+    },
+    {
+      "id": "86RDAY49FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY49FINAL.HTM",
+      "sha256": "1d09e68287a23a5c60ba66b762b9de7dfa9f96bc6ca4a596a5d2526bca53b4b5",
+      "bytes": 152713
+    },
+    {
+      "id": "86RDAY51FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY51FINAL.HTM",
+      "sha256": "ef21ee5d2ea143b6d246717ecbc4bd4dec8abe6941bc0f8e91593b420e6dd802",
+      "bytes": 692059
+    },
+    {
+      "id": "86RDAY53FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY53FINAL.HTM",
+      "sha256": "4fa077738c29af45a00d32fa9a9409d96e6bdd8367d857f709a0f95624a5df55",
+      "bytes": 173177
+    },
+    {
+      "id": "86RDAY56FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY56FINAL.HTM",
+      "sha256": "883b28a362cee1fbec8f772c6b6df4e0e8aa1d67fe78d99f768b5924ba7eb332",
+      "bytes": 480546
+    },
+    {
+      "id": "86RDAY57FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY57FINAL.HTM",
+      "sha256": "bec120c23da135b7c59838610460942f9517381f5d902131879a90fdcdb08d81",
+      "bytes": 668368
+    },
+    {
+      "id": "86RDAY58FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY58FINAL.HTM",
+      "sha256": "8af543da117e02c9e4fff8b6cf9d003081a482d8142d5b8fa0dc1c664ed4cb1f",
+      "bytes": 297726
+    },
+    {
+      "id": "86RDAY60FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY60FINAL.HTM",
+      "sha256": "baa5638956cdba51c05b2edf445ce9537c080f989f2c2c9c3ae86af8b2ed9f45",
+      "bytes": 590671
+    },
+    {
+      "id": "86RDAY61FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY61FINAL.HTM",
+      "sha256": "ce69cdfa50c0bf73a751e1619fb6f305ce59a3daf05cbc252c097ec93bb4058f",
+      "bytes": 723666
+    },
+    {
+      "id": "86RDAY62FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY62FINAL.HTM",
+      "sha256": "286db464adf644c6e0f238207d3568e9573ee381869c6f73a2a6832bbbe5d6d5",
+      "bytes": 819010
+    },
+    {
+      "id": "86RDAY63FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/86R/HTML/86RDAY63FINAL.HTM",
+      "sha256": "98c93a490e9328685af255ea131b2f325ed311ce97f60aeabd3ad9aadac59fe3",
+      "bytes": 651551
+    },
+    {
+      "id": "86RSJ03-18-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ03-18-F.HTM",
+      "sha256": "c8866d9fb6bdd09cab8b855ac7617a964c2a9086ac2f719b786ce227afdfc9aa",
+      "bytes": 121193
+    },
+    {
+      "id": "86RSJ03-19-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ03-19-F.HTM",
+      "sha256": "e11c5351d5bd428a1e0d12b9460bbedfcf32d02ecf8a9be213302fd31040c081",
+      "bytes": 137159
+    },
+    {
+      "id": "86RSJ04-01-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ04-01-F.HTM",
+      "sha256": "868f530a2187f00afd9f6d1652b9bd4cb5806678761ad5ae7c7069783d34b77d",
+      "bytes": 103382
+    },
+    {
+      "id": "86RSJ04-09-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ04-09-F.HTM",
+      "sha256": "0bf6605c66531172855244a87d317682bdf46a190d63cd973694cb41adc11bb5",
+      "bytes": 35608
+    },
+    {
+      "id": "86RSJ04-11-F1",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ04-11-F1.HTM",
+      "sha256": "9ae0b757ca1528f759d38e113a6c3b66f7b2c73ad09540dfe359f908d732a329",
+      "bytes": 299388
+    },
+    {
+      "id": "86RSJ04-17-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ04-17-F.HTM",
+      "sha256": "523f4613d730ce5b824ea6cb70233bcf2b9595c220324e66459214fec1c8af7a",
+      "bytes": 317988
+    },
+    {
+      "id": "86RSJ04-23-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ04-23-F.HTM",
+      "sha256": "e564805cd11b13d67de8b9fc6be7490683799d3b670b918dc320792ecb984f2e",
+      "bytes": 282882
+    },
+    {
+      "id": "86RSJ04-25-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ04-25-F.HTM",
+      "sha256": "c8f44bda06c6eed472db49ea7e9882237ef5ff039923b8c91ac298f240c82395",
+      "bytes": 156328
+    },
+    {
+      "id": "86RSJ04-26-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ04-26-F.HTM",
+      "sha256": "b4046edeb7b39040282e24e4c5ef55341f19b34bdaa7c7357f54a5d802ab8861",
+      "bytes": 90220
+    },
+    {
+      "id": "86RSJ04-29-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ04-29-F.HTM",
+      "sha256": "cd26b5dcdd56933b0812013700cafd12e1f30177044691eb0fa3b6605c1c5b05",
+      "bytes": 297731
+    },
+    {
+      "id": "86RSJ05-02-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ05-02-F.HTM",
+      "sha256": "9f7281639ae4b2e7aabf543eea40eaeb47b61a39989e0b9400944b6ecf80db9e",
+      "bytes": 205674
+    },
+    {
+      "id": "86RSJ05-03-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ05-03-F.HTM",
+      "sha256": "f5f27e29f000d72df920127f08431e7d84b96634d45107333dbd189f30525b5a",
+      "bytes": 90388
+    },
+    {
+      "id": "86RSJ05-03-F1",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ05-03-F1.HTM",
+      "sha256": "4de968b12a63740d34be634ac58758c9efc892d76ae632f80f885369c80b54ad",
+      "bytes": 40711
+    },
+    {
+      "id": "86RSJ05-07-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ05-07-F.HTM",
+      "sha256": "28a4780a3447e62c4878baa63caf9415e076bf772f6a9f657f6da809c8d11ee4",
+      "bytes": 534567
+    },
+    {
+      "id": "86RSJ05-07-F1",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ05-07-F1.HTM",
+      "sha256": "93bfedfa09c5a35d594aeb1c71696fbc579d884eeefef996555139ef71d4e8df",
+      "bytes": 159166
+    },
+    {
+      "id": "86RSJ05-27-F",
+      "url": "https://journals.senate.texas.gov/SJRNL/86R/HTML/86RSJ05-27-F.HTM",
+      "sha256": "22efec66ceb714857aaedac471678e089d4a4f68d121ab97335f4b49bce6fcb0",
+      "bytes": 245603
+    },
+    {
+      "id": "89RDAY32FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY32FINAL.HTM",
+      "sha256": "d556cccd8d0b9d378e738edcb898d7a489b2fd417cf62d03817f610e8f974503",
+      "bytes": 188652
+    },
+    {
+      "id": "89RDAY35FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY35FINAL.HTM",
+      "sha256": "45bf02e1e8f4dd4ec2c15aa3ea77348f0045684ae7a223efd51d6138543278d9",
+      "bytes": 103978
+    },
+    {
+      "id": "89RDAY49FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY49FINAL.HTM",
+      "sha256": "bea57d248816d4b6a5ef681f6d6f888fedd8e8f6e96907f24a504cb407a875d0",
+      "bytes": 440571
+    },
+    {
+      "id": "89RDAY52FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY52FINAL.HTM",
+      "sha256": "123c494507b6cc2a3e12831e8f168afb099a8fe6beedbc8a25a1f82c566ead78",
+      "bytes": 1121814
+    },
+    {
+      "id": "89RDAY53FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY53FINAL.HTM",
+      "sha256": "17219ed512d0429cb5281a773c19e8b355e89033bbc085a9f33904ed66b1cb97",
+      "bytes": 1096729
+    },
+    {
+      "id": "89RDAY54FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY54FINAL.HTM",
+      "sha256": "b016b577b0cbe4793f1d035343c498e809daaaa96844bb72aa065710ae56c1ad",
+      "bytes": 966117
+    },
+    {
+      "id": "89RDAY55FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY55FINAL.HTM",
+      "sha256": "5b3aac470ea9c17fffbe052f82a70eea14c11c0cc9c7d76bf0ccd6cc5ac38ece",
+      "bytes": 626883
+    },
+    {
+      "id": "89RDAY56FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY56FINAL.HTM",
+      "sha256": "8be61de2d4fe206e06fd5f9881add7aa712a840de37a56ba3f6498796dac8130",
+      "bytes": 547790
+    },
+    {
+      "id": "89RDAY59FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY59FINAL.HTM",
+      "sha256": "1978761bd7df99800de42fadc4db0881b7c72c67a3fca42fa8253ebb3b527f01",
+      "bytes": 753414
+    },
+    {
+      "id": "89RDAY60FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY60FINAL.HTM",
+      "sha256": "1cebc9846ad535036076f0f12fc48b5872c9d5c189b2a712a30230c5fd963f13",
+      "bytes": 782418
+    },
+    {
+      "id": "89RDAY61FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY61FINAL.HTM",
+      "sha256": "4de00a82846e76c2e23865132bb6e43ea5814ab3fc134c5f7561f4e535a1ea8a",
+      "bytes": 664823
+    },
+    {
+      "id": "89RDAY62FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY62FINAL.HTM",
+      "sha256": "7297d094c0d676737b62f4ea48fefdc9da50e892bdfd64025eafdbb3b232f7ee",
+      "bytes": 1103194
+    },
+    {
+      "id": "89RDAY63FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY63FINAL.HTM",
+      "sha256": "09b51003ebc5a0b85caef3449f99ea3da574afa9b286fcd8722005bde1bdeb8f",
+      "bytes": 1126290
+    },
+    {
+      "id": "89RDAY64FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY64FINAL.HTM",
+      "sha256": "966d71a0eb8975cc34e06ee4cea8b782358dcf56ad75e28c364a51b4159811c6",
+      "bytes": 1123593
+    },
+    {
+      "id": "89RDAY65FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY65FINAL.HTM",
+      "sha256": "253d03e36c00d654546bf6b2a88520fb05e85b4bc603cd81a0553d105d24aef5",
+      "bytes": 1210479
+    },
+    {
+      "id": "89RDAY66FINAL",
+      "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY66FINAL.HTM",
+      "sha256": "7f2c6e16817ffa013c60364fd2e28aa39ac05b33a73de7a4810cc0613c4a73fc",
+      "bytes": 633797
+    }
+  ],
+  "focus_sources": [
+    {
+      "file": "HB04132I.pdf",
+      "url": "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HB04132I.pdf",
+      "sha256": "34b93aedeb27aa8bde8d801dc15dacccf630ca666715651f617d799bb1148203",
+      "bytes": 110672
+    },
+    {
+      "file": "HB04172E.pdf",
+      "url": "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HB04172E.pdf",
+      "sha256": "f4e8332d7cfcb6213ce582d9ded30a5bc2cb04131ed9c33d46abd5dd8e990811",
+      "bytes": 131021
+    },
+    {
+      "file": "HB4132-history.html",
+      "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB4132&LegSess=89R",
+      "sha256": "483c34026c16df58ce94e614ae075e0bda8c8f32550d7fbf8fb24a0c397d4dd9",
+      "bytes": 42699
+    },
+    {
+      "file": "HB4172-history.html",
+      "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB4172&LegSess=89R",
+      "sha256": "748a81618fad9e0ff7e2befb8759334765cc3ce78aa90200d4bb19c24d8be1f0",
+      "bytes": 55578
+    },
+    {
+      "file": "89RSJ05-12-F.html",
+      "url": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-12-F.HTM",
+      "sha256": "56104958718540ae2d6ed020e6a5134ba2c1f8c9391f2c1981aa8d15fe82e50c",
+      "bytes": 694297
+    }
+  ]
+}
