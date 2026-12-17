@@ -33,3 +33,10 @@ test('does not promote surname collisions, term uncertainty or wrong bill, sourc
     assert.equal(qualifySenateAuthorshipPilot({...row,...change},'15486'),null);
   }
 });
+
+test('Revisor URL uses the verified introduction calendar year in the exact session',()=>{
+ const even={...row,url:row.url.replace('/2023/','/2024/'),introducedOn:'2024-04-08'};
+ assert.ok(qualifySenateAuthorshipPilot(even,'15486'));
+ assert.equal(qualifySenateAuthorshipPilot({...even,url:row.url},'15486'),null);
+ assert.equal(qualifySenateAuthorshipPilot({...even,introducedOn:'2025-01-01'},'15486'),null);
+});

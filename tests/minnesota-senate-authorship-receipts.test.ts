@@ -59,3 +59,12 @@ test('each formerly undated SF1 coauthor has a separate Jan 4 journal record',as
   assert.match(rows[0].source.recordRef,/p\. 70/);
  }
 });
+
+test('issue-focused originals preserve their later verification clock and are distinct from baseline originals',async()=>{
+ const client=makeClient((_sql,items)=>items.map((r,i)=>({...r,id:'id'+i,sourceId:'source'+i,billId:r.session+':'+r.identifier,identityKnown:'2026-12-17T21:00:00Z'})));
+ const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15486',legislatorId:'test'});
+ const late=rows.find(r=>r.proposalKey==='2023-2024:SF5354');
+ assert.ok(late);
+ assert.equal(late.usableAfter,'2026-12-17T22:47:22.000Z');
+ assert.ok(rows.some(r=>r.key.startsWith('author:')&&r.usableAfter==='2026-12-17T21:57:39.000Z'));
+});

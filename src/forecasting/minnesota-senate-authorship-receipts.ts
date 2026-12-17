@@ -1,11 +1,16 @@
 import type {PoolClient} from 'pg';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 import receipts from './data/minnesota-senate-authorship-receipts.json';
+import gamblingReceipts from './data/minnesota-senate-gambling-authorship-receipts.json';
 
 // Immutable projection of the twelve original Revisor XML bodies replayed through #1908.
 // No backend IDs, private roster rows, or source XML travel through the preview.
 const verifiedAt='2026-12-17T21:57:39.000Z';
-const entries=receipts.flatMap(({authors,...source})=>authors.map(row=>({...source,...row})));
+const gamblingVerifiedAt='2026-12-17T22:47:22.000Z';
+const entries=[
+ ...receipts.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt}))),
+ ...gamblingReceipts.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:gamblingVerifiedAt})))
+];
 const dated=[
   ...['15503','15375'].map((lrlId,i)=>({
     lrlId, name:['Morrison','Dziedzic'][i], session:'2023-2024',identifier:'SF1',day:'2023-01-04', kind:'introduction',
@@ -78,7 +83,7 @@ export async function readMinnesotaSenateAuthorshipReceipts(client:Pick<PoolClie
    const r=index.get(xmlKey(receipt));
    if(!r||r.sha!==receipt.sha||r.url!==receipt.url||r.captured!==receipt.captured||r.role!==receipt.role||
       r.printedName!==receipt.printedName)continue;
-   const usableAfter=usability(receipt.captured,r.identityKnown);
+   const usableAfter=usability(receipt.captured,r.identityKnown,receipt.verifiedAt);
    if(!usableAfter)continue;
    out.push({key:'author:'+r.id,family:'bill_authorship',lrlId:target.lrlId,proposalKey:r.billId,
     source:{url:receipt.url,sha256:receipt.sha,recordRef:'Revisor XML snapshot '+r.sourceId+'; Senate author order '+receipt.authorOrder},
