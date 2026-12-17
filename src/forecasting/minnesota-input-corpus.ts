@@ -1,3 +1,4 @@
+import {readMinnesotaSenateAuthorshipPilot} from './minnesota-senate-authorship-preview';
 import type { PoolClient } from 'pg';
 import { readCertifiedMinnesotaRetainedEvidence } from './minnesota-certified-retained-input';
 import { enrichMinnesotaSenatePassageBatchInput } from './minnesota-senate-passage-batch-input';
@@ -115,11 +116,13 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},annotatedVotes):annotatedVotes;
     const batchedVotes=t.lrlId?await enrichMinnesotaSenatePassageBatchInput(client,
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},officialVotes):officialVotes;
-    const rows=[...stored.rows.map(x=>normalize(x,t.lrlId,false)),...batchedVotes,
+    const senateAuthors=t.lrlId?await readMinnesotaSenateAuthorshipPilot(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}):[];
+    const boundAuthorIds=new Set(senateAuthors.map(row=>row.key));
+    const rows=[...senateAuthors,...stored.rows.map(x=>normalize(x,t.lrlId,false)),...batchedVotes,
       ...versions.rows.map((v):MinnesotaInputObservation=>({key:'version:'+v.id,family:'bill_version',lrlId:null,
        proposalKey:r.billId,source:{url:v.url,sha256:v.sha,recordRef:v.id},question:v.question,excerpt:null,
        choice:null,usableAfter:v.published?usable(v):null})),
-      ...authors.rows.map((a):MinnesotaInputObservation=>({key:'author:'+a.id,family:'bill_authorship',lrlId:t.lrlId,
+      ...authors.rows.filter(a=>!boundAuthorIds.has('author:'+a.id)).map((a):MinnesotaInputObservation=>({key:'author:'+a.id,family:'bill_authorship',lrlId:t.lrlId,
        proposalKey:r.billId,source:{url:a.url,sha256:a.sha,recordRef:a.id},question:a.question,excerpt:null,
        // A mutable current snapshot association does not prove when its attribution was known.
        choice:null,usableAfter:null,hold:'public_timing_unproved'}))];
