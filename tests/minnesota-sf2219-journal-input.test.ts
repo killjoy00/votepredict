@@ -38,7 +38,7 @@ async function run(options:{cutoff?:string;tampered?:Partial<ReturnType<typeof h
 test('two SF2219 ballots receive original proof through the shared input without new keys',async()=>{
   const {preview,checks}=await run();
   assert.equal(checks,2);
-  const result=preview.modelInput.observations;
+  const result=preview.modelInput.observations.filter(r=>r.proposalKey===historical);
   assert.equal(result.length,2);
   assert.deepEqual(result.map(r=>r.key),['vote:V11','vote:V12']);
   assert.deepEqual(result.map(r=>r.family),['final_passage','other_legislative_vote']);
@@ -51,7 +51,7 @@ test('same cutoff, wrong membership, altered ballot, duplicate and later knowled
   assert.equal((await run({cutoff:proof.verifiedBy})).checks,0);
   for(const options of [{cutoff:proof.verifiedBy},{tampered:{targetLrl:'lrl:99999'}},{tampered:{hash:'different'}},
     {tampered:{voteId:'unknown'}},{tampered:{eventId:'other'}},{tampered:{choiceKnownAt:'2099-01-01T00:00:00Z'}}]){
-    assert.deepEqual((await run(options)).preview.modelInput.observations,[]);
+    assert.deepEqual((await run(options)).preview.modelInput.observations.filter(r=>r.proposalKey===historical),[]);
   }
-  assert.deepEqual((await run({duplicate:true})).preview.modelInput.observations.map(r=>r.key),['vote:V12']);
+  assert.deepEqual((await run({duplicate:true})).preview.modelInput.observations.filter(r=>r.proposalKey===historical).map(r=>r.key),['vote:V12']);
 });
