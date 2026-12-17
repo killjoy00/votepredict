@@ -34,7 +34,7 @@ export async function enrichMinnesotaHousePassageOriginals(client:Pick<PoolClien
       const history='versionHistory' in e?e.versionHistory:null;
       if((edition&&!history)||[edition,history].some(d=>d&&(!/^https:\/\//.test(d.url)||!/^[a-f0-9]{64}$/.test(d.sha256)||!d.bytes)))
         throw new Error('Invalid exact House as-passed edition proof');
-      const supportingOriginals=[{url:original.url,sha256:original.contentSha256,pages:[]}];
+      const supportingOriginals:NonNullable<MinnesotaInputObservation['source']['supportingOriginals']>=[{url:original.url,sha256:original.contentSha256,pages:[]}];
       for(const d of [edition,history])if(d)supportingOriginals.push({url:d.url,sha256:d.sha256,pages:d.pages});
       out[i]={...prior,question:e.question,usableAfter:new Date(usable).toISOString(),
         source:{url:e.url,sha256:e.sha256,pages:e.pdfPages,recordRef:`House Journal printed ${e.printedPages.join('–')}; ${e.day} ${e.kind}`,
