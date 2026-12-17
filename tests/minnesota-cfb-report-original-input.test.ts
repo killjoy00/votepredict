@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {previewProjectedMinnesotaCfbReportInput as prep} from '../src/forecasting/minnesota-cfb-report-original-input';
+import houseDec17Batch from '../data/evidence/mn-cfb-report-input-house-dec17.json';
 import dec17Batch from '../data/evidence/mn-cfb-report-input-senate-dec17.json';
 import newBatch from '../data/evidence/mn-cfb-report-input-senate-batch-20261216.json';
 import {previewRetainedMinnesotaInput} from '../src/forecasting/minnesota-input-corpus';
@@ -82,4 +83,35 @@ test('27 further verified principal originals reach forecast input without chang
     assert.deepEqual(retained.modelInput.observations.filter(x=>x.financeReport),[r]);
   }
   assert.equal((await prep({...args,cutoff:dec17Batch.verifiedBy})).modelInput.observations.length,1);
+});
+
+test('31 verified House originals appear in both input paths only after verification',async()=>{
+  const all=[...houseDec17Batch.records,...dec17Batch.records,...newBatch.records];
+  assert.equal(houseDec17Batch.records.length,31);
+  assert.equal(new Set(all.map(r=>r.versionKey)).size,all.length);
+  const after=new Date(Date.parse(houseDec17Batch.verifiedBy)+1).toISOString();
+  for(const record of houseDec17Batch.records){
+    const forMember={...args,lrlId:record.lrlId};
+    const early=await prep({...forMember,cutoff:houseDec17Batch.verifiedBy});
+    assert.deepEqual(early.modelInput.observations,[]);
+    const projected=await prep({...forMember,cutoff:after});
+    const [r]=projected.modelInput.observations;
+    assert.equal(projected.modelInput.observations.length,1);
+    assert.equal(r.financeReport?.versionKey,record.versionKey);
+    assert.equal(r.financeReport?.receivedOn,record.receivedOn);
+    assert.equal(r.source.sha256,record.source.sha256);
+    assert.deepEqual(r.source.pages,[1,2]);
+    for(const key of Object.keys(record.totals) as Array<keyof typeof record.totals>){
+      assert.equal(r.financeReport?.[key],record.totals[key]);
+    }
+    assert.equal(r.choice,null);
+    assert.equal(r.proposalKey,null);
+    const member={legislatorId:'L',lrlId:record.lrlId,identifier:'HF999',sessionId:'S',sessionSlug:'2027-2028'};
+    const db={query:async(q:string)=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[member]:[]})};
+    const retained=await previewRetainedMinnesotaInput(db as never,{membershipId:'m',billId:'b',cutoff:after});
+    const retainedEarly=await previewRetainedMinnesotaInput(db as never,{membershipId:'m',billId:'b',cutoff:houseDec17Batch.verifiedBy});
+    assert.deepEqual(retained.modelInput.observations.filter(x=>x.financeReport),[r]);
+    assert.deepEqual(retainedEarly.modelInput.observations.filter(x=>x.financeReport),[]);
+  }
+  assert.equal((await prep({...args,cutoff:houseDec17Batch.verifiedBy})).modelInput.observations.length,1);
 });
