@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import proof from '../data/evidence/mn-hf100-final-passage-original-20261216.json';
+import repassage from '../data/evidence/mn-hf100-conference-repassage-original-20261216.json';
 import {previewRetainedMinnesotaInput} from '../src/forecasting/minnesota-input-corpus';
 
 const scoped={legislatorId:'L',lrlId:'15485',identifier:'SF999',sessionId:'S',sessionSlug:'2027-2028'};
@@ -9,8 +10,8 @@ const exact={eventId:'official-event',billId:'historical-HF100',named:67,bound:6
 const later=new Date(Date.parse(proof.verifiedBy)+60_000).toISOString();
 const request={membershipId:'m-later',billId:'future-bill',cutoff:later};
 function preview(hits:unknown[],cutoff=later){
-  const query=async(q:string)=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[scoped]:
-    q.includes('AS "distinctLrl"')?hits:[]});
+  const query=async(q:string,args?:unknown[])=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[scoped]:
+    q.includes('AS "distinctLrl"')&&args?.[3]===proof.occurredOn?hits:[]});
   return previewRetainedMinnesotaInput({query} as never,{...request,cutoff});
 }
 test('exact original HF100 final passage reaches later input with historical bill and no inferred version',async()=>{
@@ -31,4 +32,21 @@ test('partial, competing or altered exact rolls never leak a choice',async()=>{
     assert.ok(r.audit.some(a=>a.family==='final_passage'));
   }
   assert.deepEqual((await preview([])).modelInput.observations,[]);
+});
+
+test('same historical bill carries separately named passage and conference repassage',async()=>{
+  const result={...exact,eventId:'conference-event',named:66,bound:66,distinctLrl:66,hash:repassage.lrlBallotSha256};
+  const query=async(q:string,args?:unknown[])=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[scoped]:
+    q.includes('AS "distinctLrl"')?args?.[3]===repassage.occurredOn?[result]:[exact]:[]});
+  const laterBoth=new Date(Date.parse(repassage.verifiedBy)+1000).toISOString();
+  const r=await previewRetainedMinnesotaInput({query} as never,{...request,cutoff:laterBoth});
+  const rows=r.modelInput.observations;
+  assert.equal(rows.length,2);
+  assert.equal(new Set(rows.map(p=>p.key)).size,2);
+  assert.ok(rows.every(p=>p.proposalKey==='historical-HF100'&&p.choice==='nay'));
+  const conference=rows.find(p=>p.question===repassage.question)!;
+  assert.deepEqual(conference.source.pages,[712,713]);
+  assert.match(conference.scope??'',/Distinct from report adoption and earlier passage/);
+  const before=await previewRetainedMinnesotaInput({query} as never,{...request,cutoff:repassage.verifiedBy});
+  assert.equal(before.modelInput.observations.length,1);
 });

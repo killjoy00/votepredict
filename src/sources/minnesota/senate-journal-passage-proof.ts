@@ -48,6 +48,9 @@ function validateLocator(e: ExactSenatePassageExpectation) {
 }
 const headerPattern = /^(?:\[?(\d{1,3})(?:ST|ND|RD|TH) DAY\s+JOURNAL OF THE SENATE\s+(\d{1,5})|(\d{1,5})\s+([A-Z]+, [A-Z]+ \d{1,2}, \d{4})\s+(\d{1,3})(?:ST|ND|RD|TH) DAY\])$/;
 const questionPattern = /^The question was taken on the ((?:final )?passage|repassage) of ([HS])\.\s*F\.\s*No\.\s*([1-9]\d{0,4})(, as amended)?\.$/;
+const conferenceQuestion = 'The question was taken on the repassage of the bill, as amended by the Conference Committee.';
+const conferencePlacement = /^([HS])\.\s*F\.\s*No\.\s*([1-9]\d{0,4}) was read the third time, as amended by the Conference Committee, and placed on its repassage\.$/;
+const conferenceOutcome = 'So the bill, as amended by the Conference Committee, was repassed and its title was agreed to.';
 const rollPattern = /^The roll was called, and there were yeas (\d{1,2}) and nays (\d{1,2}), as follows:$/;
 const yeaHeading = 'Those who voted in the affirmative were:';
 const nayHeading = 'Those who voted in the negative were:';
@@ -112,10 +115,18 @@ export function verifyExactSenateJournalPassageText(
     'reviewed printed page missing');
   const matches = lines.flatMap((line, i) => {
     const q = questionPattern.exec(line.value);
-    return q && q[2] + 'F' + Number(q[3]) === expectation.billIdentifier ? [{ line, i, q }] : [];
+    if(q && q[2] + 'F' + Number(q[3]) === expectation.billIdentifier)
+      return [{line,i,kind:q[1]==='repassage'?'repassage' as const:'passage' as const,amended:Boolean(q[4]),conference:false}];
+    if(line.value!==conferenceQuestion) return [];
+    const placement=conferencePlacement.exec(lines[i-1]?.value??'') ??
+      conferencePlacement.exec((lines[i-2]?.value??'')+' '+(lines[i-1]?.value??''));
+    if(placement && placement[1]+'F'+Number(placement[2])===expectation.billIdentifier &&
+       lines[i-1]?.pdfPage===line.pdfPage)
+      return [{line,i,kind:'repassage' as const,amended:true,conference:true}];
+    return [];
   });
   argument(matches.length === 1, 'no unique explicit bill question; same-day passage/repassage needs separate review');
-  const { line, i, q } = matches[0];
+  const {line,i,kind,amended,conference}=matches[0];
   argument(line.value === clean(expectation.question) && line.printedPage === expectation.questionPrintedPage,
     'reviewed literal question or page differs');
   const tally = rollPattern.exec(lines[i + 1]?.value ?? '');
@@ -189,11 +200,10 @@ export function verifyExactSenateJournalPassageText(
     cursor = read('nay', expectation.nayCount, cursor + 1);
   }
   const outcome = lines[cursor];
-  const kind = q[1] === 'repassage' ? 'repassage' : 'passage';
   argument(outcome && outcome.printedPage === expectation.resultPrintedPage
     && outcome.pdfPage - line.pdfPage === outcome.printedPage - line.printedPage
     && outcome.value === clean(expectation.result)
-    && exactOutcome(outcome.value, kind, Boolean(q[4])) === expectation.passed,
+    && (conference ? (outcome.value===conferenceOutcome ? true : undefined) : exactOutcome(outcome.value,kind,amended))===expectation.passed,
     'immediate exact same-window passage result absent or differs');
   for (let p = line.pdfPage; p <= outcome.pdfPage; p++) {
     argument(physicalToPrinted.get(p) === line.printedPage + p - line.pdfPage,
