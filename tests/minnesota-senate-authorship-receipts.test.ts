@@ -68,3 +68,15 @@ test('issue-focused originals preserve their later verification clock and are di
  assert.equal(late.usableAfter,'2026-12-17T22:47:22.000Z');
  assert.ok(rows.some(r=>r.key.startsWith('author:')&&r.usableAfter==='2026-12-17T21:57:39.000Z'));
 });
+
+test('SF410 Cohasset introduction uses the exact 2025 session and an independent journal cutoff',async()=>{
+ const client=makeClient((sql,items)=>sql.includes('p.day')?items.map(r=>({...r,billId:'sf410-cohasset-2025',identityKnown:'2026-12-17T20:00:00Z'})):[]);
+ const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15480',legislatorId:'test'});
+ const row=rows.find(r=>r.proposalKey==='sf410-cohasset-2025');
+ assert.ok(row);
+ assert.equal(row.key,'author-journal:2025-2026:SF410:2025-01-21:15480');
+ assert.match(row.question??'',/sole listed author/);
+ assert.equal(row.source.recordRef,'Printed p. 130 (PDF p. 24), introduction');
+ assert.equal(row.usableAfter,'2026-12-17T23:22:15.000Z');
+ assert.equal(row.choice,null);
+});
