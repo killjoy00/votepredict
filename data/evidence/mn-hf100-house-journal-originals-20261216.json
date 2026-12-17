@@ -1,0 +1,54 @@
+{
+  "schema": "mn-house-journal-passage-enrichment-v1",
+  "session": "2023-2024",
+  "billIdentifier": "HF100",
+  "url": "https://www.house.mn.gov/Votes/Details?SessionKey=300&BillNumber=HF0100",
+  "contentSha256": "dc7497495fcb352a93ab01ded791da593b3cdd6a4b5c5b60de8f3413b8e583cc",
+  "supportingBytes": 175129,
+  "verifiedBy": "2026-12-17T01:42:03Z",
+  "historicalPublicBy": null,
+  "events": [
+    {
+      "day": "2023-04-25",
+      "url": "https://www.house.mn.gov/cco/journals/2023-24/J0425056.pdf",
+      "sha256": "76b6a4fd8e94b64ba9f5e28a5c3ddc0f7655c4da0f22edb12ee59068dd707ff4",
+      "bytes": 1852741,
+      "pdfPages": [
+        166,
+        167
+      ],
+      "printedPages": [
+        6990,
+        6991
+      ],
+      "yeaCount": 71,
+      "nayCount": 59,
+      "kind": "passage",
+      "choiceCount": 130,
+      "oldQuestion": "MOTIONS AND RESOLUTIONS Passage, as amended",
+      "question": "The question was taken on the passage of the bill and the roll was called.",
+      "stableBallotSha256": "947abdc47f4abd6c1cf413a3e7354c6c8de7fbc72ad172df07b62e952aeead1c"
+    },
+    {
+      "day": "2023-05-18",
+      "url": "https://www.house.mn.gov/cco/journals/2023-24/J0518073.pdf",
+      "sha256": "0218e9151bbd9bba208725fe92ce3ab875cb17de14296133c565e12dfa93199c",
+      "bytes": 3956901,
+      "pdfPages": [
+        549,
+        550
+      ],
+      "printedPages": [
+        9561,
+        9562
+      ],
+      "yeaCount": 73,
+      "nayCount": 57,
+      "kind": "repassage",
+      "choiceCount": 130,
+      "oldQuestion": "CONFERENCE COMMITTEE REPORT Repassage, as amended by Conference",
+      "question": "The question was taken on the repassage of the bill and the roll was called.",
+      "stableBallotSha256": "3812e0b7704fe362bce3f14efb1ec02bdf2737c55bfba1a12f7b2a9b7e14b10d"
+    }
+  ]
+}

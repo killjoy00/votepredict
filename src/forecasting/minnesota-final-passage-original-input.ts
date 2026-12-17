@@ -7,19 +7,20 @@ const exactPassage=`
 SELECT ve.id::text AS "eventId",b.id::text AS "billId",
  x.named::int,x.distinct_lrl::int AS "distinctLrl",x.bound::int,x.hash,
  x.target_count::int AS "targetCount",x.target_lrl AS "targetLrl",
- x.choice,x.known::text AS "choiceKnownAt"
+ x.choice,x.vote_id AS "voteId",x.known::text AS "choiceKnownAt"
 FROM vote_events ve JOIN bills b ON b.id=ve.bill_id AND b.session_id=ve.session_id AND b.identifier=$1
 JOIN legislative_sessions s ON s.id=ve.session_id AND s.slug=$2
 JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-mn'
-JOIN chambers c ON c.id=ve.chamber_id AND c.jurisdiction_id=j.id AND c.slug='senate'
+JOIN chambers c ON c.id=ve.chamber_id AND c.jurisdiction_id=j.id AND c.slug=$9
 JOIN source_documents sd ON sd.id=ve.source_document_id AND sd.jurisdiction_id=j.id AND sd.source_url=$3
- AND sd.content_sha256='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+ AND sd.content_sha256=$10
 CROSS JOIN LATERAL (
  SELECT count(*) AS named,count(DISTINCT l.external_key) AS distinct_lrl,
    count(*) FILTER(WHERE l.external_key ~ '^lrl:[1-9][0-9]*$') AS bound,
    count(*) FILTER(WHERE l.id=$8::uuid) AS target_count,
    min(l.external_key) FILTER(WHERE l.id=$8::uuid) AS target_lrl,
    min(mv.choice) FILTER(WHERE l.id=$8::uuid) AS choice,
+   min(mv.id::text) FILTER(WHERE l.id=$8::uuid) AS vote_id,
    max(GREATEST(mv.created_at,ve.created_at,m.created_at)) FILTER(WHERE l.id=$8::uuid) AS known,
    encode(sha256(convert_to('['||coalesce(string_agg('['||to_json(l.external_key)::text||','||to_json(mv.choice)::text||']',','
       ORDER BY l.external_key COLLATE "C"),'')||']','UTF8')),'hex') hash
@@ -33,7 +34,15 @@ WHERE ve.occurred_on=$4::date AND ve.motion_text=$5 AND ve.yea_count=$6::int AND
  AND ve.is_passage AND ve.vote_kind='passage'
 LIMIT 2`;
 type Match={eventId:string;billId:string;named:number;distinctLrl:number;bound:number;hash:string;
-  targetCount:number;targetLrl:string|null;choice:string|null;choiceKnownAt:string|null};
+  targetCount:number;targetLrl:string|null;choice:string|null;voteId:string|null;choiceKnownAt:string|null};
+
+export async function queryExactMinnesotaPassage(client:Pick<PoolClient,'query'>,input:{
+  billIdentifier:string;session:string;url:string;day:string;question:string;yeaCount:number;nayCount:number;
+  legislatorId:string;chamber:'house'|'senate';sourceHash:string;
+}):Promise<Match[]>{
+  const {billIdentifier,session,url,day,question,yeaCount,nayCount,legislatorId,chamber,sourceHash}=input;
+  return (await client.query<Match>(exactPassage,[billIdentifier,session,url,day,question,yeaCount,nayCount,legislatorId,chamber,sourceHash])).rows;
+}
 
 /** Enrich the matching legacy, unhashed event at the input boundary; never edits its row. */
 export async function readMinnesotaFinalPassageOriginalInput(client:Pick<PoolClient,'query'>,
@@ -51,8 +60,8 @@ async function readExactPassage(client:Pick<PoolClient,'query'>,target:{legislat
      proof.asVotedVersionStatus!=='not_established_by_journal_roll'||proof.canonicalWriteAllowed!==false||
      proof.yeaCount+proof.nayCount!==proof.namedChoices||!Number.isFinite(Date.parse(proof.verifiedBy)))
     throw new Error('Invalid original final-passage receipt');
-  const rows=(await client.query<Match>(exactPassage,[proof.billIdentifier,proof.session,proof.url,proof.occurredOn,
-    proof.question,proof.yeaCount,proof.nayCount,target.legislatorId])).rows;
+  const rows=await queryExactMinnesotaPassage(client,{...proof,day:proof.occurredOn,legislatorId:target.legislatorId,chamber:'senate',
+    sourceHash:'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'});
   // A subsequently source-corrected event should come from the ordinary canonical reader, not this overlay.
   if(!rows.length)return [];
   const key=`final-passage:mn:senate:${proof.session}:${proof.billIdentifier}:${proof.occurredOn}:lrl:${target.lrlId}`;

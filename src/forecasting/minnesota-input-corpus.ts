@@ -2,6 +2,7 @@ import type { PoolClient } from 'pg';
 import { readCertifiedMinnesotaRetainedEvidence } from './minnesota-certified-retained-input';
 import { readMinnesotaFinalPassageOriginalInput } from './minnesota-final-passage-original-input';
 import { readMinnesotaHearingStatementOriginalInput } from './minnesota-hearing-statement-original-input';
+import { enrichMinnesotaHousePassageOriginals } from './minnesota-house-passage-original-input';
 import { readMinnesotaHouseOriginalInput } from './minnesota-house-original-input';
 import { readMinnesotaSenateOriginalInput } from './minnesota-senate-original-input';
 import { readMinnesotaAuthorshipOriginalInput } from './minnesota-authorship-original-input';
@@ -103,7 +104,10 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
     const versions=await client.query<SourceRow>(VERSIONS,[r.billId,limit+1]);
     const authors=await client.query<SourceRow>(AUTHORSHIP,[t.legislatorId,r.billId,limit+1]);
     if(stored.rows.length>limit||votes.rows.length>limit||versions.rows.length>limit||authors.rows.length>limit) throw new Error('Minnesota selection exceeded its bounded limit; no partial payload returned');
-    const rows=[...stored.rows.map(x=>normalize(x,t.lrlId,false)),...votes.rows.map(x=>normalize(x,t.lrlId,true)),
+    const recordedVotes=votes.rows.map(x=>normalize(x,t.lrlId,true));
+    const annotatedVotes=t.lrlId?await enrichMinnesotaHousePassageOriginals(client,
+      {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},recordedVotes):recordedVotes;
+    const rows=[...stored.rows.map(x=>normalize(x,t.lrlId,false)),...annotatedVotes,
       ...versions.rows.map((v):MinnesotaInputObservation=>({key:'version:'+v.id,family:'bill_version',lrlId:null,
        proposalKey:r.billId,source:{url:v.url,sha256:v.sha,recordRef:v.id},question:v.question,excerpt:null,
        choice:null,usableAfter:v.published?usable(v):null})),
