@@ -1,0 +1,271 @@
+{
+  "scope": "201 projected LRL keys with existing database rows identified; no inference for projected people without canonical identities",
+  "observedAt": "2026-12-17 17:33:06.674903+00",
+  "projected": {
+    "roster_rows": "201",
+    "exact_id_rows": "151",
+    "distinct_people": "151",
+    "observed_at": "2026-12-17 17:33:06.674903+00"
+  },
+  "statementRows": [
+    {
+      "evidence_kind": "context",
+      "subtype": "archived_campaign_site_page",
+      "source_kind": "wayback_campaign_site",
+      "rows": "3459",
+      "people": "112",
+      "exact_bill_link_inventory": "0",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "related_statement",
+      "subtype": "issue_position",
+      "source_kind": "wayback_campaign_site",
+      "rows": "1295",
+      "people": "37",
+      "exact_bill_link_inventory": "0",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "context",
+      "subtype": "literal_candidate_website_excerpt",
+      "source_kind": "wayback_campaign_site",
+      "rows": "599",
+      "people": "45",
+      "exact_bill_link_inventory": "0",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "related_statement",
+      "subtype": "issue_position",
+      "source_kind": "wayback_member_primary",
+      "rows": "300",
+      "people": "23",
+      "exact_bill_link_inventory": "0",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "direct_statement",
+      "subtype": "explicit_bill_statement",
+      "source_kind": "wayback_member_primary",
+      "rows": "57",
+      "people": "25",
+      "exact_bill_link_inventory": "57",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "direct_statement",
+      "subtype": "explicit_bill_statement",
+      "source_kind": "member_primary_article",
+      "rows": "55",
+      "people": "10",
+      "exact_bill_link_inventory": "55",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "direct_statement",
+      "subtype": "explicit_bill_statement",
+      "source_kind": "wayback_campaign_site",
+      "rows": "49",
+      "people": "1",
+      "exact_bill_link_inventory": "49",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "direct_statement",
+      "subtype": "explicit_bill_statement",
+      "source_kind": "house_member_primary_historical_article",
+      "rows": "37",
+      "people": "23",
+      "exact_bill_link_inventory": "37",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "context",
+      "subtype": "verified_original_candidate_html",
+      "source_kind": "wayback_campaign_site",
+      "rows": "24",
+      "people": "10",
+      "exact_bill_link_inventory": "0",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "direct_statement",
+      "subtype": "explicit_bill_statement",
+      "source_kind": "campaign_site",
+      "rows": "18",
+      "people": "2",
+      "exact_bill_link_inventory": "18",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "direct_statement",
+      "subtype": "2026_original_caucus_personally_attributed_quote",
+      "source_kind": "member_primary_article",
+      "rows": "4",
+      "people": "4",
+      "exact_bill_link_inventory": "1",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "direct_statement",
+      "subtype": "explicit_bill_statement",
+      "source_kind": "senate_member_primary_historical_article",
+      "rows": "3",
+      "people": "2",
+      "exact_bill_link_inventory": "3",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "related_statement",
+      "subtype": "(none)",
+      "source_kind": "member_statement",
+      "rows": "1",
+      "people": "1",
+      "exact_bill_link_inventory": "0",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    },
+    {
+      "evidence_kind": "related_statement",
+      "subtype": "(none)",
+      "source_kind": "official_news",
+      "rows": "1",
+      "people": "1",
+      "exact_bill_link_inventory": "0",
+      "bad_address_or_digest": "0",
+      "future_or_missing_clock": "0"
+    }
+  ],
+  "financeRows": [
+    {
+      "subtype": "candidate_contribution_record",
+      "retained_rows": "69597",
+      "people": "132",
+      "exact_row_proof_marked": "0",
+      "proof_marked_with_address_digest": "0",
+      "audit_only_unproved": "69597"
+    },
+    {
+      "subtype": "candidate_expenditure_record",
+      "retained_rows": "71697",
+      "people": "132",
+      "exact_row_proof_marked": "0",
+      "proof_marked_with_address_digest": "0",
+      "audit_only_unproved": "71697"
+    },
+    {
+      "subtype": "independent_expenditure_record",
+      "retained_rows": "10446",
+      "people": "72",
+      "exact_row_proof_marked": "0",
+      "proof_marked_with_address_digest": "0",
+      "audit_only_unproved": "10446"
+    }
+  ],
+  "voteRows": [
+    {
+      "chamber": "house",
+      "family": "other",
+      "source_kind": "house_vote_detail",
+      "stored_events": "1047",
+      "binary_member_rows": "82872",
+      "people": "113",
+      "bad_source_events": "0",
+      "no_bill_events": "0",
+      "both_holds_events": "0",
+      "raw_blocked_member_rows": "0"
+    },
+    {
+      "chamber": "house",
+      "family": "passage",
+      "source_kind": "house_vote_detail",
+      "stored_events": "722",
+      "binary_member_rows": "60176",
+      "people": "113",
+      "bad_source_events": "0",
+      "no_bill_events": "0",
+      "both_holds_events": "0",
+      "raw_blocked_member_rows": "0"
+    },
+    {
+      "chamber": "senate",
+      "family": "other",
+      "source_kind": "senate_journal_pdf",
+      "stored_events": "1477",
+      "binary_member_rows": "55774",
+      "people": "45",
+      "bad_source_events": "1477",
+      "no_bill_events": "372",
+      "both_holds_events": "372",
+      "raw_blocked_member_rows": "55774"
+    },
+    {
+      "chamber": "senate",
+      "family": "other",
+      "source_kind": "senate_committee_minutes",
+      "stored_events": "151",
+      "binary_member_rows": "814",
+      "people": "41",
+      "bad_source_events": "0",
+      "no_bill_events": "23",
+      "both_holds_events": "0",
+      "raw_blocked_member_rows": "91"
+    },
+    {
+      "chamber": "senate",
+      "family": "other",
+      "source_kind": "senate_committee_minutes_html",
+      "stored_events": "25",
+      "binary_member_rows": "181",
+      "people": "21",
+      "bad_source_events": "0",
+      "no_bill_events": "0",
+      "both_holds_events": "0",
+      "raw_blocked_member_rows": "0"
+    },
+    {
+      "chamber": "senate",
+      "family": "other",
+      "source_kind": "senate_committee_minutes_pdf",
+      "stored_events": "10",
+      "binary_member_rows": "30",
+      "people": "3",
+      "bad_source_events": "0",
+      "no_bill_events": "0",
+      "both_holds_events": "0",
+      "raw_blocked_member_rows": "0"
+    },
+    {
+      "chamber": "senate",
+      "family": "passage",
+      "source_kind": "senate_journal_pdf",
+      "stored_events": "658",
+      "binary_member_rows": "23495",
+      "people": "45",
+      "bad_source_events": "658",
+      "no_bill_events": "0",
+      "both_holds_events": "0",
+      "raw_blocked_member_rows": "23495"
+    }
+  ],
+  "statementAdapter": {
+    "retained": "219",
+    "people": "47",
+    "matched": "127",
+    "matched_people": "38",
+    "held": "92"
+  }
+}

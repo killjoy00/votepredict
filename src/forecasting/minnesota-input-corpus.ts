@@ -4,6 +4,7 @@ import { enrichMinnesotaSf2219JournalVotes } from './minnesota-sf2219-journal-in
 import { readMinnesotaFinalPassageOriginalInput } from './minnesota-final-passage-original-input';
 import { readMinnesotaHearingStatementOriginalInput } from './minnesota-hearing-statement-original-input';
 import { enrichMinnesotaHousePassageOriginals } from './minnesota-house-passage-original-input';
+import { readMinnesotaHistoricalStatementInput } from './minnesota-historical-statement-input';
 import { readMinnesotaHf778ReferralInput } from './minnesota-hf778-referral-input';
 import { readMinnesotaHouseOriginalInput } from './minnesota-house-original-input';
 import { readMinnesotaSenateOriginalInput } from './minnesota-senate-original-input';
@@ -121,6 +122,7 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
        choice:null,usableAfter:null,hold:'public_timing_unproved'}))];
     rows.push(...await readCertifiedMinnesotaRetainedEvidence(client,{...t,membershipId:r.membershipId,billId:r.billId,limit}));
     if(t.lrlId){
+      rows.push(...await readMinnesotaHistoricalStatementInput(client,{...t,lrlId:t.lrlId,billId:r.billId,limit}));
       rows.push(...await readMinnesotaFinalPassageOriginalInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
       rows.push(...readMinnesotaMunicipalOriginalInput(t.lrlId));
       rows.push(...readMinnesotaCandidateOriginalInput(t.lrlId));
