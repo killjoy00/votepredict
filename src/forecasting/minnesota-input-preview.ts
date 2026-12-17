@@ -1,7 +1,7 @@
 /** Evidence assembly only. This entry point does not invoke scoring or write any data. */
 export const MN_INPUT_FAMILIES = [
   'bill_version','final_passage','other_legislative_vote','bill_authorship',
-  'attributed_statement','finance','municipal_decision','municipal_permit_context','bill_or_member_context',
+  'attributed_statement','candidate_website_text','finance','municipal_decision','municipal_permit_context','bill_or_member_context',
   'committee_original','senate_bill_link_candidate',
 ] as const;
 export type MinnesotaInputFamily = typeof MN_INPUT_FAMILIES[number];
@@ -16,6 +16,9 @@ export type MinnesotaInputObservation = {
   source:{url:string; sha256:string|null; recordRef:string; pages?:number[]; supportingOriginals?:Array<{url:string;sha256:string;pages:number[]}>};
   question:string|null; excerpt:string|null; choice:'yea'|'nay'|null; scope?:string; attribution?:string;
   financeReport?:MinnesotaFinanceReportInput;
+  websiteCapture?:{capturedAt:string;originalUrl:string;cdxSha1Base32:string};
+  financeTransaction?:{subtype:string;filerRegistrationNumber:string;rowKey:string;transactionDate:string;amountCents:number;proofType:string;proofSha256:string};
+  holdCount?:number;
   /** When this exact content, its association and the proof were usable. */
   usableAfter:string|null;
   hold?:'identity_or_question_unproved'|'public_timing_unproved'|'source_conflict'|'not_an_observation';
@@ -42,7 +45,7 @@ export async function prepareMinnesotaForecastInput(
   if(!Number.isFinite(cutoff)) throw new Error('Exact UTC input cutoff required');
   const rows=await read(request);
   const candidates=new Map<string, Array<ReturnType<typeof visible>>>();
-  const audit:Array<{family:MinnesotaInputFamily;key:string;reason:string}>=[];
+  const audit:Array<{family:MinnesotaInputFamily;key:string;reason:string;count?:number}>=[];
   for(const row of rows){
     if(!MN_INPUT_FAMILIES.includes(row.family)||!row.key) throw new Error('Unexpected Minnesota evidence family or identity');
     const at=row.usableAfter===null?NaN:instant(row.usableAfter);
@@ -50,7 +53,7 @@ export async function prepareMinnesotaForecastInput(
       at>=cutoff?'not_available_at_cutoff':
       !row.source.recordRef||!row.source.sha256||!hash.test(row.source.sha256)||row.source.sha256===emptyHash||
       !/^https?:\/\/[^\s]+$/.test(row.source.url)?'source_identity_unproved':null);
-    if(reason){audit.push({family:row.family,key:row.key,reason});continue;}
+    if(reason){audit.push({family:row.family,key:row.key,reason,...(row.holdCount?{count:row.holdCount}:{})});continue;}
     const k=keyFor(row);
     const group=candidates.get(k)??[];
     group.push(visible(row,new Date(at).toISOString()));
@@ -76,5 +79,5 @@ function visible(row:MinnesotaInputObservation, usableAfter:string) {
   return {family:row.family,key:row.key,lrlId:row.lrlId,proposalKey:row.proposalKey,
     source:{url:row.source.url,sha256:row.source.sha256,recordRef:row.source.recordRef,
       pages:row.source.pages,supportingOriginals:row.source.supportingOriginals},
-    question:row.question,excerpt:row.excerpt,choice:row.choice,scope:row.scope,attribution:row.attribution,financeReport:row.financeReport,usableAfter};
+    question:row.question,excerpt:row.excerpt,choice:row.choice,scope:row.scope,attribution:row.attribution,financeReport:row.financeReport,websiteCapture:row.websiteCapture,financeTransaction:row.financeTransaction,usableAfter};
 }

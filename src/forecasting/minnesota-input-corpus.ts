@@ -1,4 +1,5 @@
 import type { PoolClient } from 'pg';
+import { readCertifiedMinnesotaRetainedEvidence } from './minnesota-certified-retained-input';
 import { readMinnesotaHouseOriginalInput } from './minnesota-house-original-input';
 import { readMinnesotaSenateOriginalInput } from './minnesota-senate-original-input';
 import { readMinnesotaAuthorshipOriginalInput } from './minnesota-authorship-original-input';
@@ -24,8 +25,10 @@ SELECT ei.id::text, ei.evidence_kind AS kind, ei.metadata->>'subtype' AS subtype
        ei.created_at::text AS admitted, ei.published_at::text AS published, NULL::text AS event_day
 FROM evidence_items ei JOIN source_documents sd ON sd.id=ei.source_document_id
 JOIN jurisdictions j ON j.id=sd.jurisdiction_id AND j.slug='us-mn'
-WHERE (ei.bill_id=$2::uuid OR ei.bill_id IS NULL) AND
- (EXISTS (SELECT 1 FROM memberships old WHERE old.id=ei.membership_id AND old.legislator_id=$1::uuid)
+WHERE (ei.bill_id=$2::uuid OR ei.bill_id IS NULL)
+ AND (ei.metadata->>'experimentalWebsiteTextForHistoricalEvaluation') IS DISTINCT FROM 'true'
+ AND COALESCE(ei.metadata->>'subtype','') NOT IN ('candidate_contribution_record','candidate_expenditure_record','independent_expenditure_record')
+ AND (EXISTS (SELECT 1 FROM memberships old WHERE old.id=ei.membership_id AND old.legislator_id=$1::uuid)
   OR (ei.membership_id IS NULL AND ei.bill_id=$2::uuid))
 ORDER BY ei.id LIMIT $3`;
 
@@ -106,6 +109,7 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
        proposalKey:r.billId,source:{url:a.url,sha256:a.sha,recordRef:a.id},question:a.question,excerpt:null,
        // A mutable current snapshot association does not prove when its attribution was known.
        choice:null,usableAfter:null,hold:'public_timing_unproved'}))];
+    rows.push(...await readCertifiedMinnesotaRetainedEvidence(client,{...t,membershipId:r.membershipId,billId:r.billId,limit}));
     if(t.lrlId){
       rows.push(...readMinnesotaMunicipalOriginalInput(t.lrlId));
       rows.push(...readMinnesotaCandidateOriginalInput(t.lrlId));
