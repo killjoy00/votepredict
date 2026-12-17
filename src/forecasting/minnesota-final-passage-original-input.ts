@@ -1,5 +1,6 @@
 import type {PoolClient} from 'pg';
-import proof from '../../data/evidence/mn-hf100-final-passage-original-20261216.json';
+import initialPassage from '../../data/evidence/mn-hf100-final-passage-original-20261216.json';
+import conferenceRepassage from '../../data/evidence/mn-hf100-conference-repassage-original-20261216.json';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 
 const exactPassage=`
@@ -37,6 +38,15 @@ type Match={eventId:string;billId:string;named:number;distinctLrl:number;bound:n
 /** Enrich the matching legacy, unhashed event at the input boundary; never edits its row. */
 export async function readMinnesotaFinalPassageOriginalInput(client:Pick<PoolClient,'query'>,
   target:{legislatorId:string;lrlId:string}):Promise<MinnesotaInputObservation[]>{
+  const rows:MinnesotaInputObservation[]=[];
+  for(const proof of [initialPassage,conferenceRepassage]){
+    rows.push(...await readExactPassage(client,target,proof));
+  }
+  return rows;
+}
+
+async function readExactPassage(client:Pick<PoolClient,'query'>,target:{legislatorId:string;lrlId:string},
+  proof:typeof initialPassage):Promise<MinnesotaInputObservation[]>{
   if(proof.schema!=='mn-final-passage-original-input-v1'||proof.historicalPublicBy!==null||
      proof.asVotedVersionStatus!=='not_established_by_journal_roll'||proof.canonicalWriteAllowed!==false||
      proof.yeaCount+proof.nayCount!==proof.namedChoices||!Number.isFinite(Date.parse(proof.verifiedBy)))
@@ -49,7 +59,9 @@ export async function readMinnesotaFinalPassageOriginalInput(client:Pick<PoolCli
   const base:MinnesotaInputObservation={key,family:'final_passage',lrlId:target.lrlId,proposalKey:null,
     source:{url:proof.url,sha256:proof.sourcePdfSha256,recordRef:`Senate Journal printed ${proof.questionPrintedPage}–${proof.resultPrintedPage}`,
       pages:[proof.questionPdfPage,proof.resultPdfPage]},question:proof.question,excerpt:null,choice:null,usableAfter:null,
-    scope:'Named final passage of the bill as amended. Exact as-voted text is not established by the journal roll; no individual provision stance.'};
+    scope:proof.kind==='repassage'
+      ?'Named repassage as amended by the Conference Committee. Distinct from report adoption and earlier passage. No individual provision stance or separate exact text version attached.'
+      :'Named final passage of the bill as amended. Exact as-voted text is not established by the journal roll; no individual provision stance.'};
   const v=rows[0];
   if(rows.length!==1||v.named!==proof.namedChoices||v.bound!==proof.namedChoices||
     v.distinctLrl!==proof.namedChoices||v.hash!==proof.lrlBallotSha256)
