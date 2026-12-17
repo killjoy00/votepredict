@@ -1,5 +1,6 @@
 import firstBatch from '../../data/evidence/mn-cfb-report-input-originals-20261216.json';
 import senateBatch from '../../data/evidence/mn-cfb-report-input-senate-batch-20261216.json';
+import senateDec17Batch from '../../data/evidence/mn-cfb-report-input-senate-dec17.json';
 import roster from '../../docs/evaluation/source-proof/2027-gambling-research-replay-20261214.json';
 import {prepareMinnesotaForecastInput,type MinnesotaInputObservation} from './minnesota-input-preview';
 
@@ -10,7 +11,7 @@ const valid=(s:{url:string;sha256:string;bytes:number})=>/^https:\/\//.test(s.ur
 export function readMinnesotaCfbReportOriginalInput(lrlId:string):MinnesotaInputObservation[]{
   const output:MinnesotaInputObservation[]=[];
   const seen=new Set<string>();
-  for(const proof of [firstBatch,senateBatch]){
+  for(const proof of [firstBatch,senateBatch,senateDec17Batch]){
     for(const r of readBatch(proof,lrlId)){
       if(seen.has(r.key))throw new Error('Duplicate original CFB report version');
       seen.add(r.key);

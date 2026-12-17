@@ -42,19 +42,19 @@ def original(path, url, pages):
     return dict(url=url, sha256=sha256(body).hexdigest(), bytes=len(body), pages=pages)
 
 
-def verify(directory):
+def verify(directory, principals=PRINCIPALS):
     inventory = ROOT / "docs/evaluation/source-proof/cfb-2021-25-388-report-level-summary-and-date-review-v42.psv"
     projected = ROOT / "docs/evaluation/source-proof/2027-gambling-research-replay-20261214.json"
     roster = {r["id"]: r for r in json.loads(projected.read_text())["members"]}
     matching = {}
     for line in inventory.read_text().splitlines():
         r = line.split("|")
-        if r[0] in {f"{reg}:25:pcc:YE:0:0" for reg in PRINCIPALS}:
+        if r[0] in {f"{reg}:25:pcc:YE:0:0" for reg in principals}:
             if r[3] in matching:
                 raise ValueError("Competing earlier report receipt")
             matching[r[3]] = r
     results = []
-    for reg, (member, candidate) in PRINCIPALS.items():
+    for reg, (member, candidate) in principals.items():
         pinned = matching[reg]
         pdf = directory / f"{reg}.pdf"
         source = original(pdf, "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=25&type=pcc&period=YE&se=0&regnum="+reg+"&amend=0", [1, 2])
@@ -85,7 +85,7 @@ def verify(directory):
             f'fulldetail?id={member}"' not in identity_page
             or plain_name != pinned[1]
             or not re.search(r"Label_body\">Senate<", term)
-            or not re.search(r"District:\s*</b>\s*<[^>]+>\s*"+str(district)+r"\s*<", term)
+            or not re.search(r"District:\s*</b>\s*<[^>]+>\s*"+"0*"+str(district)+r"\s*<", term)
         ):
             raise ValueError("Official LRL member and historical Senate seat did not match")
 
