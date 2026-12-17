@@ -25,7 +25,7 @@ def digest(rows):
     return sha256(json.dumps(sorted(rows), separators=(",",":"), ensure_ascii=False).encode()).hexdigest()
 
 
-def parse(layout, day, legislative_day):
+def parse(layout, day, legislative_day, *, amendment=False):
     lines = []
     for pdf_page, page in enumerate(layout.replace("\u200b", "").split("\f"), 1):
         clean = [s for s in page.splitlines() if s.strip()]
@@ -80,6 +80,48 @@ def parse(layout, day, legislative_day):
                 if label not in names:
                     raise ValueError("unbound proxy recipient")
         return names, proxy_actors, cursor
+
+    if amendment:
+        out=[]
+        for i,(_,pdf,printed) in enumerate(lines):
+            question=at(i)
+            end=i
+            if question.startswith('The question was taken on the adoption of the ') and not question.endswith('.') and lines[i+1][2]:
+                question+=' '+at(i+1)
+                end+=1
+            q=re.fullmatch(r'The question was taken on the adoption of the ([A-Z][A-Za-z’.-]*(?: [A-Z][A-Za-z’.-]*)?) amendment\.',question)
+            child=re.fullmatch(r'The question was taken on the adoption of the ([A-Z][A-Za-z’.-]*) amendment to the ((?:(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth) )?[A-Z][A-Za-z’.-]* amendment)\.',question)
+            if not printed or not(q or child): continue
+            # Nearest direct assignment, with no intervening question, motion, vote result, or unproved page.
+            for j in range(i-1,max(-1,i-66),-1):
+                start=at(j)
+                if start.startswith(('The question','The motion','<<','So the')): break
+                if not start.startswith('Senator ') or ' moved ' not in start: continue
+                span=' '.join(at(x) for x in range(j,min(i,j+3)))
+                label=child[1] if child else q[1]
+                parent='the '+re.escape(child[2])+' to ' if child else ''
+                anchor=re.match(r'Senator '+re.escape(label)+r' moved to amend '+parent+r'([HS])\.\s*F\.\s*No\. (\d+)(?:, as amended pursuant to Rule 45, adopted by the Senate [A-Z][a-z]+ \d+, \d{4},)? as follows:',span)
+                if not anchor: break
+                match=TALLY.fullmatch(at(end+1))
+                if not match: break
+                y,n=map(int,match.groups())
+                try:
+                    yes,ya,p=read_side(end+2,y,'affirmative')
+                    no,na,p=read_side(p,n,'negative')
+                    if not set(ya+na)<=set(yes+no) or set(yes)&set(no) or not(1<=y+n<=67): break
+                    result=at(p)
+                    subject='amendment to the amendment' if child else 'amendment'
+                    outcomes={'The motion prevailed. So the '+subject+' was adopted.':True,'The motion did not prevail. So the '+subject+' was not adopted.':False,'The motion prevailed.':True,'The motion did not prevail.':False}
+                    if result not in outcomes: break
+                    pages=lines[j:p+1]
+                    if any(not pp for _,_,pp in pages) or any(pp-pg!=printed-pdf for _,pg,pp in pages): break
+                    out.append(dict(identifier=anchor[1]+'F'+anchor[2],anchor=anchor[0],motion_text=question,yea_count=y,nay_count=n,passed=outcomes[result],
+                          question_page=pdf,question_printed=printed,anchor_page=lines[j][1],anchor_printed=lines[j][2],
+                          result_page=lines[p][1],result_printed=lines[p][2],result=result,
+                          digest=digest([[s,'yea'] for s in yes]+[[s,'nay'] for s in no])))
+                except (IndexError,ValueError): pass
+                break
+        return out
 
     out = []
     for i, (_, pdf_page, printed) in enumerate(lines):

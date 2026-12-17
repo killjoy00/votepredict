@@ -1,0 +1,466 @@
+{
+  "schema": "mn-senate-journal-amendment-overlay-v1",
+  "historicalPublicBy": null,
+  "legacySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verifiedBy": "2026-12-17T19:42:18.589Z",
+  "records": [
+    {
+      "day": "2024-05-06",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240506112.pdf",
+        "bytes": 2098540,
+        "sha256": "1e43c243a6f8cae8dc130896e42c442fd36c864eda73700b3f29c23f4641c9a5"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20240506112.pdf",
+      "eventId": "4614a601-5e6d-408c-ab0e-14a5dab038e1",
+      "billIdentifier": "HF5242",
+      "question": "The question was taken on the adoption of the Draheim amendment to the second Draheim amendment.",
+      "anchor": "Senator Draheim moved to amend the second Draheim amendment to H.F. No. 5242 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 32,
+      "nayCount": 34,
+      "anchorPage": 35,
+      "anchorPrinted": 16349,
+      "questionPage": 36,
+      "pdfPages": [
+        36
+      ],
+      "printedPages": [
+        16350
+      ],
+      "stableBallotSha256": "22c7d033275c6b85911b4428ddfc38a8a9b328bbd7c05d78e24443c036f6986d",
+      "printedBallotSha256": "0e399a9b6002977cfc9eca57c95d2857f3684a8b504cf1886aba76c43817a692"
+    },
+    {
+      "day": "2024-05-06",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240506112.pdf",
+        "bytes": 2098540,
+        "sha256": "1e43c243a6f8cae8dc130896e42c442fd36c864eda73700b3f29c23f4641c9a5"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20240506112.pdf",
+      "eventId": "63475c93-9e4c-457b-9fa2-ae9b9d45db9c",
+      "billIdentifier": "HF5242",
+      "question": "The question was taken on the adoption of the Draheim amendment to the fourth Draheim amendment.",
+      "anchor": "Senator Draheim moved to amend the fourth Draheim amendment to H.F. No. 5242 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 33,
+      "nayCount": 34,
+      "anchorPage": 37,
+      "anchorPrinted": 16351,
+      "questionPage": 37,
+      "pdfPages": [
+        37,
+        38
+      ],
+      "printedPages": [
+        16351,
+        16352
+      ],
+      "stableBallotSha256": "2d532fc07c13887e9ad571d13259870377f2660e6c9f24866348a1d89b38da6c",
+      "printedBallotSha256": "b490565664da52b8db5c3f940a980afaa05a9e4af01e477d162b1f8291051df7"
+    },
+    {
+      "day": "2024-05-06",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240506112.pdf",
+        "bytes": 2098540,
+        "sha256": "1e43c243a6f8cae8dc130896e42c442fd36c864eda73700b3f29c23f4641c9a5"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20240506112.pdf",
+      "eventId": "ea210ec4-b4a4-4a74-a1ad-7915c6a8b900",
+      "billIdentifier": "HF5242",
+      "question": "The question was taken on the adoption of the Drazkowski amendment to the Drazkowski amendment.",
+      "anchor": "Senator Drazkowski moved to amend the Drazkowski amendment to H.F. No. 5242 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 32,
+      "nayCount": 34,
+      "anchorPage": 43,
+      "anchorPrinted": 16357,
+      "questionPage": 44,
+      "pdfPages": [
+        44
+      ],
+      "printedPages": [
+        16358
+      ],
+      "stableBallotSha256": "65624e78418dcf5abb26fab8f3278927d92caf07d6b33cda0812d56d38a5788c",
+      "printedBallotSha256": "98f1165cfabe758117047209894dc8869440c446558337d699e696b0c6a79db8"
+    },
+    {
+      "day": "2024-05-06",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240506112.pdf",
+        "bytes": 2098540,
+        "sha256": "1e43c243a6f8cae8dc130896e42c442fd36c864eda73700b3f29c23f4641c9a5"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20240506112.pdf",
+      "eventId": "5e942d6d-9958-42e4-bd6b-c9bf5d433e6d",
+      "billIdentifier": "HF5237",
+      "question": "The question was taken on the adoption of the Nelson amendment to the second Nelson amendment.",
+      "anchor": "Senator Nelson moved to amend the second Nelson amendment to H.F. No. 5237 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 32,
+      "nayCount": 32,
+      "anchorPage": 111,
+      "anchorPrinted": 16425,
+      "questionPage": 111,
+      "pdfPages": [
+        111,
+        112
+      ],
+      "printedPages": [
+        16425,
+        16426
+      ],
+      "stableBallotSha256": "4ffbcb0ceca8aed4e238d1eefc7469794e217f19092b58af1dc54bc7e9632629",
+      "printedBallotSha256": "8ffc2550abf52a5bbe4bb1fccf882cf85d87a653f38be810c5e23a51a30e3276"
+    },
+    {
+      "day": "2024-05-03",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240503111.pdf",
+        "bytes": 7350157,
+        "sha256": "67792bd8d486d831a04c418b4fb3848fab395f453d87168aba0830daf166d04e"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20240503111.pdf",
+      "eventId": "ae7d9969-da85-4c93-ad3e-a7d44e652134",
+      "billIdentifier": "HF4757",
+      "question": "The question was taken on the adoption of the Rasmusson amendment to the second Pha amendment.",
+      "anchor": "Senator Rasmusson moved to amend the second Pha amendment to H.F. No. 4757 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 32,
+      "nayCount": 34,
+      "anchorPage": 354,
+      "anchorPrinted": 16174,
+      "questionPage": 354,
+      "pdfPages": [
+        354
+      ],
+      "printedPages": [
+        16174
+      ],
+      "stableBallotSha256": "063a2f431bfe267f62d8eb8864550aff32f8565c9221c107975cf702c6cadfca",
+      "printedBallotSha256": "2f8a24eabebc5db394a985975e60eba754916b5155350445e5be3fb04264cc8e"
+    },
+    {
+      "day": "2024-05-03",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240503111.pdf",
+        "bytes": 7350157,
+        "sha256": "67792bd8d486d831a04c418b4fb3848fab395f453d87168aba0830daf166d04e"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20240503111.pdf",
+      "eventId": "50a67ff3-c05f-4dc5-a7df-9cedb1d9d448",
+      "billIdentifier": "HF4757",
+      "question": "The question was taken on the adoption of the Drazkowski amendment to the Nelson amendment.",
+      "anchor": "Senator Drazkowski moved to amend the Nelson amendment to H.F. No. 4757 as follows:",
+      "amendmentPassed": true,
+      "result": "The motion prevailed. So the amendment to the amendment was adopted.",
+      "yeaCount": 34,
+      "nayCount": 32,
+      "anchorPage": 368,
+      "anchorPrinted": 16188,
+      "questionPage": 368,
+      "pdfPages": [
+        368
+      ],
+      "printedPages": [
+        16188
+      ],
+      "stableBallotSha256": "d3231159722b1f871317ac1917a57d7808b288eed52d9ef2ef0bbc5f92e78521",
+      "printedBallotSha256": "c25497cf0cada81ea52f3c47ae49d15726b36519ec34b8cc1bde21b6dcf52814"
+    },
+    {
+      "day": "2024-05-03",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240503111.pdf",
+        "bytes": 7350157,
+        "sha256": "67792bd8d486d831a04c418b4fb3848fab395f453d87168aba0830daf166d04e"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20240503111.pdf",
+      "eventId": "51b93fe0-991f-4d5f-b93e-053fed55e7c9",
+      "billIdentifier": "HF4124",
+      "question": "The question was taken on the adoption of the Pratt amendment to the Hawj amendment.",
+      "anchor": "Senator Pratt moved to amend the Hawj amendment to H.F. No. 4124 as follows:",
+      "amendmentPassed": true,
+      "result": "The motion prevailed. So the amendment to the amendment was adopted.",
+      "yeaCount": 64,
+      "nayCount": 1,
+      "anchorPage": 451,
+      "anchorPrinted": 16271,
+      "questionPage": 451,
+      "pdfPages": [
+        451
+      ],
+      "printedPages": [
+        16271
+      ],
+      "stableBallotSha256": "5af981219cf3970a545efe76a41a3e26f8a1d87e56fb4ae0384aca1810ed8b6c",
+      "printedBallotSha256": "b0c488ffd1841ca4e999976786c122b8211c75099e5938967ca0ce008cc0e404"
+    },
+    {
+      "day": "2023-04-20",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230420053.pdf",
+        "bytes": 1683905,
+        "sha256": "3176371986ffeba0c57599e569a89af9f959e9eea7d44c29fa1c7130ded70987"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230420053.pdf",
+      "eventId": "f3355dd5-8983-4a44-a271-69f13619e0fa",
+      "billIdentifier": "HF1830",
+      "question": "The question was taken on the adoption of the Rasmusson amendment to the Morrison amendment.",
+      "anchor": "Senator Rasmusson moved to amend the Morrison amendment to H.F. No. 1830 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 33,
+      "nayCount": 34,
+      "anchorPage": 69,
+      "anchorPrinted": 5779,
+      "questionPage": 70,
+      "pdfPages": [
+        70
+      ],
+      "printedPages": [
+        5780
+      ],
+      "stableBallotSha256": "2d532fc07c13887e9ad571d13259870377f2660e6c9f24866348a1d89b38da6c",
+      "printedBallotSha256": "b490565664da52b8db5c3f940a980afaa05a9e4af01e477d162b1f8291051df7"
+    },
+    {
+      "day": "2023-01-27",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230127014.pdf",
+        "bytes": 1806101,
+        "sha256": "0604a308854471523dcd282769cfadb45ed403d1ad39383a3d20438393e3fd52"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230127014.pdf",
+      "eventId": "6ba7d018-9ef7-49f3-b1ea-59fb2e6f0f90",
+      "billIdentifier": "HF1",
+      "question": "The question was taken on the adoption of the Drazkowski amendment to the second Drazkowski amendment.",
+      "anchor": "Senator Drazkowski moved to amend the second Drazkowski amendment to H.F. No. 1 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 33,
+      "nayCount": 34,
+      "anchorPage": 60,
+      "anchorPrinted": 486,
+      "questionPage": 61,
+      "pdfPages": [
+        61
+      ],
+      "printedPages": [
+        487
+      ],
+      "stableBallotSha256": "2d532fc07c13887e9ad571d13259870377f2660e6c9f24866348a1d89b38da6c",
+      "printedBallotSha256": "b490565664da52b8db5c3f940a980afaa05a9e4af01e477d162b1f8291051df7"
+    },
+    {
+      "day": "2023-01-27",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230127014.pdf",
+        "bytes": 1806101,
+        "sha256": "0604a308854471523dcd282769cfadb45ed403d1ad39383a3d20438393e3fd52"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230127014.pdf",
+      "eventId": "91f8851f-bb3a-49c7-9aaa-e6d77bfbac7c",
+      "billIdentifier": "HF1",
+      "question": "The question was taken on the adoption of the Coleman amendment to the fifth Coleman amendment.",
+      "anchor": "Senator Coleman moved to amend the fifth Coleman amendment to H.F. No. 1 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 33,
+      "nayCount": 34,
+      "anchorPage": 67,
+      "anchorPrinted": 493,
+      "questionPage": 67,
+      "pdfPages": [
+        67
+      ],
+      "printedPages": [
+        493
+      ],
+      "stableBallotSha256": "2d532fc07c13887e9ad571d13259870377f2660e6c9f24866348a1d89b38da6c",
+      "printedBallotSha256": "b490565664da52b8db5c3f940a980afaa05a9e4af01e477d162b1f8291051df7"
+    },
+    {
+      "day": "2023-01-27",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230127014.pdf",
+        "bytes": 1806101,
+        "sha256": "0604a308854471523dcd282769cfadb45ed403d1ad39383a3d20438393e3fd52"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230127014.pdf",
+      "eventId": "005de58a-c3db-4104-b3c6-414246c3266b",
+      "billIdentifier": "HF1",
+      "question": "The question was taken on the adoption of the Rasmusson amendment to the third Drazkowski amendment.",
+      "anchor": "Senator Rasmusson moved to amend the third Drazkowski amendment to H.F. No. 1 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 33,
+      "nayCount": 34,
+      "anchorPage": 80,
+      "anchorPrinted": 506,
+      "questionPage": 80,
+      "pdfPages": [
+        80
+      ],
+      "printedPages": [
+        506
+      ],
+      "stableBallotSha256": "2d532fc07c13887e9ad571d13259870377f2660e6c9f24866348a1d89b38da6c",
+      "printedBallotSha256": "b490565664da52b8db5c3f940a980afaa05a9e4af01e477d162b1f8291051df7"
+    },
+    {
+      "day": "2023-01-27",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230127014.pdf",
+        "bytes": 1806101,
+        "sha256": "0604a308854471523dcd282769cfadb45ed403d1ad39383a3d20438393e3fd52"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230127014.pdf",
+      "eventId": "9469a99b-3322-4e13-8838-75529587cd72",
+      "billIdentifier": "HF1",
+      "question": "The question was taken on the adoption of the Lang amendment to the second Lang amendment.",
+      "anchor": "Senator Lang moved to amend the second Lang amendment to H.F. No. 1 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 33,
+      "nayCount": 34,
+      "anchorPage": 82,
+      "anchorPrinted": 508,
+      "questionPage": 82,
+      "pdfPages": [
+        82
+      ],
+      "printedPages": [
+        508
+      ],
+      "stableBallotSha256": "2d532fc07c13887e9ad571d13259870377f2660e6c9f24866348a1d89b38da6c",
+      "printedBallotSha256": "b490565664da52b8db5c3f940a980afaa05a9e4af01e477d162b1f8291051df7"
+    },
+    {
+      "day": "2023-01-27",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230127014.pdf",
+        "bytes": 1806101,
+        "sha256": "0604a308854471523dcd282769cfadb45ed403d1ad39383a3d20438393e3fd52"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230127014.pdf",
+      "eventId": "240c5aaa-130d-44e5-a8ed-ccc64740ca7c",
+      "billIdentifier": "HF1",
+      "question": "The question was taken on the adoption of the Drazkowski amendment to the fifth Drazkowski amendment.",
+      "anchor": "Senator Drazkowski moved to amend the fifth Drazkowski amendment to H.F. No. 1 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 33,
+      "nayCount": 34,
+      "anchorPage": 83,
+      "anchorPrinted": 509,
+      "questionPage": 83,
+      "pdfPages": [
+        83,
+        84
+      ],
+      "printedPages": [
+        509,
+        510
+      ],
+      "stableBallotSha256": "2d532fc07c13887e9ad571d13259870377f2660e6c9f24866348a1d89b38da6c",
+      "printedBallotSha256": "b490565664da52b8db5c3f940a980afaa05a9e4af01e477d162b1f8291051df7"
+    },
+    {
+      "day": "2023-01-27",
+      "session": "2023-2024",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230127014.pdf",
+        "bytes": 1806101,
+        "sha256": "0604a308854471523dcd282769cfadb45ed403d1ad39383a3d20438393e3fd52"
+      },
+      "legacyUrl": "https://www.senate.mn/journals/2023-2024/20230127014.pdf",
+      "eventId": "a22f17eb-7229-4a37-a6cd-a7c279139e79",
+      "billIdentifier": "HF1",
+      "question": "The question was taken on the adoption of the Lang amendment to the fourth Lang amendment.",
+      "anchor": "Senator Lang moved to amend the fourth Lang amendment to H.F. No. 1 as follows:",
+      "amendmentPassed": false,
+      "result": "The motion did not prevail. So the amendment to the amendment was not adopted.",
+      "yeaCount": 32,
+      "nayCount": 35,
+      "anchorPage": 87,
+      "anchorPrinted": 513,
+      "questionPage": 87,
+      "pdfPages": [
+        87
+      ],
+      "printedPages": [
+        513
+      ],
+      "stableBallotSha256": "6b8bf31c9446df441896a96284e7c020966a58af12923622b56a3d01e5676700",
+      "printedBallotSha256": "63ef7f87c863114b46a97f13198d0277fa4aa69aecb762679d0752b78c4b903c"
+    }
+  ],
+  "journals": [
+    {
+      "day": "2024-05-06",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240506112.pdf",
+        "bytes": 2098540,
+        "sha256": "1e43c243a6f8cae8dc130896e42c442fd36c864eda73700b3f29c23f4641c9a5"
+      },
+      "canonicalCandidates": 43,
+      "strictSourceCandidates": 7,
+      "accepted": 4
+    },
+    {
+      "day": "2024-05-03",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20240503111.pdf",
+        "bytes": 7350157,
+        "sha256": "67792bd8d486d831a04c418b4fb3848fab395f453d87168aba0830daf166d04e"
+      },
+      "canonicalCandidates": 38,
+      "strictSourceCandidates": 3,
+      "accepted": 3
+    },
+    {
+      "day": "2023-04-20",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230420053.pdf",
+        "bytes": 1683905,
+        "sha256": "3176371986ffeba0c57599e569a89af9f959e9eea7d44c29fa1c7130ded70987"
+      },
+      "canonicalCandidates": 45,
+      "strictSourceCandidates": 1,
+      "accepted": 1
+    },
+    {
+      "day": "2023-01-27",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2023-2024/20230127014.pdf",
+        "bytes": 1806101,
+        "sha256": "0604a308854471523dcd282769cfadb45ed403d1ad39383a3d20438393e3fd52"
+      },
+      "canonicalCandidates": 48,
+      "strictSourceCandidates": 16,
+      "accepted": 6
+    }
+  ]
+}
