@@ -4,6 +4,7 @@ import { enrichMinnesotaSf2219JournalVotes } from './minnesota-sf2219-journal-in
 import { readMinnesotaFinalPassageOriginalInput } from './minnesota-final-passage-original-input';
 import { readMinnesotaHearingStatementOriginalInput } from './minnesota-hearing-statement-original-input';
 import { enrichMinnesotaHousePassageOriginals } from './minnesota-house-passage-original-input';
+import { readMinnesotaHf778ReferralInput } from './minnesota-hf778-referral-input';
 import { readMinnesotaHouseOriginalInput } from './minnesota-house-original-input';
 import { readMinnesotaSenateOriginalInput } from './minnesota-senate-original-input';
 import { readMinnesotaAuthorshipOriginalInput } from './minnesota-authorship-original-input';
@@ -127,6 +128,7 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
       rows.push(...readMinnesotaCfbReportOriginalInput(t.lrlId));
       rows.push(...await readMinnesotaAuthorshipOriginalInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
       rows.push(...await readMinnesotaHouseOriginalInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
+      rows.push(...await readMinnesotaHf778ReferralInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
     }
     if(t.lrlId)rows.push(...await readMinnesotaSenateOriginalInput(client,{legislatorId:t.legislatorId,lrlId:t.lrlId}));
     return rows;

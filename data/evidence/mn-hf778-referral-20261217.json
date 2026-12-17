@@ -1,0 +1,114 @@
+{
+  "schema": "mn-hf778-committee-referral-v1",
+  "occurredOn": "2022-03-24",
+  "session": "2021-2022",
+  "document": "HF778",
+  "action": "committee_referral_to_taxes",
+  "question": "Chair Becker-Finn renewed the motion that HF 778, as amended, be recommended to be re-referred to the Tax Committee.",
+  "sources": {
+    "minutes": {
+      "url": "https://www.house.mn.gov/Committees/minutes/92021/89810",
+      "sha256": "70eb3021b00bb80b1123b7c1d1869f7658ba0703eba2573a9f8bbf290618c998",
+      "bytes": 89685
+    },
+    "roster": {
+      "url": "https://www.lrl.mn.gov/timecapsule/commmembers?body=h&comtecode=20582&sess=92&subcomtecode=0",
+      "sha256": "c9820a110d7ba2e58b2198421c8ec3a06c860740198d796f829be6a877d7bdc6",
+      "bytes": 79624
+    },
+    "amendment": {
+      "url": "https://www.house.leg.state.mn.us/comm/docs/84GvtrdmgU_WEwQOTNr61Q.pdf",
+      "sha256": "eed0f40f971e959a4facfc26a9cb2c517b521ce5ef35c1ccf9c3603e757b9e46",
+      "bytes": 767211
+    }
+  },
+  "choices": [
+    {
+      "lrlId": "15511",
+      "printedName": "Moller",
+      "recordedChoice": "yea"
+    },
+    {
+      "lrlId": "15547",
+      "printedName": "Feist",
+      "recordedChoice": "yea"
+    },
+    {
+      "lrlId": "15548",
+      "printedName": "Frazier",
+      "recordedChoice": "yea"
+    },
+    {
+      "lrlId": "15532",
+      "printedName": "Her",
+      "recordedChoice": "yea"
+    },
+    {
+      "lrlId": "12268",
+      "printedName": "Liebling",
+      "recordedChoice": "yea"
+    },
+    {
+      "lrlId": "15529",
+      "printedName": "Long",
+      "recordedChoice": "yea"
+    },
+    {
+      "lrlId": "15543",
+      "printedName": "Pfarr",
+      "recordedChoice": "yea"
+    },
+    {
+      "lrlId": "15510",
+      "printedName": "Vang",
+      "recordedChoice": "yea"
+    },
+    {
+      "lrlId": "15520",
+      "printedName": "Xiong",
+      "recordedChoice": "yea"
+    },
+    {
+      "lrlId": "15314",
+      "printedName": "Scott",
+      "recordedChoice": "nay"
+    },
+    {
+      "lrlId": "15461",
+      "printedName": "Grossell",
+      "recordedChoice": "nay"
+    },
+    {
+      "lrlId": "15403",
+      "printedName": "Johnson",
+      "recordedChoice": "nay"
+    },
+    {
+      "lrlId": "15562",
+      "printedName": "Mortensen",
+      "recordedChoice": "nay"
+    },
+    {
+      "lrlId": "15536",
+      "printedName": "Novotny",
+      "recordedChoice": "nay"
+    },
+    {
+      "lrlId": "15504",
+      "printedName": "Robbins",
+      "recordedChoice": "nay"
+    },
+    {
+      "lrlId": "15457",
+      "printedName": "Becker-Finn",
+      "recordedChoice": "abstain"
+    },
+    {
+      "lrlId": "15553",
+      "printedName": "Hollins",
+      "recordedChoice": "abstain"
+    }
+  ],
+  "historicalPublicBy": null,
+  "verifiedBy": "2026-12-17T17:05:40.417Z"
+}
