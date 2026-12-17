@@ -42,8 +42,10 @@ const dateFormat=/^\d{4}-\d{2}-\d{2}$/;
 export function qualifySenateAuthorshipPilot(row:Candidate,lrlId:string):MinnesotaInputObservation|null {
   const match=/^SF([1-9]\d*)$/.exec(row.identifier);
   const y=row.session.slice(0,4), leg=yearToLeg[y];
+  const introducedYear=row.introducedOn?.slice(0,4);
   if(!match||!leg||row.session!==y+'-'+(Number(y)+1)||row.externalKey!=='lrl:'+lrlId||
-    row.url!==`https://api.revisor.mn.gov/bills/v1/${leg}/${y}/0/SF/${match[1]}/`||
+    (introducedYear!==y&&introducedYear!==String(Number(y)+1))||
+    row.url!==`https://api.revisor.mn.gov/bills/v1/${leg}/${introducedYear}/0/SF/${match[1]}/`||
     row.sha!==createHash('sha256').update(row.body,'utf8').digest('hex'))return null;
   if(!/^\s*(?:<\?xml[^>]*>\s*)?<BILL(?:\s|>)/i.test(row.body)||
     !/<FILE_TYPE>\s*SF\s*<\/FILE_TYPE>/i.test(row.body)||
