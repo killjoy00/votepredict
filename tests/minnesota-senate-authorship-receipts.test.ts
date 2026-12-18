@@ -106,3 +106,21 @@ test('three term-limited snapshot holds are instead retained as original, dated 
   assert.ok(rows.every(r=>r.key.startsWith('author-journal:')&&r.choice===null));
  }
 });
+
+test('successful coauthor motions use exact bills and dates but do not invent votes or duplicate snapshot keys',async()=>{
+ const expected=[['15487',['2021-2022:SF2862:2022-03-10']],['15558',['2023-2024:SF3803:2024-04-02']],
+  ['15386',['2025-2026:SF1124:2025-02-13','2025-2026:SF3152:2025-05-05']]] as const;
+ for(const [lrlId,keys] of expected){
+  const client=makeClient((_sql,items)=>items.map((r,i)=>({...r,id:'id'+i,sourceId:'source'+i,billId:r.session+':'+r.identifier,
+   identityKnown:'2026-12-17T20:00:00Z'})));
+  const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId,legislatorId:'test'});
+  const motions=rows.filter(r=>r.scope?.includes('addition by recorded motion'));
+  assert.deepEqual(motions.map(r=>r.key.replace(/^author-journal:/,'').replace(/:[0-9]+$/,'')).sort(),[...keys].sort());
+  for(const motion of motions){
+   assert.equal(motion.choice,null);
+   assert.match(motion.source.recordRef,/motion prevailed/);
+   assert.equal(motion.usableAfter,'2026-12-17T23:47:40.000Z');
+   assert.ok(rows.some(r=>r.key.startsWith('author:')&&r.proposalKey===motion.proposalKey));
+  }
+ }
+});
