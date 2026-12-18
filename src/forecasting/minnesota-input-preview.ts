@@ -18,6 +18,7 @@ export type MinnesotaInputObservation = {
   financeReport?:MinnesotaFinanceReportInput;
   websiteCapture?:{capturedAt:string;originalUrl:string;cdxSha1Base32:string};
   financeTransaction?:{subtype:string;filerRegistrationNumber:string;rowKey:string;transactionDate:string;amountCents:number;proofType:string;proofSha256:string};
+  independentExpenditure?:{transactionDate:string;amountCents:number;direction:'for'|'against'|'other';capturedAt:string;publicBy:string};
   holdCount?:number;
   /** When this exact content, its association and the proof were usable. */
   usableAfter:string|null;
@@ -79,5 +80,5 @@ function visible(row:MinnesotaInputObservation, usableAfter:string) {
   return {family:row.family,key:row.key,lrlId:row.lrlId,proposalKey:row.proposalKey,
     source:{url:row.source.url,sha256:row.source.sha256,recordRef:row.source.recordRef,
       pages:row.source.pages,supportingOriginals:row.source.supportingOriginals},
-    question:row.question,excerpt:row.excerpt,choice:row.choice,scope:row.scope,attribution:row.attribution,financeReport:row.financeReport,websiteCapture:row.websiteCapture,financeTransaction:row.financeTransaction,usableAfter};
+    question:row.question,excerpt:row.excerpt,choice:row.choice,scope:row.scope,attribution:row.attribution,financeReport:row.financeReport,websiteCapture:row.websiteCapture,financeTransaction:row.financeTransaction,independentExpenditure:row.independentExpenditure,usableAfter};
 }
