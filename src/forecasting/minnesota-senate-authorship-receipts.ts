@@ -15,7 +15,22 @@ const entries=[
  ...gamblingReceiptsB.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:'2026-12-17T23:21:52.000Z'}))),
  ...gamblingReceiptsC.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:'2026-12-17T23:45:29.000Z'})))
 ];
+const coauthorMotions=[
+  {lrlId:'15487',name:'Koran',session:'2021-2022',identifier:'SF2862',day:'2022-03-10',
+   url:'https://www.mnsenate.gov/journals/2021-2022/20220310076.pdf',
+   sha:'3319cd7bbcebaca4b19657eb6a99d2a8cf70ee9b03251b608513084e235cb431',recordRef:'Printed p. 5288 (PDF p. 20), motion prevailed'},
+  {lrlId:'15558',name:'Duckworth',session:'2023-2024',identifier:'SF3803',day:'2024-04-02',
+   url:'https://www.mnsenate.gov/journals/2023-2024/20240402097.pdf',
+   sha:'d4ad839d3e1db0f1f39ea8076a0b6668a7652337c268232a7bd7c4774f403044',recordRef:'Printed p. 13340 (PDF p. 446), motion prevailed'},
+  {lrlId:'15386',name:'Pratt',session:'2025-2026',identifier:'SF1124',day:'2025-02-13',
+   url:'https://www.mnsenate.gov/journals/2025-2026/2025021300.pdf',
+   sha:'e666e9d4e035de96b1045b0c30fef3a7d296df8b6839d5f5e34628ae3ee615de',recordRef:'Printed p. 393 (PDF p. 43), motion prevailed'},
+  {lrlId:'15386',name:'Pratt',session:'2025-2026',identifier:'SF3152',day:'2025-05-05',
+   url:'https://www.mnsenate.gov/journals/2025-2026/20250505030.pdf',
+   sha:'398e76c9d62febe34a60bc4b6881a63961413c6069d4ee62540f9501647a069b',recordRef:'Printed p. 4443 (PDF p. 65), motion prevailed'}
+].map(event=>({...event,kind:'coauthor-addition',detail:'added as coauthor by a successful motion',verifiedAt:'2026-12-17T23:47:40.000Z'}));
 const dated=[
+  ...coauthorMotions,
   {verifiedAt:'2026-12-17T23:46:21.000Z',lrlId:'15503',name:'Morrison',session:'2023-2024',identifier:'SF187',
    day:'2023-01-12',kind:'introduction',detail:'listed as an original coauthor at introduction',
    url:'https://www.mnsenate.gov/journals/2023-2024/2023011207.pdf',
@@ -124,7 +139,7 @@ export async function readMinnesotaSenateAuthorshipReceipts(client:Pick<PoolClie
    out.push({key:'author-journal:'+slot(receipt)+':'+receipt.day+':'+target.lrlId,family:'bill_authorship',
     lrlId:target.lrlId,proposalKey:r.billId,source:{url:receipt.url,sha256:receipt.sha,recordRef:receipt.recordRef},
     question:receipt.identifier+': '+receipt.detail,excerpt:null,choice:null,attribution:receipt.name+' (Minnesota Senate Journal)',
-    scope:'Official authorship '+(receipt.kind==='introduction'?'at introduction':'role transfer, not a new sign-on')+
+    scope:'Official authorship '+(receipt.kind==='introduction'?'at introduction':receipt.kind==='coauthor-addition'?'addition by recorded motion':'role transfer, not a new sign-on')+
      ' on '+receipt.day+'; not a named vote, policy position, or evidence of the bill text then in effect.',usableAfter});
   }
  }
