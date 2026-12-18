@@ -1,0 +1,177 @@
+[
+  {
+    "bill": "SF1",
+    "session": "2023-2024",
+    "day": "2023-01-10",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/health/20230110/Health_20230110_MINUTES.pdf",
+    "sha": "9ac01da5031eedee790bdbb9f3b9a3691f82fcba6de6d002ac869169bfd1723b",
+    "motionSha": "92d0b623d678554dd16101837f281f8ba7ab85e66b2aab06b36cb2b0745054e8",
+    "verifiedAt": "2026-12-18T01:16:00.000Z",
+    "recordRef": "Official HHS minutes, PDF p. 2, agenda item 1, A2 failed 3\u20136",
+    "question": "Adopt the A2 amendment to SF1",
+    "scope": "Named committee amendment vote on SF1, not chamber passage or proof of an exact as-voted edition.",
+    "yea": [
+      "15587",
+      "10002",
+      "15493"
+    ],
+    "nay": [
+      "15525",
+      "15381",
+      "15503",
+      "15545",
+      "15389",
+      "15578"
+    ]
+  },
+  {
+    "bill": "SF1",
+    "session": "2023-2024",
+    "day": "2023-01-10",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/health/20230110/Health_20230110_MINUTES.pdf",
+    "sha": "9ac01da5031eedee790bdbb9f3b9a3691f82fcba6de6d002ac869169bfd1723b",
+    "motionSha": "c254faaa8ab8fffcbaddca0f719d3969932d7a908e0e1493f5833d510fc23ded",
+    "verifiedAt": "2026-12-18T01:16:00.000Z",
+    "recordRef": "Official HHS minutes, PDF p. 3, agenda item 1, recommended passage and re-referral 6\u20133",
+    "question": "Recommend passage of SF1 and re-refer to State and Local Government and Veterans",
+    "scope": "Named committee recommendation and referral on SF1, not chamber passage.",
+    "yea": [
+      "15525",
+      "15381",
+      "15503",
+      "15545",
+      "15389",
+      "15578"
+    ],
+    "nay": [
+      "15587",
+      "10002",
+      "15493"
+    ]
+  },
+  {
+    "bill": "SF1",
+    "session": "2023-2024",
+    "day": "2023-01-10",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/health/20230110/Health_20230110_MINUTES.pdf",
+    "sha": "9ac01da5031eedee790bdbb9f3b9a3691f82fcba6de6d002ac869169bfd1723b",
+    "motionSha": "40a2b6afbb0255448f7b39798a73d97a0d9c5373d6a9b8403a13f56bb22c2f22",
+    "verifiedAt": "2026-12-18T01:16:00.000Z",
+    "recordRef": "Official HHS minutes, PDF p. 2, agenda item 1, A11 failed 2\u20137",
+    "question": "Adopt the A11 amendment to SF1",
+    "scope": "Named committee amendment vote on SF1, not chamber passage or proof of an exact as-voted edition.",
+    "yea": [
+      "10002",
+      "15493"
+    ],
+    "nay": [
+      "15525",
+      "15587",
+      "15381",
+      "15503",
+      "15545",
+      "15389",
+      "15578"
+    ]
+  },
+  {
+    "bill": "SF70",
+    "session": "2023-2024",
+    "day": "2023-01-18",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/health/20230118/Health_20230118_MINUTES.pdf",
+    "sha": "b263cc2144d85f28892d21e026d6d6d59422fed4f9e7b9f20051a9b80d1d7c94",
+    "motionSha": "93a81b8c11e88312c364d97a274f0348bb2aaf3f176789c9570adb2ab8d8313f",
+    "verifiedAt": "2026-12-18T01:16:00.000Z",
+    "recordRef": "Official HHS minutes, PDF p. 4, agenda item 1, A3 failed 3\u20136",
+    "question": "Adopt the A3 amendment to SF70",
+    "scope": "Named committee amendment vote on SF70, not chamber passage or proof of an exact as-voted edition.",
+    "yea": [
+      "15587",
+      "10002",
+      "15493"
+    ],
+    "nay": [
+      "15525",
+      "15381",
+      "15503",
+      "15545",
+      "15389",
+      "15578"
+    ]
+  },
+  {
+    "bill": "SF70",
+    "session": "2023-2024",
+    "day": "2023-01-18",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/health/20230118/Health_20230118_MINUTES.pdf",
+    "sha": "b263cc2144d85f28892d21e026d6d6d59422fed4f9e7b9f20051a9b80d1d7c94",
+    "motionSha": "12d5bd4c1bfc50c611d312de15535dd9ccdf4799fcce59d5b62331b5f07afa2b",
+    "verifiedAt": "2026-12-18T01:16:00.000Z",
+    "recordRef": "Official HHS minutes, PDF p. 3, agenda item 1, A7 failed 3\u20136",
+    "question": "Adopt the A7 amendment to SF70",
+    "scope": "Named committee amendment vote on SF70, not chamber passage or proof of an exact as-voted edition.",
+    "yea": [
+      "15587",
+      "10002",
+      "15493"
+    ],
+    "nay": [
+      "15525",
+      "15381",
+      "15503",
+      "15545",
+      "15389",
+      "15578"
+    ]
+  },
+  {
+    "bill": "SF70",
+    "session": "2023-2024",
+    "day": "2023-01-18",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/health/20230118/Health_20230118_MINUTES.pdf",
+    "sha": "b263cc2144d85f28892d21e026d6d6d59422fed4f9e7b9f20051a9b80d1d7c94",
+    "motionSha": "44d134999c8a5ce61f00abf25f106d8938f5b274b89c7229b0d2616cfa04a58b",
+    "verifiedAt": "2026-12-18T01:16:00.000Z",
+    "recordRef": "Official HHS minutes, PDF p. 3, agenda item 1, A2 failed 3\u20136",
+    "question": "Adopt the A2 amendment to SF70",
+    "scope": "Named committee amendment vote on SF70, not chamber passage or proof of an exact as-voted edition.",
+    "yea": [
+      "15587",
+      "10002",
+      "15493"
+    ],
+    "nay": [
+      "15525",
+      "15381",
+      "15503",
+      "15545",
+      "15389",
+      "15578"
+    ]
+  },
+  {
+    "bill": "SF70",
+    "session": "2023-2024",
+    "day": "2023-01-18",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/health/20230118/Health_20230118_MINUTES.pdf",
+    "sha": "b263cc2144d85f28892d21e026d6d6d59422fed4f9e7b9f20051a9b80d1d7c94",
+    "motionSha": "6e0de3349e44ac9f19c4742cc30b90b3d86ad0a59e5dac6d48b2fcb8f7deaeff",
+    "verifiedAt": "2026-12-18T01:16:00.000Z",
+    "recordRef": "Official HHS minutes, PDF pp. 3\u20134, agenda item 1, A9 failed 3\u20136",
+    "question": "Adopt the A9 amendment to SF70",
+    "scope": "Named committee amendment vote on SF70, not chamber passage or proof of an exact as-voted edition.",
+    "yea": [
+      "15587",
+      "10002",
+      "15493"
+    ],
+    "nay": [
+      "15525",
+      "15381",
+      "15503",
+      "15545",
+      "15389",
+      "15578"
+    ]
+  }
+]

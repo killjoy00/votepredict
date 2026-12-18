@@ -1,9 +1,11 @@
 import {createHash} from 'node:crypto';
 import type {PoolClient} from 'pg';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
+import health2023 from './data/minnesota-senate-hhs-2023-parent-receipts.json';
 
 const verifiedAt='2026-12-18T00:57:00.000Z';
 const receipts=[
+  ...health2023,
   {bill:'SF1402',session:'2025-2026',day:'2025-02-26',
    url:'https://www.lrl.mn.gov/archive/minutes/senate/2025/health/20250226/Health_20250226_MINUTES.pdf',
    sha:'a186ce95ccbab5a997772aa2d1e390c71c32b23fda2d60e777d26513b6340c69',
@@ -28,7 +30,7 @@ JOIN jurisdictions j ON j.slug='us-mn'
 JOIN legislative_sessions s ON s.jurisdiction_id=j.id AND s.slug=p.session
 JOIN chambers c ON c.jurisdiction_id=j.id AND c.slug='senate'
 JOIN bills b ON b.session_id=s.id AND b.originating_chamber_id=c.id AND b.identifier=p.bill
-LIMIT 3`;
+LIMIT 5`;
 
 type ChoiceInput={event_day:string|null;question:string|null};
 export async function bindMinnesotaSenateCommitteeParentInput(client:Pick<PoolClient,'query'>,lrlId:string,
@@ -45,16 +47,23 @@ export async function bindMinnesotaSenateCommitteeParentInput(client:Pick<PoolCl
   return [{i,r}];
  });
  if(!matched.length)return observations;
- if(new Set(matched.map(({r})=>r.bill)).size!==matched.length)return observations;
+ const proofKey=(r:{session:string;bill:string})=>r.session+':'+r.bill;
+ const uniqueProofs=new Map(matched.map(({r})=>[proofKey(r),{session:r.session,bill:r.bill}]));
+ if(uniqueProofs.size>4||matched.length>9)return observations;
+ const duplicates=new Map<string,number>();
+ for(const {r} of matched)duplicates.set(r.motionSha,(duplicates.get(r.motionSha)??0)+1);
  const {rows}=await client.query<{session:string;bill:string;id:string;createdAt:string}>(billSql,[
-  JSON.stringify(matched.map(({r})=>({session:r.session,bill:r.bill})))]);
- if(rows.length>matched.length)return observations;
+  JSON.stringify([...uniqueProofs.values()])]);
+ if(rows.length>uniqueProofs.size)return observations;
  const result=observations.slice();
  for(const {i,r} of matched){
+  if(duplicates.get(r.motionSha)!==1)continue;
   const bills=rows.filter(b=>b.session===r.session&&b.bill===r.bill&&b.id);
   if(bills.length!==1)continue;
   const [b]=bills, o=observations[i];
-  const times=[o.usableAfter!,b.createdAt,verifiedAt].map(Date.parse);
+  if(observations.some((other,j)=>j!==i&&other.proposalKey===b.id&&other.source.url===r.url&&other.source.sha256===r.sha&&
+    sourceRows[j].event_day===r.day&&sourceRows[j].question===sourceRows[i].question))continue;
+  const times=[o.usableAfter!,b.createdAt,'verifiedAt' in r?r.verifiedAt:verifiedAt].map(Date.parse);
   if(!times.every(Number.isFinite))continue;
   result[i]={...o,proposalKey:b.id,source:{...o.source,recordRef:r.recordRef},question:r.question,scope:r.scope,
     usableAfter:new Date(Math.max(...times)).toISOString(),hold:undefined};
