@@ -2,7 +2,7 @@ import type {PoolClient} from 'pg';
 import receipts from './data/minnesota-senate-source-only-committee-receipts.json';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 
-const verifiedAt='2026-12-18T02:35:00.000Z';
+const initialVerifiedAt='2026-12-18T02:35:00.000Z';
 const findParentAndMembers=`
 SELECT b.id::text AS "billId",b.created_at::text AS "billKnownAt",a.members,
  a.target::int AS target,a.known_at::text AS "membershipKnownAt"
@@ -54,11 +54,12 @@ export async function readMinnesotaSenateSourceOnlyCommitteeInput(client:Pick<Po
   if(!seen.has(collisionKey))seen.set(collisionKey,(await client.query<{receipt:string}>(storedVotes,
     [r.session,r.day,r.yea.length,r.nay.length])).rows.map(x=>x.receipt));
   const p=parents.get(parentKey)!;
+  const attribution=!r.verifiedAt?`${r.mover} ${r.ref}`:r.requestedBy?`${r.requestedBy} requested the roll for amendment ${r.ref}`:`${r.mover} offered amendment ${r.ref}`;
   const row:MinnesotaInputObservation={
    key:['mn-senate-official-committee',r.session,r.bill,r.day,r.ref,input.lrlId].join(':'),
    family:'other_legislative_vote',lrlId:input.lrlId,proposalKey:null,
-   source:{url:r.url,sha256:r.sha,pages:r.pages,recordRef:`Official Senate minutes, PDF pp. ${r.pages.join('–')}, ${r.mover} ${r.ref}, failed ${r.yea.length}–${r.nay.length}`},
-   question:`Adopt the ${r.ref} amendment on ${r.bill}`,excerpt:null,
+   source:{url:r.url,sha256:r.sha,pages:r.pages,recordRef:`Official Senate minutes, PDF pp. ${r.pages.join('–')}, ${attribution}, failed ${r.yea.length}–${r.nay.length}`},
+   question:r.verifiedAt?`Adopt amendment ${r.ref} on ${r.bill}`:`Adopt the ${r.ref} amendment on ${r.bill}`,excerpt:null,
    scope:`Named Senate committee amendment vote. The motion failed ${r.yea.length}–${r.nay.length}; not chamber passage.`,
    choice:null,usableAfter:null,hold:'source_conflict',
   };
@@ -66,7 +67,7 @@ export async function readMinnesotaSenateSourceOnlyCommitteeInput(client:Pick<Po
      !sameSet(p[0].members,members)||!sameSet(r.distinctStoredMotions,seen.get(collisionKey)!)){
    out.push(row);continue;
   }
-  const at=[p[0].billKnownAt,p[0].membershipKnownAt??'',verifiedAt].map(Date.parse);
+  const at=[p[0].billKnownAt,p[0].membershipKnownAt??'',r.verifiedAt??initialVerifiedAt].map(Date.parse);
   if(!at.every(Number.isFinite)){out.push({...row,hold:'public_timing_unproved'});continue;}
   out.push({...row,proposalKey:p[0].billId,choice:r.yea.includes(input.lrlId)?'yea':'nay',
     usableAfter:new Date(Math.max(...at)).toISOString(),hold:undefined});
