@@ -54,9 +54,9 @@ test('each formerly undated SF1 coauthor has a separate Jan 4 journal record',as
  for(const lrlId of ['15503','15375']){
   const client=makeClient((sql,items)=>sql.includes('p.day')?items.map(r=>({...r,billId:'sf1-2023',identityKnown:'2026-12-17T20:00:00Z'})):[]);
   const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId,legislatorId:'test'});
-  assert.equal(rows.length,1);
-  assert.match(rows[0].key,/2023-2024:SF1:2023-01-04/);
-  assert.match(rows[0].source.recordRef,/p\. 70/);
+  const introductions=rows.filter(r=>r.key.includes('2023-2024:SF1:2023-01-04'));
+  assert.equal(introductions.length,1);
+  assert.match(introductions[0].source.recordRef,/p\. 70/);
  }
 });
 
@@ -79,4 +79,30 @@ test('SF410 Cohasset introduction uses the exact 2025 session and an independent
  assert.equal(row.source.recordRef,'Printed p. 130 (PDF p. 24), introduction');
  assert.equal(row.usableAfter,'2026-12-17T23:22:15.000Z');
  assert.equal(row.choice,null);
+});
+
+test('caption-selected receipts verify 92 edges without reclocking or duplicating older exact sources',async()=>{
+ const {default: added}=await import('../src/forecasting/data/minnesota-senate-gambling-authorship-receipts-c.json');
+ const {default: first}=await import('../src/forecasting/data/minnesota-senate-gambling-authorship-receipts.json');
+ const {default: second}=await import('../src/forecasting/data/minnesota-senate-gambling-authorship-receipts-b.json');
+ const prior=new Set([...manifest,...first,...second].map(r=>r.session+':'+r.identifier));
+ assert.equal(added.length,40);
+ assert.equal(added.flatMap(r=>r.authors).length,92);
+ for(const r of added)assert.equal(prior.has(r.session+':'+r.identifier),false);
+ const target=added[0].authors[0].lrlId;
+ const client=makeClient((_sql,items)=>items.map((r,i)=>({...r,id:'edge'+i,sourceId:'snapshot'+i,
+  billId:r.session+':'+r.identifier,identityKnown:'2026-12-17T20:00:00Z'})));
+ const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:target,legislatorId:'test'});
+ const qualified=rows.find(r=>r.proposalKey===added[0].session+':'+added[0].identifier);
+ assert.equal(qualified?.usableAfter,'2026-12-17T23:45:29.000Z');
+});
+
+test('three term-limited snapshot holds are instead retained as original, dated journal events',async()=>{
+ for(const [lrlId,bills] of [['15503',['SF1','SF187']],['10013',['SF3323','SF623']]] as const){
+  const client=makeClient((sql,items)=>sql.includes('p.day')?items.map(r=>({...r,billId:r.identifier,
+   identityKnown:'2026-12-17T20:00:00Z'})):[]);
+  const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId,legislatorId:'test'});
+  assert.deepEqual(rows.map(r=>r.proposalKey).sort(),[...bills].sort());
+  assert.ok(rows.every(r=>r.key.startsWith('author-journal:')&&r.choice===null));
+ }
 });

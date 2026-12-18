@@ -3,6 +3,7 @@ import type {MinnesotaInputObservation} from './minnesota-input-preview';
 import receipts from './data/minnesota-senate-authorship-receipts.json';
 import gamblingReceipts from './data/minnesota-senate-gambling-authorship-receipts.json';
 import gamblingReceiptsB from './data/minnesota-senate-gambling-authorship-receipts-b.json';
+import gamblingReceiptsC from './data/minnesota-senate-gambling-authorship-receipts-c.json';
 
 // Immutable projection of the twelve original Revisor XML bodies replayed through #1908.
 // No backend IDs, private roster rows, or source XML travel through the preview.
@@ -11,9 +12,22 @@ const gamblingVerifiedAt='2026-12-17T22:47:22.000Z';
 const entries=[
  ...receipts.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt}))),
  ...gamblingReceipts.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:gamblingVerifiedAt}))),
- ...gamblingReceiptsB.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:'2026-12-17T23:21:52.000Z'})))
+ ...gamblingReceiptsB.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:'2026-12-17T23:21:52.000Z'}))),
+ ...gamblingReceiptsC.flatMap(({authors,...source})=>authors.map(row=>({...source,...row,verifiedAt:'2026-12-17T23:45:29.000Z'})))
 ];
 const dated=[
+  {verifiedAt:'2026-12-17T23:46:21.000Z',lrlId:'15503',name:'Morrison',session:'2023-2024',identifier:'SF187',
+   day:'2023-01-12',kind:'introduction',detail:'listed as an original coauthor at introduction',
+   url:'https://www.mnsenate.gov/journals/2023-2024/2023011207.pdf',
+   sha:'471bd62dcc7a0e42559769ea4559897671b0ad410419a8d7a6680041c8574787',recordRef:'Printed p. 164 (PDF p. 4), introduction'},
+  {verifiedAt:'2026-12-17T23:46:21.000Z',lrlId:'10013',name:'Anderson',session:'2025-2026',identifier:'SF623',
+   day:'2025-01-27',kind:'introduction',detail:'listed as an original coauthor at introduction',
+   url:'https://www.mnsenate.gov/journals/2025-2026/2025012700.pdf',
+   sha:'26dae2f8b0d4aa6eab8be1a75e81055c2a1ba9ea66aec298e35c63d065139761',recordRef:'Printed p. 178 (PDF p. 10), introduction'},
+  {verifiedAt:'2026-12-17T23:46:21.000Z',lrlId:'10013',name:'Anderson',session:'2025-2026',identifier:'SF3323',
+   day:'2025-04-07',kind:'introduction',detail:'listed as an original coauthor at introduction',
+   url:'https://www.mnsenate.gov/journals/2025-2026/20250407019.pdf',
+   sha:'b665187fb71592901ab4f239df2face97401a697fa2eb4653a92580b25c1a532',recordRef:'Printed p. 1713 (PDF p. 355), introduction'},
   {verifiedAt:'2026-12-17T23:22:15.000Z',lrlId:'15480',name:'Eichorn',session:'2025-2026',identifier:'SF410',
    day:'2025-01-21',kind:'introduction',detail:'sole listed author at introduction',
    url:'https://www.mnsenate.gov/journals/2025-2026/2025012100.pdf',
