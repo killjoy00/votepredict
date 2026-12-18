@@ -1,11 +1,13 @@
 import {createHash} from 'node:crypto';
 import type {PoolClient} from 'pg';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
+import additionalOriginals from './data/minnesota-senate-committee-additional-parent-receipts.json';
 import health2023 from './data/minnesota-senate-hhs-2023-parent-receipts.json';
 
 const verifiedAt='2026-12-18T00:57:00.000Z';
 const receipts=[
   ...health2023,
+  ...additionalOriginals,
   {bill:'SF1402',session:'2025-2026',day:'2025-02-26',
    url:'https://www.lrl.mn.gov/archive/minutes/senate/2025/health/20250226/Health_20250226_MINUTES.pdf',
    sha:'a186ce95ccbab5a997772aa2d1e390c71c32b23fda2d60e777d26513b6340c69',
@@ -23,6 +25,7 @@ const receipts=[
    scope:'Named committee A36 amendment vote, not passage of SF2669 or proof of the exact as-voted bill text.',
    yea:['15587','10002','15381','15487','15493','15578'],nay:['15525','15557','15545','15389']}
 ] as const;
+const maxParentProofs=new Set(receipts.map(r=>r.session+':'+r.bill)).size;
 const billSql=`
 SELECT p.session,p.bill,b.id::text AS id,b.created_at::text AS "createdAt"
 FROM jsonb_to_recordset($1::jsonb) p(session text,bill text)
@@ -30,7 +33,7 @@ JOIN jurisdictions j ON j.slug='us-mn'
 JOIN legislative_sessions s ON s.jurisdiction_id=j.id AND s.slug=p.session
 JOIN chambers c ON c.jurisdiction_id=j.id AND c.slug='senate'
 JOIN bills b ON b.session_id=s.id AND b.originating_chamber_id=c.id AND b.identifier=p.bill
-LIMIT 5`;
+LIMIT ${maxParentProofs+1}`;
 
 type ChoiceInput={event_day:string|null;question:string|null};
 export async function bindMinnesotaSenateCommitteeParentInput(client:Pick<PoolClient,'query'>,lrlId:string,
@@ -49,7 +52,7 @@ export async function bindMinnesotaSenateCommitteeParentInput(client:Pick<PoolCl
  if(!matched.length)return observations;
  const proofKey=(r:{session:string;bill:string})=>r.session+':'+r.bill;
  const uniqueProofs=new Map(matched.map(({r})=>[proofKey(r),{session:r.session,bill:r.bill}]));
- if(uniqueProofs.size>4||matched.length>9)return observations;
+ if(uniqueProofs.size>maxParentProofs||matched.length>receipts.length)return observations;
  const duplicates=new Map<string,number>();
  for(const {r} of matched)duplicates.set(r.motionSha,(duplicates.get(r.motionSha)??0)+1);
  const {rows}=await client.query<{session:string;bill:string;id:string;createdAt:string}>(billSql,[
