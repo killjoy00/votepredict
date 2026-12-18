@@ -5,6 +5,7 @@ import houseDec17Batch from '../data/evidence/mn-cfb-report-input-house-dec17.js
 import dec17Batch from '../data/evidence/mn-cfb-report-input-senate-dec17.json';
 import newBatch from '../data/evidence/mn-cfb-report-input-senate-batch-20261216.json';
 import historicalBatch from '../data/evidence/mn-cfb-report-input-senate-2023-24.json';
+import olderSenateBatch from "../data/evidence/mn-cfb-report-input-senate-2021-22.json";
 import {previewRetainedMinnesotaInput} from '../src/forecasting/minnesota-input-corpus';
 
 const cutoff='2026-12-17T00:00:00Z';
@@ -153,4 +154,37 @@ test('verified 2023–24 CFB originals reach both input paths without backdating
   assert.deepEqual(historicalBatch.holds.map(x=>x.versionKey),['17994:23:pcc:YE:0:0']);
   const lang=await prep({...args,cutoff:after,lrlId:'15489'});
   assert(!lang.modelInput.observations.some(r=>r.financeReport?.versionKey==='17994:23:pcc:YE:0:0'));
+});
+
+test('2021–22 CFB originals reach both inputs and preserve redistricting context',async()=>{
+  assert.equal(olderSenateBatch.records.length,8);
+  assert.equal(new Set(olderSenateBatch.records.map(r=>r.lrlId)).size,4);
+  const after=new Date(Date.parse(olderSenateBatch.verifiedBy)+1).toISOString();
+  const changed: number[][]=[];
+  for(const rec of olderSenateBatch.records){
+    const key='cfb-report:'+rec.versionKey;
+    const request={...args,lrlId:rec.lrlId};
+    const early=await prep({...request,cutoff:olderSenateBatch.verifiedBy});
+    assert(!early.modelInput.observations.some(x=>x.key===key));
+    const rows=(await prep({...request,cutoff:after})).modelInput.observations.filter(x=>x.key===key);
+    assert.equal(rows.length,1);
+    const [r]=rows;
+    assert.equal(r.choice,null);
+    assert.equal(r.proposalKey,null);
+    assert.equal(r.source.sha256,rec.source.sha256);
+    assert.equal(r.source.supportingOriginals?.[0].sha256,rec.identity.sha256);
+    for(const [k,value] of Object.entries(rec.totals)){
+      assert.equal(r.financeReport?.[k as keyof NonNullable<typeof r.financeReport>],value);
+    }
+    assert(r.scope?.includes(`Historical Senate district ${rec.historicalSenateDistrict}.`));
+    const t={legislatorId:'L',lrlId:rec.lrlId,identifier:'SF999',sessionId:'S',sessionSlug:'2027-2028'};
+    const db={query:async(q:string)=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[t]:[]})};
+    const retained=await previewRetainedMinnesotaInput(db as never,{membershipId:'m',billId:'b',cutoff:after});
+    assert.deepEqual(retained.modelInput.observations.filter(x=>x.key===key),rows);
+    if(rec.historicalSenateDistrict!==rec.reportedSenateDistrict){
+      changed.push([rec.historicalSenateDistrict,rec.reportedSenateDistrict]);
+      assert(r.scope?.includes(`next-session Senate district ${rec.reportedSenateDistrict}.`));
+    }
+  }
+  assert.deepEqual(changed,[[47,48],[7,8]]);
 });

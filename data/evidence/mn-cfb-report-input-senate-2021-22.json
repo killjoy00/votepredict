@@ -1,0 +1,272 @@
+{
+  "schema": "mn-cfb-report-input-originals-v1",
+  "verifiedBy": "2026-12-18T21:01:57Z",
+  "historicalPublicBy": null,
+  "records": [
+    {
+      "lrlId": "15485",
+      "name": "Mark T. Johnson",
+      "historicalSenateDistrict": 1,
+      "reportedSenateDistrict": 1,
+      "filerRegistrationNumber": "18011",
+      "versionKey": "18011:21:pcc:YE:0:0",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "receivedOn": "2022-01-20",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18011&amend=0",
+        "sha256": "59ae1108b424a6bd82cc58f75ad3215fdb02b5f89f0ab9a6b794ad496ee8be31",
+        "bytes": 506956,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15485",
+        "sha256": "4be2f3ac3744e639b6107f316693156969aaec498706e1e433f86e3c192f0d3c",
+        "bytes": 291667,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 2679841,
+        "expendituresAndDisbursementsCents": 1650204,
+        "endingCashCents": 1885342,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15485",
+      "name": "Mark T. Johnson",
+      "historicalSenateDistrict": 1,
+      "reportedSenateDistrict": 1,
+      "filerRegistrationNumber": "18011",
+      "versionKey": "18011:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-31",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18011&amend=0",
+        "sha256": "97d96701b353ce8fc384c4656dac941b41c73902583a3e3d0352efebc9c6ef2e",
+        "bytes": 706105,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15485",
+        "sha256": "4be2f3ac3744e639b6107f316693156969aaec498706e1e433f86e3c192f0d3c",
+        "bytes": 291667,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 4918953,
+        "expendituresAndDisbursementsCents": 6307850,
+        "endingCashCents": 496445,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15445",
+      "name": "Jason Rarick",
+      "historicalSenateDistrict": 11,
+      "reportedSenateDistrict": 11,
+      "filerRegistrationNumber": "18406",
+      "versionKey": "18406:21:pcc:YE:0:0",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "receivedOn": "2022-01-18",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18406&amend=0",
+        "sha256": "28eaf805175ef9183915ccb029449fa13e93782fa24d3a0d36888c44cb8c610a",
+        "bytes": 349289,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15445",
+        "sha256": "71f1641f560c8f004202d978a6a0e4986dd3d5df26ec0344c71d3b63e13248d1",
+        "bytes": 261064,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 1364500,
+        "expendituresAndDisbursementsCents": 965482,
+        "endingCashCents": 1782531,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15445",
+      "name": "Jason Rarick",
+      "historicalSenateDistrict": 11,
+      "reportedSenateDistrict": 11,
+      "filerRegistrationNumber": "18406",
+      "versionKey": "18406:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-29",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18406&amend=0",
+        "sha256": "952df3339a6ae6cce796eb26de082490c236cf3fcc48540bcf434386b9df4be2",
+        "bytes": 595701,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15445",
+        "sha256": "71f1641f560c8f004202d978a6a0e4986dd3d5df26ec0344c71d3b63e13248d1",
+        "bytes": 261064,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 3409038,
+        "expendituresAndDisbursementsCents": 4655148,
+        "endingCashCents": 536421,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15556",
+      "name": "Julia E. Coleman",
+      "historicalSenateDistrict": 47,
+      "reportedSenateDistrict": 47,
+      "filerRegistrationNumber": "18457",
+      "versionKey": "18457:21:pcc:YE:0:0",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "receivedOn": "2022-01-30",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18457&amend=0",
+        "sha256": "57b0347c976917432553063ae7cfb8bd7092264ab9f5c36d41b439eec05eb6c4",
+        "bytes": 430056,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15556",
+        "sha256": "ce6ea6a84ba5d58014cf908b695c6e06296f565b0778a5d79ba4e08fdf8df10a",
+        "bytes": 187229,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 1188475,
+        "expendituresAndDisbursementsCents": 780526,
+        "endingCashCents": 1142510,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15556",
+      "name": "Julia E. Coleman",
+      "historicalSenateDistrict": 47,
+      "reportedSenateDistrict": 48,
+      "filerRegistrationNumber": "18457",
+      "versionKey": "18457:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-30",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18457&amend=0",
+        "sha256": "7ac015366e8a0b57faac586577e821c2acb96dd32d9695c19b7ce445545b0cd2",
+        "bytes": 684059,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15556",
+        "sha256": "ce6ea6a84ba5d58014cf908b695c6e06296f565b0778a5d79ba4e08fdf8df10a",
+        "bytes": 187229,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 7562900,
+        "expendituresAndDisbursementsCents": 7828033,
+        "endingCashCents": 877377,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15537",
+      "name": "Jennifer A McEwen",
+      "historicalSenateDistrict": 7,
+      "reportedSenateDistrict": 7,
+      "filerRegistrationNumber": "18581",
+      "versionKey": "18581:21:pcc:YE:0:0",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "receivedOn": "2022-01-09",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18581&amend=0",
+        "sha256": "9dcd4eb1454a46295e8d6a8bf2854c93f858db17af7e4ee34ea1e316e0464c77",
+        "bytes": 377923,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15537",
+        "sha256": "1606bcd487752140a9be20612d6c96c9b59e1ea4a95ebe35257e8ce6c6265bbc",
+        "bytes": 188671,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 925800,
+        "expendituresAndDisbursementsCents": 242037,
+        "endingCashCents": 2467162,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15537",
+      "name": "Jennifer A McEwen",
+      "historicalSenateDistrict": 7,
+      "reportedSenateDistrict": 8,
+      "filerRegistrationNumber": "18581",
+      "versionKey": "18581:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-12",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18581&amend=0",
+        "sha256": "bd58a6bac674874092ff8f87ef56a4a49f6f589401021ad9d05bae227a8c2164",
+        "bytes": 633672,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15537",
+        "sha256": "1606bcd487752140a9be20612d6c96c9b59e1ea4a95ebe35257e8ce6c6265bbc",
+        "bytes": 188671,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 3483718,
+        "expendituresAndDisbursementsCents": 3489877,
+        "endingCashCents": 2466503,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    }
+  ],
+  "holds": []
+}
