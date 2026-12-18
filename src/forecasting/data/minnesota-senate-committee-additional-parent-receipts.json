@@ -1,0 +1,260 @@
+[
+  {
+    "bill": "SF2848",
+    "session": "2021-2022",
+    "day": "2022-02-10",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220210/Fin_20220210_minutes.pdf",
+    "sha": "2b3241b7fbbca48e36a44fb34e38489379bf555502ec3d4f4d0f909ba0645bde",
+    "motionSha": "cc67f6121554f2a72e5b722cd837bce98fd67d2977c90ee71e1b9d147865b423",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 2, Benson’s oral amendment to A4 incorporated 6–4",
+    "question": "Adopt Benson’s oral amendment to A4 on SF2848",
+    "scope": "Named committee amendment vote on SF2848; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "15239",
+      "15386",
+      "10803",
+      "15485",
+      "15302",
+      "15322"
+    ],
+    "nay": [
+      "15317",
+      "10403",
+      "15379",
+      "15384"
+    ]
+  },
+  {
+    "bill": "SF4410",
+    "session": "2021-2022",
+    "day": "2022-04-19",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220419/Fin_20220419_minutes.pdf",
+    "sha": "c45bfe7178365afdf37e9d633b1754dc135dbcea3aa466b81d39b3a024a16544",
+    "motionSha": "b15b852e47b28cdbe6794bd8cf800a290e5594d448dc57a99d8b5a8c3272d13e",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 4, López Franzen’s A39 amendment failed 4–5",
+    "question": "Adopt López Franzen’s A39 amendment on SF4410",
+    "scope": "Named committee amendment vote on SF4410; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "15317",
+      "10403",
+      "15379",
+      "15384"
+    ],
+    "nay": [
+      "15239",
+      "15386",
+      "10803",
+      "15485",
+      "15322"
+    ]
+  },
+  {
+    "bill": "SF4113",
+    "session": "2021-2022",
+    "day": "2022-04-19",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220419/Fin_20220419_minutes.pdf",
+    "sha": "c45bfe7178365afdf37e9d633b1754dc135dbcea3aa466b81d39b3a024a16544",
+    "motionSha": "6969d4644f244381cc4834cf6a21d42995d06d05ad74573c16da14bcf2248055",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 2, Champion’s A43 amendment failed 4–5",
+    "question": "Adopt Champion’s A43 amendment on SF4113",
+    "scope": "Named committee amendment vote on SF4113; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "15317",
+      "10403",
+      "15379",
+      "15384"
+    ],
+    "nay": [
+      "15239",
+      "15386",
+      "15485",
+      "15302",
+      "15322"
+    ]
+  },
+  {
+    "bill": "SF4113",
+    "session": "2021-2022",
+    "day": "2022-04-19",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220419/Fin_20220419_minutes.pdf",
+    "sha": "c45bfe7178365afdf37e9d633b1754dc135dbcea3aa466b81d39b3a024a16544",
+    "motionSha": "59951e891fc71b5c08e9f17f8b438107cfc64ffef88b70abce089b0bba6a4af2",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 2, Marty’s A39 amendment failed 4–5",
+    "question": "Adopt Marty’s A39 amendment on SF4113",
+    "scope": "Named committee amendment vote on SF4113; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "15317",
+      "10403",
+      "15379",
+      "15384"
+    ],
+    "nay": [
+      "15239",
+      "15386",
+      "15485",
+      "15302",
+      "15322"
+    ]
+  },
+  {
+    "bill": "SF4410",
+    "session": "2021-2022",
+    "day": "2022-04-19",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220419/Fin_20220419_minutes.pdf",
+    "sha": "c45bfe7178365afdf37e9d633b1754dc135dbcea3aa466b81d39b3a024a16544",
+    "motionSha": "023a163e7a55393e6dabd03c9e4c4a451dadff1f22848e546302756c454ed051",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 3, Kent’s A36 amendment failed 4–5",
+    "question": "Adopt Kent’s A36 amendment on SF4410",
+    "scope": "Named committee amendment vote on SF4410; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "15317",
+      "10403",
+      "15379",
+      "15384"
+    ],
+    "nay": [
+      "15239",
+      "15386",
+      "10803",
+      "15485",
+      "15322"
+    ]
+  },
+  {
+    "bill": "SF1298",
+    "session": "2023-2024",
+    "day": "2023-03-24",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/jud/20230324/Jud_20230324_minutes.pdf",
+    "sha": "d5089d0de46914d906e95663825354eb94065a8015f88a87f32dd367008f3801",
+    "motionSha": "41da93415cb5b5b7f96a6324dcb5540d98e640fe7f6fb231de31b156bee9a1d8",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 8, A-18 amendment failed 3–6",
+    "question": "Adopt A-18 amendment on SF1298",
+    "scope": "Named committee amendment vote on SF1298; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "15480",
+      "15581",
+      "10376"
+    ],
+    "nay": [
+      "15585",
+      "15589",
+      "15245",
+      "15584",
+      "10772",
+      "10503"
+    ]
+  },
+  {
+    "bill": "SF3534",
+    "session": "2023-2024",
+    "day": "2024-02-14",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/educ/20240214/educ_20240214_Minutes.pdf",
+    "sha": "6d00d812236d4585ea315da9fdf2da8325fcad512e4089e1422fa4a96e2a7f52",
+    "motionSha": "f0628a94d294e97b24af75d78803b6aaa368ff5e170fddce5caabf267a211eee",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 2, amendment 3 failed 4–6",
+    "question": "Adopt amendment 3 on SF3534",
+    "scope": "Named committee amendment vote on SF3534; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "10002",
+      "15556",
+      "15580",
+      "15558"
+    ],
+    "nay": [
+      "15525",
+      "15473",
+      "15577",
+      "15545",
+      "15466",
+      "15478"
+    ]
+  },
+  {
+    "bill": "SF3045",
+    "session": "2025-2026",
+    "day": "2025-04-10",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250410/finstlocalgov_20240410_Minutes.pdf",
+    "sha": "f4849cf818f6313a477132e01ed66de5336fe2a16951e766b990f68e336a78ed",
+    "motionSha": "e8f16841bbf9bbb59344cd132eabf3882a7536abd5a9d9b215b58338fbe833fb",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 2, A5 amendment failed 4–7",
+    "question": "Adopt A5 amendment on SF3045",
+    "scope": "Named committee amendment vote on SF3045; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "15489",
+      "15455",
+      "15487",
+      "15286"
+    ],
+    "nay": [
+      "15555",
+      "15473",
+      "15582",
+      "15245",
+      "15559",
+      "15478",
+      "15520"
+    ]
+  },
+  {
+    "bill": "SF3045",
+    "session": "2025-2026",
+    "day": "2025-04-10",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250410/finstlocalgov_20240410_Minutes.pdf",
+    "sha": "f4849cf818f6313a477132e01ed66de5336fe2a16951e766b990f68e336a78ed",
+    "motionSha": "be031660cdfb196f613f497063f2a4bc48a164e3b456c60d8513d956d644f8fe",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 2, A15 amendment failed 4–7",
+    "question": "Adopt A15 amendment on SF3045",
+    "scope": "Named committee amendment vote on SF3045; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "15489",
+      "15455",
+      "15487",
+      "15286"
+    ],
+    "nay": [
+      "15555",
+      "15473",
+      "15582",
+      "15245",
+      "15559",
+      "15478",
+      "15520"
+    ]
+  },
+  {
+    "bill": "SF3045",
+    "session": "2025-2026",
+    "day": "2025-04-10",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250410/finstlocalgov_20240410_Minutes.pdf",
+    "sha": "f4849cf818f6313a477132e01ed66de5336fe2a16951e766b990f68e336a78ed",
+    "motionSha": "253743172cfc7aa4a3110cc1fc67f70ef8a2b9270a210987f1d63ff0e7c4c26c",
+    "verifiedAt": "2026-12-18T01:57:00.000Z",
+    "recordRef": "Official Senate committee minutes, PDF p. 2, A8 amendment failed 4–7",
+    "question": "Adopt A8 amendment on SF3045",
+    "scope": "Named committee amendment vote on SF3045; not chamber passage or proof of the as-voted full bill text.",
+    "yea": [
+      "15489",
+      "15455",
+      "15487",
+      "15286"
+    ],
+    "nay": [
+      "15555",
+      "15473",
+      "15582",
+      "15245",
+      "15559",
+      "15478",
+      "15520"
+    ]
+  }
+]
