@@ -1,3 +1,4 @@
+import {readMinnesotaSenateSourceOnlyCommitteeInput} from './minnesota-senate-source-only-committee-input';
 import {bindMinnesotaSenateCommitteeParentInput} from './minnesota-senate-committee-parent-input';
 import {readMinnesotaSenateAuthorshipReceipts} from './minnesota-senate-authorship-receipts';
 import type { PoolClient } from 'pg';
@@ -141,6 +142,7 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
       rows.push(...await readMinnesotaHf778ReferralInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
     }
     if(t.lrlId)rows.push(...await readMinnesotaSenateOriginalInput(client,{legislatorId:t.legislatorId,lrlId:t.lrlId}));
+    if(t.lrlId)rows.push(...await readMinnesotaSenateSourceOnlyCommitteeInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
     return rows;
   });
 }
