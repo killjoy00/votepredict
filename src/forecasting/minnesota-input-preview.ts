@@ -9,7 +9,7 @@ export type MinnesotaFinanceReportInput = {
   filerRegistrationNumber:string; versionKey:string; periodStart:string; periodEnd:string; receivedOn:string;
   reportVersion:'original_as_filed';
   receiptsCents:number; expendituresAndDisbursementsCents:number; endingCashCents:number;
-  loansOutstandingCents:number; unpaidObligationsCents:number;
+  loansOutstandingCents:number|null; unpaidObligationsCents:number|null;
 };
 export type MinnesotaInputObservation = {
   key:string; family:MinnesotaInputFamily; lrlId:string|null; proposalKey:string|null;

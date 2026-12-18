@@ -4,6 +4,7 @@ import {previewProjectedMinnesotaCfbReportInput as prep} from '../src/forecastin
 import houseDec17Batch from '../data/evidence/mn-cfb-report-input-house-dec17.json';
 import dec17Batch from '../data/evidence/mn-cfb-report-input-senate-dec17.json';
 import newBatch from '../data/evidence/mn-cfb-report-input-senate-batch-20261216.json';
+import historicalBatch from '../data/evidence/mn-cfb-report-input-senate-2023-24.json';
 import {previewRetainedMinnesotaInput} from '../src/forecasting/minnesota-input-corpus';
 
 const cutoff='2026-12-17T00:00:00Z';
@@ -114,4 +115,42 @@ test('31 verified House originals appear in both input paths only after verifica
     assert.deepEqual(retainedEarly.modelInput.observations.filter(x=>x.financeReport),[]);
   }
   assert.equal((await prep({...args,cutoff:houseDec17Batch.verifiedBy})).modelInput.observations.length,1);
+});
+
+test('verified 2023–24 CFB originals reach both input paths without backdating or filling blank debt fields',async()=>{
+  assert.equal(historicalBatch.records.length,26);
+  assert.equal(new Set(historicalBatch.records.map(r=>r.lrlId)).size,13);
+  const after=new Date(Date.parse(historicalBatch.verifiedBy)+1).toISOString();
+  const projectedById=new Map<string,Set<string>>();
+  for(const rec of historicalBatch.records){
+    const request={...args,lrlId:rec.lrlId};
+    const key='cfb-report:'+rec.versionKey;
+    const prop=await prep({...request,cutoff:after});
+    const before=await prep({...request,cutoff:historicalBatch.verifiedBy});
+    assert(!before.modelInput.observations.some(r=>r.key===key));
+    assert.equal(before.modelInput.observations.filter(r=>r.financeReport?.versionKey.includes(':25:pcc:')).length,1);
+    const rows=prop.modelInput.observations.filter(r=>r.key===key);
+    assert.equal(rows.length,1);
+    const [r]=rows;
+    assert.equal(r.choice,null);
+    assert.equal(r.proposalKey,null);
+    assert.equal(r.source.sha256,rec.source.sha256);
+    assert.equal(r.source.supportingOriginals?.[0].sha256,rec.identity.sha256);
+    assert.equal(r.financeReport?.receivedOn,rec.receivedOn);
+    assert.match(r.scope??'',/Historical Senate district/);
+    for(const k of ['receiptsCents','expendituresAndDisbursementsCents','endingCashCents','loansOutstandingCents','unpaidObligationsCents'] as const){
+      assert.equal(r.financeReport?.[k],rec.totals[k]);
+    }
+    const t={legislatorId:'L',lrlId:rec.lrlId,identifier:'SF999',sessionId:'S',sessionSlug:'2027-2028'};
+    const db={query:async(q:string)=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[t]:[]})};
+    const retained=await previewRetainedMinnesotaInput(db as never,{membershipId:'m',billId:'b',cutoff:after});
+    assert.deepEqual(retained.modelInput.observations.filter(x=>x.key===key),rows);
+    const keys=projectedById.get(rec.lrlId)??new Set<string>();
+    assert(!keys.has(key));
+    keys.add(key);projectedById.set(rec.lrlId,keys);
+  }
+  assert.equal(historicalBatch.records.filter(x=>x.totals.loansOutstandingCents===null&&x.totals.unpaidObligationsCents===null).length,2);
+  assert.deepEqual(historicalBatch.holds.map(x=>x.versionKey),['17994:23:pcc:YE:0:0']);
+  const lang=await prep({...args,cutoff:after,lrlId:'15489'});
+  assert(!lang.modelInput.observations.some(r=>r.financeReport?.versionKey==='17994:23:pcc:YE:0:0'));
 });
