@@ -1,0 +1,95 @@
+[
+  {
+    "day": "2022-04-19",
+    "session": "2021-2022",
+    "bill": "SF4113",
+    "sha": "c45bfe7178365afdf37e9d633b1754dc135dbcea3aa466b81d39b3a024a16544",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220419/Fin_20220419_minutes.pdf",
+    "ref": "A42",
+    "mover": "Kent",
+    "pages": [
+      1,
+      2
+    ],
+    "yea": [
+      "10403",
+      "15317",
+      "15384",
+      "15379"
+    ],
+    "nay": [
+      "15239",
+      "15322",
+      "15485",
+      "15302",
+      "15386"
+    ],
+    "distinctStoredMotions": [
+      "023a163e7a55393e6dabd03c9e4c4a451dadff1f22848e546302756c454ed051:9",
+      "59951e891fc71b5c08e9f17f8b438107cfc64ffef88b70abce089b0bba6a4af2:9",
+      "6969d4644f244381cc4834cf6a21d42995d06d05ad74573c16da14bcf2248055:9",
+      "b15b852e47b28cdbe6794bd8cf800a290e5594d448dc57a99d8b5a8c3272d13e:9",
+      "daf6e1fc2e9732fba69540bd8967678c80c9b2d341c3b7dcfdb2619f185e6f93:0",
+      "e2f77668ba7c7b4c13019f1e54af7cc8c5b70bcb81af57e4a94b3a361f396674:9",
+      "eb72768c962e528949551208c4063cf61341b78df528d17d9f3e73ab465e93c4:9"
+    ]
+  },
+  {
+    "day": "2025-04-10",
+    "session": "2025-2026",
+    "bill": "SF3045",
+    "sha": "f4849cf818f6313a477132e01ed66de5336fe2a16951e766b990f68e336a78ed",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250410/finstlocalgov_20240410_Minutes.pdf",
+    "ref": "A12",
+    "mover": "Bahr",
+    "pages": [
+      2
+    ],
+    "yea": [
+      "15489",
+      "15455",
+      "15286",
+      "15487",
+      "15335"
+    ],
+    "nay": [
+      "15520",
+      "15582",
+      "15473",
+      "15245",
+      "15478",
+      "15559",
+      "15555"
+    ],
+    "distinctStoredMotions": []
+  },
+  {
+    "day": "2025-04-10",
+    "session": "2025-2026",
+    "bill": "SF3045",
+    "sha": "f4849cf818f6313a477132e01ed66de5336fe2a16951e766b990f68e336a78ed",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2025/finstlocalgov/20250410/finstlocalgov_20240410_Minutes.pdf",
+    "ref": "A13",
+    "mover": "Drazkowski",
+    "pages": [
+      2
+    ],
+    "yea": [
+      "15489",
+      "15455",
+      "15286",
+      "15487",
+      "15335"
+    ],
+    "nay": [
+      "15520",
+      "15582",
+      "15473",
+      "15245",
+      "15478",
+      "15559",
+      "15555"
+    ],
+    "distinctStoredMotions": []
+  }
+]
