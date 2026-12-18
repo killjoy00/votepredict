@@ -1,0 +1,63 @@
+import {createHash} from 'node:crypto';
+import type {PoolClient} from 'pg';
+import type {MinnesotaInputObservation} from './minnesota-input-preview';
+
+const verifiedAt='2026-12-18T00:57:00.000Z';
+const receipts=[
+  {bill:'SF1402',session:'2025-2026',day:'2025-02-26',
+   url:'https://www.lrl.mn.gov/archive/minutes/senate/2025/health/20250226/Health_20250226_MINUTES.pdf',
+   sha:'a186ce95ccbab5a997772aa2d1e390c71c32b23fda2d60e777d26513b6340c69',
+   motionSha:'dc4e3ae65f715f7c9ee74fa94cb92a0eb944948dc2fdbbc8c5276d68f89de1b2',
+   recordRef:'Official HHS minutes, PDF pp. 1–2, agenda item 1, 5–4 referral roll',
+   question:'Recommend passage of SF1402 as amended and re-refer it to Taxes',
+   scope:'Committee recommendation and referral on SF1402 as amended, not chamber passage or adoption of A3. Hoffman was absent.',
+   yea:['15525','15557','15545','15389','15578'],nay:['15587','10002','15487','15493']},
+  {bill:'SF2669',session:'2025-2026',day:'2025-04-10',
+   url:'https://www.lrl.mn.gov/archive/minutes/senate/2025/health/20250410/Health_20250410_MINUTES.pdf',
+   sha:'d8ccf2df9737f102e7ad3fe7869eff5f1dce266c05c5cd6628b267d1033a25db',
+   motionSha:'a2b8b93f0412505d1fa0ee3234e53acbabc6d573613e05b2ce40584377e57215',
+   recordRef:'Official HHS minutes, PDF p. 3, agenda item 1, A36 adopted 6–4',
+   question:'Adopt the A36 amendment to SF2669',
+   scope:'Named committee A36 amendment vote, not passage of SF2669 or proof of the exact as-voted bill text.',
+   yea:['15587','10002','15381','15487','15493','15578'],nay:['15525','15557','15545','15389']}
+] as const;
+const billSql=`
+SELECT p.session,p.bill,b.id::text AS id,b.created_at::text AS "createdAt"
+FROM jsonb_to_recordset($1::jsonb) p(session text,bill text)
+JOIN jurisdictions j ON j.slug='us-mn'
+JOIN legislative_sessions s ON s.jurisdiction_id=j.id AND s.slug=p.session
+JOIN chambers c ON c.jurisdiction_id=j.id AND c.slug='senate'
+JOIN bills b ON b.session_id=s.id AND b.originating_chamber_id=c.id AND b.identifier=p.bill
+LIMIT 3`;
+
+type ChoiceInput={event_day:string|null;question:string|null};
+export async function bindMinnesotaSenateCommitteeParentInput(client:Pick<PoolClient,'query'>,lrlId:string,
+ observations:MinnesotaInputObservation[],sourceRows:ChoiceInput[]){
+ if(observations.length!==sourceRows.length)throw new Error('Committee original input source index length mismatch');
+ const matched=observations.flatMap((o,i)=>{
+  const row=sourceRows[i];
+  if(o.family!=='other_legislative_vote'||o.lrlId!==lrlId||o.proposalKey!==null||
+    o.hold!=='identity_or_question_unproved'||!o.usableAfter||!o.choice||!row.question)return [];
+  if(!receipts.some(p=>p.day===row.event_day&&p.url===o.source.url&&p.sha===o.source.sha256))return [];
+  const motionSha=createHash('sha256').update(row.question,'utf8').digest('hex');
+  const r=receipts.find(p=>p.day===row.event_day&&p.motionSha===motionSha&&p.url===o.source.url&&p.sha===o.source.sha256);
+  if(!r||!(r[o.choice] as readonly string[]).includes(lrlId))return [];
+  return [{i,r}];
+ });
+ if(!matched.length)return observations;
+ if(new Set(matched.map(({r})=>r.bill)).size!==matched.length)return observations;
+ const {rows}=await client.query<{session:string;bill:string;id:string;createdAt:string}>(billSql,[
+  JSON.stringify(matched.map(({r})=>({session:r.session,bill:r.bill})))]);
+ if(rows.length>matched.length)return observations;
+ const result=observations.slice();
+ for(const {i,r} of matched){
+  const bills=rows.filter(b=>b.session===r.session&&b.bill===r.bill&&b.id);
+  if(bills.length!==1)continue;
+  const [b]=bills, o=observations[i];
+  const times=[o.usableAfter!,b.createdAt,verifiedAt].map(Date.parse);
+  if(!times.every(Number.isFinite))continue;
+  result[i]={...o,proposalKey:b.id,source:{...o.source,recordRef:r.recordRef},question:r.question,scope:r.scope,
+    usableAfter:new Date(Math.max(...times)).toISOString(),hold:undefined};
+ }
+ return result;
+}
