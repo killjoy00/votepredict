@@ -275,5 +275,35 @@
       "f0628a94d294e97b24af75d78803b6aaa368ff5e170fddce5caabf267a211eee:10"
     ],
     "verifiedAt": "2026-12-18T14:29:00.000Z"
+  },
+  {
+    "day": "2025-04-10",
+    "session": "2025-2026",
+    "bill": "SF2669",
+    "sha": "d8ccf2df9737f102e7ad3fe7869eff5f1dce266c05c5cd6628b267d1033a25db",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2025/health/20250410/Health_20250410_MINUTES.pdf",
+    "ref": "A28",
+    "mover": "Koran",
+    "pages": [
+      3
+    ],
+    "yea": [
+      "15493",
+      "15487",
+      "15587"
+    ],
+    "nay": [
+      "15389",
+      "15525",
+      "15545",
+      "15578",
+      "15557"
+    ],
+    "recordedPass": "10002",
+    "absent": "15381",
+    "distinctStoredMotions": [
+      "3dd343027c8582eea898b0176e28d01306060599e081f36c0d1fc1ac8482554b:0"
+    ],
+    "verifiedAt": "2026-12-18T14:42:00.000Z"
   }
 ]

@@ -40,12 +40,12 @@ export async function readMinnesotaSenateSourceOnlyCommitteeInput(client:Pick<Po
  lrlId:string;legislatorId:string;
 }):Promise<MinnesotaInputObservation[]>{
  const out:MinnesotaInputObservation[]=[];
- const candidates=receipts.filter(p=>p.yea.includes(input.lrlId)||p.nay.includes(input.lrlId));
+ const candidates=receipts.filter(p=>p.yea.includes(input.lrlId)||p.nay.includes(input.lrlId)||p.recordedPass===input.lrlId);
  if(!candidates.length)return out;
  const parents=new Map<string,Parent[]>();
  const seen=new Map<string,string[]>();
  for(const r of candidates){
-  const members=[...r.yea,...r.nay].map(x=>'lrl:'+x);
+  const members=[...r.yea,...r.nay,...(r.recordedPass?[r.recordedPass]:[]),...(r.absent?[r.absent]:[])].map(x=>'lrl:'+x);
   if(new Set(members).size!==members.length)throw Error('Duplicate member in original committee roll');
   const parentKey=JSON.stringify([r.session,r.bill,r.day,[...members].sort()]);
   if(!parents.has(parentKey))parents.set(parentKey,(await client.query<Parent>(findParentAndMembers,
@@ -55,12 +55,15 @@ export async function readMinnesotaSenateSourceOnlyCommitteeInput(client:Pick<Po
     [r.session,r.day,r.yea.length,r.nay.length])).rows.map(x=>x.receipt));
   const p=parents.get(parentKey)!;
   const attribution=!r.verifiedAt?`${r.mover} ${r.ref}`:r.requestedBy?`${r.requestedBy} requested the roll for amendment ${r.ref}`:`${r.mover} offered amendment ${r.ref}`;
+  const notedPass=r.recordedPass===input.lrlId;
+  const outcome=r.recordedPass?', one pass and one absent':'';
   const row:MinnesotaInputObservation={
    key:['mn-senate-official-committee',r.session,r.bill,r.day,r.ref,input.lrlId].join(':'),
    family:'other_legislative_vote',lrlId:input.lrlId,proposalKey:null,
-   source:{url:r.url,sha256:r.sha,pages:r.pages,recordRef:`Official Senate minutes, PDF pp. ${r.pages.join('–')}, ${attribution}, failed ${r.yea.length}–${r.nay.length}`},
+   source:{url:r.url,sha256:r.sha,pages:r.pages,recordRef:`Official Senate minutes, PDF pp. ${r.pages.join('–')}, ${attribution}, failed ${r.yea.length}–${r.nay.length}${outcome}`},
    question:r.verifiedAt?`Adopt amendment ${r.ref} on ${r.bill}`:`Adopt the ${r.ref} amendment on ${r.bill}`,excerpt:null,
-   scope:`Named Senate committee amendment vote. The motion failed ${r.yea.length}–${r.nay.length}; not chamber passage.`,
+   scope:`Named Senate committee amendment vote. The motion failed ${r.yea.length}–${r.nay.length}${outcome}; not chamber passage.`,
+   attribution:notedPass?'Official minutes: expressly recorded PASS (not yea or nay).':undefined,
    choice:null,usableAfter:null,hold:'source_conflict',
   };
   if(p.length!==1||!p[0].billId||!p[0].members||p[0].target!==1||
@@ -69,7 +72,7 @@ export async function readMinnesotaSenateSourceOnlyCommitteeInput(client:Pick<Po
   }
   const at=[p[0].billKnownAt,p[0].membershipKnownAt??'',r.verifiedAt??initialVerifiedAt].map(Date.parse);
   if(!at.every(Number.isFinite)){out.push({...row,hold:'public_timing_unproved'});continue;}
-  out.push({...row,proposalKey:p[0].billId,choice:r.yea.includes(input.lrlId)?'yea':'nay',
+  out.push({...row,proposalKey:p[0].billId,choice:notedPass?null:r.yea.includes(input.lrlId)?'yea':'nay',
     usableAfter:new Date(Math.max(...at)).toISOString(),hold:undefined});
  }
  return out;

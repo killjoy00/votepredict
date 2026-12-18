@@ -15,7 +15,7 @@ function client(mode:'ok'|'dup'|'noRoster'|'stubChanged'='ok'){
    return {rows:[{billId:'bill-'+args[1],billKnownAt:'2026-12-01T00:00:00Z',
     membershipKnownAt:'2026-12-01T00:00:00Z',members:mode==='noRoster'?members.slice(1):members,target:1}]};
   }
-  const p=proof.find(v=>v.day===args[1])!;
+  const p=proof.find(v=>v.day===args[1]&&v.yea.length===args[2]&&v.nay.length===args[3])!;
   const census=p.distinctStoredMotions.map(x=>({receipt:x}));
   if(mode==='stubChanged')census[0]={receipt:census[0].receipt.replace(/:\d+$/,':9')+' changed'};
   if(mode==='dup')census.push({receipt:'unexpected shared same-day roll'});
@@ -65,7 +65,7 @@ test('original named records are available through the shared preview entry poin
 });
 
 test('adds 58 choices on six distinct previously unrepresented motions', async()=>{
- const added=proof.slice(3);
+ const added=proof.slice(3,9);
  assert.equal(added.reduce((n,p)=>n+p.yea.length+p.nay.length,0),58);
  assert.deepEqual(added.map(p=>[p.bill,p.ref,p.pages[0]]),[
   ['SF1298','A-9',8],['SF1298','A-20',8],['SF3534','2',2],['SF3534','5',2],['SF3534','6',2],['SF3534','9',2],
@@ -89,4 +89,27 @@ test('adds 58 choices on six distinct previously unrepresented motions', async()
  assert(sourced.every(x=>x.source.recordRef?.includes('requested the roll')));
  const limmer=await readMinnesotaSenateSourceOnlyCommitteeInput(c,{lrlId:'10376',legislatorId:'limmer'});
  assert.deepEqual(limmer.map(x=>[x.question,x.choice]),[['Adopt amendment A-9 on SF1298','yea'],['Adopt amendment A-20 on SF1298','yea']]);
+});
+
+test('SF2669 A28 keeps the recorded pass distinct from a binary vote and excludes absence',async()=>{
+ const {c}=client();
+ const ids=['15487','15557','10002','15381'];
+ const results=await Promise.all(ids.map(lrlId=>readMinnesotaSenateSourceOnlyCommitteeInput(c,{lrlId,legislatorId:'member'})));
+ const obs=results.map(rows=>rows.find(r=>r.proposalKey==='bill-SF2669'));
+ assert.deepEqual(obs.map(r=>r?.choice),['yea','nay',null,undefined]);
+ assert.equal(obs[2]?.attribution,'Official minutes: expressly recorded PASS (not yea or nay).');
+ assert.match(obs[2]?.source.recordRef??'', /one pass and one absent/);
+ const db={query:async(sql:string,args:unknown[])=>{
+  if(sql.includes('substring(l.external_key'))return {rows:[
+    {legislatorId:'member',lrlId:'10002',identifier:'SF1',sessionId:'session',sessionSlug:'2025-2026'},
+  ]};
+  if(sql.includes(' AS "membershipKnownAt"')||sql.includes(' AS receipt')&&sql.includes('sha256(convert_to(v.motion_text'))return c.query(sql,args);
+  return {rows:[]};
+ }} as unknown as Pick<PoolClient,'query'>;
+ const base={billId:'target',membershipId:'member',cutoff:'2026-12-18T14:42:00Z'};
+ const filter=async (cutoff:string)=>(await previewRetainedMinnesotaInput(db,{...base,cutoff})).modelInput.observations.filter(r=>r.proposalKey==='bill-SF2669');
+ assert.equal((await filter(base.cutoff)).length,0);
+ const rows=await filter('2026-12-18T14:42:00.001Z');
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].choice,null);
 });
