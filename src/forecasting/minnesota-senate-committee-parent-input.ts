@@ -36,9 +36,67 @@ JOIN bills b ON b.session_id=s.id AND b.originating_chamber_id=c.id AND b.identi
 LIMIT ${maxParentProofs+1}`;
 
 type ChoiceInput={event_day:string|null;question:string|null};
+
+// This already-linked legacy row names the next agenda bill. The archive's
+// immediately following recommendation still calls the parent SF4113.
+const a41Correction = {
+  "currentMislinkedBill": "SF4198",
+  "bill": "SF4113",
+  "session": "2021-2022",
+  "day": "2022-04-19",
+  "url": "https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220419/Fin_20220419_minutes.pdf",
+  "sha": "c45bfe7178365afdf37e9d633b1754dc135dbcea3aa466b81d39b3a024a16544",
+  "motionSha": "eb72768c962e528949551208c4063cf61341b78df528d17d9f3e73ab465e93c4",
+  "recordRef": "Official Finance minutes, PDF p. 2, A41 failed 4–5 before SF4113 recommendation and before the SF4198 agenda item",
+  "question": "Adopt López Franzen’s A41 amendment on SF4113",
+  "scope": "Named committee amendment vote on SF4113, not a chamber vote or evidence on SF4198.",
+  "yea": [
+    "15317",
+    "10403",
+    "15379",
+    "15384"
+  ],
+  "nay": [
+    "15239",
+    "15386",
+    "15485",
+    "15302",
+    "15322"
+  ],
+  "verifiedAt": "2026-12-18T02:17:00.000Z"
+} as const;
+
+async function correctMinnesotaCommitteeParentInput(client:Pick<PoolClient,'query'>,lrlId:string,
+ observations:MinnesotaInputObservation[],sourceRows:ChoiceInput[]){
+ const proof=a41Correction;
+ const matches=observations.flatMap((o,i)=>
+  o.family==='other_legislative_vote'&&o.lrlId===lrlId&&o.source.url===proof.url&&o.source.sha256===proof.sha&&
+  sourceRows[i].event_day===proof.day&&sourceRows[i].question&&
+  createHash('sha256').update(sourceRows[i].question!,'utf8').digest('hex')===proof.motionSha?[i]:[]);
+ if(!matches.length)return observations;
+ const held=observations.map((o,i):MinnesotaInputObservation=>matches.includes(i)?
+  {...o,proposalKey:null,hold:'source_conflict'}:o);
+ if(matches.length!==1)return held;
+ const [i]=matches;
+ const cur=observations[i];
+ if(!cur.choice||!(proof[cur.choice] as readonly string[]).includes(lrlId)||!cur.usableAfter||cur.hold||!cur.proposalKey)return held;
+ const expected=[proof.currentMislinkedBill,proof.bill].map(bill=>({session:proof.session,bill}));
+ const {rows}=await client.query<{session:string;bill:string;id:string;createdAt:string}>(billSql,[JSON.stringify(expected)]);
+ const old=rows.filter(r=>r.session===proof.session&&r.bill===proof.currentMislinkedBill&&r.id);
+ const corrected=rows.filter(r=>r.session===proof.session&&r.bill===proof.bill&&r.id);
+ if(rows.length!==2||old.length!==1||corrected.length!==1||old[0].id===corrected[0].id||
+    ![old[0].id,corrected[0].id].includes(cur.proposalKey))return held;
+ const times=[cur.usableAfter,old[0].createdAt,corrected[0].createdAt,proof.verifiedAt].map(Date.parse);
+ if(!times.every(Number.isFinite))return held;
+ held[i]={...cur,proposalKey:corrected[0].id,source:{...cur.source,recordRef:proof.recordRef},
+  question:proof.question,scope:proof.scope,usableAfter:new Date(Math.max(...times)).toISOString()};
+ return held;
+}
+
 export async function bindMinnesotaSenateCommitteeParentInput(client:Pick<PoolClient,'query'>,lrlId:string,
  observations:MinnesotaInputObservation[],sourceRows:ChoiceInput[]){
  if(observations.length!==sourceRows.length)throw new Error('Committee original input source index length mismatch');
+ observations=await correctMinnesotaCommitteeParentInput(client,lrlId,observations,sourceRows);
  const matched=observations.flatMap((o,i)=>{
   const row=sourceRows[i];
   if(o.family!=='other_legislative_vote'||o.lrlId!==lrlId||o.proposalKey!==null||

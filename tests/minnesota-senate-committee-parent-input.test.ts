@@ -86,3 +86,28 @@ test('larger exact proof corpus preserves the prior nine receipts for a member w
  assert.equal(out.at(-1)?.usableAfter,'2026-12-18T01:57:00.000Z');
  assert.equal(out[0]?.usableAfter,'2026-12-18T00:57:00.000Z');
 });
+
+const a41Legacy={"motion_text": "sen On a vote of 4 AYES, 5 NAYS, the motion did not prevail and the A43 Amendment was not adopted. Senator Marty moved the A39 Amendment. A roll call vote was requested. The results were as follows: AYES: Marty, Champion, Kent, Lopez Franzen NAYS: Ingebrightsen, Benson, Johnson, Kiffmeyer, Pratt ABSENT: Rosen On a vote of 4 AYES, 5 NAYS, the motion did not prevail and the A39 Amendment was not adopted. Senator Lopez Franzen moved the A41 Amendment. A roll call vote was requested. The results were as follows: AYES: Marty, Champion, Kent, Lopez Franzen NAYS: Ingebrightsen, Benson, Johnson, Kiffmeyer, Pratt ABSENT: Rosen On a vote of 4 AYES, 5 NAYS, the motion did not prevail and the A41 Amendment was not adopted. Senator Benson moved that S.F. 4113, as amended, be recommended to pass. - MOTION PREVAILED. S.F. 4198: Senator Utke: Health and human services provisions modications. Senator Ing", "source_url": "https://www.lrl.mn.gov/archive/minutes/senate/2022/Fin/20220419/Fin_20220419_minutes.pdf", "content_sha256": "c45bfe7178365afdf37e9d633b1754dc135dbcea3aa466b81d39b3a024a16544", "occurred_on": "2022-04-19"};
+
+test('verified A41 corrects the next-agenda legacy bill without creating a vote or backdating the proof',async()=>{
+ const lrl='15317';
+ const legacy={...exactLegacyFixture(a41Legacy,1,lrl,'yea'),proposalKey:'sf4198',hold:undefined};
+ const rows=[{session:'2021-2022',bill:'SF4198',id:'sf4198',createdAt:'2026-12-01T00:00:00Z'},
+  {session:'2021-2022',bill:'SF4113',id:'sf4113',createdAt:'2026-12-02T00:00:00Z'}];
+ const cb=(out=rows)=>({query:async(_sql:string,args:unknown[])=>{
+  assert.deepEqual(JSON.parse(String(args[0])),[{session:'2021-2022',bill:'SF4198'},{session:'2021-2022',bill:'SF4113'}]);
+  return {rows:out};
+ }}) as unknown as Pick<PoolClient,'query'>;
+ const r=fixtureInput(a41Legacy);
+ const result=await bindMinnesotaSenateCommitteeParentInput(cb(),lrl,[legacy],[r]);
+ assert.deepEqual(result.map(v=>[v.key,v.choice,v.proposalKey]),[[legacy.key,'yea','sf4113']]);
+ assert.match(result[0].question??'',/A41 amendment on SF4113/);
+ const config={billId:'unrelated',membershipId:'m',cutoff:'2026-12-18T02:17:00.000Z'};
+ assert.equal((await prepareMinnesotaForecastInput(config,async()=>result)).modelInput.observations.length,0);
+ assert.equal((await prepareMinnesotaForecastInput({...config,cutoff:'2026-12-18T02:17:00.001Z'},async()=>result)).modelInput.observations.length,1);
+ const ambiguous=await bindMinnesotaSenateCommitteeParentInput(cb([rows[0]]),lrl,[legacy],[r]);
+ assert.equal(ambiguous[0].proposalKey,null);
+ assert.equal(ambiguous[0].hold,'source_conflict');
+ const duplicate=await bindMinnesotaSenateCommitteeParentInput(cb(),lrl,[legacy,{...legacy,key:'vote:duplicate'}],[r,r]);
+ assert.deepEqual(duplicate.map(v=>v.hold),['source_conflict','source_conflict']);
+});
