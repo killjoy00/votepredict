@@ -6,6 +6,7 @@ import dec17Batch from '../data/evidence/mn-cfb-report-input-senate-dec17.json';
 import newBatch from '../data/evidence/mn-cfb-report-input-senate-batch-20261216.json';
 import historicalBatch from '../data/evidence/mn-cfb-report-input-senate-2023-24.json';
 import olderSenateBatch from "../data/evidence/mn-cfb-report-input-senate-2021-22.json";
+import candidateSenateBatch from "../data/evidence/mn-cfb-report-input-senate-candidates-2021-22.json";
 import {previewRetainedMinnesotaInput} from '../src/forecasting/minnesota-input-corpus';
 
 const cutoff='2026-12-17T00:00:00Z';
@@ -187,4 +188,36 @@ test('2021–22 CFB originals reach both inputs and preserve redistricting conte
     }
   }
   assert.deepEqual(changed,[[47,48],[7,8]]);
+});
+
+test('original early candidate reports reach both inputs without inferring Senate service',async()=>{
+  assert.equal(candidateSenateBatch.records.length,13);
+  assert.equal(new Set(candidateSenateBatch.records.map(r=>r.lrlId)).size,10);
+  const after=new Date(Date.parse(candidateSenateBatch.verifiedBy)+1).toISOString();
+  const different=[];
+  for(const rec of candidateSenateBatch.records){
+    const key='cfb-report:'+rec.versionKey;
+    const request={...args,lrlId:rec.lrlId};
+    const early=await prep({...request,cutoff:candidateSenateBatch.verifiedBy});
+    assert(!early.modelInput.observations.some(r=>r.key===key));
+    const rows=(await prep({...request,cutoff:after})).modelInput.observations.filter(r=>r.key===key);
+    assert.equal(rows.length,1);
+    const [r]=rows;
+    assert.equal(r.choice,null);
+    assert.equal(r.proposalKey,null);
+    assert.equal(r.source.sha256,rec.source.sha256);
+    assert.equal(r.source.supportingOriginals?.[0].sha256,rec.identity.sha256);
+    assert(r.scope?.includes(`district on the filing: ${rec.senateCampaignDistrict}.`));
+    assert(r.scope?.includes(`Subsequent Senate district: ${rec.subsequentSenateDistrict}.`));
+    assert.match(r.scope??'',/Not evidence of Senate incumbency/);
+    for(const [k,val] of Object.entries(rec.totals)){
+      assert.equal(r.financeReport?.[k as keyof NonNullable<typeof r.financeReport>],val);
+    }
+    const id={legislatorId:'L',lrlId:rec.lrlId,identifier:'SF999',sessionId:'S',sessionSlug:'2027-2028'};
+    const db={query:async(q:string)=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[id]:[]})};
+    const retained=await previewRetainedMinnesotaInput(db as never,{membershipId:'m',billId:'b',cutoff:after});
+    assert.deepEqual(retained.modelInput.observations.filter(x=>x.key===key),rows);
+    if(rec.senateCampaignDistrict!==rec.subsequentSenateDistrict)different.push([rec.senateCampaignDistrict,rec.subsequentSenateDistrict]);
+  }
+  assert.deepEqual(different,[[40,38],[57,56]]);
 });

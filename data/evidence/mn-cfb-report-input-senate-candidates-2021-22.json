@@ -1,0 +1,437 @@
+{
+  "schema": "mn-cfb-report-input-originals-v1",
+  "verifiedBy": "2026-12-18T21:38:22Z",
+  "historicalPublicBy": null,
+  "records": [
+    {
+      "lrlId": "15583",
+      "name": "Susan Pha",
+      "senateCampaignDistrict": 40,
+      "subsequentSenateDistrict": 38,
+      "filerRegistrationNumber": "18706",
+      "versionKey": "18706:21:pcc:YE:0:0",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "receivedOn": "2022-01-30",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18706&amend=0",
+        "sha256": "99d4e1521c076d0c9a5b8d8084747538a4b5424a224fbf14f6e9a196fcce3603",
+        "bytes": 253542,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15583",
+        "sha256": "2f6526fbdf7c2c196db1a779aebfb9e7d8fa3629c393474ce14c72eaae52322a",
+        "bytes": 154142,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 1321414,
+        "expendituresAndDisbursementsCents": 280873,
+        "endingCashCents": 1040541,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15583",
+      "name": "Susan Pha",
+      "senateCampaignDistrict": 38,
+      "subsequentSenateDistrict": 38,
+      "filerRegistrationNumber": "18706",
+      "versionKey": "18706:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-02-21",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18706&amend=0",
+        "sha256": "9bd4897f35283e664af6650113649058f02f4b665a088a82c8461c826521c61b",
+        "bytes": 656156,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15583",
+        "sha256": "2f6526fbdf7c2c196db1a779aebfb9e7d8fa3629c393474ce14c72eaae52322a",
+        "bytes": 154142,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 8332254,
+        "expendituresAndDisbursementsCents": 8232531,
+        "endingCashCents": 1128909,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15473",
+      "name": "Erin K. Maye Quade",
+      "senateCampaignDistrict": 57,
+      "subsequentSenateDistrict": 56,
+      "filerRegistrationNumber": "18724",
+      "versionKey": "18724:21:pcc:YE:0:0",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "receivedOn": "2022-01-31",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18724&amend=0",
+        "sha256": "b7a08e6309b53e272950bdab00c89f6df18af3d59be641401d6d43621ca6806a",
+        "bytes": 357364,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15473",
+        "sha256": "6f95ce8271d3fccbd8ccff441a57e017d6354d4bbd3a08d5592fe1e07dfa6594",
+        "bytes": 211098,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 2130366,
+        "expendituresAndDisbursementsCents": 695222,
+        "endingCashCents": 1435144,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15473",
+      "name": "Erin K. Maye Quade",
+      "senateCampaignDistrict": 56,
+      "subsequentSenateDistrict": 56,
+      "filerRegistrationNumber": "18724",
+      "versionKey": "18724:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-28",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18724&amend=0",
+        "sha256": "01bf2e94308b94974660510cffd5adf9fd02df13b6acee6b59ad1478cceb349b",
+        "bytes": 660847,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15473",
+        "sha256": "6f95ce8271d3fccbd8ccff441a57e017d6354d4bbd3a08d5592fe1e07dfa6594",
+        "bytes": 211098,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 9990906,
+        "expendituresAndDisbursementsCents": 11369001,
+        "endingCashCents": 57049,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15588",
+      "name": "Zaynab Mohamed",
+      "senateCampaignDistrict": 63,
+      "subsequentSenateDistrict": 63,
+      "filerRegistrationNumber": "18730",
+      "versionKey": "18730:21:pcc:YE:0:0",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "receivedOn": "2022-01-30",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=21&type=pcc&period=YE&se=0&regnum=18730&amend=0",
+        "sha256": "a766fbbf78e855f9601ea626d85058393df14791fc518bba1c79a38f1ba54963",
+        "bytes": 216066,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15588",
+        "sha256": "8cbaa71914472cbab0a0ffc190238aba86e74d73981ca4856cb6f8d372578f93",
+        "bytes": 167511,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 3113900,
+        "expendituresAndDisbursementsCents": 80000,
+        "endingCashCents": 3033900,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15588",
+      "name": "Zaynab Mohamed",
+      "senateCampaignDistrict": 63,
+      "subsequentSenateDistrict": 63,
+      "filerRegistrationNumber": "18730",
+      "versionKey": "18730:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-31",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18730&amend=0",
+        "sha256": "fce17fdb93c6e18e3f772dab6287b81c1ef98073fc34cebfb6678dc5fac24b15",
+        "bytes": 727513,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15588",
+        "sha256": "8cbaa71914472cbab0a0ffc190238aba86e74d73981ca4856cb6f8d372578f93",
+        "bytes": 167511,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 12410027,
+        "expendituresAndDisbursementsCents": 12733712,
+        "endingCashCents": 2710215,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15541",
+      "name": "Jordan Rasmusson",
+      "senateCampaignDistrict": 9,
+      "subsequentSenateDistrict": 9,
+      "filerRegistrationNumber": "18749",
+      "versionKey": "18749:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-22",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18749&amend=0",
+        "sha256": "0203ecd4cd58f53f3e4ac706919d4a57885bd5a4b8602c8632dfad69ea61596c",
+        "bytes": 732293,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15541",
+        "sha256": "010f48c3f69d3c4a7345c167d735c8e3c07318e12d75d6731e7c4e1c110fbe6e",
+        "bytes": 184768,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 19223264,
+        "expendituresAndDisbursementsCents": 18973042,
+        "endingCashCents": 250222,
+        "loansOutstandingCents": 200000,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15589",
+      "name": "Clare Oumou Verbeten",
+      "senateCampaignDistrict": 66,
+      "subsequentSenateDistrict": 66,
+      "filerRegistrationNumber": "18766",
+      "versionKey": "18766:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-30",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18766&amend=0",
+        "sha256": "337721629d906ca9481d0a13729190a5532c17ff17ccbbe6b9f4796a972c3605",
+        "bytes": 653399,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15589",
+        "sha256": "48a81c014e18a4ea5f94191b0087647dc2f7c82a9eb19017737e68fe8163c3ca",
+        "bytes": 170988,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 10912882,
+        "expendituresAndDisbursementsCents": 8571786,
+        "endingCashCents": 2341096,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15580",
+      "name": "Nathan Wesenberg",
+      "senateCampaignDistrict": 10,
+      "subsequentSenateDistrict": 10,
+      "filerRegistrationNumber": "18778",
+      "versionKey": "18778:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-29",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18778&amend=0",
+        "sha256": "cf20d4330abd4032d6a3b4ca10d98e218a0246cb8b30a8fc7dad2e1276bf6374",
+        "bytes": 30980,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15580",
+        "sha256": "66046c3801467efaa3e1ee867f96429c12986a6287b4008ec6e7f20753616793",
+        "bytes": 161049,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 2829029,
+        "expendituresAndDisbursementsCents": 2507319,
+        "endingCashCents": 321710,
+        "loansOutstandingCents": 1080500,
+        "unpaidObligationsCents": 0
+      }
+    },
+    {
+      "lrlId": "15395",
+      "name": "Steve Green",
+      "senateCampaignDistrict": 2,
+      "subsequentSenateDistrict": 2,
+      "filerRegistrationNumber": "18792",
+      "versionKey": "18792:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-23",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18792&amend=0",
+        "sha256": "0f23c73c4dc137ab5ec511e5e3a8c358bba22d4a4aebd588b163b8304847c0a5",
+        "bytes": 526657,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15395",
+        "sha256": "b0e8cb0cab117df7ea3a6d1e874db7d0285a49878ee0cafb57d9ae20beb143e7",
+        "bytes": 222935,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 4180393,
+        "expendituresAndDisbursementsCents": 4586905,
+        "endingCashCents": 23488,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": 430000
+      }
+    },
+    {
+      "lrlId": "15584",
+      "name": "Judy Seeberger",
+      "senateCampaignDistrict": 41,
+      "subsequentSenateDistrict": 41,
+      "filerRegistrationNumber": "18845",
+      "versionKey": "18845:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-11",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18845&amend=0",
+        "sha256": "59a6c3bd2444304ea21648a8f537e959e8010df2a420220e23d318dce0c526e2",
+        "bytes": 792338,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15584",
+        "sha256": "8164249294275993f1fa5d005f21518caa6c4e2af668e6d13cabc21ba0d2a989",
+        "bytes": 159527,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 12855862,
+        "expendituresAndDisbursementsCents": 12725717,
+        "endingCashCents": 130145,
+        "loansOutstandingCents": 0,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15455",
+      "name": "Calvin K. Bahr",
+      "senateCampaignDistrict": 31,
+      "subsequentSenateDistrict": 31,
+      "filerRegistrationNumber": "18864",
+      "versionKey": "18864:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-17",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18864&amend=0",
+        "sha256": "a869bb6e0118ec664ba339f7be34886c3b7a14a339ebbaf2436075b2b6883181",
+        "bytes": 528378,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15455",
+        "sha256": "e8604ff8cd18f6c77e12402fc3b86e4762fc6a107b39e93fa4344dcaa6646830",
+        "bytes": 206066,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 3258699,
+        "expendituresAndDisbursementsCents": 2535313,
+        "endingCashCents": 723386,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": null
+      }
+    },
+    {
+      "lrlId": "15577",
+      "name": "Grant Hauschild",
+      "senateCampaignDistrict": 3,
+      "subsequentSenateDistrict": 3,
+      "filerRegistrationNumber": "18873",
+      "versionKey": "18873:22:pcc:YE:0:0",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "receivedOn": "2023-01-26",
+      "source": {
+        "url": "https://cfb.mn.gov/rptViewer/Main.php?do=viewPDF&downloadpdf=false&year=22&type=pcc&period=YE&se=0&regnum=18873&amend=0",
+        "sha256": "df3ef15e7cc036d215427d1c1efee3e02c43af8d21284f8a64536c50c9cec501",
+        "bytes": 742737,
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "identity": {
+        "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15577",
+        "sha256": "cc85b8539ff417ead48d580c65371877138397927f56883d8fdee8fb9b3fbe8c",
+        "bytes": 158052,
+        "pages": []
+      },
+      "totals": {
+        "receiptsCents": 15007264,
+        "expendituresAndDisbursementsCents": 15101586,
+        "endingCashCents": 207049,
+        "loansOutstandingCents": null,
+        "unpaidObligationsCents": 301371
+      }
+    }
+  ],
+  "holds": []
+}
