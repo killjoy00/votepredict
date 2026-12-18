@@ -1,3 +1,4 @@
+import {readMinnesotaVerifiedSenateStatements} from './minnesota-verified-senate-statements-input';
 import {readMinnesotaSenateSourceOnlyCommitteeInput} from './minnesota-senate-source-only-committee-input';
 import {bindMinnesotaSenateCommitteeParentInput} from './minnesota-senate-committee-parent-input';
 import {readMinnesotaSenateAuthorshipReceipts} from './minnesota-senate-authorship-receipts';
@@ -37,7 +38,7 @@ FROM evidence_items ei JOIN source_documents sd ON sd.id=ei.source_document_id
 JOIN jurisdictions j ON j.id=sd.jurisdiction_id AND j.slug='us-mn'
 WHERE (ei.bill_id=$2::uuid OR ei.bill_id IS NULL)
  AND (ei.metadata->>'experimentalWebsiteTextForHistoricalEvaluation') IS DISTINCT FROM 'true'
- AND COALESCE(ei.metadata->>'subtype','') NOT IN ('candidate_contribution_record','candidate_expenditure_record','independent_expenditure_record')
+ AND COALESCE(ei.metadata->>'subtype','') NOT IN ('candidate_contribution_record','candidate_expenditure_record','independent_expenditure_record','2026_original_caucus_personally_attributed_quote')
  AND (EXISTS (SELECT 1 FROM memberships old WHERE old.id=ei.membership_id AND old.legislator_id=$1::uuid)
   OR (ei.membership_id IS NULL AND ei.bill_id=$2::uuid))
 ORDER BY ei.id LIMIT $3`;
@@ -132,6 +133,7 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
     rows.push(...await readCertifiedMinnesotaRetainedEvidence(client,{...t,membershipId:r.membershipId,billId:r.billId,limit}));
     if(t.lrlId){
       rows.push(...await readMinnesotaHistoricalStatementInput(client,{...t,lrlId:t.lrlId,billId:r.billId,limit}));
+      rows.push(...await readMinnesotaVerifiedSenateStatements(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
       rows.push(...await readMinnesotaFinalPassageOriginalInput(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
       rows.push(...readMinnesotaMunicipalOriginalInput(t.lrlId));
       rows.push(...readMinnesotaCandidateOriginalInput(t.lrlId));
