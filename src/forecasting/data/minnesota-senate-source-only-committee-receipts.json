@@ -91,5 +91,189 @@
       "15555"
     ],
     "distinctStoredMotions": []
+  },
+  {
+    "day": "2023-03-24",
+    "session": "2023-2024",
+    "bill": "SF1298",
+    "sha": "d5089d0de46914d906e95663825354eb94065a8015f88a87f32dd367008f3801",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/jud/20230324/Jud_20230324_minutes.pdf",
+    "ref": "A-9",
+    "mover": "Limmer",
+    "pages": [
+      8
+    ],
+    "yea": [
+      "10376",
+      "15480",
+      "15581"
+    ],
+    "nay": [
+      "10772",
+      "15589",
+      "15245",
+      "10503",
+      "15584",
+      "15585"
+    ],
+    "distinctStoredMotions": [
+      "41da93415cb5b5b7f96a6324dcb5540d98e640fe7f6fb231de31b156bee9a1d8:9",
+      "bfd27c9c38c3fa996c0a8b4acc1c0b2c24ffcea4abae65f774767ce667386fe9:9"
+    ],
+    "verifiedAt": "2026-12-18T14:29:00.000Z"
+  },
+  {
+    "day": "2023-03-24",
+    "session": "2023-2024",
+    "bill": "SF1298",
+    "sha": "d5089d0de46914d906e95663825354eb94065a8015f88a87f32dd367008f3801",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2023/jud/20230324/Jud_20230324_minutes.pdf",
+    "ref": "A-20",
+    "mover": "Kreun",
+    "pages": [
+      8
+    ],
+    "yea": [
+      "10376",
+      "15480",
+      "15581"
+    ],
+    "nay": [
+      "10772",
+      "15589",
+      "15245",
+      "10503",
+      "15584",
+      "15585"
+    ],
+    "distinctStoredMotions": [
+      "41da93415cb5b5b7f96a6324dcb5540d98e640fe7f6fb231de31b156bee9a1d8:9",
+      "bfd27c9c38c3fa996c0a8b4acc1c0b2c24ffcea4abae65f774767ce667386fe9:9"
+    ],
+    "verifiedAt": "2026-12-18T14:29:00.000Z"
+  },
+  {
+    "day": "2024-02-14",
+    "session": "2023-2024",
+    "bill": "SF3534",
+    "sha": "6d00d812236d4585ea315da9fdf2da8325fcad512e4089e1422fa4a96e2a7f52",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/educ/20240214/educ_20240214_Minutes.pdf",
+    "ref": "2",
+    "requestedBy": "Abeler",
+    "pages": [
+      2
+    ],
+    "yea": [
+      "15556",
+      "10002",
+      "15558",
+      "15580"
+    ],
+    "nay": [
+      "15478",
+      "15473",
+      "15545",
+      "15577",
+      "15466",
+      "15525"
+    ],
+    "distinctStoredMotions": [
+      "43000d9414c5098d77aad0bb3b86b25aca31244b08625ac5357af4b78a90a921:10",
+      "f0628a94d294e97b24af75d78803b6aaa368ff5e170fddce5caabf267a211eee:10"
+    ],
+    "verifiedAt": "2026-12-18T14:29:00.000Z"
+  },
+  {
+    "day": "2024-02-14",
+    "session": "2023-2024",
+    "bill": "SF3534",
+    "sha": "6d00d812236d4585ea315da9fdf2da8325fcad512e4089e1422fa4a96e2a7f52",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/educ/20240214/educ_20240214_Minutes.pdf",
+    "ref": "5",
+    "requestedBy": "Duckworth",
+    "pages": [
+      2
+    ],
+    "yea": [
+      "15556",
+      "10002",
+      "15558",
+      "15580"
+    ],
+    "nay": [
+      "15478",
+      "15473",
+      "15545",
+      "15577",
+      "15466",
+      "15525"
+    ],
+    "distinctStoredMotions": [
+      "43000d9414c5098d77aad0bb3b86b25aca31244b08625ac5357af4b78a90a921:10",
+      "f0628a94d294e97b24af75d78803b6aaa368ff5e170fddce5caabf267a211eee:10"
+    ],
+    "verifiedAt": "2026-12-18T14:29:00.000Z"
+  },
+  {
+    "day": "2024-02-14",
+    "session": "2023-2024",
+    "bill": "SF3534",
+    "sha": "6d00d812236d4585ea315da9fdf2da8325fcad512e4089e1422fa4a96e2a7f52",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/educ/20240214/educ_20240214_Minutes.pdf",
+    "ref": "6",
+    "requestedBy": "Duckworth",
+    "pages": [
+      2
+    ],
+    "yea": [
+      "15556",
+      "10002",
+      "15558",
+      "15580"
+    ],
+    "nay": [
+      "15478",
+      "15473",
+      "15545",
+      "15577",
+      "15466",
+      "15525"
+    ],
+    "distinctStoredMotions": [
+      "43000d9414c5098d77aad0bb3b86b25aca31244b08625ac5357af4b78a90a921:10",
+      "f0628a94d294e97b24af75d78803b6aaa368ff5e170fddce5caabf267a211eee:10"
+    ],
+    "verifiedAt": "2026-12-18T14:29:00.000Z"
+  },
+  {
+    "day": "2024-02-14",
+    "session": "2023-2024",
+    "bill": "SF3534",
+    "sha": "6d00d812236d4585ea315da9fdf2da8325fcad512e4089e1422fa4a96e2a7f52",
+    "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/educ/20240214/educ_20240214_Minutes.pdf",
+    "ref": "9",
+    "requestedBy": "Duckworth",
+    "pages": [
+      2
+    ],
+    "yea": [
+      "15556",
+      "10002",
+      "15558",
+      "15580"
+    ],
+    "nay": [
+      "15478",
+      "15473",
+      "15545",
+      "15577",
+      "15466",
+      "15525"
+    ],
+    "distinctStoredMotions": [
+      "43000d9414c5098d77aad0bb3b86b25aca31244b08625ac5357af4b78a90a921:10",
+      "f0628a94d294e97b24af75d78803b6aaa368ff5e170fddce5caabf267a211eee:10"
+    ],
+    "verifiedAt": "2026-12-18T14:29:00.000Z"
   }
 ]
