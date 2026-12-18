@@ -1,3 +1,5 @@
+import {open} from 'node:fs/promises';
+import {mnIndependentArchive} from '../src/forecasting/minnesota-pinned-ie-input';
 import { Pool } from 'pg';
 import { previewRetainedMinnesotaInput } from '../src/forecasting/minnesota-input-corpus';
 
@@ -15,7 +17,19 @@ async function run() {
       await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
       const proof=(await client.query<{readonly:string; address:string}>("SELECT current_setting('transaction_read_only') AS readonly, host(inet_server_addr()) AS address")).rows[0];
       if(proof.readonly!=='on'||proof.address!=='127.0.0.1') throw new Error('Read-only loopback proof failed');
-      const result=await previewRetainedMinnesotaInput(client,{membershipId,billId,cutoff});
+      const archive=process.env.VOTEPREDICT_MN_PINNED_IE_ORIGINAL;
+      const loadPinnedIndependentExpenditureOriginal=archive?async()=>{
+        const handle=await open(archive,'r');
+        try{
+          const stat=await handle.stat();
+          if(!stat.isFile()||stat.size!==mnIndependentArchive.bytes)throw new Error('Unexpected pinned CFB original size');
+          const bytes=Buffer.alloc(mnIndependentArchive.bytes+1);
+          const {bytesRead}=await handle.read(bytes,0,bytes.length,0);
+          return bytes.subarray(0,bytesRead);
+        }finally{await handle.close();}
+      }:undefined;
+      const result=await previewRetainedMinnesotaInput(client,{membershipId,billId,cutoff},2000,
+        {loadPinnedIndependentExpenditureOriginal});
       process.stdout.write(result.modelJson+'\n');
       process.stderr.write(JSON.stringify({excluded:result.audit.length})+'\n');
     } finally { try {await client.query('ROLLBACK');} finally {client.release();} }

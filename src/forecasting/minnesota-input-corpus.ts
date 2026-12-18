@@ -1,3 +1,4 @@
+import {readMinnesotaPinnedIndependentInput} from './minnesota-pinned-ie-input';
 import {readMinnesotaVerifiedSenateStatements} from './minnesota-verified-senate-statements-input';
 import {readMinnesotaSenateSourceOnlyCommitteeInput} from './minnesota-senate-source-only-committee-input';
 import {bindMinnesotaSenateCommitteeParentInput} from './minnesota-senate-committee-parent-input';
@@ -100,7 +101,7 @@ function normalize(row:SourceRow,lrlId:string|null,fromVote:boolean):MinnesotaIn
 }
 
 /** Call with a client already in a read-only transaction. No implicit truncation. */
-export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'query'>,request:MinnesotaInputRequest,limit=2000){
+export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'query'>,request:MinnesotaInputRequest,limit=2000, options:{loadPinnedIndependentExpenditureOriginal?:()=>Promise<Uint8Array>}={}){
   if(!Number.isInteger(limit)||limit<1||limit>5000) throw new Error('Minnesota input limit must be 1..5000');
   return prepareMinnesotaForecastInput(request, async r=>{
     const scoped=(await client.query<Target>(TARGET,[r.membershipId,r.billId])).rows;
@@ -130,7 +131,19 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
        proposalKey:r.billId,source:{url:a.url,sha256:a.sha,recordRef:a.id},question:a.question,excerpt:null,
        // A mutable current snapshot association does not prove when its attribution was known.
        choice:null,usableAfter:null,hold:'public_timing_unproved'}))];
-    rows.push(...await readCertifiedMinnesotaRetainedEvidence(client,{...t,membershipId:r.membershipId,billId:r.billId,limit}));
+    const retained=await readCertifiedMinnesotaRetainedEvidence(client,{...t,membershipId:r.membershipId,billId:r.billId,limit});
+    const independent=options.loadPinnedIndependentExpenditureOriginal?
+      await readMinnesotaPinnedIndependentInput(client,t.lrlId,r.cutoff,options.loadPinnedIndependentExpenditureOriginal):[];
+    const replaced=independent.length*5;
+    for(const row of retained){
+      if(row.key!=='retained-unproved:independent_expenditure_record'||replaced===0){rows.push(row);continue;}
+      const remaining=(row.holdCount??0)-replaced;
+      if(remaining<0)throw new Error('Pinned Minnesota CFB hold census does not reconcile');
+      if(remaining>0)rows.push({...row,holdCount:remaining});
+    }
+    if(replaced&&!retained.some(r=>r.key==='retained-unproved:independent_expenditure_record'))
+      throw new Error('Pinned Minnesota CFB hold census is missing');
+    rows.push(...independent);
     if(t.lrlId){
       rows.push(...await readMinnesotaHistoricalStatementInput(client,{...t,lrlId:t.lrlId,billId:r.billId,limit}));
       rows.push(...await readMinnesotaVerifiedSenateStatements(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}));
