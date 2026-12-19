@@ -1,6 +1,7 @@
 import type {PoolClient} from 'pg';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 import feb03 from './data/minnesota-senate-journal-20250203-coauthors.json';
+import sportsBetting from './data/minnesota-senate-sports-betting-journal-authorships.json';
 import receipts from './data/minnesota-senate-authorship-receipts.json';
 import gamblingReceipts from './data/minnesota-senate-gambling-authorship-receipts.json';
 import gamblingReceiptsB from './data/minnesota-senate-gambling-authorship-receipts-b.json';
@@ -36,6 +37,12 @@ const feb03CoauthorMotions=feb03.actions.map(({lrlId,name,mover,identifier,pdfPa
   detail:'added as coauthor by a successful motion',
   recordRef:'Printed p. '+(236+pdfPage)+' (PDF p. '+pdfPage+'), Senator '+mover+' moved; motion prevailed',
 }));
+const sportsBettingDated=sportsBetting.actions.flatMap(({people,page,pdfPage,mover,kind,...source})=>
+  people.map(({lrlId,name},i)=>({...source,lrlId,name,kind,verifiedAt:sportsBetting.verifiedAt,
+    detail:kind==='introduction'?'listed as introducer '+(i+1)+' of '+people.length:
+      'added as coauthor by a successful motion',
+    recordRef:'Printed p. '+page+' (PDF p. '+pdfPage+'), '+(mover?'Senator '+mover+' moved; motion prevailed':'recorded introduction')
+  })));
 const dated=[
   ...coauthorMotions,
   {verifiedAt:'2026-12-17T23:46:21.000Z',lrlId:'15503',name:'Morrison',session:'2023-2024',identifier:'SF187',
@@ -66,7 +73,8 @@ const dated=[
     url:'https://www.mnsenate.gov/journals/2025-2026/20250327015.pdf',
     sha:'b242773db9e809d39664893fde9c179032976aa5213b36d49cff1f69e172da86',recordRef:'Printed p. 1113 (PDF p. 79), motion prevailed'
   })),
-  ...feb03CoauthorMotions
+  ...feb03CoauthorMotions,
+  ...sportsBettingDated
 ];
 
 const xmlSql=`
@@ -117,7 +125,7 @@ function uniqueRows<T>(rows:T[],key:(row:T)=>string,max:number) {
 }
 export async function readMinnesotaSenateAuthorshipReceipts(client:Pick<PoolClient,'query'>,target:{lrlId:string;legislatorId:string}){
  const xml=entries.filter(e=>e.lrlId===target.lrlId), journal=dated.filter(e=>e.lrlId===target.lrlId);
- if(xml.length>12||journal.length>4) throw new Error('Minnesota authorship receipt batch exceeded its per-member bounds');
+ if(xml.length>12||journal.length>5) throw new Error('Minnesota authorship receipt batch exceeded its per-member bounds');
  const out:MinnesotaInputObservation[]=[];
  if(xml.length){
   const {rows}=await client.query<XmlBound>(xmlSql,[target.legislatorId,target.lrlId,JSON.stringify(xml),xml.length+1]);
