@@ -15,83 +15,83 @@
     "choices": [
       {
         "printedName": "Stephenson",
-        "projectedLrlId": "15507",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15507"
       },
       {
         "printedName": "Kotyza-Witthuhn",
-        "projectedLrlId": "15515",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15515"
       },
       {
         "printedName": "Bierman",
-        "projectedLrlId": "15526",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15526"
       },
       {
         "printedName": "Cha",
-        "projectedLrlId": "15621",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15621"
       },
       {
         "printedName": "Freiberg",
-        "projectedLrlId": "15398",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15398"
       },
       {
         "printedName": "Klevorn",
-        "projectedLrlId": "15512",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15512"
       },
       {
         "printedName": "Koegel",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Kraft",
-        "projectedLrlId": "15619",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15619"
       },
       {
         "printedName": "Liebling",
-        "projectedLrlId": "12268",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "12268"
       },
       {
         "printedName": "Tabke",
-        "projectedLrlId": "15523",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15523"
       },
       {
         "printedName": "O’Driscoll",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Daudt",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Neu Brindley",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Niska",
-        "projectedLrlId": "15608",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15608"
       },
       {
         "printedName": "Perryman",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Pfarr",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       }
     ],
     "supportingOriginals": [
@@ -101,7 +101,18 @@
         "bytes": 316383,
         "pages": []
       }
-    ]
+    ],
+    "chamber": "house",
+    "substantive": false,
+    "aliases": [
+      {
+        "url": "https://www.house.mn.gov/committees/minutes/93004/90234",
+        "sha256": "d81dbb2cadc84295d7762fd33dd0223bdf2c3a6458a2b82a000109ebc8e92e5b",
+        "bytes": 82533,
+        "pages": []
+      }
+    ],
+    "scope": "Procedure only. Neither final passage, a substantive amendment vote, nor an individual policy position."
   },
   {
     "ref": "h2000a21",
@@ -119,63 +130,63 @@
     "choices": [
       {
         "printedName": "Klevorn",
-        "projectedLrlId": "15512",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15512"
       },
       {
         "printedName": "Huot",
-        "projectedLrlId": "15527",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15527"
       },
       {
         "printedName": "Bahner",
-        "projectedLrlId": "15505",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15505"
       },
       {
         "printedName": "Berg",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Freiberg",
-        "projectedLrlId": "15398",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15398"
       },
       {
         "printedName": "Her",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Nadeau",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Newton",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Nash",
-        "projectedLrlId": "15441",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15441"
       },
       {
         "printedName": "Harder",
-        "projectedLrlId": "15601",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15601"
       },
       {
         "printedName": "Joy",
-        "projectedLrlId": "15591",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15591"
       },
       {
         "printedName": "Koznick",
-        "projectedLrlId": "15436",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15436"
       }
     ],
     "supportingOriginals": [
@@ -229,7 +240,18 @@
           37
         ]
       }
-    ]
+    ],
+    "chamber": "house",
+    "substantive": true,
+    "aliases": [
+      {
+        "url": "https://www.house.mn.gov/committees/minutes/93022/100769",
+        "sha256": "5099613034ff06b926f5abdac477c9473b9ef68e0b09a43abffec26de9eff30d",
+        "bytes": 87496,
+        "pages": []
+      }
+    ],
+    "scope": "Substantive committee amendment to the second engrossment, a package of changes. Neither final passage nor a separate vote on any one provision or on mobile betting."
   },
   {
     "ref": "substitute-commerce-referral",
@@ -247,68 +269,68 @@
     "choices": [
       {
         "printedName": "Nash",
-        "projectedLrlId": "15441",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15441"
       },
       {
         "printedName": "Harder",
-        "projectedLrlId": "15601",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15601"
       },
       {
         "printedName": "Joy",
-        "projectedLrlId": "15591",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15591"
       },
       {
         "printedName": "Koznick",
-        "projectedLrlId": "15436",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15436"
       },
       {
         "printedName": "Nadeau",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Klevorn",
-        "projectedLrlId": "15512",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15512"
       },
       {
         "printedName": "Huot",
-        "projectedLrlId": "15527",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15527"
       },
       {
         "printedName": "Bahner",
-        "projectedLrlId": "15505",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15505"
       },
       {
         "printedName": "Berg",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Freiberg",
-        "projectedLrlId": "15398",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15398"
       },
       {
         "printedName": "Hansen",
-        "projectedLrlId": "12282",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "12282"
       },
       {
         "printedName": "Her",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Newton",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       }
     ],
     "supportingOriginals": [
@@ -318,7 +340,18 @@
         "bytes": 316383,
         "pages": []
       }
-    ]
+    ],
+    "chamber": "house",
+    "substantive": false,
+    "aliases": [
+      {
+        "url": "https://www.house.mn.gov/committees/minutes/93022/100769",
+        "sha256": "5099613034ff06b926f5abdac477c9473b9ef68e0b09a43abffec26de9eff30d",
+        "bytes": 87496,
+        "pages": []
+      }
+    ],
+    "scope": "Procedure only. Neither final passage, a substantive amendment vote, nor an individual policy position."
   },
   {
     "ref": "taxes-referral",
@@ -336,68 +369,68 @@
     "choices": [
       {
         "printedName": "Klevorn",
-        "projectedLrlId": "15512",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15512"
       },
       {
         "printedName": "Huot",
-        "projectedLrlId": "15527",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15527"
       },
       {
         "printedName": "Bahner",
-        "projectedLrlId": "15505",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15505"
       },
       {
         "printedName": "Berg",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Freiberg",
-        "projectedLrlId": "15398",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15398"
       },
       {
         "printedName": "Hansen",
-        "projectedLrlId": "12282",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "12282"
       },
       {
         "printedName": "Her",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Newton",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Nash",
-        "projectedLrlId": "15441",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15441"
       },
       {
         "printedName": "Harder",
-        "projectedLrlId": "15601",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15601"
       },
       {
         "printedName": "Joy",
-        "projectedLrlId": "15591",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15591"
       },
       {
         "printedName": "Koznick",
-        "projectedLrlId": "15436",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15436"
       },
       {
         "printedName": "Nadeau",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       }
     ],
     "supportingOriginals": [
@@ -407,7 +440,18 @@
         "bytes": 316383,
         "pages": []
       }
-    ]
+    ],
+    "chamber": "house",
+    "substantive": false,
+    "aliases": [
+      {
+        "url": "https://www.house.mn.gov/committees/minutes/93022/100769",
+        "sha256": "5099613034ff06b926f5abdac477c9473b9ef68e0b09a43abffec26de9eff30d",
+        "bytes": 87496,
+        "pages": []
+      }
+    ],
+    "scope": "Procedure only. Neither final passage, a substantive amendment vote, nor an individual policy position."
   },
   {
     "ref": "state-and-local-referral",
@@ -425,88 +469,88 @@
     "choices": [
       {
         "printedName": "Stephenson",
-        "projectedLrlId": "15507",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15507"
       },
       {
         "printedName": "Kotyza-Witthuhn",
-        "projectedLrlId": "15515",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15515"
       },
       {
         "printedName": "Bierman",
-        "projectedLrlId": "15526",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15526"
       },
       {
         "printedName": "Cha",
-        "projectedLrlId": "15621",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15621"
       },
       {
         "printedName": "Freiberg",
-        "projectedLrlId": "15398",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15398"
       },
       {
         "printedName": "Klevorn",
-        "projectedLrlId": "15512",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15512"
       },
       {
         "printedName": "Koegel",
-        "projectedLrlId": null,
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": null
       },
       {
         "printedName": "Kraft",
-        "projectedLrlId": "15619",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "15619"
       },
       {
         "printedName": "Liebling",
-        "projectedLrlId": "12268",
-        "choice": "yea"
+        "choice": "yea",
+        "historicalLrlId": "12268"
       },
       {
         "printedName": "O'Driscoll",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Dotseth",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Neu Brindley",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Niska",
-        "projectedLrlId": "15608",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15608"
       },
       {
         "printedName": "Perryman",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Pfarr",
-        "projectedLrlId": null,
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": null
       },
       {
         "printedName": "Schultz",
-        "projectedLrlId": "15597",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15597"
       },
       {
         "printedName": "Tabke",
-        "projectedLrlId": "15523",
-        "choice": "nay"
+        "choice": "nay",
+        "historicalLrlId": "15523"
       }
     ],
     "supportingOriginals": [
@@ -515,6 +559,312 @@
         "sha256": "61bbd0fe841e5cf0871aae0610c232e2ec271867a4d325128090ab2bd756a9c3",
         "bytes": 316383,
         "pages": []
+      }
+    ],
+    "chamber": "house",
+    "substantive": false,
+    "aliases": [
+      {
+        "url": "https://www.house.mn.gov/Committees/minutes/93004/100898",
+        "sha256": "bcfe301ed76779bda976f633043b279b41f4d5b6ee5d250dcfcac1fcdbe0fbde",
+        "bytes": 76279,
+        "pages": []
+      }
+    ],
+    "scope": "Procedure only. Neither final passage, a substantive amendment vote, nor an individual policy position."
+  },
+  {
+    "ref": "h1938a3",
+    "bill": "HF1938",
+    "day": "2023-04-19",
+    "chamber": "house",
+    "substantive": true,
+    "minutes": {
+      "url": "https://www.house.mn.gov/comm/docs/YMyEUxPWCUCfjACzSNzquw.pdf",
+      "sha256": "73f63d91b8be8279f7c5fb7fcaa42c4409367ac24823d131594a442e6bf012a5",
+      "bytes": 113605,
+      "pages": [
+        1,
+        2
+      ]
+    },
+    "question": "Adopt H1938A3 to remove Article 12 sections 13–15 of the A23-0111 tax package as amended by H1938A13",
+    "outcome": "Failed 8–12; one excused.",
+    "match": "(?:H1938A3\\b|\\bA3\\b)",
+    "choices": [
+      {
+        "printedName": "Anderson",
+        "choice": "yea",
+        "historicalLrlId": null
+      },
+      {
+        "printedName": "Joy",
+        "choice": "yea",
+        "historicalLrlId": "15591"
+      },
+      {
+        "printedName": "Koznick",
+        "choice": "yea",
+        "historicalLrlId": "15436"
+      },
+      {
+        "printedName": "Olson, B.",
+        "choice": "yea",
+        "historicalLrlId": "15544"
+      },
+      {
+        "printedName": "Robbins",
+        "choice": "yea",
+        "historicalLrlId": null
+      },
+      {
+        "printedName": "Swedzinski",
+        "choice": "yea",
+        "historicalLrlId": null
+      },
+      {
+        "printedName": "Wiener",
+        "choice": "yea",
+        "historicalLrlId": "15593"
+      },
+      {
+        "printedName": "Witte",
+        "choice": "yea",
+        "historicalLrlId": null
+      },
+      {
+        "printedName": "Gomez",
+        "choice": "nay",
+        "historicalLrlId": "15531"
+      },
+      {
+        "printedName": "Norris",
+        "choice": "nay",
+        "historicalLrlId": "15609"
+      },
+      {
+        "printedName": "Agbaje",
+        "choice": "nay",
+        "historicalLrlId": "15551"
+      },
+      {
+        "printedName": "Brand",
+        "choice": "nay",
+        "historicalLrlId": null
+      },
+      {
+        "printedName": "Elkins",
+        "choice": "nay",
+        "historicalLrlId": "15517"
+      },
+      {
+        "printedName": "Howard",
+        "choice": "nay",
+        "historicalLrlId": "15518"
+      },
+      {
+        "printedName": "Lee",
+        "choice": "nay",
+        "historicalLrlId": "15576"
+      },
+      {
+        "printedName": "Lislegard",
+        "choice": "nay",
+        "historicalLrlId": null
+      },
+      {
+        "printedName": "Olson, L.",
+        "choice": "nay",
+        "historicalLrlId": null
+      },
+      {
+        "printedName": "Pinto",
+        "choice": "nay",
+        "historicalLrlId": "15444"
+      },
+      {
+        "printedName": "Smith",
+        "choice": "nay",
+        "historicalLrlId": "15606"
+      },
+      {
+        "printedName": "Youakim",
+        "choice": "nay",
+        "historicalLrlId": "15450"
+      }
+    ],
+    "aliases": [
+      {
+        "url": "https://www.house.mn.gov/Committees/minutes/93024/100459",
+        "sha256": "01b5d2a67aa9d9a7a6e9cbacd78bec6e88e4c83126032de44da1fd0e13741124",
+        "bytes": 96970,
+        "pages": []
+      },
+      {
+        "url": "https://www.house.mn.gov/comm/docs/YMyEUxPWCUCfjACzSNzquw.pdf",
+        "sha256": "73f63d91b8be8279f7c5fb7fcaa42c4409367ac24823d131594a442e6bf012a5",
+        "bytes": 113605,
+        "pages": [
+          1,
+          2
+        ]
+      }
+    ],
+    "scope": "This deletion motion covers amended electronic pull-tab manual activation and separate row reveals, laboratory certification, and related lawful-game provisions. A13 had already removed proposed paper-ticket design/gameplay requirements. Not final passage or the later floor A35 vote.",
+    "supportingOriginals": [
+      {
+        "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=93",
+        "sha256": "61bbd0fe841e5cf0871aae0610c232e2ec271867a4d325128090ab2bd756a9c3",
+        "bytes": 316383,
+        "pages": []
+      },
+      {
+        "url": "https://www.house.mn.gov/Committees/minutes/93024/100459",
+        "sha256": "01b5d2a67aa9d9a7a6e9cbacd78bec6e88e4c83126032de44da1fd0e13741124",
+        "bytes": 96970,
+        "pages": []
+      },
+      {
+        "url": "https://www.house.mn.gov/comm/docs/JWkK2l63akKBwD2xkwgt3A.pdf",
+        "sha256": "411a64218a872f7f5b406d1f9aa93b271f60802ee7e7e6391b838a811c408566",
+        "bytes": 4533662,
+        "pages": [
+          251,
+          252
+        ]
+      },
+      {
+        "url": "https://www.house.mn.gov/comm/docs/cx5F9lz4HEaLJmYZVGd1qw.pdf",
+        "sha256": "3fd81ffc69862c8c3c810c1ac7ffd1b2b1360fe382278ea0c1118117a9ce522a",
+        "bytes": 310870,
+        "pages": [
+          8
+        ]
+      },
+      {
+        "url": "https://www.house.mn.gov/comm/docs/KIjOiUDJ80yAA6IBESwBTg.pdf",
+        "sha256": "b9383eac2461d107a21782f48f38f61a730c7088c7116a29685550ef8776f896",
+        "bytes": 102179,
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "ref": "sf1949a110",
+    "bill": "SF1949",
+    "day": "2024-03-14",
+    "chamber": "senate",
+    "substantive": true,
+    "minutes": {
+      "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf",
+      "sha256": "2e3d62fce4896edefc1cc368243d9ee27d69124957f5ffe5521eeb34f8d097e5",
+      "bytes": 67698,
+      "pages": [
+        1
+      ]
+    },
+    "question": "Adopt SF1949 A110, changing the proposed sports-wagering tax base and its mobile-wagering start-date trigger",
+    "outcome": "Failed 2–8.",
+    "match": "\\b(?:SCS1949)?A110\\b",
+    "choices": [
+      {
+        "printedName": "Klein",
+        "choice": "nay",
+        "historicalLrlId": "15486"
+      },
+      {
+        "printedName": "Weber",
+        "choice": "nay",
+        "historicalLrlId": "15388"
+      },
+      {
+        "printedName": "Dibble",
+        "choice": "yea",
+        "historicalLrlId": "10142"
+      },
+      {
+        "printedName": "Drazkowski",
+        "choice": "nay",
+        "historicalLrlId": "15286"
+      },
+      {
+        "printedName": "Dziedzic",
+        "choice": "nay",
+        "historicalLrlId": "15375"
+      },
+      {
+        "printedName": "Hauschild",
+        "choice": "nay",
+        "historicalLrlId": "15577"
+      },
+      {
+        "printedName": "Miller",
+        "choice": "nay",
+        "historicalLrlId": "15335"
+      },
+      {
+        "printedName": "Nelson",
+        "choice": "yea",
+        "historicalLrlId": "10778"
+      },
+      {
+        "printedName": "Putnam",
+        "choice": "nay",
+        "historicalLrlId": "15564"
+      },
+      {
+        "printedName": "Rest",
+        "choice": "nay",
+        "historicalLrlId": "10558"
+      }
+    ],
+    "aliases": [
+      {
+        "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_Final-Meeting-Minutes.pdf",
+        "sha256": "2e3d62fce4896edefc1cc368243d9ee27d69124957f5ffe5521eeb34f8d097e5",
+        "bytes": 67698,
+        "pages": [
+          1
+        ]
+      },
+      {
+        "url": "https://www.senate.mn/schedule/hearing_minutes.html?always_show_minutes=Y&hearing_id=18516&ls=93&type=minutes",
+        "sha256": "c52c1fb35dd8eca0e41675286b4d2d9310ebe199cb3a097bf703f53f6a9b1e17",
+        "bytes": 70281,
+        "pages": []
+      }
+    ],
+    "scope": "Senate Taxes Committee vote on Dibble’s A110 as offered: promotional credits/free bets, federal excise taxes and timing. A104 had already been adopted; the assembled interaction and net fiscal effect are not certified. Not a vote on mobile-sports-betting legalization or final passage.",
+    "supportingOriginals": [
+      {
+        "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=93",
+        "sha256": "61bbd0fe841e5cf0871aae0610c232e2ec271867a4d325128090ab2bd756a9c3",
+        "bytes": 316383,
+        "pages": []
+      },
+      {
+        "url": "https://www.senate.mn/schedule/hearing_minutes.html?always_show_minutes=Y&hearing_id=18516&ls=93&type=minutes",
+        "sha256": "c52c1fb35dd8eca0e41675286b4d2d9310ebe199cb3a097bf703f53f6a9b1e17",
+        "bytes": 70281,
+        "pages": []
+      },
+      {
+        "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A110-Amendment.pdf",
+        "sha256": "c7c135f2c4a63f9a77913a32ef97a91288746523a9ab41e9c7cac988f6c5201a",
+        "bytes": 32695,
+        "pages": [
+          1
+        ]
+      },
+      {
+        "url": "https://www.lrl.mn.gov/archive/minutes/senate/2024/taxes/20240314/taxes_20240314_SF1949-A104-Amendment.pdf",
+        "sha256": "86b92109aa04f60c3d21cd959bcd0586450d9d28f2534ece83cc6c50418becd8",
+        "bytes": 242939,
+        "pages": [
+          1
+        ]
       }
     ]
   }
