@@ -14,7 +14,8 @@ JOIN memberships m ON m.legislator_id=l.id AND m.session_id=s.id AND m.chamber_i
 WHERE j.slug='us-mn' LIMIT 2`;
 
 const candidateSql=`
-SELECT v.external_key AS "eventKey",v.is_passage AS "passage",v.vote_kind AS "kind",
+SELECT v.id::text AS "eventId",sd.id::text AS "sourceId",sd.content_sha256 AS "sourceSha",
+ v.motion_text AS "motion",v.external_key AS "eventKey",v.is_passage AS "passage",v.vote_kind AS "kind",
  v.bill_id::text AS "billId",v.occurred_on::text AS "day",v.journal_page::text AS "page",
  v.amendment_ref AS "amendment",v.yea_count AS "yeas",v.nay_count AS "nays",
  sd.source_url AS "url",sd.source_kind AS "sourceKind",
@@ -29,11 +30,11 @@ JOIN source_documents sd ON sd.id=v.source_document_id AND sd.jurisdiction_id=j.
 WHERE j.slug='us-mn' AND (v.external_key=$2 OR (
  v.occurred_on=$4::date AND v.bill_id=$1::uuid AND
  (upper(v.amendment_ref)=$5 OR v.journal_page::text=$6 OR (v.yea_count=$7::int AND v.nay_count=$8::int))
-)) LIMIT 2`;
+ ) OR v.id::text=$9) LIMIT 2`;
 
 type Binding={billId:string;memberId:string;boundAt:string};
 type Named={id:string;memberId:string|null;name:string;choice:string};
-type Candidate={eventKey:string;passage:boolean;kind:string;billId:string|null;day:string;page:string|null;
+type Candidate={eventId:string;sourceId:string;sourceSha:string;motion:string;eventKey:string;passage:boolean;kind:string;billId:string|null;day:string;page:string|null;
  amendment:string|null;yeas:number;nays:number;url:string;sourceKind:string;knownAt:string;choices:Named[]|null};
 type Roll={
  bill:string;origin:'house'|'senate';session:string;nativeKey:string;eventKey:string;
@@ -41,6 +42,7 @@ type Roll={
  count:[number,number];verified:string;
  named:readonly {printedName:string;choice:string;lrlId:string|null}[];
  source:MinnesotaInputObservation['source'];question:string;scope:string;
+ journalAlias?:{eventId:string;sourceId:string;sha256:string;motion:string};
 };
 const name=(x:string)=>x.trim().replace(/^Spk\. /,'').replace(/[’‘]/g,"'").normalize('NFC');
 const fingerprint=(names:readonly {name:string;choice:string}[])=>names.map(x=>name(x.name)+':'+x.choice).sort().join('\n');
@@ -72,17 +74,24 @@ export function readMinnesotaNamedHouseFloorInput(roll:Roll){
   if(binding.rows.length!==1)return observations;
   const bound=binding.rows[0];
   const {rows}=await client.query<Candidate>(candidateSql,
-    [bound.billId,roll.eventKey,roll.session,roll.day,roll.amendment,roll.page,yeas,nays]);
+    [bound.billId,roll.eventKey,roll.session,roll.day,roll.amendment,roll.page,yeas,nays,roll.journalAlias?.eventId??null]);
   const time=[Date.parse(roll.verified),Date.parse(bound.boundAt)];
   if(rows.length>1)return observations;
   let existing:MinnesotaInputObservation|undefined;
   if(rows.length){
    const row=rows[0];
-   if(row.eventKey!==roll.eventKey||row.billId!==bound.billId||row.day!==roll.day||row.page!==roll.page||
+   const detail=row.eventKey===roll.eventKey&&row.page===roll.page&&row.sourceKind==='house_vote_detail'&&
+    sameDetail(row.url,roll.bill,roll.nativeKey);
+   // One previously read-back journal alias. Do not generalize from the date,
+   // duplicate 64–64 totals, or generic calendar wording.
+   const a=roll.journalAlias;
+   const alias=!!a&&row.eventId===a.eventId&&row.sourceId===a.sourceId&&row.sourceSha===a.sha256&&
+    row.sourceKind==='house_journal'&&row.url===roll.source.url&&row.motion===a.motion;
+   if((!detail&&!alias)||row.billId!==bound.billId||row.day!==roll.day||
      row.yeas!==yeas||row.nays!==nays||row.passage!==passage||
      !(passage?['passage']:['other','amendment']).includes(row.kind)||
-     (row.amendment!==null&&row.amendment.toUpperCase()!==roll.amendment)||row.sourceKind!=='house_vote_detail'||
-     !sameDetail(row.url,roll.bill,roll.nativeKey)||!row.choices||fingerprint(row.choices)!==published)return observations;
+     (!alias&&row.amendment!==null&&row.amendment.toUpperCase()!==roll.amendment)||
+     !row.choices||fingerprint(row.choices)!==published)return observations;
    const matching=row.choices.filter(v=>name(v.name)===name(who.printedName)&&v.choice===who.choice);
    if(matching.length!==1||(matching[0].memberId!==null&&matching[0].memberId!==bound.memberId)||
      row.choices.some(v=>v.memberId===bound.memberId&&v.id!==matching[0].id))return observations;
