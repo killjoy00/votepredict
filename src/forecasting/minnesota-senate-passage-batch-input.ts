@@ -1,3 +1,4 @@
+import {enrichMinnesotaGamblingCorrectedSenateInput} from './minnesota-gambling-corrected-senate-input';
 import type {PoolClient} from 'pg';
 import proof from '../../data/evidence/mn-senate-journal-passage-batch-20261217.json';
 import nextProof from '../../data/evidence/mn-senate-journal-passage-batch-20261217-b.json';
@@ -23,7 +24,7 @@ export async function enrichMinnesotaSenatePassageBatchInput(client:Pick<PoolCli
     throw new Error('Overlapping exact Minnesota Senate passage receipts');
   let out=[...votes];
   for(const batch of batches)out=await enrichBatch(client,target,out,batch);
-  return out;
+  return enrichMinnesotaGamblingCorrectedSenateInput(client,target,out);
 }
 
 async function enrichBatch(client:Pick<PoolClient,'query'>,
