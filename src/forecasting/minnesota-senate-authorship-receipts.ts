@@ -125,7 +125,7 @@ function uniqueRows<T>(rows:T[],key:(row:T)=>string,max:number) {
 }
 export async function readMinnesotaSenateAuthorshipReceipts(client:Pick<PoolClient,'query'>,target:{lrlId:string;legislatorId:string}){
  const xml=entries.filter(e=>e.lrlId===target.lrlId), journal=dated.filter(e=>e.lrlId===target.lrlId);
- if(xml.length>12||journal.length>5) throw new Error('Minnesota authorship receipt batch exceeded its per-member bounds');
+ if(xml.length>12||journal.length>6) throw new Error('Minnesota authorship receipt batch exceeded its per-member bounds');
  const out:MinnesotaInputObservation[]=[];
  if(xml.length){
   const {rows}=await client.query<XmlBound>(xmlSql,[target.legislatorId,target.lrlId,JSON.stringify(xml),xml.length+1]);

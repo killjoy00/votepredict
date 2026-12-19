@@ -151,9 +151,10 @@ test('Feb 3 journal motions emit only exact historical bill bindings after verif
 
 test('original sports betting authorship chronologies preserve distinct bills and changing roles',async()=>{
  const {default: manifest}=await import('../src/forecasting/data/minnesota-senate-sports-betting-journal-authorships.json');
- assert.equal(manifest.actions.flatMap(e=>e.people).length,19);
+ assert.equal(manifest.actions.flatMap(e=>e.people).length,20);
  const client=makeClient((sql,items)=>sql.includes('p.day')?items.map(r=>({...r,billId:r.session+':'+r.identifier,identityKnown:'2026-12-17T20:00:00Z'})):[]);
  const frentz=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15481',legislatorId:'test'});
+ assert.ok(frentz.some(r=>r.key.includes('SF1949:2024-03-25')&&r.source.recordRef.includes('p. 12891')));
  const f=frentz.filter(r=>r.proposalKey==='2025-2026:SF757');
  assert.equal(f.length,2);
  assert.ok(f.some(r=>r.key.includes('2025-01-30')&&r.question?.includes('introducer 4 of 5')&&r.source.recordRef.includes('p. 216')));

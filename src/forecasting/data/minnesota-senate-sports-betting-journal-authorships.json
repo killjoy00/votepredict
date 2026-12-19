@@ -1,6 +1,6 @@
 {
   "schema": "mn-senate-sports-betting-journal-authorships-v1",
-  "verifiedAt": "2026-12-19T01:32:25.000Z",
+  "verifiedAt": "2026-12-19T01:34:59.000Z",
   "actions": [
     {
       "session": "2025-2026",
@@ -187,6 +187,24 @@
         {
           "lrlId": "15556",
           "name": "Coleman"
+        }
+      ]
+    },
+    {
+      "session": "2023-2024",
+      "day": "2024-03-25",
+      "identifier": "SF1949",
+      "url": "https://www.mnsenate.gov/journals/2023-2024/20240325096.pdf",
+      "sha": "0e3db0c41010a5114f0074500bff2cfd038da660ee2353af6e584ab2b88285af",
+      "bytes": 5049942,
+      "page": 12891,
+      "pdfPage": 351,
+      "mover": "Klein",
+      "kind": "coauthor-addition",
+      "people": [
+        {
+          "lrlId": "15481",
+          "name": "Frentz"
         }
       ]
     }
