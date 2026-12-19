@@ -1,3 +1,4 @@
+import {enrichMinnesotaHf2540PassageInput} from './minnesota-hf2540-passage-input';
 import {enrichMinnesotaSf4760A12Input} from './minnesota-sf4760-a12-input';
 import {enrichMinnesotaSf757CommitteeRoll} from './minnesota-sf757-committee-roll-input';
 import {readMinnesotaPinnedIndependentInput} from './minnesota-pinned-ie-input';
@@ -127,9 +128,11 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},batchedVotes,votes.rows):batchedVotes;
     const scopedHouseVotes=t.lrlId?await enrichMinnesotaSf4760A12Input(client,
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},verifiedCommitteeVotes):verifiedCommitteeVotes;
+    const boundedHouseVotes=t.lrlId?await enrichMinnesotaHf2540PassageInput(client,
+      {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},scopedHouseVotes):scopedHouseVotes;
     const senateAuthors=t.lrlId?await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}):[];
     const boundAuthorIds=new Set(senateAuthors.map(row=>row.key));
-    const rows=[...senateAuthors,...stored.rows.map(x=>normalize(x,t.lrlId,false)),...scopedHouseVotes,
+    const rows=[...senateAuthors,...stored.rows.map(x=>normalize(x,t.lrlId,false)),...boundedHouseVotes,
       ...versions.rows.map((v):MinnesotaInputObservation=>({key:'version:'+v.id,family:'bill_version',lrlId:null,
        proposalKey:r.billId,source:{url:v.url,sha256:v.sha,recordRef:v.id},question:v.question,excerpt:null,
        choice:null,usableAfter:v.published?usable(v):null})),
