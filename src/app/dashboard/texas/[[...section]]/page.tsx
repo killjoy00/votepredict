@@ -14,6 +14,8 @@ import {
   texasDirectoryFilters,
   texasDirectoryHref,
 } from '@/sources/texas/legislators';
+import { loadTexasGamblingWorkspace } from '@/sources/texas/gambling-workspace';
+import { loadTexasForecastReadiness } from '@/sources/texas/forecast-readiness';
 import { safeSource } from '@/bills/compare-selection';
 import catalogStyles from '../../bills/compare/compare.module.css';
 import styles from '../../command-center.module.css';
@@ -44,9 +46,13 @@ export default async function TexasWorkspacePage({ params, searchParams }: { par
   const query = await searchParams;
   const showCoverage = key === 'home' || key === 'operations' || key === 'billComparison';
   const isLegislatorView = key === 'legislators' || key === 'preseason';
-  const [coverage, summary] = await Promise.all([
+  const isGamblingView = key === 'gambling';
+  const isForecastView = key === 'forecasts' || key === 'newForecast' || key === 'introduction';
+  const [coverage, summary, gambling, forecastReadiness] = await Promise.all([
     showCoverage ? loadTexasCatalogCoverage().catch(() => null) : Promise.resolve(null),
     key === 'home' || key === 'operations' || isLegislatorView ? loadTexasWorkspaceSummary().catch(() => null) : Promise.resolve(null),
+    isGamblingView ? loadTexasGamblingWorkspace().catch(() => null) : Promise.resolve(null),
+    isForecastView || key === 'operations' ? loadTexasForecastReadiness().catch(() => null) : Promise.resolve(null),
   ]);
   let catalog: TexasCatalogResult | undefined;
   if (key === 'billComparison') {
@@ -161,6 +167,79 @@ export default async function TexasWorkspacePage({ params, searchParams }: { par
                 ))}
               </tbody>
             </table>
+          </section>
+        </>
+      )}
+
+      {gambling && (
+        <>
+          <section className={styles.panel} aria-labelledby="texas-gambling-prefiles">
+            <div className={styles.panelHeading}><h2 id="texas-gambling-prefiles">90R Texas gambling prefiles ({gambling.prefiles90R.length})</h2></div>
+            <p className={styles.note}>Snapshot {gambling.snapshotDate} · {gambling.admittedBills.length} admitted historical gambling bills · {gambling.admittedEvidenceCount} admitted gambling evidence items · {gambling.priorOfficeCount} verified prior-office records.</p>
+            <table>
+              <thead><tr><th>Measure</th><th>Filed</th><th>Topic</th><th>Proposal summary</th></tr></thead>
+              <tbody>
+                {gambling.prefiles90R.map((p) => (
+                  <tr key={p.key}>
+                    <td><strong>{p.measureKey.replace('tx:90r:', '')}</strong></td>
+                    <td>{p.filedOn}</td>
+                    <td>{p.topic.replaceAll('_', ' ')}</td>
+                    <td>{p.exactProposal}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          <section className={styles.panel} aria-labelledby="texas-gambling-history">
+            <div className={styles.panelHeading}><h2 id="texas-gambling-history">Verified historical Texas gambling votes ({gambling.verifiedHistoricalEvents.length})</h2></div>
+            <table>
+              <thead><tr><th>Date</th><th>Measure</th><th>Event type</th><th>Exact question</th><th>Source</th></tr></thead>
+              <tbody>
+                {gambling.verifiedHistoricalEvents.map((e) => (
+                  <tr key={e.key}>
+                    <td>{e.date}</td>
+                    <td><strong>{e.measureKey}</strong></td>
+                    <td>{e.eventType.replaceAll('_', ' ')}</td>
+                    <td>{e.exactProposalAtEvent}</td>
+                    <td>{safeSource(e.sourceUrl) ? <a href={safeSource(e.sourceUrl)} target="_blank" rel="noreferrer">Official journal ↗</a> : '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        </>
+      )}
+
+      {forecastReadiness && (
+        <>
+          <section className={styles.panel} aria-labelledby="texas-stage3-rules">
+            <div className={styles.panelHeading}><h2 id="texas-stage3-rules">Texas constitutional & chamber voting rules</h2></div>
+            <p className={styles.note}>Chronological backtest protocol: train {forecastReadiness.trainSessions.join(' + ')} → untouched holdout {forecastReadiness.holdoutSession}. Texas forecasting remains disabled until corpus readiness gates pass.</p>
+            <table>
+              <thead><tr><th>Rule</th><th>Chamber</th><th>Baseline Yeas</th><th>2/3 Quorum</th><th>Authority</th></tr></thead>
+              <tbody>
+                {forecastReadiness.rules.map((r) => (
+                  <tr key={r.label}>
+                    <td><strong>{r.label}</strong></td>
+                    <td>{r.chamber}</td>
+                    <td>{r.requiredYes}</td>
+                    <td>{r.quorum}</td>
+                    <td>{r.basis}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          <section className={styles.panel} aria-labelledby="texas-stage3-gates">
+            <div className={styles.panelHeading}><h2 id="texas-stage3-gates">Stage 3 model readiness gates</h2></div>
+            <p className={styles.note}>
+              Introduction model: <strong>{forecastReadiness.readiness.introReady ? 'READY FOR BACKTEST' : 'HOLD'}</strong> · Floor member model: <strong>{forecastReadiness.readiness.floorReady ? 'READY FOR BACKTEST' : 'HOLD'}</strong>
+            </p>
+            <ul>
+              {forecastReadiness.readiness.blockers.map((b) => <li key={b}>{b}</li>)}
+            </ul>
           </section>
         </>
       )}
