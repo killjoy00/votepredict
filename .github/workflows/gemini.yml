@@ -1,0 +1,34 @@
+name: Gemini Assistant
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  gemini:
+    if: |
+      contains(github.event.comment.body, '@gemini-cli') &&
+      github.event.comment.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Gemini CLI
+        uses: google-github-actions/run-gemini-cli@v0
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: |
+            You are running in GitHub Actions for repository ${{ github.repository }}.
+            Issue/PR #${{ github.event.issue.number }}: ${{ github.event.issue.title }}
+            User request: ${{ github.event.comment.body }}
+
+            Fulfill the request. If code changes are needed, create a new branch, commit your changes, and open a pull request using the gh CLI. Otherwise, reply directly to the issue or PR using the gh CLI.
