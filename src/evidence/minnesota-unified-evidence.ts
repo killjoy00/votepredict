@@ -565,7 +565,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
   if (membershipIds.length === 0) return result;
 
   const schemaCheck = await client.query<{ ready: boolean }>(
-    "SELECT (to_regclass('public.legislators') IS NOT NULL AND to_regclass('public.jurisdictions') IS NOT NULL) AS ready",
+    "SELECT (to_regclass('legislators') IS NOT NULL AND to_regclass('jurisdictions') IS NOT NULL) AS ready",
   );
   if (!schemaCheck.rows[0]?.ready) return result;
 
