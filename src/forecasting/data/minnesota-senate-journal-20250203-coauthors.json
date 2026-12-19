@@ -1,0 +1,130 @@
+{
+  "schema": "mn-senate-journal-coauthor-additions-v1",
+  "session": "2025-2026",
+  "day": "2025-02-03",
+  "verifiedAt": "2026-12-19T01:28:59.000Z",
+  "url": "https://www.mnsenate.gov/journals/2025-2026/2025020302.pdf",
+  "sha": "d8f210ece3e49454c0afbff33ba8926357ec9aeda4df6ad200492c14ecdb7573",
+  "bytes": 804696,
+  "actions": [
+    {
+      "lrlId": "15555",
+      "name": "Johnson Stewart",
+      "mover": "Nelson",
+      "identifier": "SF30",
+      "pdfPage": 31
+    },
+    {
+      "lrlId": "15556",
+      "name": "Coleman",
+      "mover": "Gruenhagen",
+      "identifier": "SF54",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "10142",
+      "name": "Dibble",
+      "mover": "Hoffman",
+      "identifier": "SF92",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15545",
+      "name": "Boldon",
+      "mover": "Drazkowski",
+      "identifier": "SF101",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15556",
+      "name": "Coleman",
+      "mover": "Gruenhagen",
+      "identifier": "SF167",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15559",
+      "name": "Fateh",
+      "mover": "Abeler",
+      "identifier": "SF219",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15583",
+      "name": "Pha",
+      "mover": "Dibble",
+      "identifier": "SF246",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15559",
+      "name": "Fateh",
+      "mover": "Gustafson",
+      "identifier": "SF387",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15481",
+      "name": "Frentz",
+      "mover": "Eichorn",
+      "identifier": "SF426",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15577",
+      "name": "Hauschild",
+      "mover": "Draheim",
+      "identifier": "SF431",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "10142",
+      "name": "Dibble",
+      "mover": "Coleman",
+      "identifier": "SF441",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15489",
+      "name": "Lang",
+      "mover": "Cwodzinski",
+      "identifier": "SF449",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15583",
+      "name": "Pha",
+      "mover": "Utke",
+      "identifier": "SF463",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15558",
+      "name": "Duckworth",
+      "mover": "Rasmusson",
+      "identifier": "SF482",
+      "pdfPage": 32
+    },
+    {
+      "lrlId": "15583",
+      "name": "Pha",
+      "mover": "Hawj",
+      "identifier": "SF568",
+      "pdfPage": 33
+    },
+    {
+      "lrlId": "15557",
+      "name": "Port",
+      "mover": "Maye Quade",
+      "identifier": "SF849",
+      "pdfPage": 33
+    },
+    {
+      "lrlId": "15557",
+      "name": "Port",
+      "mover": "Maye Quade",
+      "identifier": "SF850",
+      "pdfPage": 33
+    }
+  ]
+}
