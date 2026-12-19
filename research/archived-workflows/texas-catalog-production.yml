@@ -1,0 +1,93 @@
+# INACTIVE TEMPLATE. Do not install into .github/workflows until #732 release
+# receipt, coordinator slot, protected environment and explicit owner approval.
+name: Texas initial catalog production admission
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        required: true
+        default: readback
+        options: [readback, commit]
+      live_app_sha:
+        type: string
+        required: true
+      release_accepted:
+        type: boolean
+        required: true
+        default: false
+      approval:
+        type: string
+        required: true
+      release_receipt:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: votepredict-2027-preseason-archive
+  cancel-in-progress: false
+jobs:
+  admission:
+    if: github.repository == 'killjoy00/votepredict' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.release_accepted == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: texas-catalog-production
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: d2a027fb902af55c1959950106be04d2d80fdf1e
+          path: archive
+          sparse-checkout: research/source-archives/2026-12-14/texas-filed-catalog
+          persist-credentials: false
+      - name: Verify exact permanent archive and extract only the required bodies
+        run: |
+          set -euo pipefail
+          test "$(git -C archive rev-parse HEAD)" = d2a027fb902af55c1959950106be04d2d80fdf1e
+          python3 - <<'PY'
+          import hashlib,pathlib,zipfile
+          path=pathlib.Path('archive/research/source-archives/2026-12-14/texas-filed-catalog/Texas 87R-89R Filed Bill Catalog Originals.zip')
+          assert hashlib.sha256(path.read_bytes()).hexdigest()=='b0fed641d72cb5b7d51638b71a24efbd8550142d923b96897197d436d866583f'
+          assert path.stat().st_size==3817462
+          with zipfile.ZipFile(path) as z:
+              assert len(z.namelist())==8 and z.testzip() is None
+              assert sum(i.file_size for i in z.infolist())<80000000
+              for name in z.namelist():
+                  import re
+                  assert name in ('bill-plan.json','manifest.json') or re.fullmatch(r'filed-originals/[a-f0-9]{64}\.html',name)
+                  dest=pathlib.Path('catalog')/name
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(z.read(name))
+          PY
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - name: Check pinned plan without credentials
+        run: node --import tsx scripts/run-texas-catalog-production.ts plan catalog
+      - name: Require exact green current main
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          node --import tsx scripts/check-release-ci.ts
+      - name: Explicit bounded direct-Neon operation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          VOTEPREDICT_NEON_PROJECT_ID: ${{ vars.VOTEPREDICT_NEON_PROJECT_ID }}
+          VOTEPREDICT_CATALOG_CI_VERIFIED: 'true'
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          node --import tsx scripts/run-texas-catalog-production.ts "$MODE" catalog

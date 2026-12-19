@@ -1,0 +1,76 @@
+name: Texas catalog commit and readback rehearsal
+on:
+  pull_request:
+    paths:
+      - src/sources/texas/catalog-transaction.ts
+      - scripts/rehearse-texas-catalog-transaction.ts
+      - scripts/run-texas-catalog-production.ts
+      - src/sources/texas/catalog-production-gate.ts
+      - tests/texas-catalog-production-gate.test.ts
+      - research/archived-workflows/texas-catalog-production.yml
+      - .github/workflows/texas-catalog-transaction-rehearsal.yml
+permissions:
+  contents: read
+concurrency:
+  group: texas-catalog-transaction-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-1805-live-catalog-admission'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: votepredict
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d votepredict"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@localhost:5432/votepredict
+      VOTEPREDICT_INTEGRATION_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/votepredict
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: d2a027fb902af55c1959950106be04d2d80fdf1e
+          path: archive
+          sparse-checkout: research/source-archives/2026-12-14/texas-filed-catalog
+          persist-credentials: false
+      - name: Verify exact permanent archive and extract only the required bodies
+        run: |
+          set -euo pipefail
+          test "$(git -C archive rev-parse HEAD)" = d2a027fb902af55c1959950106be04d2d80fdf1e
+          python3 - <<'PY'
+          import hashlib,pathlib,zipfile
+          path=pathlib.Path('archive/research/source-archives/2026-12-14/texas-filed-catalog/Texas 87R-89R Filed Bill Catalog Originals.zip')
+          assert hashlib.sha256(path.read_bytes()).hexdigest()=='b0fed641d72cb5b7d51638b71a24efbd8550142d923b96897197d436d866583f'
+          assert path.stat().st_size==3817462
+          with zipfile.ZipFile(path) as z:
+              assert len(z.namelist())==8 and z.testzip() is None
+              assert sum(i.file_size for i in z.infolist())<80000000
+              for name in z.namelist():
+                  import re
+                  assert name in ('bill-plan.json','manifest.json') or re.fullmatch(r'filed-originals/[a-f0-9]{64}\.html',name)
+                  dest=pathlib.Path('catalog')/name
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(z.read(name))
+          PY
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: node --import tsx --test tests/texas-catalog-production-gate.test.ts
+      - run: node --import tsx scripts/run-texas-catalog-production.ts plan catalog
+      - run: npm run db:migrate
+      - run: node --import tsx scripts/rehearse-texas-catalog-transaction.ts catalog
