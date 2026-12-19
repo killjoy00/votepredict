@@ -1,0 +1,521 @@
+[
+  {
+    "ref": "judiciary-referral",
+    "bill": "HF2000",
+    "day": "2023-02-27",
+    "minutes": {
+      "url": "https://www.house.mn.gov/committees/minutes/93004/90234",
+      "sha256": "d81dbb2cadc84295d7762fd33dd0223bdf2c3a6458a2b82a000109ebc8e92e5b",
+      "bytes": 82533,
+      "pages": []
+    },
+    "question": "Recommend referral of HF2000 to Judiciary Finance and Civil Law",
+    "outcome": "Adopted 10–6; one absent.",
+    "match": "refer(?:red|ral)?[^.]*judiciary",
+    "choices": [
+      {
+        "printedName": "Stephenson",
+        "projectedLrlId": "15507",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Kotyza-Witthuhn",
+        "projectedLrlId": "15515",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Bierman",
+        "projectedLrlId": "15526",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Cha",
+        "projectedLrlId": "15621",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Freiberg",
+        "projectedLrlId": "15398",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Klevorn",
+        "projectedLrlId": "15512",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Koegel",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Kraft",
+        "projectedLrlId": "15619",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Liebling",
+        "projectedLrlId": "12268",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Tabke",
+        "projectedLrlId": "15523",
+        "choice": "yea"
+      },
+      {
+        "printedName": "O’Driscoll",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Daudt",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Neu Brindley",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Niska",
+        "projectedLrlId": "15608",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Perryman",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Pfarr",
+        "projectedLrlId": null,
+        "choice": "nay"
+      }
+    ],
+    "supportingOriginals": [
+      {
+        "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=93",
+        "sha256": "61bbd0fe841e5cf0871aae0610c232e2ec271867a4d325128090ab2bd756a9c3",
+        "bytes": 316383,
+        "pages": []
+      }
+    ]
+  },
+  {
+    "ref": "h2000a21",
+    "bill": "HF2000",
+    "day": "2024-03-21",
+    "minutes": {
+      "url": "https://www.house.mn.gov/committees/minutes/93022/100769",
+      "sha256": "5099613034ff06b926f5abdac477c9473b9ef68e0b09a43abffec26de9eff30d",
+      "bytes": 87496,
+      "pages": []
+    },
+    "question": "Adopt H2000A21 to HF2000, revising sports-wagering taxes and licensing and adding fantasy contest regulation",
+    "outcome": "Adopted 8–4; one excused.",
+    "match": "(?:H2000A21|\\bA21\\b)",
+    "choices": [
+      {
+        "printedName": "Klevorn",
+        "projectedLrlId": "15512",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Huot",
+        "projectedLrlId": "15527",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Bahner",
+        "projectedLrlId": "15505",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Berg",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Freiberg",
+        "projectedLrlId": "15398",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Her",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Nadeau",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Newton",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Nash",
+        "projectedLrlId": "15441",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Harder",
+        "projectedLrlId": "15601",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Joy",
+        "projectedLrlId": "15591",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Koznick",
+        "projectedLrlId": "15436",
+        "choice": "nay"
+      }
+    ],
+    "supportingOriginals": [
+      {
+        "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=93",
+        "sha256": "61bbd0fe841e5cf0871aae0610c232e2ec271867a4d325128090ab2bd756a9c3",
+        "bytes": 316383,
+        "pages": []
+      },
+      {
+        "url": "https://www.house.mn.gov/comm/docs/_CD6IscbgkWOeh5ypRWXkQ.pdf",
+        "sha256": "4c45299d2cdcc7f3bbbe5a21f2602276bf276d6b5b2f0ff0574578b2d4f8a14f",
+        "bytes": 741132,
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ]
+      }
+    ]
+  },
+  {
+    "ref": "substitute-commerce-referral",
+    "bill": "HF2000",
+    "day": "2024-03-21",
+    "minutes": {
+      "url": "https://www.house.mn.gov/committees/minutes/93022/100769",
+      "sha256": "5099613034ff06b926f5abdac477c9473b9ef68e0b09a43abffec26de9eff30d",
+      "bytes": 87496,
+      "pages": []
+    },
+    "question": "Substitute referral of HF2000 to Commerce Finance and Policy",
+    "outcome": "Failed 5–8.",
+    "match": "refer(?:red|ral)?[^.]*commerce",
+    "choices": [
+      {
+        "printedName": "Nash",
+        "projectedLrlId": "15441",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Harder",
+        "projectedLrlId": "15601",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Joy",
+        "projectedLrlId": "15591",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Koznick",
+        "projectedLrlId": "15436",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Nadeau",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Klevorn",
+        "projectedLrlId": "15512",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Huot",
+        "projectedLrlId": "15527",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Bahner",
+        "projectedLrlId": "15505",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Berg",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Freiberg",
+        "projectedLrlId": "15398",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Hansen",
+        "projectedLrlId": "12282",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Her",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Newton",
+        "projectedLrlId": null,
+        "choice": "nay"
+      }
+    ],
+    "supportingOriginals": [
+      {
+        "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=93",
+        "sha256": "61bbd0fe841e5cf0871aae0610c232e2ec271867a4d325128090ab2bd756a9c3",
+        "bytes": 316383,
+        "pages": []
+      }
+    ]
+  },
+  {
+    "ref": "taxes-referral",
+    "bill": "HF2000",
+    "day": "2024-03-21",
+    "minutes": {
+      "url": "https://www.house.mn.gov/committees/minutes/93022/100769",
+      "sha256": "5099613034ff06b926f5abdac477c9473b9ef68e0b09a43abffec26de9eff30d",
+      "bytes": 87496,
+      "pages": []
+    },
+    "question": "Re-refer amended HF2000 to Taxes",
+    "outcome": "Adopted 8–5.",
+    "match": "refer(?:red|ral)?[^.]*taxes",
+    "choices": [
+      {
+        "printedName": "Klevorn",
+        "projectedLrlId": "15512",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Huot",
+        "projectedLrlId": "15527",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Bahner",
+        "projectedLrlId": "15505",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Berg",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Freiberg",
+        "projectedLrlId": "15398",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Hansen",
+        "projectedLrlId": "12282",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Her",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Newton",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Nash",
+        "projectedLrlId": "15441",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Harder",
+        "projectedLrlId": "15601",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Joy",
+        "projectedLrlId": "15591",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Koznick",
+        "projectedLrlId": "15436",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Nadeau",
+        "projectedLrlId": null,
+        "choice": "nay"
+      }
+    ],
+    "supportingOriginals": [
+      {
+        "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=93",
+        "sha256": "61bbd0fe841e5cf0871aae0610c232e2ec271867a4d325128090ab2bd756a9c3",
+        "bytes": 316383,
+        "pages": []
+      }
+    ]
+  },
+  {
+    "ref": "state-and-local-referral",
+    "bill": "HF5274",
+    "day": "2024-04-09",
+    "minutes": {
+      "url": "https://www.house.mn.gov/Committees/minutes/93004/100898",
+      "sha256": "bcfe301ed76779bda976f633043b279b41f4d5b6ee5d250dcfcac1fcdbe0fbde",
+      "bytes": 76279,
+      "pages": []
+    },
+    "question": "Re-refer amended HF5274 to State and Local Government Finance and Policy",
+    "outcome": "Adopted 9–8.",
+    "match": "refer(?:red|ral)?[^.]*state and local",
+    "choices": [
+      {
+        "printedName": "Stephenson",
+        "projectedLrlId": "15507",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Kotyza-Witthuhn",
+        "projectedLrlId": "15515",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Bierman",
+        "projectedLrlId": "15526",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Cha",
+        "projectedLrlId": "15621",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Freiberg",
+        "projectedLrlId": "15398",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Klevorn",
+        "projectedLrlId": "15512",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Koegel",
+        "projectedLrlId": null,
+        "choice": "yea"
+      },
+      {
+        "printedName": "Kraft",
+        "projectedLrlId": "15619",
+        "choice": "yea"
+      },
+      {
+        "printedName": "Liebling",
+        "projectedLrlId": "12268",
+        "choice": "yea"
+      },
+      {
+        "printedName": "O'Driscoll",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Dotseth",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Neu Brindley",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Niska",
+        "projectedLrlId": "15608",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Perryman",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Pfarr",
+        "projectedLrlId": null,
+        "choice": "nay"
+      },
+      {
+        "printedName": "Schultz",
+        "projectedLrlId": "15597",
+        "choice": "nay"
+      },
+      {
+        "printedName": "Tabke",
+        "projectedLrlId": "15523",
+        "choice": "nay"
+      }
+    ],
+    "supportingOriginals": [
+      {
+        "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=93",
+        "sha256": "61bbd0fe841e5cf0871aae0610c232e2ec271867a4d325128090ab2bd756a9c3",
+        "bytes": 316383,
+        "pages": []
+      }
+    ]
+  }
+]
