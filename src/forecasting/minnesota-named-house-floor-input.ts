@@ -81,7 +81,7 @@ export function readMinnesotaNamedHouseFloorInput(roll:Roll){
    if(row.eventKey!==roll.eventKey||row.billId!==bound.billId||row.day!==roll.day||row.page!==roll.page||
      row.yeas!==yeas||row.nays!==nays||row.passage!==passage||
      !(passage?['passage']:['other','amendment']).includes(row.kind)||
-     (row.amendment!==null&&row.amendment!==roll.amendment)||row.sourceKind!=='house_vote_detail'||
+     (row.amendment!==null&&row.amendment.toUpperCase()!==roll.amendment)||row.sourceKind!=='house_vote_detail'||
      !sameDetail(row.url,roll.bill,roll.nativeKey)||!row.choices||fingerprint(row.choices)!==published)return observations;
    const matching=row.choices.filter(v=>name(v.name)===name(who.printedName)&&v.choice===who.choice);
    if(matching.length!==1||(matching[0].memberId!==null&&matching[0].memberId!==bound.memberId)||
