@@ -1,5 +1,6 @@
 import type {PoolClient} from 'pg';
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
+import feb03 from './data/minnesota-senate-journal-20250203-coauthors.json';
 import receipts from './data/minnesota-senate-authorship-receipts.json';
 import gamblingReceipts from './data/minnesota-senate-gambling-authorship-receipts.json';
 import gamblingReceiptsB from './data/minnesota-senate-gambling-authorship-receipts-b.json';
@@ -29,6 +30,12 @@ const coauthorMotions=[
    url:'https://www.mnsenate.gov/journals/2025-2026/20250505030.pdf',
    sha:'398e76c9d62febe34a60bc4b6881a63961413c6069d4ee62540f9501647a069b',recordRef:'Printed p. 4443 (PDF p. 65), motion prevailed'}
 ].map(event=>({...event,kind:'coauthor-addition',detail:'added as coauthor by a successful motion',verifiedAt:'2026-12-17T23:47:40.000Z'}));
+const feb03CoauthorMotions=feb03.actions.map(({lrlId,name,mover,identifier,pdfPage})=>({
+  lrlId,name,identifier,session:feb03.session,day:feb03.day,url:feb03.url,sha:feb03.sha,verifiedAt:feb03.verifiedAt,
+  kind:'coauthor-addition',
+  detail:'added as coauthor by a successful motion',
+  recordRef:'Printed p. '+(236+pdfPage)+' (PDF p. '+pdfPage+'), Senator '+mover+' moved; motion prevailed',
+}));
 const dated=[
   ...coauthorMotions,
   {verifiedAt:'2026-12-17T23:46:21.000Z',lrlId:'15503',name:'Morrison',session:'2023-2024',identifier:'SF187',
@@ -58,7 +65,8 @@ const dated=[
     detail:['changed from chief author to coauthor','changed from coauthor to chief author'][i],
     url:'https://www.mnsenate.gov/journals/2025-2026/20250327015.pdf',
     sha:'b242773db9e809d39664893fde9c179032976aa5213b36d49cff1f69e172da86',recordRef:'Printed p. 1113 (PDF p. 79), motion prevailed'
-  }))
+  })),
+  ...feb03CoauthorMotions
 ];
 
 const xmlSql=`

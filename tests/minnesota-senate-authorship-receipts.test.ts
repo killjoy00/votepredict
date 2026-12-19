@@ -114,7 +114,7 @@ test('successful coauthor motions use exact bills and dates but do not invent vo
   const client=makeClient((_sql,items)=>items.map((r,i)=>({...r,id:'id'+i,sourceId:'source'+i,billId:r.session+':'+r.identifier,
    identityKnown:'2026-12-17T20:00:00Z'})));
   const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId,legislatorId:'test'});
-  const motions=rows.filter(r=>r.scope?.includes('addition by recorded motion'));
+  const motions=rows.filter(r=>r.scope?.includes('addition by recorded motion')&&!r.key.includes(':2025-02-03:'));
   assert.deepEqual(motions.map(r=>r.key.replace(/^author-journal:/,'').replace(/:[0-9]+$/,'')).sort(),[...keys].sort());
   for(const motion of motions){
    assert.equal(motion.choice,null);
@@ -123,4 +123,28 @@ test('successful coauthor motions use exact bills and dates but do not invent vo
    assert.ok(rows.some(r=>r.key.startsWith('author:')&&r.proposalKey===motion.proposalKey));
   }
  }
+});
+
+test('Feb 3 journal motions emit only exact historical bill bindings after verification',async()=>{
+ const {default: packet}=await import('../src/forecasting/data/minnesota-senate-journal-20250203-coauthors.json');
+ assert.equal(packet.actions.length,17);
+ assert.equal(new Set(packet.actions.map(row=>row.lrlId)).size,11);
+ const client=makeClient((sql,items)=>{
+  if(!sql.includes('p.day'))return [];
+  assert.match(sql,/m\.starts_on<=p\.day::date AND m\.ends_on>=p\.day::date/);
+  return items.map(r=>({...r,billId:'exact-'+r.identifier,identityKnown:'2026-12-10T00:00:00Z'}));
+ });
+ const pha=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15583',legislatorId:'test'});
+ assert.deepEqual(pha.map(r=>r.proposalKey),['exact-SF246','exact-SF463','exact-SF568']);
+ const veterans=pha[2];
+ assert.equal(veterans.key,'author-journal:2025-2026:SF568:2025-02-03:15583');
+ assert.match(veterans.source.recordRef,/p\. 269 .*PDF p\. 33.*Hawj.*prevailed/);
+ assert.equal(veterans.source.sha256,packet.sha);
+ assert.ok(pha.every(r=>r.choice===null&&r.family==='bill_authorship'));
+ const request={billId:'another-bill',membershipId:'projected-member',cutoff:packet.verifiedAt};
+ assert.equal((await prepareMinnesotaForecastInput(request,async()=>pha)).modelInput.observations.length,0);
+ assert.equal((await prepareMinnesotaForecastInput({...request,cutoff:'2026-12-19T01:29:00.000Z'},async()=>pha)).modelInput.observations.length,3);
+ const ambiguous=makeClient((sql,items)=>sql.includes('p.day')?items.flatMap(r=>r.identifier==='SF568'?
+  [{...r,billId:'a',identityKnown:packet.verifiedAt},{...r,billId:'b',identityKnown:packet.verifiedAt}]:[]):[]);
+ assert.deepEqual(await readMinnesotaSenateAuthorshipReceipts(ambiguous,{lrlId:'15583',legislatorId:'test'}),[]);
 });
