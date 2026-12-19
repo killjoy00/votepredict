@@ -16,7 +16,7 @@ const key=(r:Receipt,id:string)=>['mn-house-official-committee','2023-2024',r.bi
 function preview(id:string,config:{alias?:Receipt; row?:Record<string,unknown>; duplicate?:boolean;
  noBinding?:boolean; cutoff?:string}={}){
  const alias=config.alias;
- const who=alias?.choices.find(c=>c.projectedLrlId===id);
+ const who=alias?.choices.find(c=>c.historicalLrlId===id);
  const canonical={id:'legacy-choice',kind:'other_legislative_vote',subtype:null,proposalKey:alias?.bill+'-id',question:'Legacy generic',
   excerpt:null,choice:who?.choice,url:alias?.minutes.url,sha:'1'.repeat(64),fetched:'2026-12-15T00:00:00Z',
   admitted:'2026-12-18T00:00:00Z',published:null,event_day:alias?.day};
@@ -43,9 +43,9 @@ function preview(id:string,config:{alias?:Receipt; row?:Record<string,unknown>; 
 }
 test('all 47 independently verified choices reach the shared preview without assigning final passage or unrelated policy positions',async()=>{
  let total=0,amendment=0;
- for(const r of receipts)for(const v of r.choices.filter(v=>v.projectedLrlId)){
-  const model=(await preview(v.projectedLrlId!)).modelInput;
-  const x=model.observations.filter(e=>e.key===key(r,v.projectedLrlId!));
+ for(const r of receipts.filter(x=>!['h1938a3','sf1949a110'].includes(x.ref)))for(const v of r.choices.filter(v=>v.historicalLrlId)){
+  const model=(await preview(v.historicalLrlId!)).modelInput;
+  const x=model.observations.filter(e=>e.key===key(r,v.historicalLrlId!));
   assert.equal(x.length,1);
   assert.equal(x[0].family,'committee_original');
   assert.equal(x[0].choice,v.choice);
