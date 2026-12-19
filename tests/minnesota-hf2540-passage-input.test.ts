@@ -28,7 +28,7 @@ function preview(lrlId:string,config:{cutoff?:string;sourceOnly?:boolean;duplica
    return {rows:config.noPastMembership?[]:[{billId:'historic-hf2540',memberId:'past-house-member',boundAt:'2026-12-12T00:00:00Z'}]};
   }
   if(sql.includes('v.external_key=$2 OR (')&&args?.[1]===eventKey){
-   assert.deepEqual(args,['historic-hf2540',eventKey,'2015-2016',roll.date,null,'6854',100,28]);
+   assert.deepEqual(args,['historic-hf2540',eventKey,'2015-2016',roll.date,null,'6854',100,28,null]);
    return {rows:config.sourceOnly?[]:config.duplicate?[candidate,candidate]:[candidate]};
   }
   return {rows:[]};
