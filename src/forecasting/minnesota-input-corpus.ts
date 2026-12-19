@@ -1,3 +1,4 @@
+import {enrichMinnesotaHf3545BreederFundInput} from './minnesota-hf3545-breeder-fund-input';
 import {enrichMinnesotaHf1938A35FloorInput} from './minnesota-hf1938-a35-floor-input';
 import {enrichMinnesotaSf1524LegacyAmendments} from './minnesota-sf1524-legacy-amendments-input';
 import {enrichMinnesotaNamedGamblingCommitteeInput} from './minnesota-hf2000-hf5274-committee-input';
@@ -139,9 +140,11 @@ export async function previewRetainedMinnesotaInput(client:Pick<PoolClient,'quer
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},withLegacyAmendments):withLegacyAmendments;
     const withPulltabAmendment=t.lrlId?await enrichMinnesotaHf1938A35FloorInput(client,
       {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},withNamedCommittee):withNamedCommittee;
+    const withRacingFund=t.lrlId?await enrichMinnesotaHf3545BreederFundInput(client,
+      {lrlId:t.lrlId,legislatorId:t.legislatorId,cutoff:r.cutoff},withPulltabAmendment):withPulltabAmendment;
     const senateAuthors=t.lrlId?await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:t.lrlId,legislatorId:t.legislatorId}):[];
     const boundAuthorIds=new Set(senateAuthors.map(row=>row.key));
-    const rows=[...senateAuthors,...stored.rows.map(x=>normalize(x,t.lrlId,false)),...withPulltabAmendment,
+    const rows=[...senateAuthors,...stored.rows.map(x=>normalize(x,t.lrlId,false)),...withRacingFund,
       ...versions.rows.map((v):MinnesotaInputObservation=>({key:'version:'+v.id,family:'bill_version',lrlId:null,
        proposalKey:r.billId,source:{url:v.url,sha256:v.sha,recordRef:v.id},question:v.question,excerpt:null,
        choice:null,usableAfter:v.published?usable(v):null})),
