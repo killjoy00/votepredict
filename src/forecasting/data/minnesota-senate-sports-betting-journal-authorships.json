@@ -1,0 +1,212 @@
+{
+  "schema": "mn-senate-sports-betting-journal-authorships-v1",
+  "verifiedAt": "2026-12-19T01:34:59.000Z",
+  "actions": [
+    {
+      "session": "2025-2026",
+      "day": "2025-01-30",
+      "identifier": "SF757",
+      "url": "https://www.mnsenate.gov/journals/2025-2026/2025013000.pdf",
+      "sha": "86402a717f51a6601504eb48f376f1fe8986b6aca2263ac86e30cf964ccf0f3b",
+      "bytes": 469479,
+      "page": 216,
+      "pdfPage": 8,
+      "mover": null,
+      "kind": "introduction",
+      "people": [
+        {
+          "lrlId": "15486",
+          "name": "Klein"
+        },
+        {
+          "lrlId": "15386",
+          "name": "Pratt"
+        },
+        {
+          "lrlId": "15466",
+          "name": "Kunesh"
+        },
+        {
+          "lrlId": "15481",
+          "name": "Frentz"
+        },
+        {
+          "lrlId": "15556",
+          "name": "Coleman"
+        }
+      ]
+    },
+    {
+      "session": "2025-2026",
+      "day": "2025-02-03",
+      "identifier": "SF978",
+      "url": "https://www.mnsenate.gov/journals/2025-2026/2025020302.pdf",
+      "sha": "d8f210ece3e49454c0afbff33ba8926357ec9aeda4df6ad200492c14ecdb7573",
+      "bytes": 804696,
+      "page": 266,
+      "pdfPage": 30,
+      "mover": null,
+      "kind": "introduction",
+      "people": [
+        {
+          "lrlId": "10403",
+          "name": "Marty"
+        },
+        {
+          "lrlId": "10142",
+          "name": "Dibble"
+        }
+      ]
+    },
+    {
+      "session": "2025-2026",
+      "day": "2025-02-06",
+      "identifier": "SF978",
+      "url": "https://www.mnsenate.gov/journals/2025-2026/2025020603.pdf",
+      "sha": "64d0944e603239709208315527b6b5b6e074e2eb492d24662772874efa50a391",
+      "bytes": 490441,
+      "page": 316,
+      "pdfPage": 30,
+      "mover": "Marty",
+      "kind": "coauthor-addition",
+      "people": [
+        {
+          "lrlId": "15473",
+          "name": "Maye Quade"
+        }
+      ]
+    },
+    {
+      "session": "2025-2026",
+      "day": "2025-02-06",
+      "identifier": "SF1124",
+      "url": "https://www.mnsenate.gov/journals/2025-2026/2025020603.pdf",
+      "sha": "64d0944e603239709208315527b6b5b6e074e2eb492d24662772874efa50a391",
+      "bytes": 490441,
+      "page": 313,
+      "pdfPage": 27,
+      "mover": null,
+      "kind": "introduction",
+      "people": [
+        {
+          "lrlId": "15335",
+          "name": "Miller"
+        },
+        {
+          "lrlId": "15382",
+          "name": "Housley"
+        }
+      ]
+    },
+    {
+      "session": "2023-2024",
+      "day": "2023-02-20",
+      "identifier": "SF1949",
+      "url": "https://www.mnsenate.gov/journals/2023-2024/20230220024.pdf",
+      "sha": "05f44660112770b97e3ead859e5fdf0cd6ffd326d0c2b72883702a6c0fe5011f",
+      "bytes": 864837,
+      "page": 920,
+      "pdfPage": 42,
+      "mover": null,
+      "kind": "introduction",
+      "people": [
+        {
+          "lrlId": "15486",
+          "name": "Klein"
+        },
+        {
+          "lrlId": "15380",
+          "name": "Hawj"
+        }
+      ]
+    },
+    {
+      "session": "2023-2024",
+      "day": "2023-02-21",
+      "identifier": "SF1949",
+      "url": "https://www.mnsenate.gov/journals/2023-2024/20230221025.pdf",
+      "sha": "b97fc9c01535ee55b9907a226598fc16ab86e08620abbd30b4d47fb9dae3ada9",
+      "bytes": 1747673,
+      "page": 993,
+      "pdfPage": 59,
+      "mover": "Klein",
+      "kind": "coauthor-addition",
+      "people": [
+        {
+          "lrlId": "15466",
+          "name": "Kunesh"
+        }
+      ]
+    },
+    {
+      "session": "2025-2026",
+      "day": "2025-04-22",
+      "identifier": "SF3414",
+      "url": "https://www.mnsenate.gov/journals/2025-2026/20250422022.pdf",
+      "sha": "1760e5becff76b53bf53e68d3b817d05037a79f74817b678447441b0e1d51ce8",
+      "bytes": 26077967,
+      "page": 3721,
+      "pdfPage": 1735,
+      "mover": null,
+      "kind": "introduction",
+      "people": [
+        {
+          "lrlId": "15481",
+          "name": "Frentz"
+        },
+        {
+          "lrlId": "15486",
+          "name": "Klein"
+        }
+      ]
+    },
+    {
+      "session": "2025-2026",
+      "day": "2026-03-04",
+      "identifier": "SF4139",
+      "url": "https://www.mnsenate.gov/journals/2025-2026/2026030400.pdf",
+      "sha": "beae8a5f7f3e3fb38ae2e682d95218195e920ccc63d690ca941c4e67e3d88fb3",
+      "bytes": 481237,
+      "page": 6485,
+      "pdfPage": 21,
+      "mover": null,
+      "kind": "introduction",
+      "people": [
+        {
+          "lrlId": "15481",
+          "name": "Frentz"
+        },
+        {
+          "lrlId": "15335",
+          "name": "Miller"
+        },
+        {
+          "lrlId": "15386",
+          "name": "Pratt"
+        },
+        {
+          "lrlId": "15556",
+          "name": "Coleman"
+        }
+      ]
+    },
+    {
+      "session": "2023-2024",
+      "day": "2024-03-25",
+      "identifier": "SF1949",
+      "url": "https://www.mnsenate.gov/journals/2023-2024/20240325096.pdf",
+      "sha": "0e3db0c41010a5114f0074500bff2cfd038da660ee2353af6e584ab2b88285af",
+      "bytes": 5049942,
+      "page": 12891,
+      "pdfPage": 351,
+      "mover": "Klein",
+      "kind": "coauthor-addition",
+      "people": [
+        {
+          "lrlId": "15481",
+          "name": "Frentz"
+        }
+      ]
+    }
+  ]
+}

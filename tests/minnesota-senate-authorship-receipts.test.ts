@@ -20,7 +20,7 @@ test('grouped public manifest contains twelve distinct exact originals and 32 na
 test('thin preview binds the original proposal and exact role, not raw XML or an early cutoff',async()=>{
  const client=makeClient((sql,items)=>{
   assert.doesNotMatch(sql,/raw_xml/);
-  return items.map((r,i)=>({...r,id:'id'+i,sourceId:'source'+i,billId:r.identifier,
+  return sql.includes('p.day')?[]:items.map((r,i)=>({...r,id:'id'+i,sourceId:'source'+i,billId:r.identifier,
    identityKnown:'2026-12-17T22:10:00Z'}));
  });
  const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15473',legislatorId:'test'});
@@ -32,7 +32,7 @@ test('thin preview binds the original proposal and exact role, not raw XML or an
 });
 
 test('missing or changed receipt metadata cannot create an observation',async()=>{
- const f=makeClient((_sql,items)=>items.map(r=>({...r,sha:'0'.repeat(64),
+ const f=makeClient((sql,items)=>sql.includes('p.day')?[]:items.map(r=>({...r,sha:'0'.repeat(64),
   id:'id',sourceId:'source',billId:'some',identityKnown:'2026-12-17T20:00:00Z'})));
  assert.deepEqual(await readMinnesotaSenateAuthorshipReceipts(f,{lrlId:'15473',legislatorId:'test'}),[]);
 });
@@ -41,7 +41,7 @@ test('SF757 transfer stays separate from a later XML listing and is not a sign-o
  const client=makeClient((sql,items)=>items.map((r,i)=>({...r,id:'id'+i,sourceId:'source'+i,
   billId:'proposal-'+r.identifier,identityKnown:'2026-12-17T20:00:00Z'})));
  const rows=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15481',legislatorId:'test'});
- const transfer=rows.find(x=>x.key.startsWith('author-journal:'));
+ const transfer=rows.find(x=>x.key.includes(':SF757:2025-03-27:'));
  assert.ok(transfer);
  assert.equal(transfer.proposalKey,'proposal-SF757');
  assert.match(transfer.question??'',/coauthor to chief/);
@@ -147,4 +147,22 @@ test('Feb 3 journal motions emit only exact historical bill bindings after verif
  const ambiguous=makeClient((sql,items)=>sql.includes('p.day')?items.flatMap(r=>r.identifier==='SF568'?
   [{...r,billId:'a',identityKnown:packet.verifiedAt},{...r,billId:'b',identityKnown:packet.verifiedAt}]:[]):[]);
  assert.deepEqual(await readMinnesotaSenateAuthorshipReceipts(ambiguous,{lrlId:'15583',legislatorId:'test'}),[]);
+});
+
+test('original sports betting authorship chronologies preserve distinct bills and changing roles',async()=>{
+ const {default: manifest}=await import('../src/forecasting/data/minnesota-senate-sports-betting-journal-authorships.json');
+ assert.equal(manifest.actions.flatMap(e=>e.people).length,20);
+ const client=makeClient((sql,items)=>sql.includes('p.day')?items.map(r=>({...r,billId:r.session+':'+r.identifier,identityKnown:'2026-12-17T20:00:00Z'})):[]);
+ const frentz=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15481',legislatorId:'test'});
+ assert.ok(frentz.some(r=>r.key.includes('SF1949:2024-03-25')&&r.source.recordRef.includes('p. 12891')));
+ const f=frentz.filter(r=>r.proposalKey==='2025-2026:SF757');
+ assert.equal(f.length,2);
+ assert.ok(f.some(r=>r.key.includes('2025-01-30')&&r.question?.includes('introducer 4 of 5')&&r.source.recordRef.includes('p. 216')));
+ assert.ok(f.some(r=>r.key.includes('2025-03-27')&&r.question?.includes('coauthor to chief author')));
+ const quade=await readMinnesotaSenateAuthorshipReceipts(client,{lrlId:'15473',legislatorId:'test'});
+ const q=quade.find(r=>r.key.includes('SF978:2025-02-06'));
+ assert.ok(q);
+ assert.match(q.source.recordRef,/p[.] 316 .*Marty/);
+ assert.equal(q.usableAfter,manifest.verifiedAt);
+ assert.ok([...frentz,...quade].every(r=>r.choice===null));
 });
