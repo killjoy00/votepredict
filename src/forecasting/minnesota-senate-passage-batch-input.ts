@@ -1,3 +1,4 @@
+import sweepstakesProof from '../../data/evidence/mn-senate-online-sweepstakes-passage-original.json';
 import {enrichMinnesotaGamblingCorrectedSenateInput} from './minnesota-gambling-corrected-senate-input';
 import type {PoolClient} from 'pg';
 import proof from '../../data/evidence/mn-senate-journal-passage-batch-20261217.json';
@@ -9,7 +10,8 @@ import moreAmendmentProof from '../../data/evidence/mn-senate-journal-amendment-
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 import {queryExactMinnesotaPassage} from './minnesota-final-passage-original-input';
 
-type ReceiptRecord=Omit<typeof nextProof.records[number],'outcome'>&{amendmentPassed?:boolean;anchor?:string};
+type ReceiptRecord=Omit<typeof nextProof.records[number],'outcome'>&{amendmentPassed?:boolean;anchor?:string;subjectScope?:string;
+ sourceInputs?:Array<{url:string;sha256:string;bytes:number;pages:number[]}>;proxyCastByLrl?:Readonly<Record<string,string>>};
 type JournalBatch={schema:string;historicalPublicBy:unknown;verifiedBy:string;legacySha256:string;records:readonly ReceiptRecord[]};
 
 const digest=/^[0-9a-f]{64}$/;
@@ -17,7 +19,7 @@ const digest=/^[0-9a-f]{64}$/;
 /** Original-source annotations of exact existing keys. Held legacy rows do not get a replacement hash. */
 export async function enrichMinnesotaSenatePassageBatchInput(client:Pick<PoolClient,'query'>,
  target:{lrlId:string;legislatorId:string;cutoff:string},votes:readonly MinnesotaInputObservation[]){
-  const batches:readonly JournalBatch[]=[proof,nextProof,proxyProof,fourthProof,amendmentProof,moreAmendmentProof];
+  const batches:readonly JournalBatch[]=[proof,nextProof,proxyProof,fourthProof,amendmentProof,moreAmendmentProof,sweepstakesProof];
   const records=batches.flatMap(b=>b.records);
   const locations=new Set(records.map(r=>JSON.stringify([r.source.url,r.billIdentifier,r.printedPages,r.printedBallotSha256])));
   if(new Set(records.map(r=>r.eventId)).size!==records.length||locations.size!==records.length)
@@ -40,7 +42,8 @@ async function enrichBatch(client:Pick<PoolClient,'query'>,
     if((isAmendment&&(typeof r.amendmentPassed!=='boolean'||!r.anchor))||!digest.test(r.source.sha256)||!digest.test(r.stableBallotSha256)||!digest.test(r.printedBallotSha256)||
        !Number.isSafeInteger(r.source.bytes)||r.source.bytes<1000||
        r.source.url.replace('https://www.mnsenate.gov/','https://www.senate.mn/')!==r.legacyUrl||
-       !r.pdfPages.length||r.pdfPages.some(p=>!Number.isSafeInteger(p)||p<1))
+       !r.pdfPages.length||r.pdfPages.some(p=>!Number.isSafeInteger(p)||p<1)||
+       r.sourceInputs?.some(d=>!d.url.startsWith('https://')||!digest.test(d.sha256)||!Number.isSafeInteger(d.bytes)||d.bytes<1000))
       throw new Error('Invalid original Minnesota Senate passage receipt');
     const candidates=votes.flatMap((v,i)=>v.family===(isAmendment?'other_legislative_vote':'final_passage')&&v.lrlId===target.lrlId&&
       v.source.url===r.legacyUrl&&v.source.sha256===proof.legacySha256&&v.question===r.question&&v.choice!==null&&!v.hold?[i]:[]);
@@ -56,11 +59,14 @@ async function enrichBatch(client:Pick<PoolClient,'query'>,
     const [i]=matched,prior=votes[i];
     const usable=Math.max(verified,Date.parse(prior.usableAfter??''),Date.parse(m.choiceKnownAt??''));
     if(!Number.isFinite(usable)||usable>=cutoff)continue;
+    const proxyCarrier=r.proxyCastByLrl?.[target.lrlId];
     out[i]={...prior,usableAfter:new Date(usable).toISOString(),
+      ...(proxyCarrier?{attribution:'Officially recorded affirmative vote cast by Senator '+proxyCarrier+' under Rule 40.'}:{}),
       source:{url:r.source.url,sha256:r.source.sha256,pages:r.pdfPages,
+        supportingOriginals:r.sourceInputs?.map(({url,sha256,pages})=>({url,sha256,pages})),
         recordRef:'Senate Journal printed '+r.printedPages.join('–')+'; '+r.day+' '+r.billIdentifier},
-      scope:isAmendment?'Exact Senate amendment action and named roll, not passage, a bill position, or an as-voted bill edition.':
-        'Exact recorded Senate passage question and official named roll. No standalone position on a provision or exact as-voted text is asserted.'};
+      scope:r.subjectScope??(isAmendment?'Exact Senate amendment action and named roll, not passage, a bill position, or an as-voted bill edition.':
+        'Exact recorded Senate passage question and official named roll. No standalone position on a provision or exact as-voted text is asserted.')};
   }
   return out;
 }

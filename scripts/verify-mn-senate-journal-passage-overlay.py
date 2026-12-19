@@ -11,7 +11,9 @@ import sys
 Q = re.compile(r"The question was taken on the (?:final passage|passage|repassage) of (?:the bill|[HS]\.\s*F\.\s*No\.\s*\d+)(?:, as amended(?: by the Conference Committee)?)?\.")
 PLACE = re.compile(r"([HS])\.\s*F\.\s*No\.\s*(\d+) was read the third time(?:(?:, as amended(?: by the (?:Conference Committee|House))?,)|(?:,))? and placed on its (?:final passage|repassage)\.$")
 TALLY = re.compile(r"The roll was called, and there were yeas (\d+) and nays (\d+), as follows:")
-OUTCOME = re.compile(r"So the bill(?:, as amended(?: by the Conference Committee)?,)? was (?:passed|repassed) and its title was agreed to\.")
+PLAIN_PASSAGE = "So the bill passed and its title was agreed to."
+OUTCOME = re.compile(r"(?:" + re.escape(PLAIN_PASSAGE) + r"|"
+                     r"So the bill(?:, as amended(?: by the Conference Committee)?,)? was (?:passed|repassed) and its title was agreed to\.)")
 ODD = re.compile(r"^(\d+)(?:ST|ND|RD|TH) DAY\]\s+([A-Z]+, [A-Z]+ \d+, \d{4})\s+(\d+)$")
 EVEN = re.compile(r"^(\d+)\s+JOURNAL OF THE SENATE\s+\[(\d+)(?:ST|ND|RD|TH) DAY$")
 PROOF = Path(__file__).resolve().parent.parent / "data/evidence/mn-senate-journal-passage-batch-20261217.json"
@@ -151,6 +153,8 @@ def parse(layout, day, legislative_day, *, amendment=False):
                 result += " "+at(cursor+1)
                 outcome=OUTCOME.fullmatch(result)
             assert outcome and 1 <= y+n <= 67 and not set(yeas)&set(nays)
+            if result == PLAIN_PASSAGE and ("repassage" in question or ", as amended" in question):
+                raise ValueError("plain passage result does not identify an amended or repassage action")
             assert lines[cursor][1]-pdf_page<=2
         except (AssertionError, IndexError, ValueError):
             continue
