@@ -4,7 +4,7 @@ import conferenceRepassage from '../../data/evidence/mn-hf100-conference-repassa
 import type {MinnesotaInputObservation} from './minnesota-input-preview';
 
 const exactPassage=`
-SELECT ve.id::text AS "eventId",b.id::text AS "billId",
+SELECT ve.id::text AS "eventId",ve.external_key AS "eventKey",b.id::text AS "billId",
  x.named::int,x.distinct_lrl::int AS "distinctLrl",x.bound::int,x.hash,
  x.target_count::int AS "targetCount",x.target_lrl AS "targetLrl",
  x.choice,x.vote_id AS "voteId",x.known::text AS "choiceKnownAt"
@@ -37,7 +37,7 @@ const exactAmendment=exactPassage.replace(
  "AND ve.is_passage AND ve.vote_kind='passage'",
  "AND NOT ve.is_passage AND ve.vote_kind='amendment' AND ve.passed=$11::boolean",
 );
-type Match={eventId:string;billId:string;named:number;distinctLrl:number;bound:number;hash:string;
+type Match={eventId:string;eventKey:string;billId:string;named:number;distinctLrl:number;bound:number;hash:string;
   targetCount:number;targetLrl:string|null;choice:string|null;voteId:string|null;choiceKnownAt:string|null};
 
 export async function queryExactMinnesotaPassage(client:Pick<PoolClient,'query'>,input:{
