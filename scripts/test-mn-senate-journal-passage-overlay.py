@@ -30,6 +30,28 @@ class RollReplayTest(unittest.TestCase):
         self.assertEqual(row["billIdentifier"],"SF888")
         self.assertEqual(row["printedPages"],[1000])
 
+    def test_plain_passed_result_matches_only_a_plain_passage_question(self):
+        plain = JOURNAL.replace(
+            "was read the third time, as amended by the House, and placed on its repassage.",
+            "was read the third time and placed on its final passage.",
+        ).replace(
+            "The question was taken on the repassage of the bill, as amended.",
+            "The question was taken on the passage of the bill.",
+        ).replace(
+            "So the bill, as amended, was repassed and its title was agreed to.",
+            "So the bill passed and its title was agreed to.",
+        )
+        row, = journal.parse(plain, "2026-05-11", 72)
+        self.assertEqual(row["question"], "The question was taken on the passage of the bill.")
+        self.assertEqual(row["outcome"], journal.PLAIN_PASSAGE)
+        self.assertEqual(journal.parse(JOURNAL.replace(
+            "So the bill, as amended, was repassed and its title was agreed to.",
+            journal.PLAIN_PASSAGE,
+        ), "2026-05-11", 72), [])
+        self.assertEqual(journal.parse(plain.replace(
+            journal.PLAIN_PASSAGE, "So the bill was called up for later business.",
+        ), "2026-05-11", 72), [])
+
     def test_proxy_does_not_supply_a_missing_or_contradictory_name(self):
         for bad in (JOURNAL.replace("Senator Rasmusson cast","Senator Murphy cast"),
                     JOURNAL.replace("Senators: Boldon and Klein.","Senators: Boldon and Rasmusson."),

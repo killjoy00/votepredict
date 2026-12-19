@@ -1,0 +1,465 @@
+{
+  "schema": "mn-senate-journal-passage-overlay-v1",
+  "historicalPublicBy": null,
+  "verifiedBy": "2026-12-19T03:55:30.000Z",
+  "legacySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "records": [
+    {
+      "billIdentifier": "SF4474",
+      "question": "The question was taken on the passage of the bill.",
+      "yeaCount": 62,
+      "nayCount": 3,
+      "printedPages": [
+        9311
+      ],
+      "pdfPages": [
+        49
+      ],
+      "outcome": "So the bill passed and its title was agreed to.",
+      "printedBallotSha256": "99c4ff8d94225a3fd366114ff1b8787fd04c281a4f1f64cb7a04cd8dbdcd1c22",
+      "eventId": "93ab77cc-de3a-4ac6-8469-84c65be79df6",
+      "day": "2026-04-30",
+      "session": "2025-2026",
+      "legacyUrl": "https://www.senate.mn/journals/2025-2026/20260430067.pdf",
+      "source": {
+        "url": "https://www.mnsenate.gov/journals/2025-2026/20260430067.pdf",
+        "sha256": "ac889b640b686ae4d49f9d106e8f51706925ac98bb75abe5ca80451d16284361",
+        "bytes": 1176738
+      },
+      "stableBallotSha256": "78713366c367929ac5a89ba9a9879517e8e8d80fe1414ce517cdda762c7bf4bc",
+      "subjectScope": "Senate final passage of SF4474, prohibiting defined online sweepstakes games and related facilitation. Not the adjacent SF4511 prediction-market and licensing package, a vote on every provision separately, or a general position on online gaming.",
+      "sourceInputs": [
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/versions/1/",
+          "sha256": "15c1d78ac2a134b0b03ef2ea21c8d79ade00a251b3b078cf4379fe8c7ea5652c",
+          "bytes": 70196,
+          "pages": []
+        },
+        {
+          "url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/",
+          "sha256": "fc39ddd59b42848a1bfa9107cab33061be14b1f76711348cd6e3363036789f4f",
+          "bytes": 84224,
+          "pages": []
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/results?body=Both&gender=&q=&search=session&sess=94",
+          "sha256": "882d9db8d1f04a3a3b454cfa938d321e00676f1f7cf41d230cafc81d7a6cd49d",
+          "bytes": 316001,
+          "pages": []
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15326",
+          "sha256": "96b19aa963a3f7f2372cf73755dc9fe5ff3ad370a9feb5162f16285fd46163aa",
+          "bytes": 259248,
+          "pages": []
+        }
+      ],
+      "proxyCastByLrl": {
+        "15245": "Hauschild",
+        "15481": "Hauschild",
+        "15486": "Hauschild",
+        "15537": "Hauschild",
+        "15588": "Hauschild",
+        "15284": "Hauschild",
+        "15557": "Hauschild",
+        "15564": "Hauschild",
+        "15389": "Hauschild",
+        "15479": "Jasinski",
+        "15401": "Jasinski",
+        "15487": "Jasinski"
+      },
+      "historicalIdentityChoices": [
+        {
+          "printedName": "Abeler",
+          "lrlId": "10002",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Bahr",
+          "lrlId": "15455",
+          "choice": "nay",
+          "projected": true
+        },
+        {
+          "printedName": "Boldon",
+          "lrlId": "15545",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Carlson",
+          "lrlId": "15245",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Champion",
+          "lrlId": "15317",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Clark",
+          "lrlId": "15649",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Coleman",
+          "lrlId": "15556",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Cwodzinski",
+          "lrlId": "15478",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Dahms",
+          "lrlId": "15326",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Dibble",
+          "lrlId": "10142",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Dornink",
+          "lrlId": "15560",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Draheim",
+          "lrlId": "15479",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Drazkowski",
+          "lrlId": "15286",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Duckworth",
+          "lrlId": "15558",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Farnsworth",
+          "lrlId": "15579",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Fateh",
+          "lrlId": "15559",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Frentz",
+          "lrlId": "15481",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Green",
+          "lrlId": "15395",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Gruenhagen",
+          "lrlId": "15350",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Gustafson",
+          "lrlId": "15582",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Hauschild",
+          "lrlId": "15577",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Hawj",
+          "lrlId": "15380",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Heintzeman",
+          "lrlId": "15651",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Hemmingsen-Jaeger",
+          "lrlId": "15620",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Hoffman",
+          "lrlId": "15381",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Holmstrom",
+          "lrlId": "15653",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Housley",
+          "lrlId": "15382",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Howe",
+          "lrlId": "15401",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Jasinski",
+          "lrlId": "15483",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Johnson Stewart",
+          "lrlId": "15555",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Klein",
+          "lrlId": "15486",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Koran",
+          "lrlId": "15487",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Kreun",
+          "lrlId": "15581",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Kunesh",
+          "lrlId": "15466",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Kupec",
+          "lrlId": "15578",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Lang",
+          "lrlId": "15489",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Latz",
+          "lrlId": "10772",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Lieske",
+          "lrlId": "15587",
+          "choice": "nay",
+          "projected": false
+        },
+        {
+          "printedName": "Limmer",
+          "lrlId": "10376",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Lucero",
+          "lrlId": "15438",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Mann",
+          "lrlId": "15525",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Marty",
+          "lrlId": "10403",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Mathews",
+          "lrlId": "15491",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Maye Quade",
+          "lrlId": "15473",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "McEwen",
+          "lrlId": "15537",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Mohamed",
+          "lrlId": "15588",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Murphy",
+          "lrlId": "15284",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Nelson",
+          "lrlId": "10778",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Oumou Verbeten",
+          "lrlId": "15589",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Pappas",
+          "lrlId": "10503",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Pha",
+          "lrlId": "15583",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Port",
+          "lrlId": "15557",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Pratt",
+          "lrlId": "15386",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Putnam",
+          "lrlId": "15564",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Rarick",
+          "lrlId": "15445",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Rasmusson",
+          "lrlId": "15541",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Rest",
+          "lrlId": "10558",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Seeberger",
+          "lrlId": "15584",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Utke",
+          "lrlId": "15493",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Weber",
+          "lrlId": "15388",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Wesenberg",
+          "lrlId": "15580",
+          "choice": "nay",
+          "projected": true
+        },
+        {
+          "printedName": "Westlin",
+          "lrlId": "15585",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Westrom",
+          "lrlId": "10709",
+          "choice": "yea",
+          "projected": true
+        },
+        {
+          "printedName": "Wiklund",
+          "lrlId": "15389",
+          "choice": "yea",
+          "projected": false
+        },
+        {
+          "printedName": "Xiong",
+          "lrlId": "15520",
+          "choice": "yea",
+          "projected": false
+        }
+      ]
+    }
+  ]
+}
