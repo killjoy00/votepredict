@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  TEXAS_GAMBLING_BILLS_SQL,
+  TEXAS_GAMBLING_EVIDENCE_COUNT_SQL,
+  classifyTexasGamblingTopic,
+  loadTexasGamblingWorkspace,
+} from '../src/sources/texas/gambling-workspace.js';
+import {
+  texasPublicEvidenceIngestionKey,
+  validateTexasPublicEvidenceInput,
+} from '../src/sources/texas/public-evidence.js';
+import { TEXAS_MODEL_CORPUS_COUNTS_SQL } from '../src/sources/texas/forecast-readiness.js';
+
+test('classifyTexasGamblingTopic classifies Texas gambling policy areas accurately', () => {
+  assert.equal(classifyTexasGamblingTopic('Relating to authorizing interactive sports wagering in Texas'), 'sports_betting');
+  assert.equal(classifyTexasGamblingTopic('Authorizing destination resort casinos'), 'casino_destination_resorts');
+  assert.equal(classifyTexasGamblingTopic('Paid fantasy sports league definition'), 'fantasy_sports');
+  assert.equal(classifyTexasGamblingTopic('Regulating eight-liner gambling devices'), 'sweepstakes_skill_machines');
+  assert.equal(classifyTexasGamblingTopic('Relating to highway speed limits'), null);
+});
+
+test('loadTexasGamblingWorkspace returns verified 90R prefiles and historical events with us-tx SQL guards', async () => {
+  const mockDb = {
+    query: async () => ({ rows: [] }),
+  };
+  const data = await loadTexasGamblingWorkspace(mockDb as never);
+  assert.equal(data.prefiles90R.length, 17);
+  assert.equal(data.verifiedHistoricalEvents.length, 5);
+  assert.equal(data.priorOfficeCount, 18);
+  assert.match(TEXAS_GAMBLING_BILLS_SQL, /j\.slug = 'us-tx'/);
+  assert.match(TEXAS_GAMBLING_EVIDENCE_COUNT_SQL, /j\.slug = 'us-tx'/);
+  assert.match(TEXAS_MODEL_CORPUS_COUNTS_SQL, /slug = 'us-tx'/);
+});
+
+test('validateTexasPublicEvidenceInput and ingestion key enforce provenance and determinism', () => {
+  const valid = {
+    lrlId: 5926,
+    session: '90R' as const,
+    billIdentifier: 'HB1031',
+    stream: 'texas_media_interview' as const,
+    evidenceKind: 'related_statement' as const,
+    stance: 'neutral' as const,
+    claim: 'Discussed fantasy sports legislation in local press interview.',
+    sourceQuality: 'reputable_secondary' as const,
+    fetchedAt: '2026-12-18T00:00:00Z',
+    sourceUrl: 'https://www.texastribune.org/example-article',
+    contentSha256: 'b'.repeat(64),
+  };
+  validateTexasPublicEvidenceInput(valid);
+  const k1 = texasPublicEvidenceIngestionKey(valid);
+  const k2 = texasPublicEvidenceIngestionKey({ ...valid, claim: '  DISCUSSED fantasy sports legislation in local press interview. ' });
+  assert.equal(k1, k2);
+  assert.throws(() => validateTexasPublicEvidenceInput({ ...valid, contentSha256: 'short' }));
+});
