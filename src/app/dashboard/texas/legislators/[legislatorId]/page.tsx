@@ -4,7 +4,7 @@ import { requireOwner } from '@/lib/auth/guard';
 import { TEXAS_DASHBOARD_ROUTES as routes } from '@/dashboard/navigation';
 import { loadTexasLegislatorProfile } from '@/sources/texas/legislators';
 import { safeSource } from '@/bills/compare-selection';
-import styles from '../../command-center.module.css';
+import styles from '../../../command-center.module.css';
 
 export const dynamic = 'force-dynamic';
 
