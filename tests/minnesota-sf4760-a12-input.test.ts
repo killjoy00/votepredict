@@ -24,14 +24,14 @@ function fixture(who=voter,config:{cutoff?:string; sourceOnly?:boolean; missingB
    lrlId:who.lrlId,legislatorId:'projected-person',identifier:'LATER',sessionId:'later',sessionSlug:'2027-2028'}]};
   if(sql.includes('FROM member_votes mv JOIN memberships old'))return {rows:
    config.sourceOnly||config.unresolved?[nextVote]:[nameRow,nextVote]};
-  if(sql.includes('SELECT b.id::text AS "billId",m.id::text AS "memberId"')){
+  if(sql.includes('SELECT b.id::text AS "billId",m.id::text AS "memberId"')&&args?.[3]==='SF4760'){
    calls.push('bind');
-   assert.deepEqual(args,['projected-person',who.lrlId]);
+   assert.deepEqual(args,['projected-person',who.lrlId,'2025-2026','SF4760','senate',roll.date]);
    return {rows:config.missingBinding?[]:[{billId:'original-sf4760',memberId:'house-member',boundAt:'2026-12-18T00:00:00Z'}]};
   }
   if(sql.includes('v.external_key=$2 OR (')){
    calls.push('collision');
-   assert.deepEqual(args,['original-sf4760',eventKey]);
+   assert.deepEqual(args,['original-sf4760',eventKey,'2025-2026',roll.date,'S4760A12','6295',72,59]);
    return {rows:config.sourceOnly?[]:config.duplicate?[candidate,candidate]:[candidate]};
   }
   return {rows:[]};
