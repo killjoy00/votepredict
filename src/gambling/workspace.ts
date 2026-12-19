@@ -16,6 +16,7 @@ import {DIRECTORY_SQL,type DirectoryMembership} from '@/legislators/directory';
 import {classifyGamblingBill} from './policy';
 import {gamingFinanceLead,inSection,type BillLeadFlags,type Section} from './workspace-filters';
 import {campaignFinanceContextFromStoredEvidence,type StoredCampaignFinanceEvidenceRow} from '@/evidence/campaign-finance-store';
+import {readVerifiedMinnesotaGamblingReceipts} from '@/evidence/minnesota-unified-evidence';
 
 type BillDetails=BillLeadFlags & {bill_id:string;status:string|null;introduced_on:string|null;latest_action_on:string|null;version_count:number;source_seen_on:string|null};
 export type ResearchBill=GamblingBillRecord & BillDetails;
@@ -252,6 +253,7 @@ export async function loadResearchWorkspace(ownerId:string,view:Section,session:
   const forecasts=(view==='forecasts'||view==='overview'||view==='sports')?(await client.query<Forecast>(FORECASTS_SQL,[ownerId])).rows.filter(f=>f.bill_id?allIds.includes(f.bill_id):Boolean(classifyGamblingBill(f.label??'')?.scope==='direct')):[];
   const finance=view==='finance'?financeLeads((await client.query<FinanceRow>(FINANCE_SQL)).rows):[];
   const exactFinance=view==='finance'?(await client.query<ExactFinance>(EXACT_FINANCE_SQL)).rows.filter(r=>gamingFinanceLead(r.counterparty)):[];
-  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared,lrlIdentities,projectedPolicies,projectedOlsonGambling,projectedMinnesotaGambling};
+  const unifiedGamblingReceipts=readVerifiedMinnesotaGamblingReceipts({limit:25});
+  return {existing,bills,scope,sessions,stages,rolls,focus,versions,authors,evidence,members,forecasts,finance,exactFinance,shared,lrlIdentities,projectedPolicies,projectedOlsonGambling,projectedMinnesotaGambling,unifiedGamblingReceipts};
  }finally{try{await client.query('ROLLBACK');}finally{client.release();}}
 }
