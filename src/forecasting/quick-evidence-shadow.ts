@@ -13,6 +13,10 @@ import {
   authorshipMembershipIdsAsOf,
   type StoredRevisorAuthorship,
 } from './quick-evidence-authorship';
+import {
+  loadMinnesotaUnifiedEvidenceCoverageForMemberships,
+  type UnifiedEvidenceCoverageDigest,
+} from '@/evidence/minnesota-unified-evidence';
 import type { ForecastRuntimeRequest, ForecastRuntimeResult } from './runtime';
 
 export const QUICK_EVIDENCE_SHADOW_VERSION = 'quick-evidence-v1' as const;
@@ -158,6 +162,7 @@ export interface QuickEvidenceMemberShadow {
   appliedEvidenceItems: number;
   features: QuickEvidenceFeatureVector;
   provenanceSha256?: string;
+  unifiedEvidence?: UnifiedEvidenceCoverageDigest;
 }
 
 export interface QuickEvidenceCaptureResult {
@@ -329,6 +334,7 @@ export function buildQuickEvidenceMemberShadow(input: {
   billAuthor?: boolean;
   authorshipAvailable?: boolean;
   structuredPublic?: QuickEvidenceStructuredPublicRow;
+  unifiedEvidence?: UnifiedEvidenceCoverageDigest;
   capturedAt: string;
   prospective?: boolean;
 }): QuickEvidenceMemberShadow {
@@ -357,6 +363,7 @@ export function buildQuickEvidenceMemberShadow(input: {
     uncappedLogitDelta,
     appliedLogitDelta,
     appliedEvidenceItems: signals.length,
+    ...(input.unifiedEvidence ? { unifiedEvidence: input.unifiedEvidence } : {}),
     features: buildQuickEvidenceFeatureVector({
       evidenceRows: input.evidenceRows,
       availability: input.availability,
@@ -828,12 +835,13 @@ export async function captureQuickEvidenceShadow(
     // Read and persist one consistent evidence snapshot. Never assemble a receipt
     // by re-querying mutable source tables after the shadow was calculated.
     await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ');
-    const [availability, evidence, priorVotes, authorship, structuredPublic] = await Promise.all([
+    const [availability, evidence, priorVotes, authorship, structuredPublic, unifiedCoverage] = await Promise.all([
     loadAvailability(client, membershipIds, quick.asOf),
     loadDirectionalEvidence(client, membershipIds, request.subject.billId, quick.asOf),
     loadPriorVotes(client, membershipIds, request.subject.billId, quick.asOf),
     loadAuthorship(client, request.subject.billId, quick.asOf),
     loadStructuredPublic(client, membershipIds, request.subject.billId, quick.asOf),
+    loadMinnesotaUnifiedEvidenceCoverageForMemberships(client, membershipIds, quick.asOf),
   ]);
   const shadows = quick.members.map((member) => ({
     membershipId: member.membershipId,
@@ -845,6 +853,7 @@ export async function captureQuickEvidenceShadow(
       billAuthor: authorship.membershipIds?.has(member.membershipId) ?? false,
       authorshipAvailable: authorship.available,
       structuredPublic: structuredPublic.get(member.membershipId),
+      unifiedEvidence: unifiedCoverage.get(member.membershipId),
       capturedAt: quick.asOf,
       prospective: prospectiveEligible,
     }),

@@ -3,6 +3,7 @@ import type { CampaignFinanceMemberContext } from '@/evidence/campaign-finance-s
 import { loadPriorCycleProvenFinanceContext, type PriorCycleProvenFinanceContext } from '@/evidence/prior-cycle-finance-context';
 import { pool } from '@/lib/db';
 import { historicalOfficialFilingContextForSenator, type HistoricalOfficialFilingContext } from '@/evidence/cfb-historical-official-filings';
+import { extractLrlId, loadMinnesotaUnifiedMemberEvidence, type UnifiedMinnesotaEvidenceSummary } from '@/evidence/minnesota-unified-evidence';
 
 export interface LegislatorDirectoryRow {
   legislatorId: string;
@@ -104,6 +105,8 @@ export interface LegislatorProfile {
   priorCycleFinance: PriorCycleProvenFinanceContext[];
   /** Original CFB indexed filings are retained even if a PDF is scanned or a legal name varies. */
   historicalOfficialFilings?: HistoricalOfficialFilingContext;
+  /** Unified Stage 2 evidence coverage combining canonical DB records and verified receipts. */
+  unifiedEvidence?: UnifiedMinnesotaEvidenceSummary;
 }
 
 type DirectoryDbRow = {
@@ -554,14 +557,15 @@ async function loadMemberPrimaryEvidence(legislatorId: string): Promise<Legislat
 }
 
 export async function loadLegislatorProfile(legislatorId: string): Promise<LegislatorProfile | undefined> {
-  const identityResult = await pool.query<{ id: string; name: string }>(
-    "SELECT l.id,l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1 LIMIT 1",
+  const identityResult = await pool.query<{ id: string; name: string; external_key: string | null }>(
+    "SELECT l.id,l.name,l.external_key FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1 LIMIT 1",
     [legislatorId],
   );
   const identity = identityResult.rows[0];
   if (!identity) return undefined;
+  const lrlId = extractLrlId(identity.external_key);
 
-  const [currentMembership, memberships, voteSummary, issues, notableVotes, evidence, memberPrimaryEvidence] = await Promise.all([
+  const [currentMembership, memberships, voteSummary, issues, notableVotes, evidence, memberPrimaryEvidence, unifiedEvidence] = await Promise.all([
     loadCurrentMembership(legislatorId),
     loadMemberships(legislatorId),
     loadVoteSummary(legislatorId),
@@ -569,6 +573,7 @@ export async function loadLegislatorProfile(legislatorId: string): Promise<Legis
     loadNotableVotes(legislatorId),
     loadEvidence(legislatorId),
     loadMemberPrimaryEvidence(legislatorId),
+    loadMinnesotaUnifiedMemberEvidence(pool, { legislatorId, lrlId, maxRecent: 12 }).catch(() => undefined),
   ]);
   const alignments = currentMembership ? await loadAlignmentRows(currentMembership) : [];
   const closestAlignments = alignments.slice(0, 8);
@@ -607,5 +612,6 @@ export async function loadLegislatorProfile(legislatorId: string): Promise<Legis
       identity.name,
       memberships.some((membership) => membership.chamberSlug === 'senate') ? 'senate' : currentMembership?.chamberSlug,
     ),
+    unifiedEvidence,
   };
 }
