@@ -1,8 +1,18 @@
 # VotePredict repository guidance for coding agents
 
+## Governing workflow (all jurisdictions)
+
+Every state (Minnesota, Texas, and any future jurisdiction) progresses **independently** through the three-stage pipeline defined in [`docs/JURISDICTION_WORKFLOW.md`](docs/JURISDICTION_WORKFLOW.md):
+
+1. **Gather evidence** — collect all verifiable public evidence for every legislator (bill votes, committee votes, authorship, websites, campaign finance, media interviews, questionnaires, scorecards, prior service).
+2. **Wire evidence** — ingest it into canonical state-scoped database tables/contracts consumed by **both** end-user UI presentation and forecasting inputs (not dead-end offline files or uncalled preview overlays).
+3. **Predict future votes** — use wired evidence to produce, persist, and prospectively score member and chamber vote predictions.
+
+Every task should state which jurisdiction and stage (1, 2, or 3) it advances and how it connects to the live UI or forecasting runtime.
+
 ## Current work queue
 
-Use the [master plan](docs/MASTER_PLAN.md) to pick and scope VotePredict work. Complete the 2026 pre-general campaign-finance coverage gate in #1693 before forecast rehearsal, modeling or prospective forecast work. The dashboard verification and time-sensitive official election/roster checks may proceed independently. Reuse existing bounded, protected source acquisition and exact-original verification; never count a failed search as an exception. Earlier plans, research notes and source receipts record their own dated scope. Keep a deferred item out of the active queue until its reopening condition is met.
+Use the [master plan](docs/MASTER_PLAN.md) alongside [`docs/JURISDICTION_WORKFLOW.md`](docs/JURISDICTION_WORKFLOW.md) to pick and scope VotePredict work. The December 2 pre-general campaign-finance prerequisite (#1693) is complete. Reuse existing bounded, protected source acquisition and exact-original verification; never count a failed search as an exception. Earlier plans, research notes and source receipts record their own dated scope. Keep a deferred item out of the active queue until its reopening condition is met.
 
 ## End-to-end completion without owner bottlenecks
 

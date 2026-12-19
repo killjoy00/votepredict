@@ -105,6 +105,7 @@ See [deployment policy](docs/DEPLOYMENT.md) and the [evidence operating scorecar
 ## Governing documents
 
 - [CHARTER.md](./CHARTER.md)
+- [Jurisdiction workflow (Evidence → Wiring → Prediction)](./docs/JURISDICTION_WORKFLOW.md)
 - [Master plan](./docs/MASTER_PLAN.md)
 - [Historical project status](./docs/PROJECT_STATUS.md)
 - [docs/ARCHITECTURE_V2.md](./docs/ARCHITECTURE_V2.md)
