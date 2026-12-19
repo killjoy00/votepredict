@@ -1,0 +1,43 @@
+name: Texas TEC corrected projection and private receipt verification
+on:
+  pull_request:
+    paths:
+      - scripts/verify-texas-tec-corrected-projections.py
+      - scripts/verify-texas-tec-archive.py
+      - scripts/test-texas-tec-private-bindings.py
+      - research/texas-tec-private-join-aggregate-receipt-20261215.json
+      - .github/workflows/texas-tec-corrected-projection.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: texas-tec-corrected-projection
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'killjoy00/votepredict' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/texas-tec-private-join-verified'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 31fb33f1a12d16f71e1e92f123587b8278826011
+          path: retained
+          persist-credentials: false
+          sparse-checkout: research/source-archives/2026-12-14
+      - name: Synthetic account inventory regression
+        run: python3 scripts/test-texas-tec-private-bindings.py
+      - name: Reverify all six exact report/filer projections with corrected independent loan pin
+        run: |
+          set -euo pipefail
+          test "$(git -C retained rev-parse HEAD)" = 31fb33f1a12d16f71e1e92f123587b8278826011
+          python3 scripts/verify-texas-tec-corrected-projections.py --archive retained/research/source-archives/2026-12-14 --output artifacts/corrected-projection-receipt.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: texas-tec-corrected-projection-${{ github.event.pull_request.head.sha }}
+          path: artifacts/corrected-projection-receipt.json
+          if-no-files-found: error
+          retention-days: 30
