@@ -1,4 +1,5 @@
 import replay from '../../docs/evaluation/source-proof/2027-gambling-research-replay-20261214.json';
+import { readMinnesotaArchivedPublisherInput } from './minnesota-archived-publisher-input';
 import originals from '../../data/evidence/mn-candidate-questionnaire-originals-20261216.json';
 import {readMinnesotaProjectedResearchContext} from '../evidence/minnesota-projected-research-access';
 import {prepareMinnesotaForecastInput,type MinnesotaInputObservation} from './minnesota-input-preview';
@@ -20,6 +21,7 @@ export function readMinnesotaCandidateOriginalInput(lrlId:string):MinnesotaInput
       question:r.question,excerpt:r.excerpt,choice:null,scope:r.scope,
       attribution:r.identity.name+' (published candidate questionnaire response)',usableAfter:originals.verifiedBy};
   });
+  result.push(...readMinnesotaArchivedPublisherInput(lrlId));
   for(const r of readMinnesotaProjectedResearchContext({lrlId,cutoff:'9999-12-31T00:00:00Z'}).records){
     if(r.family==='municipal_decision')continue;
     const s=r.sources[0];

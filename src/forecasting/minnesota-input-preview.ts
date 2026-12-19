@@ -17,6 +17,10 @@ export type MinnesotaInputObservation = {
   question:string|null; excerpt:string|null; choice:'yea'|'nay'|null; scope?:string; attribution?:string;
   financeReport?:MinnesotaFinanceReportInput;
   websiteCapture?:{capturedAt:string;originalUrl:string;cdxSha1Base32:string};
+  publisherCapture?:{
+    capturedAt:string;originalUrl:string;publisher:string;cdxSha1Base32:string;
+    electionDay:string;setting:'candidate_interview'|'senator_elect_interview';issueFamily:string;
+  };
   financeTransaction?:{subtype:string;filerRegistrationNumber:string;rowKey:string;transactionDate:string;amountCents:number;proofType:string;proofSha256:string};
   independentExpenditure?:{transactionDate:string;amountCents:number;direction:'for'|'against'|'other';capturedAt:string;publicBy:string};
   holdCount?:number;
@@ -80,5 +84,5 @@ function visible(row:MinnesotaInputObservation, usableAfter:string) {
   return {family:row.family,key:row.key,lrlId:row.lrlId,proposalKey:row.proposalKey,
     source:{url:row.source.url,sha256:row.source.sha256,recordRef:row.source.recordRef,
       pages:row.source.pages,supportingOriginals:row.source.supportingOriginals},
-    question:row.question,excerpt:row.excerpt,choice:row.choice,scope:row.scope,attribution:row.attribution,financeReport:row.financeReport,websiteCapture:row.websiteCapture,financeTransaction:row.financeTransaction,independentExpenditure:row.independentExpenditure,usableAfter};
+    question:row.question,excerpt:row.excerpt,choice:row.choice,scope:row.scope,attribution:row.attribution,financeReport:row.financeReport,websiteCapture:row.websiteCapture,publisherCapture:row.publisherCapture,financeTransaction:row.financeTransaction,independentExpenditure:row.independentExpenditure,usableAfter};
 }

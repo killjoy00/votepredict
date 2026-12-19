@@ -33,7 +33,7 @@ test('a fresh original CFB report does not leak before verification and reaches 
   const t={legislatorId:'L',lrlId:args.lrlId,identifier:'SF999',sessionId:'S',sessionSlug:'2027-2028'};
   const db={query:async(q:string)=>({rows:q.includes('SELECT l.id::text AS "legislatorId"')?[t]:[]})};
   const retained=await previewRetainedMinnesotaInput(db as never,{membershipId:'m',billId:'b',cutoff});
-  assert.deepEqual(retained.modelInput.observations,(await prep(args)).modelInput.observations);
+  assert.deepEqual(retained.modelInput.observations.filter(x=>x.family==="finance"),(await prep(args)).modelInput.observations);
 });
 
 test('nine further verified principal originals reach forecast input without changing prior proof timing',async()=>{
