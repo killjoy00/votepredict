@@ -564,6 +564,11 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
   const result = new Map<string, UnifiedEvidenceCoverageDigest>();
   if (membershipIds.length === 0) return result;
 
+  const schemaCheck = await client.query<{ ready: boolean }>(
+    "SELECT (to_regclass('public.legislators') IS NOT NULL AND to_regclass('public.jurisdictions') IS NOT NULL) AS ready",
+  );
+  if (!schemaCheck.rows[0]?.ready) return result;
+
   const identityRes = await client.query<{
     membership_id: string;
     legislator_id: string;
