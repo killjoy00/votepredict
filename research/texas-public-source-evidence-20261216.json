@@ -5693,5 +5693,1443 @@
       "Questions, attendance, and witness testimony are not member positions. Hall’s repeated remarks are one evidence record.",
       "The reported House remarks from Ken King were not verified in the portions reviewed and are excluded. The entire House audio was not transcribed."
     ]
+  },
+  "candidateGamblingEvidence": {
+    "reviewedOn": "2026-12-21",
+    "evidenceStage": "isolated_research_only",
+    "sourceClassNote": "This supplemental section contains public candidate sources, not official legislative records. Official profiles verify identities, not policy views or qualification. No statement is a vote.",
+    "scope": "Reused the prior 181-seat campaign inventory and saved original where available. Bounded live review of known campaign pages, supplemented with indexed candidate-site search and direct answers on original publishers’ guides. No claims about pages not retrieved, historical publication where unstated, or present intentions. General gambling answers are not mobile, casino or prediction-market positions.",
+    "statements": [
+      {
+        "key": "tx:90r:candidate-gambling:5944:gambling_expansion_general",
+        "memberName": "Chris Spencer",
+        "identityLrlId": 5944,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5944",
+        "seatKey": "us-tx:90r:house:1",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_candidate_questionnaire",
+        "topic": "gambling_expansion_general",
+        "classification": "opposes_expansion",
+        "sourceUrl": "https://ivoterguide.com/candidate/78081/race/23610/election/1343",
+        "locator": "Values, lines 265–266",
+        "quote": "Strongly Disagree",
+        "electionDate": "2026-11-03",
+        "statementDate": null,
+        "limitation": "Candidate response to the general expansion prompt; no modality or bill specified.",
+        "origin": "new_primary_source",
+        "supportingSources": [
+          "https://texasscorecard.com/state/in-their-own-words-runoff-candidates-on-gambling-expansion/"
+        ]
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5945:gambling_expansion_general",
+        "memberName": "Kristen Cole Plaisance",
+        "identityLrlId": 5945,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5945",
+        "seatKey": "us-tx:90r:house:3",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_candidate_questionnaire",
+        "topic": "gambling_expansion_general",
+        "classification": "opposes_expansion",
+        "sourceUrl": "https://ivoterguide.com/candidate/89680/race/23612/election/1343",
+        "locator": "Values, lines 244–246",
+        "quote": "Strongly Disagree",
+        "electionDate": "2026-11-03",
+        "statementDate": null,
+        "limitation": "The primary guide shows the same answer; retained once. No modality or bill specified.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5949:gambling_expansion_general",
+        "memberName": "Sandy N. Ibáñez",
+        "identityLrlId": 5949,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5949",
+        "seatKey": "us-tx:90r:house:28",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_candidate_questionnaire",
+        "topic": "gambling_expansion_general",
+        "classification": "neutral_with_conditions",
+        "sourceUrl": "https://ivoterguide.com/candidate/94322/race/32403/election/1471",
+        "locator": "Values, lines 257–260",
+        "quote": "Neutral",
+        "electionDate": "2026-03-03",
+        "statementDate": null,
+        "limitation": "Calls for local voter approval, consumer protections, and dedicating proceeds to tax relief and infrastructure if measures are considered; not a yes or no.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5951:gambling_expansion_general",
+        "memberName": "Oziel \"Ozzie\" Ochoa, Jr.",
+        "identityLrlId": 5951,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5951",
+        "seatKey": "us-tx:90r:house:37",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_candidate_questionnaire",
+        "topic": "gambling_expansion_general",
+        "classification": "neutral_no_elaboration",
+        "sourceUrl": "https://ivoterguide.com/candidate/94333/race/32412/election/1471",
+        "locator": "Values, lines 210–212",
+        "quote": "Neutral",
+        "electionDate": "2026-03-03",
+        "statementDate": null,
+        "limitation": "No policy preference or condition inferred beyond the selected neutral response.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5962:gambling_expansion_general",
+        "memberName": "Dennis E. Geesaman",
+        "identityLrlId": 5962,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5962",
+        "seatKey": "us-tx:90r:house:85",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_candidate_questionnaire",
+        "topic": "gambling_expansion_general",
+        "classification": "opposes_expansion",
+        "sourceUrl": "https://ivoterguide.com/candidate/89720/race/23694/election/1343?culture=en-us",
+        "locator": "Values, lines 252–256",
+        "quote": "Strongly Disagree",
+        "electionDate": "2026-11-03",
+        "statementDate": null,
+        "limitation": "The primary guide carries the same answer; retained once. No modality or bill specified.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5963:gambling_expansion_general",
+        "memberName": "Holly L. Jeffreys",
+        "identityLrlId": 5963,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5963",
+        "seatKey": "us-tx:90r:house:86",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_candidate_questionnaire",
+        "topic": "gambling_expansion_general",
+        "classification": "opposes_expansion",
+        "sourceUrl": "https://ivoterguide.com/candidate/89721/race/23695/election/1343",
+        "locator": "Values, lines 263–265",
+        "quote": "Disagree",
+        "electionDate": "2026-11-03",
+        "statementDate": null,
+        "limitation": "General expansion only; no modality or bill specified.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5968:gambling_expansion_general",
+        "memberName": "Armin Mizani",
+        "identityLrlId": 5968,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5968",
+        "seatKey": "us-tx:90r:house:98",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_candidate_questionnaire",
+        "topic": "gambling_expansion_general",
+        "classification": "opposes_expansion",
+        "sourceUrl": "https://ivoterguide.com/candidate/39467/race/23707/election/1343?culture=en-us",
+        "locator": "Values, lines 278–279",
+        "quote": "Strongly Disagree",
+        "electionDate": "2026-11-03",
+        "statementDate": null,
+        "limitation": "General expansion only; no modality or bill specified.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5984:gambling_expansion_general",
+        "memberName": "Scott Bowen",
+        "identityLrlId": 5984,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5984",
+        "seatKey": "us-tx:90r:house:129",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_candidate_questionnaire",
+        "topic": "gambling_expansion_general",
+        "classification": "opposes_expansion_publisher_records_candidate_correction",
+        "sourceUrl": "https://ivoterguide.com/candidate/78859/race/23738/election/1343",
+        "locator": "Values, lines 280–285, including the publisher’s correction",
+        "quote": "Strongly Disagree",
+        "electionDate": "2026-11-03",
+        "statementDate": null,
+        "limitation": "Displayed original is Strongly Agree. Publisher says Bowen told it the intended answer was Strongly Disagree; preserve both and use neither as a modality-specific position. Correction date not stated.",
+        "origin": "new_primary_source",
+        "originalDisplayedAnswer": "Strongly Agree"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5980:sports_betting_general",
+        "memberName": "Sara McGee",
+        "identityLrlId": 5980,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5980",
+        "seatKey": "us-tx:90r:house:132",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "campaign_website_public_development_version",
+        "topic": "sports_betting_general",
+        "classification": "supports_legalization",
+        "sourceUrl": "https://dev.mcgeefortx.com/sports-betting/",
+        "locator": "Legalize Sports Betting, opening paragraph",
+        "quote": "Legalizing sports betting would bring in millions in tax revenue",
+        "electionDate": null,
+        "statementDate": null,
+        "limitation": "Recovered from the previous campaign-site archive and visible again on a publicly indexed development subdomain. Not confirmed as a canonical campaign pledge; no mobile, casino, prediction-market, or specific bill position.",
+        "origin": "recovered_prior_archive",
+        "sourceReceipt": {
+          "bytes": 201666,
+          "sha256": "89c5e26de09ace7c1639b0d61809a5d455eab3ed0943be6e2046ea44e9636d43",
+          "verifiedOn": "2026-12-21"
+        }
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5978:gambling_expansion_general",
+        "memberName": "Darlene Breaux",
+        "identityLrlId": 5978,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5978",
+        "seatKey": "us-tx:90r:house:149",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_candidate_questionnaire",
+        "topic": "gambling_expansion_general",
+        "classification": "neutral_with_conditions",
+        "sourceUrl": "https://ivoterguide.com/candidate/88553/race/32524/election/1471",
+        "locator": "Values, lines 311–314",
+        "quote": "Neutral",
+        "electionDate": "2026-03-03",
+        "statementDate": null,
+        "limitation": "Open to discussing expansion conditional on regulation, local input and problem-gambling safeguards; not unconditional support.",
+        "origin": "new_primary_source"
+      }
+    ],
+    "coverage": {
+      "seatColumns": [
+        "seatKey",
+        "cohort",
+        "campaignSiteDisposition",
+        "examplePublicUrl"
+      ],
+      "seats": [
+        [
+          "us-tx:90r:house:1",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.chrisspencer.com/"
+        ],
+        [
+          "us-tx:90r:house:2",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.brentmoney.com/"
+        ],
+        [
+          "us-tx:90r:house:3",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://kristenplaisance.com/"
+        ],
+        [
+          "us-tx:90r:house:4",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.bellfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:5",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.colehefner.com/"
+        ],
+        [
+          "us-tx:90r:house:6",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://danielalders.com/"
+        ],
+        [
+          "us-tx:90r:house:7",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.jaydeanfortexas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:8",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.codyfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:9",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.rockythigpen.com/terms-conditions"
+        ],
+        [
+          "us-tx:90r:house:10",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.texansforbrianharrison.com/"
+        ],
+        [
+          "us-tx:90r:house:11",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://joannefortexans.com/"
+        ],
+        [
+          "us-tx:90r:house:12",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://whartonfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:13",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.angeliaorr.com/"
+        ],
+        [
+          "us-tx:90r:house:14",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.janetdudding4texas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:15",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://bradbaileycampaign.com/"
+        ],
+        [
+          "us-tx:90r:house:16",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.willmetcalf.com/"
+        ],
+        [
+          "us-tx:90r:house:17",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://stangerdes.com/"
+        ],
+        [
+          "us-tx:90r:house:18",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://holtfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:19",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.ellentroxclair.com/"
+        ],
+        [
+          "us-tx:90r:house:20",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.terrywilsonfortexas.com/articleslist/dfw"
+        ],
+        [
+          "us-tx:90r:house:21",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.raycallasfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:22",
+          "other",
+          "topic_screen_not_completed",
+          "https://christian-manuel.squarespace.com/"
+        ],
+        [
+          "us-tx:90r:house:23",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://terrifortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:24",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://drgregbonnen.com/"
+        ],
+        [
+          "us-tx:90r:house:25",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.votevasut.com/values"
+        ],
+        [
+          "us-tx:90r:house:26",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.morganfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:27",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://ronreynoldstexas.com/"
+        ],
+        [
+          "us-tx:90r:house:28",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://www.sandyfortexas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:29",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.votejeffbarry.com/"
+        ],
+        [
+          "us-tx:90r:house:30",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://ajlouderback.com/"
+        ],
+        [
+          "us-tx:90r:house:31",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.ryanguillen.com/"
+        ],
+        [
+          "us-tx:90r:house:32",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.electtoddhunter.com/about-issues/"
+        ],
+        [
+          "us-tx:90r:house:33",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://katrinafortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:34",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://www.stephanie4texas.com/"
+        ],
+        [
+          "us-tx:90r:house:35",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://oscarlongoria.com/social/"
+        ],
+        [
+          "us-tx:90r:house:36",
+          "other",
+          "no_usable_verified_campaign_lead",
+          null
+        ],
+        [
+          "us-tx:90r:house:37",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://www.ochoafortx37.com/"
+        ],
+        [
+          "us-tx:90r:house:38",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://eringamez.com/"
+        ],
+        [
+          "us-tx:90r:house:39",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.mandomartinez.com/"
+        ],
+        [
+          "us-tx:90r:house:40",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.terrycanales.com/issues"
+        ],
+        [
+          "us-tx:90r:house:41",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://www.julioforrgv.com/issues"
+        ],
+        [
+          "us-tx:90r:house:42",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://richardraymond.com/?page_id=57"
+        ],
+        [
+          "us-tx:90r:house:43",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.lozanofortexas.com/privacy/"
+        ],
+        [
+          "us-tx:90r:house:44",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://schoolcraftfortx.com/?page_id=10"
+        ],
+        [
+          "us-tx:90r:house:45",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.erinforyall.com/issues"
+        ],
+        [
+          "us-tx:90r:house:46",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.sherylcole.com/"
+        ],
+        [
+          "us-tx:90r:house:47",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.poojafortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:48",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://teamhowardtx.com/recent-actions"
+        ],
+        [
+          "us-tx:90r:house:49",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.montserratfortexas.com/press"
+        ],
+        [
+          "us-tx:90r:house:50",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://samanthafortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:51",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.voteluluflores.com/issues/"
+        ],
+        [
+          "us-tx:90r:house:52",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.chrisjimenezforhd52.com/"
+        ],
+        [
+          "us-tx:90r:house:53",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://virdellfortexas.com/legislative-priorities/"
+        ],
+        [
+          "us-tx:90r:house:54",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.buckleyfortexas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:55",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.ameliafortexas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:56",
+          "other",
+          "topic_screen_not_completed",
+          "https://patcurry.com/"
+        ],
+        [
+          "us-tx:90r:house:57",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://hayesforhouse57.com/priorities/"
+        ],
+        [
+          "us-tx:90r:house:58",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.helenkerwin.com"
+        ],
+        [
+          "us-tx:90r:house:59",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://shelbyslawson.com/"
+        ],
+        [
+          "us-tx:90r:house:60",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://mikeolcott.com/"
+        ],
+        [
+          "us-tx:90r:house:61",
+          "other",
+          "excluded_held_or_vacant",
+          null
+        ],
+        [
+          "us-tx:90r:house:62",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://luther4texas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:63",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.wooten-for-texas.com/"
+        ],
+        [
+          "us-tx:90r:house:64",
+          "other",
+          "topic_screen_not_completed",
+          "https://hopper4texas.com/"
+        ],
+        [
+          "us-tx:90r:house:65",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://mitchlittlefortexas.com/privacy-policy/"
+        ],
+        [
+          "us-tx:90r:house:66",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://mattshaheen.com/"
+        ],
+        [
+          "us-tx:90r:house:67",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "http://jeffleach.com/issues/"
+        ],
+        [
+          "us-tx:90r:house:68",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.spillerfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:69",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://votejamesfrank.com/issues/"
+        ],
+        [
+          "us-tx:90r:house:70",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://plesafortexas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:71",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://jayhardawayfortexas.com/join-jays-team/"
+        ],
+        [
+          "us-tx:90r:house:72",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://drewdarby.com/news/"
+        ],
+        [
+          "us-tx:90r:house:73",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.isaacfortexas.com/issues/"
+        ],
+        [
+          "us-tx:90r:house:74",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.moralesfortexas.com/privacy-policy"
+        ],
+        [
+          "us-tx:90r:house:75",
+          "other",
+          "topic_screen_not_completed",
+          "https://maryegonzalez.com/"
+        ],
+        [
+          "us-tx:90r:house:76",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.drlalanifortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:77",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.vinceperez.com/priorities.html"
+        ],
+        [
+          "us-tx:90r:house:78",
+          "other",
+          "no_usable_verified_campaign_lead",
+          null
+        ],
+        [
+          "us-tx:90r:house:79",
+          "other",
+          "topic_screen_not_completed",
+          "https://claudiaordazfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:80",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://cecilia4texas.com/"
+        ],
+        [
+          "us-tx:90r:house:81",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.brookslandgraf.com/?page=18"
+        ],
+        [
+          "us-tx:90r:house:82",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://tomcraddick.com/"
+        ],
+        [
+          "us-tx:90r:house:83",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://burrows4tx.com/issues/"
+        ],
+        [
+          "us-tx:90r:house:84",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://tepperfortexas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:85",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://goose4texrep.com/"
+        ],
+        [
+          "us-tx:90r:house:86",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.hollyjeffreysfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:87",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.fairlyfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:88",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.kingfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:89",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.citizensforcarraway.com/"
+        ],
+        [
+          "us-tx:90r:house:90",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.ramonromerojr.com/"
+        ],
+        [
+          "us-tx:90r:house:91",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.davidlowefortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:92",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.bhojanifortexas.com/blank-2-1-1"
+        ],
+        [
+          "us-tx:90r:house:93",
+          "other",
+          "excluded_held_or_vacant",
+          null
+        ],
+        [
+          "us-tx:90r:house:94",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.katiefor94.com/"
+        ],
+        [
+          "us-tx:90r:house:95",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.texasrepcollier.com/"
+        ],
+        [
+          "us-tx:90r:house:96",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://ebforhd96.com/press-release"
+        ],
+        [
+          "us-tx:90r:house:97",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://www.bethfor97.com/"
+        ],
+        [
+          "us-tx:90r:house:98",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://arminfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:99",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.charliegeren.com/"
+        ],
+        [
+          "us-tx:90r:house:100",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.ventonfor100.com/"
+        ],
+        [
+          "us-tx:90r:house:101",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://www.votejuniorezeonu.com/"
+        ],
+        [
+          "us-tx:90r:house:102",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.ramos4texas.com/"
+        ],
+        [
+          "us-tx:90r:house:103",
+          "other",
+          "unattributed_third_party_text_excluded",
+          "https://rafaelanchia.com/"
+        ],
+        [
+          "us-tx:90r:house:104",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://jessicafortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:105",
+          "other",
+          "topic_screen_not_completed",
+          "https://terrymeza.com/priorities/"
+        ],
+        [
+          "us-tx:90r:house:106",
+          "other",
+          "topic_screen_not_completed",
+          "https://jaredpatterson.net/"
+        ],
+        [
+          "us-tx:90r:house:107",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.lindafortexas.com/news-2/blog-post-title-two-3yym3"
+        ],
+        [
+          "us-tx:90r:house:108",
+          "other",
+          "topic_screen_not_completed",
+          "https://morganmeyerfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:109",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.davisfortexas.com/on-the-issues"
+        ],
+        [
+          "us-tx:90r:house:110",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.votetonirose.com/"
+        ],
+        [
+          "us-tx:90r:house:111",
+          "other",
+          "no_usable_verified_campaign_lead",
+          null
+        ],
+        [
+          "us-tx:90r:house:112",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://zach4texas.com/faq/"
+        ],
+        [
+          "us-tx:90r:house:113",
+          "other",
+          "unattributed_third_party_text_excluded",
+          "https://rhettabowers.com/"
+        ],
+        [
+          "us-tx:90r:house:114",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.johnbryantfortexas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:115",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://cassandrafortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:116",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://treymartinezfischer.com/issues"
+        ],
+        [
+          "us-tx:90r:house:117",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://philipcortez.com/issues/"
+        ],
+        [
+          "us-tx:90r:house:118",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://kristianfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:119",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.lizcampos.com/issues"
+        ],
+        [
+          "us-tx:90r:house:120",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.barbaragervin.com/"
+        ],
+        [
+          "us-tx:90r:house:121",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://zackdunn.com/"
+        ],
+        [
+          "us-tx:90r:house:122",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://markdorazio.com/issues"
+        ],
+        [
+          "us-tx:90r:house:123",
+          "other",
+          "no_usable_verified_campaign_lead",
+          null
+        ],
+        [
+          "us-tx:90r:house:124",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.joseygarcia.com/"
+        ],
+        [
+          "us-tx:90r:house:125",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://voteadrianreyna.com/"
+        ],
+        [
+          "us-tx:90r:house:126",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.stefaniebordfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:127",
+          "first_time",
+          "topic_screen_not_completed",
+          "https://michelleforstaterep.com/"
+        ],
+        [
+          "us-tx:90r:house:128",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://tombutler.org/"
+        ],
+        [
+          "us-tx:90r:house:129",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://bowenfortx.com/"
+        ],
+        [
+          "us-tx:90r:house:130",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://tomoliverson.com/"
+        ],
+        [
+          "us-tx:90r:house:131",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.childsfortexas.com/"
+        ],
+        [
+          "us-tx:90r:house:132",
+          "first_time",
+          "public_development_version_only",
+          "https://dev.mcgeefortx.com/sports-betting/"
+        ],
+        [
+          "us-tx:90r:house:133",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://manoforstaterep.com/legislative-track-record/"
+        ],
+        [
+          "us-tx:90r:house:134",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://annjohnson.com/about/"
+        ],
+        [
+          "us-tx:90r:house:135",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://odusfortexas.com/issues/"
+        ],
+        [
+          "us-tx:90r:house:136",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://bucyfortexas.com/priorities-2/"
+        ],
+        [
+          "us-tx:90r:house:137",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://genefortexas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:138",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://tylerfortx.com/faqs/"
+        ],
+        [
+          "us-tx:90r:house:139",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.electcharlene.com/"
+        ],
+        [
+          "us-tx:90r:house:140",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.wallefortexas.com/issues"
+        ],
+        [
+          "us-tx:90r:house:141",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "http://senfroniathompson.com/"
+        ],
+        [
+          "us-tx:90r:house:142",
+          "other",
+          "no_usable_verified_campaign_lead",
+          null
+        ],
+        [
+          "us-tx:90r:house:143",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "http://anafortexas.com/anas-agenda/"
+        ],
+        [
+          "us-tx:90r:house:144",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://votemaryannperez.com/"
+        ],
+        [
+          "us-tx:90r:house:145",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.moralesfordistrict145.com/priorities"
+        ],
+        [
+          "us-tx:90r:house:146",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.laurenashleysimmons.com/"
+        ],
+        [
+          "us-tx:90r:house:147",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.jolandajones.com/endorsements"
+        ],
+        [
+          "us-tx:90r:house:148",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.voteforpenny.com/meet-penny/"
+        ],
+        [
+          "us-tx:90r:house:149",
+          "first_time",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://darlenebreaux.com/in-the-news/"
+        ],
+        [
+          "us-tx:90r:house:150",
+          "first_time",
+          "no_usable_verified_campaign_lead",
+          "https://www.flip150.org/"
+        ],
+        [
+          "us-tx:90r:senate:1",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.bryanhughes.com/bio"
+        ],
+        [
+          "us-tx:90r:senate:2",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://senatorbobhall.com/priorities/priorities-2/"
+        ],
+        [
+          "us-tx:90r:senate:3",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.trentashby.com/post/capitol-update-interim-charges"
+        ],
+        [
+          "us-tx:90r:senate:4",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.ligonfortexas.com/priorities"
+        ],
+        [
+          "us-tx:90r:senate:5",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.drschwertner.com/"
+        ],
+        [
+          "us-tx:90r:senate:6",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://carolalvarado-acevescocom.nationbuilder.com/priorities"
+        ],
+        [
+          "us-tx:90r:senate:7",
+          "other",
+          "topic_screen_not_completed",
+          "https://paulbettencourt.com/"
+        ],
+        [
+          "us-tx:90r:senate:8",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.angelapaxton.com/"
+        ],
+        [
+          "us-tx:90r:senate:9",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.taylorfortx.com/"
+        ],
+        [
+          "us-tx:90r:senate:10",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.philking.com/"
+        ],
+        [
+          "us-tx:90r:senate:11",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.dennispaul.com/issues/"
+        ],
+        [
+          "us-tx:90r:senate:12",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.tanparker.com/about/"
+        ],
+        [
+          "us-tx:90r:senate:13",
+          "other",
+          "topic_screen_not_completed",
+          "https://borrislmiles.com/"
+        ],
+        [
+          "us-tx:90r:senate:14",
+          "other",
+          "excluded_held_or_vacant",
+          null
+        ],
+        [
+          "us-tx:90r:senate:15",
+          "other",
+          "bounded_pages_screened_no_attributable_statement",
+          "https://www.mollyfortexas.com/"
+        ],
+        [
+          "us-tx:90r:senate:16",
+          "other",
+          "excluded_held_or_vacant",
+          null
+        ],
+        [
+          "us-tx:90r:senate:17",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.joanhuffman.com/"
+        ],
+        [
+          "us-tx:90r:senate:18",
+          "other",
+          "topic_screen_not_completed",
+          "https://loisfortexas.com/"
+        ],
+        [
+          "us-tx:90r:senate:19",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.rolandfortexas.com/"
+        ],
+        [
+          "us-tx:90r:senate:20",
+          "other",
+          "no_usable_verified_campaign_lead",
+          null
+        ],
+        [
+          "us-tx:90r:senate:21",
+          "other",
+          "topic_screen_not_completed",
+          "https://judithzaffirini.com/"
+        ],
+        [
+          "us-tx:90r:senate:22",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.davidcookfortexas.com/"
+        ],
+        [
+          "us-tx:90r:senate:23",
+          "other",
+          "topic_screen_not_completed",
+          "https://roycewest.com/issues/"
+        ],
+        [
+          "us-tx:90r:senate:24",
+          "other",
+          "topic_screen_not_completed",
+          "https://floresfortexas.com/"
+        ],
+        [
+          "us-tx:90r:senate:25",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.donnacampbell.com/issues/"
+        ],
+        [
+          "us-tx:90r:senate:26",
+          "other",
+          "topic_screen_not_completed",
+          "https://josemenendez.net/"
+        ],
+        [
+          "us-tx:90r:senate:27",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.electadamhinojosa.com/"
+        ],
+        [
+          "us-tx:90r:senate:28",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.electcharlesperry.com/"
+        ],
+        [
+          "us-tx:90r:senate:29",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.cesarfortexas.com/"
+        ],
+        [
+          "us-tx:90r:senate:30",
+          "other",
+          "topic_screen_not_completed",
+          "https://www.hagenbuchtx.com/"
+        ],
+        [
+          "us-tx:90r:senate:31",
+          "other",
+          "topic_screen_not_completed",
+          "https://kevinsparksfortexas.com/"
+        ]
+      ],
+      "questionnaireNonresponses": [
+        {
+          "seatKey": "us-tx:90r:house:9",
+          "sourceUrl": "https://ivoterguide.com/candidate/89682/race/23618/election/1343?culture=en-us",
+          "locator": "L232",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:15",
+          "sourceUrl": "https://ivoterguide.com/candidate/88637/race/32390/election/1471",
+          "locator": "L257",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:34",
+          "sourceUrl": "https://ivoterguide.com/candidate/94332/race/32409/election/1471",
+          "locator": "L211",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:21",
+          "sourceUrl": "https://ivoterguide.com/candidate/89697/race/32396/election/1471",
+          "locator": "L257",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:47",
+          "sourceUrl": "https://ivoterguide.com/candidate/94397/race/32422/election/1471",
+          "locator": "L240",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:49",
+          "sourceUrl": "https://ivoterguide.com/candidate/94467/race/32424/election/1471",
+          "locator": "L245",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:41",
+          "sourceUrl": "https://ivoterguide.com/candidate/94336/race/32416/election/1471",
+          "locator": "L236",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:50",
+          "sourceUrl": "https://ivoterguide.com/candidate/94469",
+          "locator": "L228",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:55",
+          "sourceUrl": "https://ivoterguide.com/candidate/94474/race/32430/election/1471",
+          "locator": "L226",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:52",
+          "sourceUrl": "https://ivoterguide.com/candidate/94471/race/32427/election/1471",
+          "locator": "L220",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:71",
+          "sourceUrl": "https://ivoterguide.com/candidate/89716/race/32446/election/1471",
+          "locator": "L243",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:89",
+          "sourceUrl": "https://ivoterguide.com/candidate/94494/race/32464/election/1471",
+          "locator": "L226",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:94",
+          "sourceUrl": "https://ivoterguide.com/candidate/94500/race/32469/election/1471",
+          "locator": "L226",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:112",
+          "sourceUrl": "https://ivoterguide.com/candidate/94506/race/32487/election/1471",
+          "locator": "L223",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:127",
+          "sourceUrl": "https://ivoterguide.com/candidate/94511/race/32502/election/1471",
+          "locator": "L228",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:126",
+          "sourceUrl": "https://ivoterguide.com/candidate/94510/race/32501/election/1471",
+          "locator": "L224",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:121",
+          "sourceUrl": "https://ivoterguide.com/candidate/94507/race/32496/election/1471",
+          "locator": "L197",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:132",
+          "sourceUrl": "https://ivoterguide.com/candidate/94518/race/32507/election/1471",
+          "locator": "L232",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:128",
+          "sourceUrl": "https://ivoterguide.com/candidate/89791/race/32503/election/1471",
+          "locator": "L244",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:131",
+          "sourceUrl": "https://ivoterguide.com/candidate/71373/race/32506/election/1471?culture=en-us",
+          "locator": "L249",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:138",
+          "sourceUrl": "https://ivoterguide.com/candidate/93719/race/32513/election/1471",
+          "locator": "L220",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:135",
+          "sourceUrl": "https://ivoterguide.com/candidate/89563/race/32510/election/1471",
+          "locator": "L227",
+          "disposition": "did_not_answer_not_a_position"
+        },
+        {
+          "seatKey": "us-tx:90r:house:150",
+          "sourceUrl": "https://ivoterguide.com/candidate/93611/race/32525/election/1471",
+          "locator": "L204",
+          "disposition": "did_not_answer_not_a_position"
+        }
+      ]
+    },
+    "exclusions": [
+      "No inferred position from campaign silence, donations, endorsements, or allegations in opposition materials.",
+      "No stance recorded from unmatched or inaccessible sources. No candidate-site mobile-specific, casino-specific or prediction-market stance verified in this bounded pass.",
+      "Casino promotion appeared on pages associated with Districts 103 and 113; no candidate authorship verified, so it is not a position."
+    ]
   }
 }
