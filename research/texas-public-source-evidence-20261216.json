@@ -1154,67 +1154,122 @@
         [123, "A2650", 142, "Dutton", "yea"],
         [158, "A3365", 32, "Hunter", "yea"],
         [176, "A2945", 99, "Geren", "yea"],
+        [193, "A3465", 80, "King, T.", "yea"],
         [205, "A2835", 116, "Martinez Fischer", "nay"],
+        [215, "A3870", 30, "Morrison", "absent"],
         [228, "A4215", 42, "Raymond", "yea"],
+        [238, "A4530", 86, "Smithee", "nay"],
         [243, "A4630", 141, "Thompson, S.", "yea"],
+        [397, "A4455", 55, "Shine", "yea"],
         [499, "A4120", 114, "Bryant", "nay"],
         [5552, "A3045", 31, "Guillen", "yea"],
+        [5596, "A4900", 149, "Vo", "yea"],
         [5601, "A3780", 39, "Martinez", "yea"],
+        [5604, "A2155", 56, "Anderson", "nay"],
         [5608, "A2150", 103, "Anchía", "yea"],
+        [5611, "A2100", 131, "Allen", "yea"],
+        [5612, "A3140", 34, "Herrero", "yea"],
         [5616, "A3155", 143, "Hernandez", "yea"],
         [5618, "A3310", 48, "Howard", "yea"],
         [5642, "A2645", 72, "Darby", "yea"],
         [5660, "A3850", 78, "Moody", "yea"],
+        [5662, "A4680", 101, "Turner", "yea"],
+        [5666, "A2510", 112, "Button", "yea"],
         [5671, "A4930", 140, "Walle", "yea"],
         [5686, "A2040", 27, "Reynolds", "yea"],
         [5691, "A2060", 36, "Muñoz", "yea"],
         [5692, "A2065", 43, "Lozano", "yea"],
+        [5707, "A2185", 87, "Price", "nay"],
+        [5714, "A2310", 44, "Kuempel", "yea"],
+        [5716, "A2315", 14, "Raney", "yea"],
+        [5719, "A2325", 41, "Guerra", "yea"],
         [5722, "A2475", 67, "Leach", "yea"],
+        [5724, "A2335", 3, "Bell, C.", "yea"],
+        [5725, "A2725", 6, "Schaefer", "nay"],
+        [5727, "A2355", 11, "Clardy", "yea"],
+        [5728, "A2445", 12, "Kacal", "yea"],
+        [5729, "A2825", 15, "Toth", "nay"],
         [5731, "A2875", 24, "Bonnen", "absent_excused_committee"],
+        [5733, "A2815", 29, "Thompson, E.", "nay"],
         [5735, "A2485", 35, "Longoria", "absent"],
         [5736, "A2340", 40, "Canales", "yea"],
         [5737, "A2330", 9, "Ashby", "nay"],
         [5739, "A2385", 69, "Frank", "nay"],
         [5742, "A2410", 75, "González, M.", "yea"],
         [5744, "A2455", 88, "King, K.", "yea"],
+        [5745, "A2460", 91, "Klick", "nay"],
         [5748, "A2360", 95, "Collier", "yea"],
+        [5749, "A2395", 97, "Goldman", "yea"],
+        [5750, "A2345", 98, "Capriglione", "nay"],
         [5752, "A2555", 110, "Rose", "yea"],
         [5755, "A2365", 117, "Cortez", "yea"],
         [5758, "A2535", 144, "Perez", "yea"],
         [5759, "A2865", 137, "Wu", "yea"],
+        [5767, "A2540", 1, "VanDeaver", "yea"],
+        [5770, "A2905", 21, "Mr. Speaker(C)", "present_not_voting"],
+        [5772, "A2965", 53, "Murr", "yea"],
+        [5774, "A2975", 58, "Burns", "nay"],
         [5775, "A2995", 66, "Shaheen", "nay"],
         [5777, "A3040", 81, "Landgraf", "yea"],
         [5778, "A3055", 83, "Burrows", "nay"],
         [5779, "A3060", 90, "Romero", "yea"],
+        [5780, "A3065", 94, "Tinderholt", "yea"],
         [5782, "A3075", 108, "Meyer", "yea"],
         [5785, "A3090", 129, "Paul", "nay"],
+        [5786, "A3095", 132, "Schofield", "yea"],
         [5789, "A2900", 16, "Metcalf", "nay"],
         [5790, "A3110", 123, "Bernal", "yea"],
+        [5794, "A3145", 118, "Lujan", "nay"],
+        [5795, "A3185", 139, "Johnson, J.D.", "yea"],
+        [5797, "A3200", 18, "Bailes", "yea"],
+        [5798, "A3205", 33, "Holland", "yea"],
+        [5799, "A3210", 49, "Hinojosa", "nay"],
+        [5801, "A3220", 64, "Stucky", "nay"],
+        [5802, "A3225", 71, "Lambert", "nay"],
+        [5803, "A3235", 107, "Neave Criado", "yea"],
         [5806, "A3445", 120, "Gervin-Hawkins", "yea"],
+        [5808, "A3265", 128, "Cain", "nay"],
+        [5809, "A3390", 146, "Thierry", "yea"],
+        [5810, "A3425", 150, "Swanson", "nay"],
         [5811, "A3525", 20, "Wilson", "yea"],
         [5812, "A3535", 130, "Oliverson", "nay"],
         [5813, "A3505", 5, "Hefner", "nay"],
+        [5815, "A3545", 77, "Ortega", "yea"],
         [5818, "A3515", 7, "Dean", "yea"],
         [5823, "A3695", 4, "Bell, K.", "nay"],
         [5825, "A3580", 8, "Harris, C.J.", "yea"],
         [5828, "A3710", 45, "Zwiener", "yea"],
         [5829, "A3625", 46, "Cole", "yea"],
+        [5830, "A3820", 47, "Goodwin", "absent"],
+        [5831, "A3685", 50, "Talarico", "yea"],
         [5832, "A3585", 54, "Buckley", "yea"],
+        [5833, "A3765", 62, "Smith", "yea"],
+        [5835, "A3740", 89, "Noble", "nay"],
         [5836, "A3735", 102, "Ramos", "nay"],
         [5837, "A3335", 104, "González, J.", "yea"],
         [5838, "A3455", 105, "Meza", "yea"],
         [5839, "A3655", 106, "Patterson", "yea"],
+        [5840, "A3675", 109, "Sherman", "absent_excused"],
         [5841, "A3565", 113, "Bowers", "yea"],
+        [5844, "A3770", 115, "Johnson, J.E.", "yea"],
+        [5846, "A3800", 121, "Allison", "yea"],
+        [5848, "A3775", 126, "Harless", "yea"],
+        [5850, "A3635", 135, "Rosenthal", "yea"],
         [5851, "A3595", 136, "Bucy", "yea"],
         [5853, "A3910", 145, "Morales, C.", "nay"],
+        [5854, "A3915", 125, "Lopez, R.", "yea"],
+        [5856, "A3920", 28, "Gates", "nay"],
         [5859, "A4055", 59, "Slawson", "nay"],
+        [5860, "A4025", 60, "Rogers", "yea"],
         [5861, "A4015", 79, "Ordaz", "yea"],
         [5863, "A4000", 74, "Morales, E.", "nay"],
         [5865, "A3960", 96, "Cook", "yea"],
         [5866, "A3950", 119, "Campos", "yea"],
         [5867, "A3985", 134, "Johnson, A.", "yea"],
+        [5868, "A3975", 138, "Hull", "yea"],
         [5869, "A4035", 148, "Morales Shaw", "yea"],
         [5872, "A4065", 25, "Vasut", "nay"],
+        [5873, "A3980", 26, "Jetton", "yea"],
         [5874, "A4075", 68, "Spiller", "nay"],
         [5875, "A4085", 10, "Harrison", "yea"],
         [5876, "A4095", 38, "Gámez", "yea"],
@@ -1223,20 +1278,41 @@
         [5880, "A4340", 13, "Orr", "yea"],
         [5881, "A4385", 19, "Troxclair", "yea"],
         [5882, "A4255", 22, "Manuel", "yea"],
+        [5883, "A4295", 37, "Lopez, J.", "yea"],
         [5884, "A4150", 51, "Flores", "yea"],
+        [5885, "A4205", 52, "Harris, C.E.", "nay"],
         [5886, "A4165", 57, "Hayes", "nay"],
+        [5887, "A4155", 61, "Frazier", "yea"],
+        [5888, "A4125", 63, "Bumgarner", "yea"],
+        [5889, "A4365", 65, "Thimesch", "yea"],
         [5890, "A4345", 70, "Plesa", "yea"],
         [5891, "A4265", 73, "Isaac", "nay"],
         [5892, "A4285", 76, "Lalani", "yea"],
+        [5893, "A4280", 85, "Kitzman", "yea"],
         [5894, "A4115", 92, "Bhojani", "yea"],
+        [5895, "A4355", 93, "Schatzline", "nay"],
         [5896, "A4275", 100, "Jones, V.", "yea"],
         [5897, "A4195", 17, "Gerdes", "yea"],
         [5898, "A4145", 122, "Dorazio", "nay"],
         [5899, "A4170", 124, "Garcia", "yea"],
+        [5900, "A4130", 127, "Cunningham", "yea"],
         [5901, "A4135", 133, "DeAyala", "nay"],
         [5903, "A4290", 23, "Leo-Wilson", "yea"]
       ],
-      "namedRowsLimitedToVerifiedHistoricalIdentities": true
+      "namedRowsLimitedToVerifiedHistoricalIdentities": true,
+      "totalNamedRows": 149,
+      "historicalRosterSeatCount": 150,
+      "vacantHistoricalDistricts": [
+        2
+      ],
+      "identityVerificationEventKey": "tx:88r:house:journal-record:1541",
+      "independentJournalEdition": {
+        "url": "https://journals.house.texas.gov/HJRNL/88R/PDF/88RDAY61FINAL.PDF",
+        "bytes": 923401,
+        "sha256": "3cc8cf1ed3e3b0d641aa280554a546991e761df6550358eda8590086f3bc0049"
+      },
+      "disposition": "Final House action only; the measure was received by the Senate and did not become law.",
+      "verifiedTallyNote": "Initial announcement was 100 yeas and 42 nays. Verification produced the recorded 101–42 roll shown here."
     },
     {
       "key": "tx:88r:house:journal-record:1538",
@@ -1274,67 +1350,122 @@
         [123, "A2650", 142, "Dutton", "yea"],
         [158, "A3365", 32, "Hunter", "yea"],
         [176, "A2945", 99, "Geren", "yea"],
+        [193, "A3465", 80, "King, T.", "yea"],
         [205, "A2835", 116, "Martinez Fischer", "nay"],
+        [215, "A3870", 30, "Morrison", "yea"],
         [228, "A4215", 42, "Raymond", "absent"],
+        [238, "A4530", 86, "Smithee", "absent"],
         [243, "A4630", 141, "Thompson, S.", "yea"],
+        [397, "A4455", 55, "Shine", "nay"],
         [499, "A4120", 114, "Bryant", "nay"],
         [5552, "A3045", 31, "Guillen", "absent"],
+        [5596, "A4900", 149, "Vo", "yea"],
         [5601, "A3780", 39, "Martinez", "yea"],
+        [5604, "A2155", 56, "Anderson", "nay"],
         [5608, "A2150", 103, "Anchía", "yea"],
+        [5611, "A2100", 131, "Allen", "yea"],
+        [5612, "A3140", 34, "Herrero", "yea"],
         [5616, "A3155", 143, "Hernandez", "yea"],
         [5618, "A3310", 48, "Howard", "yea"],
         [5642, "A2645", 72, "Darby", "yea"],
         [5660, "A3850", 78, "Moody", "yea"],
+        [5662, "A4680", 101, "Turner", "yea"],
+        [5666, "A2510", 112, "Button", "yea"],
         [5671, "A4930", 140, "Walle", "yea"],
         [5686, "A2040", 27, "Reynolds", "yea"],
         [5691, "A2060", 36, "Muñoz", "absent"],
         [5692, "A2065", 43, "Lozano", "yea"],
+        [5707, "A2185", 87, "Price", "nay"],
+        [5714, "A2310", 44, "Kuempel", "yea"],
+        [5716, "A2315", 14, "Raney", "yea"],
+        [5719, "A2325", 41, "Guerra", "yea"],
         [5722, "A2475", 67, "Leach", "yea"],
+        [5724, "A2335", 3, "Bell, C.", "nay"],
+        [5725, "A2725", 6, "Schaefer", "nay"],
+        [5727, "A2355", 11, "Clardy", "yea"],
+        [5728, "A2445", 12, "Kacal", "yea"],
+        [5729, "A2825", 15, "Toth", "nay"],
         [5731, "A2875", 24, "Bonnen", "absent_excused_committee"],
+        [5733, "A2815", 29, "Thompson, E.", "nay"],
         [5735, "A2485", 35, "Longoria", "absent_excused"],
         [5736, "A2340", 40, "Canales", "yea"],
         [5737, "A2330", 9, "Ashby", "nay"],
         [5739, "A2385", 69, "Frank", "nay"],
         [5742, "A2410", 75, "González, M.", "yea"],
         [5744, "A2455", 88, "King, K.", "yea"],
+        [5745, "A2460", 91, "Klick", "nay"],
         [5748, "A2360", 95, "Collier", "yea"],
+        [5749, "A2395", 97, "Goldman", "yea"],
+        [5750, "A2345", 98, "Capriglione", "nay"],
         [5752, "A2555", 110, "Rose", "yea"],
         [5755, "A2365", 117, "Cortez", "yea"],
         [5758, "A2535", 144, "Perez", "yea"],
         [5759, "A2865", 137, "Wu", "yea"],
+        [5767, "A2540", 1, "VanDeaver", "nay"],
+        [5770, "A2905", 21, "Mr. Speaker(C)", "present_not_voting"],
+        [5772, "A2965", 53, "Murr", "yea"],
+        [5774, "A2975", 58, "Burns", "nay"],
         [5775, "A2995", 66, "Shaheen", "nay"],
         [5777, "A3040", 81, "Landgraf", "yea"],
         [5778, "A3055", 83, "Burrows", "nay"],
         [5779, "A3060", 90, "Romero", "yea"],
+        [5780, "A3065", 94, "Tinderholt", "yea"],
         [5782, "A3075", 108, "Meyer", "yea"],
         [5785, "A3090", 129, "Paul", "nay"],
+        [5786, "A3095", 132, "Schofield", "absent"],
         [5789, "A2900", 16, "Metcalf", "nay"],
         [5790, "A3110", 123, "Bernal", "yea"],
+        [5794, "A3145", 118, "Lujan", "nay"],
+        [5795, "A3185", 139, "Johnson, J.D.", "yea"],
+        [5797, "A3200", 18, "Bailes", "yea"],
+        [5798, "A3205", 33, "Holland", "yea"],
+        [5799, "A3210", 49, "Hinojosa", "nay"],
+        [5801, "A3220", 64, "Stucky", "nay"],
+        [5802, "A3225", 71, "Lambert", "nay"],
+        [5803, "A3235", 107, "Neave Criado", "yea"],
         [5806, "A3445", 120, "Gervin-Hawkins", "yea"],
+        [5808, "A3265", 128, "Cain", "nay"],
+        [5809, "A3390", 146, "Thierry", "absent"],
+        [5810, "A3425", 150, "Swanson", "nay"],
         [5811, "A3525", 20, "Wilson", "nay"],
         [5812, "A3535", 130, "Oliverson", "nay"],
         [5813, "A3505", 5, "Hefner", "nay"],
+        [5815, "A3545", 77, "Ortega", "yea"],
         [5818, "A3515", 7, "Dean", "yea"],
         [5823, "A3695", 4, "Bell, K.", "absent"],
         [5825, "A3580", 8, "Harris, C.J.", "nay"],
         [5828, "A3710", 45, "Zwiener", "yea"],
         [5829, "A3625", 46, "Cole", "yea"],
+        [5830, "A3820", 47, "Goodwin", "absent"],
+        [5831, "A3685", 50, "Talarico", "yea"],
         [5832, "A3585", 54, "Buckley", "yea"],
+        [5833, "A3765", 62, "Smith", "yea"],
+        [5835, "A3740", 89, "Noble", "nay"],
         [5836, "A3735", 102, "Ramos", "nay"],
         [5837, "A3335", 104, "González, J.", "absent"],
         [5838, "A3455", 105, "Meza", "yea"],
         [5839, "A3655", 106, "Patterson", "yea"],
+        [5840, "A3675", 109, "Sherman", "absent_excused"],
         [5841, "A3565", 113, "Bowers", "yea"],
+        [5844, "A3770", 115, "Johnson, J.E.", "yea"],
+        [5846, "A3800", 121, "Allison", "yea"],
+        [5848, "A3775", 126, "Harless", "yea"],
+        [5850, "A3635", 135, "Rosenthal", "yea"],
         [5851, "A3595", 136, "Bucy", "yea"],
         [5853, "A3910", 145, "Morales, C.", "nay"],
+        [5854, "A3915", 125, "Lopez, R.", "absent"],
+        [5856, "A3920", 28, "Gates", "absent"],
         [5859, "A4055", 59, "Slawson", "nay"],
+        [5860, "A4025", 60, "Rogers", "nay"],
         [5861, "A4015", 79, "Ordaz", "nay"],
         [5863, "A4000", 74, "Morales, E.", "nay"],
         [5865, "A3960", 96, "Cook", "yea"],
         [5866, "A3950", 119, "Campos", "yea"],
         [5867, "A3985", 134, "Johnson, A.", "yea"],
+        [5868, "A3975", 138, "Hull", "yea"],
         [5869, "A4035", 148, "Morales Shaw", "yea"],
         [5872, "A4065", 25, "Vasut", "nay"],
+        [5873, "A3980", 26, "Jetton", "yea"],
         [5874, "A4075", 68, "Spiller", "nay"],
         [5875, "A4085", 10, "Harrison", "nay"],
         [5876, "A4095", 38, "Gámez", "yea"],
@@ -1343,20 +1474,102 @@
         [5880, "A4340", 13, "Orr", "yea"],
         [5881, "A4385", 19, "Troxclair", "nay"],
         [5882, "A4255", 22, "Manuel", "yea"],
+        [5883, "A4295", 37, "Lopez, J.", "yea"],
         [5884, "A4150", 51, "Flores", "yea"],
+        [5885, "A4205", 52, "Harris, C.E.", "nay"],
         [5886, "A4165", 57, "Hayes", "nay"],
+        [5887, "A4155", 61, "Frazier", "yea"],
+        [5888, "A4125", 63, "Bumgarner", "absent"],
+        [5889, "A4365", 65, "Thimesch", "nay"],
         [5890, "A4345", 70, "Plesa", "yea"],
         [5891, "A4265", 73, "Isaac", "nay"],
         [5892, "A4285", 76, "Lalani", "yea"],
+        [5893, "A4280", 85, "Kitzman", "yea"],
         [5894, "A4115", 92, "Bhojani", "yea"],
+        [5895, "A4355", 93, "Schatzline", "nay"],
         [5896, "A4275", 100, "Jones, V.", "yea"],
         [5897, "A4195", 17, "Gerdes", "yea"],
         [5898, "A4145", 122, "Dorazio", "nay"],
         [5899, "A4170", 124, "Garcia", "nay"],
+        [5900, "A4130", 127, "Cunningham", "yea"],
         [5901, "A4135", 133, "DeAyala", "nay"],
         [5903, "A4290", 23, "Leo-Wilson", "nay"]
       ],
-      "namedRowsLimitedToVerifiedHistoricalIdentities": true
+      "namedRowsLimitedToVerifiedHistoricalIdentities": true,
+      "totalNamedRows": 149,
+      "historicalRosterSeatCount": 150,
+      "vacantHistoricalDistricts": [
+        2
+      ],
+      "identityVerificationEventKey": "tx:88r:house:journal-record:1541",
+      "independentJournalEdition": {
+        "url": "https://journals.house.texas.gov/HJRNL/88R/PDF/88RDAY61FINAL.PDF",
+        "bytes": 923401,
+        "sha256": "3cc8cf1ed3e3b0d641aa280554a546991e761df6550358eda8590086f3bc0049"
+      },
+      "disposition": "Final House action only; the measure was received by the Senate and did not become law.",
+      "separateStatementsOfVoteColumns": [
+        "publicLrlId",
+        "historicalDistrict",
+        "speakerNameFromJournal",
+        "statedIntent"
+      ],
+      "separateStatementsOfVote": [
+        [
+          5823,
+          4,
+          "K. Bell",
+          "would_have_voted_nay"
+        ],
+        [
+          5899,
+          124,
+          "Garcia",
+          "intended_yea"
+        ],
+        [
+          5856,
+          28,
+          "Gates",
+          "would_have_voted_nay"
+        ],
+        [
+          5552,
+          31,
+          "Guillen",
+          "would_have_voted_yea"
+        ],
+        [
+          5854,
+          125,
+          "R. Lopez",
+          "would_have_voted_yea"
+        ],
+        [
+          5691,
+          36,
+          "Muñoz",
+          "would_have_voted_yea"
+        ],
+        [
+          228,
+          42,
+          "Raymond",
+          "would_have_voted_yea"
+        ],
+        [
+          238,
+          86,
+          "Smithee",
+          "would_have_voted_nay"
+        ],
+        [
+          5780,
+          94,
+          "Tinderholt",
+          "intended_nay"
+        ]
+      ]
     },
     {
       "key": "tx:89r:house:journal-record:3544",
@@ -5498,6 +5711,888 @@
         "qualificationClaim": null,
         "swornClaim": null
       }
+    },
+    {
+      "lrlId": 193,
+      "publicName": "Tracy O. King",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=193",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 80,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3465"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 215,
+      "publicName": "Geanie Morrison",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=215",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 30,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3870"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 238,
+      "publicName": "John Smithee",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=238",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 86,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4530"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 397,
+      "publicName": "Hugh Shine",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=397",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 55,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4455"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5596,
+      "publicName": "Hubert Vo",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5596",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 149,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4900"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5604,
+      "publicName": "Charles 'Doc' Anderson",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5604",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 56,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2155"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5611,
+      "publicName": "Alma Allen",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5611",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 131,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2100"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5612,
+      "publicName": "Abel Herrero",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5612",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 34,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3140"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5662,
+      "publicName": "Chris Turner",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5662",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 101,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4680"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5666,
+      "publicName": "Angie Chen Button",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5666",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 112,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2510"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5707,
+      "publicName": "Four Price",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5707",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 87,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2185"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5714,
+      "publicName": "John Kuempel",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5714",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 44,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2310"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5716,
+      "publicName": "John Raney",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5716",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 14,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2315"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5719,
+      "publicName": "R.D. 'Bobby' Guerra",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5719",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 41,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2325"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5724,
+      "publicName": "Cecil Bell, Jr.",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5724",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 3,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2335"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5725,
+      "publicName": "Matt Schaefer",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5725",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 6,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2725"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5727,
+      "publicName": "Travis Clardy",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5727",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 11,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2355"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5728,
+      "publicName": "Kyle Kacal",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5728",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 12,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2445"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5729,
+      "publicName": "Steve Toth",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5729",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 15,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2825"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5733,
+      "publicName": "Ed Thompson",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5733",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 29,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2815"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5745,
+      "publicName": "Stephanie Klick",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5745",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 91,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2460"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5749,
+      "publicName": "Craig Goldman",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5749",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 97,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2395"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5750,
+      "publicName": "Giovanni Capriglione",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5750",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 98,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2345"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5767,
+      "publicName": "Gary VanDeaver",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5767",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 1,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2540"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5770,
+      "publicName": "Dade Phelan",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5770",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 21,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2905"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5772,
+      "publicName": "Andrew Murr",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5772",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 53,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2965"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5774,
+      "publicName": "DeWayne Burns",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5774",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 58,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2975"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5780,
+      "publicName": "Tony Tinderholt",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5780",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 94,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3065"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5786,
+      "publicName": "Mike Schofield",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5786",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 132,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3095"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5794,
+      "publicName": "John Lujan",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5794",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 118,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3145"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5795,
+      "publicName": "Jarvis Johnson",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5795",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 139,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3185"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5797,
+      "publicName": "Ernest Bailes",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5797",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 18,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3200"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5798,
+      "publicName": "Justin Holland",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5798",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 33,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3205"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5799,
+      "publicName": "Gina Hinojosa",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5799",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 49,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3210"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5801,
+      "publicName": "Lynn Stucky",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5801",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 64,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3220"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5802,
+      "publicName": "Stan Lambert",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5802",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 71,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3225"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5803,
+      "publicName": "Victoria Neave Criado",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5803",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 107,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3235"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5808,
+      "publicName": "Briscoe Cain",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5808",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 128,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3265"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5809,
+      "publicName": "Shawn Thierry",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5809",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 146,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3390"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5810,
+      "publicName": "Valoree Swanson",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5810",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 150,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3425"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5815,
+      "publicName": "Lina Ortega",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5815",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 77,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3545"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5830,
+      "publicName": "Vikki Goodwin",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5830",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 47,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3820"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5831,
+      "publicName": "James Talarico",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5831",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 50,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3685"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5833,
+      "publicName": "Reggie Smith",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5833",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 62,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3765"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5835,
+      "publicName": "Candy Noble",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5835",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 89,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3740"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5840,
+      "publicName": "Carl Sherman, Sr.",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5840",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 109,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3675"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5844,
+      "publicName": "Julie Johnson",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5844",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 115,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3770"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5846,
+      "publicName": "Steve Allison",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5846",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 121,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3800"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5848,
+      "publicName": "Sam Harless",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5848",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 126,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3775"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5850,
+      "publicName": "Jon Rosenthal",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5850",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 135,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3635"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5854,
+      "publicName": "Ray López",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5854",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 125,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3915"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5856,
+      "publicName": "Gary Gates",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5856",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 28,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3920"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5860,
+      "publicName": "Glenn Rogers",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5860",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 60,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4025"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5868,
+      "publicName": "Lacey Hull",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5868",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 138,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3975"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5873,
+      "publicName": "Jacey Jetton",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5873",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 26,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A3980"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5883,
+      "publicName": "Janie Lopez",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5883",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 37,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4295"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5885,
+      "publicName": "Caroline Harris Davila",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5885",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 52,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4205"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5887,
+      "publicName": "Frederick Frazier",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5887",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 61,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4155"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5888,
+      "publicName": "Benjamin Bumgarner",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5888",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 63,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4125"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5889,
+      "publicName": "Kronda Thimesch",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5889",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 65,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4365"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5893,
+      "publicName": "Stan Kitzman",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5893",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 85,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4280"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5895,
+      "publicName": "Nate Schatzline",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5895",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 93,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4355"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5900,
+      "publicName": "Charles Cunningham",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5900",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 127,
+          "historicalChamber": "house",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A4130"
+        }
+      ],
+      "seatReference90R": null
     }
   ],
   "seatExceptions": [
