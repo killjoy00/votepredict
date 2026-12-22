@@ -5713,7 +5713,7 @@
         "sourceUrl": "https://ivoterguide.com/candidate/78081/race/23610/election/1343",
         "locator": "Values, lines 265–266",
         "quote": "Strongly Disagree",
-        "electionDate": "2026-11-03",
+        "electionDate": "2026-03-03",
         "statementDate": null,
         "limitation": "Candidate response to the general expansion prompt; no modality or bill specified.",
         "origin": "new_primary_source",
@@ -5734,9 +5734,9 @@
         "sourceUrl": "https://ivoterguide.com/candidate/89680/race/23612/election/1343",
         "locator": "Values, lines 244–246",
         "quote": "Strongly Disagree",
-        "electionDate": "2026-11-03",
+        "electionDate": "2026-03-03",
         "statementDate": null,
-        "limitation": "The primary guide shows the same answer; retained once. No modality or bill specified.",
+        "limitation": "The general-election guide shows the same answer; retained once. No modality or bill specified.",
         "origin": "new_primary_source"
       },
       {
@@ -5752,7 +5752,7 @@
         "sourceUrl": "https://ivoterguide.com/candidate/94322/race/32403/election/1471",
         "locator": "Values, lines 257–260",
         "quote": "Neutral",
-        "electionDate": "2026-03-03",
+        "electionDate": "2026-11-03",
         "statementDate": null,
         "limitation": "Calls for local voter approval, consumer protections, and dedicating proceeds to tax relief and infrastructure if measures are considered; not a yes or no.",
         "origin": "new_primary_source"
@@ -5770,7 +5770,7 @@
         "sourceUrl": "https://ivoterguide.com/candidate/94333/race/32412/election/1471",
         "locator": "Values, lines 210–212",
         "quote": "Neutral",
-        "electionDate": "2026-03-03",
+        "electionDate": "2026-11-03",
         "statementDate": null,
         "limitation": "No policy preference or condition inferred beyond the selected neutral response.",
         "origin": "new_primary_source"
@@ -5788,9 +5788,9 @@
         "sourceUrl": "https://ivoterguide.com/candidate/89720/race/23694/election/1343?culture=en-us",
         "locator": "Values, lines 252–256",
         "quote": "Strongly Disagree",
-        "electionDate": "2026-11-03",
+        "electionDate": "2026-03-03",
         "statementDate": null,
-        "limitation": "The primary guide carries the same answer; retained once. No modality or bill specified.",
+        "limitation": "The general-election guide shows the same answer; retained once. No modality or bill specified.",
         "origin": "new_primary_source"
       },
       {
@@ -5806,7 +5806,7 @@
         "sourceUrl": "https://ivoterguide.com/candidate/89721/race/23695/election/1343",
         "locator": "Values, lines 263–265",
         "quote": "Disagree",
-        "electionDate": "2026-11-03",
+        "electionDate": "2026-03-03",
         "statementDate": null,
         "limitation": "General expansion only; no modality or bill specified.",
         "origin": "new_primary_source"
@@ -5824,7 +5824,7 @@
         "sourceUrl": "https://ivoterguide.com/candidate/39467/race/23707/election/1343?culture=en-us",
         "locator": "Values, lines 278–279",
         "quote": "Strongly Disagree",
-        "electionDate": "2026-11-03",
+        "electionDate": "2026-03-03",
         "statementDate": null,
         "limitation": "General expansion only; no modality or bill specified.",
         "origin": "new_primary_source"
@@ -5842,7 +5842,7 @@
         "sourceUrl": "https://ivoterguide.com/candidate/78859/race/23738/election/1343",
         "locator": "Values, lines 280–285, including the publisher’s correction",
         "quote": "Strongly Disagree",
-        "electionDate": "2026-11-03",
+        "electionDate": "2026-03-03",
         "statementDate": null,
         "limitation": "Displayed original is Strongly Agree. Publisher says Bowen told it the intended answer was Strongly Disagree; preserve both and use neither as a modality-specific position. Correction date not stated.",
         "origin": "new_primary_source",
@@ -5884,7 +5884,7 @@
         "sourceUrl": "https://ivoterguide.com/candidate/88553/race/32524/election/1471",
         "locator": "Values, lines 311–314",
         "quote": "Neutral",
-        "electionDate": "2026-03-03",
+        "electionDate": "2026-11-03",
         "statementDate": null,
         "limitation": "Open to discussing expansion conditional on regulation, local input and problem-gambling safeguards; not unconditional support.",
         "origin": "new_primary_source"
