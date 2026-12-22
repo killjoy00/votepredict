@@ -6077,6 +6077,83 @@
         "statementDate": null,
         "limitation": "Historical comment as a House member describing a potential tax benefit in the context of a combined casino and racino proposal. Not an independently verified revenue figure, standalone casino endorsement, current position, sports-betting or prediction-market statement, or vote.",
         "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:179:sports_wagering_2023_referendum_and_implementation",
+        "memberName": "Juan “Chuy” Hinojosa",
+        "identityLrlId": 179,
+        "memberPublicSource": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=179",
+        "seatKey": "us-tx:90r:senate:20",
+        "seatStatus": "provisional_senate_carryover",
+        "sourceType": "official_member_press_release",
+        "topic": "sports_wagering_2023_referendum_and_implementation",
+        "classification": "supports_voter_choice_on_regulated_proposal",
+        "sourceUrl": "https://senate.texas.gov/press.php?id=20-20230209a",
+        "locator": "February 9, 2023, first-person statement after release introduction",
+        "quote": "The Legislature should provide our voters the right to decide for themselves if they want to engage in legal sports wagering.",
+        "electionDate": null,
+        "statementDate": "2023-02-09",
+        "limitation": "He expressly backed putting the 2023 regulated sports-wagering proposal before voters. SB715 defined an interactive platform to include mobile apps (Section 2005.002(26)); the quote itself does not separately say mobile. Historical statement on the bill pair, not a vote or a present-day stance.",
+        "origin": "new_primary_source",
+        "supportingSources": [
+          "https://www.lrl.texas.gov/legis/billsearch/billDetails.cfm?billFileID=380935",
+          "https://lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=382954&from=advancedsearch",
+          "https://capitol.texas.gov/tlodocs/88R/billtext/html/SB00715I.htm"
+        ]
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5790:casino_expansion_2018_historical",
+        "memberName": "Diego Bernal",
+        "identityLrlId": 5790,
+        "memberPublicSource": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5790",
+        "seatKey": "us-tx:90r:house:123",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_direct_statement",
+        "topic": "casino_expansion_2018_historical",
+        "classification": "skeptical_open_to_argument",
+        "sourceUrl": "https://www.expressnews.com/news/local/politics/article/New-poll-shows-Gov-Abbott-leads-either-Democrat-12846087.php",
+        "locator": "April 18, 2018, state-representative comments on expanded gaming and River Walk casinos",
+        "quote": "I’m not sure that the good outweighs the bad. I can be convinced, though,",
+        "electionDate": null,
+        "statementDate": null,
+        "limitation": "Published or updated April 18, 2018; exact interview date not provided. Concern was tied to the local casino proposal and possible harms; not categorical opposition, not current position, not a vote.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5790:expanded_gambling_2021_budget_context",
+        "memberName": "Diego Bernal",
+        "identityLrlId": 5790,
+        "memberPublicSource": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5790",
+        "seatKey": "us-tx:90r:house:123",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_direct_statement",
+        "topic": "expanded_gambling_2021_budget_context",
+        "classification": "skeptical_open_to_options",
+        "sourceUrl": "https://sanantonioreport.org/dont-cut-and-keep-going-bernal-seeks-to-preserve-education-funding-in-2021-legislative-session/",
+        "locator": "January 3, 2021, fiscal options interview answer",
+        "quote": "I’m not as keen on that, but I’m also someone who is willing to put all the options on the table.",
+        "electionDate": null,
+        "statementDate": null,
+        "limitation": "Published January 3, 2021. Cautious openness in the education-funding discussion; not standalone support or opposition for casinos, mobile wagering, or prediction markets, and not a vote.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:116:casino_and_sports_package_2023_process_context",
+        "memberName": "Yvonne Davis",
+        "identityLrlId": 116,
+        "memberPublicSource": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=116",
+        "seatKey": "us-tx:90r:house:111",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_direct_statement",
+        "topic": "casino_and_sports_package_2023_process_context",
+        "classification": "comments_on_proposal_not_standalone_stance",
+        "sourceUrl": "https://www.texastribune.org/2023/05/10/texas-legislature-sports-betting-casinos/",
+        "locator": "May 10 House debate account, Davis quote immediately before casino subsection",
+        "quote": "not perfect probably at this point, but as we do with legislation every day, we continue to perfect it.",
+        "electionDate": null,
+        "statementDate": "2023-05-10",
+        "limitation": "Contextual process comment only. Official joint authorship and the subsequent engrossment vote are stored separately; this quote alone does not establish a standalone policy stance.",
+        "origin": "new_primary_source"
       }
     ],
     "coverage": {
@@ -7861,6 +7938,340 @@
           "reason": "Original 2023 radio interview identified, but no verified excerpt supporting a sports-wagering position."
         }
       ]
+    },
+    "campaignLeadGapFollowUp": {
+      "reviewedOn": "2026-12-22",
+      "scope": "Bounded review of seven previously no-lead campaign seats. Campaign-page completion is separate from original interviews, verified historical bill authorship, and the exact named roll-call excerpt. Unavailable pages and no-find results do not establish a position. This is research only; no forecast wiring or scoring.",
+      "seats": [
+        {
+          "seatKey": "us-tx:90r:house:36",
+          "memberName": "Sergio Muñoz, Jr.",
+          "identityLrlId": 5691,
+          "campaignDisposition": "campaign_pages_not_verified",
+          "campaignPagesReviewed": [],
+          "alternativeOriginalSources": [
+            "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=H&Code=A2060",
+            "https://journals.house.texas.gov/hjrnl/88r/pdf/88RDAY61FINAL.PDF#page=101"
+          ],
+          "note": "Legacy campaign domain verified; archived home returned only a title and empty body. No substantive original campaign page recovered. His official recorded vote is separate."
+        },
+        {
+          "seatKey": "us-tx:90r:house:78",
+          "memberName": "Joe Moody",
+          "identityLrlId": 5660,
+          "campaignDisposition": "candidate_owned_pages_screened",
+          "campaignPagesReviewed": [
+            "https://web.archive.org/web/20160220094327id_/http://www.moodyforelpaso.com/issues/"
+          ],
+          "alternativeOriginalSources": [
+            "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HB904&LegSess=88R",
+            "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HB1942&LegSess=88R",
+            "https://journals.house.texas.gov/hjrnl/88r/pdf/88RDAY61FINAL.PDF#page=100"
+          ],
+          "note": "Archived campaign Issues page contains substantive legislative and policy text. The more recent home capture is an empty shell, so this is only a bounded historical campaign-page screen. Official actions are separate."
+        },
+        {
+          "seatKey": "us-tx:90r:house:111",
+          "memberName": "Yvonne Davis",
+          "identityLrlId": 116,
+          "campaignDisposition": "campaign_pages_not_verified",
+          "campaignPagesReviewed": [],
+          "alternativeOriginalSources": [
+            "https://house.texas.gov/members/2625",
+            "https://www.texastribune.org/2023/05/10/texas-legislature-sports-betting-casinos/",
+            "https://journals.house.texas.gov/hjrnl/88r/pdf/88RDAY61FINAL.PDF#page=100"
+          ],
+          "note": "No independently verified campaign domain; candidate-name social page did not expose readable text. Joint authorship and reported first-person commentary are separate."
+        },
+        {
+          "seatKey": "us-tx:90r:house:123",
+          "memberName": "Diego Bernal",
+          "identityLrlId": 5790,
+          "campaignDisposition": "candidate_owned_pages_screened",
+          "campaignPagesReviewed": [
+            "https://web.archive.org/web/20150118004138id_/http://votediego.com:80/",
+            "https://web.archive.org/web/20150121145001id_/http://votediego.com:80/what-i-stand-for/",
+            "https://web.archive.org/web/20181104064205id_/http://votediego.com/what-i-stand-for/what-were-doing/",
+            "https://web.archive.org/web/20181104064221id_/http://votediego.com/what-i-stand-for/what-weve-done/"
+          ],
+          "alternativeOriginalSources": [
+            "https://www.expressnews.com/news/local/politics/article/New-poll-shows-Gov-Abbott-leads-either-Democrat-12846087.php",
+            "https://sanantonioreport.org/dont-cut-and-keep-going-bernal-seeks-to-preserve-education-funding-in-2021-legislative-session/",
+            "https://journals.house.texas.gov/hjrnl/88r/pdf/88RDAY61FINAL.PDF#page=100"
+          ],
+          "note": "Archived HD123 campaign pages were readable; no target statement in the bounded screen. The two original interviews and later recorded vote are separate."
+        },
+        {
+          "seatKey": "us-tx:90r:house:142",
+          "memberName": "Harold V. Dutton, Jr.",
+          "identityLrlId": 123,
+          "campaignDisposition": "campaign_pages_not_verified",
+          "campaignPagesReviewed": [],
+          "alternativeOriginalSources": [
+            "https://www.houstonvotersguide.org/candidates/harold-v-dutton-jr",
+            "https://lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=333807&from=advancedsearch",
+            "https://www.lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=330071&from=advancedsearch",
+            "https://lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=377573&from=advancedsearch",
+            "https://journals.house.texas.gov/hjrnl/88r/pdf/88RDAY61FINAL.PDF#page=100"
+          ],
+          "note": "First-person 2026 voter guide was readable but has no target question. The campaign URL he supplied in 2020 did not yield a usable policy page; official bill actions are separate."
+        },
+        {
+          "seatKey": "us-tx:90r:house:150",
+          "memberName": "A’Yonna Kellum",
+          "identityLrlId": null,
+          "campaignDisposition": "candidate_owned_pages_screened",
+          "campaignPagesReviewed": [
+            "https://web.archive.org/web/20260516074038id_/https://flip150.org/"
+          ],
+          "alternativeOriginalSources": [
+            "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf#page=41",
+            "https://ivoterguide.com/candidate/93611/race/32525/election/1471"
+          ],
+          "note": "Archived campaign homepage including state-policy sections was readable. Body confirms this is House District 150 despite the browser-title error. Current domain is parked. The official canvass verifies identity; no first-person statement on the target issues found."
+        },
+        {
+          "seatKey": "us-tx:90r:senate:20",
+          "memberName": "Juan “Chuy” Hinojosa",
+          "identityLrlId": 179,
+          "campaignDisposition": "campaign_pages_not_verified",
+          "campaignPagesReviewed": [],
+          "alternativeOriginalSources": [
+            "https://www.senate.texas.gov/member.php?d=20",
+            "https://senate.texas.gov/press.php?id=20-20230209a",
+            "https://www.lrl.texas.gov/legis/billsearch/billDetails.cfm?billFileID=380935",
+            "https://lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=382954&from=advancedsearch",
+            "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=SJR65&LegSess=89R"
+          ],
+          "note": "The official Senate site and archive verify public records and his own dated statement; they are not a campaign website. Do not confuse with Gina or Adam Hinojosa."
+        }
+      ],
+      "historicalAuthorship": [
+        {
+          "seatKey": "us-tx:90r:senate:20",
+          "identityLrlId": 179,
+          "measureKey": "tx:88r:SB715",
+          "role": "joint_author",
+          "documentedDate": "2023-02-09",
+          "dateKind": "confirmed_by_date",
+          "kind": "authorship_not_vote",
+          "topic": "mobile_sports_wagering_implementation",
+          "sourceUrl": "https://www.lrl.texas.gov/legis/billsearch/billDetails.cfm?billFileID=380935",
+          "scope": "Historical joint author confirmed by the original Senate release and the LRL history; date is the release, not a claim about the exact sign-on date. Introduced bill expressly includes mobile platforms."
+        },
+        {
+          "seatKey": "us-tx:90r:senate:20",
+          "identityLrlId": 179,
+          "measureKey": "tx:88r:SJR39",
+          "role": "joint_author",
+          "documentedDate": "2023-02-09",
+          "dateKind": "confirmed_by_date",
+          "kind": "authorship_not_vote",
+          "topic": "sports_wagering_constitutional_authorization",
+          "sourceUrl": "https://lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=382954&from=advancedsearch",
+          "scope": "Historical joint author; date is the dated Senate release. Resolution is constitutional authorization; mobile mechanics belong to enabling SB715."
+        },
+        {
+          "seatKey": "us-tx:90r:senate:20",
+          "identityLrlId": 179,
+          "measureKey": "tx:89r:SJR65",
+          "role": "primary_author",
+          "documentedDate": "2025-03-05",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "sports_wagering_constitutional_authorization",
+          "sourceUrl": "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=SJR65&LegSess=89R",
+          "scope": "Primary author at filing. Referred to State Affairs; no passage or vote claimed."
+        },
+        {
+          "seatKey": "us-tx:90r:house:142",
+          "identityLrlId": 123,
+          "measureKey": "tx:87r:HJR68",
+          "role": "primary_author",
+          "documentedDate": "2021-01-14",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "sports_wagering_constitutional_authorization",
+          "sourceUrl": "https://lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=333807&from=advancedsearch",
+          "scope": "Constitutional authorization. Its paired HB1121 supplies mobile implementation.",
+          "billTextUrl": "https://capitol.texas.gov/tlodocs/87R/billtext/html/HJ00068I.htm"
+        },
+        {
+          "seatKey": "us-tx:90r:house:142",
+          "identityLrlId": 123,
+          "measureKey": "tx:87r:HB1121",
+          "role": "primary_author",
+          "documentedDate": "2021-01-14",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "mobile_sports_wagering_implementation",
+          "sourceUrl": "https://www.lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=330071&from=advancedsearch",
+          "scope": "Introduced Section 2005.001(7) includes an Internet website or wireless device application; conditional on voter approval.",
+          "billTextUrl": "https://capitol.texas.gov/tlodocs/87R/billtext/html/HB01121I.htm"
+        },
+        {
+          "seatKey": "us-tx:90r:house:142",
+          "identityLrlId": 123,
+          "measureKey": "tx:88r:HJR105",
+          "role": "primary_author",
+          "documentedDate": "2023-02-07",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "limited_casino_authorization",
+          "sourceUrl": "https://lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=377573&from=advancedsearch",
+          "scope": "Proposed up to five casinos in named counties subject to local approval, not sports wagering.",
+          "billTextUrl": "https://capitol.texas.gov/tlodocs/88R/billtext/html/HJ00105I.htm"
+        },
+        {
+          "seatKey": "us-tx:90r:house:78",
+          "identityLrlId": 5660,
+          "measureKey": "tx:87r:HJR133",
+          "role": "joint_author",
+          "documentedDate": "2021-05-18",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "combined_casino_and_sports_constitutional_authorization",
+          "sourceUrl": "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HJR133&LegSess=87R",
+          "scope": "Combined constitutional proposal, not a standalone sports or casino position."
+        },
+        {
+          "seatKey": "us-tx:90r:house:78",
+          "identityLrlId": 5660,
+          "measureKey": "tx:88r:HB904",
+          "role": "primary_author",
+          "documentedDate": "2022-12-08",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "fantasy_sports_legal_classification",
+          "sourceUrl": "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HB904&LegSess=88R",
+          "scope": "Fantasy/simulated contests only, not mobile sports wagering."
+        },
+        {
+          "seatKey": "us-tx:90r:house:78",
+          "identityLrlId": 5660,
+          "measureKey": "tx:88r:HJR102",
+          "role": "joint_author",
+          "documentedDate": "2023-05-09",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "sports_wagering_constitutional_authorization",
+          "sourceUrl": "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HJR102&LegSess=88R",
+          "scope": "Constitutional authorization separate from mobile implementation bill HB1942."
+        },
+        {
+          "seatKey": "us-tx:90r:house:78",
+          "identityLrlId": 5660,
+          "measureKey": "tx:88r:HB1942",
+          "role": "joint_author",
+          "documentedDate": "2023-04-06",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "mobile_sports_wagering_implementation",
+          "sourceUrl": "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HB1942&LegSess=88R",
+          "scope": "Separate statutory implementation; website and mobile under the interactive platform definition."
+        },
+        {
+          "seatKey": "us-tx:90r:house:111",
+          "identityLrlId": 116,
+          "measureKey": "tx:88r:HJR155",
+          "role": "joint_author",
+          "documentedDate": "2023-04-18",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "combined_casino_and_sports_constitutional_authorization",
+          "sourceUrl": "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HJR155&LegSess=88R",
+          "scope": "Combined constitutional proposal; no standalone position claimed."
+        },
+        {
+          "seatKey": "us-tx:90r:house:111",
+          "identityLrlId": 116,
+          "measureKey": "tx:88r:HB2843",
+          "role": "joint_author",
+          "documentedDate": "2023-05-10",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "combined_casino_and_sports_implementation",
+          "sourceUrl": "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HB2843&LegSess=88R",
+          "scope": "Combined implementing bill, not a standalone position."
+        }
+      ],
+      "historicalFloorEvidence": [
+        {
+          "eventKey": "tx:88r:house:journal-record:1541",
+          "measureKey": "tx:88r:HB2843",
+          "billVersion": "Committee substitute as amended",
+          "actionDate": "2023-05-11",
+          "eventType": "second_reading_passage_to_engrossment",
+          "printedCounts": {
+            "yea": 63,
+            "nay": 49,
+            "present_not_voting": 1
+          },
+          "source": {
+            "url": "https://journals.house.texas.gov/hjrnl/88r/pdf/88RDAY61FINAL.PDF",
+            "sha256": "f3cc8cf1ed3e3b0d641aa280554a546991e761df6550358eda8590086f3bc0049",
+            "bytes": 923401
+          },
+          "sourcePageUrls": [
+            "https://journals.house.texas.gov/hjrnl/88r/pdf/88RDAY61FINAL.PDF#page=100",
+            "https://journals.house.texas.gov/hjrnl/88r/pdf/88RDAY61FINAL.PDF#page=101"
+          ],
+          "statementsOfVoteContinuationUrl": "https://journals.house.texas.gov/hjrnl/88r/pdf/88RDAY61FINAL.PDF#page=102",
+          "officialActionsUrl": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB2843&LegSess=88R",
+          "namedVoteColumns": [
+            "publicLrlId",
+            "historicalTloMemberId",
+            "historicalDistrict",
+            "printedJournalName",
+            "recordedVote"
+          ],
+          "namedVotes": [
+            [
+              5691,
+              "A2060",
+              36,
+              "Muñoz",
+              "nay"
+            ],
+            [
+              5660,
+              "A3850",
+              78,
+              "Moody",
+              "yea"
+            ],
+            [
+              116,
+              "A2625",
+              111,
+              "Davis",
+              "yea"
+            ],
+            [
+              5790,
+              "A3110",
+              123,
+              "Bernal",
+              "yea"
+            ],
+            [
+              123,
+              "A2650",
+              142,
+              "Dutton",
+              "yea"
+            ]
+          ],
+          "scope": "Five named House members within this seven-seat follow-up, not a complete normalized roll. Combined casino and sports wagering implementing bill. Second-reading engrossment, not final passage. The five recorded votes have no later statement of vote in this record. Muñoz’s nay here is distinct from his recorded yea on HJR155."
+        }
+      ],
+      "counts": {
+        "seatsReviewed": 7,
+        "campaignPagesRecovered": 3,
+        "remainingWithoutCampaignPages": 4,
+        "newFirstPersonStatements": 4,
+        "newHistoricalAuthorRoles": 12
+      }
     },
     "exclusions": [
       "No inferred position from campaign silence, donations, endorsements, or allegations in opposition materials.",
