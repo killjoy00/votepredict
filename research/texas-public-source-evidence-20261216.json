@@ -5577,5 +5577,121 @@
         }
       ]
     }
-  ]
+  ],
+  "predictionMarketHearingEvidence": {
+    "topic": "prediction_markets",
+    "reviewedOn": "2026-12-21",
+    "evidenceStage": "collection_only",
+    "hearings": [
+      {
+        "key": "tx:89r:senate:committee-hearing:C5702026091509001",
+        "chamber": "senate",
+        "committee": "State Affairs",
+        "hearingDate": "2026-09-15",
+        "topic": "Closing Gambling Loopholes",
+        "recordingUrl": "https://senate.texas.gov/videoplayer.php?vid=22784&lang=en",
+        "noticeSource": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/schedules/html/C5702026091509001.HTM",
+          "sha256": "97e088e368cbc63e1ed3b1808106cf87e16d53550861dbf53ea8bda78819c31e",
+          "bytes": 8652
+        },
+        "minutesSource": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/minutes/html/C5702026091509001.HTM",
+          "sha256": "4b6e3a5da72ae68893d02f42d8ca6228f74e719ee749909fac24e8533c3651a8",
+          "bytes": 20797
+        },
+        "witnessListSource": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/witlistmtg/html/C5702026091509001.HTM",
+          "sha256": "841ba2f921a7e95b6dddb87c1f538dcf4bb18245679ec19cbbfc08378fa7161d",
+          "bytes": 33207
+        },
+        "policyVoteRecorded": false
+      },
+      {
+        "key": "tx:89r:house:committee-hearing:C4502026091510001",
+        "chamber": "house",
+        "committee": "State Affairs",
+        "hearingDate": "2026-09-15",
+        "topic": "Operation, structure, and regulation of prediction markets and event contracts",
+        "recordingUrl": "https://www.house.texas.gov/videos/22865",
+        "noticeSource": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/schedules/html/C4502026091510001.HTM",
+          "sha256": "5730686f23b7bf42dfd589bc3f1341f619c388386d3a18719e426d4273ab0d2e",
+          "bytes": 13985
+        },
+        "minutesSource": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/minutes/html/C4502026091510001.HTM",
+          "sha256": "3a71684b90cea04c336a6df12f6b85d3024abd47ea27154063d2244399d63bf6",
+          "bytes": 20564
+        },
+        "witnessListSource": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/witlistmtg/html/C4502026091510001.HTM",
+          "sha256": "3b2301e1d6b1888293727f76cc6a8e9670545b2a7137cba0a4b9cec16e555141",
+          "bytes": 15858
+        },
+        "policyVoteRecorded": false
+      }
+    ],
+    "statements": [
+      {
+        "key": "tx:89r:senate:committee-hearing:C5702026091509001:statement:5763",
+        "hearingKey": "tx:89r:senate:committee-hearing:C5702026091509001",
+        "identityLrlId": 5763,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=90",
+        "memberName": "Bob Hall",
+        "statementType": "committee_hearing_remark_not_vote",
+        "classification": "supports_restriction_and_enforcement",
+        "summary": "Treated the prediction-market activity discussed at the hearing as gambling under Texas law; called for enforcement and legislation to close workarounds. Repeated the position later in testimony. One member/one position record, not multiple independent signals.",
+        "recordingExcerpts": [
+          {
+            "url": "https://senate.texas.gov/videoplayer.php?vid=22784&lang=en&starttime=2804",
+            "startSeconds": 2804,
+            "endSeconds": 2872
+          },
+          {
+            "url": "https://senate.texas.gov/videoplayer.php?vid=22784&lang=en&starttime=5320",
+            "startSeconds": 5320,
+            "endSeconds": 5418
+          },
+          {
+            "url": "https://senate.texas.gov/videoplayer.php?vid=22784&lang=en&starttime=6460",
+            "startSeconds": 6460,
+            "endSeconds": 6537
+          }
+        ],
+        "captionSource": {
+          "url": "https://dattbya41tgue.cloudfront.net/22784/44995/index_4_0_744.vtt",
+          "sha256": "cee7c96a287b937e1d35c151c31faba3438b5a550d3af15399387266472e1aa5",
+          "bytes": 473
+        }
+      },
+      {
+        "key": "tx:89r:senate:committee-hearing:C5702026091509001:statement:43",
+        "hearingKey": "tx:89r:senate:committee-hearing:C5702026091509001",
+        "identityLrlId": 43,
+        "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=90",
+        "memberName": "Judith Zaffirini",
+        "statementType": "committee_hearing_remark_not_vote",
+        "classification": "supports_specific_advertising_disclosure_only",
+        "summary": "Explicitly liked a disclosure warning that buyers can lose the entire amount paid for an event contract if the prediction is wrong. This does not establish a position on permitting or banning prediction markets or mobile sports betting.",
+        "recordingExcerpts": [
+          {
+            "url": "https://senate.texas.gov/videoplayer.php?vid=22784&lang=en&starttime=7330",
+            "startSeconds": 7330,
+            "endSeconds": 7350
+          }
+        ],
+        "captionSource": {
+          "url": "https://dattbya41tgue.cloudfront.net/22784/44995/index_4_0_1498.vtt",
+          "sha256": "fbde2551510ae04b651242daa498b019e118a2b0127fb38a3a1a85df4a357f5e",
+          "bytes": 400
+        }
+      }
+    ],
+    "exclusions": [
+      "No prediction-market policy vote was recorded in either hearing. Procedural closure is not a policy vote.",
+      "Questions, attendance, and witness testimony are not member positions. Hall’s repeated remarks are one evidence record.",
+      "The reported House remarks from Ken King were not verified in the portions reviewed and are excluded. The entire House audio was not transcribed."
+    ]
+  }
 }
