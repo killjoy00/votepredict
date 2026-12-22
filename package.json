@@ -81,21 +81,21 @@
     "data:senate:questionnaires": "tsx scripts/collect-senate-questionnaires.ts"
   },
   "dependencies": {
-    "@better-auth/api-key": "1.7.16",
+    "@better-auth/api-key": "1.7.31",
     "@neondatabase/auth": "0.7.0-beta",
-    "@vercel/functions": "3.9.11",
-    "ai": "7.0.137",
+    "@vercel/functions": "4.0.5",
+    "ai": "7.1.15",
     "drizzle-orm": "0.45.4",
-    "next": "16.4.6",
+    "next": "16.5.3",
     "pdf-parse": "2.4.5",
     "pg": "8.23.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/pg": "^8.15.6",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
@@ -105,7 +105,7 @@
     "better-auth": "1.7.16",
     "@better-auth/core": "1.7.16",
     "@better-auth/oauth-provider": "1.7.16",
-    "@better-auth/api-key": "1.7.16",
+    "@better-auth/api-key": "1.7.31",
     "@better-auth/passkey": "1.7.16",
     "domutils": "4.1.2",
     "@neondatabase/auth": {
