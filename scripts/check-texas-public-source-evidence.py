@@ -70,7 +70,7 @@ def verify(p):
         receipt(a['source'], CAPITOL)
         url(a['memberPublicSource'], LRL)
     evt = unique(p['historicalEvents'], lambda r:r['key'])
-    assert len(evt) == 5
+    assert len(evt) == 6
     historical = Counter()
     complete_roll_keys = {
         'tx:88r:house:journal-record:1442',
@@ -88,7 +88,8 @@ def verify(p):
         assert re.fullmatch(r'tx:(?:88r|89r):house:journal-record:\d+', e['key'])
         assert re.fullmatch(r'tx:(?:88r|89r):(?:HB|SB|HJR|SJR)\d+', e['measureKey'])
         assert e['eventType'] in {'third_reading_final_house_adoption', 'third_reading_final_house_passage',
-                                  'second_reading_passage_to_engrossment','amendment_adoption_not_bill_passage'}
+                                  'second_reading_passage_to_engrossment','amendment_adoption_not_bill_passage',
+                                  'motion_to_table_amendment_not_bill_passage'}
         assert e['namedRowsLimitedToVerifiedHistoricalIdentities'] is True
         assert e['namedVoteColumns'] == ['publicLrlId','historicalTloMemberId','historicalDistrict','printedJournalName','recordedVote']
         receipt(e['source'], JOURNALS)
@@ -170,11 +171,30 @@ def verify(p):
             for i,d,name,_ in e['separateStatementsOfVote']:
                 assert by_id[i] == (d,'absent')
                 assert position['Lopez, J.' if name == 'J. Lopez' else name] == (i,d,'absent')
-            reason = e['separateReasonForVote']
-            assert reason['speakerNameFromJournal'] == 'Leo Wilson' and reason['recordedVote'] == 'nay'
-            assert position['Leo Wilson'] == (reason['publicLrlId'], reason['historicalDistrict'], 'nay')
-            assert reason['summary']
-            url(reason['sourcePageUrl'], JOURNALS)
+            reasons = e['separateReasonsForVote']
+            assert [(r['speakerNameFromJournal'], r['recordedVote'], r['statedIntent']) for r in reasons] == [
+                ('Leo Wilson','nay',None), ('Little','nay',None), ('Virdell','absent','would_have_voted_nay')
+            ]
+            for reason in reasons:
+                assert position[reason['speakerNameFromJournal']] == (
+                    reason['publicLrlId'], reason['historicalDistrict'], reason['recordedVote']
+                )
+                assert reason['summary']
+                url(reason['sourcePageUrl'], JOURNALS)
+        if e['key'] == 'tx:89r:house:journal-record:3537':
+            assert e['measureKey'] == 'tx:89r:SB3070'
+            assert e['eventType'] == 'motion_to_table_amendment_not_bill_passage'
+            assert e['totalNamedRows'] == len(e['namedVotes']) == e['historicalRosterSeatCount'] == 150
+            assert e['vacantHistoricalDistricts'] == []
+            assert dict(c) == e['printedCounts'] == {
+                'yea':71, 'nay':58, 'present_not_voting':1, 'absent_excused':7, 'absent':13
+            }
+            key = e['identityVerificationEventKey']
+            assert key == 'tx:89r:house:journal-record:3544'
+            anchor = next(event for event in p['historicalEvents'] if event['key'] == key)
+            assert {tuple(r[:4]) for r in e['namedVotes']} == {tuple(r[:4]) for r in anchor['namedVotes']}
+            assert e['identityRosterSources'] == anchor['identityRosterSources']
+            receipt(e['independentJournalEdition'], JOURNALS)
         historical.update(c)
     for r in p['historicalAggregateOnly']:
         assert r['namedAttributionsEmitted'] == 0 and 'namedVotes' not in r
@@ -218,7 +238,7 @@ def verify(p):
     assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
     assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
     assert (len(prefiles),len(p['authorRoles']),historical.total(),
-            len(p['priorOfficeEvidence'])) == (17,19,746,18)
+            len(p['priorOfficeEvidence'])) == (17,19,896,18)
     return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
             'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
             'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],
