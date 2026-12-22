@@ -6005,6 +6005,78 @@
         "statementDate": null,
         "limitation": "Published April 8, 2024; exact response date not given. He was reluctant to support expansion in a combined question covering sports betting and/or casinos. Do not split into standalone stances or infer a mobile or prediction-market position.",
         "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5651:casino_destination_resort_referendum",
+        "memberName": "Roland Gutierrez",
+        "identityLrlId": 5651,
+        "memberPublicSource": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5651",
+        "seatKey": "us-tx:90r:senate:19",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_direct_statement",
+        "topic": "casino_destination_resort_referendum",
+        "classification": "supports_limited_resort_referendum",
+        "sourceUrl": "https://www.wfaa.com/article/news/politics/inside-politics/texas-politics/state-senator-files-bill-to-give-1500-to-texas-families-argues-casino-gambling-and-cannabis-taxes-could-fund-it-and-other-priorities/287-d3771075-967e-4fdd-812c-ca3dc3c0ecb4",
+        "locator": "Nov. 14, 2026, direct quote in the paragraph on a referendum and designation of destination resorts",
+        "quote": "I’m for a state referendum on a limited casino gaming resort bill",
+        "electionDate": null,
+        "statementDate": null,
+        "limitation": "Interviewer published this November 14, 2026 Central; exact recording date is not independently fixed. He describes 13–15 destination resort casinos and a revenue allocation for small-county health care. This is direct support for a limited referendum, not an endorsement of a named bill, a vote, statewide mobile sports betting or prediction markets.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:45:casino_legalization_budget_option",
+        "memberName": "Royce West",
+        "identityLrlId": 45,
+        "memberPublicSource": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=45",
+        "seatKey": "us-tx:90r:senate:23",
+        "seatStatus": "provisional_senate_carryover",
+        "sourceType": "original_publisher_direct_statement",
+        "topic": "casino_legalization_budget_option",
+        "classification": "describes_as_viable_revenue_option",
+        "sourceUrl": "https://www.kxan.com/news/texas-politics/texas-lawmakers-weigh-gambling-legislation-as-a-way-to-patch-1-billion-pandemic-deficit/",
+        "locator": "Feb. 8, 2021 Central, direct quote immediately following discussion of bills allowing casino operation",
+        "quote": "We need a recurring revenue source. And needless to say, when you begin to look at other states, this would be a recurring revenue source.",
+        "electionDate": null,
+        "statementDate": null,
+        "limitation": "Published February 8, 2021 Central; exact statement date is not independently fixed. The interviewer attributes this to West in a casino-legislation budget context. Historical fiscal openness only, not unconditional or current support, a vote, or a sports-wagering or prediction-market position.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:5839:casino_referendum",
+        "memberName": "Jared Patterson",
+        "identityLrlId": 5839,
+        "memberPublicSource": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5839",
+        "seatKey": "us-tx:90r:house:106",
+        "seatStatus": "provisional_signed_canvass_leader",
+        "sourceType": "original_publisher_direct_statement",
+        "topic": "casino_referendum",
+        "classification": "supports_putting_casinos_to_voters",
+        "sourceUrl": "https://www.wfaa.com/article/news/politics/inside-politics/texas-politics/north-texas-republican-discusses-future-toll-roads-vouchers-casino-gambling-thc-democrat-controlled-state-house/287-decbbcee-b5c0-46e9-af06-ef26ac7a6c84",
+        "locator": "Dec. 4, 2026, final response, directly following the casino-gambling paragraph",
+        "quote": "I think we should put that up to the people to have a vote",
+        "electionDate": null,
+        "statementDate": null,
+        "limitation": "Published December 4, 2026 Central; exact recording date not independently fixed. In the casino segment he distinguishes private industry from the state operating a lottery. Supports letting the electorate decide; not an unconditional yes on legalization, an endorsement of a filed bill, a vote, a mobile sports-betting statement or a prediction-market statement.",
+        "origin": "new_primary_source"
+      },
+      {
+        "key": "tx:90r:candidate-gambling:210:casino_and_racino_package_historical",
+        "memberName": "José Menéndez",
+        "identityLrlId": 210,
+        "memberPublicSource": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=210",
+        "seatKey": "us-tx:90r:senate:26",
+        "seatStatus": "provisional_senate_carryover",
+        "sourceType": "original_publisher_direct_statement",
+        "topic": "casino_and_racino_package_historical",
+        "classification": "conditional_fiscal_rationale",
+        "sourceUrl": "https://www.fwweekly.com/2010/02/17/at-the-gate/",
+        "locator": "Feb. 17, 2010, direct quote before the paragraph describing the 2009 casinos-and-racinos proposal",
+        "quote": "But if gaming is done right in Texas, we can increase tax revenues to the state by about $2 billion to $3 billion.",
+        "electionDate": null,
+        "statementDate": null,
+        "limitation": "Historical comment as a House member describing a potential tax benefit in the context of a combined casino and racino proposal. Not an independently verified revenue figure, standalone casino endorsement, current position, sports-betting or prediction-market statement, or vote.",
+        "origin": "new_primary_source"
       }
     ],
     "coverage": {
@@ -7696,6 +7768,97 @@
           "seatKey": "us-tx:90r:senate:19",
           "url": "https://www.tpr.org/podcast/the-source/2026-12-13/texas-casinos-and-sports-betting-could-get-a-new-deal-under-democratic-leadership",
           "reason": "Original TPR episode names the guest, but the host/publisher framing alone is not a candidate statement. Exact words not transcribed."
+        }
+      ]
+    },
+    "campaignArchiveAndInterviewFollowUp": {
+      "reviewedOn": "2026-12-22",
+      "scope": "Exact six incomplete campaign-site screens from the first follow-up, plus verification of held or newly located first-person news interviews. Archive timestamps are captures, not publication dates. Readable pages complete only a bounded screen; page silence and inaccessible pages do not establish a position. Original interview quotes are separate from campaign-screen outcomes.",
+      "counts": {
+        "attempted": 6,
+        "boundedScreensCompleted": 5,
+        "remainIncomplete": 1,
+        "addedFirstPersonStatements": 4
+      },
+      "receipts": [
+        {
+          "seatKey": "us-tx:90r:house:22",
+          "reviewedUrls": [
+            "https://web.archive.org/web/20241103015212id_/https://christian-manuel.squarespace.com/",
+            "https://web.archive.org/web/20260322211949id_/https://christian-manuel.squarespace.com/"
+          ],
+          "unavailableUrls": [
+            "https://christian-manuel.squarespace.com/issues",
+            "https://christian-manuel.squarespace.com/newsletters"
+          ],
+          "note": "Both archived homepages were readable. Linked policy and newsletter pages were not recovered; the earlier 2024 first-person statement remains separate.",
+          "disposition": "topic_screen_not_completed"
+        },
+        {
+          "seatKey": "us-tx:90r:house:39",
+          "reviewedUrls": [
+            "http://www.mandomartinez.com/",
+            "http://www.mandomartinez.com/about.html",
+            "http://www.mandomartinez.com/legislation.html",
+            "http://www.mandomartinez.com/news.html",
+            "http://www.mandomartinez.com/local---state-news.html",
+            "http://www.mandomartinez.com/resources.html"
+          ],
+          "note": "Readable original HTTP campaign pages; linked third-party headlines were not attributed to Martinez.",
+          "disposition": "bounded_pages_screened_no_attributable_statement"
+        },
+        {
+          "seatKey": "us-tx:90r:house:102",
+          "reviewedUrls": [
+            "https://web.archive.org/web/20261012202919id_/https://www.ramos4texas.com/",
+            "https://web.archive.org/web/20241003113450id_/https://www.ramos4texas.com/issues"
+          ],
+          "note": "Archived pages are from the House District 102 campaign. The current site concerns the separate Senate District 16 campaign.",
+          "disposition": "bounded_pages_screened_no_attributable_statement"
+        },
+        {
+          "seatKey": "us-tx:90r:senate:19",
+          "reviewedUrls": [
+            "https://web.archive.org/web/20240305022033id_/https://rolandfortexas.com/issues/",
+            "https://web.archive.org/web/20260608043639id_/https://rolandfortexas.com/about/"
+          ],
+          "note": "Archived Issues and About pages were readable. The later homepage is only a thin application shell. Original WFAA interview verified separately.",
+          "disposition": "bounded_pages_screened_no_attributable_statement"
+        },
+        {
+          "seatKey": "us-tx:90r:senate:23",
+          "reviewedUrls": [
+            "https://web.archive.org/web/20260719160820id_/http://roycewest.com/",
+            "https://web.archive.org/web/20250828200659id_/http://roycewest.com/issues/"
+          ],
+          "note": "Archived campaign homepage and Issues page were readable. Original KXAN interview verified separately.",
+          "disposition": "bounded_pages_screened_no_attributable_statement"
+        },
+        {
+          "seatKey": "us-tx:90r:senate:26",
+          "reviewedUrls": [
+            "https://web.archive.org/web/20260323070431id_/https://josemenendez.net/",
+            "https://web.archive.org/web/20250320042339id_/https://josemenendez.net/resources/"
+          ],
+          "note": "Archived campaign homepage and Resources page were readable; the historical Fort Worth Weekly interview is separate.",
+          "disposition": "bounded_pages_screened_no_attributable_statement"
+        }
+      ],
+      "heldSourceLeads": [
+        {
+          "seatKey": "us-tx:90r:house:118",
+          "url": "https://www.youtube.com/watch?v=b6DL4be9x38",
+          "reason": "No attributable excerpt verified. Organizer’s separately published casino remarks were from the District 121 debate, not a District 118 answer."
+        },
+        {
+          "seatKey": "us-tx:90r:senate:19",
+          "url": "https://www.tpr.org/podcast/the-source/2026-12-13/texas-casinos-and-sports-betting-could-get-a-new-deal-under-democratic-leadership",
+          "reason": "Publisher page and feed point to audio labeled for a different story; no matching audio quotation verified. The separate WFAA interview is attributable and recorded independently."
+        },
+        {
+          "seatKey": "us-tx:90r:senate:26",
+          "url": "https://www.youtube.com/watch?v=VPGTRSzRouQ",
+          "reason": "Original 2023 radio interview identified, but no verified excerpt supporting a sports-wagering position."
         }
       ]
     },
