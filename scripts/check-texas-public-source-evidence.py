@@ -72,6 +72,16 @@ def verify(p):
     evt = unique(p['historicalEvents'], lambda r:r['key'])
     assert len(evt) == 5
     historical = Counter()
+    complete_roll_keys = {
+        'tx:88r:house:journal-record:1537',
+        'tx:88r:house:journal-record:1538',
+    }
+    identity_roll = next(
+        r for r in p['candidateGamblingEvidence']['campaignLeadGapFollowUp']['historicalFloorEvidence']
+        if r['eventKey'] == 'tx:88r:house:journal-record:1541'
+    )
+    historical_roster = {r[2]: tuple(r[:3]) for r in identity_roll['namedVotes']}
+    assert set(historical_roster) == set(range(1, 151)) - {2}
     for e in p['historicalEvents']:
         assert re.fullmatch(r'tx:(?:88r|89r):house:journal-record:\d+', e['key'])
         assert re.fullmatch(r'tx:(?:88r|89r):(?:HB|SB|HJR|SJR)\d+', e['measureKey'])
@@ -91,6 +101,22 @@ def verify(p):
             assert type(district) is int and 0 < district <= 150 and name and vote in VOTES
             c[vote] += 1
         assert all(n <= e['printedCounts'][position] for position, n in c.items())
+        if e['key'] in complete_roll_keys:
+            assert dict(c) == e['printedCounts']
+            assert e['totalNamedRows'] == len(e['namedVotes']) == 149
+            assert e['historicalRosterSeatCount'] == 150 and e['vacantHistoricalDistricts'] == [2]
+            assert {r[2]: tuple(r[:3]) for r in e['namedVotes']} == historical_roster
+            assert e['identityVerificationEventKey'] == identity_roll['eventKey']
+            receipt(e['independentJournalEdition'], JOURNALS)
+            intent = e.get('separateStatementsOfVote', [])
+            if e['key'].endswith(':1538'):
+                assert len(intent) == 9 and len(unique(intent, lambda r:r[0])) == 9
+                actual = {r[0]: (r[2], r[-1]) for r in e['namedVotes']}
+                expected = {'would_have_voted_yea':'absent', 'would_have_voted_nay':'absent',
+                            'intended_yea':'nay', 'intended_nay':'yea'}
+                assert all(actual[i] == (district, expected[tag]) and name for i,district,name,tag in intent)
+            else:
+                assert not intent
         historical.update(c)
     for r in p['historicalAggregateOnly']:
         assert r['namedAttributionsEmitted'] == 0 and 'namedVotes' not in r
@@ -134,7 +160,7 @@ def verify(p):
     assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
     assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
     assert (len(prefiles),len(p['authorRoles']),historical.total(),
-            len(p['priorOfficeEvidence'])) == (17,19,456,18)
+            len(p['priorOfficeEvidence'])) == (17,19,582,18)
     return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
             'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
             'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],
