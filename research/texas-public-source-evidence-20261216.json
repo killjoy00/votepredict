@@ -9399,6 +9399,11 @@
               "note": "Select 88th Legislature in the page’s Legislature menu. Verified every link is Leg=88 and joined the member codes using the official roster disambiguators; the default selector is not the 88th roster."
             },
             {
+              "kind": "archived_texas_legislature_online_88r_house_directory_2023_05_07",
+              "url": "https://web.archive.org/web/20230507202046id_/https://capitol.texas.gov/Members/Members.aspx?Chamber=H",
+              "note": "The near-date official-directory capture independently matches every resolved TLO member code; only HD2 member Bryan Slaton A4045 is removed for the later vacancy."
+            },
+            {
               "kind": "legislative_reference_library_88r_party_list",
               "url": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=88",
               "note": "Bryan Slaton’s HD2 service ended May 9; Jill Dutton was sworn in 2024. HD2 was vacant on May 11, not an absence."
