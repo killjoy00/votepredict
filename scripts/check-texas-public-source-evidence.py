@@ -73,6 +73,7 @@ def verify(p):
     assert len(evt) == 5
     historical = Counter()
     complete_roll_keys = {
+        'tx:88r:house:journal-record:1443',
         'tx:88r:house:journal-record:1537',
         'tx:88r:house:journal-record:1538',
     }
@@ -109,14 +110,21 @@ def verify(p):
             assert e['identityVerificationEventKey'] == identity_roll['eventKey']
             receipt(e['independentJournalEdition'], JOURNALS)
             intent = e.get('separateStatementsOfVote', [])
-            if e['key'].endswith(':1538'):
-                assert len(intent) == 9 and len(unique(intent, lambda r:r[0])) == 9
+            intent_count = {'tx:88r:house:journal-record:1443': 2,
+                            'tx:88r:house:journal-record:1538': 9}.get(e['key'], 0)
+            assert len(intent) == intent_count
+            if intent_count:
+                unique(intent, lambda r:r[0])
+                assert e['separateStatementsOfVoteColumns'] == [
+                    'publicLrlId', 'historicalDistrict', 'speakerNameFromJournal', 'statedIntent'
+                ]
                 actual = {r[0]: (r[2], r[-1]) for r in e['namedVotes']}
                 expected = {'would_have_voted_yea':'absent', 'would_have_voted_nay':'absent',
                             'intended_yea':'nay', 'intended_nay':'yea'}
                 assert all(actual[i] == (district, expected[tag]) and name for i,district,name,tag in intent)
-            else:
-                assert not intent
+            if e['key'].endswith(':1443'):
+                assert e['eventType'] == 'second_reading_passage_to_engrossment'
+                url(e['thirdReadingJournalPageUrl'], JOURNALS)
         historical.update(c)
     for r in p['historicalAggregateOnly']:
         assert r['namedAttributionsEmitted'] == 0 and 'namedVotes' not in r
@@ -160,7 +168,7 @@ def verify(p):
     assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
     assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
     assert (len(prefiles),len(p['authorRoles']),historical.total(),
-            len(p['priorOfficeEvidence'])) == (17,19,582,18)
+            len(p['priorOfficeEvidence'])) == (17,19,645,18)
     return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
             'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
             'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],
