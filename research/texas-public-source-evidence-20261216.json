@@ -13810,6 +13810,496 @@
         "newHistoricalAuthorRoles": 12
       }
     },
+    "campaignGapHistoricalAuthorScreen": {
+      "reviewedOn": "2026-12-23",
+      "scope": "Official author-report caption screen, 86R–89R for four returning officials and 88R–89R for Christian Manuel. Limited to returned authored measures whose caption matched the recorded keyword pattern; this does not search bill provisions, committee sponsorship, campaign websites or floor votes. No inference from no caption match. Original campaign-page gaps remain unresolved.",
+      "captionKeywordPattern": "\\b(gaming|wager\\w*|bet|betting|racetrack\\w*|horse rac\\w*|greyhound|kickapoo|lotter\\w*|gambl\\w*|casino\\w*|sweepstake\\w*|raffle\\w*|bingo|fantasy sports|event contracts?|poker|game room\\w*|eight[- ]liner)\\b",
+      "reports": [
+        {
+          "identityLrlId": 5882,
+          "session": "88R",
+          "tloSessionMemberId": "A4255",
+          "reportMemberName": "Rep. Christian Manuel",
+          "reportEntryCount": 65,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A4255&ID=author&LegSess=88R",
+            "bytes": 57044,
+            "sha256": "9227bf0420b29931dda4223830202e5fd28ce8a35cff39ad79fc0a8cfdb11c75"
+          }
+        },
+        {
+          "identityLrlId": 5882,
+          "session": "89R",
+          "tloSessionMemberId": "A4255",
+          "reportMemberName": "Rep. Christian Manuel",
+          "reportEntryCount": 78,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A4255&ID=author&LegSess=89R",
+            "bytes": 69582,
+            "sha256": "5175a0258fb9e1f88606c3443fc84eff0938b6a4825c2765117347d0bc8c7505"
+          }
+        },
+        {
+          "identityLrlId": 5691,
+          "session": "86R",
+          "tloSessionMemberId": "A2060",
+          "reportMemberName": "Rep. Sergio Muñoz, Jr.",
+          "reportEntryCount": 55,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2060&ID=author&LegSess=86R",
+            "bytes": 47983,
+            "sha256": "559f3aafeb69f736467d720021025978e056059ecca80cc7b9b8436f3997a5c8"
+          }
+        },
+        {
+          "identityLrlId": 5691,
+          "session": "87R",
+          "tloSessionMemberId": "A2060",
+          "reportMemberName": "Rep. Sergio Muñoz, Jr.",
+          "reportEntryCount": 48,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2060&ID=author&LegSess=87R",
+            "bytes": 40996,
+            "sha256": "5a10e97f142189de728dbd4237f02960fb630a9a2503bfcbf7909d878b77ca39"
+          }
+        },
+        {
+          "identityLrlId": 5691,
+          "session": "88R",
+          "tloSessionMemberId": "A2060",
+          "reportMemberName": "Rep. Sergio Muñoz, Jr.",
+          "reportEntryCount": 54,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2060&ID=author&LegSess=88R",
+            "bytes": 46769,
+            "sha256": "6788aa5f6a90b04df8b6d240a6c9e873ff83aa4d71e6998fb008c6425ab363ea"
+          }
+        },
+        {
+          "identityLrlId": 5691,
+          "session": "89R",
+          "tloSessionMemberId": "A2060",
+          "reportMemberName": "Rep. Sergio Muñoz, Jr.",
+          "reportEntryCount": 50,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2060&ID=author&LegSess=89R",
+            "bytes": 43011,
+            "sha256": "2c373e669374dc79093042eb4855143bbc0ca318a31271a88805a4a6da3ab084"
+          }
+        },
+        {
+          "identityLrlId": 116,
+          "session": "86R",
+          "tloSessionMemberId": "A2625",
+          "reportMemberName": "Rep. Yvonne Davis",
+          "reportEntryCount": 89,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2625&ID=author&LegSess=86R",
+            "bytes": 75131,
+            "sha256": "baf285e7d1867e3fbebf58bcd16ff94cc8528bb8162770a8e1197ca4321c27eb"
+          }
+        },
+        {
+          "identityLrlId": 116,
+          "session": "87R",
+          "tloSessionMemberId": "A2625",
+          "reportMemberName": "Rep. Yvonne Davis",
+          "reportEntryCount": 46,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2625&ID=author&LegSess=87R",
+            "bytes": 39429,
+            "sha256": "ef8c805e58d0b154917ffe197a78db3cdfd07ad6732e902006d0b65b6f19ce5b"
+          }
+        },
+        {
+          "identityLrlId": 116,
+          "session": "88R",
+          "tloSessionMemberId": "A2625",
+          "reportMemberName": "Rep. Yvonne Davis",
+          "reportEntryCount": 67,
+          "matchingMeasures": [
+            {
+              "measureKey": "tx:88r:HB2843",
+              "disposition": "already_in_ledger"
+            },
+            {
+              "measureKey": "tx:88r:HJR155",
+              "disposition": "already_in_ledger"
+            }
+          ],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2625&ID=author&LegSess=88R",
+            "bytes": 57694,
+            "sha256": "7c12c67ea8a7b23bb722185ac56671a531625c0634289b8f58d255b17f215187"
+          }
+        },
+        {
+          "identityLrlId": 116,
+          "session": "89R",
+          "tloSessionMemberId": "A2625",
+          "reportMemberName": "Rep. Yvonne Davis",
+          "reportEntryCount": 45,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2625&ID=author&LegSess=89R",
+            "bytes": 38522,
+            "sha256": "3e249fc4bff91a78e094330ef5294af0bfd9aefeb693d2d8df8676f992b891a3"
+          }
+        },
+        {
+          "identityLrlId": 123,
+          "session": "86R",
+          "tloSessionMemberId": "A2650",
+          "reportMemberName": "Rep. Harold V. Dutton, Jr.",
+          "reportEntryCount": 140,
+          "matchingMeasures": [
+            {
+              "measureKey": "tx:86r:HJR49",
+              "disposition": "new_verified_authorship"
+            }
+          ],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2650&ID=author&LegSess=86R",
+            "bytes": 117674,
+            "sha256": "a23123e01c6b04743533eeaad2ed23fe7e3bd5c3c4d592f7ef855373cb9c8047"
+          }
+        },
+        {
+          "identityLrlId": 123,
+          "session": "87R",
+          "tloSessionMemberId": "A2650",
+          "reportMemberName": "Rep. Harold V. Dutton, Jr.",
+          "reportEntryCount": 129,
+          "matchingMeasures": [
+            {
+              "measureKey": "tx:87r:HB1121",
+              "disposition": "already_in_ledger"
+            },
+            {
+              "measureKey": "tx:87r:HJR68",
+              "disposition": "already_in_ledger"
+            }
+          ],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2650&ID=author&LegSess=87R",
+            "bytes": 111714,
+            "sha256": "f75a6e235c81e05dcd763e388ccb8ebaa46102d8834ee681cb32da68c5d075be"
+          }
+        },
+        {
+          "identityLrlId": 123,
+          "session": "88R",
+          "tloSessionMemberId": "A2650",
+          "reportMemberName": "Rep. Harold V. Dutton, Jr.",
+          "reportEntryCount": 164,
+          "matchingMeasures": [
+            {
+              "measureKey": "tx:88r:HJR105",
+              "disposition": "already_in_ledger"
+            }
+          ],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2650&ID=author&LegSess=88R",
+            "bytes": 138570,
+            "sha256": "ff5cbf9c8c9c51040ca944aba4bb9e6353f7ba6d2dc1aae7b565d055b9d85419"
+          }
+        },
+        {
+          "identityLrlId": 123,
+          "session": "89R",
+          "tloSessionMemberId": "A2650",
+          "reportMemberName": "Rep. Harold V. Dutton, Jr.",
+          "reportEntryCount": 132,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2650&ID=author&LegSess=89R",
+            "bytes": 111242,
+            "sha256": "e970c45386ef2e534e42d37f624fb84f5615b491ee5b2b404f6178667c3e6262"
+          }
+        },
+        {
+          "identityLrlId": 179,
+          "session": "86R",
+          "tloSessionMemberId": "A1250",
+          "reportMemberName": "Sen. Juan Hinojosa",
+          "reportEntryCount": 167,
+          "matchingMeasures": [],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A1250&ID=author&LegSess=86R",
+            "bytes": 141080,
+            "sha256": "2754a1162e4ddb4b12bd41c069b805a0b0e2997461cacfad899c3b994a9bc2b9"
+          }
+        },
+        {
+          "identityLrlId": 179,
+          "session": "87R",
+          "tloSessionMemberId": "A1250",
+          "reportMemberName": "Sen. Juan Hinojosa",
+          "reportEntryCount": 153,
+          "matchingMeasures": [
+            {
+              "measureKey": "tx:87r:SB736",
+              "disposition": "new_verified_authorship"
+            },
+            {
+              "measureKey": "tx:87r:SJR39",
+              "disposition": "new_verified_authorship"
+            }
+          ],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A1250&ID=author&LegSess=87R",
+            "bytes": 132461,
+            "sha256": "52722686f47b5abe268c48e590957a2e2ee82b01ac6e0fb9843b8d5f82360765"
+          }
+        },
+        {
+          "identityLrlId": 179,
+          "session": "88R",
+          "tloSessionMemberId": "A1250",
+          "reportMemberName": "Sen. Juan Hinojosa",
+          "reportEntryCount": 172,
+          "matchingMeasures": [
+            {
+              "measureKey": "tx:88r:SB2633",
+              "disposition": "new_verified_authorship"
+            },
+            {
+              "measureKey": "tx:88r:SB715",
+              "disposition": "already_in_ledger"
+            },
+            {
+              "measureKey": "tx:88r:SJR39",
+              "disposition": "already_in_ledger"
+            }
+          ],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A1250&ID=author&LegSess=88R",
+            "bytes": 146857,
+            "sha256": "278ff8d9b66db91c4f5f27e71660bb64ce9d4d06c1e2312b16acd6ef4ed08bcc"
+          }
+        },
+        {
+          "identityLrlId": 179,
+          "session": "89R",
+          "tloSessionMemberId": "A1250",
+          "reportMemberName": "Sen. Juan Hinojosa",
+          "reportEntryCount": 184,
+          "matchingMeasures": [
+            {
+              "measureKey": "tx:89r:SJR65",
+              "disposition": "already_in_ledger"
+            }
+          ],
+          "source": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A1250&ID=author&LegSess=89R",
+            "bytes": 157590,
+            "sha256": "80e7bfeba9ed7837fdc6492ae20ec5971e1f069c16d734331486549fa095763d"
+          }
+        }
+      ],
+      "historicalAuthorship": [
+        {
+          "seatKey": "us-tx:90r:house:142",
+          "identityLrlId": 123,
+          "measureKey": "tx:86r:HJR49",
+          "versionKey": "tx:86r:HJR49:I",
+          "role": "primary_author",
+          "documentedDate": "2019-01-22",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "limited_casino_authorization",
+          "scope": "Constitutional amendment authorizing up to five casinos, one per named county (Bexar, Dallas, El Paso, Galveston, Harris) subject to local voter approval; net regulation and taxation revenue for prekindergarten. Not a sports-wagering proposal.",
+          "lastActionOn": "2019-02-25",
+          "lastAction": "referred_to_licensing_and_administrative_procedures",
+          "sourceUrl": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=86R&Bill=HJR49",
+          "billTextUrl": "https://capitol.texas.gov/tlodocs/86R/billtext/pdf/HJ00049I.PDF",
+          "authorSource": {
+            "url": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=86R&Bill=HJR49",
+            "bytes": 39407,
+            "sha256": "47569051a4cb631b6a9c9f982b5c9eb08f03b13500a34dcd360e5022cd25ce7f"
+          },
+          "historySource": {
+            "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=86R&Bill=HJR49",
+            "bytes": 43160,
+            "sha256": "d1399fc62d1806655c21ca71da914b30e7011cc95376befcbebfe5531a730c67"
+          },
+          "versionIndexSource": {
+            "url": "https://capitol.texas.gov/BillLookup/Text.aspx?LegSess=86R&Bill=HJR49",
+            "bytes": 43582,
+            "sha256": "272ca1a960832eac18a66dab99a749590ec79d8ae163d14ec7c40482fbb93432"
+          },
+          "billPdfSource": {
+            "url": "https://capitol.texas.gov/tlodocs/86R/billtext/pdf/HJ00049I.PDF",
+            "bytes": 47687,
+            "sha256": "e9939c5b908d78c85322f6b97e6c8bf128be29a5137dea80f07c124ae521c0df"
+          },
+          "authorReportSource": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A2650&ID=author&LegSess=86R",
+            "bytes": 117674,
+            "sha256": "a23123e01c6b04743533eeaad2ed23fe7e3bd5c3c4d592f7ef855373cb9c8047"
+          },
+          "tloSessionMemberId": "A2650"
+        },
+        {
+          "seatKey": "us-tx:90r:senate:20",
+          "identityLrlId": 179,
+          "measureKey": "tx:87r:SB736",
+          "versionKey": "tx:87r:SB736:I",
+          "role": "primary_author",
+          "documentedDate": "2021-02-23",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "mobile_and_retail_sports_wagering_implementation",
+          "scope": "Introduced Section 2005.002 definitions (10), (19), (25) and (29) expressly cover mobile and in-person wagering. Section 7 conditions effectiveness on voter approval of constitutional authorization. Includes both channels, not a mobile-only bill.",
+          "lastActionOn": "2021-03-11",
+          "lastAction": "referred_to_business_and_commerce",
+          "sourceUrl": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=87R&Bill=SB736",
+          "billTextUrl": "https://capitol.texas.gov/tlodocs/87R/billtext/pdf/SB00736I.PDF",
+          "authorSource": {
+            "url": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=87R&Bill=SB736",
+            "bytes": 39678,
+            "sha256": "6a140e569f100e0217e87b0144266771f24c3efe55d4880777ab8398752e8249"
+          },
+          "historySource": {
+            "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=87R&Bill=SB736",
+            "bytes": 44053,
+            "sha256": "b8ae886e4554564d8a03ec52543821f5bd7d72b5356415b8038b759377a70922"
+          },
+          "versionIndexSource": {
+            "url": "https://capitol.texas.gov/BillLookup/Text.aspx?LegSess=87R&Bill=SB736",
+            "bytes": 44003,
+            "sha256": "df273d2289a78dc2689329e2842000f3b8acb23ba0d70d535e510393c24ebbde"
+          },
+          "billPdfSource": {
+            "url": "https://capitol.texas.gov/tlodocs/87R/billtext/pdf/SB00736I.PDF",
+            "bytes": 248515,
+            "sha256": "6e4d9d47c724c0cecf8b006160ac7a31ce663c2f79846c9ce125fe2923e7525c"
+          },
+          "authorReportSource": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A1250&ID=author&LegSess=87R",
+            "bytes": 132461,
+            "sha256": "52722686f47b5abe268c48e590957a2e2ee82b01ac6e0fb9843b8d5f82360765"
+          },
+          "tloSessionMemberId": "A1250"
+        },
+        {
+          "seatKey": "us-tx:90r:senate:20",
+          "identityLrlId": 179,
+          "measureKey": "tx:87r:SJR39",
+          "versionKey": "tx:87r:SJR39:I",
+          "role": "primary_author",
+          "documentedDate": "2021-02-23",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "sports_wagering_constitutional_authorization",
+          "scope": "Authorizes legislature to regulate wagering on sporting events; does not independently specify mobile or in-person mechanics. Paired SB736 supplies both.",
+          "lastActionOn": "2021-03-11",
+          "lastAction": "referred_to_business_and_commerce",
+          "sourceUrl": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=87R&Bill=SJR39",
+          "billTextUrl": "https://capitol.texas.gov/tlodocs/87R/billtext/pdf/SJ00039I.PDF",
+          "authorSource": {
+            "url": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=87R&Bill=SJR39",
+            "bytes": 39678,
+            "sha256": "0e969941149797c81316644ac248c7c931fee1b87a131a6be7dc2c05f57780f6"
+          },
+          "historySource": {
+            "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=87R&Bill=SJR39",
+            "bytes": 43737,
+            "sha256": "439e17c203ce134c66e3de51fb6ab2620eaa64721406efe4c66f73a2f874e2a6"
+          },
+          "versionIndexSource": {
+            "url": "https://capitol.texas.gov/BillLookup/Text.aspx?LegSess=87R&Bill=SJR39",
+            "bytes": 44003,
+            "sha256": "e5c9bcc8d727c77d835651fcc93c21197347141eb177b2e60bd7892ea64ad8ce"
+          },
+          "billPdfSource": {
+            "url": "https://capitol.texas.gov/tlodocs/87R/billtext/pdf/SJ00039I.PDF",
+            "bytes": 106848,
+            "sha256": "ee14e4ffcf56fd5a73faf7286ec5e4584f0f1d40e46bbf9eb552a30f9132a5be"
+          },
+          "authorReportSource": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A1250&ID=author&LegSess=87R",
+            "bytes": 132461,
+            "sha256": "52722686f47b5abe268c48e590957a2e2ee82b01ac6e0fb9843b8d5f82360765"
+          },
+          "tloSessionMemberId": "A1250"
+        },
+        {
+          "seatKey": "us-tx:90r:senate:20",
+          "identityLrlId": 179,
+          "measureKey": "tx:88r:SB2633",
+          "versionKey": "tx:88r:SB2633:I",
+          "role": "primary_author",
+          "documentedDate": "2023-05-16",
+          "dateKind": "authorship_action",
+          "kind": "authorship_not_vote",
+          "topic": "horse_and_greyhound_racing_regulation",
+          "scope": "Introduced text authorizes applicable grants, raises the racing fund surplus transfer threshold from $750,000 to $2 million, changes licensing administration, and repeals specified Racing Act provisions. Administrative racing legislation, not sports wagering or casino legalization.",
+          "lastActionOn": "2023-05-18",
+          "lastAction": "left_pending_in_state_affairs",
+          "sourceUrl": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=88R&Bill=SB2633",
+          "billTextUrl": "https://capitol.texas.gov/tlodocs/88R/billtext/pdf/SB02633I.PDF",
+          "authorSource": {
+            "url": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=88R&Bill=SB2633",
+            "bytes": 39422,
+            "sha256": "946438eda6691ede18d84bff7ab44b1a456b9a43c69be7ec8e09f195d1680c13"
+          },
+          "historySource": {
+            "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=88R&Bill=SB2633",
+            "bytes": 45219,
+            "sha256": "8f314af347c39d3b13c3a21f9c013bac4cd4f8b61738000869632dcc1f933139"
+          },
+          "versionIndexSource": {
+            "url": "https://capitol.texas.gov/BillLookup/Text.aspx?LegSess=88R&Bill=SB2633",
+            "bytes": 43607,
+            "sha256": "5f5b14ec261a802937b9d7831c74e2427b5d29e26c026b789316844345dd8dfa"
+          },
+          "billPdfSource": {
+            "url": "https://capitol.texas.gov/tlodocs/88R/billtext/pdf/SB02633I.PDF",
+            "bytes": 107747,
+            "sha256": "8725954ec853ee3cd96054db6505d17fa6496dfcb04c5731f5e24b44e9776801"
+          },
+          "authorReportSource": {
+            "url": "https://capitol.texas.gov/reports/report.aspx?Code=A1250&ID=author&LegSess=88R",
+            "bytes": 146857,
+            "sha256": "278ff8d9b66db91c4f5f27e71660bb64ce9d4d06c1e2312b16acd6ef4ed08bcc"
+          },
+          "tloSessionMemberId": "A1250"
+        }
+      ],
+      "counts": {
+        "memberCount": 5,
+        "reportCount": 18,
+        "reportEntryCount": 1838,
+        "matchingMeasureRoles": 12,
+        "previouslyRecordedRoles": 8,
+        "newHistoricalAuthorRoles": 4,
+        "campaignSourcesRecovered": 0
+      },
+      "campaignSourceRecheck": [
+        {
+          "identityLrlId": 5882,
+          "url": "https://christian4tx.com/",
+          "observed": "http_404",
+          "disposition": "campaign_pages_not_verified"
+        },
+        {
+          "identityLrlId": 179,
+          "url": "https://senatorhinojosa.com/",
+          "observed": "http_503",
+          "disposition": "campaign_pages_not_verified"
+        }
+      ],
+      "archiveNote": "Internet Archive CDX requests for both identified domains returned Temporarily Offline HTML instead of capture indexes. Previously verified alternate original records and all five campaign-source exceptions remain unchanged."
+    },
     "exclusions": [
       "No inferred position from campaign silence, donations, endorsements, or allegations in opposition materials.",
       "No stance recorded from unmatched or inaccessible sources. No candidate-site mobile-specific, casino-specific or prediction-market stance verified in this bounded pass.",

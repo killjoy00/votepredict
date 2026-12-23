@@ -103,6 +103,52 @@ def verify(p):
         receipt(a['authorReportSource'], CAPITOL)
         assert 'Code=' + code in a['authorReportSource']['url']
         assert not any(e['measureKey'] == version['measureKey'] for e in p['historicalEvents'])
+    # Bounded official author-report screen for the five unresolved campaign-source seats.
+    candidates = p['candidateGamblingEvidence']
+    gap = candidates['campaignGapHistoricalAuthorScreen']
+    assert gap['reviewedOn'] == '2026-12-23' and gap['captionKeywordPattern'] == screen['captionKeywordPattern']
+    expected_sessions = {(i, f'{y}R') for i in (5691, 116, 123, 179) for y in range(86, 90)}
+    expected_sessions |= {(5882, '88R'), (5882, '89R')}
+    reports = {(r['identityLrlId'], r['session']): r for r in gap['reports']}
+    assert len(reports) == len(gap['reports']) == 18 and set(reports) == expected_sessions
+    prior_roles = {(r['identityLrlId'], r['measureKey'])
+                   for r in candidates['campaignLeadGapFollowUp']['historicalAuthorship']}
+    matched_roles = {}
+    for (lrl, session), report in reports.items():
+        receipt(report['source'], CAPITOL)
+        assert 'Code=' + report['tloSessionMemberId'] in report['source']['url']
+        assert 'LegSess=' + session in report['source']['url'] and report['reportEntryCount'] > 0
+        assert report['reportMemberName']
+        for match in report['matchingMeasures']:
+            key = (lrl, match['measureKey'])
+            assert key not in matched_roles and match['measureKey'].startswith(f'tx:{session.lower()}:')
+            assert match['disposition'] == ('already_in_ledger' if key in prior_roles else 'new_verified_authorship')
+            matched_roles[key] = match['disposition']
+    assert sum(r['reportEntryCount'] for r in reports.values()) == 1838
+    assert len(matched_roles) == 12 and len(set(matched_roles) & prior_roles) == 8
+    expected_roles = {
+        (123, 'tx:86r:HJR49'): ('2019-01-22', '2019-02-25', 'limited_casino_authorization', 'referred_to_licensing_and_administrative_procedures'),
+        (179, 'tx:87r:SB736'): ('2021-02-23', '2021-03-11', 'mobile_and_retail_sports_wagering_implementation', 'referred_to_business_and_commerce'),
+        (179, 'tx:87r:SJR39'): ('2021-02-23', '2021-03-11', 'sports_wagering_constitutional_authorization', 'referred_to_business_and_commerce'),
+        (179, 'tx:88r:SB2633'): ('2023-05-16', '2023-05-18', 'horse_and_greyhound_racing_regulation', 'left_pending_in_state_affairs'),
+    }
+    assert unique(gap['historicalAuthorship'], lambda r:(r['identityLrlId'], r['measureKey'])) == set(expected_roles)
+    assert set(matched_roles) - prior_roles == set(expected_roles)
+    for role in gap['historicalAuthorship']:
+        key = (role['identityLrlId'], role['measureKey'])
+        assert (role['documentedDate'], role['lastActionOn'], role['topic'], role['lastAction']) == expected_roles[key]
+        assert role['role'] == 'primary_author' and role['kind'] == 'authorship_not_vote'
+        assert role['versionKey'] == role['measureKey'] + ':I'
+        report = reports[(role['identityLrlId'], role['measureKey'].split(':')[1].upper())]
+        assert role['authorReportSource'] == report['source'] and role['tloSessionMemberId'] == report['tloSessionMemberId']
+        for k in ('authorSource', 'historySource', 'versionIndexSource', 'billPdfSource'):
+            receipt(role[k], CAPITOL)
+        assert role['sourceUrl'] == role['authorSource']['url'] and role['billTextUrl'] == role['billPdfSource']['url']
+        assert not any(e['measureKey'] == role['measureKey'] for e in p['historicalEvents'])
+    assert gap['counts'] == dict(memberCount=5, reportCount=18, reportEntryCount=1838, matchingMeasureRoles=12,
+                                 previouslyRecordedRoles=8, newHistoricalAuthorRoles=4, campaignSourcesRecovered=0)
+    assert {r['identityLrlId'] for r in gap['campaignSourceRecheck']} == {5882, 179}
+    assert all(r['disposition'] == 'campaign_pages_not_verified' for r in gap['campaignSourceRecheck'])
     evt = unique(p['historicalEvents'], lambda r:r['key'])
     assert len(evt) == 14
     historical = Counter()
