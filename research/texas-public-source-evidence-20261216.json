@@ -10,6 +10,40 @@
   "completeness": "Bounded filed-caption screen and identified historical comparators. Each vote is on the cited historical version and event only. Unknown tenure remains unknown.",
   "prefileVersions": [
     {
+      "key": "tx:90r:HB598:I",
+      "measureKey": "tx:90r:HB598",
+      "caption": "Relating to the regulation of prediction-market event contracts and related operator requirements; providing civil penalties.",
+      "filedOn": "2026-11-09",
+      "actionStatus": "prefiled_not_enacted",
+      "versionLabel": "Introduced",
+      "publicPostingTimestamp": null,
+      "policy": {
+        "exactProposal": "Prohibit specified event contracts for users physically located in Texas and impose geolocation, age-21 verification, advertising restrictions and civil enforcement on operators. Expressly does not authorize gambling or sports wagering.",
+        "printedPagesInclusive": [
+          [
+            1,
+            7
+          ]
+        ],
+        "topic": "prediction_market_event_contract_operator_restrictions"
+      },
+      "historySource": {
+        "bytes": 41218,
+        "sha256": "8decda0d14b168664ee1a359eb93c789385b9a9a9b542720880868a6efd01df1",
+        "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB598"
+      },
+      "versionIndexSource": {
+        "bytes": 43583,
+        "sha256": "c6a47fd9fbf2fb03db7ee949239368b05882a86de335361fab4975b731cb7dbf",
+        "url": "https://capitol.texas.gov/BillLookup/Text.aspx?LegSess=90R&Bill=HB598"
+      },
+      "source": {
+        "bytes": 124290,
+        "sha256": "59c92f63495a575415396561e9b2ae8979a51ec7ba7028157c94197fa271a083",
+        "url": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB00598I.PDF"
+      }
+    },
+    {
       "key": "tx:90r:HB1031:I",
       "measureKey": "tx:90r:HB1031",
       "caption": "Relating to the definitions of bet and paid fantasy sports league for gambling criminal offenses purposes.",
@@ -593,6 +627,21 @@
     }
   ],
   "authorRoles": [
+    {
+      "key": "tx:90r:HB598:I:primary_author:5894",
+      "versionKey": "tx:90r:HB598:I",
+      "role": "primary_author",
+      "roleFiledOn": "2026-11-09",
+      "displayLabel": "Bhojani",
+      "identityLrlId": 5894,
+      "source": {
+        "bytes": 39409,
+        "sha256": "d659d9385f7973782b20568a015924a2ece0f2dee0662b22f06b89f190c27764",
+        "url": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=90R&Bill=HB598"
+      },
+      "tloSessionMemberId": "A4115",
+      "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=90"
+    },
     {
       "key": "tx:90r:HB1031:I:primary_author:5775",
       "versionKey": "tx:90r:HB1031:I",

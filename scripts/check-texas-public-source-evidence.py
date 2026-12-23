@@ -69,6 +69,14 @@ def verify(p):
         assert PUBLIC_LRL.fullmatch(str(a['identityLrlId'])) and re.fullmatch(r'[A-Z]\d{4}',a['tloSessionMemberId'])
         receipt(a['source'], CAPITOL)
         url(a['memberPublicSource'], LRL)
+    assert 'tx:90r:HB598:I' in prefiles
+    hb598 = next(r for r in p['prefileVersions'] if r['key'] == 'tx:90r:HB598:I')
+    assert hb598['policy']['topic'] == 'prediction_market_event_contract_operator_restrictions'
+    assert hb598['filedOn'] == '2026-11-09'
+    author598 = [a for a in p['authorRoles'] if a['versionKey'] == hb598['key']]
+    assert len(author598) == 1 and (author598[0]['role'], author598[0]['identityLrlId'],
+                                  author598[0]['tloSessionMemberId'], author598[0]['roleFiledOn']) == (
+                                      'primary_author', 5894, 'A4115', hb598['filedOn'])
     evt = unique(p['historicalEvents'], lambda r:r['key'])
     assert len(evt) == 14
     historical = Counter()
@@ -449,7 +457,7 @@ def verify(p):
     assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
     assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
     assert (len(prefiles),len(p['authorRoles']),historical.total(),
-            len(p['priorOfficeEvidence'])) == (17,19,1679,18)
+            len(p['priorOfficeEvidence'])) == (18,20,1679,18)
     return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
             'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
             'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],
