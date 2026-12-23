@@ -70,7 +70,7 @@ def verify(p):
         receipt(a['source'], CAPITOL)
         url(a['memberPublicSource'], LRL)
     evt = unique(p['historicalEvents'], lambda r:r['key'])
-    assert len(evt) == 9
+    assert len(evt) == 11
     historical = Counter()
     complete_roll_keys = {
         'tx:88r:house:journal-record:1442',
@@ -85,11 +85,12 @@ def verify(p):
     historical_roster = {r[2]: tuple(r[:3]) for r in identity_roll['namedVotes']}
     assert set(historical_roster) == set(range(1, 151)) - {2}
     for e in p['historicalEvents']:
-        assert re.fullmatch(r'tx:(?:88r|89r):house:journal-record:\d+', e['key'])
+        assert re.fullmatch(r'tx:(?:(?:88r|89r):house:journal-record:\d+|89r:senate:journal:2025-05-15:SB3070:floor-amendment-[24])', e['key'])
         assert re.fullmatch(r'tx:(?:88r|89r):(?:HB|SB|HJR|SJR)\d+', e['measureKey'])
         assert e['eventType'] in {'third_reading_final_house_adoption', 'third_reading_final_house_passage',
                                   'second_reading_passage_to_engrossment','amendment_adoption_not_bill_passage',
-                                  'motion_to_table_amendment_not_bill_passage'}
+                                  'motion_to_table_amendment_not_bill_passage',
+                                  'senate_viva_voce_amendment_adopted_with_named_dissent'}
         assert e['namedRowsLimitedToVerifiedHistoricalIdentities'] is True
         assert e['namedVoteColumns'] == ['publicLrlId','historicalTloMemberId','historicalDistrict','printedJournalName','recordedVote']
         receipt(e['source'], JOURNALS)
@@ -241,6 +242,23 @@ def verify(p):
                        for (i,d,name,_), (_,_,recorded) in zip(intent,expected,strict=True))
             if not substitute:
                 assert e['thirdReadingJournalPageUrl'] == anchor['sourcePageUrl']
+        if ':senate:' in e['key']:
+            assert e['measureKey'] == 'tx:89r:SB3070'
+            assert e['date'] == '2025-05-15' and e['votingMethod'] == 'viva_voce'
+            assert e['eventType'] == 'senate_viva_voce_amendment_adopted_with_named_dissent'
+            assert e['otherMembersDeemedYeaByJournal'] is True and e['namedAttributionLimit']
+            assert dict(c) == e['printedCounts'] == {'nay':1}
+            name, code, district, lrl, page = (
+                ('Cook','A1365',15,5907,2173) if e['key'].endswith('-2') else ('Eckhardt','A1325',14,5858,2175)
+            )
+            assert e['sourcePrintedPage'] == page and e['namedVotes'] == [[lrl,code,district,name,'nay']]
+            ref = next(r for r in p['identityReferences'] if r['lrlId'] == lrl)
+            assert ref['seatReference90R'] is None
+            assert any(m['session'] == '89R' and m['historicalDistrict'] == district
+                       and m['historicalChamber'] == 'senate'
+                       and m['officialMemberPage'].endswith(f'Leg=89&Chamber=S&Code={code}')
+                       for m in ref['historicalMemberPages'])
+            receipt(e['independentJournalEdition'], JOURNALS)
         historical.update(c)
     for r in p['historicalAggregateOnly']:
         assert r['namedAttributionsEmitted'] == 0 and 'namedVotes' not in r
@@ -292,7 +310,7 @@ def verify(p):
     assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
     assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
     assert (len(prefiles),len(p['authorRoles']),historical.total(),
-            len(p['priorOfficeEvidence'])) == (17,19,1346,18)
+            len(p['priorOfficeEvidence'])) == (17,19,1348,18)
     return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
             'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
             'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],
