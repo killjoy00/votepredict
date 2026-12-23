@@ -881,6 +881,142 @@
   ],
   "historicalEvents": [
     {
+      "key": "tx:89r:senate:journal:2025-02-27:SB28:floor-amendment-1",
+      "measureKey": "tx:89r:SB28",
+      "date": "2025-02-27",
+      "eventType": "senate_floor_amendment_failed_on_record_vote",
+      "exactProposalAtEvent": "Roland Gutierrez proposed exempting instant-ticket lottery games from the bill’s telephone, internet and mobile internet lottery restrictions. Amendment failed; this is not a vote on final passage or any other form of gambling.",
+      "source": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ02-27-F.HTM",
+        "bytes": 37791,
+        "sha256": "c109cbc1502427ef1d15e521a6c636fee5ac573ed0b7ff4b8c0a51c6fdf20568"
+      },
+      "sourcePageUrl": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ02-27-F.PDF#page=6",
+      "sourcePrintedPage": 364,
+      "printedCounts": {
+        "yea": 11,
+        "nay": 20
+      },
+      "historicalProposalTextUrl": "https://capitol.texas.gov/tlodocs/89R/amendments/html/SB00028S2F1.HTM",
+      "historicalActionsUrl": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB28&LegSess=89R",
+      "namedVoteColumns": [
+        "publicLrlId",
+        "historicalTloMemberId",
+        "historicalDistrict",
+        "printedJournalName",
+        "recordedVote"
+      ],
+      "namedRowsLimitedToVerifiedHistoricalIdentities": true,
+      "totalNamedRows": 31,
+      "historicalRosterSeatCount": 31,
+      "vacantHistoricalDistricts": [],
+      "independentJournalEdition": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ02-27-F.PDF",
+        "bytes": 190261,
+        "sha256": "96aa33dc0867f7b8980339321c85ff8f5cdb3a6c1969c9f730e0137d43f01747"
+      },
+      "identityRosterSources": {
+        "tloSessionDirectory": {
+          "url": "https://capitol.texas.gov/Members/Members.aspx?Chamber=S",
+          "bytes": 22542,
+          "sha256": "3c122a3e3a518c69c0e850a77d0d250f5c10cda213844dd72d74b6de4979f2fe"
+        },
+        "lrlSessionRoster": {
+          "url": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=89",
+          "bytes": 43307,
+          "sha256": "a9272098155d07aed8b66029bb7a3f094611372b80a2061581467f74ee4cfb08"
+        },
+        "lrlHistoricalDistrictFallbacks": {
+          "5858": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5858",
+            "bytes": 60057,
+            "sha256": "6c230e7d205bea549a697b138b4acb69fa60e5373538969ab13aa5555e57d10a"
+          },
+          "5842": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5842",
+            "bytes": 59157,
+            "sha256": "661df39a57e21102b5706442323ae8dcea7dc7a0b9097f157871c7c5da84670e"
+          },
+          "5678": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5678",
+            "bytes": 95961,
+            "sha256": "28939e1bf96ae49c05482b71f476eb6b60f6c652a8ebb891680ca03f130597c4"
+          },
+          "5625": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5625",
+            "bytes": 102283,
+            "sha256": "2838f4d6827b979c02671aaf4321acf9973df1d4d95b7af6b5389deb9f0cc79f"
+          },
+          "5645": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5645",
+            "bytes": 90192,
+            "sha256": "9f0abd9b37a54e2c6270c72bbd1c292803f858b7830976970c905b14790c2eef"
+          }
+        }
+      },
+      "proposerIdentityLrlId": 5651,
+      "engrossmentDisposition": {
+        "votingMethod": "viva_voce",
+        "otherMembersDeemedYeaByJournal": true,
+        "namedAttributionsEmitted": 0
+      },
+      "houseDisposition": {
+        "date": "2025-05-06",
+        "disposition": "left_pending_without_objection",
+        "recordedPolicyVote": false,
+        "noHouseFloorVoteInOfficialHistory": true,
+        "history": {
+          "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB28&LegSess=89R",
+          "bytes": 61874,
+          "sha256": "18e11bc9e322c768ac762286962b156f9b6d7e1d1cf21145aa0d24c2efa07906"
+        },
+        "minutesHtml": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/minutes/html/C3502025050610301.HTM",
+          "bytes": 42486,
+          "sha256": "c1f34ef6d7e8881becdcdd5aa5930d73e191d72338f68ab836494b785a251dab"
+        },
+        "minutesPdf": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/minutes/pdf/C3502025050610301.PDF",
+          "bytes": 45724,
+          "sha256": "cbc5bf519523646d6b93f22381970deaedce895263d33800348784f4e502db90"
+        },
+        "sourcePageUrl": "https://capitol.texas.gov/tlodocs/89R/minutes/pdf/C3502025050610301.PDF#page=6"
+      },
+      "namedVotes": [
+        [43, "A1700", 21, "Zaffirini", "yea"],
+        [45, "A1625", 23, "West", "yea"],
+        [179, "A1250", 20, "J. Hinojosa", "yea"],
+        [192, "A1345", 10, "King", "nay"],
+        [195, "A1105", 18, "Kolkhorst", "nay"],
+        [210, "A1110", 26, "Menéndez", "yea"],
+        [5544, "A1135", 1, "Hughes", "nay"],
+        [5625, "A1040", 4, "Creighton", "nay"],
+        [5630, "A1355", 12, "Parker", "nay"],
+        [5631, "A1400", 3, "Nichols", "nay"],
+        [5632, "A1115", 13, "Miles", "yea"],
+        [5645, "A1015", 9, "Hancock", "nay"],
+        [5651, "A1335", 19, "Gutierrez", "yea"],
+        [5670, "A1315", 6, "Alvarado", "yea"],
+        [5673, "A1260", 17, "Huffman", "nay"],
+        [5678, "A1080", 22, "Birdwell", "nay"],
+        [5685, "A1025", 5, "Schwertner", "nay"],
+        [5705, "A1045", 28, "Perry", "nay"],
+        [5720, "A1010", 25, "Campbell", "nay"],
+        [5763, "A1050", 2, "Hall", "nay"],
+        [5764, "A1055", 7, "Bettencourt", "nay"],
+        [5776, "A1330", 29, "Blanco", "yea"],
+        [5822, "A1195", 24, "Flores", "nay"],
+        [5826, "A1350", 11, "Middleton", "nay"],
+        [5842, "A1265", 16, "Johnson", "yea"],
+        [5847, "A1285", 8, "Paxton", "nay"],
+        [5858, "A1325", 14, "Eckhardt", "yea"],
+        [5902, "A1375", 31, "Sparks", "nay"],
+        [5907, "A1365", 15, "Cook", "yea"],
+        [5910, "A1385", 27, "A. Hinojosa", "nay"],
+        [5920, "A1380", 30, "Hagenbuch", "nay"]
+      ]
+    },
+    {
       "key": "tx:89r:house:journal-record:3632",
       "measureKey": "tx:89r:SB1346",
       "date": "2025-05-26",
@@ -3501,6 +3637,54 @@
   ],
   "historicalAggregateOnly": [
     {
+      "date": "2025-02-27",
+      "event": "senate_rules_suspension_for_third_reading",
+      "measure": "SB28",
+      "namedAttributionsEmitted": 0,
+      "printedTotals": {
+        "yea": 31,
+        "nay": 0
+      },
+      "session": "89R",
+      "source": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ02-27-F.PDF#page=6",
+      "sourcePrintedPage": 364,
+      "officialJournalHtml": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ02-27-F.HTM",
+        "bytes": 37791,
+        "sha256": "c109cbc1502427ef1d15e521a6c636fee5ac573ed0b7ff4b8c0a51c6fdf20568"
+      },
+      "officialJournalPdf": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ02-27-F.PDF",
+        "bytes": 190261,
+        "sha256": "96aa33dc0867f7b8980339321c85ff8f5cdb3a6c1969c9f730e0137d43f01747"
+      },
+      "attributionLimit": "Only an aggregate tally appears in this journal action; no named individual ballots emitted."
+    },
+    {
+      "date": "2025-02-27",
+      "event": "senate_third_reading_final_passage",
+      "measure": "SB28",
+      "namedAttributionsEmitted": 0,
+      "printedTotals": {
+        "yea": 31,
+        "nay": 0
+      },
+      "session": "89R",
+      "source": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ02-27-F.PDF#page=6",
+      "sourcePrintedPage": 364,
+      "officialJournalHtml": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ02-27-F.HTM",
+        "bytes": 37791,
+        "sha256": "c109cbc1502427ef1d15e521a6c636fee5ac573ed0b7ff4b8c0a51c6fdf20568"
+      },
+      "officialJournalPdf": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ02-27-F.PDF",
+        "bytes": 190261,
+        "sha256": "96aa33dc0867f7b8980339321c85ff8f5cdb3a6c1969c9f730e0137d43f01747"
+      },
+      "attributionLimit": "Only an aggregate tally appears in this journal action; no named individual ballots emitted."
+    },
+    {
       "date": "2025-04-10",
       "event": "senate_second_reading_passage_to_engrossment",
       "measure": "SB1346",
@@ -3896,6 +4080,342 @@
     }
   ],
   "identityReferences": [
+    {
+      "lrlId": 5776,
+      "publicName": "César Blanco",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5776",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 29,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1330"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 179,
+      "publicName": "Juan \"Chuy\" Hinojosa",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=179",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 20,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1250"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5842,
+      "publicName": "Nathan Johnson",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5842",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 16,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1265"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 210,
+      "publicName": "José Menéndez",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=210",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 26,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1110"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5632,
+      "publicName": "Borris L. Miles",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5632",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 13,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1115"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 45,
+      "publicName": "Royce West",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=45",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 23,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1625"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5764,
+      "publicName": "Paul Bettencourt",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5764",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 7,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1055"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5678,
+      "publicName": "Brian Birdwell",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5678",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 22,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1080"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5720,
+      "publicName": "Donna Campbell",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5720",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 25,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1010"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5625,
+      "publicName": "Brandon Creighton",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5625",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 4,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1040"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5822,
+      "publicName": "Pete Flores",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5822",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 24,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1195"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5645,
+      "publicName": "Kelly Hancock",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5645",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 9,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1015"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5910,
+      "publicName": "Adam Hinojosa",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5910",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 27,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1385"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5673,
+      "publicName": "Joan Huffman",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5673",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 17,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1260"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5544,
+      "publicName": "Bryan Hughes",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5544",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 1,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1135"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 192,
+      "publicName": "Phil King",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=192",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 10,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1345"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 195,
+      "publicName": "Lois W. Kolkhorst",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=195",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 18,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1105"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5826,
+      "publicName": "Mayes Middleton",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5826",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 11,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1350"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5631,
+      "publicName": "Robert Nichols",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5631",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 3,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1400"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5630,
+      "publicName": "Tan Parker",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5630",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 12,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1355"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5847,
+      "publicName": "Angela Paxton",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5847",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 8,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1285"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5705,
+      "publicName": "Charles Perry",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5705",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 28,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1045"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5685,
+      "publicName": "Charles Schwertner",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5685",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 5,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1025"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5902,
+      "publicName": "Kevin Sparks",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5902",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 31,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1375"
+        }
+      ],
+      "seatReference90R": null
+    },
     {
       "lrlId": 5907,
       "publicName": "Molly Cook",
