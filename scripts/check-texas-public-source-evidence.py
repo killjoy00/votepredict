@@ -1,6 +1,7 @@
 """Validate the public-source-only Texas research artifact, without network or DB writes."""
 from collections import Counter
 from datetime import date
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -150,8 +151,35 @@ def verify(p):
     assert {r['identityLrlId'] for r in gap['campaignSourceRecheck']} == {5882, 179}
     assert all(r['disposition'] == 'campaign_pages_not_verified' for r in gap['campaignSourceRecheck'])
     evt = unique(p['historicalEvents'], lambda r:r['key'])
-    assert len(evt) == 14
+    assert len(evt) == 22
     historical = Counter()
+    sports_second_reading = {
+        'tx:88r:house:journal-record:1444': ('tx:88r:HJR102', 'amendment_failed_not_bill_passage',
+            3781, {'yea': 63, 'nay': 71, 'present_not_voting': 2, 'absent_excused': 1, 'absent_excused_committee': 5, 'absent': 7}, 1,
+            '2af27ece34812737f803e90bc55eee225ce0824c1f9f6cc0ea1d7714caea1ef9'),
+        'tx:88r:house:journal-record:1445': ('tx:88r:HJR102', 'amendment_adoption_not_bill_passage',
+            3782, {'yea': 103, 'nay': 29, 'present_not_voting': 2, 'absent_excused': 1, 'absent_excused_committee': 5, 'absent': 9}, 6,
+            'b721d93eb3c590363b5b026c2d30ef9c60f3d57cd7bf05e5f1d9f9bd1c8efccf'),
+        'tx:88r:house:journal-record:1446': ('tx:88r:HJR102', 'amendment_adoption_not_bill_passage',
+            3783, {'yea': 113, 'nay': 17, 'present_not_voting': 1, 'absent_excused': 1, 'absent_excused_committee': 5, 'absent': 12}, 4,
+            'a38bce1bed4cf6798151afe513afd00fa067e8e8d1a143c040472f109bc93864'),
+        'tx:88r:house:journal-record:1447': ('tx:88r:HJR102', 'second_reading_passage_to_engrossment',
+            3785, {'yea': 97, 'nay': 44, 'present_not_voting': 1, 'absent_excused': 1, 'absent': 6}, 5,
+            '56b64c62bbdfe415b839e094897301f5b1a202a1190e298d30cf450d2c36fc02'),
+        'tx:88r:house:journal-record:1448': ('tx:88r:HB1942', 'amendment_adoption_not_bill_passage',
+            3787, {'yea': 98, 'nay': 30, 'present_not_voting': 1, 'absent_excused': 1, 'absent': 19}, 4,
+            '1b53bc95658a437534c563018451ae493ec8f83e7c569518d64ae6f331fb982b'),
+        'tx:88r:house:journal-record:1449': ('tx:88r:HB1942', 'amendment_adoption_not_bill_passage',
+            3789, {'yea': 97, 'nay': 37, 'present_not_voting': 1, 'absent_excused': 1, 'absent': 13}, 4,
+            'd7374e7145a238ccb49e07c2b267fc154e8666dd5f3b164e9bac3f71190ee200'),
+        'tx:88r:house:journal-record:1450': ('tx:88r:HB1942', 'amendment_adoption_not_bill_passage',
+            3790, {'yea': 99, 'nay': 42, 'present_not_voting': 1, 'absent_excused': 1, 'absent': 6}, 4,
+            '87845aed3691df03f66ac71d0adeae0f049d0f5bff32ae1eaa0acaf19aac290c'),
+        'tx:88r:house:journal-record:1451': ('tx:88r:HB1942', 'second_reading_passage_to_engrossment',
+            3791, {'yea': 84, 'nay': 52, 'present_not_voting': 1, 'absent_excused': 1, 'absent': 11}, 4,
+            '6f619377c026114a3fd018ce8a8560ed33633646e63a6c44210ac45653d317a9'),
+    }
+    assert set(sports_second_reading) <= evt
     complete_roll_keys = {
         'tx:88r:house:journal-record:1442',
         'tx:88r:house:journal-record:1443',
@@ -171,7 +199,7 @@ def verify(p):
                                   'second_reading_passage_to_engrossment','amendment_adoption_not_bill_passage',
                                   'motion_to_table_amendment_not_bill_passage',
                                   'senate_viva_voce_amendment_adopted_with_named_dissent',
-                                  'senate_floor_amendment_failed_on_record_vote'}
+                                  'senate_floor_amendment_failed_on_record_vote','amendment_failed_not_bill_passage'}
         assert e['namedRowsLimitedToVerifiedHistoricalIdentities'] is True
         assert e['namedVoteColumns'] == ['publicLrlId','historicalTloMemberId','historicalDistrict','printedJournalName','recordedVote']
         receipt(e['source'], JOURNALS)
@@ -186,6 +214,35 @@ def verify(p):
             assert type(district) is int and 0 < district <= 150 and name and vote in VOTES
             c[vote] += 1
         assert all(n <= e['printedCounts'][position] for position, n in c.items())
+        if e['key'] in sports_second_reading:
+            measure, kind, page, counts, intent_count, roll_digest = sports_second_reading[e['key']]
+            assert (e['measureKey'], e['eventType'], e['sourcePrintedPage']) == (measure, kind, page)
+            assert e['date'] == '2023-05-10'
+            assert dict(c) == e['printedCounts'] == counts
+            assert e['totalNamedRows'] == len(e['namedVotes']) == 149
+            assert e['historicalRosterSeatCount'] == 150 and e['vacantHistoricalDistricts'] == [2]
+            assert {r[2]: tuple(r[:3]) for r in e['namedVotes']} == historical_roster
+            assert e['identityVerificationEventKey'] == identity_roll['eventKey']
+            assert e['source'] == next(x for x in p['historicalEvents'] if x['key'].endswith(':1443'))['source']
+            assert e['independentJournalEdition'] == next(x for x in p['historicalEvents'] if x['key'].endswith(':1443'))['independentJournalEdition']
+            assert e['sourcePageUrl'] == e['independentJournalEdition']['url'] + '#page=' + str(page-3714)
+            receipt(e['independentJournalEdition'], JOURNALS)
+            intent = e['separateStatementsOfVote']
+            assert len(intent) == intent_count
+            unique(intent, lambda r:r[0])
+            assert e['separateStatementsOfVoteColumns'] == [
+                'publicLrlId', 'historicalDistrict', 'speakerNameFromJournal', 'statedIntent'
+            ]
+            actual = {r[0]: (r[2], r[-1]) for r in e['namedVotes']}
+            expected = {'would_have_voted_yea':'absent','would_have_voted_nay':'absent',
+                        'intended_yea':'nay','intended_nay':'yea'}
+            assert all(actual[i] == (district, expected[tag]) and name for i,district,name,tag in intent)
+            url(e['separateStatementsOfVotePageUrl'], JOURNALS)
+            # Freeze the jointly reconciled HTML/PDF named roll and statements, not just aggregate totals.
+            assert hashlib.sha256(json.dumps([e['namedVotes'],intent], ensure_ascii=False,
+                                             separators=(',',':')).encode()).hexdigest() == roll_digest
+            if e['key'].endswith(':1450'):
+                receipt(e['underlyingCommitteeReport'], CAPITOL)
         if e['key'] in complete_roll_keys:
             assert dict(c) == e['printedCounts']
             assert e['totalNamedRows'] == len(e['namedVotes']) == 149
@@ -529,7 +586,7 @@ def verify(p):
     assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
     assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
     assert (len(prefiles),len(p['authorRoles']),historical.total(),
-            len(p['priorOfficeEvidence'])) == (21,23,1679,18)
+            len(p['priorOfficeEvidence'])) == (21,23,2871,18)
     return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
             'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
             'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],
