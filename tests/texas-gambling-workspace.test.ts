@@ -25,12 +25,24 @@ test('loadTexasGamblingWorkspace returns verified 90R prefiles and historical ev
     query: async () => ({ rows: [] }),
   };
   const data = await loadTexasGamblingWorkspace(mockDb as never);
-  assert.equal(data.prefiles90R.length, 18);
+  assert.equal(data.prefiles90R.length, 21);
   const hb598 = data.prefiles90R.find((prefile) => prefile.key === 'tx:90r:HB598:I');
   assert.equal(hb598?.measureKey, 'tx:90r:HB598');
   assert.equal(hb598?.filedOn, '2026-11-09');
   assert.equal(hb598?.actionStatus, 'prefiled_not_enacted');
   assert.ok(!data.verifiedHistoricalEvents.some((event) => event.measureKey === 'tx:90r:HB598'));
+  for (const [bill, filedOn] of [
+    ['SB194', '2026-11-09'],
+    ['SB615', '2026-12-18'],
+    ['HB1596', '2026-12-21'],
+  ]) {
+    const measureKey = `tx:90r:${bill}`;
+    const prefile = data.prefiles90R.find((entry) => entry.key === `${measureKey}:I`);
+    assert.equal(prefile?.measureKey, measureKey);
+    assert.equal(prefile?.filedOn, filedOn);
+    assert.equal(prefile?.actionStatus, 'prefiled_not_enacted');
+    assert.ok(!data.verifiedHistoricalEvents.some((event) => event.measureKey === measureKey));
+  }
   const eventTypes = Object.fromEntries(data.verifiedHistoricalEvents.map((event) => [event.key, event.eventType]));
   assert.equal(eventTypes['tx:88r:house:journal-record:1537'], 'third_reading_final_house_adoption');
   assert.equal(eventTypes['tx:89r:house:journal-record:3536'], 'amendment_adoption_not_bill_passage');
