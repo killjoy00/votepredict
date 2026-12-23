@@ -1763,6 +1763,94 @@
       ]
     },
     {
+      "key": "tx:89r:senate:journal:2025-05-15:SB3070:floor-amendment-2",
+      "measureKey": "tx:89r:SB3070",
+      "date": "2025-05-15",
+      "historicalActionsUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB3070",
+      "eventType": "senate_viva_voce_amendment_adopted_with_named_dissent",
+      "exactProposalAtEvent": "Hall’s Floor Amendment No. 2 added Class B misdemeanor penalties for violations of two lottery restrictions and increased a separate offense from Class C to Class A.",
+      "source": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-15-F.HTM",
+        "sha256": "30a81cf530b82e250fc992d862691d8704ca460a70bc71d14068dd9ce9e5a7ba",
+        "bytes": 223742
+      },
+      "sourcePageUrl": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ05-15-F.PDF#page=31",
+      "sourcePrintedPage": 2173,
+      "independentJournalEdition": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ05-15-F.PDF",
+        "sha256": "4802daf07347fed935399135565b477aa9163babd5da232a68a3719759e70204",
+        "bytes": 300993
+      },
+      "historicalProposalTextUrl": null,
+      "namedVoteColumns": [
+        "publicLrlId",
+        "historicalTloMemberId",
+        "historicalDistrict",
+        "printedJournalName",
+        "recordedVote"
+      ],
+      "namedRowsLimitedToVerifiedHistoricalIdentities": true,
+      "votingMethod": "viva_voce",
+      "otherMembersDeemedYeaByJournal": true,
+      "namedAttributionLimit": "Only the expressly named dissent is attributed. Other members were deemed yea by the journal, not individually listed; no other individual votes are assigned.",
+      "printedCounts": {
+        "nay": 1
+      },
+      "namedVotes": [
+        [
+          5907,
+          "A1365",
+          15,
+          "Cook",
+          "nay"
+        ]
+      ]
+    },
+    {
+      "key": "tx:89r:senate:journal:2025-05-15:SB3070:floor-amendment-4",
+      "measureKey": "tx:89r:SB3070",
+      "date": "2025-05-15",
+      "historicalActionsUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB3070",
+      "eventType": "senate_viva_voce_amendment_adopted_with_named_dissent",
+      "exactProposalAtEvent": "Hall’s Floor Amendment No. 4 adjusted the effective date, required annual audits, authorized inspections, restricted automatic renewal of certain contracts and capped lottery ticket-printing equipment at licensed sales locations.",
+      "source": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-15-F.HTM",
+        "sha256": "30a81cf530b82e250fc992d862691d8704ca460a70bc71d14068dd9ce9e5a7ba",
+        "bytes": 223742
+      },
+      "sourcePageUrl": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ05-15-F.PDF#page=33",
+      "sourcePrintedPage": 2175,
+      "independentJournalEdition": {
+        "url": "https://journals.senate.texas.gov/SJRNL/89R/PDF/89RSJ05-15-F.PDF",
+        "sha256": "4802daf07347fed935399135565b477aa9163babd5da232a68a3719759e70204",
+        "bytes": 300993
+      },
+      "historicalProposalTextUrl": null,
+      "namedVoteColumns": [
+        "publicLrlId",
+        "historicalTloMemberId",
+        "historicalDistrict",
+        "printedJournalName",
+        "recordedVote"
+      ],
+      "namedRowsLimitedToVerifiedHistoricalIdentities": true,
+      "votingMethod": "viva_voce",
+      "otherMembersDeemedYeaByJournal": true,
+      "namedAttributionLimit": "Only the expressly named dissent is attributed. Other members were deemed yea by the journal, not individually listed; no other individual votes are assigned.",
+      "printedCounts": {
+        "nay": 1
+      },
+      "namedVotes": [
+        [
+          5858,
+          "A1325",
+          14,
+          "Eckhardt",
+          "nay"
+        ]
+      ]
+    },
+    {
       "key": "tx:89r:house:journal-record:3536",
       "measureKey": "tx:89r:SB3070",
       "historicalActionsUrl": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB3070&LegSess=89R",
@@ -3291,6 +3379,34 @@
     }
   ],
   "identityReferences": [
+    {
+      "lrlId": 5907,
+      "publicName": "Molly Cook",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5907",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 15,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1365"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5858,
+      "publicName": "Sarah Eckhardt",
+      "officialLrlProfile": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5858",
+      "historicalMemberPages": [
+        {
+          "session": "89R",
+          "historicalDistrict": 14,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1325"
+        }
+      ],
+      "seatReference90R": null
+    },
     {
       "lrlId": 5926,
       "publicName": "Brent A. Money",
