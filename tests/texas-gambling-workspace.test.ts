@@ -28,6 +28,7 @@ test('loadTexasGamblingWorkspace returns verified 90R prefiles and historical ev
   assert.equal(data.prefiles90R.length, 17);
   const eventTypes = Object.fromEntries(data.verifiedHistoricalEvents.map((event) => [event.key, event.eventType]));
   assert.equal(eventTypes['tx:88r:house:journal-record:1537'], 'third_reading_final_house_adoption');
+  assert.equal(eventTypes['tx:89r:house:journal-record:3536'], 'amendment_adoption_not_bill_passage');
   assert.equal(eventTypes['tx:89r:house:journal-record:3537'], 'motion_to_table_amendment_not_bill_passage');
   assert.equal(eventTypes['tx:89r:house:journal-record:3538'], 'amendment_adoption_not_bill_passage');
   assert.equal(eventTypes['tx:89r:house:journal-record:3539'], 'second_reading_passage_to_engrossment');
