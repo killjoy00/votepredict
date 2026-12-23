@@ -26,7 +26,12 @@ test('loadTexasGamblingWorkspace returns verified 90R prefiles and historical ev
   };
   const data = await loadTexasGamblingWorkspace(mockDb as never);
   assert.equal(data.prefiles90R.length, 17);
-  assert.equal(data.verifiedHistoricalEvents.length, 5);
+  const eventTypes = Object.fromEntries(data.verifiedHistoricalEvents.map((event) => [event.key, event.eventType]));
+  assert.equal(eventTypes['tx:88r:house:journal-record:1537'], 'third_reading_final_house_adoption');
+  assert.equal(eventTypes['tx:89r:house:journal-record:3537'], 'motion_to_table_amendment_not_bill_passage');
+  assert.equal(eventTypes['tx:89r:house:journal-record:3538'], 'amendment_adoption_not_bill_passage');
+  assert.equal(eventTypes['tx:89r:house:journal-record:3539'], 'second_reading_passage_to_engrossment');
+  assert.equal(eventTypes['tx:89r:house:journal-record:3544'], 'third_reading_final_house_passage');
   assert.equal(data.priorOfficeCount, 18);
   assert.match(TEXAS_GAMBLING_BILLS_SQL, /j\.slug = 'us-tx'/);
   assert.match(TEXAS_GAMBLING_EVIDENCE_COUNT_SQL, /j\.slug = 'us-tx'/);
