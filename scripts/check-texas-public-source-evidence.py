@@ -381,6 +381,35 @@ def verify(p):
                        and m['historicalDistrict']==a['historicalDistrict']
                        and m['officialMemberPage'].endswith('&Code='+a['tloSessionMemberId'])
                        for m in refs[a['publicLrlId']]['historicalMemberPages'])
+    fantasy = p['historicalFantasySourceRecovery']
+    assert fantasy['measureKey'] == 'tx:86r:HB2303'
+    assert fantasy['scope'] == 'fantasy_sports_only_not_mobile_sports_betting'
+    assert fantasy['reenqueuesFloorVotes'] is False
+    assert [v['version'] for v in fantasy['versions']] == ['house_committee_report','house_engrossed']
+    for v, suffix in zip(fantasy['versions'], ('H','E'), strict=True):
+        receipt(v['source'], CAPITOL)
+        assert v['source']['url'].endswith(f'/HB02303{suffix}.PDF')
+    receipt(fantasy['history'], CAPITOL)
+    senate = fantasy['finalSenateAction']
+    assert senate['date'] == '2019-05-10' and senate['action'] == 'referred_to_business_and_commerce'
+    assert senate['noSenateFloorVoteRecorded'] is True
+    receipt(senate['source'], JOURNALS)
+    assert senate['sourcePageUrl'] == senate['source']['url']+'#page=11'
+    committee = fantasy['committee']
+    assert committee['date'] == '2019-04-04' and committee['event'] == 'reported_favorably_without_amendments'
+    receipt(committee['identityRoster'], LRL)
+    receipt(committee['minutesHtml'], CAPITOL)
+    receipt(committee['minutesPdf'], CAPITOL)
+    assert committee['sourcePageUrl'] == committee['minutesPdf']['url']+'#page=2'
+    rows = committee['namedDispositions']
+    assert len(unique(rows, lambda r:r['publicLrlId'])) == len(unique(rows, lambda r:r['historicalDistrict'])) == 11
+    assert committee['printedCounts'] == {'yea':7,'nay':0,'present_not_voting':0,'absent':4}
+    assert Counter(r['disposition'] for r in rows) == {'yea':7,'absent':4}
+    assert {r['publicLrlId'] for r in rows if r['disposition']=='yea'} == {193,5749,176,5552,5848,5616,243}
+    assert {r['publicLrlId'] for r in rows if r['disposition']=='absent'} == {5612,5744,5714,5726}
+    for r in rows:
+        receipt(r['memberProfile'], LRL)
+        assert r['memberProfile']['url'].endswith(f"memberID={r['publicLrlId']}")
     unique(p['priorOfficeEvidence'], lambda r:r['key'])
     for r in p['priorOfficeEvidence']:
         assert PUBLIC_LRL.fullmatch(str(r['identityLrlId'])) and r['office']

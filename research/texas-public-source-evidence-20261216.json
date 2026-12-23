@@ -3770,6 +3770,207 @@
       }
     }
   ],
+  "historicalFantasySourceRecovery": {
+    "measureKey": "tx:86r:HB2303",
+    "scope": "fantasy_sports_only_not_mobile_sports_betting",
+    "exactProposal": "Exclude preset prizes for bona fide fantasy contests from the Penal Code definition of a bet, using rostered real athletes and accumulated statistics. Outcomes could not be based solely on a single team or athlete. The proposal did not enact a general sports wagering framework.",
+    "versions": [
+      {
+        "version": "house_committee_report",
+        "source": {
+          "url": "https://capitol.texas.gov/tlodocs/86R/billtext/pdf/HB02303H.PDF",
+          "bytes": 43921,
+          "sha256": "afab711451b9c2207c9010af274a2e76c5535216c3dbcfcb7c6e6bffd4f84f4f"
+        }
+      },
+      {
+        "version": "house_engrossed",
+        "source": {
+          "url": "https://capitol.texas.gov/tlodocs/86R/billtext/pdf/HB02303E.PDF",
+          "bytes": 43926,
+          "sha256": "18f11636e7cb999b3567ce3fbbdbdc73d6ab6f9e578eeea20d07694337b9b233"
+        }
+      }
+    ],
+    "operativeTextComparison": "Same operative text after removing page/line labels and author-caption differences.",
+    "history": {
+      "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB2303&LegSess=86R",
+      "bytes": 57892,
+      "sha256": "ecfbd26433653bf80d56f786227edee65a4ac39662810901a1116a3cb3ac6a9c"
+    },
+    "finalSenateAction": {
+      "date": "2019-05-10",
+      "action": "referred_to_business_and_commerce",
+      "noSenateFloorVoteRecorded": true,
+      "sourcePageUrl": "https://journals.senate.texas.gov/SJRNL/86R/PDF/86RSJ05-10-F1.PDF#page=11",
+      "source": {
+        "url": "https://journals.senate.texas.gov/SJRNL/86R/PDF/86RSJ05-10-F1.PDF",
+        "bytes": 57846,
+        "sha256": "68ca0009288c9fd27c90c51c430721e969d2c47917f7ac7dfafaa658fa76e618"
+      }
+    },
+    "reenqueuesFloorVotes": false,
+    "committee": {
+      "date": "2019-04-04",
+      "event": "reported_favorably_without_amendments",
+      "printedCounts": {
+        "yea": 7,
+        "nay": 0,
+        "present_not_voting": 0,
+        "absent": 4
+      },
+      "namedDispositions": [
+        {
+          "nameAsPrinted": "King, Tracy O.",
+          "publicName": "Tracy O. King",
+          "publicLrlId": 193,
+          "historicalDistrict": 80,
+          "disposition": "yea",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=193",
+            "bytes": 97868,
+            "sha256": "1d532c7da78831cc9fdc62ab7cbe426b7d5ab62ddba51d7768bcf9eaea591565"
+          }
+        },
+        {
+          "nameAsPrinted": "Goldman",
+          "publicName": "Craig Goldman",
+          "publicLrlId": 5749,
+          "historicalDistrict": 97,
+          "disposition": "yea",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5749",
+            "bytes": 64644,
+            "sha256": "d276b8602fc80ec3514b4bc11c669771ef6b2665b48658e5503a45948010173c"
+          }
+        },
+        {
+          "nameAsPrinted": "Geren",
+          "publicName": "Charlie Geren",
+          "publicLrlId": 176,
+          "historicalDistrict": 99,
+          "disposition": "yea",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=176",
+            "bytes": 95663,
+            "sha256": "cf2074eae131e7d00274ea49cf5d18748a5d1507e5e1d6a23c279fbab1ff2d36"
+          }
+        },
+        {
+          "nameAsPrinted": "Guillen",
+          "publicName": "Ryan Guillen",
+          "publicLrlId": 5552,
+          "historicalDistrict": 31,
+          "disposition": "yea",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5552",
+            "bytes": 93679,
+            "sha256": "d3c3a1ad7c7bd95ff904ff53fc67bc6b942ec25e53899d23290ef220597ad4cd"
+          }
+        },
+        {
+          "nameAsPrinted": "Harless",
+          "publicName": "Sam Harless",
+          "publicLrlId": 5848,
+          "historicalDistrict": 126,
+          "disposition": "yea",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5848",
+            "bytes": 57031,
+            "sha256": "7a46443b659cc118242a226b792b3a7a21109dbe7834e2027dff061b6c167768"
+          }
+        },
+        {
+          "nameAsPrinted": "Hernandez",
+          "publicName": "Ana Hernandez",
+          "publicLrlId": 5616,
+          "historicalDistrict": 143,
+          "disposition": "yea",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5616",
+            "bytes": 83862,
+            "sha256": "a303c1fe901a9d49041be211d019a15750fcce0437311c375e30c149bff7bb53"
+          }
+        },
+        {
+          "nameAsPrinted": "Thompson, Senfronia",
+          "publicName": "Senfronia Thompson",
+          "publicLrlId": 243,
+          "historicalDistrict": 141,
+          "disposition": "yea",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=243",
+            "bytes": 157053,
+            "sha256": "33f43936b07bb31b641f84bd5fa1f98abd35d700eda56092b427ffa33f8055ef"
+          }
+        },
+        {
+          "nameAsPrinted": "Herrero",
+          "publicName": "Abel Herrero",
+          "publicLrlId": 5612,
+          "historicalDistrict": 34,
+          "disposition": "absent",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5612",
+            "bytes": 75624,
+            "sha256": "2c8592993ac91cc798704a2e77bc2bc54ab45b4340d8a51cf96d84fc8c7de721"
+          }
+        },
+        {
+          "nameAsPrinted": "King, Ken",
+          "publicName": "Ken King",
+          "publicLrlId": 5744,
+          "historicalDistrict": 88,
+          "disposition": "absent",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5744",
+            "bytes": 70112,
+            "sha256": "c0d9578b0b96cffc959d456234f2fb662b56e09ee4d2db64db0b1792d2944e32"
+          }
+        },
+        {
+          "nameAsPrinted": "Kuempel",
+          "publicName": "John Kuempel",
+          "publicLrlId": 5714,
+          "historicalDistrict": 44,
+          "disposition": "absent",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5714",
+            "bytes": 76239,
+            "sha256": "764bce051b19b6c94fe9c8cfe2919aaf93916184c3069765254301a828d69e05"
+          }
+        },
+        {
+          "nameAsPrinted": "Paddie",
+          "publicName": "Chris Paddie",
+          "publicLrlId": 5726,
+          "historicalDistrict": 9,
+          "disposition": "absent",
+          "memberProfile": {
+            "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5726",
+            "bytes": 61830,
+            "sha256": "d6a1bfd3f6c4df16c6280b166d0d53f89fe440cd71513ae2a263a9b17a906943"
+          }
+        }
+      ],
+      "identityRoster": {
+        "url": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=86",
+        "bytes": 47507,
+        "sha256": "36ee00f66ec680707e85cde16bde5f6cfc797ad777d79a6e11791f4c23b03b5e"
+      },
+      "sourcePageUrl": "https://capitol.texas.gov/tlodocs/86R/minutes/pdf/C3502019040400001.PDF#page=2",
+      "minutesHtml": {
+        "url": "https://capitol.texas.gov/tlodocs/86R/minutes/html/C3502019040400001.HTM",
+        "bytes": 46809,
+        "sha256": "31a2c7d8ae2fbeaea90b36306bac09104e4adda5bb488ce63cb9f0d6373f2ee8"
+      },
+      "minutesPdf": {
+        "url": "https://capitol.texas.gov/tlodocs/86R/minutes/pdf/C3502019040400001.PDF",
+        "bytes": 160249,
+        "sha256": "288eb776ad78fa3a237c3692de3d4bded7042b7153a5e513bf5e00d0876d78a6"
+      }
+    }
+  },
   "historicalAggregateOnly": [
     {
       "date": "2025-02-27",
