@@ -35,6 +35,7 @@ test('loadTexasGamblingWorkspace returns verified 90R prefiles and historical ev
   assert.equal(eventTypes['tx:89r:house:journal-record:3544'], 'third_reading_final_house_passage');
   assert.equal(eventTypes['tx:89r:house:journal-record:3632'], 'second_reading_passage_to_engrossment');
   assert.equal(eventTypes['tx:89r:house:journal-record:3679'], 'third_reading_final_house_passage');
+  assert.equal(eventTypes['tx:89r:senate:journal:2025-02-27:SB28:floor-amendment-1'], 'senate_floor_amendment_failed_on_record_vote');
   assert.equal(data.priorOfficeCount, 18);
   assert.match(TEXAS_GAMBLING_BILLS_SQL, /j\.slug = 'us-tx'/);
   assert.match(TEXAS_GAMBLING_EVIDENCE_COUNT_SQL, /j\.slug = 'us-tx'/);
