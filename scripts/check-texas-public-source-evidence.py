@@ -70,7 +70,7 @@ def verify(p):
         receipt(a['source'], CAPITOL)
         url(a['memberPublicSource'], LRL)
     evt = unique(p['historicalEvents'], lambda r:r['key'])
-    assert len(evt) == 11
+    assert len(evt) == 13
     historical = Counter()
     complete_roll_keys = {
         'tx:88r:house:journal-record:1442',
@@ -242,6 +242,35 @@ def verify(p):
                        for (i,d,name,_), (_,_,recorded) in zip(intent,expected,strict=True))
             if not substitute:
                 assert e['thirdReadingJournalPageUrl'] == anchor['sourcePageUrl']
+        if e['key'] in {'tx:89r:house:journal-record:3632', 'tx:89r:house:journal-record:3679'}:
+            second = e['key'].endswith(':3632')
+            assert e['measureKey'] == 'tx:89r:SB1346'
+            assert (e['date'], e['sourcePrintedPage'], e['eventType']) == (
+                ('2025-05-26', 6358, 'second_reading_passage_to_engrossment') if second else
+                ('2025-05-27', 6440, 'third_reading_final_house_passage')
+            )
+            counts = {'yea':127,'nay':1,'present_not_voting':1,'absent_excused':1,'absent':20} if second else {
+                'yea':138,'present_not_voting':2,'absent_excused':3,'absent':7
+            }
+            assert dict(c) == e['printedCounts'] == counts
+            anchor = next(r for r in p['historicalEvents'] if r['key'] == 'tx:89r:house:journal-record:3544')
+            assert {r[2]:r[:3] for r in e['namedVotes']} == {r[2]:r[:3] for r in anchor['namedVotes']}
+            assert e['totalNamedRows'] == len(e['namedVotes']) == 150
+            assert [r[3] for r in e['namedVotes'] if r[-1] == 'nay'] == (['Gervin-Hawkins'] if second else [])
+            receipt(e['independentJournalEdition'], JOURNALS)
+            assert e['sourcePageUrl'].split('#')[0] == e['independentJournalEdition']['url']
+            url(e['separateStatementsOfVotePageUrl'], JOURNALS)
+            expected = [('Louderback','would_have_voted_yea','absent'),
+                        ('Schoolcraft','would_have_voted_yea','absent'),
+                        ('Spiller','would_have_voted_yea','absent')] if second else [
+                        ('Campos','would_have_voted_yea','absent'),
+                        ('Vasut','intended_yea','present_not_voting'),
+                        ('Virdell','would_have_voted_yea','absent')]
+            intent = e['separateStatementsOfVote']
+            assert [(r[2],r[3]) for r in intent] == [(n,t) for n,t,_ in expected]
+            positions = {name.removesuffix('(C)'): (i,d,v) for i,_,d,name,v in e['namedVotes']}
+            assert all(positions[name] == (i,d,recorded)
+                       for (i,d,name,_), (_,_,recorded) in zip(intent,expected,strict=True))
         if ':senate:' in e['key']:
             assert e['measureKey'] == 'tx:89r:SB3070'
             assert e['date'] == '2025-05-15' and e['votingMethod'] == 'viva_voce'
@@ -271,6 +300,15 @@ def verify(p):
             receipt(r['officialJournalHtml'], JOURNALS)
             receipt(r['officialJournalPdf'], JOURNALS)
             assert r['source'].split('#')[0] == r['officialJournalPdf']['url'] and r['attributionLimit']
+        if r['session'] == '89R' and r['measure'] == 'SB1346':
+            assert r['printedTotals'] == {'yea':30,'nay':0}
+            assert r['date'] == '2025-04-10' and r['sourcePrintedPage'] == 1089
+            receipt(r['officialJournalHtml'], JOURNALS)
+            receipt(r['officialJournalPdf'], JOURNALS)
+            assert r['source'].split('#')[0] == r['officialJournalPdf']['url'] and r['attributionLimit']
+    assert sorted(r['event'] for r in p['historicalAggregateOnly'] if r['measure'] == 'SB1346') == [
+        'senate_second_reading_passage_to_engrossment', 'senate_third_reading_final_passage'
+    ]
     unique(p['priorOfficeEvidence'], lambda r:r['key'])
     for r in p['priorOfficeEvidence']:
         assert PUBLIC_LRL.fullmatch(str(r['identityLrlId'])) and r['office']
@@ -310,7 +348,7 @@ def verify(p):
     assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
     assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
     assert (len(prefiles),len(p['authorRoles']),historical.total(),
-            len(p['priorOfficeEvidence'])) == (17,19,1348,18)
+            len(p['priorOfficeEvidence'])) == (17,19,1648,18)
     return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
             'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
             'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],
