@@ -347,6 +347,40 @@ def verify(p):
         receipt(r['officialJournalHtml'], JOURNALS)
         receipt(r['officialJournalPdf'], JOURNALS)
         assert r['source'] == r['officialJournalPdf']['url']+'#page=6'
+    proposals = p['historicalProposalEvidence']
+    assert unique(proposals, lambda x:x['measureKey']) == {'tx:89r:HB3201','tx:89r:HB389'}
+    refs = {r['lrlId']: r for r in p['identityReferences']}
+    for e in proposals:
+        assert e['key'] == e['measureKey'] + ':introduced-and-house-disposition'
+        assert e['proposalVersion'] == 'introduced' and e['explicitPolicy']
+        assert e['recordedHouseFloorVote'] is False and e['enacted'] is False
+        for k in ('text','authorsSource','actionsSource'):
+            receipt(e[k], CAPITOL)
+        referral = e['referral']
+        receipt(referral['pdf'], JOURNALS)
+        receipt(referral['journalHtml'], JOURNALS)
+        if e['measureKey'] == 'tx:89r:HB3201':
+            assert referral['date'] == '2025-03-20' and referral['printedPage'] == 707
+            assert referral['sourcePageUrl'] == referral['pdf']['url']+'#page=27'
+            assert e['finalAction'] == 'left_pending_without_objection_after_withdrawal_of_committee_substitute'
+            assert [(a['publicLrlId'],a['recordedOn']) for a in e['authors']] == [(5851,'2025-02-21'),(5939,'2025-03-04')]
+            hearing = e['hearing']
+            assert hearing['date'] == '2025-05-06' and hearing['namedPolicyVotes'] == 0
+            receipt(hearing['minutesHtml'], CAPITOL)
+            receipt(hearing['minutesPdf'], CAPITOL)
+            assert hearing['sourcePageUrl'] == hearing['minutesPdf']['url']+'#page=5'
+        else:
+            assert referral['date'] == '2025-02-28' and referral['printedPage'] == 348
+            assert referral['sourcePageUrl'] == referral['pdf']['url']+'#page=28'
+            assert e['finalAction'] == 'referred_no_public_hearing_recorded'
+            assert [(a['publicLrlId'],a['recordedOn']) for a in e['authors']] == [(5775,'2024-11-12'),(5868,'2025-03-12')]
+            assert e['tloIdenticalCompanions'] == ['tx:89r:SB28','tx:89r:SB79'] and 'hearing' not in e
+        assert [a['role'] for a in e['authors']] == ['primary_author','joint_author']
+        for a in e['authors']:
+            assert any(m['session']=='89R' and m['historicalChamber']=='house'
+                       and m['historicalDistrict']==a['historicalDistrict']
+                       and m['officialMemberPage'].endswith('&Code='+a['tloSessionMemberId'])
+                       for m in refs[a['publicLrlId']]['historicalMemberPages'])
     unique(p['priorOfficeEvidence'], lambda r:r['key'])
     for r in p['priorOfficeEvidence']:
         assert PUBLIC_LRL.fullmatch(str(r['identityLrlId'])) and r['office']

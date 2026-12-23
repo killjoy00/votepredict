@@ -3635,6 +3635,141 @@
       ]
     }
   ],
+  "historicalProposalEvidence": [
+    {
+      "key": "tx:89r:HB389:introduced-and-house-disposition",
+      "measureKey": "tx:89r:HB389",
+      "proposalVersion": "introduced",
+      "explicitPolicy": "Prohibit playing or facilitating play of state lottery games by telephone or through internet or mobile internet applications, with criminal penalties. This is an introduced companion to SB 28 and SB 79, not a separate final-passage vote.",
+      "text": {
+        "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00389I.htm",
+        "bytes": 14311,
+        "sha256": "d3d50fb1186fa99ea91ab4fdf46c25247ccde5e844c18250ce65c23d6d4758be"
+      },
+      "authorsSource": {
+        "url": "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HB389&LegSess=89R",
+        "bytes": 40427,
+        "sha256": "cb9c1c939c73a845761de43a9ce2085f914875792d2f388d494afb6a5058e7f2"
+      },
+      "authors": [
+        {
+          "publicLrlId": 5775,
+          "tloSessionMemberId": "A2995",
+          "historicalDistrict": 66,
+          "listedName": "Shaheen",
+          "role": "primary_author",
+          "recordedOn": "2024-11-12"
+        },
+        {
+          "publicLrlId": 5868,
+          "tloSessionMemberId": "A3975",
+          "historicalDistrict": 138,
+          "listedName": "Hull",
+          "role": "joint_author",
+          "recordedOn": "2025-03-12"
+        }
+      ],
+      "actionsSource": {
+        "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB389&LegSess=89R",
+        "bytes": 43451,
+        "sha256": "684078d325b8f7837473164d89ebb3eaf2641aa8886955797ead0ae66f9915f1"
+      },
+      "referral": {
+        "date": "2025-02-28",
+        "printedPage": 348,
+        "sourcePageUrl": "https://journals.house.texas.gov/HJRNL/89R/PDF/89RDAY20FINAL.PDF#page=28",
+        "pdf": {
+          "url": "https://journals.house.texas.gov/HJRNL/89R/PDF/89RDAY20FINAL.PDF",
+          "bytes": 353586,
+          "sha256": "2fa2359e9d3027e56ccfa2538a1c06cee6ddd7e4670320d9ce944a52e837265b"
+        },
+        "journalHtml": {
+          "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY20FINAL.HTM",
+          "bytes": 269968,
+          "sha256": "1c94b70ca189642117bbde6ad714803ebfd8a523f667ebc029575d4ad925cd4d"
+        }
+      },
+      "finalAction": "referred_no_public_hearing_recorded",
+      "recordedHouseFloorVote": false,
+      "enacted": false,
+      "tloIdenticalCompanions": [
+        "tx:89r:SB28",
+        "tx:89r:SB79"
+      ]
+    },
+    {
+      "key": "tx:89r:HB3201:introduced-and-house-disposition",
+      "measureKey": "tx:89r:HB3201",
+      "proposalVersion": "introduced",
+      "explicitPolicy": "License lottery couriers through the Texas Lottery Commission rather than prohibit them; the introduced text includes independent audits and prohibits processing requests from people under 18 or outside Texas. This describes the introduced bill, not the withdrawn committee substitute.",
+      "text": {
+        "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB03201I.htm",
+        "bytes": 83835,
+        "sha256": "47ebea835431f00f53e3bf8f0ccd9fb0993c54ece3cb919e7fa358c9580d082b"
+      },
+      "authorsSource": {
+        "url": "https://capitol.texas.gov/billlookup/Authors.aspx?Bill=HB3201&LegSess=89R",
+        "bytes": 40166,
+        "sha256": "ccdc2a0711b9d87ba274504ce1747d9597341a139e4797cdd0db7e9fc0970c9d"
+      },
+      "authors": [
+        {
+          "publicLrlId": 5851,
+          "tloSessionMemberId": "A3595",
+          "historicalDistrict": 136,
+          "listedName": "Bucy",
+          "role": "primary_author",
+          "recordedOn": "2025-02-21"
+        },
+        {
+          "publicLrlId": 5939,
+          "tloSessionMemberId": "A4415",
+          "historicalDistrict": 56,
+          "listedName": "Curry",
+          "role": "joint_author",
+          "recordedOn": "2025-03-04"
+        }
+      ],
+      "actionsSource": {
+        "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB3201&LegSess=89R",
+        "bytes": 45070,
+        "sha256": "f8be2036e7fb6384edbd52c4288345f109df07b6d0c6153d4aba68bf923cb48a"
+      },
+      "referral": {
+        "date": "2025-03-20",
+        "printedPage": 707,
+        "sourcePageUrl": "https://journals.house.texas.gov/HJRNL/89R/PDF/89RDAY29FINAL.PDF#page=27",
+        "pdf": {
+          "url": "https://journals.house.texas.gov/HJRNL/89R/PDF/89RDAY29FINAL.PDF",
+          "bytes": 394231,
+          "sha256": "cae3b2689bb9118da1d931287da241fc91f287e25e4c1bca43f532231705225f"
+        },
+        "journalHtml": {
+          "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY29FINAL.HTM",
+          "bytes": 349641,
+          "sha256": "f2dc3869692cf06e5b12ad12fcef18cf7aceafeb68c150daaf697273df2e31da"
+        }
+      },
+      "finalAction": "left_pending_without_objection_after_withdrawal_of_committee_substitute",
+      "recordedHouseFloorVote": false,
+      "enacted": false,
+      "hearing": {
+        "date": "2025-05-06",
+        "sourcePageUrl": "https://capitol.texas.gov/tlodocs/89R/minutes/pdf/C3502025050610301.PDF#page=5",
+        "minutesHtml": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/minutes/html/C3502025050610301.HTM",
+          "bytes": 42486,
+          "sha256": "c1f34ef6d7e8881becdcdd5aa5930d73e191d72338f68ab836494b785a251dab"
+        },
+        "minutesPdf": {
+          "url": "https://capitol.texas.gov/tlodocs/89R/minutes/pdf/C3502025050610301.PDF",
+          "bytes": 45724,
+          "sha256": "cbc5bf519523646d6b93f22381970deaedce895263d33800348784f4e502db90"
+        },
+        "namedPolicyVotes": 0
+      }
+    }
+  ],
   "historicalAggregateOnly": [
     {
       "date": "2025-02-27",
