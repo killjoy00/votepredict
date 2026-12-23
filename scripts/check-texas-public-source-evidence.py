@@ -77,6 +77,32 @@ def verify(p):
     assert len(author598) == 1 and (author598[0]['role'], author598[0]['identityLrlId'],
                                   author598[0]['tloSessionMemberId'], author598[0]['roleFiledOn']) == (
                                       'primary_author', 5894, 'A4115', hb598['filedOn'])
+    # Reconcile the dated filed-caption screen against the complete public prefile set.
+    screen = p['prefileCaptionScreen20261223']
+    assert screen['checkedOn'] == '2026-12-23' and screen['captionKeywordPattern']
+    assert [(r['chamber'], r['filedMeasureCount'], len(r['matchingVersionKeys']))
+            for r in screen['reports']] == [('house', 1630, 10), ('senate', 613, 11)]
+    matched = [k for r in screen['reports'] for k in r['matchingVersionKeys']]
+    assert len(matched) == len(set(matched)) == 21 and set(matched) == prefiles
+    for report in screen['reports']:
+        receipt(report['source'], CAPITOL)
+        assert ('ID=' + report['chamber'] + 'filed') in report['source']['url']
+    for bill, day, topic, lrl, code in [
+        ('SB194', '2026-11-09', 'student_athlete_own_competition_betting_restriction', 5763, 'A1050'),
+        ('SB615', '2026-12-18', 'charitable_bingo_fund_use_and_reporting', 5763, 'A1050'),
+        ('HB1596', '2026-12-21', 'charitable_bingo_operations_raffles_and_progressive_games', 5616, 'A3155'),
+    ]:
+        key = f'tx:90r:{bill}:I'
+        version = next(r for r in p['prefileVersions'] if r['key'] == key)
+        assert version['filedOn'] == day and version['policy']['topic'] == topic
+        authors = [a for a in p['authorRoles'] if a['versionKey'] == key]
+        assert len(authors) == 1
+        a = authors[0]
+        assert (a['role'], a['identityLrlId'], a['tloSessionMemberId'], a['roleFiledOn']) == (
+            'primary_author', lrl, code, day)
+        receipt(a['authorReportSource'], CAPITOL)
+        assert 'Code=' + code in a['authorReportSource']['url']
+        assert not any(e['measureKey'] == version['measureKey'] for e in p['historicalEvents'])
     evt = unique(p['historicalEvents'], lambda r:r['key'])
     assert len(evt) == 14
     historical = Counter()
@@ -457,7 +483,7 @@ def verify(p):
     assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
     assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
     assert (len(prefiles),len(p['authorRoles']),historical.total(),
-            len(p['priorOfficeEvidence'])) == (18,20,1679,18)
+            len(p['priorOfficeEvidence'])) == (21,23,1679,18)
     return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
             'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
             'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],

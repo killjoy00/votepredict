@@ -8,7 +8,159 @@
   "qualificationClaim": null,
   "basedOnPublicOfficialSources": true,
   "completeness": "Bounded filed-caption screen and identified historical comparators. Each vote is on the cited historical version and event only. Unknown tenure remains unknown.",
+  "prefileCaptionScreen20261223": {
+    "checkedOn": "2026-12-23",
+    "scope": "Caption-only keyword screen; all matching public 90R filed measures in these two reports are represented. This does not establish absence of relevant provisions in bills with unrelated captions.",
+    "captionKeywordPattern": "\\b(gaming|wager\\w*|bet|betting|racetrack\\w*|horse rac\\w*|greyhound|kickapoo|lotter\\w*|gambl\\w*|casino\\w*|sweepstake\\w*|raffle\\w*|bingo|fantasy sports|event contracts?|poker|game room\\w*|eight[- ]liner)\\b",
+    "reports": [
+      {
+        "chamber": "house",
+        "filedMeasureCount": 1630,
+        "matchingVersionKeys": [
+          "tx:90r:HB206:I",
+          "tx:90r:HB598:I",
+          "tx:90r:HB702:I",
+          "tx:90r:HB924:I",
+          "tx:90r:HB1031:I",
+          "tx:90r:HB1033:I",
+          "tx:90r:HB1164:I",
+          "tx:90r:HB1290:I",
+          "tx:90r:HB1596:I",
+          "tx:90r:HJR52:I"
+        ],
+        "source": {
+          "bytes": 1298123,
+          "sha256": "3a21a465cfa5133d919e009036a28bbf9c032b6ca48820460d0fa65f20e2d661",
+          "url": "https://capitol.texas.gov/reports/Report.aspx?ID=housefiled&LegSess=90R"
+        }
+      },
+      {
+        "chamber": "senate",
+        "filedMeasureCount": 613,
+        "matchingVersionKeys": [
+          "tx:90r:SB86:I",
+          "tx:90r:SB162:I",
+          "tx:90r:SB188:I",
+          "tx:90r:SB194:I",
+          "tx:90r:SB442:I",
+          "tx:90r:SB459:I",
+          "tx:90r:SB508:I",
+          "tx:90r:SB615:I",
+          "tx:90r:SJR11:I",
+          "tx:90r:SJR12:I",
+          "tx:90r:SJR13:I"
+        ],
+        "source": {
+          "bytes": 489224,
+          "sha256": "fd2a9c49707ae519f738f6e0bbb8ede7b473f97f0fb2bd01ab768ccfa194d3fb",
+          "url": "https://capitol.texas.gov/reports/Report.aspx?ID=senatefiled&LegSess=90R"
+        }
+      }
+    ]
+  },
   "prefileVersions": [
+    {
+      "key": "tx:90r:SB194:I",
+      "measureKey": "tx:90r:SB194",
+      "caption": "Relating to prohibited participation in an intercollegiate athletic competition by a student athlete who bet on an intercollegiate athletic competition in which the athlete participated.",
+      "filedOn": "2026-11-09",
+      "actionStatus": "prefiled_not_enacted",
+      "versionLabel": "Introduced",
+      "publicPostingTimestamp": null,
+      "policy": {
+        "exactProposal": "Prohibit a student athlete from competing for a higher-education institution after notice and hearing and a determination that the athlete bet directly or indirectly on a competition in which the athlete participated. Applies beginning with competitions sponsored or authorized by a public institution for the 2027–28 academic year; not general sports wagering authorization or prohibition.",
+        "printedPagesInclusive": [
+          [
+            1,
+            2
+          ]
+        ],
+        "topic": "student_athlete_own_competition_betting_restriction"
+      },
+      "historySource": {
+        "bytes": 41749,
+        "sha256": "781ba925d1b05676b69a17e5059c8c6111168f1ce7578fd2d93cd8f806a6b4c1",
+        "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB194"
+      },
+      "versionIndexSource": {
+        "bytes": 43576,
+        "sha256": "ab3446c5cff2548a5ccb827149f4f40b7c6ec64786ad7685b6a989132455464c",
+        "url": "https://capitol.texas.gov/BillLookup/Text.aspx?LegSess=90R&Bill=SB194"
+      },
+      "source": {
+        "bytes": 108943,
+        "sha256": "73aa3c70bd0256bd87553f5d91d1e88a0f0109619a7e593c040839ba3a11e28b",
+        "url": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00194I.PDF"
+      }
+    },
+    {
+      "key": "tx:90r:SB615:I",
+      "measureKey": "tx:90r:SB615",
+      "caption": "Relating to the use of bingo funds for charitable purposes.",
+      "filedOn": "2026-12-18",
+      "actionStatus": "prefiled_not_enacted",
+      "versionLabel": "Introduced",
+      "publicPostingTimestamp": null,
+      "policy": {
+        "exactProposal": "Require a licensed bingo organization to devote 50% of gross receipts plus net proceeds of bingo and premises rental to charitable purposes; extend political-use restrictions, quarterly reporting, disbursement, and penalty provisions to those funds. Not a general gambling expansion position.",
+        "printedPagesInclusive": [
+          [
+            1,
+            8
+          ]
+        ],
+        "topic": "charitable_bingo_fund_use_and_reporting"
+      },
+      "historySource": {
+        "bytes": 41683,
+        "sha256": "3cd9b548c241f42f334ceac3ef7f76c6fc6b8f9ac5e44038fe2ae135d2eb4909",
+        "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB615"
+      },
+      "versionIndexSource": {
+        "bytes": 43576,
+        "sha256": "0fae1853e23b16b4195d35f2837c1c2ac790f375b901fe90c285614a6ae9f66a",
+        "url": "https://capitol.texas.gov/BillLookup/Text.aspx?LegSess=90R&Bill=SB615"
+      },
+      "source": {
+        "bytes": 126462,
+        "sha256": "d2a93aeb85e4e9889070ffe1289624148dd1651eadcbd4bffaeb89951cbddc80",
+        "url": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00615I.PDF"
+      }
+    },
+    {
+      "key": "tx:90r:HB1596:I",
+      "measureKey": "tx:90r:HB1596",
+      "caption": "Relating to the regulation of charitable bingo and the formation of a nonprofit corporation to advertise and promote charitable bingo; increasing the bingo prize fee.",
+      "filedOn": "2026-12-21",
+      "actionStatus": "prefiled_not_enacted",
+      "versionLabel": "Introduced",
+      "publicPostingTimestamp": null,
+      "policy": {
+        "exactProposal": "Raise commercial bingo rent caps to $800, then $1,000 from September 2028; permit a qualifying nonprofit to promote bingo, allow conditional on-premises cash raffles retaining at least half of proceeds, authorize progressive games with prize caps and increases, and change the threshold for the existing five-percent prize fee from prizes over $5 to over $50. Limited to charitable bingo and associated raffles.",
+        "printedPagesInclusive": [
+          [
+            1,
+            15
+          ]
+        ],
+        "topic": "charitable_bingo_operations_raffles_and_progressive_games"
+      },
+      "historySource": {
+        "bytes": 41488,
+        "sha256": "22885f8cbb1a0e4a9ff5da10c75431ee089cbed9d1ecccb131c755b098361ba6",
+        "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1596"
+      },
+      "versionIndexSource": {
+        "bytes": 43608,
+        "sha256": "b35c9d21343127f98137623f01be415578b37a6ab1255753fb25ccbebac2498d",
+        "url": "https://capitol.texas.gov/BillLookup/Text.aspx?LegSess=90R&Bill=HB1596"
+      },
+      "source": {
+        "bytes": 151221,
+        "sha256": "1b02fff1fb733329261006e3cf37af8deaa3aae3640dc003a1c60f1e8f0b4ac0",
+        "url": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01596I.PDF"
+      }
+    },
     {
       "key": "tx:90r:HB598:I",
       "measureKey": "tx:90r:HB598",
@@ -627,6 +779,66 @@
     }
   ],
   "authorRoles": [
+    {
+      "key": "tx:90r:SB194:I:primary_author:5763",
+      "versionKey": "tx:90r:SB194:I",
+      "role": "primary_author",
+      "roleFiledOn": "2026-11-09",
+      "displayLabel": "Hall",
+      "identityLrlId": 5763,
+      "source": {
+        "bytes": 39403,
+        "sha256": "7ed811e6f75f61085f7be0dd14faa119f8be003cb21663dd2aad29f82fd7c3d0",
+        "url": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=90R&Bill=SB194"
+      },
+      "authorReportSource": {
+        "bytes": 60037,
+        "sha256": "b45bab2e45bc73b3acfed37fe63e7097be2c16ff0da23d7c890456bd6ab3ac4d",
+        "url": "https://capitol.texas.gov/reports/report.aspx?Code=A1050&ID=author&LegSess=90R"
+      },
+      "tloSessionMemberId": "A1050",
+      "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=90"
+    },
+    {
+      "key": "tx:90r:SB615:I:primary_author:5763",
+      "versionKey": "tx:90r:SB615:I",
+      "role": "primary_author",
+      "roleFiledOn": "2026-12-18",
+      "displayLabel": "Hall",
+      "identityLrlId": 5763,
+      "source": {
+        "bytes": 39403,
+        "sha256": "a91bfcf4588455b0859cab9b0d532d0aedaff03bcdd907619d2f80ec0a946f28",
+        "url": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=90R&Bill=SB615"
+      },
+      "authorReportSource": {
+        "bytes": 60037,
+        "sha256": "b45bab2e45bc73b3acfed37fe63e7097be2c16ff0da23d7c890456bd6ab3ac4d",
+        "url": "https://capitol.texas.gov/reports/report.aspx?Code=A1050&ID=author&LegSess=90R"
+      },
+      "tloSessionMemberId": "A1050",
+      "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=90"
+    },
+    {
+      "key": "tx:90r:HB1596:I:primary_author:5616",
+      "versionKey": "tx:90r:HB1596:I",
+      "role": "primary_author",
+      "roleFiledOn": "2026-12-21",
+      "displayLabel": "Hernandez",
+      "identityLrlId": 5616,
+      "source": {
+        "bytes": 39424,
+        "sha256": "589adbcc1a4af10209e20d2a070a4fe4ec2fff1b1530065ff9878a7e4fb87451",
+        "url": "https://capitol.texas.gov/BillLookup/Authors.aspx?LegSess=90R&Bill=HB1596"
+      },
+      "authorReportSource": {
+        "bytes": 13884,
+        "sha256": "e9dbf14f3aa040b23496e8e38c997378a38d78de423e9bfee75ba1d7e47a2444",
+        "url": "https://capitol.texas.gov/reports/report.aspx?Code=A3155&ID=author&LegSess=90R"
+      },
+      "tloSessionMemberId": "A3155",
+      "memberPublicSource": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=90"
+    },
     {
       "key": "tx:90r:HB598:I:primary_author:5894",
       "versionKey": "tx:90r:HB598:I",
