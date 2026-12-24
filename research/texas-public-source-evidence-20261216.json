@@ -8532,6 +8532,793 @@
           "nay"
         ]
       ]
+    },
+    {
+      "key": "tx:88r:senate:journal:2023-03-16:SB643:engrossment",
+      "measureKey": "tx:88r:SB643",
+      "date": "2023-03-16",
+      "eventType": "senate_viva_voce_engrossment_with_named_dissent",
+      "exactProposalAtEvent": "Senate committee substitute on charitable bingo, advanced to engrossment by viva voce. Named dissent and excused absence only; no individual yea imputation.",
+      "source": {
+        "url": "https://journals.senate.texas.gov/sjrnl/88r/html/88RSJ03-16-F.HTM",
+        "bytes": 304424,
+        "sha256": "c74cfdec8e2cab4868dc2b0c1ab127d9000abf35b7f6e3e4810c9170d30e4fa1"
+      },
+      "sourcePageUrl": "https://journals.senate.texas.gov/SJRNL/88R/PDF/88RSJ03-16-F.PDF#page=7",
+      "sourcePrintedPage": 431,
+      "printedCounts": {
+        "nay": 1,
+        "absent_excused": 1
+      },
+      "historicalProposalTextUrl": "https://capitol.texas.gov/tlodocs/88R/billtext/html/SB00643S.htm",
+      "historicalActionsUrl": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB643&LegSess=88R",
+      "namedVoteColumns": [
+        "publicLrlId",
+        "historicalTloMemberId",
+        "historicalDistrict",
+        "printedJournalName",
+        "recordedVote"
+      ],
+      "namedRowsLimitedToVerifiedHistoricalIdentities": true,
+      "totalNamedRows": 2,
+      "historicalRosterSeatCount": 31,
+      "vacantHistoricalDistricts": [],
+      "independentJournalEdition": {
+        "url": "https://journals.senate.texas.gov/SJRNL/88R/PDF/88RSJ03-16-F.PDF",
+        "bytes": 311500,
+        "sha256": "505bbfe99734cd1c3d2657b9001563c5827f19f41ee67537412db61274710fd2"
+      },
+      "underlyingCommitteeReport": {
+        "url": "https://capitol.texas.gov/tlodocs/88R/billtext/html/SB00643S.htm",
+        "bytes": 58222,
+        "sha256": "80300876558fa67aeebf45325568389004c3b3afb82cb9f19d77451fe2bb827e"
+      },
+      "historySource": {
+        "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB643&LegSess=88R",
+        "bytes": 78848,
+        "sha256": "031594aa1d368dc504025b9506acd366a180deb66e5a5473edc4518100f99d4b"
+      },
+      "identityVerificationEventKey": "tx:88r:senate:journal:2023-05-25:SB643:concurrence",
+      "votingMethod": "viva_voce",
+      "otherMembersDeemedYeaByJournal": true,
+      "namedAttributionLimit": "Only Hall and King explicitly named; deemed yeas are not individual roll-call records.",
+      "namedVotes": [
+        [
+          5763,
+          "A1050",
+          2,
+          "Hall",
+          "nay"
+        ],
+        [
+          192,
+          "A1345",
+          10,
+          "King",
+          "absent_excused"
+        ]
+      ]
+    },
+    {
+      "key": "tx:88r:senate:journal:2023-03-16:SB643:final-passage",
+      "measureKey": "tx:88r:SB643",
+      "date": "2023-03-16",
+      "eventType": "senate_final_passage_with_named_exceptions",
+      "exactProposalAtEvent": "Final Senate passage of the Senate committee substitute; 29 yeas, one nay, one excused absence. No individual yea list printed.",
+      "source": {
+        "url": "https://journals.senate.texas.gov/sjrnl/88r/html/88RSJ03-16-F.HTM",
+        "bytes": 304424,
+        "sha256": "c74cfdec8e2cab4868dc2b0c1ab127d9000abf35b7f6e3e4810c9170d30e4fa1"
+      },
+      "sourcePageUrl": "https://journals.senate.texas.gov/SJRNL/88R/PDF/88RSJ03-16-F.PDF#page=7",
+      "sourcePrintedPage": 431,
+      "printedCounts": {
+        "yea": 29,
+        "nay": 1,
+        "absent_excused": 1
+      },
+      "historicalProposalTextUrl": "https://capitol.texas.gov/tlodocs/88R/billtext/html/SB00643S.htm",
+      "historicalActionsUrl": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB643&LegSess=88R",
+      "namedVoteColumns": [
+        "publicLrlId",
+        "historicalTloMemberId",
+        "historicalDistrict",
+        "printedJournalName",
+        "recordedVote"
+      ],
+      "namedRowsLimitedToVerifiedHistoricalIdentities": true,
+      "totalNamedRows": 2,
+      "historicalRosterSeatCount": 31,
+      "vacantHistoricalDistricts": [],
+      "independentJournalEdition": {
+        "url": "https://journals.senate.texas.gov/SJRNL/88R/PDF/88RSJ03-16-F.PDF",
+        "bytes": 311500,
+        "sha256": "505bbfe99734cd1c3d2657b9001563c5827f19f41ee67537412db61274710fd2"
+      },
+      "underlyingCommitteeReport": {
+        "url": "https://capitol.texas.gov/tlodocs/88R/billtext/html/SB00643S.htm",
+        "bytes": 58222,
+        "sha256": "80300876558fa67aeebf45325568389004c3b3afb82cb9f19d77451fe2bb827e"
+      },
+      "historySource": {
+        "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB643&LegSess=88R",
+        "bytes": 78848,
+        "sha256": "031594aa1d368dc504025b9506acd366a180deb66e5a5473edc4518100f99d4b"
+      },
+      "identityVerificationEventKey": "tx:88r:senate:journal:2023-05-25:SB643:concurrence",
+      "votingMethod": "record_vote_with_named_exceptions",
+      "namedAttributionLimit": "Only Hall and King explicitly named. The 29 yeas are aggregate-only; no inferred individual votes.",
+      "absencePageUrl": "https://journals.senate.texas.gov/SJRNL/88R/PDF/88RSJ03-16-F.PDF#page=8",
+      "absencePrintedPage": 432,
+      "namedVotes": [
+        [
+          5763,
+          "A1050",
+          2,
+          "Hall",
+          "nay"
+        ],
+        [
+          192,
+          "A1345",
+          10,
+          "King",
+          "absent_excused"
+        ]
+      ]
+    },
+    {
+      "key": "tx:88r:senate:journal:2023-05-25:SB643:concurrence",
+      "measureKey": "tx:88r:SB643",
+      "date": "2023-05-25",
+      "eventType": "senate_concurrence_in_house_amendments",
+      "exactProposalAtEvent": "Senate concurrence in the House committee substitute plus adopted Thompson amendment 1 to the enforcement trigger; charitable bingo licensing, prizes, fee allocation, and enforcement. Not a standalone amendment or general gambling authorization.",
+      "source": {
+        "url": "https://journals.senate.texas.gov/sjrnl/88r/html/88RSJ05-25-F.HTM",
+        "bytes": 1489783,
+        "sha256": "0e1fca0095c67e8bf4bac66a8d990372de4bc446eb0bf9f5dc586bf1a326d834"
+      },
+      "sourcePageUrl": "https://journals.senate.texas.gov/SJRNL/88R/PDF/88RSJ05-25-F.PDF#page=26",
+      "sourcePrintedPage": 2784,
+      "printedCounts": {
+        "yea": 29,
+        "nay": 2
+      },
+      "historicalProposalTextUrl": "https://capitol.texas.gov/tlodocs/88R/billtext/html/SB00643H.htm",
+      "historicalActionsUrl": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB643&LegSess=88R",
+      "namedVoteColumns": [
+        "publicLrlId",
+        "historicalTloMemberId",
+        "historicalDistrict",
+        "printedJournalName",
+        "recordedVote"
+      ],
+      "namedRowsLimitedToVerifiedHistoricalIdentities": true,
+      "totalNamedRows": 31,
+      "historicalRosterSeatCount": 31,
+      "vacantHistoricalDistricts": [],
+      "independentJournalEdition": {
+        "url": "https://journals.senate.texas.gov/SJRNL/88R/PDF/88RSJ05-25-F.PDF",
+        "bytes": 1283000,
+        "sha256": "6198ca952211efa48f69bc982b9ed7f3c6d1d523750f5f59e8c5c1c17456defb"
+      },
+      "underlyingCommitteeReport": {
+        "url": "https://capitol.texas.gov/tlodocs/88R/billtext/html/SB00643H.htm",
+        "bytes": 86678,
+        "sha256": "1c34da7c35017b5372067d7397dec68d54538b880eb86c3334dfef1d35b34645"
+      },
+      "historySource": {
+        "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=SB643&LegSess=88R",
+        "bytes": 78848,
+        "sha256": "031594aa1d368dc504025b9506acd366a180deb66e5a5473edc4518100f99d4b"
+      },
+      "identityRosterSources": {
+        "lrlSessionRoster": {
+          "url": "https://www.lrl.texas.gov/legeLeaders/members/partyListSession.cfm?leg=88",
+          "bytes": 44121,
+          "sha256": "97a4828e75516ab71ceb61ca22392d1d4acda61f9cb74a1c9a9cd4450e100b25"
+        },
+        "tloSessionAuthorDirectory": {
+          "url": "https://capitol.texas.gov/Search/BillSearch.aspx",
+          "bytes": 62469,
+          "sha256": "3c1408601fcbe93d91725b6d953d908482fc11734ac7ab6f13e0df342ca53d97"
+        },
+        "tloSessionSelection": "Bill Search, Legislature 88(R) - 2023, Apply; Senate author codes selected against exact printed names; Cook joined after May 2023 and Patrick presides, neither is in the 31-member May roll.",
+        "individualMemberProfiles": {
+          "5670": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5670",
+              "bytes": 88605,
+              "sha256": "b2e7c870f86636f376d790aa35fff42c475ad96eba1923a99c0d2720d8425f50"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1315",
+              "bytes": 19933,
+              "sha256": "1249ab526d448d8fe35346881a51f6aa7f242c5041713cbd1bc3e1cba2bb7bc3"
+            }
+          },
+          "5776": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5776",
+              "bytes": 69657,
+              "sha256": "30b805a84a771a51674b16c6a5ea0e0804e45525fb0a500a69d129068d8a9233"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1330",
+              "bytes": 20552,
+              "sha256": "8533df96b361b5d48eeee3826ae813a7564fa42de06d99c837958f2a1a008bd2"
+            }
+          },
+          "5858": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5858",
+              "bytes": 60057,
+              "sha256": "947489abd4109c248eb91c20e89b7a577b8f14bcba8d062ab437165be8a27071"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1325",
+              "bytes": 19365,
+              "sha256": "bf8082fed9947df88c53f45103f184e36ce43906497195951af6a7599e01d35f"
+            }
+          },
+          "5651": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5651",
+              "bytes": 83027,
+              "sha256": "70573f9507e581d8c40a333726d08f0da203d7a9d42795525b7933b664c8711e"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1335",
+              "bytes": 19079,
+              "sha256": "bd2b442fcabb6724f7fdc8ffa7a1fa0297e79dd1adab6dcf77eb2548bb095af7"
+            }
+          },
+          "179": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=179",
+              "bytes": 140334,
+              "sha256": "9c80bd250516f3560ca0654e505e6a993bbc419fec08bb8bead39ee4db29e073"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1250",
+              "bytes": 22418,
+              "sha256": "dfc56292141a692498253700aa15bbb85112475570b5fab2a54d8589ff99206d"
+            }
+          },
+          "5842": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5842",
+              "bytes": 59157,
+              "sha256": "b52b54f938c604f7d7530a9f7f622b4fbba6abe45e40d552865bfea70d2fa348"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1265",
+              "bytes": 20819,
+              "sha256": "32740fb22021ff450f32c1715ba744c8cbdbbf6f13b189c5c1af0933a53d325a"
+            }
+          },
+          "5904": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5904",
+              "bytes": 49273,
+              "sha256": "b7d54b4ed4d6828dc3ac90fd80dbeb3688a74323b833de773200e8906b1e098b"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1370",
+              "bytes": 20574,
+              "sha256": "9eba9f01341c59040a94f765f41860d4d70d4e7ed452c7ddf75cd12180083c22"
+            }
+          },
+          "210": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=210",
+              "bytes": 107745,
+              "sha256": "e0ec54ed660445180e320c5140d7e0656715afa12da50fedfdcb707ea26d1a37"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1110",
+              "bytes": 19752,
+              "sha256": "8704ea515be0371c8a351543b652b761afdc8a6ace4a7468068804448cf4f656"
+            }
+          },
+          "5632": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5632",
+              "bytes": 79635,
+              "sha256": "f5671027b5db6916d4d6d2ce9b1841dd5a067cac100892707332cd6460b2413d"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1115",
+              "bytes": 19678,
+              "sha256": "5d5e8da40738eae2da57a842d6519701b5a0d0ad8e29c8007dbc3f4c1dd5668f"
+            }
+          },
+          "45": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=45",
+              "bytes": 126045,
+              "sha256": "8bdc3154ffa56475c3b4673a392b19659794ff8ae3836716cb05a7aadabb4005"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1625",
+              "bytes": 21563,
+              "sha256": "5c251893952e056e54d1491513c67409f2d9520cce950630d5c65211b4fa3e91"
+            }
+          },
+          "38": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=38",
+              "bytes": 173117,
+              "sha256": "bf3e4ad19cc1780ae1d0f9ed4448dfb4431041c487ba974c7cf37842b870c314"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1650",
+              "bytes": 18975,
+              "sha256": "a7999fb8c4ce5aa4c9af4b1d45d2f07c525141638a21d7c7053e727cf7642118"
+            }
+          },
+          "43": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=43",
+              "bytes": 154606,
+              "sha256": "dcb5be7dcea644a12660a3c57469eda954cc070b22285d1f344ffdb31c897efb"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1700",
+              "bytes": 20730,
+              "sha256": "da9d7892b1a1fa331e32da26bbbc2d625cd18e37b127e729c97f9eab612ff047"
+            }
+          },
+          "5764": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5764",
+              "bytes": 67697,
+              "sha256": "a7c0899e8402b4ce139d6cedda7e7219ef66e52f23bb0146726a0bda14736173"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1055",
+              "bytes": 22887,
+              "sha256": "8569c46827b47d51b63b8770ea722989517901acbfd7c65def71bde262192df4"
+            }
+          },
+          "5678": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5678",
+              "bytes": 95961,
+              "sha256": "d6b758068f969f22a3993ae071e1cca1670109b5faff71f187de86e3e5bf0dae"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1080",
+              "bytes": 21078,
+              "sha256": "3d2403640f7ec715941ac183bf096db5cc4b08b83888c50e7971e4c8cd03c31b"
+            }
+          },
+          "5720": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5720",
+              "bytes": 76649,
+              "sha256": "1e706634ac2eecacab402dac77624e27647aaea2ebb3c7e8965278c0988eb5f1"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1010",
+              "bytes": 21932,
+              "sha256": "093dbcdff242fe63f8cf5871d5151a5c0eae1e630b57d0e74ed92ce3cdb06f06"
+            }
+          },
+          "5625": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5625",
+              "bytes": 102283,
+              "sha256": "83bc4c52ac35383caca850e00a13c1af445b830a7954261cd34dcca0cd0d1102"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1040",
+              "bytes": 22774,
+              "sha256": "cbdc932756289fba2ce7a1653e7a0f5cca8208b8070b04289c7935b8c6d79cf1"
+            }
+          },
+          "5822": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5822",
+              "bytes": 60383,
+              "sha256": "7d20e858d3bfaa127eb7b474eab8282223a33db36ae7b8c2d6efa2df7528d166"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1195",
+              "bytes": 21169,
+              "sha256": "6cba7b47d7051a90eca87e992c3a7cb5eb0b4d43aee81273cf3497524ccfa300"
+            }
+          },
+          "5763": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5763",
+              "bytes": 68743,
+              "sha256": "f68562186cf01af566334be5b3eef7d474d74df7f32709ec6bb13f44dc4ecb2b"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1050",
+              "bytes": 20001,
+              "sha256": "8d13becf0413bcead86ff06a6d88bd2fb1663f0a1d50475c7235e2f6b7e46602"
+            }
+          },
+          "5645": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5645",
+              "bytes": 90192,
+              "sha256": "7d07f0955cd0fe5c535748df9d0128b5937afb36b3ead2915f8bf7e994e9e439"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1015",
+              "bytes": 21205,
+              "sha256": "b06d14bb723debd2e4397328c667ce2293ede0f80eacce86f18758f2ce75a40e"
+            }
+          },
+          "5673": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5673",
+              "bytes": 92723,
+              "sha256": "3db67da8a0ba539ac5aeba16f2e80ad285b489dd14b74a60d79f2af2179c5298"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1260",
+              "bytes": 22444,
+              "sha256": "0e2b0d96fd54095dbd1ed38565fccdb363a084e34796f5a0b9f971ae65f978da"
+            }
+          },
+          "5544": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5544",
+              "bytes": 93033,
+              "sha256": "c125c159033d71516ad972e0b97ee7c0ffd1a33d706c922425234cbd3e8659a0"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1135",
+              "bytes": 22514,
+              "sha256": "8d657af2be78b0c16bf23fd8ebb104a4a661f0742e8d626512709ded4c37464b"
+            }
+          },
+          "192": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=192",
+              "bytes": 104424,
+              "sha256": "dcd3f2b379ec5e90d2c8f5ca5d30bae48422e397571009e2362532705345ede7"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1345",
+              "bytes": 22289,
+              "sha256": "7b74ba3afb2750ed81912948dc4b3f9dd0fa3b4fa5a90f06174ac7169898924d"
+            }
+          },
+          "195": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=195",
+              "bytes": 113328,
+              "sha256": "20b042c37afd6af3396b7a345d208f13784ceba24a6341dff077c8ac2188dc0a"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1105",
+              "bytes": 22070,
+              "sha256": "4209e9bfcc6d6f5cb37b9a3e57f2f266ef26d8b24c1aca6623c5e1d49e42062b"
+            }
+          },
+          "5826": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5826",
+              "bytes": 59601,
+              "sha256": "4b0f0f2c266d485476b32d3ea876538ba6cae1d279cdc5246bcf5e8e5901b000"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1350",
+              "bytes": 21354,
+              "sha256": "d044eaa352d181e62e125a9c377951de7821a3d7a3afea5805c0e01dd076fabb"
+            }
+          },
+          "5631": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5631",
+              "bytes": 90081,
+              "sha256": "3c2eed4518ad740ee031ff9f4c1728870de207a29715f8f89227d0a6596e3ace"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1400",
+              "bytes": 22898,
+              "sha256": "ca7a129fe1d7d1e9405a80be952ca66dc191f77dc840e1eda097539cbde503dc"
+            }
+          },
+          "5630": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5630",
+              "bytes": 85375,
+              "sha256": "51b832457ce206c91530dca5008845d292fd9def140d2cdb4d85c14d768f145f"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1355",
+              "bytes": 22188,
+              "sha256": "b9a803c88301a21749d9493f9f1e9a2c5276a7a152de480890b79d4d5801ee24"
+            }
+          },
+          "5847": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5847",
+              "bytes": 61661,
+              "sha256": "5629587224be482f6522981c49b790116c348858ee28b5baba91c43a97dec527"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1285",
+              "bytes": 21531,
+              "sha256": "6affd376649c3c3ab7ebadadb20e5a9103a52e50ca65b5e988e0ac1a291ece93"
+            }
+          },
+          "5705": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5705",
+              "bytes": 87884,
+              "sha256": "5347bd96556dfdb8dff471e4b1c72e04fc588430c14f999a9b0811b119ad0b20"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1045",
+              "bytes": 21030,
+              "sha256": "7bfb4574d519221d37a0c4a94670bd817eb0ea6a8aac58e9edc1ea7a07fe1c26"
+            }
+          },
+          "5685": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5685",
+              "bytes": 78074,
+              "sha256": "a1ce4cd2ff8328d8e825bf1d98bf6caf9e7fd75b1c6d1d63d54fb25863cfd7b4"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1025",
+              "bytes": 20914,
+              "sha256": "17ec012de259be77b83f75e78bc72560ff955fee90bc9abed21bab45d2900571"
+            }
+          },
+          "5902": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5902",
+              "bytes": 52181,
+              "sha256": "2be0f4960c6a478b64a7d10e65efa619efbd295fb18baaeb3a12ae2199196314"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1375",
+              "bytes": 19810,
+              "sha256": "3a41f8386b9ae0926016cc185324736c16ad342a3bb7df04563532745731312f"
+            }
+          },
+          "5723": {
+            "lrl": {
+              "url": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5723",
+              "bytes": 85773,
+              "sha256": "06a7178b93ebdf97bc93ee89b169487dceb2a8a7932888d328e206342f79162b"
+            },
+            "tlo88R": {
+              "url": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1340",
+              "bytes": 21073,
+              "sha256": "138d0700600d6c26eb4e121b54e0ed76c03014bdfd4f63995f7ac784c538989f"
+            }
+          }
+        }
+      },
+      "votingMethod": "named_record_vote",
+      "namedVotes": [
+        [
+          5670,
+          "A1315",
+          6,
+          "Alvarado",
+          "yea"
+        ],
+        [
+          5764,
+          "A1055",
+          7,
+          "Bettencourt",
+          "yea"
+        ],
+        [
+          5678,
+          "A1080",
+          22,
+          "Birdwell",
+          "yea"
+        ],
+        [
+          5776,
+          "A1330",
+          29,
+          "Blanco",
+          "yea"
+        ],
+        [
+          5720,
+          "A1010",
+          25,
+          "Campbell",
+          "yea"
+        ],
+        [
+          5625,
+          "A1040",
+          4,
+          "Creighton",
+          "yea"
+        ],
+        [
+          5858,
+          "A1325",
+          14,
+          "Eckhardt",
+          "yea"
+        ],
+        [
+          5822,
+          "A1195",
+          24,
+          "Flores",
+          "yea"
+        ],
+        [
+          5651,
+          "A1335",
+          19,
+          "Gutierrez",
+          "yea"
+        ],
+        [
+          5645,
+          "A1015",
+          9,
+          "Hancock",
+          "yea"
+        ],
+        [
+          179,
+          "A1250",
+          20,
+          "Hinojosa",
+          "yea"
+        ],
+        [
+          5673,
+          "A1260",
+          17,
+          "Huffman",
+          "yea"
+        ],
+        [
+          5544,
+          "A1135",
+          1,
+          "Hughes",
+          "yea"
+        ],
+        [
+          5842,
+          "A1265",
+          16,
+          "Johnson",
+          "yea"
+        ],
+        [
+          192,
+          "A1345",
+          10,
+          "King",
+          "yea"
+        ],
+        [
+          195,
+          "A1105",
+          18,
+          "Kolkhorst",
+          "yea"
+        ],
+        [
+          5904,
+          "A1370",
+          27,
+          "LaMantia",
+          "yea"
+        ],
+        [
+          210,
+          "A1110",
+          26,
+          "Menéndez",
+          "yea"
+        ],
+        [
+          5632,
+          "A1115",
+          13,
+          "Miles",
+          "yea"
+        ],
+        [
+          5631,
+          "A1400",
+          3,
+          "Nichols",
+          "yea"
+        ],
+        [
+          5630,
+          "A1355",
+          12,
+          "Parker",
+          "yea"
+        ],
+        [
+          5847,
+          "A1285",
+          8,
+          "Paxton",
+          "yea"
+        ],
+        [
+          5705,
+          "A1045",
+          28,
+          "Perry",
+          "yea"
+        ],
+        [
+          5685,
+          "A1025",
+          5,
+          "Schwertner",
+          "yea"
+        ],
+        [
+          5902,
+          "A1375",
+          31,
+          "Sparks",
+          "yea"
+        ],
+        [
+          5723,
+          "A1340",
+          30,
+          "Springer",
+          "yea"
+        ],
+        [
+          45,
+          "A1625",
+          23,
+          "West",
+          "yea"
+        ],
+        [
+          38,
+          "A1650",
+          15,
+          "Whitmire",
+          "yea"
+        ],
+        [
+          43,
+          "A1700",
+          21,
+          "Zaffirini",
+          "yea"
+        ],
+        [
+          5763,
+          "A1050",
+          2,
+          "Hall",
+          "nay"
+        ],
+        [
+          5826,
+          "A1350",
+          11,
+          "Middleton",
+          "nay"
+        ]
+      ]
     }
   ],
   "historicalProposalEvidence": [
@@ -9325,6 +10112,12 @@
           "historicalDistrict": 29,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1330"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 29,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1330"
         }
       ],
       "seatReference90R": null
@@ -9339,6 +10132,12 @@
           "historicalDistrict": 20,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1250"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 20,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1250"
         }
       ],
       "seatReference90R": null
@@ -9353,6 +10152,12 @@
           "historicalDistrict": 16,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1265"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 16,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1265"
         }
       ],
       "seatReference90R": null
@@ -9367,6 +10172,12 @@
           "historicalDistrict": 26,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1110"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 26,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1110"
         }
       ],
       "seatReference90R": null
@@ -9381,6 +10192,12 @@
           "historicalDistrict": 13,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1115"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 13,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1115"
         }
       ],
       "seatReference90R": null
@@ -9395,6 +10212,12 @@
           "historicalDistrict": 23,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1625"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 23,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1625"
         }
       ],
       "seatReference90R": null
@@ -9409,6 +10232,12 @@
           "historicalDistrict": 7,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1055"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 7,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1055"
         }
       ],
       "seatReference90R": null
@@ -9423,6 +10252,12 @@
           "historicalDistrict": 22,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1080"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 22,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1080"
         }
       ],
       "seatReference90R": null
@@ -9437,6 +10272,12 @@
           "historicalDistrict": 25,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1010"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 25,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1010"
         }
       ],
       "seatReference90R": null
@@ -9451,6 +10292,12 @@
           "historicalDistrict": 4,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1040"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 4,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1040"
         }
       ],
       "seatReference90R": null
@@ -9465,6 +10312,12 @@
           "historicalDistrict": 24,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1195"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 24,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1195"
         }
       ],
       "seatReference90R": null
@@ -9479,6 +10332,12 @@
           "historicalDistrict": 9,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1015"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 9,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1015"
         }
       ],
       "seatReference90R": null
@@ -9507,6 +10366,12 @@
           "historicalDistrict": 17,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1260"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 17,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1260"
         }
       ],
       "seatReference90R": null
@@ -9521,6 +10386,12 @@
           "historicalDistrict": 1,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1135"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 1,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1135"
         }
       ],
       "seatReference90R": null
@@ -9535,6 +10406,12 @@
           "historicalDistrict": 10,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1345"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 10,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1345"
         }
       ],
       "seatReference90R": null
@@ -9549,6 +10426,12 @@
           "historicalDistrict": 18,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1105"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 18,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1105"
         }
       ],
       "seatReference90R": null
@@ -9563,6 +10446,12 @@
           "historicalDistrict": 11,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1350"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 11,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1350"
         }
       ],
       "seatReference90R": null
@@ -9577,6 +10466,12 @@
           "historicalDistrict": 3,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1400"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 3,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1400"
         }
       ],
       "seatReference90R": null
@@ -9591,6 +10486,12 @@
           "historicalDistrict": 12,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1355"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 12,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1355"
         }
       ],
       "seatReference90R": null
@@ -9605,6 +10506,12 @@
           "historicalDistrict": 8,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1285"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 8,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1285"
         }
       ],
       "seatReference90R": null
@@ -9619,6 +10526,12 @@
           "historicalDistrict": 28,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1045"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 28,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1045"
         }
       ],
       "seatReference90R": null
@@ -9633,6 +10546,12 @@
           "historicalDistrict": 5,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1025"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 5,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1025"
         }
       ],
       "seatReference90R": null
@@ -9647,6 +10566,12 @@
           "historicalDistrict": 31,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1375"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 31,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1375"
         }
       ],
       "seatReference90R": null
@@ -9675,6 +10600,12 @@
           "historicalDistrict": 14,
           "historicalChamber": "senate",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=S&Code=A1325"
+        },
+        {
+          "session": "88R",
+          "historicalDistrict": 14,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1325"
         }
       ],
       "seatReference90R": null
@@ -14503,6 +15434,48 @@
           "historicalDistrict": 34,
           "historicalChamber": "house",
           "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=89&Chamber=H&Code=A4770"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5904,
+      "publicName": "Morgan LaMantia",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5904",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 27,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1370"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 38,
+      "publicName": "John Whitmire",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=38",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 15,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1650"
+        }
+      ],
+      "seatReference90R": null
+    },
+    {
+      "lrlId": 5723,
+      "publicName": "Drew Springer",
+      "officialLrlProfile": "https://www.lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=5723",
+      "historicalMemberPages": [
+        {
+          "session": "88R",
+          "historicalDistrict": 30,
+          "historicalChamber": "senate",
+          "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=88&Chamber=S&Code=A1340"
         }
       ],
       "seatReference90R": null
