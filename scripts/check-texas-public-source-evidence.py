@@ -151,7 +151,7 @@ def verify(p):
     assert {r['identityLrlId'] for r in gap['campaignSourceRecheck']} == {5882, 179}
     assert all(r['disposition'] == 'campaign_pages_not_verified' for r in gap['campaignSourceRecheck'])
     evt = unique(p['historicalEvents'], lambda r:r['key'])
-    assert len(evt) == 26
+    assert len(evt) == 28
     historical = Counter()
     amendment_and_second_reading = {
         'tx:88r:house:journal-record:1440': ('tx:88r:HJR155', 'amendment_failed_not_bill_passage',
@@ -204,6 +204,19 @@ def verify(p):
     )
     historical_roster = {r[2]: tuple(r[:3]) for r in identity_roll['namedVotes']}
     assert set(historical_roster) == set(range(1, 151)) - {2}
+    # SB643: recover the previously archived official House votes; preserve the separately
+    # recorded intentions and the complete historical roster, without treating them as new votes.
+    charitable_bingo_rolls = {
+        'tx:88r:house:journal-record:1962': (
+            '2023-05-22', 'second_reading_passage_to_engrossment', 4934, 68, 98,
+            {'yea':100,'nay':40,'present_not_voting':1,'absent_excused':2,'absent':6},
+            2, '252e9582c0498b5887072f706f03a25028ea3fc417abff77be773b8205966236'),
+        'tx:88r:house:journal-record:1987': (
+            '2023-05-23', 'third_reading_final_house_passage', 5048, 69, 48,
+            {'yea':96,'nay':41,'present_not_voting':2,'absent_excused':1,'absent_excused_committee':5,'absent':4},
+            4, '11c897635139d0f6c59fd7fd6562cf2683ae510aa2937e8368afe24248576af7'),
+    }
+    assert set(charitable_bingo_rolls) <= evt
     for e in p['historicalEvents']:
         assert re.fullmatch(r'tx:(?:(?:88r|89r):house:journal-record:\d+|89r:senate:journal:2025-05-15:SB3070:floor-amendment-[24]|89r:senate:journal:2025-02-27:SB28:floor-amendment-1)', e['key'])
         assert re.fullmatch(r'tx:(?:88r|89r):(?:HB|SB|HJR|SJR)\d+', e['measureKey'])
@@ -226,6 +239,35 @@ def verify(p):
             assert type(district) is int and 0 < district <= 150 and name and vote in VOTES
             c[vote] += 1
         assert all(n <= e['printedCounts'][position] for position, n in c.items())
+        if e['key'] in charitable_bingo_rolls:
+            day, kind, page, journal_day, pdf_page, counts, n_intents, digest = charitable_bingo_rolls[e['key']]
+            assert (e['measureKey'], e['date'], e['eventType'], e['sourcePrintedPage']) == (
+                'tx:88r:SB643', day, kind, page)
+            assert dict(c) == e['printedCounts'] == counts
+            assert e['totalNamedRows'] == len(e['namedVotes']) == 149
+            assert e['historicalRosterSeatCount'] == 150 and e['vacantHistoricalDistricts'] == [2]
+            assert {r[2]: tuple(r[:3]) for r in e['namedVotes']} == historical_roster
+            assert e['identityVerificationEventKey'] == identity_roll['eventKey']
+            assert e['source']['url'] == f'https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY{journal_day}FINAL.HTM'
+            receipt(e['independentJournalEdition'], JOURNALS)
+            assert e['independentJournalEdition']['url'] == f'https://journals.house.texas.gov/HJRNL/88R/PDF/88RDAY{journal_day}FINAL.PDF'
+            assert e['sourcePageUrl'] == e['independentJournalEdition']['url'] + f'#page={pdf_page}'
+            assert e['separateStatementsOfVotePageUrl'] == e['independentJournalEdition']['url'] + f'#page={pdf_page+1}'
+            receipt(e['underlyingCommitteeReport'], CAPITOL)
+            receipt(e['historySource'], CAPITOL)
+            assert e['historicalProposalTextUrl'] == e['underlyingCommitteeReport']['url']
+            assert e['historicalActionsUrl'] == e['historySource']['url']
+            intent = e['separateStatementsOfVote']
+            assert len(intent) == n_intents
+            unique(intent, lambda r:r[0])
+            assert e['separateStatementsOfVoteColumns'] == ['publicLrlId','historicalDistrict','speakerNameFromJournal','statedIntent']
+            actual = {r[0]:(r[2],r[-1]) for r in e['namedVotes']}
+            for lrl, district, speaker, tag in intent:
+                allowed = {'intended_nay':{'yea'},'intended_yea':{'nay'},
+                           'would_have_voted_nay':{'absent_excused_committee'},'would_have_voted_yea':{'absent'}}
+                assert speaker and actual[lrl][0] == district and actual[lrl][1] in allowed[tag]
+            assert hashlib.sha256(json.dumps([e['namedVotes'], intent], ensure_ascii=False,
+                                            separators=(',',':')).encode()).hexdigest() == digest
         if e['key'] in amendment_and_second_reading:
             measure, kind, page, counts, intent_count, roll_digest = amendment_and_second_reading[e['key']]
             assert (e['measureKey'], e['eventType'], e['sourcePrintedPage']) == (measure, kind, page)
@@ -601,7 +643,7 @@ def verify(p):
     assert set(a['identityLrlId'] for a in p['priorOfficeEvidence']) <= identities
     assert set(a[0] for evt_row in p['historicalEvents'] for a in evt_row['namedVotes']) <= identities
     assert (len(prefiles),len(p['authorRoles']),historical.total(),
-            len(p['priorOfficeEvidence'])) == (21,23,3467,18)
+            len(p['priorOfficeEvidence'])) == (21,23,3765,18)
     return {'versions':len(prefiles),'authorRoles':len(p['authorRoles']),'journalEvents':len(evt),
             'historicalNamedBallots':historical.total(),'historicalRecordedYeasOrNays':historical['yea']+historical['nay'],
             'historicalAttendanceOnly':historical.total()-historical['yea']-historical['nay'],
