@@ -111,6 +111,9 @@ test('Texas Stage 1 87R-89R floor vote manifest & gzipped shards pass SHA-256, t
       totalRollCalls: number;
       namedRollCalls: number;
       tallyVerifiedRollCalls: number;
+      dissentOnlyPrintedRolls: number;
+      effectiveTallyVerifiedRollCalls: number;
+      effectiveTallyVerificationRate: number;
       individualMemberChoices: number;
     };
     shards: Array<{
@@ -122,6 +125,8 @@ test('Texas Stage 1 87R-89R floor vote manifest & gzipped shards pass SHA-256, t
       namedRollCalls: number;
       tallyVerifiedRollCalls: number;
       tallyVerificationRate: number;
+      dissentOnlyPrintedRolls: number;
+      effectiveTallyVerificationRate: number;
     }>;
   }>('data/texas/votes/manifest-87r-89r-20261225.json');
 
@@ -131,14 +136,18 @@ test('Texas Stage 1 87R-89R floor vote manifest & gzipped shards pass SHA-256, t
   assert.equal(manifest.totals.fetchErrors, 0);
   assert.ok(manifest.totals.totalRollCalls >= 16000);
   assert.ok(manifest.totals.namedRollCalls >= 11000);
+  assert.equal(manifest.totals.dissentOnlyPrintedRolls, 469);
+  assert.equal(manifest.totals.effectiveTallyVerifiedRollCalls, manifest.totals.namedRollCalls);
+  assert.equal(manifest.totals.effectiveTallyVerificationRate, 1.0);
   assert.ok(manifest.totals.individualMemberChoices >= 1200000);
   assert.equal(manifest.shards.length, 6);
 
   for (const shard of manifest.shards) {
-    // House journals must maintain 100% exact tally verification across all 3 sessions
+    // House journals must maintain 100% strict tally verification; Senate journals must achieve 100% effective verification once shorthand dissent-only rolls are tagged
     if (shard.chamber === 'house') {
       assert.equal(shard.tallyVerificationRate, 1.0, `${shard.session} House must be 100% tally verified`);
     }
+    assert.equal(shard.effectiveTallyVerificationRate, 1.0, `${shard.session} ${shard.chamber} must be 100% effectively verified`);
     const rawGz = readFileSync(path.join(REPO_ROOT, shard.shardFile));
     const actualSha = createHash('sha256').update(rawGz).digest('hex');
     assert.equal(actualSha, shard.shardSha256, `Shard SHA-256 mismatch for ${shard.shardFile}`);
@@ -146,18 +155,22 @@ test('Texas Stage 1 87R-89R floor vote manifest & gzipped shards pass SHA-256, t
     const parsed = JSON.parse(gunzipSync(rawGz).toString('utf8')) as {
       votes: Array<{
         namedVotesPrinted: boolean;
+        dissentOnlyPrinted?: boolean;
         yeas: string[];
         nays: string[];
         presentNotVoting: string[];
       }>;
     };
     assert.equal(parsed.votes.length, shard.totalRollCalls);
-    // Zero-fabrication invariant: unanimous votes without printed member lists must never synthesize names
+    // Zero-fabrication invariant: unanimous votes without printed member lists and Senate shorthand dissent-only votes must never synthesize Yea names
     for (const v of parsed.votes) {
       if (!v.namedVotesPrinted) {
         assert.equal(v.yeas.length, 0);
         assert.equal(v.nays.length, 0);
         assert.equal(v.presentNotVoting.length, 0);
+      }
+      if (v.dissentOnlyPrinted) {
+        assert.equal(v.yeas.length, 0, 'Zero-fabrication invariant violated on Senate shorthand dissent-only roll');
       }
     }
   }
@@ -424,12 +437,13 @@ test('Texas Stage 1 87R-89R official committee roll-call votes shard passes SHA-
 
   assert.equal(manifest.schemaVersion, 'texas-stage1-committee-votes-manifest-v1');
   assert.equal(manifest.jurisdiction, 'us-tx');
-  assert.ok(manifest.summary.totalMinutesFilesFetched >= 3180);
-  assert.ok(manifest.summary.totalCommitteeRollCalls >= 14500);
-  assert.ok(manifest.summary.houseCommitteeRollCalls >= 9000);
+  assert.equal(manifest.summary.totalMinutesFilesFetched, 3191);
+  assert.equal((manifest.summary as { fetchErrors?: number }).fetchErrors, 0);
+  assert.ok(manifest.summary.totalCommitteeRollCalls >= 14800);
+  assert.ok(manifest.summary.houseCommitteeRollCalls >= 9300);
   assert.ok(manifest.summary.senateCommitteeRollCalls >= 5000);
   assert.ok(manifest.summary.houseTallyVerificationRate >= 0.995);
-  assert.ok(manifest.summary.totalHouseNamedBallots >= 99000);
+  assert.ok(manifest.summary.totalHouseNamedBallots >= 100000);
   assert.ok(manifest.summary.lrlLinkRate >= 0.999);
 
   const rawGz = readFileSync(path.join(REPO_ROOT, manifest.shard.path));
@@ -445,7 +459,7 @@ test('Texas Stage 1 87R-89R official committee roll-call votes shard passes SHA-
   }
 });
 
-test('Texas Stage 1 House media/newsletters & 90R multi-issue campaign profiles cover all 150 House districts and 28 incoming freshmen', () => {
+test('Texas Stage 1 House media/newsletters & 90R multi-issue campaign profiles cover all 150 House districts and 28 enriched incoming freshmen', () => {
   const mc = readJson<{
     schemaVersion: string;
     jurisdiction: string;
@@ -461,6 +475,9 @@ test('Texas Stage 1 House media/newsletters & 90R multi-issue campaign profiles 
       incomingFreshmenTotal: number;
       incomingFreshmenWithBioOrSummary: number;
       incomingFreshmenWithPressOrExternalLinks: number;
+      incomingFreshmenWithCampaignSite: number;
+      incomingFreshmenWithBallotpediaOrQuestionnaire: number;
+      incomingFreshmenWithVerifiedCaptures: number;
     };
   }>('data/texas/member-media-and-campaigns-20261225.json');
 
@@ -471,11 +488,14 @@ test('Texas Stage 1 House media/newsletters & 90R multi-issue campaign profiles 
   assert.ok(mc.summary.officialHouseNewsletterItems >= 400);
   assert.equal(mc.summary.total90RSeatsProfiled, 181);
   assert.equal(mc.summary.filled90RSeats, 179);
-  assert.ok(mc.summary.seatsWithWikiBio >= 145);
-  assert.ok(mc.summary.seatsWithCampaignOrPersonalSite >= 110);
+  assert.ok(mc.summary.seatsWithWikiBio >= 165);
+  assert.ok(mc.summary.seatsWithCampaignOrPersonalSite >= 125);
   assert.ok(mc.summary.total2026PressCitations >= 300);
   assert.equal(mc.summary.incomingFreshmenWithBioOrSummary, mc.summary.incomingFreshmenTotal);
   assert.equal(mc.summary.incomingFreshmenWithPressOrExternalLinks, mc.summary.incomingFreshmenTotal);
+  assert.ok(mc.summary.incomingFreshmenWithCampaignSite >= 15);
+  assert.ok(mc.summary.incomingFreshmenWithBallotpediaOrQuestionnaire >= 24);
+  assert.ok(mc.summary.incomingFreshmenWithVerifiedCaptures >= 20);
 });
 
 test('Texas Stage 1 90R full prefile bill texts and 87R-89R gambling analyses & fiscal notes pass SHA-256 and completeness checks', () => {
@@ -538,4 +558,151 @@ test('Texas Stage 1 90R full prefile bill texts and 87R-89R gambling analyses & 
     assert.ok(doc.wordCount > 0);
   }
 });
+
+test('Texas Stage 1 official TEC 2021-2026 campaign finance covers 100% of filled 90R seats and incoming freshmen with verified archive provenance', () => {
+  const tec = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    cycles: string[];
+    source: { url: string; archiveSha256: string; archiveBytes: number; contribShardsProcessed: number };
+    summary: {
+      totalTargetMembers: number;
+      membersMatchedToTecFiler: number;
+      seats90RMatchedToTecFiler: number;
+      incomingFreshmenMatchedToTecFiler: number;
+      uniqueTecFilersLinked: number;
+      deduplicated2021To2026Reports: number;
+      itemized2021To2026ContributionsProcessed: number;
+      totalRaised2021To2026: number;
+      membersWithGamblingIndustryDonors: number;
+      totalGamblingIndustryContribs2021To2026: number;
+    };
+    members: Array<{
+      is90RMember: boolean;
+      status90R: string | null;
+      tecFilers: Array<{ filerIdent: string }>;
+    }>;
+  }>('data/texas/tec-campaign-finance-2021-2026-20261225.json');
+
+  assert.equal(tec.schemaVersion, 'texas-stage1-tec-campaign-finance-v1');
+  assert.equal(tec.jurisdiction, 'us-tx');
+  assert.deepEqual(tec.cycles, ['2021-2022', '2023-2024', '2025-2026']);
+  assert.match(tec.source.archiveSha256, SHA256_RE);
+  assert.ok(tec.source.archiveBytes > 1_000_000_000);
+  assert.ok(tec.source.contribShardsProcessed >= 100);
+  assert.equal(tec.summary.seats90RMatchedToTecFiler, 179);
+  assert.equal(tec.summary.incomingFreshmenMatchedToTecFiler, 28);
+  assert.ok(tec.summary.membersMatchedToTecFiler >= 285);
+  assert.equal(tec.summary.uniqueTecFilersLinked, tec.summary.membersMatchedToTecFiler);
+  assert.ok(tec.summary.deduplicated2021To2026Reports >= 4000);
+  assert.ok(tec.summary.itemized2021To2026ContributionsProcessed >= 1_000_000);
+  assert.ok(tec.summary.totalRaised2021To2026 >= 400_000_000);
+  assert.ok(tec.summary.membersWithGamblingIndustryDonors >= 200);
+  assert.ok(tec.summary.totalGamblingIndustryContribs2021To2026 >= 10_000_000);
+  for (const m of tec.members) {
+    if (m.is90RMember) {
+      assert.equal(m.tecFilers.length, 1, 'Each filled 90R seat should bind cleanly to one canonical TEC COH filer');
+    }
+  }
+});
+
+test('Texas Stage 1 87th-89th special sessions (871-892) floor and committee votes pass SHA-256 and zero-fabrication checks', () => {
+  const man = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    sessions: string[];
+    shard: { path: string; sha256: string };
+    summary: {
+      floorJournalsFetched: number;
+      floorFetchErrors: number;
+      totalFloorRollCalls: number;
+      houseFloorRollCalls: number;
+      senateFloorRollCalls: number;
+      houseFloorTallyVerificationRate: number;
+      totalFloorBallotChoices: number;
+    };
+  }>('data/texas/special-sessions-manifest-87-89-20261225.json');
+
+  assert.equal(man.schemaVersion, 'texas-stage1-special-sessions-manifest-v1');
+  assert.equal(man.jurisdiction, 'us-tx');
+  assert.equal(man.sessions.length, 9);
+  assert.equal(man.summary.floorJournalsFetched, 232);
+  assert.equal(man.summary.floorFetchErrors, 0);
+  assert.ok(man.summary.totalFloorRollCalls >= 1100);
+  assert.equal(man.summary.houseFloorTallyVerificationRate, 1.0);
+  assert.ok(man.summary.totalFloorBallotChoices >= 80000);
+
+  const rawGz = readFileSync(path.join(REPO_ROOT, man.shard.path));
+  assert.equal(createHash('sha256').update(rawGz).digest('hex'), man.shard.sha256);
+  const parsed = JSON.parse(gunzipSync(rawGz).toString('utf8')) as {
+    floorVotes: Array<{ namedVotesPrinted: boolean; dissentOnlyPrinted?: boolean; yeas: string[]; nays: string[] }>;
+  };
+  assert.equal(parsed.floorVotes.length, man.summary.totalFloorRollCalls);
+  for (const v of parsed.floorVotes) {
+    if (!v.namedVotesPrinted) {
+      assert.equal(v.yeas.length, 0);
+      assert.equal(v.nays.length, 0);
+    }
+    if (v.dissentOnlyPrinted) {
+      assert.equal(v.yeas.length, 0);
+    }
+  }
+});
+
+test('Texas Stage 1 compact 86R-89R + special-sessions bill-history index and 87R-89R witness-list catalog pass SHA-256 checks', () => {
+  const bhMan = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    shard: { path: string; sha256: string };
+    summary: {
+      regularSessionsTotalFiled: number;
+      specialSessionsTotalFiled: number;
+      grandTotalBillsIndexed: number;
+      totalPassedBothChambers: number;
+      totalSignedByGov: number;
+    };
+    sourceFiles: Array<{ sha256: string; bytes: number }>;
+  }>('data/texas/bill-histories-index-manifest-86r-89r-20261225.json');
+
+  assert.equal(bhMan.schemaVersion, 'texas-stage1-bill-histories-index-manifest-v1');
+  assert.equal(bhMan.jurisdiction, 'us-tx');
+  assert.ok(bhMan.summary.regularSessionsTotalFiled >= 44000);
+  assert.ok(bhMan.summary.specialSessionsTotalFiled >= 3500);
+  assert.ok(bhMan.summary.grandTotalBillsIndexed >= 47000);
+  assert.ok(bhMan.sourceFiles.length >= 40);
+  for (const sf of bhMan.sourceFiles) {
+    assert.match(sf.sha256, SHA256_RE);
+    assert.ok(sf.bytes > 0);
+  }
+  const bhGz = readFileSync(path.join(REPO_ROOT, bhMan.shard.path));
+  assert.equal(createHash('sha256').update(bhGz).digest('hex'), bhMan.shard.sha256);
+
+  const wlMan = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    shard: { path: string; sha256: string };
+    summary: {
+      totalWitnessListFiles: number;
+      totalUniqueSessionBills: number;
+      houseHearingLists: number;
+      senateHearingLists: number;
+    };
+  }>('data/texas/witness-lists-catalog-manifest-87r-89r-20261225.json');
+
+  assert.equal(wlMan.schemaVersion, 'texas-stage1-witness-lists-catalog-manifest-v1');
+  assert.equal(wlMan.jurisdiction, 'us-tx');
+  assert.ok(wlMan.summary.totalWitnessListFiles >= 11000);
+  assert.ok(wlMan.summary.totalUniqueSessionBills >= 8500);
+  assert.ok(wlMan.summary.houseHearingLists >= 6500);
+  assert.ok(wlMan.summary.senateHearingLists >= 4500);
+  const wlGz = readFileSync(path.join(REPO_ROOT, wlMan.shard.path));
+  assert.equal(createHash('sha256').update(wlGz).digest('hex'), wlMan.shard.sha256);
+  const parsedWl = JSON.parse(gunzipSync(wlGz).toString('utf8')) as {
+    records: Array<{ billType: string; billId: string }>;
+  };
+  assert.equal(parsedWl.records.length, wlMan.summary.totalWitnessListFiles);
+  assert.ok(parsedWl.records.some((r) => r.billId === 'HJR 102'));
+  assert.ok(parsedWl.records.every((r) => !['HC', 'HJ', 'SC', 'SJ'].includes(r.billType)));
+});
+
 

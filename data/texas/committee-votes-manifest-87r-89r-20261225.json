@@ -12,27 +12,27 @@
   "zeroFabricationNote": "House committee minutes contain printed named roll-call ballots (verified against printed tallies); Senate committee minutes record aggregate roll-call tallies only, so individual Senate committee ballots are intentionally left empty rather than fabricated.",
   "shard": {
     "path": "data/texas/committee-votes-87r-89r-20261225.json.gz",
-    "sha256": "20b3033a74facb5850b105e009ecfe39365a875cacb9318dabe99c28333d2043",
-    "compressedBytes": 531997,
-    "uncompressedBytes": 12724249
+    "sha256": "aaff357e87cc30835fb34b9c9e980828fa8ef7c60234043e57de083a5050fd1c",
+    "compressedBytes": 533157,
+    "uncompressedBytes": 12775985
   },
   "summary": {
     "totalMinutesFilesAttempted": 3191,
-    "totalMinutesFilesFetched": 3188,
-    "fetchErrors": 3,
-    "totalCommitteeRollCalls": 14782,
-    "houseCommitteeRollCalls": 9287,
+    "totalMinutesFilesFetched": 3191,
+    "fetchErrors": 0,
+    "totalCommitteeRollCalls": 14834,
+    "houseCommitteeRollCalls": 9339,
     "senateCommitteeRollCalls": 5495,
-    "houseTallyVerifiedCount": 9275,
-    "houseTallyVerificationRate": 0.998708,
-    "totalHouseNamedBallots": 99809,
-    "lrlLinkedHouseBallots": 99788,
-    "lrlLinkRate": 0.99979,
-    "uniqueBillsVoted": 9091,
+    "houseTallyVerifiedCount": 9327,
+    "houseTallyVerificationRate": 0.998715,
+    "totalHouseNamedBallots": 100413,
+    "lrlLinkedHouseBallots": 100392,
+    "lrlLinkRate": 0.999791,
+    "uniqueBillsVoted": 9115,
     "bySessionChamber": {
       "87R_house": {
-        "rollCalls": 2869,
-        "namedBallots": 29949
+        "rollCalls": 2921,
+        "namedBallots": 30553
       },
       "87R_senate": {
         "rollCalls": 1667,
@@ -97,5 +97,11 @@
         1
       ]
     ]
+  },
+  "retryAudit": {
+    "auditedAtUtc": "2026-12-25T14:20:37Z",
+    "recoveredFiles": 3,
+    "recoveredRollCalls": 52,
+    "remainingUnavailableFiles": []
   }
 }

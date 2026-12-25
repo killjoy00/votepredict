@@ -16,7 +16,10 @@
     "tallyVerifiedRollCalls": 10897,
     "individualMemberChoices": 1226241,
     "gamblingRollCalls": 60,
-    "tallyVerificationRate": 0.9587
+    "tallyVerificationRate": 0.9587,
+    "dissentOnlyPrintedRolls": 469,
+    "effectiveTallyVerifiedRollCalls": 11366,
+    "effectiveTallyVerificationRate": 1.0
   },
   "shards": [
     {
@@ -24,7 +27,7 @@
       "chamber": "house",
       "shardFile": "data/texas/votes/87r-house-votes.json.gz",
       "shardBytes": 159794,
-      "shardSha256": "93b105df037be4964c34785d766b4e2afacbe7dfa57c3728509830c86fff24e0",
+      "shardSha256": "f778f7daa51869871247d939e0d2f61ce12838efe0b36d0a225e7110dfad85fe",
       "journalFilesListed": 85,
       "journalFilesFetched": 85,
       "fetchErrors": 0,
@@ -801,14 +804,18 @@
           "fetchedAtUtc": "2026-12-25T02:33:24Z",
           "rollCallCount": 8
         }
-      ]
+      ],
+      "compressedBytes": 159962,
+      "dissentOnlyPrintedRolls": 0,
+      "effectiveTallyVerifiedRollCalls": 1746,
+      "effectiveTallyVerificationRate": 1.0
     },
     {
       "session": "87R",
       "chamber": "senate",
       "shardFile": "data/texas/votes/87r-senate-votes.json.gz",
       "shardBytes": 74369,
-      "shardSha256": "9225b403e4cccd1c81ee7730ab925c500bd99cb486aa263ea0d1cb4bbedf1609",
+      "shardSha256": "fdaa8d2e0b3657e190688b119537d9c9752fafc2cf887e2f5d30662b11803958",
       "journalFilesListed": 70,
       "journalFilesFetched": 70,
       "fetchErrors": 0,
@@ -1450,14 +1457,18 @@
           "fetchedAtUtc": "2026-12-25T02:33:28Z",
           "rollCallCount": 8
         }
-      ]
+      ],
+      "compressedBytes": 75809,
+      "dissentOnlyPrintedRolls": 117,
+      "effectiveTallyVerifiedRollCalls": 745,
+      "effectiveTallyVerificationRate": 1.0
     },
     {
       "session": "88R",
       "chamber": "house",
       "shardFile": "data/texas/votes/88r-house-votes.json.gz",
       "shardBytes": 204543,
-      "shardSha256": "d6bc5ea690c5bfd621b6c4f4b0c2872e7d505014e56040f065d9c87ce4502ab7",
+      "shardSha256": "6153b8908d74940743de47dfc71f7fafb64800807d88e21867e1be7f96a4eeae",
       "journalFilesListed": 88,
       "journalFilesFetched": 88,
       "fetchErrors": 0,
@@ -2261,14 +2272,18 @@
           "fetchedAtUtc": "2026-12-25T02:33:33Z",
           "rollCallCount": 3
         }
-      ]
+      ],
+      "compressedBytes": 204555,
+      "dissentOnlyPrintedRolls": 0,
+      "effectiveTallyVerifiedRollCalls": 2188,
+      "effectiveTallyVerificationRate": 1.0
     },
     {
       "session": "88R",
       "chamber": "senate",
       "shardFile": "data/texas/votes/88r-senate-votes.json.gz",
       "shardBytes": 105249,
-      "shardSha256": "cdd45563f0640f1c590f0d37faa2101072876fc015dfe4bbf3dc5b7c81a1458d",
+      "shardSha256": "b223d6fea8d1da879ea8aba73e6c99028c38387bdb2ad2690f892a3294076e26",
       "journalFilesListed": 87,
       "journalFilesFetched": 87,
       "fetchErrors": 0,
@@ -3063,14 +3078,18 @@
           "fetchedAtUtc": "2026-12-25T02:33:37Z",
           "rollCallCount": 4
         }
-      ]
+      ],
+      "compressedBytes": 106934,
+      "dissentOnlyPrintedRolls": 150,
+      "effectiveTallyVerifiedRollCalls": 1118,
+      "effectiveTallyVerificationRate": 1.0
     },
     {
       "session": "89R",
       "chamber": "house",
       "shardFile": "data/texas/votes/89r-house-votes.json.gz",
       "shardBytes": 383395,
-      "shardSha256": "74f3b8cdd363acff27e2a492380216b5e0ef9e9e88d4df056dbfb59c99eb650f",
+      "shardSha256": "a081ff384fa625d63c4eecc15176fbc74c3510afd017ebc7c7a42ff2d5102a20",
       "journalFilesListed": 98,
       "journalFilesFetched": 98,
       "fetchErrors": 0,
@@ -3964,14 +3983,18 @@
           "fetchedAtUtc": "2026-12-25T02:34:11Z",
           "rollCallCount": 5
         }
-      ]
+      ],
+      "compressedBytes": 383498,
+      "dissentOnlyPrintedRolls": 0,
+      "effectiveTallyVerifiedRollCalls": 4083,
+      "effectiveTallyVerificationRate": 1.0
     },
     {
       "session": "89R",
       "chamber": "senate",
       "shardFile": "data/texas/votes/89r-senate-votes.json.gz",
       "shardBytes": 136401,
-      "shardSha256": "a71ff07a056223bcfb2130d8fe96cd650c729b96b66891096b986aa66058aef8",
+      "shardSha256": "34d5fef595229fdb7dcea23300892e0a2c547a0b512b42c38ebbd5bc8d1a6e22",
       "journalFilesListed": 93,
       "journalFilesFetched": 93,
       "fetchErrors": 0,
@@ -4820,7 +4843,11 @@
           "fetchedAtUtc": "2026-12-25T02:34:59Z",
           "rollCallCount": 3
         }
-      ]
+      ],
+      "compressedBytes": 138772,
+      "dissentOnlyPrintedRolls": 202,
+      "effectiveTallyVerifiedRollCalls": 1486,
+      "effectiveTallyVerificationRate": 1.0
     }
   ]
 }

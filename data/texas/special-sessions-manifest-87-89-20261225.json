@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "texas-stage1-special-sessions-manifest-v1",
+  "jurisdiction": "us-tx",
+  "sessions": [
+    "871",
+    "872",
+    "873",
+    "881",
+    "882",
+    "883",
+    "884",
+    "891",
+    "892"
+  ],
+  "collectedAtUtc": "2026-12-25T14:20:30Z",
+  "stage": "stage_1_evidence_collection",
+  "shard": {
+    "path": "data/texas/special-sessions-votes-87-89-20261225.json.gz",
+    "sha256": "405f85ebcd2a705178da2a4ae5d5f7824b5b2425898d29b05bf151af673005c3",
+    "compressedBytes": 104136,
+    "uncompressedBytes": 1867504
+  },
+  "summary": {
+    "floorJournalsFetched": 232,
+    "floorFetchErrors": 0,
+    "totalFloorRollCalls": 1128,
+    "houseFloorRollCalls": 578,
+    "senateFloorRollCalls": 550,
+    "houseFloorTallyVerificationRate": 1.0,
+    "senateDissentOnlyShorthandRolls": 13,
+    "totalFloorBallotChoices": 86453,
+    "committeeMinutesFetched": 3,
+    "committeeFetchErrors": 0,
+    "totalCommitteeRollCalls": 52,
+    "totalCommitteeNamedBallots": 604,
+    "committeeBallotLrlLinkRate": 1.0,
+    "bySession": {
+      "871": {
+        "floorJournals": 16,
+        "floorRollCalls": 80,
+        "committeeMinutesFiles": 3,
+        "committeeRollCalls": 52
+      },
+      "872": {
+        "floorJournals": 29,
+        "floorRollCalls": 233,
+        "committeeMinutesFiles": 0,
+        "committeeRollCalls": 0
+      },
+      "873": {
+        "floorJournals": 44,
+        "floorRollCalls": 217,
+        "committeeMinutesFiles": 0,
+        "committeeRollCalls": 0
+      },
+      "881": {
+        "floorJournals": 14,
+        "floorRollCalls": 32,
+        "committeeMinutesFiles": 0,
+        "committeeRollCalls": 0
+      },
+      "882": {
+        "floorJournals": 14,
+        "floorRollCalls": 35,
+        "committeeMinutesFiles": 0,
+        "committeeRollCalls": 0
+      },
+      "883": {
+        "floorJournals": 25,
+        "floorRollCalls": 109,
+        "committeeMinutesFiles": 0,
+        "committeeRollCalls": 0
+      },
+      "884": {
+        "floorJournals": 23,
+        "floorRollCalls": 94,
+        "committeeMinutesFiles": 0,
+        "committeeRollCalls": 0
+      },
+      "891": {
+        "floorJournals": 28,
+        "floorRollCalls": 65,
+        "committeeMinutesFiles": 0,
+        "committeeRollCalls": 0
+      },
+      "892": {
+        "floorJournals": 39,
+        "floorRollCalls": 263,
+        "committeeMinutesFiles": 0,
+        "committeeRollCalls": 0
+      }
+    }
+  }
+}

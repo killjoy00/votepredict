@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "texas-stage1-witness-lists-catalog-manifest-v1",
+  "jurisdiction": "us-tx",
+  "collectedAtUtc": "2026-12-25T14:20:37Z",
+  "stage": "stage_1_evidence_collection",
+  "sourceSystem": "Texas Legislature Online official FTP witness lists (ftp://ftp.legis.state.tx.us/bills/{87R,88R,89R}/witlistbill/html/)",
+  "shard": {
+    "path": "data/texas/witness-lists-catalog-87r-89r-20261225.json.gz",
+    "sha256": "a83e4f187846c39ab4d7c30d8b8862aab27ee3699653f7d16510969dbac67d07",
+    "compressedBytes": 146960,
+    "uncompressedBytes": 3252541
+  },
+  "summary": {
+    "totalWitnessListFiles": 11247,
+    "totalUniqueSessionBills": 8667,
+    "houseHearingLists": 6665,
+    "senateHearingLists": 4582,
+    "bySession": {
+      "87R": {
+        "witnessListFiles": 3497,
+        "uniqueBillsWithWitnessList": 2652,
+        "byBillType": {
+          "HB": 2481,
+          "HCR": 37,
+          "HJR": 20,
+          "HR": 4,
+          "SB": 927,
+          "SCR": 18,
+          "SJR": 10
+        }
+      },
+      "88R": {
+        "witnessListFiles": 3880,
+        "uniqueBillsWithWitnessList": 3010,
+        "byBillType": {
+          "HB": 2730,
+          "HCR": 26,
+          "HJR": 36,
+          "HR": 2,
+          "SB": 1041,
+          "SCR": 19,
+          "SJR": 26
+        }
+      },
+      "89R": {
+        "witnessListFiles": 3870,
+        "uniqueBillsWithWitnessList": 3005,
+        "byBillType": {
+          "HB": 2337,
+          "HCR": 54,
+          "HJR": 35,
+          "HR": 3,
+          "SB": 1392,
+          "SCR": 22,
+          "SJR": 27
+        }
+      }
+    }
+  }
+}
