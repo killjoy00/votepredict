@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { requireOwner } from '@/lib/auth/guard';
+import { readVerifiedMinnesotaBillReceipts } from '@/evidence/minnesota-unified-evidence';
 import { loadComparisonWorkspace, type WorkspaceData } from '@/bills/compare-data';
 import { COMPARE_ROUTE, comparisonHref, safeSource, direction, withComparisonOwner, type CompareParams, type VersionMeta } from '@/bills/compare-selection';
 import { ComparisonViewer } from './viewer';
@@ -20,6 +21,8 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
   const available=versions.filter(v=>v.has_text);
   const distinctHashes=new Set(available.map(v=>v.text_hash).filter(Boolean));
   const knownDuplicates=available.length-distinctHashes.size-available.filter(v=>!v.text_hash).length;
+  const billReceipts=bill?readVerifiedMinnesotaBillReceipts(bill.identifier):null;
+  const hasBillReceipts=Boolean(billReceipts&&(billReceipts.rolls.length>0||billReceipts.authoredSessions.length>0||billReceipts.hearingStatementCount>0||billReceipts.recoveredMinuteDocuments.length>0));
   return <main className={styles.shell}>
     <header className={styles.hero}><span className={styles.kicker}>Bill research</span><h1>Bill version comparison</h1><p>Compare bill versions side by side. Changes in wording are not legal conclusions.</p></header>
     <section className={styles.panel} aria-labelledby="find-bill">
@@ -35,6 +38,7 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
     {bill?<section className={styles.panel} aria-labelledby="select-versions">
       <div className={styles.sectionHeader}><div><span className={styles.kicker}>2. Select versions · {bill.session_slug}</span><h2 id="select-versions">{bill.identifier} — {bill.title}</h2></div>{safeSource(bill.source_url)?<a href={safeSource(bill.source_url)} target="_blank" rel="noreferrer">Official bill ↗</a>:null}</div>
       <p className={styles.note}>{versions.length} version record{versions.length!==1?'s':''} · {available.length} with bill text{knownDuplicates>0?' · '+knownDuplicates+' duplicate text record(s)':''}. Some version labels refer to identical text.</p>
+      {hasBillReceipts&&billReceipts?<details className={styles.inventory} open><summary>Stage 2 verified bill receipts ({billReceipts.rolls.length} roll{billReceipts.rolls.length===1?'':'s'}{billReceipts.authoredSessions.length?' · authored '+billReceipts.authoredSessions.join(', '):''}{billReceipts.recoveredMinuteDocuments.length?' · '+billReceipts.recoveredMinuteDocuments.length+' recovered minute PDF':''})</summary>{billReceipts.rolls.map(r=><article key={r.key} className={styles.versionRow}><div><strong>{r.date} · {r.kind==='floor_vote'?'Floor roll':'Committee roll'} ({r.tally})</strong><small>{r.session} · {r.question}</small></div><span className={styles.sourceLinks}><a href={r.sourceUrl} target="_blank" rel="noreferrer">Verified source ↗</a></span></article>)}{billReceipts.recoveredMinuteDocuments.map(doc=><article key={doc.contentSha256} className={styles.versionRow}><div><strong>{doc.hearingDate} · {doc.committeeName}</strong><small>Official LRL recovered committee minutes · SHA {doc.contentSha256.slice(0,12)}</small></div><span className={styles.sourceLinks}><a href={doc.sourceUrl} target="_blank" rel="noreferrer">Minutes PDF ↗</a></span></article>)}</details>:null}
       {available.length<2?<p className={styles.notice}>{available.length===1?'Only one version has text. Comparison requires two.':'No bill text available.'} Other versions may be missing.</p>:null}
       <form action={COMPARE_ROUTE} method="get" className={styles.form}>
         <input type="hidden" name="bill" value={bill.id}/>

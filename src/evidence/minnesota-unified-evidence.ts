@@ -6,6 +6,8 @@ import { readMinnesotaCfbReportOriginalInput } from '@/forecasting/minnesota-cfb
 import { readMinnesotaMunicipalOriginalInput } from '@/forecasting/minnesota-municipal-original-input';
 import type { MinnesotaInputObservation } from '@/forecasting/minnesota-input-preview';
 import { readMinnesotaHouseCommitteeEvidence } from '@/evidence/minnesota-house-committee-evidence';
+import { MN_SENATE_MEDIA_ARCHIVE_SOURCE_VERSION } from '@/evidence/minnesota-senate-media-archive';
+import { previewRoster } from '@/legislators/preseason-preview';
 import correctedSenateRolls from '@/forecasting/data/minnesota-gambling-corrected-senate-rolls.json';
 import gamblingCommitteeRolls from '@/forecasting/data/minnesota-hf2000-hf5274-committee-rolls.json';
 import hf1938A35Roll from '@/forecasting/data/minnesota-hf1938-a35-floor-roll.json';
@@ -24,6 +26,8 @@ import hf3545BreederFund from '../../data/evidence/mn-hf3545-breeder-fund-passag
 import hf778Referral from '../../data/evidence/mn-hf778-referral-20261217.json';
 import sf4474Sweepstakes from '../../data/evidence/mn-senate-online-sweepstakes-passage-original.json';
 import houseCommitteeAmendmentContext from '../../data/evidence/mn-house-committee-amendment-context-v1.json';
+import cfbSenateFilingsV41 from '../../data/cfb-senate-official-filings-2021-25-v41.json';
+import senateMinuteGapRecovery from '../../data/collections/senate-minute-gap-recovery-20261016.json';
 import hf2540Research from '../../docs/evaluation/source-proof/2027-gambling-historical-licensing-and-fantasy-review-20261214.json';
 import sf4760A12Research from '../../docs/evaluation/source-proof/2027-gambling-2026-amendment-and-incoming-screen-20261214.json';
 
@@ -45,9 +49,10 @@ export const UNIFIED_MN_EVIDENCE_FAMILIES = [
 export type UnifiedMinnesotaEvidenceFamily = (typeof UNIFIED_MN_EVIDENCE_FAMILIES)[number];
 
 /**
- * Complete Stage 2 manifest documenting how all 28 verified Minnesota input
- * modules plus canonical DB tables and `senate_evidence_v` (migration 0037)
- * connect into the single unified reader shared by UI and forecast shadows.
+ * Complete Stage 2 manifest documenting how all verified Minnesota input
+ * modules, official CFB v41 / minute-gap recovery / media archive sources,
+ * canonical DB tables, and `senate_evidence_v` (migration 0037) connect into
+ * the single unified reader shared by UI, API, and forecasting accessors.
  */
 export const MINNESOTA_STAGE2_WIRED_SOURCES = {
   canonicalDatabaseViews: [
@@ -57,6 +62,9 @@ export const MINNESOTA_STAGE2_WIRED_SOURCES = {
   ],
   directReceiptBridgeModules: [
     'minnesota-cfb-report-original-input',
+    'cfb-senate-official-filings-2021-25-v41',
+    'senate-minute-gap-recovery-20261016',
+    MN_SENATE_MEDIA_ARCHIVE_SOURCE_VERSION,
     'minnesota-candidate-original-input',
     'minnesota-municipal-original-input',
     'minnesota-archived-publisher-input',
@@ -274,6 +282,59 @@ const AUTHORSHIP_RECEIPT_SETS = [
   ...senateGamblingAuthorshipC,
 ];
 
+const PREVIEW_MEMBER_BY_LRL = new Map<string, { name: string; chamber: string }>(
+  previewRoster().map((m) => [m.lrlId, { name: m.name, chamber: m.seat.startsWith('senate:') ? 'senate' : 'house' }]),
+);
+
+function normalizeMnPersonName(value: string): string {
+  const cleaned = value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, ' ')
+    .replace(/[^a-z\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const parts = cleaned.split(' ').filter((p) => p.length > 1);
+  if (parts.length >= 2) return `${parts[0]} ${parts[parts.length - 1]}`;
+  return cleaned;
+}
+
+function extractSurname(value: string): string | null {
+  const cleaned = value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, ' ')
+    .replace(/[^a-z\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const parts = cleaned.split(' ').filter(Boolean);
+  return parts.length >= 2 ? parts[parts.length - 1] : null;
+}
+
+const UNIQUE_SENATE_SURNAME_COUNTS = (() => {
+  const counts = new Map<string, number>();
+  for (const m of previewRoster()) {
+    if (!m.seat.startsWith('senate:')) continue;
+    const sur = extractSurname(m.name);
+    if (sur) counts.set(sur, (counts.get(sur) ?? 0) + 1);
+  }
+  return counts;
+})();
+
+const CFB_V41_BY_NORM_NAME = (() => {
+  const map = new Map<string, (typeof cfbSenateFilingsV41.senators)[number][]>();
+  for (const senator of cfbSenateFilingsV41.senators) {
+    const key = normalizeMnPersonName(senator.name);
+    if (!key) continue;
+    const list = map.get(key) ?? [];
+    list.push(senator);
+    map.set(key, list);
+  }
+  return map;
+})();
+
 /**
  * Pure, deterministic Stage 2 bridge unifying all verified Minnesota evidence
  * receipts (votes, committee rolls, authorships, hearings, statements,
@@ -282,7 +343,7 @@ const AUTHORSHIP_RECEIPT_SETS = [
  */
 export function readVerifiedMinnesotaReceiptBridge(
   lrlId: string,
-  options: { asOf?: string } = {},
+  options: { asOf?: string; memberName?: string | null } = {},
 ): UnifiedMinnesotaEvidenceRecord[] {
   if (!/^[1-9][0-9]*$/.test(lrlId)) return [];
   const asOfMs = parseInstant(options.asOf);
@@ -735,6 +796,79 @@ export function readVerifiedMinnesotaReceiptBridge(
       usableAfter: claim.firstIndependentlyObservedPublicAtUtc,
       gamblingRelated: GAMBLING_TEXT.test(`${claim.issueTopic} ${claim.scope} ${claim.quote}`),
     });
+  }
+
+  // 20. Official 2021-25 Minnesota Senate CFB campaign finance filings (v41, 95 senators / 830 official PDF versions)
+  const previewMember = PREVIEW_MEMBER_BY_LRL.get(lrlId);
+  const resolvedName = options.memberName?.trim() || previewMember?.name || null;
+  if (resolvedName) {
+    const normName = normalizeMnPersonName(resolvedName);
+    const matches = CFB_V41_BY_NORM_NAME.get(normName) ?? [];
+    if (matches.length === 1) {
+      const senator = matches[0];
+      const byYear = new Map<number, typeof senator.filings>();
+      for (const filing of senator.filings) {
+        const list = byYear.get(filing.year) ?? [];
+        list.push(filing);
+        byYear.set(filing.year, list);
+      }
+      for (const [year, yearFilings] of [...byYear.entries()].sort((a, b) => a[0] - b[0])) {
+        const usableAfter = `${year}-12-31T23:59:59.999Z`;
+        const primaryUrl = yearFilings[0]?.url || senator.viewerUrl;
+        const amendedCount = yearFilings.filter((f) => f.kind === 'amended').length;
+        pushIfAvailable({
+          key: `receipt:cfb-v41:${senator.registrationNumber}:${year}:${lrlId}`,
+          family: 'campaign_finance',
+          origin: 'verified_receipt',
+          lrlId,
+          billIdentifier: null,
+          sessionSlug: year >= 2025 ? '2025-2026' : year >= 2023 ? '2023-2024' : '2021-2022',
+          label: `MN CFB ${year} official Senate candidate filings (Reg #${senator.registrationNumber})`,
+          excerpt: `${yearFilings.length} official PDF filing version${yearFilings.length === 1 ? '' : 's'}${amendedCount ? ` (${amendedCount} amended)` : ''} · served ${senator.servedYears.join(', ')}`,
+          choice: null,
+          stance: null,
+          sourceUrl: primaryUrl,
+          sourceSha256: null,
+          usableAfter,
+          gamblingRelated: false,
+        });
+      }
+    }
+
+    // 21. Recovered official Senate committee minutes (8 LRL archive PDFs from senate-minute-gap-recovery-20261016)
+    const surname = extractSurname(resolvedName);
+    const isUniqueSenateSurname =
+      surname !== null &&
+      (previewMember?.chamber === 'senate' || matches.length === 1) &&
+      (UNIQUE_SENATE_SURNAME_COUNTS.get(surname) ?? 0) <= 1;
+    if (surname && isUniqueSenateSurname) {
+      const surnameRe = new RegExp(`\\b${surname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+      for (const doc of senateMinuteGapRecovery.documents) {
+        const presentLine = doc.rawText.match(/Present:\s*([^\n]+)/i)?.[1] ?? '';
+        const absentLine = doc.rawText.match(/Absent:\s*([^\n]+)/i)?.[1] ?? '';
+        const wasPresent = surnameRe.test(presentLine);
+        const wasAbsent = !wasPresent && surnameRe.test(absentLine);
+        if (!wasPresent && !wasAbsent) continue;
+        const firstBill = doc.rawText.match(/\bS\.?\s*F\.?\s*(\d{1,5})\b/i);
+        const billIdentifier = firstBill ? `SF${firstBill[1]}` : null;
+        pushIfAvailable({
+          key: `receipt:senate-minute-gap:${doc.hearingDate}:${doc.contentSha256.slice(0, 12)}:${lrlId}`,
+          family: 'testimony_role',
+          origin: 'verified_receipt',
+          lrlId,
+          billIdentifier,
+          sessionSlug: doc.year >= 2025 ? '2025-2026' : doc.year >= 2023 ? '2023-2024' : '2021-2022',
+          label: `${doc.committeeName} minutes (${doc.hearingDate}) — ${wasPresent ? 'Present' : 'Absent'}`,
+          excerpt: `Official LRL recovered Senate committee minutes PDF (${doc.printedDateText})`,
+          choice: null,
+          stance: null,
+          sourceUrl: doc.sourceUrl,
+          sourceSha256: doc.contentSha256,
+          usableAfter: toIsoDateFloor(doc.hearingDate),
+          gamblingRelated: GAMBLING_TEXT.test(doc.rawText),
+        });
+      }
+    }
   }
 
   return deduplicateAndSortRecords(out);
@@ -1282,6 +1416,12 @@ export function readVerifiedMinnesotaBillReceipts(billIdentifier: string) {
       rolls: [] as ReturnType<typeof readVerifiedMinnesotaGamblingReceipts>['rolls'],
       authoredSessions: [] as string[],
       hearingStatementCount: 0,
+      recoveredMinuteDocuments: [] as Array<{
+        committeeName: string;
+        hearingDate: string;
+        sourceUrl: string;
+        contentSha256: string;
+      }>,
     };
   }
   const gambling = readVerifiedMinnesotaGamblingReceipts({ limit: 500 });
@@ -1300,23 +1440,43 @@ export function readVerifiedMinnesotaBillReceipts(billIdentifier: string) {
   const hearingStatementCount =
     normalizeMinnesotaBillIdentifier(sf757HearingStatement.bill) === target ? 1 : 0;
 
+  const billPrefix = target.slice(0, 2);
+  const billDigits = target.slice(2);
+  const billPattern =
+    (billPrefix === 'SF' || billPrefix === 'HF') && /^\d+$/.test(billDigits)
+      ? new RegExp(`\\b${billPrefix[0]}\\.?\\s*${billPrefix[1]}\\.?\\s*0*${billDigits}\\b`, 'i')
+      : null;
+  const recoveredMinuteDocuments = billPattern
+    ? senateMinuteGapRecovery.documents
+        .filter((doc) => billPattern.test(doc.rawText))
+        .map((doc) => ({
+          committeeName: doc.committeeName,
+          hearingDate: doc.hearingDate,
+          sourceUrl: doc.sourceUrl,
+          contentSha256: doc.contentSha256,
+        }))
+    : [];
+
   return {
     billIdentifier: target,
     rolls,
     authoredSessions,
     hearingStatementCount,
+    recoveredMinuteDocuments,
   };
 }
 
 /**
  * Single Stage 2 Minnesota evidence reader shared by UI presentation (legislator
- * profiles, gambling views) and forecasting shadow/explanation paths.
+ * profiles, gambling views, issue dossiers, committee votes, compare, API) and
+ * forecasting shadow/accessor paths.
  */
 export async function loadMinnesotaUnifiedMemberEvidence(
   db: Queryable,
   input: {
     legislatorId: string;
     lrlId: string | null;
+    memberName?: string | null;
     asOf?: string;
     limit?: number;
     maxRecent?: number;
@@ -1408,7 +1568,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
   }
 
   if (input.lrlId) {
-    records.push(...readVerifiedMinnesotaReceiptBridge(input.lrlId, { asOf: input.asOf }));
+    records.push(...readVerifiedMinnesotaReceiptBridge(input.lrlId, { asOf: input.asOf, memberName: input.memberName }));
   }
 
   return summarizeUnifiedMinnesotaEvidence(records, input.maxRecent ?? 16);

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {requireOwner} from '@/lib/auth/guard';
 import {pool} from '@/lib/db';
+import {UNIFIED_MN_EVIDENCE_FAMILIES,extractLrlId,loadMinnesotaUnifiedMemberEvidence,type UnifiedMinnesotaEvidenceSummary} from '@/evidence/minnesota-unified-evidence';
 import {publicSourceUrl} from '@/legislators/voting-record';
 import {COMPARISON_PEOPLE_SQL,SHARED_VOTES_SQL,comparePeople,compareFilters,comparisonTerms,comparableScope,compareSummary,filterSharedVotes,comparisonPage,compareQuery,compareResult,type ComparisonPerson,type SharedVote,type CompareParams} from '@/legislators/comparison';
 import styles from '../[legislatorId]/votes/voting-record.module.css';
@@ -12,17 +13,27 @@ export default async function ComparePage({searchParams}:{searchParams:Promise<C
   await requireOwner();
   const params=await searchParams;
   const client=await pool.connect();
-  let data:{people:ComparisonPerson[];rows:SharedVote[]};
+  let data:{people:ComparisonPerson[];rows:SharedVote[];leftUnified:UnifiedMinnesotaEvidenceSummary|null;rightUnified:UnifiedMinnesotaEvidenceSummary|null};
   try{
     await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
     const people=(await client.query<ComparisonPerson>(COMPARISON_PEOPLE_SQL)).rows;
     const selected=comparePeople(params,people);
     const rows=selected.left&&selected.right?(await client.query<SharedVote>(SHARED_VOTES_SQL,[selected.left.id,selected.right.id])).rows:[];
-    data={people,rows};
+    let leftUnified:UnifiedMinnesotaEvidenceSummary|null=null;
+    let rightUnified:UnifiedMinnesotaEvidenceSummary|null=null;
+    if(selected.left&&selected.right){
+      const keyRes=await client.query<{id:string;external_key:string|null}>("SELECT id::text, external_key FROM legislators WHERE id = ANY($1::uuid[])",[[selected.left.id,selected.right.id]]);
+      const keyById=new Map(keyRes.rows.map(r=>[r.id,r.external_key]));
+      [leftUnified,rightUnified]=await Promise.all([
+        loadMinnesotaUnifiedMemberEvidence(client,{legislatorId:selected.left.id,lrlId:extractLrlId(keyById.get(selected.left.id)),memberName:selected.left.name,maxRecent:8}),
+        loadMinnesotaUnifiedMemberEvidence(client,{legislatorId:selected.right.id,lrlId:extractLrlId(keyById.get(selected.right.id)),memberName:selected.right.name,maxRecent:8}),
+      ]);
+    }
+    data={people,rows,leftUnified,rightUnified};
   }finally{
     try{await client.query('ROLLBACK');}finally{client.release();}
   }
-  const {people,rows}=data;
+  const {people,rows,leftUnified,rightUnified}=data;
   const {left,right,duplicate}=comparePeople(params,people);
   const f=compareFilters(params,left?.id??'',right?.id??'',rows);
   const terms=comparisonTerms(rows),s=compareSummary(comparableScope(rows,f)),page=comparisonPage(filterSharedVotes(rows,f),f.page);
@@ -30,7 +41,7 @@ export default async function ComparePage({searchParams}:{searchParams:Promise<C
   return <main className={styles.shell}>
     <nav className={styles.nav} aria-label="Workspace navigation"><Link href="/dashboard/legislators">← Legislator directory</Link></nav>
     <header className={styles.hero}><span className={styles.kicker}>Voting comparison</span><h1>Compare legislators</h1>
-      <p>Compare two legislators on roll calls where both have a recorded vote.</p>
+      <p>Compare two legislators on roll calls where both have a recorded vote and inspect Stage 2 unified evidence coverage side by side.</p>
     </header>
     <section className={styles.panel}>
       <h2>Choose legislators and vote type</h2>
@@ -47,7 +58,7 @@ export default async function ComparePage({searchParams}:{searchParams:Promise<C
     </section>
     {left&&right?<><section className={styles.panel}>
       <span className={styles.kicker}>Voting comparison</span><h2>{left.name} vs. {right.name}</h2>
-      <div className={styles.nav}><Link href={'/dashboard/legislators/'+left.id}>Open {left.name}’s profile</Link><Link href={'/dashboard/legislators/'+right.id}>Open {right.name}’s profile</Link></div>
+      <div className={styles.nav}><Link href={'/dashboard/legislators/'+left.id}>Open {left.name}’s profile</Link><Link href={'/dashboard/legislators/'+left.id+'/evidence'}>{left.name}’s Stage 2 evidence</Link><Link href={'/dashboard/legislators/'+right.id}>Open {right.name}’s profile</Link><Link href={'/dashboard/legislators/'+right.id+'/evidence'}>{right.name}’s Stage 2 evidence</Link></div>
       <div className={styles.metrics}>
         <div><span>Shared roll calls</span><strong>{s.shared}</strong><small>{s.n} with two unambiguous binary choices</small></div>
         <div><span>Agreement</span><strong>{percent(s.agreement)}</strong><small>{s.agree} of {s.n} comparable</small></div>
@@ -56,6 +67,17 @@ export default async function ComparePage({searchParams}:{searchParams:Promise<C
       </div>
       <p className={styles.note}>Totals use the selected term and vote type, before search filters. Similar votes, especially procedural votes, do not establish shared policy positions.</p>
     </section>
+    {leftUnified&&rightUnified?<section className={styles.panel}>
+      <span className={styles.kicker}>Stage 2 unified evidence · {leftUnified.contractVersion}</span>
+      <h2>Evidence coverage comparison</h2>
+      <div className={styles.metrics}>
+        <div><span>{left.name} total items</span><strong>{leftUnified.total}</strong><small>{leftUnified.canonicalDbCount} DB · {leftUnified.verifiedReceiptCount} verified receipts</small></div>
+        <div><span>{right.name} total items</span><strong>{rightUnified.total}</strong><small>{rightUnified.canonicalDbCount} DB · {rightUnified.verifiedReceiptCount} verified receipts</small></div>
+        {UNIFIED_MN_EVIDENCE_FAMILIES.filter(fam=>leftUnified.countsByFamily[fam]>0||rightUnified.countsByFamily[fam]>0).slice(0,6).map(fam=>(
+          <div key={fam}><span>{fam.replaceAll('_',' ')}</span><strong>{leftUnified.countsByFamily[fam]} / {rightUnified.countsByFamily[fam]}</strong><small>{left.name} / {right.name}</small></div>
+        ))}
+      </div>
+    </section>:null}
     <section className={styles.panel}><h2>Shared voting record</h2>
       <p className={styles.count}>{page.total?'Showing '+(page.offset+1)+'–'+(page.offset+page.rows.length)+' of '+page.total+' shared records':'No shared votes match. Check whether both served in the same chamber and term.'}</p>
       <div className={styles.records}>{page.rows.map(r=>{

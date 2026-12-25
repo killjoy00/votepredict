@@ -287,3 +287,30 @@ test('canonical Minnesota SQL queries enforce us-mn jurisdiction scoping, dedupl
   assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /source_table NOT IN \('member_votes', 'evidence_items'\)/);
   assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /se\.observed_on < \$2::timestamptz::date/);
 });
+
+test('CFB Senate v41 filings and recovered Senate committee minutes are wired with strict as-of cutoffs and exposed via forecast-evidence-access', async () => {
+  const access = await import('../src/evidence/forecast-evidence-access.js');
+  assert.equal(access.UNIFIED_MN_EVIDENCE_CONTRACT_VERSION, UNIFIED_MN_EVIDENCE_CONTRACT_VERSION);
+  assert.equal(access.MN_SENATE_MEDIA_ARCHIVE_SOURCE_VERSION, 'mn-senate-media-archive-source-v1');
+  assert.ok(MINNESOTA_STAGE2_WIRED_SOURCES.directReceiptBridgeModules.includes('cfb-senate-official-filings-2021-25-v41'));
+  assert.ok(MINNESOTA_STAGE2_WIRED_SOURCES.directReceiptBridgeModules.includes('senate-minute-gap-recovery-20261016'));
+
+  // Sen. Matt Klein (LRL 15486) has CFB v41 filings and appears in recovered 2025-04-28 Energy committee minutes
+  const kleinAll = readVerifiedMinnesotaReceiptBridge('15486', { memberName: 'Matt Klein' });
+  assert.ok(kleinAll.some((r) => r.key.startsWith('receipt:cfb-v41:') && r.family === 'campaign_finance'));
+  assert.ok(kleinAll.some((r) => r.key.startsWith('receipt:senate-minute-gap:2025-04-28:') && r.family === 'testimony_role'));
+
+  // Strict as-of cutoff before 2025-04-28 excludes the 2025-04-28 recovered minute receipt
+  const kleinBefore = readVerifiedMinnesotaReceiptBridge('15486', {
+    memberName: 'Matt Klein',
+    asOf: '2025-04-28T00:00:00Z',
+  });
+  assert.equal(kleinBefore.some((r) => r.key.startsWith('receipt:senate-minute-gap:2025-04-28:')), false);
+
+  // Bill-level receipts surface recovered committee minutes PDFs for SF1393
+  const sf1393 = access.readVerifiedMinnesotaBillReceipts('SF 1393');
+  assert.equal(sf1393.billIdentifier, 'SF1393');
+  assert.ok(sf1393.recoveredMinuteDocuments.length >= 1);
+  assert.match(sf1393.recoveredMinuteDocuments[0].contentSha256, /^[a-f0-9]{64}$/);
+});
+

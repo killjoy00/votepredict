@@ -1,6 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
+import { pool } from '@/lib/db';
+import {
+  extractLrlId,
+  filterUnifiedMinnesotaEvidence,
+  loadMinnesotaUnifiedMemberEvidence,
+} from '@/evidence/minnesota-unified-evidence';
 import { loadLegislatorGamblingProfile } from '@/gambling/intelligence';
 import {gamblingQuestionLabel,isHeldSf3414Question,isHeldSf2219Question,reviewedGamblingQuestion,SF3414_HOLD_NOTICE,SF2219_HOLD_NOTICE} from '@/gambling/evidence-display';
 import { gamblingTopicLabel } from '@/gambling/policy';
@@ -31,6 +37,24 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
   const profile = await loadLegislatorGamblingProfile(legislatorId);
   if (!profile) notFound();
 
+  const identityRow = (
+    await pool.query<{ external_key: string | null }>(
+      "SELECT l.external_key FROM legislators l JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-mn' WHERE l.id = $1::uuid",
+      [legislatorId],
+    )
+  ).rows[0];
+  const lrlId = extractLrlId(identityRow?.external_key);
+  const unifiedSummary = await loadMinnesotaUnifiedMemberEvidence(pool, {
+    legislatorId,
+    lrlId,
+    memberName: profile.name,
+    maxRecent: 200,
+  });
+  const unifiedGambling = filterUnifiedMinnesotaEvidence(unifiedSummary.recentRecords, {
+    gamblingOnly: true,
+    pageSize: 20,
+  });
+
   const alignment = profile.tribalGamingAlignment;
   const directVotes = profile.votes.filter((vote) => vote.scope === 'direct');
   const embeddedVotes = profile.votes.filter((vote) => vote.scope === 'embedded');
@@ -42,6 +66,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
       <nav className={styles.topLinks} aria-label="Gambling profile navigation">
         <Link prefetch={false} href="/dashboard/gambling">Gambling intelligence</Link>
         <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
+        <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}/evidence?gambling=1`}>Unified evidence ({unifiedSummary.total})</Link>
       </nav>
 
       <section className={styles.hero}>
@@ -68,7 +93,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
         <article><span>Stored direct-bill votes</span><strong>{directVotes.length}</strong><small>Dedicated gambling legislation; includes questions under review</small></article>
         <article><span>Stored votes on broader bills</span><strong>{embeddedVotes.length}</strong><small>Not support for every provision</small></article>
         <article><span>Public records</span><strong>{profile.publicRecord.length}</strong><small>Votes, sponsorships and sourced statements</small></article>
-        <article><span>Gaming finance matches</span><strong>{profile.gamingFinance.length}</strong><small>Up to 12 disclosure-summary keyword leads; not verified transactions</small></article>
+        <article><span>Stage 2 verified gambling items</span><strong>{unifiedGambling.total}</strong><small>Across floor, committee, authorship &amp; statement receipts</small></article>
       </section>
 
       <div className={styles.grid}>
@@ -116,6 +141,31 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
                 })}
               </div>
             ) : <p className={styles.note}>No direct or embedded gambling roll-call votes are recorded for this legislator.</p>}
+          </section>
+
+          <section className={styles.panel}>
+            <header className={styles.panelHeader}>
+              <div><span className={styles.kicker}>Stage 2 unified evidence · {unifiedSummary.contractVersion}</span><h2>Verified gambling receipts</h2></div>
+              <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}/evidence?gambling=1`}>Explore all ({unifiedGambling.total}) →</Link>
+            </header>
+            {unifiedGambling.rows.length > 0 ? (
+              <div className={styles.recordList}>
+                {unifiedGambling.rows.slice(0, 12).map((rec) => (
+                  <article key={rec.key}>
+                    <div className={styles.tags}>
+                      <span>{recordKind(rec.family)}</span>
+                      <span>{rec.origin === 'verified_receipt' ? 'verified receipt' : 'canonical db'}</span>
+                      {rec.billIdentifier ? <span>{rec.billIdentifier}</span> : null}
+                      {rec.choice ? <span>{rec.choice.toUpperCase()}</span> : null}
+                      {rec.usableAfter ? <span>{date(rec.usableAfter)}</span> : null}
+                    </div>
+                    <strong>{rec.label}</strong>
+                    {rec.excerpt ? <p>{rec.excerpt}</p> : null}
+                    {rec.sourceUrl ? <a href={rec.sourceUrl} target="_blank" rel="noreferrer">Open verified source ↗</a> : null}
+                  </article>
+                ))}
+              </div>
+            ) : <p className={styles.note}>No additional Stage 2 gambling receipts matched for this member.</p>}
           </section>
 
           <section className={styles.panel}>

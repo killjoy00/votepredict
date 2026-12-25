@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
+import { filterUnifiedMinnesotaEvidence } from '@/evidence/minnesota-unified-evidence';
 import { loadLegislatorIssueDossier } from '@/legislators/issue-dossier';
 import styles from './issue-dossier.module.css';
 
@@ -46,6 +47,14 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
   const member = dossier.profile.currentMembership;
   const finance = dossier.profile.campaignFinance;
   const summary = dossier.summary;
+  const unified = dossier.profile.unifiedEvidence;
+  const unifiedMatches = unified
+    ? filterUnifiedMinnesotaEvidence(unified.recentRecords, {
+        gamblingOnly: dossier.area.toLowerCase().includes('gambl'),
+        query: dossier.area.toLowerCase().includes('gambl') ? '' : dossier.label.split(/\s+/)[0],
+        pageSize: 10,
+      })
+    : null;
 
   return (
     <main className={styles.shell}>
@@ -56,8 +65,8 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
         </Link>
         <nav className={styles.topLinks} aria-label="Workspace navigation">
           <Link href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
+          <Link href={`/dashboard/legislators/${legislatorId}/evidence?q=${encodeURIComponent(dossier.label)}`}>Unified evidence{unified ? ` (${unified.total})` : ''}</Link>
           <Link href="/dashboard/legislators">All legislators</Link>
-          
         </nav>
       </header>
 
@@ -312,6 +321,31 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
                 <p className={styles.note}>Finance records cover the candidate, not this issue. They do not establish policy positions.</p>
               </>
             ) : <p className={styles.note}>No 2025–26 finance records available.</p>}
+          </section>
+
+          <section className={styles.panel}>
+            <header className={styles.panelHeader}>
+              <div>
+                <span className={styles.kicker}>Stage 2 unified evidence</span>
+                <h3>{dossier.label} receipts</h3>
+              </div>
+              <Link href={`/dashboard/legislators/${legislatorId}/evidence?q=${encodeURIComponent(dossier.label)}`}>Explorer →</Link>
+            </header>
+            {unifiedMatches && unifiedMatches.rows.length > 0 ? (
+              <div className={styles.compactVotes}>
+                {unifiedMatches.rows.slice(0, 8).map((rec) => (
+                  <div key={rec.key}>
+                    <span>{displayKind(rec.family)}</span>
+                    <strong>{rec.billIdentifier ?? rec.label.slice(0, 48)}</strong>
+                    <small>{rec.usableAfter ? date(rec.usableAfter) : rec.origin === 'verified_receipt' ? 'Verified' : 'DB'}</small>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className={styles.note}>
+                {unified ? `${unified.total} total Stage 2 evidence items across all families; none directly matched “${dossier.label}”.` : 'No Stage 2 unified evidence loaded.'}
+              </p>
+            )}
           </section>
 
           <section className={styles.panel}>
