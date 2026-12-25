@@ -316,20 +316,39 @@ test('CFB Senate v41 filings and recovered Senate committee minutes are wired wi
   assert.equal(typeof access.readMinnesotaStage2ReadinessSummary, 'function');
 });
 
-test('readMinnesotaStage2ReadinessSummary verifies 201/201 projected seats, refreshed 2025-26 CFB snapshot, 3 recounts, 51/51 incoming, and corpus journal proofs', () => {
+test('readMinnesotaStage2ReadinessSummary verifies 201/201 projected seats, 201/201 live 2025-26 CFB, 3 recounts, 51/51 incoming, and corpus journal proofs', () => {
   const readiness = readMinnesotaStage2ReadinessSummary();
   assert.equal(readiness.contractVersion, UNIFIED_MN_EVIDENCE_CONTRACT_VERSION);
   assert.equal(readiness.projectedSeatsTotal, 201);
   assert.equal(readiness.projectedSeatsWithBridgedEvidence, 201);
-  assert.ok(readiness.totalBridgedRecordsAcross201 >= 1700);
+  assert.equal(readiness.projectedSeatsWithLiveCfb20252026, 201);
+  assert.ok(readiness.totalBridgedRecordsAcross201 >= 1750);
   assert.ok(readiness.countsByFamilyAcross201.context >= 201);
-  assert.ok(readiness.countsByFamilyAcross201.campaign_finance >= 450);
+  assert.ok(readiness.countsByFamilyAcross201.campaign_finance >= 500);
   assert.ok(readiness.cfb20252026Committees >= 550);
   assert.equal(readiness.certifiedRecountsResolved, 3);
   assert.equal(readiness.incomingMembersCovered, 51);
   assert.ok(readiness.corpusJournalProofsCount >= 150);
   assert.ok(readiness.questionnaireCatalogSources >= 90);
   assert.ok(readiness.scorecardCatalogSources >= 50);
+  assert.ok(readiness.senatePressCatalogSources >= 2);
+  assert.ok(readiness.issueFinanceObservationSources >= 9);
+  assert.ok(readiness.issuePacAttestations >= 3);
+
+  // Verify nickname/hyphen aliases previously missed now bridge live 2025-26 CFB summaries
+  for (const [lrlId, name] of [
+    ['15507', 'Zack Stephenson'],
+    ['15544', 'Bjorn Olson'],
+    ['15669', 'Dominick Ronnenberg'],
+    ['15695', 'Krishnan Subrahmanian'],
+    ['15701', 'Richard Olson'],
+  ] as const) {
+    const recs = readVerifiedMinnesotaReceiptBridge(lrlId, { memberName: name });
+    assert.ok(
+      recs.some((r) => r.key.startsWith('receipt:cfb-2025-26:')),
+      `Expected live 2025-26 CFB receipt for ${name} (${lrlId})`,
+    );
+  }
 });
 
 test('refreshed 2025-26 CFB snapshot, 3 certified SOS recounts, and 2027 incoming freshmen supplement bridge with strict as-of safety', () => {

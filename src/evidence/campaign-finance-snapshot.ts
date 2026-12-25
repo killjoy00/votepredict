@@ -68,6 +68,7 @@ const candidateNameAliases = new Map<string, readonly string[]>([
   ['senate|michaelholmstrom', ['michaelholmstrom']],
   ['senate|stevedrazkowski', ['stevenjdrazkowski', 'stevendrazkowski']],
   ['senate|erinkmayequade', ['erinmayequade']],
+  ['senate|richardolson', ['rickolson']],
 ]);
 
 export interface CampaignFinanceMemberContext {
