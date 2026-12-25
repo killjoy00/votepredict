@@ -1,117 +1,612 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
+import { pool } from '@/lib/db';
 import { TEXAS_DASHBOARD_ROUTES as routes } from '@/dashboard/navigation';
 import { loadTexasLegislatorProfile } from '@/sources/texas/legislators';
+import {
+  filterUnifiedTexasEvidence,
+  loadTexasUnifiedMemberEvidence,
+  UNIFIED_TX_EVIDENCE_FAMILIES,
+} from '@/sources/texas/unified-evidence';
 import { safeSource } from '@/bills/compare-selection';
+import catalogStyles from '../../../bills/compare/compare.module.css';
 import styles from '../../../command-center.module.css';
 
 export const dynamic = 'force-dynamic';
 
-type PageProps = { params: Promise<{ legislatorId: string }> };
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** State-scoped us-tx legislator profile. Never resolves Minnesota UUIDs. */
-export default async function TexasLegislatorProfilePage({ params }: PageProps) {
+type PageProps = {
+  params: Promise<{ legislatorId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+function scalar(v: string | string[] | undefined): string {
+  return typeof v === 'string' ? v : '';
+}
+
+function usd(value: number | null | undefined): string {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+  return '$' + Math.round(value).toLocaleString('en-US');
+}
+
+/**
+ * State-scoped us-tx Stage 2 legislator dossier.
+ * Supports both canonical `us-tx` UUIDs and verified Stage 2 seat/LRL identifiers
+ * (`house-82`, `senate-1`, `TX-H-082`, `tx-lrl:109`). Never resolves Minnesota IDs.
+ */
+export default async function TexasLegislatorProfilePage({ params, searchParams }: PageProps) {
   await requireOwner();
   const { legislatorId } = await params;
-  const profile = await loadTexasLegislatorProfile(legislatorId).catch(() => undefined);
-  if (!profile) notFound();
+  const decoded = decodeURIComponent(legislatorId).trim();
 
-  const latest = profile.memberships[0];
+  // Fail closed on Minnesota keys
+  if (/^lrl:/i.test(decoded)) notFound();
+
+  const dbProfile = UUID_RE.test(decoded)
+    ? await loadTexasLegislatorProfile(decoded).catch(() => undefined)
+    : undefined;
+  if (UUID_RE.test(decoded) && !dbProfile) notFound();
+
+  const unifiedIdentifier = dbProfile ? dbProfile.externalKey : decoded;
+  const dossier = await loadTexasUnifiedMemberEvidence(pool, { identifier: unifiedIdentifier });
+  if (!dbProfile && !dossier) notFound();
+
+  const query = await searchParams;
+  const filterFamily = scalar(query.family);
+  const filterGamblingOnly = scalar(query.gambling) === '1' || scalar(query.gambling) === 'true';
+  const filterQ = scalar(query.q);
+  const filterPage = /^\d{1,4}$/.test(scalar(query.page)) ? Math.max(1, Number(scalar(query.page))) : 1;
+
+  const filteredEvidence = dossier
+    ? filterUnifiedTexasEvidence(dossier.records, {
+        family: filterFamily,
+        gamblingOnly: filterGamblingOnly,
+        query: filterQ,
+        page: filterPage,
+        pageSize: 20,
+      })
+    : null;
+
+  const displayName = dbProfile?.name ?? dossier!.target.name;
+  const externalKey =
+    dbProfile?.externalKey ??
+    (dossier?.target.lrlId ? `tx-lrl:${dossier.target.lrlId}` : dossier?.target.seatId ?? decoded);
+  const chamberLabel =
+    dossier?.target.chamber === 'senate'
+      ? 'Texas Senate'
+      : dossier?.target.chamber === 'house'
+        ? 'Texas House'
+        : dbProfile?.memberships[0]?.chamberName ?? 'Texas Legislature';
+  const districtLabel =
+    dossier?.target.district !== null && dossier?.target.district !== undefined
+      ? `District ${dossier.target.district}`
+      : dbProfile?.memberships[0]?.district
+        ? `District ${dbProfile.memberships[0].district}`
+        : '';
+  const partyLabel = dossier?.target.party ?? dbProfile?.memberships[0]?.party ?? '—';
+  const statusLabel = dossier?.target.status90R ? dossier.target.status90R.replaceAll('_', ' ') : null;
+  const baseHref = `${routes.legislators}/${encodeURIComponent(decoded)}`;
+
+  const ledgerHref = (page: number) => {
+    const p = new URLSearchParams();
+    if (filteredEvidence?.family && filteredEvidence.family !== 'all') p.set('family', filteredEvidence.family);
+    if (filteredEvidence?.gamblingOnly) p.set('gambling', '1');
+    if (filteredEvidence?.query) p.set('q', filteredEvidence.query);
+    if (page > 1) p.set('page', String(page));
+    const qs = p.toString();
+    return qs ? `${baseHref}?${qs}#tx-unified-ledger` : `${baseHref}#tx-unified-ledger`;
+  };
 
   return (
     <main className={styles.shell}>
       <header className={styles.heading}>
         <div>
-          <p className={styles.eyebrow}>Texas Legislature · {profile.externalKey}</p>
-          <h1>{profile.name}</h1>
+          <p className={styles.eyebrow}>
+            Texas Legislature · {externalKey}
+            {dossier?.target.seatId ? ` · ${dossier.target.seatId}` : ''}
+          </p>
+          <h1>{displayName}</h1>
           <p>
-            {latest
-              ? `${latest.title} · ${latest.chamberName} · District ${latest.district} · ${latest.party}`
-              : 'Texas legislative profile'}
+            {chamberLabel}
+            {districtLabel ? ` · ${districtLabel}` : ''} · Party: {partyLabel}
+            {statusLabel ? ` · 90R: ${statusLabel}` : ''}
           </p>
         </div>
         <div className={styles.sessionStatus}>
-          <span>Recorded roll calls</span>
-          <strong>{profile.voteSummary.recordedVotes}</strong>
-          <small>{profile.voteSummary.yeaVotes} Yea · {profile.voteSummary.nayVotes} Nay · {profile.voteSummary.otherVotes} Other</small>
-          <Link prefetch={false} href={routes.legislators}>← Texas legislators</Link>
+          <span>Stage 2 verified evidence</span>
+          <strong>{(dossier?.summary.total ?? 0).toLocaleString('en-US')}</strong>
+          <small>
+            TEC 2021–26: {usd(dossier?.tecFinance?.totals2021To2026.raised)} · Lobby:{' '}
+            {dossier?.tecLobbying?.totalLobbyRecipientItems ?? 0} items
+          </small>
+          <small>Stage 3 forecasting disabled (research only)</small>
+          <Link prefetch={false} href={routes.legislators}>
+            ← Texas legislators
+          </Link>
         </div>
       </header>
 
       <div className={styles.layout}>
-        <section className={styles.panel} aria-labelledby="tx-terms">
-          <div className={styles.panelHeading}><h2 id="tx-terms">Legislative terms</h2></div>
-          {profile.memberships.length > 0 ? (
-            <table>
-              <thead><tr><th>Session</th><th>Chamber</th><th>District</th><th>Party</th><th>Source</th></tr></thead>
-              <tbody>
-                {profile.memberships.map((m) => (
-                  <tr key={m.membershipId}>
-                    <td>{m.sessionSlug.toUpperCase()}</td>
-                    <td>{m.chamberName}</td>
-                    <td>{m.district}</td>
-                    <td>{m.party}</td>
-                    <td>{safeSource(m.sourceUrl) ? <a href={safeSource(m.sourceUrl)} target="_blank" rel="noreferrer">Official ↗</a> : '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : <p className={styles.empty}>No Texas service terms recorded yet.</p>}
-        </section>
+        {dossier?.target.seat && (
+          <section className={styles.panel} aria-labelledby="tx-seat-context">
+            <div className={styles.panelHeading}>
+              <h2 id="tx-seat-context">90R seat &amp; district context</h2>
+            </div>
+            <dl className={styles.readiness}>
+              <div>
+                <dt>Seat / status</dt>
+                <dd>
+                  {dossier.target.seat.seatId} · {dossier.target.seat.status.replaceAll('_', ' ')}
+                  {dossier.target.seat.flippedParty ? ' (party flip vs 89R)' : ''}
+                </dd>
+              </div>
+              {dossier.target.seat.districtPartisanship && (
+                <div>
+                  <dt>TLC district partisanship</dt>
+                  <dd>
+                    {dossier.target.seat.districtPartisanship.partisanBand?.replaceAll('_', ' ') ?? '—'} · 2024 Pres R−D:{' '}
+                    {typeof dossier.target.seat.districtPartisanship.pres2024RepMinusDemPct === 'number'
+                      ? `${dossier.target.seat.districtPartisanship.pres2024RepMinusDemPct > 0 ? '+' : ''}${dossier.target.seat.districtPartisanship.pres2024RepMinusDemPct.toFixed(1)}`
+                      : '—'}
+                  </dd>
+                </div>
+              )}
+              {dossier.target.seat.election2026 && !dossier.target.vacant && (
+                <div>
+                  <dt>2026 general election</dt>
+                  <dd>
+                    {dossier.target.seat.election2026.uncontested
+                      ? 'Uncontested'
+                      : dossier.target.seat.election2026.upIn2026 === false
+                        ? 'Holdover Senate seat (not on 2026 ballot)'
+                        : `${dossier.target.seat.election2026.winnerPct?.toFixed(1) ?? '—'}% (${dossier.target.seat.election2026.winnerVotes?.toLocaleString('en-US') ?? '—'} votes)${
+                            dossier.target.seat.election2026.runnerUpName
+                              ? ` vs ${dossier.target.seat.election2026.runnerUpName} (+${dossier.target.seat.election2026.marginPct?.toFixed(1) ?? '—'} pts)`
+                              : ''
+                          }`}
+                  </dd>
+                </div>
+              )}
+              {dossier.target.crosswalk && (
+                <div>
+                  <dt>Sessions served (LRL)</dt>
+                  <dd>
+                    {dossier.target.crosswalk.sessionsServed.join(', ') || '—'}
+                    {dossier.target.crosswalk.lrlProfileUrl && safeSource(dossier.target.crosswalk.lrlProfileUrl) ? (
+                      <>
+                        {' '}
+                        ·{' '}
+                        <a href={safeSource(dossier.target.crosswalk.lrlProfileUrl)} target="_blank" rel="noreferrer">
+                          Official LRL ↗
+                        </a>
+                      </>
+                    ) : null}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </section>
+        )}
 
         <section className={styles.panel} aria-labelledby="tx-finance">
-          <div className={styles.panelHeading}><h2 id="tx-finance">TEC campaign finance context</h2></div>
-          {profile.financeEvidence.length > 0 ? (
+          <div className={styles.panelHeading}>
+            <h2 id="tx-finance">TEC campaign finance (2021–2026)</h2>
+          </div>
+          {dossier?.tecFinance ? (
+            <>
+              <p className={styles.note}>
+                Official Texas Ethics Commission bulk filings ({dossier.tecFinance.tecFilers.map((f) => `${f.filerTypeCd} #${f.filerIdent}`).join(', ')}). Financial context never implies a vote position.
+              </p>
+              <dl className={styles.readiness}>
+                <div>
+                  <dt>Total raised (2021–26)</dt>
+                  <dd>{usd(dossier.tecFinance.totals2021To2026.raised)}</dd>
+                </div>
+                <div>
+                  <dt>Total spent (2021–26)</dt>
+                  <dd>{usd(dossier.tecFinance.totals2021To2026.spent)}</dd>
+                </div>
+                <div>
+                  <dt>Latest cash on hand</dt>
+                  <dd>
+                    {usd(dossier.tecFinance.totals2021To2026.latestCashOnHand)}
+                    {dossier.tecFinance.totals2021To2026.latestPeriodEnd
+                      ? ` (through ${dossier.tecFinance.totals2021To2026.latestPeriodEnd})`
+                      : ''}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Gambling-industry donors</dt>
+                  <dd>
+                    {usd(dossier.tecFinance.totals2021To2026.gamblingIndustryContribAmount)} (
+                    {dossier.tecFinance.totals2021To2026.gamblingIndustryContribCount} receipts)
+                  </dd>
+                </div>
+              </dl>
+              {dossier.tecFinance.topDonors.length > 0 && (
+                <>
+                  <h3>Top itemized contributors</h3>
+                  <ul>
+                    {dossier.tecFinance.topDonors.slice(0, 6).map((d) => (
+                      <li key={d.donor}>
+                        <strong>{d.donor}</strong> — {usd(d.amount)} ({d.count} receipt{d.count === 1 ? '' : 's'})
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {dossier.tecFinance.gamblingIndustryDonors.length > 0 && (
+                <>
+                  <h3>Gambling-industry contributors</h3>
+                  <ul>
+                    {dossier.tecFinance.gamblingIndustryDonors.slice(0, 6).map((d) => (
+                      <li key={d.donor}>
+                        <strong>{d.donor}</strong> — {usd(d.amount)} ({d.count} receipt{d.count === 1 ? '' : 's'})
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </>
+          ) : dbProfile?.financeEvidence.length ? (
             <ul>
-              {profile.financeEvidence.map((item) => (
+              {dbProfile.financeEvidence.map((item) => (
                 <li key={item.id}>
                   <p>{item.claim}</p>
-                  {safeSource(item.sourceUrl) ? <a href={safeSource(item.sourceUrl)} target="_blank" rel="noreferrer">TEC source ↗</a> : null}
+                  {safeSource(item.sourceUrl) ? (
+                    <a href={safeSource(item.sourceUrl)} target="_blank" rel="noreferrer">
+                      TEC source ↗
+                    </a>
+                  ) : null}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className={styles.empty}>No TEC campaign finance summaries admitted for this legislator yet. Financial context never implies a vote position.</p>
+            <p className={styles.empty}>No TEC campaign finance filings matched for this seat.</p>
           )}
         </section>
 
-        <section className={styles.panel} aria-labelledby="tx-votes">
-          <div className={styles.panelHeading}><h2 id="tx-votes">Recorded Texas roll-call votes</h2></div>
-          {profile.recentVotes.length > 0 ? (
+        <section className={styles.panel} aria-labelledby="tx-lobbying">
+          <div className={styles.panelHeading}>
+            <h2 id="tx-lobbying">TEC lobbying disclosures (2021–2026)</h2>
+          </div>
+          {dossier?.tecLobbying && dossier.tecLobbying.totalLobbyRecipientItems > 0 ? (
+            <>
+              <p className={styles.note}>
+                {dossier.tecLobbying.totalLobbyRecipientItems} recipient-named items (
+                {usd(dossier.tecLobbying.totalLobbyRecipientAmount)}) across{' '}
+                {Object.keys(dossier.tecLobbying.byYear).sort().join(', ')}.
+                {dossier.tecLobbying.gamblingRelatedItems > 0
+                  ? ` Gambling-related lobby items: ${dossier.tecLobbying.gamblingRelatedItems} (${usd(dossier.tecLobbying.gamblingRelatedAmount)}).`
+                  : ''}
+              </p>
+              {dossier.tecLobbying.topClients.length > 0 && (
+                <ul>
+                  {dossier.tecLobbying.topClients.slice(0, 6).map((c) => (
+                    <li key={c.client}>
+                      <strong>{c.client}</strong> — {c.count} reported item{c.count === 1 ? '' : 's'}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : (
+            <p className={styles.empty}>No recipient-named 2021–2026 TEC lobbying disclosures matched.</p>
+          )}
+        </section>
+
+        <section className={styles.panel} aria-labelledby="tx-scorecards">
+          <div className={styles.panelHeading}>
+            <h2 id="tx-scorecards">Scorecards &amp; 89R committees</h2>
+          </div>
+          {dossier && dossier.committees89R.length > 0 && (
+            <>
+              <h3>89R committee assignments ({dossier.committees89R.length})</h3>
+              <ul>
+                {dossier.committees89R.map((c) => (
+                  <li key={c.committeeCode}>
+                    <strong>{c.committeeName}</strong> — {c.role.replaceAll('_', ' ')}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {dossier && dossier.scorecards.length > 0 ? (
             <table>
-              <thead><tr><th>Date</th><th>Bill</th><th>Motion</th><th>Choice</th><th>Tally</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Organization</th>
+                  <th>Metric</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
               <tbody>
-                {profile.recentVotes.map((v) => (
-                  <tr key={v.voteEventId}>
-                    <td>{v.occurredOn}</td>
-                    <td>{v.billIdentifier ?? '—'} · {v.sessionSlug.toUpperCase()}</td>
-                    <td>{v.motionText}</td>
-                    <td><strong>{v.choice.toUpperCase()}</strong></td>
-                    <td>{v.yeaCount}–{v.nayCount}</td>
+                {dossier.scorecards.map((sc) => (
+                  <tr key={`${sc.scorecardKey}-${sc.metric}`}>
+                    <td>{sc.session}</td>
+                    <td>
+                      {safeSource(sc.sourceUrl) ? (
+                        <a href={safeSource(sc.sourceUrl)} target="_blank" rel="noreferrer">
+                          {sc.organization} ↗
+                        </a>
+                      ) : (
+                        sc.organization
+                      )}
+                    </td>
+                    <td>{sc.metric.replaceAll('_', ' ')}</td>
+                    <td>
+                      <strong>{sc.scoreRaw ?? sc.scoreNumeric ?? '—'}</strong>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          ) : <p className={styles.empty}>No named Texas roll-call votes admitted for this legislator yet.</p>}
+          ) : (
+            <p className={styles.empty}>No 87R–89R scorecard ratings matched (typical for incoming 90R freshmen).</p>
+          )}
         </section>
 
-        <section className={styles.panel} aria-labelledby="tx-evidence">
-          <div className={styles.panelHeading}><h2 id="tx-evidence">Public evidence & prior offices</h2></div>
-          {profile.publicEvidence.length > 0 ? (
+        <section className={styles.panel} aria-labelledby="tx-votes">
+          <div className={styles.panelHeading}>
+            <h2 id="tx-votes">Verified gambling floor &amp; committee votes</h2>
+          </div>
+          {dossier && dossier.committeeVoteSessions.length > 0 && (
+            <>
+              <h3>87R–89R House committee minutes ballots</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Session</th>
+                    <th>Recorded ballots</th>
+                    <th>Aye / Nay / Other</th>
+                    <th>Committees</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {dossier.committeeVoteSessions.map((cv) => (
+                    <tr key={cv.session}>
+                      <td>{cv.session}</td>
+                      <td>{cv.totalVotes}</td>
+                      <td>
+                        {cv.ayes} / {cv.nays} / {cv.other}
+                      </td>
+                      <td>{cv.committees.slice(0, 3).join(', ')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          {dossier && dossier.gamblingVotes.length > 0 ? (
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Bill</th>
+                  <th>Choice</th>
+                  <th>Tally</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dossier.gamblingVotes.slice(0, 20).map((v) => (
+                  <tr key={v.eventKey}>
+                    <td>{v.occurredOn}</td>
+                    <td>
+                      <strong>{v.billIdentifier}</strong> · {v.session}
+                    </td>
+                    <td>
+                      <strong>{v.choice.toUpperCase()}</strong>
+                    </td>
+                    <td>{v.tally}</td>
+                    <td>
+                      {safeSource(v.sourceUrl) ? (
+                        <a href={safeSource(v.sourceUrl)} target="_blank" rel="noreferrer">
+                          Journal ↗
+                        </a>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : dbProfile?.recentVotes.length ? (
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Bill</th>
+                  <th>Motion</th>
+                  <th>Choice</th>
+                  <th>Tally</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dbProfile.recentVotes.map((v) => (
+                  <tr key={v.voteEventId}>
+                    <td>{v.occurredOn}</td>
+                    <td>
+                      {v.billIdentifier ?? '—'} · {v.sessionSlug.toUpperCase()}
+                    </td>
+                    <td>{v.motionText}</td>
+                    <td>
+                      <strong>{v.choice.toUpperCase()}</strong>
+                    </td>
+                    <td>
+                      {v.yeaCount}–{v.nayCount}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p className={styles.empty}>No prior gambling floor or House committee roll calls recorded for this seat.</p>
+          )}
+        </section>
+
+        <section className={styles.panel} aria-labelledby="tx-prefiles">
+          <div className={styles.panelHeading}>
+            <h2 id="tx-prefiles">90R prefiled bills ({dossier?.prefiles90R.length ?? 0})</h2>
+          </div>
+          {dossier && dossier.prefiles90R.length > 0 ? (
             <ul>
-              {profile.publicEvidence.map((item) => (
-                <li key={item.id}>
-                  <strong>{item.claim}</strong>
-                  {item.excerpt ? <p>{item.excerpt}</p> : null}
-                  <small>{item.sourceKind.replaceAll('_', ' ')} · {item.sourceQuality}{item.publishedAt ? ` · ${item.publishedAt.slice(0, 10)}` : ''}</small>
-                  {' '}
-                  {safeSource(item.sourceUrl) ? <a href={safeSource(item.sourceUrl)} target="_blank" rel="noreferrer">Source ↗</a> : null}
+              {dossier.prefiles90R.slice(0, 15).map((b) => (
+                <li key={b.billIdentifier}>
+                  <strong>{b.displayIdentifier}</strong>
+                  {b.filedDate ? ` (${b.filedDate})` : ''} — {b.caption}{' '}
+                  {safeSource(b.sourceUrl) ? (
+                    <a href={safeSource(b.sourceUrl)} target="_blank" rel="noreferrer">
+                      TLO ↗
+                    </a>
+                  ) : null}
                 </li>
               ))}
             </ul>
-          ) : <p className={styles.empty}>No public evidence items admitted for this legislator yet.</p>}
+          ) : (
+            <p className={styles.empty}>No 90R prefiled bills recorded yet for this member.</p>
+          )}
         </section>
+
+        <section className={styles.panel} aria-labelledby="tx-web-media">
+          <div className={styles.panelHeading}>
+            <h2 id="tx-web-media">Websites, biographies &amp; public profiles</h2>
+          </div>
+          {dossier?.officialWebsite?.biographyExcerpt && <p>{dossier.officialWebsite.biographyExcerpt}</p>}
+          {!dossier?.officialWebsite?.biographyExcerpt && dossier?.mediaProfile?.bioSummary && (
+            <p>{dossier.mediaProfile.bioSummary}</p>
+          )}
+          <ul>
+            {dossier?.officialWebsite && safeSource(dossier.officialWebsite.officialPageUrl) && (
+              <li>
+                <a href={safeSource(dossier.officialWebsite.officialPageUrl)} target="_blank" rel="noreferrer">
+                  Official Texas {dossier.officialWebsite.chamber === 'senate' ? 'Senate' : 'House'} page ↗
+                </a>
+              </li>
+            )}
+            {(dossier?.mediaProfile?.campaignOrPersonalSites ?? []).map((u) =>
+              safeSource(u) ? (
+                <li key={u}>
+                  <a href={safeSource(u)} target="_blank" rel="noreferrer">
+                    Campaign / personal website ({u}) ↗
+                  </a>
+                </li>
+              ) : null,
+            )}
+            {dossier?.mediaProfile?.atpeQuestionnaireUrl && safeSource(dossier.mediaProfile.atpeQuestionnaireUrl) && (
+              <li>
+                <a href={safeSource(dossier.mediaProfile.atpeQuestionnaireUrl)} target="_blank" rel="noreferrer">
+                  ATPE Teach the Vote 2026 questionnaire ↗
+                </a>
+              </li>
+            )}
+            {dossier?.mediaProfile?.ballotpediaUrl && safeSource(dossier.mediaProfile.ballotpediaUrl) && (
+              <li>
+                <a href={safeSource(dossier.mediaProfile.ballotpediaUrl)} target="_blank" rel="noreferrer">
+                  Ballotpedia profile ↗
+                </a>
+              </li>
+            )}
+            {dossier?.mediaProfile?.texasTribuneUrl && safeSource(dossier.mediaProfile.texasTribuneUrl) && (
+              <li>
+                <a href={safeSource(dossier.mediaProfile.texasTribuneUrl)} target="_blank" rel="noreferrer">
+                  Texas Tribune directory ↗
+                </a>
+              </li>
+            )}
+          </ul>
+        </section>
+
+        {filteredEvidence && (
+          <section className={styles.panel + ' ' + styles.full} id="tx-unified-ledger" aria-labelledby="tx-ledger-heading">
+            <div className={styles.panelHeading}>
+              <h2 id="tx-ledger-heading">
+                Unified Stage 2 evidence ledger ({filteredEvidence.total.toLocaleString('en-US')} matching records)
+              </h2>
+            </div>
+            <form className={catalogStyles.form} action={`${baseHref}#tx-unified-ledger`} method="get">
+              <label>
+                Search evidence
+                <input name="q" type="search" maxLength={120} defaultValue={filteredEvidence.query} placeholder="TEC, gambling, bill, committee…" />
+              </label>
+              <label>
+                Family
+                <select name="family" defaultValue={filteredEvidence.family}>
+                  <option value="all">All 10 families</option>
+                  {UNIFIED_TX_EVIDENCE_FAMILIES.map((f) => (
+                    <option key={f} value={f}>
+                      {f.replaceAll('_', ' ')} ({dossier?.summary.countsByFamily[f] ?? 0})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Topic
+                <select name="gambling" defaultValue={filteredEvidence.gamblingOnly ? '1' : ''}>
+                  <option value="">All topics</option>
+                  <option value="1">Gambling-related only</option>
+                </select>
+              </label>
+              <button type="submit">Filter</button>
+            </form>
+            {filteredEvidence.rows.length > 0 ? (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Family</th>
+                    <th>Record</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredEvidence.rows.map((rec) => (
+                    <tr key={rec.key}>
+                      <td>{rec.usableAfter ? rec.usableAfter.slice(0, 10) : '—'}</td>
+                      <td>{rec.family.replaceAll('_', ' ')}</td>
+                      <td>
+                        <strong>{rec.label}</strong>
+                        {rec.excerpt ? <p className={styles.note}>{rec.excerpt}</p> : null}
+                      </td>
+                      <td>
+                        {safeSource(rec.sourceUrl) ? (
+                          <a href={safeSource(rec.sourceUrl)} target="_blank" rel="noreferrer">
+                            Source ↗
+                          </a>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p className={styles.empty}>No Stage 2 records match these filters.</p>
+            )}
+            {filteredEvidence.pageCount > 1 && (
+              <nav aria-label="Texas unified evidence pages" className={catalogStyles.controls}>
+                {filteredEvidence.page > 1 && (
+                  <Link prefetch={false} href={ledgerHref(filteredEvidence.page - 1)}>
+                    ← Previous
+                  </Link>
+                )}
+                <span>
+                  Page {filteredEvidence.page} of {filteredEvidence.pageCount}
+                </span>
+                {filteredEvidence.page < filteredEvidence.pageCount && (
+                  <Link prefetch={false} href={ledgerHref(filteredEvidence.page + 1)}>
+                    Next →
+                  </Link>
+                )}
+              </nav>
+            )}
+          </section>
+        )}
       </div>
     </main>
   );

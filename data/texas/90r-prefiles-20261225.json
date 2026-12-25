@@ -2,34 +2,34 @@
   "schemaVersion": "texas-stage1-90r-prefiles-v1",
   "jurisdiction": "us-tx",
   "session": "90R",
-  "collectedAtUtc": "2026-12-25T02:34:55Z",
+  "collectedAtUtc": "2026-12-25T19:22:55Z",
   "stage": "stage_1_evidence_collection",
   "sources": [
     {
       "key": "house_filed",
       "url": "ftp://ftp.legis.state.tx.us/bills/90R/reports/housefiled.htm",
-      "sha256": "9073d6e1382b5ea79f4f2bf6c02a4adb0b038d3fbcec8789b8eed862b46dcd00",
+      "sha256": "31171261875b016d479ada6420a5e704a3ba76589b699e445c8a1ca1b39448df",
       "bytes": 1098510,
-      "fetchedAtUtc": "2026-12-25T02:34:53Z",
-      "reportDate": "12/24/2026",
+      "fetchedAtUtc": "2026-12-25T19:22:54Z",
+      "reportDate": "12/25/2026",
       "parsedBillCount": 1630
     },
     {
       "key": "senate_filed",
       "url": "ftp://ftp.legis.state.tx.us/bills/90R/reports/senatefiled.htm",
-      "sha256": "df991d78391455edb1905a428981bb41d0cbca158b2fd1c4a17a4bfad7b7fcb9",
+      "sha256": "aa442e07fcc15b73edd6eafd4cd3bd292dc690b2d2a3b7eaf622eaedbaafcbb9",
       "bytes": 413688,
-      "fetchedAtUtc": "2026-12-25T02:34:54Z",
-      "reportDate": "12/24/2026",
+      "fetchedAtUtc": "2026-12-25T19:22:55Z",
+      "reportDate": "12/25/2026",
       "parsedBillCount": 613
     },
     {
       "key": "enabling_legislation",
       "url": "ftp://ftp.legis.state.tx.us/bills/90R/reports/enablinglegislation.htm",
-      "sha256": "b4acc6225cc1db4d54639ce7fc7829da50cf60e552358ee713ed2177cf7933a7",
+      "sha256": "85139b3988c44d4312a560742051ddd2ab236755be12c25e8d31b5cfe1146e38",
       "bytes": 15808,
-      "fetchedAtUtc": "2026-12-25T02:34:55Z",
-      "reportDate": "12/24/2026",
+      "fetchedAtUtc": "2026-12-25T19:22:55Z",
+      "reportDate": "12/25/2026",
       "parsedBillCount": 45
     }
   ],
