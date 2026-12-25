@@ -9,8 +9,10 @@ import {
   UNIFIED_MN_EVIDENCE_FAMILIES,
   classifySenateEvidenceViewFamily,
   extractLrlId,
+  filterUnifiedMinnesotaEvidence,
   loadMinnesotaUnifiedEvidenceCoverageForMemberships,
   loadMinnesotaUnifiedMemberEvidence,
+  readVerifiedMinnesotaBillReceipts,
   readVerifiedMinnesotaGamblingReceipts,
   readVerifiedMinnesotaReceiptBridge,
   summarizeUnifiedMinnesotaEvidence,
@@ -218,6 +220,9 @@ test('summarizeUnifiedMinnesotaEvidence deduplicates deterministically and attac
   const digest = toCoverageDigest(summaryA);
   assert.ok(digest.topRecordKeys.length > 0);
   assert.ok(digest.topRecordKeys.length <= 20);
+  assert.ok(digest.items.length > 0);
+  assert.ok(digest.items.length <= 25);
+  assert.equal(digest.items[0].key, digest.topRecordKeys[0]);
 
   const withoutUnified = buildQuickEvidenceMemberShadow({
     baseProbability: 0.62,
@@ -233,6 +238,44 @@ test('summarizeUnifiedMinnesotaEvidence deduplicates deterministically and attac
   assert.deepEqual(withUnified.unifiedEvidence, digest);
   assert.equal(withUnified.baseProbability, withoutUnified.baseProbability);
   assert.equal(withUnified.candidateProbability, withoutUnified.candidateProbability);
+});
+
+test('filterUnifiedMinnesotaEvidence filters fail-closed across family, origin, gambling topic, search query, and pagination', () => {
+  const records = readVerifiedMinnesotaReceiptBridge('15473');
+  const all = filterUnifiedMinnesotaEvidence(records, { pageSize: 2, page: 1 });
+  assert.equal(all.total, records.length);
+  assert.equal(all.family, 'all');
+  assert.equal(all.origin, 'all');
+  assert.ok(all.rows.length <= 2);
+
+  // Invalid filter inputs fail closed to 'all' and valid page bounds
+  const invalid = filterUnifiedMinnesotaEvidence(records, { family: 'nonexistent', origin: 'bogus', page: -5 });
+  assert.equal(invalid.family, 'all');
+  assert.equal(invalid.origin, 'all');
+  assert.equal(invalid.page, 1);
+
+  const statements = filterUnifiedMinnesotaEvidence(records, { family: 'statement', gamblingOnly: true, query: 'SF757' });
+  assert.ok(statements.total >= 1);
+  assert.ok(statements.rows.every((r) => r.family === 'statement' && r.gamblingRelated));
+
+  const canonicalOnly = filterUnifiedMinnesotaEvidence(records, { origin: 'canonical_db' });
+  assert.equal(canonicalOnly.total, 0);
+});
+
+test('readVerifiedMinnesotaBillReceipts retrieves verified rolls, authored sessions, and hearing statements by normalized bill ID', () => {
+  const sf757 = readVerifiedMinnesotaBillReceipts('SF 757');
+  assert.equal(sf757.billIdentifier, 'SF757');
+  assert.ok(sf757.rolls.length >= 1);
+  assert.ok(sf757.authoredSessions.includes('2025-2026'));
+  assert.equal(sf757.hearingStatementCount, 1);
+
+  const sf4474 = readVerifiedMinnesotaBillReceipts('sf4474');
+  assert.equal(sf4474.billIdentifier, 'SF4474');
+  assert.ok(sf4474.rolls.some((r) => r.tally === '62–3'));
+
+  const hf2000 = readVerifiedMinnesotaBillReceipts('HF-2000');
+  assert.ok(hf2000.rolls.length >= 1);
+  assert.ok(hf2000.authoredSessions.includes('2023-2024'));
 });
 
 test('canonical Minnesota SQL queries enforce us-mn jurisdiction scoping, deduplication, and as-of safety', () => {
