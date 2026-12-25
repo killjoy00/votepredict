@@ -27,7 +27,26 @@ import hf778Referral from '../../data/evidence/mn-hf778-referral-20261217.json';
 import sf4474Sweepstakes from '../../data/evidence/mn-senate-online-sweepstakes-passage-original.json';
 import houseCommitteeAmendmentContext from '../../data/evidence/mn-house-committee-amendment-context-v1.json';
 import cfbSenateFilingsV41 from '../../data/cfb-senate-official-filings-2021-25-v41.json';
+import cfb20252026Snapshot from '../../data/cfb-2025-2026-snapshot.json';
 import senateMinuteGapRecovery from '../../data/collections/senate-minute-gap-recovery-20261016.json';
+import mn2027IncomingSupplement from '../../data/evidence/mn-2027-incoming-and-recount-supplement-20261225.json';
+import gamblingCuratedV1 from '../../data/evidence/gambling-curated-v1.json';
+import legislatorContextV1 from '../../data/evidence/legislator-context-v1.json';
+import senateQuestionnaireSources from '../../data/senate-questionnaire-sources.json';
+import senateScorecardSources from '../../data/senate-scorecard-sources.json';
+import senateDflHistoricalOriginals from '../../data/senate-dfl-historical-originals.json';
+import senateJournalPassageA from '../../data/evidence/mn-senate-journal-passage-batch-20261217.json';
+import senateJournalPassageB from '../../data/evidence/mn-senate-journal-passage-batch-20261217-b.json';
+import senateJournalPassageC from '../../data/evidence/mn-senate-journal-passage-batch-20261217-c.json';
+import senateJournalPassageD from '../../data/evidence/mn-senate-journal-passage-batch-20261217-d.json';
+import senateJournalAmendmentA from '../../data/evidence/mn-senate-journal-amendment-batch-20261217.json';
+import senateJournalAmendmentB from '../../data/evidence/mn-senate-journal-amendment-batch-20261217-b.json';
+import hf100HouseOriginals from '../../data/evidence/mn-hf100-house-journal-originals-20261216.json';
+import hf778HouseOriginal from '../../data/evidence/mn-hf778-house-journal-original-20261217.json';
+import sf2219HouseConflict from '../../data/evidence/mn-sf2219-house-scope-conflict-20261217.json';
+import sf2219SenateJournal from '../../data/evidence/mn-sf2219-journal-input-20261217.json';
+import incomingEvidencePilot from '../../docs/evaluation/source-proof/2027-incoming-evidence-pilot-20261126-part1.json';
+import preseasonDistrictContext from '../../docs/evaluation/source-proof/2027-preseason-district-context-20261127.json';
 import hf2540Research from '../../docs/evaluation/source-proof/2027-gambling-historical-licensing-and-fantasy-review-20261214.json';
 import sf4760A12Research from '../../docs/evaluation/source-proof/2027-gambling-2026-amendment-and-incoming-screen-20261214.json';
 
@@ -50,9 +69,10 @@ export type UnifiedMinnesotaEvidenceFamily = (typeof UNIFIED_MN_EVIDENCE_FAMILIE
 
 /**
  * Complete Stage 2 manifest documenting how all verified Minnesota input
- * modules, official CFB v41 / minute-gap recovery / media archive sources,
- * canonical DB tables, and `senate_evidence_v` (migration 0037) connect into
- * the single unified reader shared by UI, API, and forecasting accessors.
+ * modules, official CFB v41 + live 2025-26 CFB snapshot, 2027 incoming/recount
+ * supplement, curated/context datasets, journal receipt batches, minute-gap
+ * recovery, media archive, canonical DB tables, and `senate_evidence_v`
+ * connect into the single unified reader shared by UI, API, and forecasting.
  */
 export const MINNESOTA_STAGE2_WIRED_SOURCES = {
   canonicalDatabaseViews: [
@@ -63,6 +83,12 @@ export const MINNESOTA_STAGE2_WIRED_SOURCES = {
   directReceiptBridgeModules: [
     'minnesota-cfb-report-original-input',
     'cfb-senate-official-filings-2021-25-v41',
+    'cfb-2025-2026-snapshot',
+    'mn-2027-incoming-and-recount-supplement-20261225',
+    '2027-incoming-evidence-pilot-20261126-part1',
+    '2027-preseason-district-context-20261127',
+    'gambling-curated-v1',
+    'legislator-context-v1',
     'senate-minute-gap-recovery-20261016',
     MN_SENATE_MEDIA_ARCHIVE_SOURCE_VERSION,
     'minnesota-candidate-original-input',
@@ -77,6 +103,8 @@ export const MINNESOTA_STAGE2_WIRED_SOURCES = {
     'minnesota-hf3545-breeder-fund-input',
     'minnesota-hf778-referral-input',
     'minnesota-senate-passage-batch-input',
+    'minnesota-house-passage-original-input',
+    'minnesota-sf2219-journal-input',
     'minnesota-hf1938-a35-floor-input',
     'minnesota-sf1524-legacy-amendments-input',
     'minnesota-senate-source-only-committee-input',
@@ -96,6 +124,13 @@ export const MINNESOTA_STAGE2_WIRED_SOURCES = {
     'minnesota-historical-statement-input',
     'minnesota-named-house-floor-input',
   ],
+  catalogReferenceSources: {
+    senateQuestionnaireSourceCount: senateQuestionnaireSources.sources.length,
+    senateScorecardSourceCount: senateScorecardSources.sources.length,
+    senateDflHistoricalOriginalCount: senateDflHistoricalOriginals.length,
+    cfb20252026CandidateCount: cfb20252026Snapshot.candidates.length,
+    cfb20252026GeneratedAt: cfb20252026Snapshot.generatedAt,
+  },
 } as const;
 
 export interface UnifiedMinnesotaEvidenceRecord {
@@ -286,7 +321,8 @@ const PREVIEW_MEMBER_BY_LRL = new Map<string, { name: string; chamber: string }>
   previewRoster().map((m) => [m.lrlId, { name: m.name, chamber: m.seat.startsWith('senate:') ? 'senate' : 'house' }]),
 );
 
-function normalizeMnPersonName(value: string): string {
+function normalizeMnPersonName(value: string | null | undefined): string {
+  if (!value) return '';
   const cleaned = value
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -300,7 +336,8 @@ function normalizeMnPersonName(value: string): string {
   return cleaned;
 }
 
-function extractSurname(value: string): string | null {
+function extractSurname(value: string | null | undefined): string | null {
+  if (!value) return null;
   const cleaned = value
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -331,6 +368,181 @@ const CFB_V41_BY_NORM_NAME = (() => {
     const list = map.get(key) ?? [];
     list.push(senator);
     map.set(key, list);
+  }
+  return map;
+})();
+
+const CFB_2025_2026_BY_NORM_CHAMBER = (() => {
+  const map = new Map<string, (typeof cfb20252026Snapshot.candidates)[number][]>();
+  for (const cand of cfb20252026Snapshot.candidates) {
+    const norm = normalizeMnPersonName(cand.candidateName);
+    if (!norm) continue;
+    const key = `${cand.chamber}:${norm}`;
+    const list = map.get(key) ?? [];
+    list.push(cand);
+    map.set(key, list);
+  }
+  return map;
+})();
+
+const INCOMING_PILOT_BY_LRL = new Map(
+  incomingEvidencePilot.results.map((r) => [r.lrlId, r]),
+);
+
+const INCOMING_SUPPLEMENT_BY_LRL = new Map(
+  mn2027IncomingSupplement.incomingMemberSupplements.map((r) => [r.lrlId, r]),
+);
+
+const DISTRICT_CONTEXT_BY_LRL = new Map(
+  preseasonDistrictContext.rows.map((r) => [r.lrlId, r]),
+);
+
+const CERTIFIED_RECOUNT_BY_LRL = new Map(
+  mn2027IncomingSupplement.certifiedRecountTallies.map((r) => [r.lrlId, r]),
+);
+
+const GAMBLING_CURATED_BY_NORM_NAME = (() => {
+  const map = new Map<string, (typeof gamblingCuratedV1.records)[number][]>();
+  for (const rec of gamblingCuratedV1.records) {
+    const target = rec.target as { memberName?: string; memberNames?: string[] };
+    const names = [
+      ...(target.memberName ? [target.memberName] : []),
+      ...(Array.isArray(target.memberNames) ? target.memberNames : []),
+    ];
+    for (const rawName of names) {
+      const norm = normalizeMnPersonName(rawName);
+      if (!norm) continue;
+      const list = map.get(norm) ?? [];
+      if (!list.includes(rec)) list.push(rec);
+      map.set(norm, list);
+    }
+  }
+  return map;
+})();
+
+const LEGISLATOR_CONTEXT_BY_LRL = (() => {
+  const map = new Map<string, (typeof legislatorContextV1.records)[number][]>();
+  for (const rec of legislatorContextV1.records) {
+    const lid = extractLrlId(rec.target.legislatorExternalKey);
+    if (!lid) continue;
+    const list = map.get(lid) ?? [];
+    list.push(rec);
+    map.set(lid, list);
+  }
+  return map;
+})();
+
+export interface VerifiedMinnesotaCorpusJournalProof {
+  key: string;
+  billIdentifier: string;
+  session: string;
+  chamber: 'house' | 'senate';
+  day: string;
+  kind: 'final_passage' | 'amendment' | 'motion' | 'scope_conflict';
+  question: string;
+  tally: string;
+  sourceUrl: string;
+  sourceSha256: string;
+  printedPages: number[];
+  pdfPages: number[];
+}
+
+const ALL_CORPUS_JOURNAL_PROOFS: readonly VerifiedMinnesotaCorpusJournalProof[] = (() => {
+  const out: VerifiedMinnesotaCorpusJournalProof[] = [];
+  const senateBatches = [
+    { batch: senateJournalPassageA, isAmendment: false },
+    { batch: senateJournalPassageB, isAmendment: false },
+    { batch: senateJournalPassageC, isAmendment: false },
+    { batch: senateJournalPassageD, isAmendment: false },
+    { batch: senateJournalAmendmentA, isAmendment: true },
+    { batch: senateJournalAmendmentB, isAmendment: true },
+  ];
+  for (const { batch, isAmendment } of senateBatches) {
+    for (const r of batch.records) {
+      out.push({
+        key: `corpus:senate-journal:${r.eventId}`,
+        billIdentifier: r.billIdentifier,
+        session: r.session,
+        chamber: 'senate',
+        day: r.day,
+        kind: isAmendment ? 'amendment' : 'final_passage',
+        question: r.question,
+        tally: `${r.yeaCount}–${r.nayCount}`,
+        sourceUrl: r.source.url,
+        sourceSha256: r.source.sha256,
+        printedPages: [...r.printedPages],
+        pdfPages: [...r.pdfPages],
+      });
+    }
+  }
+  for (const original of [hf100HouseOriginals, hf778HouseOriginal, sf2219HouseConflict]) {
+    for (const ev of original.events) {
+      const hasConflict = 'scopeConflict' in ev;
+      out.push({
+        key: `corpus:house-journal:${original.session}:${original.billIdentifier}:${ev.day}:${ev.kind}`,
+        billIdentifier: original.billIdentifier,
+        session: original.session,
+        chamber: 'house',
+        day: ev.day,
+        kind: hasConflict ? 'scope_conflict' : 'final_passage',
+        question: ev.question,
+        tally: `${ev.yeaCount}–${ev.nayCount}`,
+        sourceUrl: ev.url,
+        sourceSha256: ev.sha256,
+        printedPages: [...ev.printedPages],
+        pdfPages: [...ev.pdfPages],
+      });
+    }
+  }
+  for (const ev of sf2219SenateJournal.events) {
+    out.push({
+      key: `corpus:sf2219-senate:${ev.eventId}`,
+      billIdentifier: sf2219SenateJournal.billIdentifier,
+      session: sf2219SenateJournal.session,
+      chamber: 'senate',
+      day: sf2219SenateJournal.occurredOn,
+      kind: ev.voteKind === 'passage' ? 'final_passage' : 'motion',
+      question: ev.question,
+      tally: `${ev.yea}–${ev.nay}`,
+      sourceUrl: sf2219SenateJournal.source.sourceUrl,
+      sourceSha256: sf2219SenateJournal.source.sha256,
+      printedPages: [...ev.printedPages],
+      pdfPages: [...ev.pdfPages],
+    });
+  }
+  return out;
+})();
+
+const PROXY_CAST_RECORDS_BY_LRL = (() => {
+  const map = new Map<string, Array<{
+    eventId: string;
+    billIdentifier: string;
+    session: string;
+    day: string;
+    question: string;
+    carrier: string;
+    sourceUrl: string;
+    sourceSha256: string;
+    printedPages: number[];
+  }>>();
+  for (const r of senateJournalPassageC.records) {
+    const proxies = (r as { proxyCastByLrl?: Record<string, string> }).proxyCastByLrl;
+    if (!proxies) continue;
+    for (const [lrl, carrier] of Object.entries(proxies)) {
+      const list = map.get(lrl) ?? [];
+      list.push({
+        eventId: r.eventId,
+        billIdentifier: r.billIdentifier,
+        session: r.session,
+        day: r.day,
+        question: r.question,
+        carrier,
+        sourceUrl: r.source.url,
+        sourceSha256: r.source.sha256,
+        printedPages: [...r.printedPages],
+      });
+      map.set(lrl, list);
+    }
   }
   return map;
 })();
@@ -869,6 +1081,220 @@ export function readVerifiedMinnesotaReceiptBridge(
         });
       }
     }
+
+    // 22. Refreshed live 2025-2026 MN CFB Snapshot (582 legislative committees across House & Senate, incl. incoming 2027 freshmen)
+    const cfbChamber = previewMember?.chamber ?? null;
+    const cfbCandidates = cfbChamber
+      ? (CFB_2025_2026_BY_NORM_CHAMBER.get(`${cfbChamber}:${normName}`) ?? [])
+      : [
+          ...(CFB_2025_2026_BY_NORM_CHAMBER.get(`house:${normName}`) ?? []),
+          ...(CFB_2025_2026_BY_NORM_CHAMBER.get(`senate:${normName}`) ?? []),
+        ];
+    if (cfbCandidates.length === 1) {
+      const cand = cfbCandidates[0];
+      const latestDay =
+        [cand.contributions.latestReceiptDate, cand.expenditures?.latestDate, cand.independentExpenditures.latestDate]
+          .filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d))
+          .sort()
+          .pop() ?? cfb20252026Snapshot.generatedAt.slice(0, 10);
+      const topDonor = cand.contributions.topContributors[0];
+      const parts = [
+        `Raised $${Math.round(cand.contributions.totalAmount).toLocaleString('en-US')} (${cand.contributions.transactionCount} receipts)`,
+      ];
+      if (cand.expenditures) {
+        parts.push(`Spent $${Math.round(cand.expenditures.totalAmount).toLocaleString('en-US')}`);
+      }
+      if (cand.independentExpenditures.totalAmount > 0) {
+        parts.push(`IE $${Math.round(cand.independentExpenditures.totalAmount).toLocaleString('en-US')}`);
+      }
+      if (topDonor) {
+        parts.push(`Top donor: ${topDonor.name} ($${Math.round(topDonor.amount).toLocaleString('en-US')})`);
+      }
+      pushIfAvailable({
+        key: `receipt:cfb-2025-26:${cand.registrationNumber}:${lrlId}`,
+        family: 'campaign_finance',
+        origin: 'verified_receipt',
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '2025-2026',
+        label: `MN CFB 2025–2026 committee summary (${cand.committeeName}, Reg #${cand.registrationNumber})`,
+        excerpt: parts.join(' · '),
+        choice: null,
+        stance: null,
+        sourceUrl: `https://cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/${cand.registrationNumber}/`,
+        sourceSha256: cfb20252026Snapshot.provenance.contributions.contentSha256,
+        usableAfter: toIsoDateFloor(latestDay),
+        gamblingRelated: GAMBLING_TEXT.test(parts.join(' ')),
+      });
+    }
+
+    // 23. Curated Minnesota gambling public statements (gambling-curated-v1.json)
+    const curatedMatches = GAMBLING_CURATED_BY_NORM_NAME.get(normName) ?? [];
+    for (const rec of curatedMatches) {
+      const occurredDay = rec.publishedAt?.slice(0, 10) ?? rec.target.occurredOn ?? '2025-01-01';
+      pushIfAvailable({
+        key: `receipt:gambling-curated:${rec.source.sourceUrl}:${lrlId}`,
+        family: 'statement',
+        origin: 'verified_receipt',
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: rec.source.sessionSlug,
+        label: `${rec.source.publisher} · ${rec.metadata.topic.replaceAll('_', ' ')} statement`,
+        excerpt: rec.claim,
+        choice: null,
+        stance: rec.stance,
+        sourceUrl: rec.source.sourceUrl,
+        sourceSha256: null,
+        usableAfter: toIsoDateFloor(occurredDay),
+        gamblingRelated: true,
+      });
+    }
+  }
+
+  // 24. Curated legislator context records (legislator-context-v1.json, bound directly by lrlId)
+  for (const ctxRec of LEGISLATOR_CONTEXT_BY_LRL.get(lrlId) ?? []) {
+    pushIfAvailable({
+      key: `receipt:legislator-context:${ctxRec.source.sessionSlug}:${ctxRec.metadata.subtype}:${lrlId}`,
+      family: 'context',
+      origin: 'verified_receipt',
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: ctxRec.source.sessionSlug,
+      label: `${ctxRec.source.publisher} · ${ctxRec.metadata.subtype.replaceAll('_', ' ')}`,
+      excerpt: ctxRec.claim,
+      choice: null,
+      stance: ctxRec.stance,
+      sourceUrl: ctxRec.source.sourceUrl,
+      sourceSha256: null,
+      usableAfter: toIsoDateFloor('2025-01-14'),
+      gamblingRelated: GAMBLING_TEXT.test(ctxRec.claim),
+    });
+  }
+
+  // 25. 2027 Preseason district election context (198 SOS tallies + 3 certified post-recount tallies = 201/201 seats)
+  const recountRow = CERTIFIED_RECOUNT_BY_LRL.get(lrlId);
+  if (recountRow) {
+    pushIfAvailable({
+      key: `receipt:mn-2026-certified-recount:${recountRow.seat}:${lrlId}`,
+      family: 'context',
+      origin: 'verified_receipt',
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: '2027-2028',
+      label: `MN SOS certified 2026 recount result (${recountRow.office})`,
+      excerpt: `${recountRow.winner} (${recountRow.winnerParty}) ${recountRow.winnerVotes.toLocaleString('en-US')} (${recountRow.winnerPercent}%) vs ${recountRow.runnerUp ?? 'runner-up'} ${recountRow.runnerUpVotes.toLocaleString('en-US')} · margin +${recountRow.marginVotes} votes`,
+      choice: null,
+      stance: null,
+      sourceUrl: recountRow.sourceUrl,
+      sourceSha256: recountRow.sourceSha256,
+      usableAfter: toIsoDateFloor(recountRow.recountCompletedOn),
+      gamblingRelated: false,
+    });
+  } else {
+    const distRow = DISTRICT_CONTEXT_BY_LRL.get(lrlId);
+    if (
+      distRow &&
+      distRow.status === 'reported_tally' &&
+      typeof distRow.leaderVotes === 'number' &&
+      typeof distRow.totalVotes === 'number' &&
+      typeof distRow.leaderShare === 'number'
+    ) {
+      const isSenate = distRow.seat.startsWith('senate:');
+      const sosSource = isSenate
+        ? (preseasonDistrictContext.sources[1] ?? preseasonDistrictContext.sources[0])
+        : preseasonDistrictContext.sources[0];
+      const marginVotes = distRow.namedOpponentMarginVotes;
+      pushIfAvailable({
+        key: `receipt:mn-2026-district-tally:${distRow.seat}:${lrlId}`,
+        family: 'context',
+        origin: 'verified_receipt',
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '2027-2028',
+        label: `MN SOS 2026 general election result (${distRow.seat})`,
+        excerpt: distRow.uncontested
+          ? `Uncontested · ${distRow.leaderVotes.toLocaleString('en-US')} / ${distRow.totalVotes.toLocaleString('en-US')} votes (${(distRow.leaderShare * 100).toFixed(1)}%)`
+          : `Won ${(distRow.leaderShare * 100).toFixed(1)}% (${distRow.leaderVotes.toLocaleString('en-US')} / ${distRow.totalVotes.toLocaleString('en-US')} votes${typeof marginVotes === 'number' ? `, margin +${marginVotes.toLocaleString('en-US')}` : ''})`,
+        choice: null,
+        stance: null,
+        sourceUrl: sosSource.sourceUrl,
+        sourceSha256: sosSource.sha256,
+        usableAfter: sosSource.fetchedAt,
+        gamblingRelated: false,
+      });
+    }
+  }
+
+  // 26. 2027 Incoming freshmen pilot verified campaign & housing questionnaire sources (40 attempted in pilot)
+  const pilotRow = INCOMING_PILOT_BY_LRL.get(lrlId);
+  if (pilotRow) {
+    for (const ev of pilotRow.evidence) {
+      const sha = ev.bodySha256 ?? '';
+      const excerptText = 'excerpt' in ev && typeof ev.excerpt === 'string' && ev.excerpt ? ev.excerpt : null;
+      const isQuest = ev.kind.includes('questionnaire') || ev.kind.includes('housing');
+      pushIfAvailable({
+        key: `receipt:incoming-2027-pilot:${ev.kind}:${sha ? sha.slice(0, 12) : ev.url}:${lrlId}`,
+        family: isQuest ? 'questionnaire_scorecard' : 'website',
+        origin: 'verified_receipt',
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '2027-2028',
+        label: `2027 incoming member ${ev.kind.replaceAll('_', ' ')}${'title' in ev && ev.title ? ` · ${ev.title}` : ''}`,
+        excerpt: excerptText ?? `Captured ${ev.bytes.toLocaleString('en-US')} B verified source`,
+        choice: null,
+        stance: null,
+        sourceUrl: ev.url,
+        sourceSha256: sha || null,
+        usableAfter: ev.observedAt ?? toIsoDateFloor('2026-11-26'),
+        gamblingRelated: GAMBLING_TEXT.test(excerptText ?? ''),
+      });
+    }
+  }
+
+  // 27. 2027 Incoming freshmen supplement (11 unattempted Senate + 5 retried House = 51/51 incoming members covered)
+  const suppRow = INCOMING_SUPPLEMENT_BY_LRL.get(lrlId);
+  if (suppRow) {
+    for (const cap of suppRow.verifiedCaptures) {
+      const isLrl = cap.url.includes('lrl.mn.gov');
+      pushIfAvailable({
+        key: `receipt:incoming-2027-supp:${cap.sha256.slice(0, 12)}:${lrlId}`,
+        family: isLrl ? 'context' : 'website',
+        origin: 'verified_receipt',
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '2027-2028',
+        label: isLrl
+          ? `MN LRL 2027 incoming member profile (${suppRow.seat})`
+          : `2027 incoming member campaign site (${cap.title ?? suppRow.name})`,
+        excerpt: `Live verified capture (${cap.bytes.toLocaleString('en-US')} B, HTTP ${cap.status}) · Ballotpedia: ${suppRow.ballotpediaUrl}`,
+        choice: null,
+        stance: null,
+        sourceUrl: cap.finalUrl || cap.url,
+        sourceSha256: cap.sha256,
+        usableAfter: toIsoDateFloor(mn2027IncomingSupplement.observedOn),
+        gamblingRelated: false,
+      });
+    }
+  }
+
+  // 28. Verified Senate Rule-40 proxy cast receipts from minnesota-senate-passage-batch-input
+  for (const px of PROXY_CAST_RECORDS_BY_LRL.get(lrlId) ?? []) {
+    pushIfAvailable({
+      key: `receipt:senate-rule40-proxy:${px.eventId}:${lrlId}`,
+      family: 'floor_vote',
+      origin: 'verified_receipt',
+      lrlId,
+      billIdentifier: px.billIdentifier,
+      sessionSlug: px.session,
+      label: `${px.billIdentifier} (${px.day}) · Senate final passage (Rule 40 proxy by Sen. ${px.carrier})`,
+      excerpt: `${px.question} · printed p. ${px.printedPages.join('–')}`,
+      choice: 'yea',
+      stance: null,
+      sourceUrl: px.sourceUrl,
+      sourceSha256: px.sourceSha256,
+      usableAfter: toIsoDateFloor(px.day),
+      gamblingRelated: GAMBLING_TEXT.test(px.question),
+    });
   }
 
   return deduplicateAndSortRecords(out);
@@ -1414,6 +1840,7 @@ export function readVerifiedMinnesotaBillReceipts(billIdentifier: string) {
     return {
       billIdentifier: '',
       rolls: [] as ReturnType<typeof readVerifiedMinnesotaGamblingReceipts>['rolls'],
+      journalProofs: [] as VerifiedMinnesotaCorpusJournalProof[],
       authoredSessions: [] as string[],
       hearingStatementCount: 0,
       recoveredMinuteDocuments: [] as Array<{
@@ -1426,6 +1853,9 @@ export function readVerifiedMinnesotaBillReceipts(billIdentifier: string) {
   }
   const gambling = readVerifiedMinnesotaGamblingReceipts({ limit: 500 });
   const rolls = gambling.rolls.filter((r) => normalizeMinnesotaBillIdentifier(r.bill) === target);
+  const journalProofs = ALL_CORPUS_JOURNAL_PROOFS.filter(
+    (p) => normalizeMinnesotaBillIdentifier(p.billIdentifier) === target,
+  );
   const authoredSessions = [...new Set([
     ...AUTHORSHIP_RECEIPT_SETS
       .filter((b) => normalizeMinnesotaBillIdentifier(b.identifier) === target)
@@ -1460,10 +1890,63 @@ export function readVerifiedMinnesotaBillReceipts(billIdentifier: string) {
   return {
     billIdentifier: target,
     rolls,
+    journalProofs,
     authoredSessions,
     hearingStatementCount,
     recoveredMinuteDocuments,
   };
+}
+
+let cachedStage2ReadinessSummary: {
+  contractVersion: typeof UNIFIED_MN_EVIDENCE_CONTRACT_VERSION;
+  projectedSeatsTotal: number;
+  projectedSeatsWithBridgedEvidence: number;
+  totalBridgedRecordsAcross201: number;
+  countsByFamilyAcross201: Record<UnifiedMinnesotaEvidenceFamily, number>;
+  cfb20252026Committees: number;
+  cfb20252026GeneratedAt: string;
+  certifiedRecountsResolved: number;
+  incomingMembersCovered: number;
+  corpusJournalProofsCount: number;
+  questionnaireCatalogSources: number;
+  scorecardCatalogSources: number;
+} | null = null;
+
+/**
+ * Pure Stage 2 readiness summary across all 201 projected 2027 Minnesota seats
+ * and verified file-backed receipt bridges (cached per process, read-only).
+ */
+export function readMinnesotaStage2ReadinessSummary() {
+  if (cachedStage2ReadinessSummary) return cachedStage2ReadinessSummary;
+  const roster = previewRoster();
+  const countsByFamilyAcross201 = emptyCounts();
+  let projectedSeatsWithBridgedEvidence = 0;
+  let totalBridgedRecordsAcross201 = 0;
+
+  for (const member of roster) {
+    const records = readVerifiedMinnesotaReceiptBridge(member.lrlId, { memberName: member.name });
+    if (records.length > 0) projectedSeatsWithBridgedEvidence += 1;
+    totalBridgedRecordsAcross201 += records.length;
+    for (const r of records) {
+      countsByFamilyAcross201[r.family] += 1;
+    }
+  }
+
+  cachedStage2ReadinessSummary = {
+    contractVersion: UNIFIED_MN_EVIDENCE_CONTRACT_VERSION,
+    projectedSeatsTotal: roster.length,
+    projectedSeatsWithBridgedEvidence,
+    totalBridgedRecordsAcross201,
+    countsByFamilyAcross201,
+    cfb20252026Committees: cfb20252026Snapshot.candidates.length,
+    cfb20252026GeneratedAt: cfb20252026Snapshot.generatedAt,
+    certifiedRecountsResolved: mn2027IncomingSupplement.summary.certifiedRecountSeatsResolved,
+    incomingMembersCovered: mn2027IncomingSupplement.summary.cumulative2027IncomingMembersCovered,
+    corpusJournalProofsCount: ALL_CORPUS_JOURNAL_PROOFS.length,
+    questionnaireCatalogSources: senateQuestionnaireSources.sources.length,
+    scorecardCatalogSources: senateScorecardSources.sources.length,
+  };
+  return cachedStage2ReadinessSummary;
 }
 
 /**

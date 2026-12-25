@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { loadSharedRevision } from '@/forecasting/workflows';
+import { readVerifiedMinnesotaBillReceipts } from '@/evidence/minnesota-unified-evidence';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +21,16 @@ export default async function SharedForecastPage({ params }: PageProps) {
   const { token } = await params;
   const shared = await loadSharedRevision(token);
   if (!shared) notFound();
+
+  const billCodeMatch = shared.targetLabel.match(/\b((?:HF|SF)\s*\d+)\b/i);
+  const billReceipts = billCodeMatch ? readVerifiedMinnesotaBillReceipts(billCodeMatch[1]) : null;
+  const hasBillReceipts = Boolean(
+    billReceipts &&
+      (billReceipts.rolls.length > 0 ||
+        billReceipts.journalProofs.length > 0 ||
+        billReceipts.authoredSessions.length > 0 ||
+        billReceipts.recoveredMinuteDocuments.length > 0),
+  );
 
   return (
     <main className="share-shell">
@@ -47,6 +58,44 @@ export default async function SharedForecastPage({ params }: PageProps) {
         <div><span>As of</span><strong>{shared.revision.generatedAt ? new Date(shared.revision.generatedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—'}</strong></div>
         <div><span>Model</span><strong>{shared.revision.modelVersion ?? '—'}</strong></div>
       </section>
+
+      {hasBillReceipts && billReceipts ? (
+        <section className="member-section" aria-label="Verified official legislative receipts">
+          <div className="member-heading">
+            <div>
+              <span className="kicker">Unified evidence bridge</span>
+              <h2>Verified official receipts for {billReceipts.billIdentifier}</h2>
+            </div>
+            <span>
+              {billReceipts.rolls.length} rolls · {billReceipts.journalProofs.length} journal proofs
+              {billReceipts.authoredSessions.length > 0 ? ` · authored (${billReceipts.authoredSessions.join(', ')})` : ''}
+              {billReceipts.recoveredMinuteDocuments.length > 0 ? ` · ${billReceipts.recoveredMinuteDocuments.length} committee minutes` : ''}
+            </span>
+          </div>
+          <div className="member-table">
+            {billReceipts.rolls.slice(0, 6).map((roll) => (
+              <div className="member-row" key={roll.key}>
+                <div className="member-name">
+                  <strong>{roll.question}</strong>
+                  <small>{roll.date} · {roll.session} · {roll.kind.replace('_', ' ')}</small>
+                </div>
+                <span className="quality">{roll.tally}</span>
+                <a className="member-probability" href={roll.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>
+              </div>
+            ))}
+            {billReceipts.journalProofs.slice(0, 6).map((proof) => (
+              <div className="member-row" key={proof.key}>
+                <div className="member-name">
+                  <strong>{proof.question}</strong>
+                  <small>{proof.day} · {proof.session} · {proof.chamber} {proof.kind.replace('_', ' ')}</small>
+                </div>
+                <span className="quality">{proof.tally}</span>
+                <a className="member-probability" href={proof.sourceUrl} target="_blank" rel="noreferrer">Journal ↗</a>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="member-section">
         <div className="member-heading">

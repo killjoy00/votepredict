@@ -12,6 +12,7 @@ import {
   filterUnifiedMinnesotaEvidence,
   loadMinnesotaUnifiedEvidenceCoverageForMemberships,
   loadMinnesotaUnifiedMemberEvidence,
+  readMinnesotaStage2ReadinessSummary,
   readVerifiedMinnesotaBillReceipts,
   readVerifiedMinnesotaGamblingReceipts,
   readVerifiedMinnesotaReceiptBridge,
@@ -312,5 +313,67 @@ test('CFB Senate v41 filings and recovered Senate committee minutes are wired wi
   assert.equal(sf1393.billIdentifier, 'SF1393');
   assert.ok(sf1393.recoveredMinuteDocuments.length >= 1);
   assert.match(sf1393.recoveredMinuteDocuments[0].contentSha256, /^[a-f0-9]{64}$/);
+  assert.equal(typeof access.readMinnesotaStage2ReadinessSummary, 'function');
 });
+
+test('readMinnesotaStage2ReadinessSummary verifies 201/201 projected seats, refreshed 2025-26 CFB snapshot, 3 recounts, 51/51 incoming, and corpus journal proofs', () => {
+  const readiness = readMinnesotaStage2ReadinessSummary();
+  assert.equal(readiness.contractVersion, UNIFIED_MN_EVIDENCE_CONTRACT_VERSION);
+  assert.equal(readiness.projectedSeatsTotal, 201);
+  assert.equal(readiness.projectedSeatsWithBridgedEvidence, 201);
+  assert.ok(readiness.totalBridgedRecordsAcross201 >= 1700);
+  assert.ok(readiness.countsByFamilyAcross201.context >= 201);
+  assert.ok(readiness.countsByFamilyAcross201.campaign_finance >= 450);
+  assert.ok(readiness.cfb20252026Committees >= 550);
+  assert.equal(readiness.certifiedRecountsResolved, 3);
+  assert.equal(readiness.incomingMembersCovered, 51);
+  assert.ok(readiness.corpusJournalProofsCount >= 150);
+  assert.ok(readiness.questionnaireCatalogSources >= 90);
+  assert.ok(readiness.scorecardCatalogSources >= 50);
+});
+
+test('refreshed 2025-26 CFB snapshot, 3 certified SOS recounts, and 2027 incoming freshmen supplement bridge with strict as-of safety', () => {
+  // Certified recount seats: senate:4 (Austin Peterson 15703), house:32A (Nolan West 15476), senate:33 (Karin Housley 15382)
+  const peterson = readVerifiedMinnesotaReceiptBridge('15703', { memberName: 'Austin Peterson' });
+  const recount4 = peterson.find((r) => r.key.startsWith('receipt:mn-2026-certified-recount:senate:4:'));
+  assert.ok(recount4);
+  assert.match(recount4.sourceSha256 ?? '', /^[a-f0-9]{64}$/);
+  const cfb2526 = peterson.find((r) => r.key.startsWith('receipt:cfb-2025-26:'));
+  assert.ok(cfb2526);
+  assert.equal(cfb2526.family, 'campaign_finance');
+  assert.match(cfb2526.sourceSha256 ?? '', /^[a-f0-9]{64}$/);
+
+  // Strict as-of cutoff before 2025 excludes the 2025-26 CFB receipt and 2026 recount receipt
+  const petersonEarly = readVerifiedMinnesotaReceiptBridge('15703', {
+    memberName: 'Austin Peterson',
+    asOf: '2025-01-01T00:00:00Z',
+  });
+  assert.equal(petersonEarly.some((r) => r.key.startsWith('receipt:cfb-2025-26:')), false);
+  assert.equal(petersonEarly.some((r) => r.key.startsWith('receipt:mn-2026-certified-recount:')), false);
+
+  const west = readVerifiedMinnesotaReceiptBridge('15476', { memberName: 'Nolan West' });
+  assert.ok(west.some((r) => r.key.startsWith('receipt:mn-2026-certified-recount:house:32A:')));
+  const housley = readVerifiedMinnesotaReceiptBridge('15382', { memberName: 'Karin Housley' });
+  assert.ok(housley.some((r) => r.key.startsWith('receipt:mn-2026-certified-recount:senate:33:')));
+
+  // Newly supplemented incoming 2027 Senate freshman (Angela Nelson, LRL 15692)
+  const nelson = readVerifiedMinnesotaReceiptBridge('15692', { memberName: 'Angela Nelson' });
+  assert.ok(nelson.some((r) => r.key.startsWith('receipt:incoming-2027-supp:')));
+  assert.ok(nelson.some((r) => r.key.startsWith('receipt:mn-2026-district-tally:')));
+});
+
+test('readVerifiedMinnesotaBillReceipts bridges all 10 minnesota-input-corpus journal receipt files', () => {
+  const sf2219 = readVerifiedMinnesotaBillReceipts('SF 2219');
+  assert.ok(sf2219.journalProofs.length >= 3);
+  assert.ok(sf2219.journalProofs.some((p) => p.kind === 'scope_conflict'));
+  assert.ok(sf2219.journalProofs.every((p) => /^[a-f0-9]{64}$/.test(p.sourceSha256)));
+
+  const hf100 = readVerifiedMinnesotaBillReceipts('HF100');
+  assert.ok(hf100.journalProofs.length >= 2);
+  assert.ok(hf100.journalProofs.every((p) => p.chamber === 'house'));
+
+  const hf778 = readVerifiedMinnesotaBillReceipts('HF 778');
+  assert.ok(hf778.journalProofs.length >= 1);
+});
+
 

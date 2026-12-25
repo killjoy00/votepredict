@@ -8,10 +8,10 @@ import {
 
 test('bundled CFB snapshot contains a substantive 2025-26 corpus', () => {
   const info = campaignFinanceSnapshotInfo();
-  assert.equal(info.schemaVersion, 'mn-cfb-2025-2026-v1');
-  assert.ok(info.candidateCommitteeCount >= 400);
-  assert.ok(info.contributionRows >= 10_000);
-  assert.ok(info.independentExpenditureRows >= 100);
+  assert.equal(info.schemaVersion, 'mn-cfb-2025-2026-v2');
+  assert.ok(info.candidateCommitteeCount >= 550);
+  assert.ok(info.contributionRows >= 20_000);
+  assert.ok(info.independentExpenditureRows >= 1_000);
 });
 
 test('current legislator names can resolve to campaign-finance context without exact punctuation', () => {
@@ -32,6 +32,7 @@ test('current roster aliases resolve deterministically to activity-bearing CFB c
     { memberName: 'Scott Van Binsbergen', chamber: 'house', candidate: /Van Binsbergen/i },
     { memberName: 'Jim Carlson', chamber: 'senate', candidate: /Carlson/i },
     { memberName: 'Jr. Michael Holmstrom', chamber: 'senate', candidate: /Holmstrom/i },
+    { memberName: 'Steve Drazkowski', chamber: 'senate', candidate: /Drazkowski/i },
   ] as const;
 
   for (const item of cases) {
@@ -46,10 +47,10 @@ test('current roster aliases resolve deterministically to activity-bearing CFB c
   }
 });
 
-test('a current member absent from the receipts/IE snapshot is not reported as an identity failure', () => {
+test('a member absent from the 2025-26 receipts/IE snapshot is not reported as an identity failure', () => {
   const resolution = resolveCampaignFinanceMember({
-    membershipId: 'test-drazkowski',
-    memberName: 'Steve Drazkowski',
+    membershipId: 'test-bakk',
+    memberName: 'Thomas Bakk',
     chamber: 'senate',
   });
   assert.equal(resolution.status, 'not_in_activity_snapshot');

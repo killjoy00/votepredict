@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "mn-2027-incoming-and-recount-supplement-v1",
+  "jurisdiction": "us-mn",
+  "session": "2027-2028",
+  "collectedAtUtc": "2026-12-25T15:24:22Z",
+  "observedOn": "2026-12-25",
+  "recountSources": [
+    {
+      "sourceUrl": "https://electionresultsfiles.sos.mn.gov/20261103/LegislativeByDistrict.txt",
+      "sha256": "e0fb3e732e6f223cadac8b6c96a8f37ecf3d716eda65dae8a5b6e817ca2e0a40",
+      "bytes": 36156,
+      "fetchedAtUtc": "2026-12-25T15:24:22Z"
+    },
+    {
+      "sourceUrl": "https://electionresultsfiles.sos.mn.gov/20261103/stsenate.txt",
+      "sha256": "4ddb5bbae8955ae42fc69a4810b8ee691b6f36d4a6342e2fc14ebbda1ca66138",
+      "bytes": 17160,
+      "fetchedAtUtc": "2026-12-25T15:24:23Z"
+    }
+  ],
+  "certifiedRecountTallies": [
+    {
+      "seat": "senate:4",
+      "lrlId": "15703",
+      "office": "State Senator District 4",
+      "recountCompletedOn": "2026-11-24",
+      "winner": "Austin Peterson",
+      "winnerParty": "R",
+      "winnerVotes": 18143,
+      "winnerPercent": 49.95,
+      "runnerUp": "Rob Kupec",
+      "runnerUpParty": "DFL",
+      "runnerUpVotes": 18138,
+      "marginVotes": 5,
+      "marginPercent": 0.0138,
+      "totalVotes": 36323,
+      "candidates": [
+        {
+          "candidate": "Austin Peterson",
+          "party": "R",
+          "votes": 18143,
+          "percent": 49.95
+        },
+        {
+          "candidate": "Rob Kupec",
+          "party": "DFL",
+          "votes": 18138,
+          "percent": 49.94
+        },
+        {
+          "candidate": "WRITE-IN",
+          "party": "WI",
+          "votes": 42,
+          "percent": 0.12
+        }
+      ],
+      "sourceUrl": "https://electionresultsfiles.sos.mn.gov/20261103/stsenate.txt",
+      "sourceSha256": "4ddb5bbae8955ae42fc69a4810b8ee691b6f36d4a6342e2fc14ebbda1ca66138"
+    },
+    {
+      "seat": "house:32A",
+      "lrlId": "15476",
+      "office": "State Representative District 32A",
+      "recountCompletedOn": "2026-11-24",
+      "winner": "Nolan West",
+      "winnerParty": "R",
+      "winnerVotes": 11840,
+      "winnerPercent": 49.98,
+      "runnerUp": "Amanda Matchett",
+      "runnerUpParty": "DFL",
+      "runnerUpVotes": 11827,
+      "marginVotes": 13,
+      "marginPercent": 0.0549,
+      "totalVotes": 23689,
+      "candidates": [
+        {
+          "candidate": "Nolan West",
+          "party": "R",
+          "votes": 11840,
+          "percent": 49.98
+        },
+        {
+          "candidate": "Amanda Matchett",
+          "party": "DFL",
+          "votes": 11827,
+          "percent": 49.93
+        },
+        {
+          "candidate": "WRITE-IN",
+          "party": "WI",
+          "votes": 22,
+          "percent": 0.09
+        }
+      ],
+      "sourceUrl": "https://electionresultsfiles.sos.mn.gov/20261103/LegislativeByDistrict.txt",
+      "sourceSha256": "e0fb3e732e6f223cadac8b6c96a8f37ecf3d716eda65dae8a5b6e817ca2e0a40"
+    },
+    {
+      "seat": "senate:33",
+      "lrlId": "15382",
+      "office": "State Senator District 33",
+      "recountCompletedOn": "2026-11-19",
+      "winner": "Karin Housley",
+      "winnerParty": "R",
+      "winnerVotes": 23978,
+      "winnerPercent": 50.0,
+      "runnerUp": "Nat Smith",
+      "runnerUpParty": "DFL",
+      "runnerUpVotes": 23936,
+      "marginVotes": 42,
+      "marginPercent": 0.0876,
+      "totalVotes": 47953,
+      "candidates": [
+        {
+          "candidate": "Karin Housley",
+          "party": "R",
+          "votes": 23978,
+          "percent": 50.0
+        },
+        {
+          "candidate": "Nat Smith",
+          "party": "DFL",
+          "votes": 23936,
+          "percent": 49.92
+        },
+        {
+          "candidate": "WRITE-IN",
+          "party": "WI",
+          "votes": 39,
+          "percent": 0.08
+        }
+      ],
+      "sourceUrl": "https://electionresultsfiles.sos.mn.gov/20261103/stsenate.txt",
+      "sourceSha256": "4ddb5bbae8955ae42fc69a4810b8ee691b6f36d4a6342e2fc14ebbda1ca66138"
+    }
+  ],
+  "incomingMemberSupplements": [
+    {
+      "seat": "senate:35",
+      "lrlId": "15692",
+      "name": "Angela Nelson",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15692",
+      "campaignWebsite": "https://nelsonformn.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Angela_Nelson_(Minnesota)",
+      "verifiedCaptures": [
+        {
+          "url": "https://nelsonformn.com/",
+          "finalUrl": "https://www.nelsonformn.com/",
+          "status": 200,
+          "bytes": 300000,
+          "sha256": "0e297ee279747f1bbb88e8535b194c3ccf00dff58a31dbb70b79bf85e1174c37",
+          "title": null,
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15692",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15692",
+          "status": 200,
+          "bytes": 109956,
+          "sha256": "cc3c999429436be45885b1afee5e11826fd2a1cc650486f1bbc5a050068a5cb7",
+          "title": "Angela Nelson - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:37",
+      "lrlId": "15693",
+      "name": "Kristy A. Janigo",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15693",
+      "campaignWebsite": "https://kristyjanigoformn.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Kristy_Janigo",
+      "verifiedCaptures": [
+        {
+          "url": "https://kristyjanigoformn.com/",
+          "finalUrl": "https://kristyjanigoformn.com/",
+          "status": 200,
+          "bytes": 300000,
+          "sha256": "d9d87fef5bdd9f36807851f089bc5b7358cd81a1781dc49eade6684fac2d4feb",
+          "title": "Home - Kristy Janigo for Minnesota State Senate 37",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15693",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15693",
+          "status": 200,
+          "bytes": 112757,
+          "sha256": "f5dc5e5340f9aae89a88594913ef153859113ae88a996dadfab70f4185d1db8c",
+          "title": "Kristy A. Janigo - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:44",
+      "lrlId": "15694",
+      "name": "Samuel J. Rosemark",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15694",
+      "campaignWebsite": "https://samrosemark.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Sam_Rosemark",
+      "verifiedCaptures": [
+        {
+          "url": "https://samrosemark.com/",
+          "finalUrl": "https://samrosemark.com/",
+          "status": 200,
+          "bytes": 168183,
+          "sha256": "acafdd10c3810760f849b7e3854e1df10ec8caea3ddb5283fda24d0df0cc2ee1",
+          "title": "Home | Sam Rosemark for Senate District 44",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15694",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15694",
+          "status": 200,
+          "bytes": 113746,
+          "sha256": "d2fc22d6526b03eca7db634bce900c84d05ce80953e6348ae700e796b6850de1",
+          "title": "Samuel J. \"Sam\" Rosemark - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:49",
+      "lrlId": "15695",
+      "name": "Krishnan Subrahmanian",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695",
+      "campaignWebsite": "https://krishformn.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Krish_Subrahmanian",
+      "verifiedCaptures": [
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695",
+          "status": 200,
+          "bytes": 111856,
+          "sha256": "45f126c9f65d33152b27134d677b21577546365ef9427651d5131f86157c4aaf",
+          "title": "Krishnan \"Krish\" Subrahmanian - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:50",
+      "lrlId": "15696",
+      "name": "Karla E. Hult",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15696",
+      "campaignWebsite": "https://karlahultforsenate.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Karla_Hult",
+      "verifiedCaptures": [
+        {
+          "url": "https://karlahultforsenate.com/",
+          "finalUrl": "https://www.karlahultforsenate.com/",
+          "status": 200,
+          "bytes": 300000,
+          "sha256": "efc90930bd8c42fb61d31a3c05b505382b95c53d6371ddf57b759e43cdc09661",
+          "title": "Karla Hult for Minnesota Senate",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15696",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15696",
+          "status": 200,
+          "bytes": 109302,
+          "sha256": "eca8504df85f342aeb673c8ba3c283beca5040700230eb9950b9d556b0b16aa0",
+          "title": "Karla E. Hult - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:51",
+      "lrlId": "15697",
+      "name": "Simon Trautmann Cordova",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697",
+      "campaignWebsite": "https://simonfor51.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Simon_Trautmann_Cordova",
+      "verifiedCaptures": [
+        {
+          "url": "https://simonfor51.com/",
+          "finalUrl": "https://www.simonfor51.com/",
+          "status": 200,
+          "bytes": 300000,
+          "sha256": "c98ea8bb50062d94cfe300871259a7a41261307d7225bd161dbf851d31fe20f6",
+          "title": null,
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697",
+          "status": 200,
+          "bytes": 110720,
+          "sha256": "9ae058aa5d1dc630b7b3a176c6de140c385c08d88e47f3c197dc145ac7902c78",
+          "title": "Simon Trautmann Cordova - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:53",
+      "lrlId": "15698",
+      "name": "Paul Cumings",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15698",
+      "campaignWebsite": "https://paulcumings.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Paul_Cumings",
+      "verifiedCaptures": [
+        {
+          "url": "https://paulcumings.com/",
+          "finalUrl": "https://www.paulcumings.com/",
+          "status": 200,
+          "bytes": 300000,
+          "sha256": "027eb97be0477565fd83dabdb75e509b6a8a6115d420eecf903bb68e758cd77c",
+          "title": "Paul Cumings for MN Senate",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15698",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15698",
+          "status": 200,
+          "bytes": 115460,
+          "sha256": "5a9858eadf0e88a9e252a077f5df2aca3796fe1349ad4be3504797196e1149e6",
+          "title": "Paul Cumings - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:54",
+      "lrlId": "15701",
+      "name": "Richard Olson",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701",
+      "campaignWebsite": "https://olsonfor54.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Rick_Olson_(Minnesota)",
+      "verifiedCaptures": [
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701",
+          "status": 200,
+          "bytes": 112632,
+          "sha256": "3106c42f3f20d9fa8e36c4969f2e1a515348d00bd56bffbb960e41ca8210119d",
+          "title": "Richard \"Rick\" Olson - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:58",
+      "lrlId": "15699",
+      "name": "Mark O. Legvold",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15699",
+      "campaignWebsite": "https://legvold4mnsenate58.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Mark_Legvold",
+      "verifiedCaptures": [
+        {
+          "url": "https://legvold4mnsenate58.com/",
+          "finalUrl": "https://www.legvold4mnsenate58.com/",
+          "status": 200,
+          "bytes": 280673,
+          "sha256": "11e56b350c87fc973d081d82c60f3f8af8aada877f14203a3c99def12d7bd420",
+          "title": "Legvold for MN Senate | Support Mark Legvold&mdash;Get Involved",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15699",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15699",
+          "status": 200,
+          "bytes": 112451,
+          "sha256": "8faa4151ff9bfe5cea19184667e5ce39226ad6113a9b9c6bb3b95ea5b893228f",
+          "title": "Mark O. Legvold - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:65",
+      "lrlId": "15700",
+      "name": "Robyn Gulley",
+      "party": "DFL",
+      "priorPilotStatus": "unattempted",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700",
+      "campaignWebsite": "https://www.robyngulley.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Robyn_Gulley",
+      "verifiedCaptures": [
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700",
+          "status": 200,
+          "bytes": 112054,
+          "sha256": "1b4e150801d1d669c0ce90e4272bcb646225ba090f0ea177c9c70af95780bc83",
+          "title": "Robyn Gulley - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "senate:22",
+      "lrlId": "15496",
+      "name": "Jeremy Munson",
+      "party": "R",
+      "priorPilotStatus": "unattempted_returning",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
+      "campaignWebsite": "https://jeremymunson.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Jeremy_Munson",
+      "verifiedCaptures": [
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
+          "status": 200,
+          "bytes": 163350,
+          "sha256": "d5adbac3c6613836d294b5e6625bfe5c8c8527051eb59946a1fb39efc4cca274",
+          "title": "Jeremy Munson - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "house:3B",
+      "lrlId": "15656",
+      "name": "Aaron Schweiger",
+      "party": "DFL",
+      "priorPilotStatus": "failed_retry",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15656",
+      "campaignWebsite": "https://www.aaronformn.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Aaron_Schweiger",
+      "verifiedCaptures": [
+        {
+          "url": "https://www.aaronformn.com/",
+          "finalUrl": "https://www.aaronformn.com/",
+          "status": 200,
+          "bytes": 1775,
+          "sha256": "a8b9db15ce959194dd75b4423ade423cfbf118fe272b25bae5dbc929076e8575",
+          "title": "Aaron",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.dlcc.org/candidates/aaron-schweiger/",
+          "finalUrl": "https://www.dlcc.org/candidates/aaron-schweiger/",
+          "status": 200,
+          "bytes": 88040,
+          "sha256": "dbdad6221f6e3e4f636862273c6bc6f3263e01b04e9fd4d03b291980041177a5",
+          "title": "Aaron Schweiger - Democratic Legislative Campaign Committee",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15656",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15656",
+          "status": 200,
+          "bytes": 114318,
+          "sha256": "3a2ae4cad2bdd2c825cfa732738247a13bb958b455c2a07ba611c280def46b84",
+          "title": "Aaron Schweiger - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "house:5B",
+      "lrlId": "15658",
+      "name": "Jonathan Claussen",
+      "party": "R",
+      "priorPilotStatus": "failed_retry",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15658",
+      "campaignWebsite": "https://claussenforhouse.org/",
+      "ballotpediaUrl": "https://ballotpedia.org/Jonathan_Claussen_(Minnesota)",
+      "verifiedCaptures": [
+        {
+          "url": "https://claussenforhouse.org/",
+          "finalUrl": "https://www.claussenforhouse.org/",
+          "status": 200,
+          "bytes": 300000,
+          "sha256": "ebe66d60189aed5a83e29713b57f3f55210d74fdce55fadca99f4a31bf195cbc",
+          "title": null,
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15657",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15657",
+          "status": 200,
+          "bytes": 113886,
+          "sha256": "a8a1e49fff2be33ff01b44f00459abcdd50f5b1f048f24d2dd8c15149d5a4756",
+          "title": "Erika Yoney - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "house:13B",
+      "lrlId": "15662",
+      "name": "Dawn Loberg",
+      "party": "R",
+      "priorPilotStatus": "failed_retry",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
+      "campaignWebsite": "https://lobergformnhouse.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Dawn_Loberg",
+      "verifiedCaptures": [
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15660",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15660",
+          "status": 200,
+          "bytes": 119689,
+          "sha256": "8099768ffd545164b30d3c5f934123c910ba20bfae484fe239dc69a326856cd0",
+          "title": "Chris Swanson - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "house:14A",
+      "lrlId": "15663",
+      "name": "Abdi Daisane",
+      "party": "DFL",
+      "priorPilotStatus": "failed_retry",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15663",
+      "campaignWebsite": "https://www.daisaneformn.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Abdi_Daisane",
+      "verifiedCaptures": [
+        {
+          "url": "https://www.daisaneformn.com/",
+          "finalUrl": "https://www.daisaneformn.com/",
+          "status": 200,
+          "bytes": 172178,
+          "sha256": "e96f9851980f5314490971fb595be07dd2331b645f7a229693e6739609f9e73f",
+          "title": "Daisane | Get Involved Today",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15661",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15661",
+          "status": 200,
+          "bytes": 112991,
+          "sha256": "410c6178a295bfd36ff652682abfbf378597b64e99bf0cf13a2b88e1e3ae00fc",
+          "title": "Tanja Goering - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    },
+    {
+      "seat": "house:15A",
+      "lrlId": "15664",
+      "name": "Bradley Hennen",
+      "party": "R",
+      "priorPilotStatus": "failed_retry",
+      "lrlProfileUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15664",
+      "campaignWebsite": "https://hennen4house.com/",
+      "ballotpediaUrl": "https://ballotpedia.org/Bradley_Hennen",
+      "verifiedCaptures": [
+        {
+          "url": "https://hennen4house.com/",
+          "finalUrl": "https://hennen4house.com/",
+          "status": 200,
+          "bytes": 300000,
+          "sha256": "54783d3752ae1aad8e9f81e6514c0f330b13f66bb2393dbd65b0eb5a720dc857",
+          "title": "HENNEN FOR MN HOUSE",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
+          "status": 200,
+          "bytes": 114104,
+          "sha256": "afa5e84396334050c8ff5566f7f7f632e6ec9a918d2cfac30ef2d4df13a47be3",
+          "title": "Dawn Loberg - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T15:24:22Z"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "certifiedRecountSeatsResolved": 3,
+    "incomingMembersSupplemented": 16,
+    "incomingMembersWithLiveCaptures": 16,
+    "totalLiveCaptures": 28,
+    "cumulative2027IncomingMembersCovered": 51,
+    "cumulative2027DistrictTalliesCovered": 201
+  }
+}
