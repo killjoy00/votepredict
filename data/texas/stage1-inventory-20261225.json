@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "texas-stage1-inventory-v1",
+  "jurisdiction": "us-tx",
+  "asOfUtc": "2026-12-25T02:37:00Z",
+  "stage": "stage_1_evidence_collection",
+  "stageGateStatus": {
+    "stage1SubstantiallyComplete": true,
+    "stage2ReadyToBegin": true,
+    "stage3Active": false,
+    "remainingStage1Gaps": [
+      "373 remaining 87R-89R bill histories (23,317 / 23,692 already archived on research/texas-history-originals-20261215 = 98.4%)",
+      "346 remaining targeted 86R bill histories (4,429 / 4,775 already archived = 92.8%)",
+      "Committee-level recorded roll calls (87R-89R committee minutes / TLO witness lists)",
+      "External media interviews, candidate questionnaires, and interest-group scorecards across all 181 members"
+    ]
+  },
+  "artifacts": {
+    "prefiles90R": {
+      "path": "data/texas/90r-prefiles-20261225.json",
+      "totalBills": 2243,
+      "houseBills": 1630,
+      "senateBills": 613,
+      "uniqueAuthors": 138,
+      "gamblingPrefileCount": 14
+    },
+    "officialMemberWebsites": {
+      "path": "data/texas/official-member-websites-20261225.json",
+      "totalMembers": 181,
+      "houseMembers": 150,
+      "senateMembers": 31,
+      "membersWithBiographies": 150,
+      "senatePressReleaseLinks": 274,
+      "fetchErrors": 0
+    },
+    "committeeRosters89R": {
+      "path": "data/texas/89r-committee-rosters-20261225.json",
+      "totalCommittees": 80,
+      "houseCommittees": 54,
+      "senateCommittees": 26,
+      "totalAssignments": 705,
+      "uniqueMemberNames": 178,
+      "fetchErrors": 0
+    },
+    "floorVotes87Rto89R": {
+      "manifestPath": "data/texas/votes/manifest-87r-89r-20261225.json",
+      "journalFilesFetched": 521,
+      "fetchErrors": 0,
+      "totalRollCalls": 16422,
+      "namedRollCalls": 11366,
+      "tallyVerifiedRollCalls": 10897,
+      "houseTallyVerificationRate": 1.0,
+      "overallTallyVerificationRate": 0.9587,
+      "individualMemberChoices": 1226241
+    },
+    "gamblingVotes87Rto89R": {
+      "path": "data/texas/gambling-87r-89r-votes-20261225.json",
+      "totalRollCalls": 60,
+      "namedRollCalls": 45,
+      "tallyVerifiedRollCalls": 43,
+      "individualMemberChoices": 5081,
+      "distinctBillCount": 16
+    },
+    "archivedBillHistories": {
+      "archiveBranch": "research/texas-history-originals-20261215",
+      "regular87Rto89RComplete": 23317,
+      "regular87Rto89RTotal": 23692,
+      "targeted86RComplete": 4429,
+      "targeted86RTotal": 4775
+    },
+    "tecCampaignFinance": {
+      "receiptPath": "research/texas-tec-private-join-aggregate-receipt-20261215.json",
+      "stagingSchemaPath": "research/texas-staging-postgres-schema.sql"
+    }
+  }
+}

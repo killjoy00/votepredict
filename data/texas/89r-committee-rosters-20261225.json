@@ -1,0 +1,3813 @@
+{
+  "schemaVersion": "texas-stage1-89r-committee-rosters-v1",
+  "jurisdiction": "us-tx",
+  "session": "89R",
+  "collectedAtUtc": "2026-12-25T02:36:37Z",
+  "stage": "stage_1_evidence_collection",
+  "indexSources": [
+    {
+      "chamber": "house",
+      "url": "https://capitol.texas.gov/Committees/CommitteesMbrs.aspx?Chamber=H&LegSess=89R",
+      "sha256": "c3841851db6067eaa9c175e586aad0460ecb53d22eeedbf202854109d13ce11c",
+      "bytes": 27468,
+      "fetchedAtUtc": "2026-12-25T02:36:36Z",
+      "listedCommittees": 54
+    },
+    {
+      "chamber": "senate",
+      "url": "https://capitol.texas.gov/Committees/CommitteesMbrs.aspx?Chamber=S&LegSess=89R",
+      "sha256": "979d6af124ecfde2f0754788e957d19576b9bc4470b2021137313221908297e9",
+      "bytes": 20363,
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "listedCommittees": 26
+    }
+  ],
+  "summary": {
+    "totalCommittees": 80,
+    "houseCommittees": 54,
+    "senateCommittees": 26,
+    "totalAssignments": 705,
+    "uniqueMemberNames": 178,
+    "fetchErrors": 0
+  },
+  "errors": [],
+  "committees": [
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C500",
+      "committeeName": "Senate Committee on Administration (C500)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C500",
+      "sourceSha256": "7b3f62e0bb37a393e2c01e5efe24bc3aa3ac86093d1636ed37ef8e14dfbda72e",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Bob Hall"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Brent Hagenbuch"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Molly Cook"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Sarah Eckhardt"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Adam Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Lois W. Kolkhorst"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Jos\u00e9 Men\u00e9ndez"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C510",
+      "committeeName": "Senate Committee on Business & Commerce (C510)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C510",
+      "sourceSha256": "53f08ed5ba0fe3e9c811ceb00f7259194ac93490ec3ba3a70cbc497e798c319f",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Charles Schwertner"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "member",
+          "name": "Sen. C\u00e9sar Blanco"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Donna Campbell"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Brent Hagenbuch"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Adam Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Nathan Johnson"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Lois W. Kolkhorst"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Jos\u00e9 Men\u00e9ndez"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Kevin Sparks"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Judith Zaffirini"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C517",
+      "committeeName": "Senate Committee on Border Security (C517)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C517",
+      "sourceSha256": "25cfebb055e4798f3250a77a486d276531502d5107a973dae309d26278e7f8f1",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": []
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C518",
+      "committeeName": "Senate Committee on Civil Discourse & Freedom of Speech in Higher Ed, Select (C518)",
+      "appointmentDate": "9/12/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C518",
+      "sourceSha256": "c0d9065114cad9daca13ef7e6b7babbadafe9aafe989714879f12d5ecee9b0e7",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Paul Bettencourt"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "member",
+          "name": "Sen. C\u00e9sar Blanco"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Donna Campbell"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bob Hall"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Juan Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Lois W. Kolkhorst"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C519",
+      "committeeName": "Senate Committee on Disaster Preparedness & Flooding, Select (C519)",
+      "appointmentDate": "7/10/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C519",
+      "sourceSha256": "c7ebddb68d87479e03a6746e80f762b35fb50118c32bd879acefdea5c2eacde7",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Charles Perry"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Pete Flores"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Paul Bettencourt"
+        },
+        {
+          "role": "member",
+          "name": "Sen. C\u00e9sar Blanco"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Donna Campbell"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Adam Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Lois W. Kolkhorst"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Jos\u00e9 Men\u00e9ndez"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Schwertner"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C525",
+      "committeeName": "Senate Committee on Economic Development (C525)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C525",
+      "sourceSha256": "5672f3423efd946573e4393da766d44be14e8e9628e686f0c3b9caa8d8b3931a",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Kevin Sparks"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Carol Alvarado"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Schwertner"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Royce West"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C530",
+      "committeeName": "Senate Committee on Education (C530)",
+      "appointmentDate": "3/23/2026",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C530",
+      "sourceSha256": "f75021c7b4bcf9df3ae4fc8a7675ae543688efd19bebd0b660ac9b399d588be4",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Donna Campbell"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Paul Bettencourt"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Brent Hagenbuch"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Jos\u00e9 Men\u00e9ndez"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Tan Parker"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Royce West"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C532",
+      "committeeName": "Senate Committee on Education K-16 (C532)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C532",
+      "sourceSha256": "c527c9bdd0935743fe682f94e57984343ab6cbf003bb004274ecc80ecf7fd99e",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": []
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C540",
+      "committeeName": "Senate Committee on Finance (C540)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C540",
+      "sourceSha256": "b17fbf99b5f91170e5ec54c512fecedccbb4fa15084586db8d6dd7975907cd03",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Joan Huffman"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Juan Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Carol Alvarado"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Paul Bettencourt"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Donna Campbell"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Pete Flores"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bob Hall"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Lois W. Kolkhorst"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Perry"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Schwertner"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Royce West"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Judith Zaffirini"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C546",
+      "committeeName": "Senate Committee on July 2025 Flooding Events, General Investigating (C546)",
+      "appointmentDate": "10/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C546",
+      "sourceSha256": "703f73ed791de158820e4f70d4bb5a9d9a2e31b43cca81294077d827cbda6615",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Pete Flores"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Charles Perry"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Lois W. Kolkhorst"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Jos\u00e9 Men\u00e9ndez"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C550",
+      "committeeName": "Senate Committee on Jurisprudence (C550)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C550",
+      "sourceSha256": "03336290f3271596492ef5807297d13e757a328bbef481759010a26d65cc4f02",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Nathan Johnson"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Brandon Creighton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Juan Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Mayes Middleton"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C556",
+      "committeeName": "Senate Committee on Local Government (C556)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C556",
+      "sourceSha256": "77f6d5e210a2dd7b1ffe62e1bf0d3957c510ce239ba67fd258b0f25211b0a1c2",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Paul Bettencourt"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Molly Cook"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Roland Gutierrez"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Royce West"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C560",
+      "committeeName": "Senate Committee on Higher Education (C560)",
+      "appointmentDate": "3/23/2026",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C560",
+      "sourceSha256": "d2b3e144fb0b76164043201541886471748fb5788d449e098e2c13942f29f3b6",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Paul Bettencourt"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Brent Hagenbuch"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Carol Alvarado"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Tan Parker"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Royce West"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C570",
+      "committeeName": "Senate Committee on State Affairs (C570)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C570",
+      "sourceSha256": "5097575cb3136c842a676b1847d44bc111e909f77beccf76845bf1f0c033e149",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Paul Bettencourt"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bob Hall"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Adam Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Tan Parker"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Perry"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Schwertner"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Judith Zaffirini"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C572",
+      "committeeName": "Senate Committee on Nominations (C572)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C572",
+      "sourceSha256": "9cc56903760328c9d1ac1a56052177221f79451f790eeeddf1ccd639b0ced872",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Adam Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Carol Alvarado"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Sarah Eckhardt"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Borris L. Miles"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Kevin Sparks"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C580",
+      "committeeName": "Senate Committee on Natural Resources (C580)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C580",
+      "sourceSha256": "13625044a5bdbd781cc67a60f97dd418f25fec85dc74d2317165e2a63d061927",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Kevin Sparks"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Judith Zaffirini"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Carol Alvarado"
+        },
+        {
+          "role": "member",
+          "name": "Sen. C\u00e9sar Blanco"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Pete Flores"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Tan Parker"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C590",
+      "committeeName": "Senate Committee on Criminal Justice (C590)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C590",
+      "sourceSha256": "44eea036b5cf2596821f4c5567b531bd12fea0d9a88081463905f0d823e4c7f6",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Pete Flores"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Tan Parker"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Brent Hagenbuch"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Juan Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Joan Huffman"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Borris L. Miles"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C594",
+      "committeeName": "Senate Committee on Homeland & Border Security, Select (C594)",
+      "appointmentDate": "3/23/2026",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C594",
+      "sourceSha256": "e7c8f88d1b051a48075d5ccaefa014c75430b23fb25e8913b002563a0d8b4911",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Juan Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bob Hall"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Tan Parker"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Kevin Sparks"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C600",
+      "committeeName": "Senate Committee on Committee of the Whole Senate (C600)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C600",
+      "sourceSha256": "654b3d1eaa9d263766f611a46702fb00c9e18386e5dfe7ff9d3575356a86b308",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "member",
+          "name": "Sen. Carol Alvarado"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Paul Bettencourt"
+        },
+        {
+          "role": "member",
+          "name": "Sen. C\u00e9sar Blanco"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Donna Campbell"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Molly Cook"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Sarah Eckhardt"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Pete Flores"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Roland Gutierrez"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Brent Hagenbuch"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bob Hall"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Adam Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Juan Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Joan Huffman"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Nathan Johnson"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Lois W. Kolkhorst"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Jos\u00e9 Men\u00e9ndez"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Mayes Middleton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Borris L. Miles"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Robert Nichols"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Tan Parker"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Perry"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Schwertner"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Kevin Sparks"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Royce West"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Judith Zaffirini"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C610",
+      "committeeName": "Senate Committee on Health & Human Services (C610)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C610",
+      "sourceSha256": "9adbf5a6690a681c094ed196d9ecd90f21aa1b9c168c11435f9f108f12b56f5d",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Lois W. Kolkhorst"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Charles Perry"
+        },
+        {
+          "role": "member",
+          "name": "Sen. C\u00e9sar Blanco"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Molly Cook"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bob Hall"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Borris L. Miles"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Kevin Sparks"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C640",
+      "committeeName": "Senate Committee on Transportation (C640)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C640",
+      "sourceSha256": "1d4deca9783e8f9956e38b5c38c460e5509a24980472af2efd4682a092996c6e",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Tan Parker"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Royce West"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Paul Bettencourt"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Brent Hagenbuch"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Juan Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Nathan Johnson"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Borris L. Miles"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Perry"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C650",
+      "committeeName": "Senate Committee on Veteran Affairs (C650)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C650",
+      "sourceSha256": "117171c876f3ccc58fdb12358d24875b1bd500fe26ceac8a1f6ac1d2fd5ded71",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": []
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C658",
+      "committeeName": "Senate Committee on Veteran Affairs, Select (C658)",
+      "appointmentDate": "3/23/2026",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C658",
+      "sourceSha256": "54ddb05adbcf3055473c6b5082ade6c51b3140c0b23f98d52d84d722b83364fe",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Brent Hagenbuch"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Bob Hall"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Pete Flores"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Jos\u00e9 Men\u00e9ndez"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Tan Parker"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C660",
+      "committeeName": "Senate Committee on Congressional Redistricting, Special (C660)",
+      "appointmentDate": "7/21/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C660",
+      "sourceSha256": "37731060663f6b2247e4effb2c36d5cb5ea877d3d82a145926bae8d2f47e0d4f",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Brandon Creighton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Carol Alvarado"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Juan Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Borris L. Miles"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Tan Parker"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Kevin Sparks"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C678",
+      "committeeName": "Senate Committee on Religious Liberty, Select (C678)",
+      "appointmentDate": "3/23/2026",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C678",
+      "sourceSha256": "503417144b7e878c8d27fd368cb9f4b522f02f051a1954710586fbe09692f89c",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Phil King"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Angela Paxton"
+        },
+        {
+          "role": "member",
+          "name": "Sen. C\u00e9sar Blanco"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Brent Hagenbuch"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Adam Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Bryan Hughes"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Charles Perry"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "senate",
+      "committeeCode": "C700",
+      "committeeName": "Senate Committee on Water, Agriculture and Rural Affairs (C700)",
+      "appointmentDate": "1/17/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C700",
+      "sourceSha256": "8136550d6b079aa63b51efe1f221c32c6900c0df11e60c0c436cf3a5425fb55f",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Sen. Charles Perry"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Sen. Kevin Sparks"
+        },
+        {
+          "role": "member",
+          "name": "Sen. C\u00e9sar Blanco"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Roland Gutierrez"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Adam Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Lois W. Kolkhorst"
+        },
+        {
+          "role": "member",
+          "name": "Sen. Jos\u00e9 Men\u00e9ndez"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C010",
+      "committeeName": "House Committee on Appropriations - S/C on Article II (C010)",
+      "appointmentDate": "2/19/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C010",
+      "sourceSha256": "33fdc190c217026a9027d896f0a5783045388d0811f86af3ba2fac99011d9717",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Angelia Orr"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Donna Howard"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jeff Barry"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Caroline Fairly"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Venton Jones"
+        },
+        {
+          "role": "member",
+          "name": "Rep. J. M. Lozano"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Christian Manuel"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Tom Oliverson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Toni Rose"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C012",
+      "committeeName": "House Committee on Appropriations - S/C on Article III (C012)",
+      "appointmentDate": "2/19/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C012",
+      "sourceSha256": "e8d398e2b851f71156df08a79171293bee4df1b7fc42ab14b6d6c25583ff43da",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Stan Kitzman"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Armando Martinez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Caroline Fairly"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Vikki Goodwin"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Janie Lopez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Lauren A. Simmons"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carl Tepper"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C013",
+      "committeeName": "House Committee on Appropriations - S/C on Articles I, IV, & V (C013)",
+      "appointmentDate": "2/19/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C013",
+      "sourceSha256": "a476e08ae1d44f5cfb24e642519fb925b9635334c64a38b6356dee23ccf957f6",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Mary E. Gonz\u00e1lez"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Mano DeAyala"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Barbara Gervin-Hawkins"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Janie Lopez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Shelby Slawson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Denise Villalobos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gene Wu"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C014",
+      "committeeName": "House Committee on Appropriations - S/C on Articles VI, VII, & VIII (C014)",
+      "appointmentDate": "2/19/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C014",
+      "sourceSha256": "bd9041b82012031c6a55209bb6cc39f013686d5a7b668bedfb0ae4814e9c6d2b",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Armando Walle"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. John Lujan"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jeff Barry"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Nicole Collier"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cassandra Garcia Hernandez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brian Harrison"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Denise Villalobos"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C020",
+      "committeeName": "House Committee on Agriculture & Livestock (C020)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C020",
+      "sourceSha256": "309a0671056f7d83970a930ecfd74573c9474f25ce4c7281fbaa909641e0309b",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Ryan Guillen"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. R. D. \"Bobby\" Guerra"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Briscoe Cain"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Andy Hopper"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Stan Kitzman"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Janie Lopez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Don McLaughlin"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brent A. Money"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Sergio Mu\u00f1oz, Jr."
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C023",
+      "committeeName": "House Committee on General Aviation, Select (C023)",
+      "appointmentDate": "3/26/2026",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C023",
+      "sourceSha256": "8beb7b660b7e3162be460faee65d161b241420b7a5c38f8d066cfcfcdd1d7ebf",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Keith Bell"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Armando Martinez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terry Canales"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Philip Cortez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Pat Curry"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gary Gates"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cole Hefner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John W. McQueeney"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mary Ann Perez"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C030",
+      "committeeName": "House Committee on Appropriations (C030)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C030",
+      "sourceSha256": "3b3f832e63d0772088a04fdd74cda732e62cf9a32d6ee3ca57956c13e31bd5cd",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Greg Bonnen"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Mary E. Gonz\u00e1lez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jeff Barry"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Nicole Collier"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mano DeAyala"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Caroline Fairly"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cassandra Garcia Hernandez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Barbara Gervin-Hawkins"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Vikki Goodwin"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brian Harrison"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Donna Howard"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Venton Jones"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Stan Kitzman"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Janie Lopez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. J. M. Lozano"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John Lujan"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Christian Manuel"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Armando Martinez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Tom Oliverson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Angelia Orr"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Toni Rose"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Lauren A. Simmons"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Shelby Slawson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carl Tepper"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Denise Villalobos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Armando Walle"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gene Wu"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C050",
+      "committeeName": "House Committee on Calendars (C050)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C050",
+      "sourceSha256": "dc46e228a93622b1134fec7d03ca5bb00ac557ed63ac85a161cfa17edceca221",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Todd Hunter"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Toni Rose"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terry Canales"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Stan Gerdes"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cody Harris"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ana Hernandez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ann Johnson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jeff Leach"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Janie Lopez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ramon Romero, Jr."
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carl Tepper"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C052",
+      "committeeName": "House Committee on Civil Discourse & Freedom of Speech in Higher Ed, Select (C052)",
+      "appointmentDate": "9/12/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C052",
+      "sourceSha256": "f5b154e35d344a8941474b80bbdbd783413a503b2785bbdeda8a419333c0c0e7",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Terry M. Wilson"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Richard Pe\u00f1a Raymond"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brad Buckley"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Caroline Fairly"
+        },
+        {
+          "role": "member",
+          "name": "Rep. James B. Frank"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Shelby Slawson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Senfronia Thompson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C055",
+      "committeeName": "House Committee on Congressional Redistricting, Select (C055)",
+      "appointmentDate": "7/21/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C055",
+      "sourceSha256": "a6e975419297c24c44425a949d03125daf9f5e7c8f2d64b169e7d256e2b73726",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Cody Vasut"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Jon E. Rosenthal"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Josey Garcia"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charlie Geren"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Barbara Gervin-Hawkins"
+        },
+        {
+          "role": "member",
+          "name": "Rep. R. D. \"Bobby\" Guerra"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ryan Guillen"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cole Hefner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Hillary Gail Hickland"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Todd Hunter"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Christian Manuel"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John W. McQueeney"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Will Metcalf"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Joe Moody"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Katrina Pierson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. David Spiller"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carl Tepper"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Senfronia Thompson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Chris Turner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terry M. Wilson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gene Wu"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C059",
+      "committeeName": "House Committee on Health Care Affordability, Select (C059)",
+      "appointmentDate": "3/26/2026",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C059",
+      "sourceSha256": "af997790b5e0a5525bbcccf0bfec1bbcdd941df561182b497400a9a329422fc6",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. James B. Frank"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Toni Rose"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Daniel Alders"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jay Dean"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mary E. Gonz\u00e1lez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Suleman Lalani"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Shelley Luther"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Tom Oliverson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Lauren A. Simmons"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Denise Villalobos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Trey Wharton"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C075",
+      "committeeName": "House Committee on Governmental Oversight, Select (C075)",
+      "appointmentDate": "3/26/2026",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C075",
+      "sourceSha256": "19b47339ac1a8a010a1a6110e3e274bd6b66fb18d54452c3ca6214e7ebad0766",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Cody Vasut"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Armando Walle"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Richard Hayes"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brooks Landgraf"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mitch Little"
+        },
+        {
+          "role": "member",
+          "name": "Rep. AJ Louderback"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Christian Manuel"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Eddie Morales"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Richard Pe\u00f1a Raymond"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Shelby Slawson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carl Tepper"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ellen Troxclair"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Erin Zwiener"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C080",
+      "committeeName": "House Committee on Redistricting (C080)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C080",
+      "sourceSha256": "3ab0149c31e520e6ad743ea0898261ec1286498961c6908846835ff8b3931221",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Cody Vasut"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Jon E. Rosenthal"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Josey Garcia"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Barbara Gervin-Hawkins"
+        },
+        {
+          "role": "member",
+          "name": "Rep. R. D. \"Bobby\" Guerra"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ryan Guillen"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cole Hefner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Hillary Gail Hickland"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jolanda Jones"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Christian Manuel"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Tom Oliverson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. David Spiller"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carl Tepper"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terry M. Wilson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gene Wu"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C200",
+      "committeeName": "House Committee on Corrections (C200)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C200",
+      "sourceSha256": "4ea8b1663b997abaf743a385f0c04073a935826248f5ded35637f5f3add65a49",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Sam Harless"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Venton Jones"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Alma Allen"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brian Harrison"
+        },
+        {
+          "role": "member",
+          "name": "Rep. David Lowe"
+        },
+        {
+          "role": "member",
+          "name": "Rep. J. M. Lozano"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Thresa \"Terry\" Meza"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Nate Schatzline"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Trey Wharton"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C220",
+      "committeeName": "House Committee on Criminal Jurisprudence (C220)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C220",
+      "sourceSha256": "0b3ea68899042244bb7a0cbd9078f34db93b88bb7398d7eded5257ae786602c6",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. John T. Smithee"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Gene Wu"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Rhetta Andrews Bowers"
+        },
+        {
+          "role": "member",
+          "name": "Rep. David Cook"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jolanda Jones"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mitch Little"
+        },
+        {
+          "role": "member",
+          "name": "Rep. AJ Louderback"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brent A. Money"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Joe Moody"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ana-Mar\u00eda Rodr\u00edguez Ramos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Wes Virdell"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C221",
+      "committeeName": "House Committee on S/C on Juvenile Justice (C221)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C221",
+      "sourceSha256": "c7c8f5ddb8bfe67882d200e6751fefd32eb99b233521ece49edae012abc1cd18",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. David Cook"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Jolanda Jones"
+        },
+        {
+          "role": "member",
+          "name": "Rep. AJ Louderback"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Wes Virdell"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gene Wu"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C233",
+      "committeeName": "House Committee on Delivery of Government Efficiency (C233)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C233",
+      "sourceSha256": "65facf32483e735c3be1edeb83cf8f7a8fe9926fe78d582036be261a72e42432",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Giovanni Capriglione"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Salman Bhojani"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Daniel Alders"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Rhetta Andrews Bowers"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Briscoe Cain"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Liz Campos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. David Cook"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Pat Curry"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Linda Garcia"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mike Olcott"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ana-Mar\u00eda Rodr\u00edguez Ramos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Tony Tinderholt"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ellen Troxclair"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C236",
+      "committeeName": "House Committee on Disaster Preparedness & Flooding, Select (C236)",
+      "appointmentDate": "7/10/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C236",
+      "sourceSha256": "836ca34b88de199b0e67ac99e84f756af4bd2ca35d79cd546ff0760a9b67dcac",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Ken King"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Armando Martinez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Greg Bonnen"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Drew Darby"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ann Johnson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. AJ Louderback"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Joe Moody"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Wes Virdell"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terry M. Wilson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C240",
+      "committeeName": "House Committee on Elections (C240)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C240",
+      "sourceSha256": "e077872f571e7f7ef444413f9e9dffb884d9a4b4eac6a3619b64a527d127201e",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Matt Shaheen"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. John H. Bucy III"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carrie Isaac"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Penny Morales Shaw"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mihaela Plesa"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Richard Pe\u00f1a Raymond"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Valoree Swanson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Steve Toth"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terry M. Wilson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C250",
+      "committeeName": "House Committee on Energy Resources (C250)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C250",
+      "sourceSha256": "9ff35c1059564badbd977ddecb0a7ad66519322ee1ffdb5cc92ea4e7ba53d8fd",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Drew Darby"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Eddie Morales"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Tom Craddick"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jay Dean"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Paul A. Dyson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Josey Garcia"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gary Gates"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Stan Gerdes"
+        },
+        {
+          "role": "member",
+          "name": "Rep. R. D. \"Bobby\" Guerra"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ron Reynolds"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jon E. Rosenthal"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C260",
+      "committeeName": "House Committee on Environmental Regulation (C260)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C260",
+      "sourceSha256": "d80ac91965231e889f3e3770779933b29a5b3df94560769d49a88e23722e84b6",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Brooks Landgraf"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Claudia Ordaz"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Rafael Anch\u00eda"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Keith Bell"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ben Bumgarner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Penny Morales Shaw"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Tom Oliverson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ron Reynolds"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Steve Toth"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C280",
+      "committeeName": "House Committee on General Investigating (C280)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C280",
+      "sourceSha256": "c89ee05180a15618b223416b3c6416eae3c8f57f874bc0fe27825ea3afa5a38d",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Keith Bell"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Erin Elizabeth G\u00e1mez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Greg Bonnen"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charlie Geren"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Joe Moody"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C290",
+      "committeeName": "House Committee on Higher Education (C290)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C290",
+      "sourceSha256": "7f603078e2899e321bf0e7ea59ceda5c2e5175ebbefd069df1f661e803ca3fa2",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Terry M. Wilson"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Donna Howard"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Aicha M. Davis"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Suleman Lalani"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Stan Lambert"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Vincent M. Perez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Matt Shaheen"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Joanne W. Shofner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Tony Tinderholt"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gary VanDeaver"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charlene Ward Johnson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C300",
+      "committeeName": "House Committee on House Administration (C300)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C300",
+      "sourceSha256": "53ee815254751cef151cd9e7017e049eff4593b25b28f257177ff4a0be495413",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Charlie Geren"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Sheryl Cole"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Angie Chen Button"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Drew Darby"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Sam Harless"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ken King"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Armando Martinez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Morgan Meyer"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Joe Moody"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ron Reynolds"
+        },
+        {
+          "role": "member",
+          "name": "Rep. James Talarico"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C308",
+      "committeeName": "House Committee on Homeland Security, Public Safety & Veterans' Affairs (C308)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C308",
+      "sourceSha256": "eaada54a2b5e9d576c119024e93e89fe46884427f75dc9425f0eeb40121078b7",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Cole Hefner"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Ray Lopez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terry Canales"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Philip Cortez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mark Dorazio"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Hillary Gail Hickland"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Janis Holt"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carrie Isaac"
+        },
+        {
+          "role": "member",
+          "name": "Rep. AJ Louderback"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Don McLaughlin"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Katrina Pierson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C309",
+      "committeeName": "House Committee on S/C on Defense & Veterans' Affairs (C309)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C309",
+      "sourceSha256": "600d5f0f8e2ec2ded865162a33a2ad4abf9494e8fb15fe9b33a992564b3f67c8",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Philip Cortez"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Mark Dorazio"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Hillary Gail Hickland"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carrie Isaac"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ray Lopez"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C310",
+      "committeeName": "House Committee on Human Services (C310)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C310",
+      "sourceSha256": "81439bdcb67992fcda28d3aa81aaa19166dd72d2058a57933e27950109e8749f",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Lacey Hull"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Christian Manuel"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Aicha M. Davis"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mark Dorazio"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Christina Morales"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Candy Noble"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Keresa Richardson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Toni Rose"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Nate Schatzline"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Shelby Slawson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Valoree Swanson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C320",
+      "committeeName": "House Committee on Insurance (C320)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C320",
+      "sourceSha256": "5117044f188ccbe5b8b3a5e3b88282bbce01ac8a5917f11c6d22abe2d35cbe7b",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Jay Dean"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Hubert Vo"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jessica Gonz\u00e1lez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Vikki Goodwin"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Andy Hopper"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Matt Morgan"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Dennis Paul"
+        },
+        {
+          "role": "member",
+          "name": "Rep. David Spiller"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Trey Wharton"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C324",
+      "committeeName": "House Committee on Intergovernmental Affairs (C324)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C324",
+      "sourceSha256": "ceadbbe171a7c2d5553e47ebd664299abc28a835f3500deb7d63aa22a6b04154",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Cecil Bell"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Erin Zwiener"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Sheryl Cole"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Philip Cortez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cassandra Garcia Hernandez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terri Leo Wilson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. David Lowe"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Shelley Luther"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jon E. Rosenthal"
+        },
+        {
+          "role": "member",
+          "name": "Rep. David Spiller"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carl Tepper"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C326",
+      "committeeName": "House Committee on S/C on County & Regional Government (C326)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C326",
+      "sourceSha256": "f113516fb032be9cb726380c2f9e10e8e01d2cc5cf7a406dbb5e02ba8fd6dfb3",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. David Spiller"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Sheryl Cole"
+        },
+        {
+          "role": "member",
+          "name": "Rep. David Lowe"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Carl Tepper"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Erin Zwiener"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C327",
+      "committeeName": "House Committee on S/C on State-Federal Relations (C327)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C327",
+      "sourceSha256": "9e1c8ce2b1ef0c8c516391793610b0ecc02f813098e5349432963b3ba50728e7",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Carl Tepper"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Cassandra Garcia Hernandez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terri Leo Wilson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C330",
+      "committeeName": "House Committee on Judiciary & Civil Jurisprudence (C330)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C330",
+      "sourceSha256": "e957c64810d198eadabec93a0f5c3515d4a8863763a24b49ffec0e9a1dd14cad",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Jeff Leach"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Ann Johnson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Harold V. Dutton, Jr."
+        },
+        {
+          "role": "member",
+          "name": "Rep. Paul A. Dyson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Lulu Flores"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jessica Gonz\u00e1lez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Richard Hayes"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Marc LaHood"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brooks Landgraf"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Joe Moody"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mike Schofield"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C332",
+      "committeeName": "House Committee on S/C on Family & Fiduciary Relationships (C332)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C332",
+      "sourceSha256": "88f5661e0addb50baeeb9ea415be73671c704da2f5d654d1480e6238cc7ea5e4",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Harold V. Dutton, Jr."
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Richard Hayes"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jessica Gonz\u00e1lez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Marc LaHood"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brooks Landgraf"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C350",
+      "committeeName": "House Committee on Licensing & Administrative Procedures (C350)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C350",
+      "sourceSha256": "3d5c0052363cce85b56df2472f57a2394eb687c89385cba65145e77f37144228",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Dade Phelan"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Senfronia Thompson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Stan Gerdes"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charlie Geren"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Sam Harless"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cody Harris"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ana Hernandez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Oscar Longoria"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John W. McQueeney"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jared Patterson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mary Ann Perez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ramon Romero, Jr."
+        },
+        {
+          "role": "member",
+          "name": "Rep. Armando Walle"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C355",
+      "committeeName": "House Committee on The July 2025 Flooding Events, General Investigating (C355)",
+      "appointmentDate": "10/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C355",
+      "sourceSha256": "3b09e2f546be8c5dafef7a285284ade2ffe2397973317ed86e2b27a083428e1e",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Morgan Meyer"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Joe Moody"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Drew Darby"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Paul A. Dyson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Erin Elizabeth G\u00e1mez"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C360",
+      "committeeName": "House Committee on Land & Resource Management (C360)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C360",
+      "sourceSha256": "80032d4e2f54e0e01cc922eab87aacf7fde3a2879bab739d5a00e2d3c2b6a26a",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Gary Gates"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Suleman Lalani"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Daniel Alders"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Yvonne Davis"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gina Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Todd Hunter"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ray Lopez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Matt Morgan"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Wes Virdell"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C380",
+      "committeeName": "House Committee on Local & Consent Calendars (C380)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C380",
+      "sourceSha256": "73615e24c0d054f16c9c1ef4792362009c43c23e39d4d4d115fb396585618902",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Jared Patterson"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Rhetta Andrews Bowers"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jeff Barry"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John H. Bucy III"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charles Cunningham"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Caroline Fairly"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jessica Gonz\u00e1lez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John Lujan"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Vincent M. Perez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Denise Villalobos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Erin Zwiener"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C390",
+      "committeeName": "House Committee on Natural Resources (C390)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C390",
+      "sourceSha256": "c0251555193b7f33a6df06d6bb4405249802591cef30a1b4d1bca287fe1989f3",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Cody Harris"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Armando Martinez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Trent Ashby"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jeff Barry"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cecil Bell"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Brad Buckley"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Caroline Fairly"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Erin Elizabeth G\u00e1mez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Josey Garcia"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mary E. Gonz\u00e1lez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ramon Romero, Jr."
+        },
+        {
+          "role": "member",
+          "name": "Rep. Denise Villalobos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Erin Zwiener"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C395",
+      "committeeName": "House Committee on Pensions, Investments & Financial Services (C395)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C395",
+      "sourceSha256": "0292a9b59909af9484a2de0b2b243b369560e396ebf60b235be0df6e65c71ad2",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Stan Lambert"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Mihaela Plesa"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John Bryant"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ben Bumgarner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Linda Garcia"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Richard Hayes"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Janis Holt"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Alan Schoolcraft"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Hubert Vo"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C400",
+      "committeeName": "House Committee on Public Education (C400)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C400",
+      "sourceSha256": "c5713be616b56db6f369b948476b265dea98a1db9ab9b9fd0c5d67e866abff34",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Brad Buckley"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Diego Bernal"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Alma Allen"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Trent Ashby"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John Bryant"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charles Cunningham"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Harold V. Dutton, Jr."
+        },
+        {
+          "role": "member",
+          "name": "Rep. James B. Frank"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Gina Hinojosa"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Todd Hunter"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Helen Kerwin"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jeff Leach"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terri Leo Wilson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Alan Schoolcraft"
+        },
+        {
+          "role": "member",
+          "name": "Rep. James Talarico"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C403",
+      "committeeName": "House Committee on S/C on Academic & Career-Oriented Education (C403)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C403",
+      "sourceSha256": "4fa690d0be92eb42f4f3df621e059e3b27cfd4ad6182a2b1000a4dd787eba0e7",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Trent Ashby"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. James Talarico"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Harold V. Dutton, Jr."
+        },
+        {
+          "role": "member",
+          "name": "Rep. Todd Hunter"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Alan Schoolcraft"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C410",
+      "committeeName": "House Committee on Public Health (C410)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C410",
+      "sourceSha256": "57cbd5cc14fdd3b6e0c72a56a97f4d2fc883ebc17e7323e929caebb926016ee8",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Gary VanDeaver"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Liz Campos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John H. Bucy III"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Nicole Collier"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charles Cunningham"
+        },
+        {
+          "role": "member",
+          "name": "Rep. James B. Frank"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ann Johnson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jolanda Jones"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mike Olcott"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Katrina Pierson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mike Schofield"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Joanne W. Shofner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Lauren A. Simmons"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C412",
+      "committeeName": "House Committee on S/C on Disease Prevention & Women's & Children's Health (C412)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C412",
+      "sourceSha256": "0a20a0d53ebc16ccfbe71e07fc0713898f3a8730fcc7ec52ed0f38ed93f30763",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. James B. Frank"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. John H. Bucy III"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charles Cunningham"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ann Johnson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Katrina Pierson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C413",
+      "committeeName": "House Committee on S/C-Maternal Hlth/Menopause/Access-Evidence-Based Medicine (C413)",
+      "appointmentDate": "8/20/2026",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C413",
+      "sourceSha256": "6c5bca4ab8209a74cc4344c5372c458fe6afbbda5f9437f8c1cf56c94adb428c",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Katrina Pierson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Liz Campos"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Joanne W. Shofner"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C430",
+      "committeeName": "House Committee on Culture, Recreation & Tourism (C430)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C430",
+      "sourceSha256": "a8a1709f08cf8ee4dc3f38448557ddfe3bb0f251ae60852912ac09308f74297a",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Will Metcalf"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Lulu Flores"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Sheryl Cole"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mano DeAyala"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Helen Kerwin"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Trey Martinez Fischer"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Angelia Orr"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cody Vasut"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charlene Ward Johnson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C450",
+      "committeeName": "House Committee on State Affairs (C450)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C450",
+      "sourceSha256": "7b3f0a5a1e781a0342a803c1bb6ac333394fb204f47c1acd604c40799a14147c",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Ken King"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Ana Hernandez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Rafael Anch\u00eda"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Drew Darby"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Yvonne Davis"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Charlie Geren"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ryan Guillen"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Lacey Hull"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John W. McQueeney"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Will Metcalf"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Dade Phelan"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Richard Pe\u00f1a Raymond"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John T. Smithee"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Senfronia Thompson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Chris Turner"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C452",
+      "committeeName": "House Committee on S/C on Telecommunications & Broadband (C452)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C452",
+      "sourceSha256": "14439a674ff43150d6e2d8fa738bc2f9badd5d89e6dec7bb62d12cb0be294d31",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Rafael Anch\u00eda"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Will Metcalf"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ana Hernandez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Lacey Hull"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John W. McQueeney"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C470",
+      "committeeName": "House Committee on Transportation (C470)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C470",
+      "sourceSha256": "7b00a1041d11669dc8ed5a2d736bc6646f10bc95214bae9fab4dc977a367d36d",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Tom Craddick"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Mary Ann Perez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Terry Canales"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Pat Curry"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Erin Elizabeth G\u00e1mez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Caroline Harris Davila"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cole Hefner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Marc LaHood"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mitch Little"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Christina Morales"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Eddie Morales"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jared Patterson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Dennis Paul"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C473",
+      "committeeName": "House Committee on Trade, Workforce & Economic Development (C473)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C473",
+      "sourceSha256": "3b4dc3339e0793af8eab579ccd06aa01aaf11f7052875a4ce2e1905bf94e168a",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Angie Chen Button"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. James Talarico"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Keith Bell"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Salman Bhojani"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Caroline Harris Davila"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Oscar Longoria"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John Lujan"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Shelley Luther"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Thresa \"Terry\" Meza"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Claudia Ordaz"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Keresa Richardson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C477",
+      "committeeName": "House Committee on S/C on Workforce (C477)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C477",
+      "sourceSha256": "c918e44b5106db6821a6c56d9edc10c8f185b35eac8cfb9b504c35cf6f935608",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Oscar Longoria"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Caroline Harris Davila"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Keith Bell"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Salman Bhojani"
+        },
+        {
+          "role": "member",
+          "name": "Rep. John Lujan"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C478",
+      "committeeName": "House Committee on S/C on International Relations (C478)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C478",
+      "sourceSha256": "88b792892821da780a731334e912736b9fb7b60adf653a1b79094614f8285dc3",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. John Lujan"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Oscar Longoria"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Keresa Richardson"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C479",
+      "committeeName": "House Committee on S/C on Transportation Funding (C479)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C479",
+      "sourceSha256": "a6b8868650ed73c8efa5b27a459c1d26fa5ead16e6688dc4b8c3c71a9c082d3c",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Terry Canales"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Dennis Paul"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cole Hefner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Jared Patterson"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Mary Ann Perez"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C490",
+      "committeeName": "House Committee on Ways & Means (C490)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C490",
+      "sourceSha256": "03c85301ed14b8332d99e47e250f67a28607705f29c0dfc9825a9be4d6c05a5e",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Morgan Meyer"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Trey Martinez Fischer"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Diego Bernal"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Angie Chen Button"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Giovanni Capriglione"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Barbara Gervin-Hawkins"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Hillary Gail Hickland"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Sergio Mu\u00f1oz, Jr."
+        },
+        {
+          "role": "member",
+          "name": "Rep. Candy Noble"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Vincent M. Perez"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Ellen Troxclair"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Chris Turner"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Cody Vasut"
+        }
+      ]
+    },
+    {
+      "session": "89R",
+      "chamber": "house",
+      "committeeCode": "C492",
+      "committeeName": "House Committee on S/C on Property Tax Appraisals (C492)",
+      "appointmentDate": "2/13/2025",
+      "sourceUrl": "https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=C492",
+      "sourceSha256": "e60210b6eff4775ccfe3624615afb11e5ee4565f142702dbdfe9ad04c07d822b",
+      "fetchedAtUtc": "2026-12-25T02:36:37Z",
+      "members": [
+        {
+          "role": "chair",
+          "name": "Rep. Chris Turner"
+        },
+        {
+          "role": "vice_chair",
+          "name": "Rep. Candy Noble"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Diego Bernal"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Angie Chen Button"
+        },
+        {
+          "role": "member",
+          "name": "Rep. Giovanni Capriglione"
+        }
+      ]
+    }
+  ]
+}
