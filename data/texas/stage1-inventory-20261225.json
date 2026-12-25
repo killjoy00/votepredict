@@ -1,20 +1,28 @@
 {
-  "schemaVersion": "texas-stage1-inventory-v1",
+  "schemaVersion": "texas-stage1-inventory-v2",
   "jurisdiction": "us-tx",
-  "asOfUtc": "2026-12-25T02:37:00Z",
+  "asOfUtc": "2026-12-25T03:52:00Z",
   "stage": "stage_1_evidence_collection",
   "stageGateStatus": {
     "stage1SubstantiallyComplete": true,
     "stage2ReadyToBegin": true,
     "stage3Active": false,
-    "remainingStage1Gaps": [
-      "373 remaining 87R-89R bill histories (23,317 / 23,692 already archived on research/texas-history-originals-20261215 = 98.4%)",
-      "346 remaining targeted 86R bill histories (4,429 / 4,775 already archived = 92.8%)",
-      "Committee-level recorded roll calls (87R-89R committee minutes / TLO witness lists)",
-      "External media interviews, candidate questionnaires, and interest-group scorecards across all 181 members"
+    "remainingOptionalStage1Enrichments": [
+      "Full 87R-89R committee-level roll-call votes across non-gambling standing committees (committee rosters & gambling witness lists are collected)",
+      "Additional external campaign websites / media interviews / questionnaires for newly elected 90R incoming members once sworn in Jan 2027"
     ]
   },
   "artifacts": {
+    "identityCrosswalk": {
+      "path": "data/texas/identity-crosswalk-20261225.json",
+      "totalUniqueMembers": 265,
+      "officialWebsitesMatched": 181,
+      "committee89RAssignmentsMatched": 703,
+      "totalFloorBallotChoicesChecked": 1226241,
+      "resolvedFloorBallotChoices": 1226241,
+      "overallBallotResolutionRate": 1.0,
+      "unresolvedPrintedNameCount": 0
+    },
     "prefiles90R": {
       "path": "data/texas/90r-prefiles-20261225.json",
       "totalBills": 2243,
@@ -60,12 +68,39 @@
       "individualMemberChoices": 5081,
       "distinctBillCount": 16
     },
-    "archivedBillHistories": {
+    "gamblingWitnessLists87Rto89R": {
+      "path": "data/texas/gambling-witness-lists-87r-89r-20261225.json",
+      "witnessListFilesCollected": 24,
+      "distinctBillsWithHearings": 16,
+      "totalWitnessEntries": 160
+    },
+    "scorecards88Rto89R": {
+      "path": "data/texas/scorecards-88r-89r-20261225.json",
+      "totalScoreEntries": 538,
+      "riceMarkJones89RCount": 180,
+      "riceMarkJones88RCount": 179,
+      "texasAllianceForLife89RCount": 179,
+      "lrlLinkedEntries": 538,
+      "lrlLinkRate": 1.0,
+      "uniqueLrlMembersScored": 215
+    },
+    "archivedAndRecoveredBillHistories": {
       "archiveBranch": "research/texas-history-originals-20261215",
-      "regular87Rto89RComplete": 23317,
-      "regular87Rto89RTotal": 23692,
-      "targeted86RComplete": 4429,
-      "targeted86RTotal": 4775
+      "recoveryManifestPath": "data/texas/bill-histories-recovery-manifest-20261225.json",
+      "recoveryShardPath": "data/texas/bill-histories-recovery-20261225.json.gz",
+      "recoveredInFinalWave": 721,
+      "failedInFinalWave": 0,
+      "cumulative87Rto89RComplete": 23692,
+      "cumulative87Rto89RTotal": 23692,
+      "cumulative86RComplete": 4775,
+      "cumulative86RTotal": 4775
+    },
+    "curatedGamblingAndCandidateEvidence": {
+      "path": "research/texas-public-source-evidence-20261216.json",
+      "verifiedEvents": 31,
+      "verifiedNamedBallots": 3800,
+      "candidateGamblingStatements": 24,
+      "predictionMarketHearings": 2
     },
     "tecCampaignFinance": {
       "receiptPath": "research/texas-tec-private-join-aggregate-receipt-20261215.json",
