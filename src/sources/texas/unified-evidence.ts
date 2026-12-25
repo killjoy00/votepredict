@@ -2046,3 +2046,522 @@ export async function loadTexasUnifiedMemberEvidence(
 
   return dossier;
 }
+
+// ---------------------------------------------------------------------------
+// Lazy Regular-Session (87R-89R) + 9-Special-Session (871-892) Floor Vote Ledger,
+// Committee Vote Ledger, Legislator Comparison, & Full Bill Detail Receipts
+// ---------------------------------------------------------------------------
+
+interface RawFloorVoteShard {
+  votes?: RawGamblingVote[];
+  floorVotes?: RawGamblingVote[];
+}
+
+const REGULAR_FLOOR_VOTE_FILES = [
+  'votes/89r-house-votes.json.gz',
+  'votes/89r-senate-votes.json.gz',
+  'votes/88r-house-votes.json.gz',
+  'votes/88r-senate-votes.json.gz',
+  'votes/87r-house-votes.json.gz',
+  'votes/87r-senate-votes.json.gz',
+] as const;
+
+function parentRegularSession(sessionCode: string): string {
+  const up = sessionCode.trim().toUpperCase();
+  if (/^87[1-9]$/.test(up)) return '87R';
+  if (/^88[1-9]$/.test(up)) return '88R';
+  if (/^89[1-9]$/.test(up)) return '89R';
+  return up;
+}
+
+let cachedAllFloorVotes: RawGamblingVote[] | null = null;
+
+function getAllTexasFloorVotes(): RawGamblingVote[] {
+  if (cachedAllFloorVotes) return cachedAllFloorVotes;
+  const out: RawGamblingVote[] = [];
+  for (const file of REGULAR_FLOOR_VOTE_FILES) {
+    const doc = readTexasJson<RawFloorVoteShard>(file);
+    for (const v of doc.votes ?? []) out.push(v);
+  }
+  const specialDoc = readTexasJson<RawFloorVoteShard>('special-sessions-votes-87-89-20261225.json.gz');
+  for (const v of specialDoc.floorVotes ?? []) out.push(v);
+  out.sort((a, b) => {
+    if (b.occurredOn !== a.occurredOn) return b.occurredOn.localeCompare(a.occurredOn);
+    return (b.recordNumber ?? 0) - (a.recordNumber ?? 0);
+  });
+  cachedAllFloorVotes = out;
+  return out;
+}
+
+export interface TexasMemberFloorVoteRow {
+  eventKey: string;
+  session: string;
+  isSpecialSession: boolean;
+  chamber: 'house' | 'senate';
+  occurredOn: string;
+  recordNumber: number | null;
+  billIdentifier: string | null;
+  questionKind: string;
+  isPassage: boolean;
+  passed: boolean | null;
+  motionText: string;
+  choice: 'yea' | 'nay' | 'other';
+  tally: string;
+  sourceUrl: string;
+  sourceSha256: string | null;
+}
+
+export interface TexasMemberFloorVoteSessionSummary {
+  session: string;
+  isSpecialSession: boolean;
+  totalVotes: number;
+  yeaVotes: number;
+  nayVotes: number;
+  otherVotes: number;
+  passageVotes: number;
+}
+
+function collectMemberFloorVotes(
+  lrlId: number,
+  asOfMs: number | null,
+): TexasMemberFloorVoteRow[] {
+  const idx = getIndexes();
+  const crosswalk = idx.crosswalkByLrl.get(lrlId);
+  if (!crosswalk) return [];
+
+  const printedByShard = new Map<string, Set<string>>();
+  for (const [shardKey, names] of Object.entries(crosswalk.journalPrintedNames)) {
+    printedByShard.set(shardKey, new Set(names.map((n) => n.trim().toLowerCase())));
+  }
+
+  const rows: TexasMemberFloorVoteRow[] = [];
+  for (const v of getAllTexasFloorVotes()) {
+    if (!v.namedVotesPrinted) continue;
+    if (!isAvailableAsOf(toIsoDateFloor(v.occurredOn), asOfMs)) continue;
+
+    const shardKey = `${parentRegularSession(v.session)}:${v.chamber}`;
+    const printedSet = printedByShard.get(shardKey);
+    if (!printedSet || printedSet.size === 0) continue;
+
+    let choice: 'yea' | 'nay' | 'other' | null = null;
+    if (matchPrintedNameInRoll(v.yeas, printedSet, '')) choice = 'yea';
+    else if (matchPrintedNameInRoll(v.nays, printedSet, '')) choice = 'nay';
+    else if (
+      matchPrintedNameInRoll(v.presentNotVoting, printedSet, '') ||
+      matchPrintedNameInRoll(v.absentExcused, printedSet, '') ||
+      matchPrintedNameInRoll(v.absent, printedSet, '')
+    ) {
+      choice = 'other';
+    }
+    if (!choice) continue;
+
+    rows.push({
+      eventKey: v.eventKey,
+      session: v.session,
+      isSpecialSession: /^\d{3}$/.test(v.session),
+      chamber: v.chamber,
+      occurredOn: v.occurredOn,
+      recordNumber: v.recordNumber,
+      billIdentifier: v.billIdentifier ?? null,
+      questionKind: v.questionKind,
+      isPassage: Boolean(v.isPassage),
+      passed: v.passed ?? null,
+      motionText: v.motionText,
+      choice,
+      tally: `${v.printedYeas}–${v.printedNays}`,
+      sourceUrl: v.sourceUrl,
+      sourceSha256: v.sourceSha256 ?? null,
+    });
+  }
+  return rows;
+}
+
+export function readVerifiedTexasMemberFloorVotes(
+  identifier: string,
+  options: {
+    asOf?: string;
+    session?: string;
+    choice?: string;
+    passageOnly?: boolean;
+    q?: string;
+    page?: number;
+    pageSize?: number;
+  } = {},
+) {
+  const target = resolveTexasMemberTarget(identifier);
+  if (!target) return null;
+
+  const asOfMs = parseInstant(options.asOf);
+  const allRows = target.lrlId ? collectMemberFloorVotes(target.lrlId, asOfMs) : [];
+
+  const bySessionMap = new Map<string, TexasMemberFloorVoteSessionSummary>();
+  for (const r of allRows) {
+    let cur = bySessionMap.get(r.session);
+    if (!cur) {
+      cur = {
+        session: r.session,
+        isSpecialSession: r.isSpecialSession,
+        totalVotes: 0,
+        yeaVotes: 0,
+        nayVotes: 0,
+        otherVotes: 0,
+        passageVotes: 0,
+      };
+      bySessionMap.set(r.session, cur);
+    }
+    cur.totalVotes += 1;
+    if (r.choice === 'yea') cur.yeaVotes += 1;
+    else if (r.choice === 'nay') cur.nayVotes += 1;
+    else cur.otherVotes += 1;
+    if (r.isPassage) cur.passageVotes += 1;
+  }
+  const sessions = [...bySessionMap.values()].sort((a, b) => b.session.localeCompare(a.session));
+
+  const sessionFilter = (options.session ?? '').trim().toUpperCase();
+  const choiceFilter = (options.choice ?? '').trim().toLowerCase();
+  const passageOnly = Boolean(options.passageOnly);
+  const q = (options.q ?? '').trim().toLowerCase().slice(0, 120);
+
+  const filtered = allRows.filter((r) => {
+    if (sessionFilter && r.session.toUpperCase() !== sessionFilter) return false;
+    if ((choiceFilter === 'yea' || choiceFilter === 'nay' || choiceFilter === 'other') && r.choice !== choiceFilter) {
+      return false;
+    }
+    if (passageOnly && !r.isPassage) return false;
+    if (q) {
+      const hay = `${r.billIdentifier ?? ''} ${r.motionText} ${r.occurredOn} ${r.session}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const pageSize = Math.min(100, Math.max(1, Math.trunc(options.pageSize ?? 25)));
+  const total = filtered.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(pages, Math.max(1, Math.trunc(options.page ?? 1)));
+  const offset = (page - 1) * pageSize;
+
+  return {
+    target,
+    totalAllVotes: allRows.length,
+    yeaTotal: allRows.filter((r) => r.choice === 'yea').length,
+    nayTotal: allRows.filter((r) => r.choice === 'nay').length,
+    otherTotal: allRows.filter((r) => r.choice === 'other').length,
+    specialSessionVotes: allRows.filter((r) => r.isSpecialSession).length,
+    sessions,
+    total,
+    page,
+    pages,
+    rows: filtered.slice(offset, offset + pageSize),
+  };
+}
+
+export interface TexasMemberCommitteeVoteRow {
+  key: string;
+  session: string;
+  chamber: string;
+  committeeCode: string;
+  committeeName: string;
+  date: string;
+  billId: string | null;
+  outcome: string | null;
+  motion: string;
+  choice: 'yea' | 'nay' | 'other';
+  tally: string;
+  sourceUrl: string;
+}
+
+export function readVerifiedTexasMemberCommitteeVotes(
+  identifier: string,
+  options: {
+    asOf?: string;
+    session?: string;
+    committee?: string;
+    choice?: string;
+    q?: string;
+    page?: number;
+    pageSize?: number;
+  } = {},
+) {
+  const target = resolveTexasMemberTarget(identifier);
+  if (!target) return null;
+
+  const asOfMs = parseInstant(options.asOf);
+  const allRows: TexasMemberCommitteeVoteRow[] = [];
+  if (target.lrlId) {
+    const doc = readTexasJson<{
+      votes: Array<{
+        session: string;
+        chamber: string;
+        committeeCode: string;
+        committeeName: string;
+        date: string;
+        seq: number;
+        billId: string | null;
+        outcome: string | null;
+        motion: string;
+        printedTally?: { ayes?: number; nays?: number; pnv?: number; absent?: number };
+        hasNamedBallots: boolean;
+        ballots: Array<{ v: string; id?: number | null }>;
+        sourcePath?: string;
+      }>;
+    }>('committee-votes-87r-89r-20261225.json.gz');
+
+    for (const vote of doc.votes) {
+      if (!vote.hasNamedBallots || !Array.isArray(vote.ballots)) continue;
+      if (!isAvailableAsOf(toIsoDateFloor(vote.date), asOfMs)) continue;
+      const ballot = vote.ballots.find((b) => b.id === target.lrlId);
+      if (!ballot) continue;
+      const vNorm = ballot.v.toLowerCase();
+      const choice: 'yea' | 'nay' | 'other' =
+        vNorm === 'aye' || vNorm === 'yea' ? 'yea' : vNorm === 'nay' || vNorm === 'no' ? 'nay' : 'other';
+      const tally = vote.printedTally
+        ? `${vote.printedTally.ayes ?? 0}–${vote.printedTally.nays ?? 0}`
+        : '—';
+      const sourceUrl = vote.sourcePath
+        ? `https://capitol.texas.gov/${vote.sourcePath.replace(/^\/+/, '')}`
+        : 'https://capitol.texas.gov/';
+      allRows.push({
+        key: `${vote.session}:${vote.committeeCode}:${vote.date}:${vote.seq}`,
+        session: vote.session,
+        chamber: vote.chamber,
+        committeeCode: vote.committeeCode,
+        committeeName: vote.committeeName,
+        date: vote.date,
+        billId: vote.billId ?? null,
+        outcome: vote.outcome ?? null,
+        motion: vote.motion ?? '',
+        choice,
+        tally,
+        sourceUrl,
+      });
+    }
+    allRows.sort((a, b) => b.date.localeCompare(a.date) || b.key.localeCompare(a.key));
+  }
+
+  const committees = [...new Set(allRows.map((r) => r.committeeName))].sort();
+  const sessions = [...new Set(allRows.map((r) => r.session))].sort((a, b) => b.localeCompare(a));
+
+  const sessionFilter = (options.session ?? '').trim().toUpperCase();
+  const committeeFilter = (options.committee ?? '').trim().toLowerCase();
+  const choiceFilter = (options.choice ?? '').trim().toLowerCase();
+  const q = (options.q ?? '').trim().toLowerCase().slice(0, 120);
+
+  const filtered = allRows.filter((r) => {
+    if (sessionFilter && r.session.toUpperCase() !== sessionFilter) return false;
+    if (committeeFilter && r.committeeName.toLowerCase() !== committeeFilter) return false;
+    if ((choiceFilter === 'yea' || choiceFilter === 'nay' || choiceFilter === 'other') && r.choice !== choiceFilter) {
+      return false;
+    }
+    if (q) {
+      const hay = `${r.billId ?? ''} ${r.committeeName} ${r.motion} ${r.date}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const pageSize = Math.min(100, Math.max(1, Math.trunc(options.pageSize ?? 25)));
+  const total = filtered.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(pages, Math.max(1, Math.trunc(options.page ?? 1)));
+  const offset = (page - 1) * pageSize;
+
+  return {
+    target,
+    totalAllVotes: allRows.length,
+    yeaTotal: allRows.filter((r) => r.choice === 'yea').length,
+    nayTotal: allRows.filter((r) => r.choice === 'nay').length,
+    otherTotal: allRows.filter((r) => r.choice === 'other').length,
+    sessions,
+    committees,
+    total,
+    page,
+    pages,
+    rows: filtered.slice(offset, offset + pageSize),
+  };
+}
+
+export interface TexasLegislatorComparisonResult {
+  left: VerifiedTexasMemberDossier;
+  right: VerifiedTexasMemberDossier;
+  sharedBinaryRolls: number;
+  agreements: number;
+  disagreements: number;
+  agreementRate: number | null;
+  sharedGamblingBinaryRolls: number;
+  gamblingAgreements: number;
+  gamblingAgreementRate: number | null;
+  recentDisagreements: Array<{
+    eventKey: string;
+    session: string;
+    occurredOn: string;
+    billIdentifier: string | null;
+    motionText: string;
+    leftChoice: 'yea' | 'nay';
+    rightChoice: 'yea' | 'nay';
+    tally: string;
+    sourceUrl: string;
+    gamblingRelated: boolean;
+  }>;
+}
+
+export function compareTexasLegislators(
+  identifierA: string,
+  identifierB: string,
+  options: { asOf?: string; session?: string } = {},
+): TexasLegislatorComparisonResult | null {
+  const left = readVerifiedTexasMemberEvidence(identifierA, { asOf: options.asOf });
+  const right = readVerifiedTexasMemberEvidence(identifierB, { asOf: options.asOf });
+  if (!left || !right) return null;
+
+  const asOfMs = parseInstant(options.asOf);
+  const sessionFilter = (options.session ?? '').trim().toUpperCase();
+  const leftVotes = left.target.lrlId ? collectMemberFloorVotes(left.target.lrlId, asOfMs) : [];
+  const rightVotes = right.target.lrlId ? collectMemberFloorVotes(right.target.lrlId, asOfMs) : [];
+
+  const rightByEvent = new Map<string, TexasMemberFloorVoteRow>();
+  for (const r of rightVotes) {
+    if (sessionFilter && r.session.toUpperCase() !== sessionFilter) continue;
+    rightByEvent.set(r.eventKey, r);
+  }
+
+  let sharedBinaryRolls = 0;
+  let agreements = 0;
+  let disagreements = 0;
+  let sharedGamblingBinaryRolls = 0;
+  let gamblingAgreements = 0;
+  const recentDisagreements: TexasLegislatorComparisonResult['recentDisagreements'] = [];
+
+  const idx = getIndexes();
+  const gamblingEventKeys = new Set(idx.gamblingVotes.map((v) => v.eventKey));
+
+  for (const lv of leftVotes) {
+    if (sessionFilter && lv.session.toUpperCase() !== sessionFilter) continue;
+    if (lv.choice !== 'yea' && lv.choice !== 'nay') continue;
+    const rv = rightByEvent.get(lv.eventKey);
+    if (!rv || (rv.choice !== 'yea' && rv.choice !== 'nay')) continue;
+
+    sharedBinaryRolls += 1;
+    const isGambling = gamblingEventKeys.has(lv.eventKey) || GAMBLING_TEXT.test(`${lv.billIdentifier ?? ''} ${lv.motionText}`);
+    if (isGambling) sharedGamblingBinaryRolls += 1;
+
+    if (lv.choice === rv.choice) {
+      agreements += 1;
+      if (isGambling) gamblingAgreements += 1;
+    } else {
+      disagreements += 1;
+      if (recentDisagreements.length < 40) {
+        recentDisagreements.push({
+          eventKey: lv.eventKey,
+          session: lv.session,
+          occurredOn: lv.occurredOn,
+          billIdentifier: lv.billIdentifier,
+          motionText: lv.motionText,
+          leftChoice: lv.choice,
+          rightChoice: rv.choice,
+          tally: lv.tally,
+          sourceUrl: lv.sourceUrl,
+          gamblingRelated: isGambling,
+        });
+      }
+    }
+  }
+
+  return {
+    left,
+    right,
+    sharedBinaryRolls,
+    agreements,
+    disagreements,
+    agreementRate: sharedBinaryRolls > 0 ? agreements / sharedBinaryRolls : null,
+    sharedGamblingBinaryRolls,
+    gamblingAgreements,
+    gamblingAgreementRate: sharedGamblingBinaryRolls > 0 ? gamblingAgreements / sharedGamblingBinaryRolls : null,
+    recentDisagreements,
+  };
+}
+
+export function readVerifiedTexasBillDetail(billIdentifier: string, session?: string) {
+  const base = readVerifiedTexasBillReceipts(billIdentifier, session);
+  const normBill = base.billIdentifier;
+  const normSession = session ? session.trim().toUpperCase() : null;
+  if (!normBill) {
+    return {
+      ...base,
+      floorRollCalls: [] as Array<{
+        eventKey: string;
+        session: string;
+        chamber: string;
+        occurredOn: string;
+        motionText: string;
+        tally: string;
+        passed: boolean | null;
+        sourceUrl: string;
+      }>,
+      committeeRollCalls: [] as Array<{
+        session: string;
+        chamber: string;
+        committeeName: string;
+        date: string;
+        outcome: string | null;
+        tally: string;
+        sourceUrl: string;
+      }>,
+    };
+  }
+
+  const floorRollCalls = getAllTexasFloorVotes()
+    .filter(
+      (v) =>
+        normalizeTexasBillIdentifier(v.billIdentifier) === normBill &&
+        (!normSession || v.session.toUpperCase() === normSession),
+    )
+    .slice(0, 50)
+    .map((v) => ({
+      eventKey: v.eventKey,
+      session: v.session,
+      chamber: v.chamber,
+      occurredOn: v.occurredOn,
+      motionText: v.motionText,
+      tally: `${v.printedYeas}–${v.printedNays}`,
+      passed: v.passed ?? null,
+      sourceUrl: v.sourceUrl,
+    }));
+
+  const cvDoc = readTexasJson<{
+    votes: Array<{
+      session: string;
+      chamber: string;
+      committeeName: string;
+      date: string;
+      billId: string | null;
+      outcome: string | null;
+      printedTally?: { ayes?: number; nays?: number };
+      sourcePath?: string;
+    }>;
+  }>('committee-votes-87r-89r-20261225.json.gz');
+
+  const committeeRollCalls = cvDoc.votes
+    .filter(
+      (v) =>
+        normalizeTexasBillIdentifier(v.billId) === normBill &&
+        (!normSession || v.session.toUpperCase() === normSession),
+    )
+    .slice(0, 50)
+    .map((v) => ({
+      session: v.session,
+      chamber: v.chamber,
+      committeeName: v.committeeName,
+      date: v.date,
+      outcome: v.outcome ?? null,
+      tally: v.printedTally ? `${v.printedTally.ayes ?? 0}–${v.printedTally.nays ?? 0}` : '—',
+      sourceUrl: v.sourcePath ? `https://capitol.texas.gov/${v.sourcePath.replace(/^\/+/, '')}` : 'https://capitol.texas.gov/',
+    }));
+
+  return {
+    ...base,
+    floorRollCalls,
+    committeeRollCalls,
+  };
+}
+
