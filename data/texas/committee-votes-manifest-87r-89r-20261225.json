@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "texas-stage1-committee-votes-manifest-v1",
+  "jurisdiction": "us-tx",
+  "sessions": [
+    "87R",
+    "88R",
+    "89R"
+  ],
+  "collectedAtUtc": "2026-12-25T04:38:11Z",
+  "stage": "stage_1_evidence_collection",
+  "sourceSystem": "Texas Legislature Online (capitol.texas.gov/tlodocs/{87R,88R,89R}/minutes/html/)",
+  "zeroFabricationNote": "House committee minutes contain printed named roll-call ballots (verified against printed tallies); Senate committee minutes record aggregate roll-call tallies only, so individual Senate committee ballots are intentionally left empty rather than fabricated.",
+  "shard": {
+    "path": "data/texas/committee-votes-87r-89r-20261225.json.gz",
+    "sha256": "20b3033a74facb5850b105e009ecfe39365a875cacb9318dabe99c28333d2043",
+    "compressedBytes": 531997,
+    "uncompressedBytes": 12724249
+  },
+  "summary": {
+    "totalMinutesFilesAttempted": 3191,
+    "totalMinutesFilesFetched": 3188,
+    "fetchErrors": 3,
+    "totalCommitteeRollCalls": 14782,
+    "houseCommitteeRollCalls": 9287,
+    "senateCommitteeRollCalls": 5495,
+    "houseTallyVerifiedCount": 9275,
+    "houseTallyVerificationRate": 0.998708,
+    "totalHouseNamedBallots": 99809,
+    "lrlLinkedHouseBallots": 99788,
+    "lrlLinkRate": 0.99979,
+    "uniqueBillsVoted": 9091,
+    "bySessionChamber": {
+      "87R_house": {
+        "rollCalls": 2869,
+        "namedBallots": 29949
+      },
+      "87R_senate": {
+        "rollCalls": 1667,
+        "namedBallots": 0
+      },
+      "88R_house": {
+        "rollCalls": 3175,
+        "namedBallots": 32602
+      },
+      "88R_senate": {
+        "rollCalls": 1883,
+        "namedBallots": 0
+      },
+      "89R_house": {
+        "rollCalls": 3243,
+        "namedBallots": 37258
+      },
+      "89R_senate": {
+        "rollCalls": 1945,
+        "namedBallots": 0
+      }
+    },
+    "topUnlinkedNames": [
+      [
+        "87R:Talarico (9) Nays: Representative Craddick (1) Present, Not Voting: None (0). Absent: Representative Hernandez (1). Representative Moody moved to place the following measures: on the Resolutions Calendar for Wednesday, May 12, 2021: HCR 56 The motion failed by the following record vote: Ayes: Representatives Burrows",
+        1
+      ],
+      [
+        "87R:Lucio III (1) . HB 1900 The chair laid out HB 1900. The chair moved that HB 1900, without amendments, be reported favorably to the full house with the recommendation that it do pass and be printed. The motion prevailed by the following record vote: Ayes: Representatives Paddie",
+        1
+      ],
+      [
+        "88R:Rosenthal (5) Nays: Representatives Stucky",
+        1
+      ],
+      [
+        "88R:Tinderholt (4) Present, Not Voting: None (0) Absent: None (0) SB 849 The chair laid out SB 849. The chair moved that SB 849, without amendments, be reported favorably to the full house with the recommendation that it do pass and be printed. The motion prevailed by the following record vote: Ayes: Representatives Neave Criado",
+        1
+      ],
+      [
+        "88R:Representative Slaton",
+        1
+      ],
+      [
+        "88R:Representatives",
+        1
+      ],
+      [
+        "88R:None (0). HB 3798 The chair laid out HB 3798 as pending business. Representative Holland moved that HB 3798, without amendments, be reported favorably to the full house with the recommendation that it do pass and be printed and be sent to the Committee on Local and Consent Calendars. The motion prevailed by the following record vote: Ayes: Representatives Guillen",
+        1
+      ],
+      [
+        "88R:Troxclair (9). Nays: None (0). Present, Not Voting: None",
+        1
+      ],
+      [
+        "88R:Perez Romero, Jr",
+        1
+      ],
+      [
+        "89R:Wu and Moody",
+        1
+      ]
+    ]
+  }
+}

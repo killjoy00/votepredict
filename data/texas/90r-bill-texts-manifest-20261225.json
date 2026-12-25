@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "texas-stage1-90r-bill-texts-manifest-v1",
+  "jurisdiction": "us-tx",
+  "session": "90R",
+  "collectedAtUtc": "2026-12-25T04:40:10Z",
+  "stage": "stage_1_evidence_collection",
+  "sourceSystem": "Texas Legislature FTP (ftp://ftp.legis.state.tx.us/bills/90R/billtext/html/)",
+  "shard": {
+    "path": "data/texas/90r-bill-texts-20261225.json.gz",
+    "sha256": "10b249f73b24bf53093465e600b602d56afe4737791431d4dd1615f6be2b50aa",
+    "compressedBytes": 3425851,
+    "uncompressedBytes": 16748765
+  },
+  "summary": {
+    "totalFilesDiscovered": 2243,
+    "totalBillsDownloaded": 2243,
+    "fetchErrors": 0,
+    "uniqueBillIds": 2243,
+    "totalWordsExtracted": 1824206,
+    "byBillType": {
+      "HB": 1493,
+      "HCR": 26,
+      "HJR": 74,
+      "HR": 37,
+      "SB": 593,
+      "SCR": 5,
+      "SJR": 15
+    },
+    "gamblingPrefilesWithFullText": 14
+  }
+}
